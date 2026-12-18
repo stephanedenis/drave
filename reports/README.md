@@ -15,12 +15,12 @@
 
 | fichier | ce qu'il porte |
 |---|---|
-| [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — écho mémoire : r **0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; LoRA porte k=2 à **0,791** ; le R² publié (−2,77) était l'échelle d'une sonde |
-| [`rapport-memoire-contenu.md`](rapport-memoire-contenu.md) | **N5-contenu** — mémoire d'un jeton : 0,725 / 0,156 / 0,075 à 0,5B (hasard 0,0625), tampon 0,392 ; 3B 0,977 / 0,281 ; mots réels 0,818 / 0,193 — taille et représentation portent le contenu |
-| [`rapport-memoire-scala.md`](rapport-memoire-scala.md) | **N5-k-scala** — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 vs 0,618 (0,5B) ; gain calibré 2,4 → 0,663 ; horizon appris non tranchant |
-| [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md) | **N6.2 (3B)** — **7 dhātu** dans `z` (R² **+0,239**, p 0,001, L30, FR→EN) ; table **14→7** bat 500 regroupements dès L12 ; 14 atomes partiels (+0,110) |
-| [`rapport-chef-v14-3b.md`](rapport-chef-v14-3b.md) | **N6.3** — chef `v14` à 7 dhātu : prédit la signature V14 depuis les états français (**+0,390**, p 0,005) ; mélangé −0,116 — l'article, pas le thème |
-| [`rapport-pont-dhatu-v14-fr.md`](rapport-pont-dhatu-v14-fr.md) | **N6.7 (FR)** — pont **sans décomposeur anglais** : **0,4671** vs 0,1557 (p 0,0012) ; clés réparées **0,3539** |
+| [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — écho : r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) ; LoRA k=2 0,791 |
+| [`rapport-memoire-contenu.md`](rapport-memoire-contenu.md) | **N5-contenu** — mémoire : 0,725/0,156/0,075 à 0,5B (hasard 0,0625), tampon 0,392 ; 3B 0,977/0,281 |
+| [`rapport-memoire-scala.md`](rapport-memoire-scala.md) | **N5-k-scala** — la taille n’achète pas la mémoire : 3B 0,317 vs 0,5B 0,618 à gain 1,0 ; gain calibré 0,663 |
+| [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md) | **N6.2 (3B)** — **7 dhātu** dans `z` (R² +0,239, p 0,001, L30) ; table 14→7 bat 500 hasards dès L12 ; 14 atomes partiels |
+| [`rapport-chef-v14-3b.md`](rapport-chef-v14-3b.md) | **N6.3** — chef `v14` 7 dhātu : prédit la signature V14 depuis les états FR (**+0,390**, p 0,005) ; mélangé −0,116 |
+| [`rapport-pont-dhatu-v14-fr.md`](rapport-pont-dhatu-v14-fr.md) | **N6.7 (FR)** — pont sans décomposeur anglais : **0,4671** vs 0,1557 (p 0,0012) ; clés réparées 0,3539 |
 | [`rapport-r21-gist.md`](rapport-r21-gist.md) | **R2.1** — séparation des concurrents : adjacents **100 %**, absents **94,4 %**, séparés **4,4 %** ; filtre d'entités classique **88,3 %** à **118 jetons** sans oracle (1,000 au 0,5B) vs **10,0 %** document entier |
 | [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — 2 GPU vs CPU |
 | [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) | **N4** — 2,40 invérifiable |
@@ -34,25 +34,25 @@
 | [`rapport-bilan-nuit.md`](rapport-bilan-nuit.md) | **Bilan** — nuit 14→15/11 : tagger, base honnête, phase C/B |
 | [`rapport-gold-reel-50.md`](rapport-gold-reel-50.md) | **R0.7** — gold réel : 452 phrases, 50 ratées, « 200+ » obsolète |
 | [`rapport-gold-452.md`](rapport-gold-452.md) | **W1** — gold 452, split 402/H50, 10 candidats GP/SUB |
-| [`rapport-tagger-h50.md`](rapport-tagger-h50.md) | **W2** — tagger : 402 **0,9198→0,9643** (+4,45), H50 **0,6842→0,8607** (+17,65) ; F1/attachement 402 inchangés, fermé 402 −1,55 ; la règle ne le rejette pas |
-| [`rapport-tagger-defaut.md`](rapport-tagger-defaut.md) | **W3/R0.7** — défaut hors ligne **code 0** / `--tagger` **code 4** sans clé ; réseau coupé = repli 0 ; 1 000 phrases = 143 870 tokens, ~0,031 $ hors pointe ; défaut hors ligne, opt-in, jamais `auto` |
-| [`rapport-tagger-lot.md`](rapport-tagger-lot.md) | **X3/R0.7** — tagger en lot : 1 000 items (677 textes), 672 appels, 99 971 tokens, 685,2 s, 87,6 items/min, 0,02177 $ ; `--jsonl` 1 003 lignes |
+| [`rapport-tagger-h50.md`](rapport-tagger-h50.md) | **W2** — tagger : 402 **0,9643**, H50 **0,8607** ; fermé 402 −1,55 |
+| [`rapport-tagger-defaut.md`](rapport-tagger-defaut.md) | **W3/R0.7** — défaut hors ligne code 0, `--tagger` code 4 sans clé ; 1 000 phrases ≈ 0,031 $ ; opt-in |
+| [`rapport-tagger-lot.md`](rapport-tagger-lot.md) | **X3/R0.7** — lot : 1 000 items, 672 appels, 685,2 s, 0,0218 $ |
 | [`rapport-protocole-date.md`](rapport-protocole-date.md) | **Panini** — protocole à date contrôlée : 60 paires, trois strates |
-| [`rapport-panini-manifeste.md`](rapport-panini-manifeste.md) | **W4/Panini** — manifeste 26 signatures V14 : 27/60 paires, calibration 42/44, 3 sources courtes, contrôle N5 vide |
+| [`rapport-panini-manifeste.md`](rapport-panini-manifeste.md) | **W4/Panini** — manifeste 26 signatures V14 : 27/60 paires, calibration 42/44 |
 | [`rapport-cic-v2.md`](rapport-cic-v2.md) | **Panini** — CIC v2 : 42/42, types clos, sha256 sans hashlib |
-| [`rapport-ecart-natif-nipada.md`](rapport-ecart-natif-nipada.md) | **Natif × Panini-Nipada** — sac V14 **0,000** vs `z` **0,94–1,05** ; DTP codec de positions (WER mélangé identique) ; **0** vs **34,3 M** paramètres |
-| [`rapport-rsn-atomes.md`](rapport-rsn-atomes.md) | **N6.1** — corps RSN à deux identités : sac **8/8**, ordre **8/8**, annotation sac **8/8** ; l'`inconnu` prédit le WER (ρ **1,0**) |
+| [`rapport-ecart-natif-nipada.md`](rapport-ecart-natif-nipada.md) | **Natif × Panini-Nipada** — sac V14 0,000 vs `z` 0,94–1,05 ; DTP codec de positions ; 0 vs 34,3 M paramètres |
+| [`rapport-rsn-atomes.md`](rapport-rsn-atomes.md) | **N6.1** — corps RSN deux identités : sac **8/8**, ordre **8/8**, annotation 8/8 ; l’`inconnu` prédit le WER (ρ **1,0**) |
 | [`rapport-sonde-atomes.md`](rapport-sonde-atomes.md) | **N6.2** — sonde des atomes **négative** (p 0,067/0,334) : `z` ne décode pas les atomes ; cible V14 française requise |
-| [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — format RSN v0 : 12/12 refus, 8/8 documents, corps 2,5× texte, encodeur 0,036 ms ; sidecar, pas encore la porte |
+| [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — format RSN v0 : 12/12 refus, 8/8 documents, encodeur 0,036 ms |
 | [`rapport-flou-calibration.md`](rapport-flou-calibration.md) | **N6.2c** — degré = confiance de **présence** (τ_haut **0,01**, 0/2 922 > 0,02) ; absence non certifiable ; l'`inconnu` n'est pas la stabilité (ρ 0,19) |
 | [`rapport-v14-francais.md`](rapport-v14-francais.md) | **N6.3a** — cible V14 **française** : 2 265 mots par projection, corr. 0,21, MRR 0,044 vs 0,029, p 0,013 ; ⧖ a appris le temps |
 | [`rapport-v14-francais-30k.md`](rapport-v14-francais-30k.md) | **N6.3c** — lexique élargi : 22 999 mots, couverture 90,4 % (vs 57,4 %), corr. 0,346 (vs 0,209), MRR 2,3× hasard, p 0,010 ; ridge MRR 0,0288 (3×) ; noms dominent |
 | [`rapport-chef-v14.md`](rapport-chef-v14.md) | **N6.3b** — chef `v14` négatif : `z(FR)→v14(EN)` MRR 0,0169 vs 0,0219 lexique et 0,0164 hasard, p 0,317 ; `z` est pauvre |
 | [`rapport-chef-v14-lectures.md`](rapport-chef-v14-lectures.md) | **N6.3b2** — lecture `mots` : 0,0190 sur un split, 0,0183 ± 0,0009 sur 5 folds (avantage sur `z` dans le bruit) ; lexique devant (0,0262 ± 0,0027) |
-| [`rapport-banc-trois-mondes.md`](rapport-banc-trois-mondes.md) | **N6.6** — banc trois colonnes : N (PPL 2,40, `mots` 0,0190), F (τ 0,01, couverture 90,4 %), M (sac 8/8, ordre 8/8, preuve 42/42) ; composition spécifiée, non exécutée (N6.6c) |
+| [`rapport-banc-trois-mondes.md`](rapport-banc-trois-mondes.md) | **N6.6** — banc trois colonnes : N 2,40 ; F τ 0,01/couv. 90,4 % ; M sac 8/8, preuve 42/42 |
 | [`rapport-porte-rsn.md`](rapport-porte-rsn.md) | **N6.6c** — porte RSN : refuse un document invalide (`RSN_HASH`, `RSN_LISIBLE`, code 3), rend l'identité d'un valide ; 4/4 |
 | [`rapport-composition-sens.md`](rapport-composition-sens.md) | **N6.6e** — composition exécutée : texte → M (produit, hash) → F (degrés, statut Ł3, inconnu) → N (porte) ; 8/8 contrôles (mélange, corruption, non-sens) |
-| [`rapport-a83e-lot.md`](rapport-a83e-lot.md) | **A8.3e** — lot aligné sur le jeton : lots 1/2/4/8 = 61,9920 (Q8_0), 47,3769 (Q4_0), écart 0,00 % ; références `porte-flux` unifiées |
+| [`rapport-a83e-lot.md`](rapport-a83e-lot.md) | **A8.3e** — lot aligné jeton : 61,9920 (Q8_0), 47,3769 (Q4_0), écart 0,00 % |
 | [`rapport-livres-traductions-restantes.md`](rapport-livres-traductions-restantes.md) | **D** — 3/4 traductions restantes vérifiées (Métamorphose, Orgueil, Frankenstein DE) ; Dracula FR bloquée ; candidates sous `work/` |
 | [`rapport-rsn-manifeste-rust.md`](rapport-rsn-manifeste-rust.md) | **N6.6f suite** — section `rsn` lue/validée Python et Rust ; `--rsn-entree` identite/flou = Python octet pour octet (3 articles, 16/16), `porte-rsn` 11 cas, `cargo test` 167 |
 | [`rapport-rsn-blocs.md`](rapport-rsn-blocs.md) | **N6.6f** — moteur exécute identite/flou : document valide, trace déterministe, hash identique au codec (`4cfe5c19…`), 11/11 contrôles ; `RSN_BLOC`/`RSN_HASH` refusés (code 3), porte 8 cas |
@@ -107,6 +107,10 @@
 ## Les fiches du 17/12
 
 - **17/12** — `preuve` Python 42/42 et CIC Rust parité 42/42 : [`rapport-rsn-preuve.md`](rapport-rsn-preuve.md) · [`rapport-rsn-preuve-rust.md`](rapport-rsn-preuve-rust.md) ; N1 [`rapport-n1-neural-adapter.md`](rapport-n1-neural-adapter.md) (`N1Neural`, repli, 9/61, défaut inchangé) · [`rapport-n1-neural-decode.md`](rapport-n1-neural-decode.md) (décodage contraint 8/61, négatif) · [`rapport-n1-surface-v2.md`](rapport-n1-surface-v2.md) (corps neutres, miroir 28/64) ; N4.9 [`rapport-n4-9-regles-analogues.md`](rapport-n4-9-regles-analogues.md) (9/20 inédites) ; palier 1 non validé [`palier1-critere-v4.md`](palier1-critere-v4.md) · [`rapport-palier1-critere-v4-confirmation.md`](rapport-palier1-critere-v4-confirmation.md) · [`rapport-porte-n2-repin.md`](rapport-porte-n2-repin.md) (2,6835) ; N6.7 [`rapport-n6-7-ocr-fr.md`](rapport-n6-7-ocr-fr.md) ; N2 [`rapport-n2-plongement.md`](rapport-n2-plongement.md) · [`rapport-n2-plongement-probe.md`](rapport-n2-plongement-probe.md) ; D [`rapport-integration-traductions-de.md`](rapport-integration-traductions-de.md) ; décisions [`dossier-decisions-2026-12-17.md`](dossier-decisions-2026-12-17.md) · [`inventaire-panini-v14.md`](inventaire-panini-v14.md) · [`paquet-r44-verite-humaine.md`](paquet-r44-verite-humaine.md) ; **naturel 10×** [`rapport-n1-neural-naturel-10x.md`](rapport-n1-neural-naturel-10x.md) (13/61, F1 0,474) · **synthèse** [`rapport-journee-17-12-autonomie.md`](rapport-journee-17-12-autonomie.md) → [`INDEX.md`](INDEX.md).
+
+## Les fiches du 18/12
+
+- **18/12** — N4.11 [`rapport-n4-11-couverture-regles.md`](rapport-n4-11-couverture-regles.md) (**73/80 exact, 91,25 %** sur mots tenus, 8 règles couvertes) ; N4.12 [`rapport-n4-12-robustesse.md`](rapport-n4-12-robustesse.md) (34 M 66/80, 1 200 pas 70/80) · [`rapport-n4-13-diacritiques.md`](rapport-n4-13-diacritiques.md) (78/80, +5) · [`rapport-n4-14-seed2.md`](rapport-n4-14-seed2.md) (seed 2 73/80) ; N1 rôles [`rapport-n1-decodage-roles.md`](rapport-n1-decodage-roles.md) (négatif 8/61 vs 9/61) ; A6.2 [`rapport-a6.2-routage-appris.md`](rapport-a6.2-routage-appris.md) (÷2 top-2, ÷8 dense) ; A6.2 quant [`rapport-a6.2-flux-quant.md`](rapport-a6.2-flux-quant.md) (int8 ÷8 top-2) · [`rapport-a6.2-flux-int6.md`](rapport-a6.2-flux-int6.md) (int4 groupé : porte ÷10 atteinte EN) · [`rapport-a6.2-int4-robustesse.md`](rapport-a6.2-int4-robustesse.md) (FR : qualité +1,64 %, échec) ; v14 [`rapport-chef-v14-checkpoint.md`](rapport-chef-v14-checkpoint.md) (checkpoint sérialisé, sous lexique) · [`rapport-adaptateur-v14-mots.md`](rapport-adaptateur-v14-mots.md) (150 vs 146 tokens, 4 en trop) · [`rapport-calibration-v14.md`](rapport-calibration-v14.md) (couverture 0,8053) · [`rapport-proxy-v14-chef.md`](rapport-proxy-v14-chef.md) (53 paires, corr. centrée 0,0745) ; OCR brut [`rapport-n6-7-ocr-brut.md`](rapport-n6-7-ocr-brut.md) (3 docs/9 pages) · [`rapport-n6-7-ocr-brut-campagne.md`](rapport-n6-7-ocr-brut-campagne.md) (75/76, 1 230 p.) ; I13 [`rapport-interlingua-synthese.md`](rapport-interlingua-synthese.md) (vagues 1–10, 713 tests) → [`INDEX.md`](INDEX.md).
 
 ## Les autres fiches — par famille
 

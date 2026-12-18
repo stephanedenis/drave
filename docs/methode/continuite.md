@@ -95,7 +95,7 @@ remplacent pas.
 | **écriture** | une session à la fois ; aucun fait sans sa ligne (hook `verifie_etat_a_jour.py`) |
 | **sessions actives** | une sous-section/session : **champs** ci-dessous ; rôle = chantier |
 | **plan** | `journal/sessions/<id>/plan.md` |
-| **bloquants** | un par chantier A/B/N/R, même « aucun » |
+| **bloquants** | un par chantier A/B/N/R/I, même « aucun » |
 | **questions ouvertes** | **5 au plus**, chacune avec son déblocage |
 | **pas de logs** | ni tableaux, séries ou récit de round |
 | **pas de doublon** | un résultat une fois ; supprimer la ligne périmée |

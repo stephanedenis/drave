@@ -68,7 +68,7 @@ routage par tâche.
 → [l'état](../pilotage/en-cours.md) § « Ce qui est en cours » → la fiche du [backlog](../pilotage/backlog/index.md)
 de la ligne qui vous intéresse.
 
-**Ce qu'il couvre** : ce que sont A/B/N/R et S/L/D, comment lire `A6.2`, `B13`, `J4`, `R0.7`, `palier 1`,
+**Ce qu'il couvre** : ce que sont A/B/N/R/I et S/L/D, comment lire `A6.2`, `B13`, `J4`, `R0.7`, `palier 1`,
 `liste-h`, `frontière` et `porte` ; puis les lignes qui comptent aujourd'hui et leur prochaine action.
 
 **Ce qu'il ne lit pas** : la théorie, les mesures détaillées, les sessions. Il vient pour savoir **où en est le

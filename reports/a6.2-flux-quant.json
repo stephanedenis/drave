@@ -1,0 +1,931 @@
+{
+ "schema": "drave.a6.2-flux-quant",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne": "A6.2",
+ "titre": "A6.2 — payload d'experts quantifié (f16/int8/int2) sur le petit MoE local : porte ÷10 vs top-2 NON ATTEINTE",
+ "dispositif": {
+  "modele": {
+   "chemin": "work/n2h/base-propre.drvm",
+   "octets_fichier": 47278428,
+   "n_blocks": 6,
+   "n_experts": 8,
+   "top_k_oracle": 2,
+   "d_model": 224,
+   "expert_hidden": 288,
+   "n_heads": 4,
+   "kwta": 0.25,
+   "fenetre": 256,
+   "parametres_experts_par_bloc": [
+    1552896,
+    1552896,
+    1552896,
+    1552896,
+    1552896,
+    1552896
+   ],
+   "parametres_par_expert_total": 1164672,
+   "tenseurs_experts_quantifies": [
+    "ffn.gate.weight",
+    "ffn.gate.bias",
+    "ffn.up.weight",
+    "ffn.up.bias",
+    "ffn.down.weight"
+   ],
+   "tenseurs_partages_non_quantifies": [
+    "router.weight",
+    "router.bias",
+    "down.bias"
+   ]
+  },
+  "corpus": {
+   "chemin": "data/corpus_en_val.txt",
+   "octets_fichier": 2032162,
+   "seq": 128,
+   "n_train_jetons": 2048,
+   "n_dev_jetons": 512,
+   "n_test_jetons": 1024,
+   "offsets_octets": {
+    "train": [
+     0,
+     2048
+    ],
+    "dev": [
+     10000,
+     10512
+    ],
+    "test": [
+     20000,
+     21024
+    ]
+   },
+   "tailles_octets": {
+    "train": 2048,
+    "dev": 512,
+    "test": 1024
+   },
+   "fuite_octets": 0,
+   "sha256": {
+    "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+    "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+    "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+   }
+  },
+  "politique": {
+   "type_features": "etat",
+   "features": "état d'entrée routeur (d_model) + position normalisée",
+   "selection": "top-k appris (k=1 ou 2)",
+   "l2_candidats": [
+    0.0001,
+    0.01
+   ],
+   "l2_choisi": 0.0001,
+   "score_dev": 0.9954,
+   "epochs": 250,
+   "lr": 0.05,
+   "seed": 20261218,
+   "norme_max_train": 16.863073,
+   "octets_train_distincts": 72
+  },
+  "flux_f32": {
+   "formule": "k * somme_blocs(octets_propres_expert)",
+   "octets_experts_par_bloc": [
+    776448,
+    776448,
+    776448,
+    776448,
+    776448,
+    776448
+   ],
+   "octets_partages_par_jeton": 48576,
+   "flux_top1_par_jeton": 4658688,
+   "flux_top2_par_jeton": 9317376,
+   "flux_dense_par_jeton": 37269504,
+   "note": "routeur, down.bias et activations hors flux experts routés"
+  },
+  "formats_quantifies": {
+   "f32": {
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "octets_echelle": 0,
+    "description": "référence non quantifiée (f32)",
+    "flux_k1_par_jeton": 4658688
+   },
+   "f16": {
+    "bits_par_parametre": 16,
+    "echelle": null,
+    "octets_echelle": 0,
+    "description": "cast f16 (2 o/paramètre, sans échelle)",
+    "flux_k1_par_jeton": 2329344
+   },
+   "int8_par_tenseur": {
+    "bits_par_parametre": 8,
+    "echelle": "par_tenseur",
+    "octets_echelle": 4,
+    "description": "int8 symétrique, une échelle f32 par tenseur (par bloc)",
+    "flux_k1_par_jeton": 1164792
+   },
+   "int8_par_expert": {
+    "bits_par_parametre": 8,
+    "echelle": "par_expert",
+    "octets_echelle": 4,
+    "description": "int8 symétrique, une échelle f32 par tranche d'expert",
+    "flux_k1_par_jeton": 1164792
+   },
+   "int2_par_tenseur": {
+    "bits_par_parametre": 2,
+    "echelle": "par_tenseur",
+    "octets_echelle": 4,
+    "description": "contrôle négatif : int2 grossier symétrique (3 niveaux -1/0/+1), 0,25 o/paramètre",
+    "flux_k1_par_jeton": 291288
+   }
+  },
+  "appareil": {
+   "device": "cpu",
+   "torch": "2.11.0+cu130",
+   "numpy": "2.4.4",
+   "nb_threads_torch": 1,
+   "n_boot": 1000
+  }
+ },
+ "resultats": {
+  "controle_f32_appris_top1": {
+   "description": "référence : f32, politique apprise top-1",
+   "schema_quantification": "f32",
+   "schema_flux": "f32",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_donnees_par_expert_par_bloc": [
+     776448,
+     776448,
+     776448,
+     776448,
+     776448,
+     776448
+    ],
+    "octets_donnees_par_jeton": 4658688,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 4658688,
+    "octets_experts_par_passe_128": 596312064,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0,
+    "reduction_flux_vs_top1_f32": 1.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 4658688,
+   "reduction_flux_vs_top2_f32": 2.0,
+   "reduction_flux_vs_dense_f32": 8.0,
+   "perplexite_test": 32.2952,
+   "nll_moyen_test": 3.47492,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.0,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.0,
+    "ic95_bas": 0.0,
+    "ic95_haut": 0.0
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.10824,
+    "ic95_bas": -0.1798,
+    "ic95_haut": -0.03088
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "controle_f32_oracle_top1": {
+   "description": "référence : f32, oracle top-1",
+   "schema_quantification": "f32",
+   "schema_flux": "f32",
+   "mode_politique": "oracle",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_donnees_par_expert_par_bloc": [
+     776448,
+     776448,
+     776448,
+     776448,
+     776448,
+     776448
+    ],
+    "octets_donnees_par_jeton": 4658688,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 4658688,
+    "octets_experts_par_passe_128": 596312064,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0,
+    "reduction_flux_vs_top1_f32": 1.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 4658688,
+   "reduction_flux_vs_top2_f32": 2.0,
+   "reduction_flux_vs_dense_f32": 8.0,
+   "perplexite_test": 32.3924,
+   "nll_moyen_test": 3.47792,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.00301,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.003,
+    "ic95_bas": -0.01034,
+    "ic95_haut": 0.01623
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.10523,
+    "ic95_bas": -0.18153,
+    "ic95_haut": -0.03975
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "fidelite_apprise_test": null
+  },
+  "controle_f32_oracle_top2": {
+   "description": "référence : routeur existant top-2 f32",
+   "schema_quantification": "f32",
+   "schema_flux": "f32",
+   "mode_politique": "oracle",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "flux": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 2,
+    "experts_par_jeton_total": 12,
+    "octets_donnees_par_expert_par_bloc": [
+     776448,
+     776448,
+     776448,
+     776448,
+     776448,
+     776448
+    ],
+    "octets_donnees_par_jeton": 9317376,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 9317376,
+    "octets_experts_par_passe_128": 1192624128,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 1.0,
+    "reduction_flux_vs_dense_f32": 4.0,
+    "reduction_flux_vs_top1_f32": 0.5,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 9317376,
+   "reduction_flux_vs_top2_f32": 1.0,
+   "reduction_flux_vs_dense_f32": 4.0,
+   "perplexite_test": 35.987,
+   "nll_moyen_test": 3.58316,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.114314,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.10824,
+    "ic95_bas": 0.04029,
+    "ic95_haut": 0.18416
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": 0.0,
+    "ic95_bas": 0.0,
+    "ic95_haut": 0.0
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "fidelite_apprise_test": null
+  },
+  "f16_appris_top1": {
+   "description": "experts f16, politique apprise top-1",
+   "schema_quantification": "f16",
+   "schema_flux": "f16",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "f16",
+    "bits_par_parametre": 16,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_donnees_par_expert_par_bloc": [
+     388224,
+     388224,
+     388224,
+     388224,
+     388224,
+     388224
+    ],
+    "octets_donnees_par_jeton": 2329344,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 2329344,
+    "octets_experts_par_passe_128": 298156032,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 4.0,
+    "reduction_flux_vs_dense_f32": 16.0,
+    "reduction_flux_vs_top1_f32": 2.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 2329344,
+   "reduction_flux_vs_top2_f32": 4.0,
+   "reduction_flux_vs_dense_f32": 16.0,
+   "perplexite_test": 32.2533,
+   "nll_moyen_test": 3.47362,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": -0.001297,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": -0.0013,
+    "ic95_bas": -0.00535,
+    "ic95_haut": 0.00209
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.10954,
+    "ic95_bas": -0.18144,
+    "ic95_haut": -0.03795
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": true,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "int8_par_tenseur_appris_top1": {
+   "description": "experts int8 échelle par tenseur, politique apprise top-1",
+   "schema_quantification": "int8_par_tenseur",
+   "schema_flux": "int8_par_tenseur",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int8_par_tenseur",
+    "bits_par_parametre": 8,
+    "echelle": "par_tenseur",
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_donnees_par_expert_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "octets_donnees_par_jeton": 1164672,
+    "octets_echelles_partagees_par_jeton": 120,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 1164792,
+    "octets_experts_par_passe_128": 149093376,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 7.9992,
+    "reduction_flux_vs_dense_f32": 31.9967,
+    "reduction_flux_vs_top1_f32": 3.9996,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 1164792,
+   "reduction_flux_vs_top2_f32": 7.9992,
+   "reduction_flux_vs_dense_f32": 31.9967,
+   "perplexite_test": 32.0441,
+   "nll_moyen_test": 3.46711,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": -0.007775,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": -0.00781,
+    "ic95_bas": -0.01947,
+    "ic95_haut": 0.00283
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.11605,
+    "ic95_bas": -0.18535,
+    "ic95_haut": -0.0419
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": true,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "int8_par_expert_appris_top1": {
+   "description": "experts int8 échelle par expert, politique apprise top-1",
+   "schema_quantification": "int8_par_expert",
+   "schema_flux": "int8_par_expert",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int8_par_expert",
+    "bits_par_parametre": 8,
+    "echelle": "par_expert",
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_donnees_par_expert_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "octets_donnees_par_jeton": 1164672,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 120,
+    "octets_experts_par_jeton": 1164792,
+    "octets_experts_par_passe_128": 149093376,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 7.9992,
+    "reduction_flux_vs_dense_f32": 31.9967,
+    "reduction_flux_vs_top1_f32": 3.9996,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 1164792,
+   "reduction_flux_vs_top2_f32": 7.9992,
+   "reduction_flux_vs_dense_f32": 31.9967,
+   "perplexite_test": 32.3426,
+   "nll_moyen_test": 3.47638,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.001468,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.00146,
+    "ic95_bas": -0.0106,
+    "ic95_haut": 0.0117
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.10677,
+    "ic95_bas": -0.17431,
+    "ic95_haut": -0.0405
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": true,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "f16_appris_top2": {
+   "description": "experts f16, politique apprise top-2",
+   "schema_quantification": "f16",
+   "schema_flux": "f16",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "flux": {
+    "schema": "f16",
+    "bits_par_parametre": 16,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 2,
+    "experts_par_jeton_total": 12,
+    "octets_donnees_par_expert_par_bloc": [
+     388224,
+     388224,
+     388224,
+     388224,
+     388224,
+     388224
+    ],
+    "octets_donnees_par_jeton": 4658688,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 4658688,
+    "octets_experts_par_passe_128": 596312064,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0,
+    "reduction_flux_vs_top1_f32": 1.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 4658688,
+   "reduction_flux_vs_top2_f32": 2.0,
+   "reduction_flux_vs_dense_f32": 8.0,
+   "perplexite_test": 35.4207,
+   "nll_moyen_test": 3.5673,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.096779,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.09238,
+    "ic95_bas": 0.02058,
+    "ic95_haut": 0.16359
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.01586,
+    "ic95_bas": -0.03414,
+    "ic95_haut": 0.00381
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "fidelite_apprise_test": null
+  },
+  "int8_par_tenseur_appris_top2": {
+   "description": "experts int8 échelle par tenseur, politique apprise top-2",
+   "schema_quantification": "int8_par_tenseur",
+   "schema_flux": "int8_par_tenseur",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "flux": {
+    "schema": "int8_par_tenseur",
+    "bits_par_parametre": 8,
+    "echelle": "par_tenseur",
+    "k_experts_par_jeton_par_bloc": 2,
+    "experts_par_jeton_total": 12,
+    "octets_donnees_par_expert_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "octets_donnees_par_jeton": 2329344,
+    "octets_echelles_partagees_par_jeton": 120,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 2329464,
+    "octets_experts_par_passe_128": 298171392,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 3.9998,
+    "reduction_flux_vs_dense_f32": 15.9992,
+    "reduction_flux_vs_top1_f32": 1.9999,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 2329464,
+   "reduction_flux_vs_top2_f32": 3.9998,
+   "reduction_flux_vs_dense_f32": 15.9992,
+   "perplexite_test": 35.6593,
+   "nll_moyen_test": 3.57401,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.104167,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.09909,
+    "ic95_bas": 0.03148,
+    "ic95_haut": 0.16521
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.00915,
+    "ic95_bas": -0.02915,
+    "ic95_haut": 0.01004
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "fidelite_apprise_test": null
+  },
+  "int2_par_tenseur_appris_top1": {
+   "description": "contrôle négatif : experts int2 grossiers, politique apprise top-1",
+   "schema_quantification": "int2_par_tenseur",
+   "schema_flux": "int2_par_tenseur",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int2_par_tenseur",
+    "bits_par_parametre": 2,
+    "echelle": "par_tenseur",
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_donnees_par_expert_par_bloc": [
+     48528,
+     48528,
+     48528,
+     48528,
+     48528,
+     48528
+    ],
+    "octets_donnees_par_jeton": 291168,
+    "octets_echelles_partagees_par_jeton": 120,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 291288,
+    "octets_experts_par_passe_128": 37284864,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 31.9868,
+    "reduction_flux_vs_dense_f32": 127.9473,
+    "reduction_flux_vs_top1_f32": 15.9934,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "octets_experts_par_jeton": 291288,
+   "reduction_flux_vs_top2_f32": 31.9868,
+   "reduction_flux_vs_dense_f32": 127.9473,
+   "perplexite_test": 57.8537,
+   "nll_moyen_test": 4.05792,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.791402,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.583,
+    "ic95_bas": 0.47146,
+    "ic95_haut": 0.68756
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": 0.47476,
+    "ic95_bas": 0.34594,
+    "ic95_haut": 0.60838
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "poids_aleatoires_appris_top1": {
+   "description": "contrôle négatif : poids d'experts aléatoires dégradés, politique apprise top-1",
+   "schema_quantification": "poids_aleatoires",
+   "schema_flux": "f32",
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_donnees_par_expert_par_bloc": [
+     776448,
+     776448,
+     776448,
+     776448,
+     776448,
+     776448
+    ],
+    "octets_donnees_par_jeton": 4658688,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 4658688,
+    "octets_experts_par_passe_128": 596312064,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0,
+    "reduction_flux_vs_top1_f32": 1.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)",
+    "note": "poids aléatoires : le coût affiché est celui du schéma f32 pour la politique k (contrôle négatif de qualité, pas un format)"
+   },
+   "octets_experts_par_jeton": 4658688,
+   "reduction_flux_vs_top2_f32": 2.0,
+   "reduction_flux_vs_dense_f32": 8.0,
+   "perplexite_test": 62.6681,
+   "nll_moyen_test": 4.13785,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.940477,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.66293,
+    "ic95_bas": 0.54842,
+    "ic95_haut": 0.77195
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": 0.55469,
+    "ic95_bas": 0.42632,
+    "ic95_haut": 0.7008
+   },
+   "qualite_egale_vs_controle_f32_appris_top1": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  }
+ },
+ "verdict": {
+  "reference_qualite": "controle_f32_appris_top1",
+  "perplexite_reference_f32": 32.2952,
+  "seuil_qualite_ecart_relatif_ppl": 0.01,
+  "seuil_reduction_div10": 10.0,
+  "reference_cout_top2_f32_par_jeton": 9317376,
+  "reference_cout_dense_f32_par_jeton": 37269504,
+  "meilleur_regime_qualite_egale": "int8_par_tenseur_appris_top1",
+  "meilleur_schema": "int8_par_tenseur",
+  "meilleur_k": 1,
+  "meilleur_ppl_test": 32.0441,
+  "meilleur_flux_par_jeton": 1164792,
+  "meilleur_reduction_vs_top2_f32": 7.9992,
+  "meilleur_reduction_vs_dense_f32": 31.9967,
+  "porte_div10_atteinte_vs_top2_f32": false,
+  "porte_div10_atteinte_vs_dense_f32": true,
+  "bits_max_pour_div10_vs_top2_a_k1": 6.4,
+  "note": "÷10 vs routeur existant top-2 f32 : NON ATTEINT ; ÷10 vs dense f32 : ATTEINT. À k=1, diviser le flux top-2 f32 par 10 exige <= 6.4 bits/paramètre (hors échelles) ; int8 donne ~÷8, f16 ~÷4."
+ },
+ "controles": {
+  "split": {
+   "offsets_octets": {
+    "train": [
+     0,
+     2048
+    ],
+    "dev": [
+     10000,
+     10512
+    ],
+    "test": [
+     20000,
+     21024
+    ]
+   },
+   "tailles_octets": {
+    "train": 2048,
+    "dev": 512,
+    "test": 1024
+   },
+   "fuite_octets": 0,
+   "sha256": {
+    "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+    "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+    "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+   }
+  },
+  "reference_f32": {
+   "attendus_rapport_a6_2": {
+    "ppl_f32_appris_top1_attendue": 32.2952,
+    "ppl_f32_oracle_top2_attendue": 35.987,
+    "flux_f32_top1_attendu": 4658688,
+    "flux_f32_top2_attendu": 9317376,
+    "flux_f32_dense_attendu": 37269504
+   },
+   "ppl_f32_appris_top1_mesuree": 32.2952,
+   "ppl_f32_oracle_top2_mesuree": 35.987,
+   "ppl_f32_oracle_top1_mesuree": 32.3924,
+   "flux_f32_top1_mesure": 4658688,
+   "flux_f32_top2_mesure": 9317376,
+   "flux_f32_dense_mesure": 37269504,
+   "fidelite_apprise_top1_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   },
+   "f32_reference_reproduite": true,
+   "calcule_sur_taille_reduite": false
+  },
+  "determinisme": {
+   "ecart_max_reentrainement_politique_bloc0": 0.0,
+   "ecart_max_quantification_repetee": 0.0,
+   "deterministe": true,
+   "l2_choisi": 0.0001,
+   "score_dev_politique": 0.9954
+  },
+  "quantification_grossiere_int2": {
+   "perplexite_test": 57.8537,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.583,
+    "ic95_bas": 0.47146,
+    "ic95_haut": 0.68756
+   },
+   "chute_confirmee": true,
+   "critere": "PPL_int2 > PPL_ref * 1.01"
+  },
+  "poids_aleatoires": {
+   "perplexite_test": 62.6681,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.66293,
+    "ic95_bas": 0.54842,
+    "ic95_haut": 0.77195
+   },
+   "chute_confirmee": true,
+   "critere": "PPL_poids_aleatoires > PPL_ref * 1.01"
+  },
+  "refus": {
+   "schema_inconnu": {
+    "statut": "SCHEME_INCONNU"
+   },
+   "tenseur_nan": {
+    "statut": "VALEUR_NON_FINIE"
+   },
+   "tenseur_inf": {
+    "statut": "VALEUR_NON_FINIE"
+   },
+   "divisibilite_expert": {
+    "statut": "DIVISIBILITE_EXPERT"
+   },
+   "politique_nan": {
+    "statut": "REFUS_NAN"
+   },
+   "politique_dimension": {
+    "statut": "REFUS_DIMENSION"
+   }
+  },
+  "json_strict": {
+   "nan_rejete": true,
+   "inf_rejete": true,
+   "serialisation_stricte": true
+  },
+  "modele_original_intact": true,
+  "stats_quantification": {
+   "f16": {
+    "schema": "f16",
+    "n_tenseurs_experts": 30,
+    "n_echelles": 0,
+    "echelle_min": null,
+    "echelle_max": null,
+    "echelle_moyenne": null,
+    "erreur_abs_max": 0.00012118,
+    "erreur_rel_max": 0.0004594,
+    "erreur_rel_moyenne": 0.00035022
+   },
+   "int8_par_tenseur": {
+    "schema": "int8_par_tenseur",
+    "n_tenseurs_experts": 30,
+    "n_echelles": 30,
+    "echelle_min": 0.00106184,
+    "echelle_max": 0.00233144,
+    "echelle_moyenne": 0.00166719,
+    "erreur_abs_max": 0.00116572,
+    "erreur_rel_max": 0.00393703,
+    "erreur_rel_moyenne": 0.0039365
+   },
+   "int8_par_expert": {
+    "schema": "int8_par_expert",
+    "n_tenseurs_experts": 30,
+    "n_echelles": 240,
+    "echelle_min": 0.00086501,
+    "echelle_max": 0.00233144,
+    "echelle_moyenne": 0.00149963,
+    "erreur_abs_max": 0.00116571,
+    "erreur_rel_max": 0.00393701,
+    "erreur_rel_moyenne": 0.0039316
+   },
+   "int2_par_tenseur": {
+    "schema": "int2_par_tenseur",
+    "n_tenseurs_experts": 30,
+    "n_echelles": 30,
+    "echelle_min": 0.13485391,
+    "echelle_max": 0.29609329,
+    "echelle_moyenne": 0.21173296,
+    "erreur_abs_max": 0.14804633,
+    "erreur_rel_max": 0.49999983,
+    "erreur_rel_moyenne": 0.49991303
+   },
+   "poids_aleatoires": {
+    "seed": 424242,
+    "facteur": 1.0,
+    "erreur_abs_max": 0.336507,
+    "description": "poids d'experts réinitialisés aléatoirement (même moyenne/écart-type)"
+   }
+  }
+ },
+ "limites": [
+  "petit modèle local 11,8 M paramètres (6 blocs, 8 experts, top-2), pas le 30B",
+  "un seul corpus (data/corpus_en_val.txt), 1 024 jetons de test (8 séquences de 128)",
+  "aucun run 30B : les conclusions 30B restent dérivées des fiches A6.2",
+  "politique apprise entraînée sur le modèle f32, évaluée en boucle fermée sur modèle quantifié",
+  "quantification post-entraînement sans calibration ni réentraînement (PTQ naïf)",
+  "le format int8 ne modélise pas le surcoût d'accès aux échelles partagées au-delà de 4 o/échelle",
+  "un seul tirage de graine pour la politique et les contrôles",
+  "int2 est un contrôle négatif (3 niveaux emballés 2 bits), pas un format candidat"
+ ],
+ "prochaine_action": "Mesurer un format <=6,4 bits/paramètre (int6/int4 par groupe avec calibration ou réentraînement) à k=1, ou attaquer le budget par sélection d'experts plus fine (k<1 par bloc, early exit, partage de payload) pour viser ÷10 vs top-2 f32 ; sinon acter que la porte ÷10 vs top-2 n'est pas atteinte par la quantification seule.",
+ "duree_mesure_s": 15.281,
+ "fichiers": {
+  "outil": "tools/a62_flux_quant.py",
+  "tests": "tools/tests/test_a62_flux_quant.py",
+  "rapport": "reports/rapport-a6.2-flux-quant.md",
+  "json": "reports/a6.2-flux-quant.json"
+ }
+}

@@ -153,7 +153,7 @@ Chaque fiche lie ses termes en tête ; les entrées clés sont
 ## Voir aussi
 
 - [Le graphe des dépendances](dependances.md) — les arêtes dures, les plafonds, la frontière et les priorités.
-- [La roadmap unique](../roadmap.md) — les programmes A, B, N, R et l'ordre du jour.
+- [La roadmap unique](../roadmap.md) — les programmes A, B, N, R, I (et S/L/D) et l'ordre du jour.
 - [L'analyse de la lecture rapide](../../theorie/lecture-rapide.md) — les 14 techniques et les cinq couches.
 - [L'état courant](../en-cours.md) — la prochaine action.
 - [Les résultats](../../../reports/README.md) — les fiches mesurées.

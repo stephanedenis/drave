@@ -1,0 +1,857 @@
+{
+  "tache": "N4.12 — robustesse de N4.11 (capacité 34 M, stabilité 142 M à 1 200 pas)",
+  "ligne_roadmap": "N4",
+  "date_utc": "2026-12-18 16:34:58 UTC",
+  "pre_enregistrement": {
+    "horodatage_utc": "2026-12-18 16:30:44 UTC",
+    "fichier": "work/n4-robustesse/preregistrement.md",
+    "sha256_preregistrement": "fe29cb429278ea26ed1b2d840446994b4ea9e6d4a12591518267ae75420ec70b",
+    "rapport_pre_enregistrement": "work/n4-robustesse/rapport-pre-enregistrement.md",
+    "sha256_rapport_pre_enregistrement": "762030f20be44b5d1a3ea3207e56ea9d11d0cb115498ff708a96e91133ae1d8a",
+    "hashes": {
+      "corpus": "c92226303cb74df5968faae277f58ebcee489cc56160e90396f00ef3dca67aac",
+      "e80": "854e7b4bfcb7205c9a77d9b8b668319124c3bc5ea3d9f98df6d9427c12a126cb",
+      "sft_natif": "7ca167dd90fc3f93d6f185c248b0b07a7ca662ab08d8ce673f4837becc647473",
+      "eval_split": "44fd3c69ea12ccde2fb85cf8e87a1f62300d9385fbe5fcd0845266952fc7356e"
+    },
+    "sha256_corpus": "c92226303cb74df5968faae277f58ebcee489cc56160e90396f00ef3dca67aac",
+    "sha256_e80": "854e7b4bfcb7205c9a77d9b8b668319124c3bc5ea3d9f98df6d9427c12a126cb",
+    "sha256_sft_natif": "7ca167dd90fc3f93d6f185c248b0b07a7ca662ab08d8ce673f4837becc647473",
+    "sha256_eval_split": "44fd3c69ea12ccde2fb85cf8e87a1f62300d9385fbe5fcd0845266952fc7356e",
+    "statistiques": {
+      "n_train": 784,
+      "n_e80": 80,
+      "train_par_regle": {
+        "repete": 98,
+        "maj": 98,
+        "min": 98,
+        "deux": 98,
+        "parentheses": 98,
+        "guillemets": 98,
+        "crochets": 98,
+        "trois_fois": 98
+      },
+      "e80_par_regle": {
+        "repete": 10,
+        "maj": 10,
+        "min": 10,
+        "deux": 10,
+        "parentheses": 10,
+        "guillemets": 10,
+        "crochets": 10,
+        "trois_fois": 10
+      },
+      "mots_tenus": [
+        "désert",
+        "forêt",
+        "neige",
+        "nuage",
+        "orage",
+        "plage",
+        "pont",
+        "tour",
+        "vent",
+        "île"
+      ],
+      "fuite": {
+        "mots_tenus": [
+          "désert",
+          "forêt",
+          "neige",
+          "nuage",
+          "orage",
+          "plage",
+          "pont",
+          "tour",
+          "vent",
+          "île"
+        ],
+        "occurrences_train": 0,
+        "occurrences_par_mot": {},
+        "fuite": false
+      }
+    }
+  },
+  "dispositif": {
+    "corpus_train": "work/n4-couverture/corpus_train_couverture.jsonl",
+    "n_train": 784,
+    "train_par_regle": {
+      "repete": 98,
+      "maj": 98,
+      "min": 98,
+      "deux": 98,
+      "parentheses": 98,
+      "guillemets": 98,
+      "crochets": 98,
+      "trois_fois": 98
+    },
+    "eval_jeu": "work/n4-couverture/eval_tenus_canonique.jsonl",
+    "n_e80": 80,
+    "e80_par_regle": {
+      "repete": 10,
+      "maj": 10,
+      "min": 10,
+      "deux": 10,
+      "parentheses": 10,
+      "guillemets": 10,
+      "crochets": 10,
+      "trois_fois": 10
+    },
+    "mots_tenus": [
+      "désert",
+      "forêt",
+      "neige",
+      "nuage",
+      "orage",
+      "plage",
+      "pont",
+      "tour",
+      "vent",
+      "île"
+    ],
+    "seuil_porte_pct": 80.0,
+    "seuil_porte_n": 64,
+    "protocole_eval": "greedy 32 octets, arrêt sur \\n, exact et préfixe globaux et par règle",
+    "gpu": "GPU 1 uniquement (CUDA_VISIBLE_DEVICES=1, ~/gpu-env/bin/python)"
+  },
+  "bras": {
+    "A": {
+      "nom": "capacite_34m_800pas",
+      "titre": "Bras A — capacité 34 M, 800 pas",
+      "question": "capacité réduite (34 M) à budget de pas égal (800)",
+      "init": "work/n2ac/mix1024-60k.pt",
+      "corpus": "work/n4-couverture/corpus_train_couverture.jsonl",
+      "eval_jeu": "work/n4-couverture/eval_tenus_canonique.jsonl",
+      "pas": 800,
+      "lot": 4,
+      "lr": 0.0001,
+      "terminateur": true,
+      "graine_torch": 1,
+      "graine_melange": 0,
+      "checkpoint": "work/n4-robustesse/bras-a-34m-800.pt",
+      "eval": {
+        "n": 80,
+        "exact_n": 66,
+        "exact": "66/80",
+        "exact_pct": 82.5,
+        "prefixe_n": 66,
+        "prefixe": "66/80",
+        "prefixe_pct": 82.5,
+        "par_regle": {
+          "repete": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          },
+          "maj": {
+            "n": 10,
+            "exact_n": 7,
+            "exact": "7/10",
+            "exact_pct": 70.0,
+            "prefixe_n": 7,
+            "prefixe": "7/10",
+            "prefixe_pct": 70.0
+          },
+          "min": {
+            "n": 10,
+            "exact_n": 8,
+            "exact": "8/10",
+            "exact_pct": 80.0,
+            "prefixe_n": 8,
+            "prefixe": "8/10",
+            "prefixe_pct": 80.0
+          },
+          "deux": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          },
+          "parentheses": {
+            "n": 10,
+            "exact_n": 7,
+            "exact": "7/10",
+            "exact_pct": 70.0,
+            "prefixe_n": 7,
+            "prefixe": "7/10",
+            "prefixe_pct": 70.0
+          },
+          "guillemets": {
+            "n": 10,
+            "exact_n": 8,
+            "exact": "8/10",
+            "exact_pct": 80.0,
+            "prefixe_n": 8,
+            "prefixe": "8/10",
+            "prefixe_pct": 80.0
+          },
+          "crochets": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          },
+          "trois_fois": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          }
+        },
+        "parametres": 34301224
+      },
+      "porte": true,
+      "verdict": {
+        "porte": true,
+        "exact_n": 66,
+        "n": 80,
+        "exact_pct": 82.5,
+        "negatif_nomme": null
+      }
+    },
+    "B": {
+      "nom": "stabilite_142m_1200pas",
+      "titre": "Bras B — stabilité 142 M (q28), 1 200 pas",
+      "question": "entraînement prolongé (1 200 pas au lieu de 800) sur q28 142 M",
+      "init": "work/nuit-26-11/q28.pt",
+      "corpus": "work/n4-couverture/corpus_train_couverture.jsonl",
+      "eval_jeu": "work/n4-couverture/eval_tenus_canonique.jsonl",
+      "pas": 1200,
+      "lot": 4,
+      "lr": 0.0001,
+      "terminateur": true,
+      "graine_torch": 1,
+      "graine_melange": 0,
+      "checkpoint": "work/n4-robustesse/bras-b-142m-1200.pt",
+      "eval": {
+        "n": 80,
+        "exact_n": 70,
+        "exact": "70/80",
+        "exact_pct": 87.5,
+        "prefixe_n": 70,
+        "prefixe": "70/80",
+        "prefixe_pct": 87.5,
+        "par_regle": {
+          "repete": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          },
+          "maj": {
+            "n": 10,
+            "exact_n": 7,
+            "exact": "7/10",
+            "exact_pct": 70.0,
+            "prefixe_n": 7,
+            "prefixe": "7/10",
+            "prefixe_pct": 70.0
+          },
+          "min": {
+            "n": 10,
+            "exact_n": 8,
+            "exact": "8/10",
+            "exact_pct": 80.0,
+            "prefixe_n": 8,
+            "prefixe": "8/10",
+            "prefixe_pct": 80.0
+          },
+          "deux": {
+            "n": 10,
+            "exact_n": 10,
+            "exact": "10/10",
+            "exact_pct": 100.0,
+            "prefixe_n": 10,
+            "prefixe": "10/10",
+            "prefixe_pct": 100.0
+          },
+          "parentheses": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          },
+          "guillemets": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          },
+          "crochets": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          },
+          "trois_fois": {
+            "n": 10,
+            "exact_n": 9,
+            "exact": "9/10",
+            "exact_pct": 90.0,
+            "prefixe_n": 9,
+            "prefixe": "9/10",
+            "prefixe_pct": 90.0
+          }
+        },
+        "parametres": 141935400
+      },
+      "porte": true,
+      "verdict": {
+        "porte": true,
+        "exact_n": 70,
+        "n": 80,
+        "exact_pct": 87.5,
+        "negatif_nomme": null
+      }
+    }
+  },
+  "controles": {
+    "base_q28_non_entrainee": {
+      "nom": "base_q28_non_entrainee",
+      "titre": "Base q28 142 M non entraînée",
+      "modele": "work/nuit-26-11/q28.pt",
+      "eval_jeu": "work/n4-couverture/eval_tenus_canonique.jsonl",
+      "eval": {
+        "n": 80,
+        "exact_n": 0,
+        "exact": "0/80",
+        "exact_pct": 0.0,
+        "prefixe_n": 0,
+        "prefixe": "0/80",
+        "prefixe_pct": 0.0,
+        "par_regle": {
+          "repete": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "maj": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "min": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "deux": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "parentheses": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "guillemets": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "crochets": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "trois_fois": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          }
+        },
+        "parametres": 141935400
+      }
+    },
+    "base_34m_init": {
+      "nom": "base_34m_init",
+      "titre": "Base 34 M `mix1024-60k.pt` non entraînée",
+      "modele": "work/n2ac/mix1024-60k.pt",
+      "eval_jeu": "work/n4-couverture/eval_tenus_canonique.jsonl",
+      "eval": {
+        "n": 80,
+        "exact_n": 0,
+        "exact": "0/80",
+        "exact_pct": 0.0,
+        "prefixe_n": 0,
+        "prefixe": "0/80",
+        "prefixe_pct": 0.0,
+        "par_regle": {
+          "repete": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "maj": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "min": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "deux": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "parentheses": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "guillemets": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "crochets": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          },
+          "trois_fois": {
+            "n": 10,
+            "exact_n": 0,
+            "exact": "0/10",
+            "exact_pct": 0.0,
+            "prefixe_n": 0,
+            "prefixe": "0/10",
+            "prefixe_pct": 0.0
+          }
+        },
+        "parametres": 34301224
+      }
+    },
+    "fuite": {
+      "mots_tenus": [
+        "désert",
+        "forêt",
+        "neige",
+        "nuage",
+        "orage",
+        "plage",
+        "pont",
+        "tour",
+        "vent",
+        "île"
+      ],
+      "occurrences_train": 0,
+      "occurrences_par_mot": {},
+      "fuite": false
+    }
+  },
+  "reference_n4_11": {
+    "n": 80,
+    "exact_n": 73,
+    "exact": "73/80",
+    "exact_pct": 91.25,
+    "prefixe_n": 73,
+    "prefixe": "73/80",
+    "prefixe_pct": 91.25,
+    "par_regle": {
+      "repete": {
+        "n": 10,
+        "exact_n": 9,
+        "exact": "9/10",
+        "exact_pct": 90.0,
+        "prefixe_n": 9,
+        "prefixe": "9/10",
+        "prefixe_pct": 90.0
+      },
+      "maj": {
+        "n": 10,
+        "exact_n": 7,
+        "exact": "7/10",
+        "exact_pct": 70.0,
+        "prefixe_n": 7,
+        "prefixe": "7/10",
+        "prefixe_pct": 70.0
+      },
+      "min": {
+        "n": 10,
+        "exact_n": 8,
+        "exact": "8/10",
+        "exact_pct": 80.0,
+        "prefixe_n": 8,
+        "prefixe": "8/10",
+        "prefixe_pct": 80.0
+      },
+      "deux": {
+        "n": 10,
+        "exact_n": 10,
+        "exact": "10/10",
+        "exact_pct": 100.0,
+        "prefixe_n": 10,
+        "prefixe": "10/10",
+        "prefixe_pct": 100.0
+      },
+      "parentheses": {
+        "n": 10,
+        "exact_n": 10,
+        "exact": "10/10",
+        "exact_pct": 100.0,
+        "prefixe_n": 10,
+        "prefixe": "10/10",
+        "prefixe_pct": 100.0
+      },
+      "guillemets": {
+        "n": 10,
+        "exact_n": 10,
+        "exact": "10/10",
+        "exact_pct": 100.0,
+        "prefixe_n": 10,
+        "prefixe": "10/10",
+        "prefixe_pct": 100.0
+      },
+      "crochets": {
+        "n": 10,
+        "exact_n": 9,
+        "exact": "9/10",
+        "exact_pct": 90.0,
+        "prefixe_n": 9,
+        "prefixe": "9/10",
+        "prefixe_pct": 90.0
+      },
+      "trois_fois": {
+        "n": 10,
+        "exact_n": 10,
+        "exact": "10/10",
+        "exact_pct": 100.0,
+        "prefixe_n": 10,
+        "prefixe": "10/10",
+        "prefixe_pct": 100.0
+      }
+    },
+    "source": "work/n4-couverture/eval_q28-couverture.json (jeux tenus_<regle>)"
+  },
+  "verdict": {
+    "porte_seuil_exact_pct": 80.0,
+    "bras_a_porte": true,
+    "bras_b_porte": true,
+    "negatifs_nommes": [],
+    "honnete": "Les deux bras tiennent la porte pré-enregistrée (≥ 80 % exact sur E80) : capacité 34 M (800 pas) et 1 200 pas sur q28 142 M ne font pas retomber le score sous 80 % sur ce dispositif."
+  },
+  "manifeste": {
+    "tache": "N4.12 — robustesse de N4.11 (capacité 34 M, stabilité 142 M à 1 200 pas)",
+    "ligne_roadmap": "N4",
+    "pre_enregistrement": {
+      "horodatage_utc": "2026-12-18 16:30:44 UTC",
+      "fichier": "work/n4-robustesse/preregistrement.md",
+      "sha256_preregistrement": "fe29cb429278ea26ed1b2d840446994b4ea9e6d4a12591518267ae75420ec70b",
+      "rapport_pre_enregistrement": "work/n4-robustesse/rapport-pre-enregistrement.md",
+      "sha256_rapport_pre_enregistrement": "762030f20be44b5d1a3ea3207e56ea9d11d0cb115498ff708a96e91133ae1d8a",
+      "hashes": {
+        "corpus": "c92226303cb74df5968faae277f58ebcee489cc56160e90396f00ef3dca67aac",
+        "e80": "854e7b4bfcb7205c9a77d9b8b668319124c3bc5ea3d9f98df6d9427c12a126cb",
+        "sft_natif": "7ca167dd90fc3f93d6f185c248b0b07a7ca662ab08d8ce673f4837becc647473",
+        "eval_split": "44fd3c69ea12ccde2fb85cf8e87a1f62300d9385fbe5fcd0845266952fc7356e"
+      },
+      "sha256_corpus": "c92226303cb74df5968faae277f58ebcee489cc56160e90396f00ef3dca67aac",
+      "sha256_e80": "854e7b4bfcb7205c9a77d9b8b668319124c3bc5ea3d9f98df6d9427c12a126cb",
+      "sha256_sft_natif": "7ca167dd90fc3f93d6f185c248b0b07a7ca662ab08d8ce673f4837becc647473",
+      "sha256_eval_split": "44fd3c69ea12ccde2fb85cf8e87a1f62300d9385fbe5fcd0845266952fc7356e",
+      "statistiques": {
+        "n_train": 784,
+        "n_e80": 80,
+        "train_par_regle": {
+          "repete": 98,
+          "maj": 98,
+          "min": 98,
+          "deux": 98,
+          "parentheses": 98,
+          "guillemets": 98,
+          "crochets": 98,
+          "trois_fois": 98
+        },
+        "e80_par_regle": {
+          "repete": 10,
+          "maj": 10,
+          "min": 10,
+          "deux": 10,
+          "parentheses": 10,
+          "guillemets": 10,
+          "crochets": 10,
+          "trois_fois": 10
+        },
+        "mots_tenus": [
+          "désert",
+          "forêt",
+          "neige",
+          "nuage",
+          "orage",
+          "plage",
+          "pont",
+          "tour",
+          "vent",
+          "île"
+        ],
+        "fuite": {
+          "mots_tenus": [
+            "désert",
+            "forêt",
+            "neige",
+            "nuage",
+            "orage",
+            "plage",
+            "pont",
+            "tour",
+            "vent",
+            "île"
+          ],
+          "occurrences_train": 0,
+          "occurrences_par_mot": {},
+          "fuite": false
+        }
+      }
+    },
+    "bras": {
+      "A": {
+        "nom": "capacite_34m_800pas",
+        "titre": "Bras A — capacité 34 M, 800 pas",
+        "init": "work/n2ac/mix1024-60k.pt",
+        "corpus": "work/n4-couverture/corpus_train_couverture.jsonl",
+        "eval_jeu": "work/n4-couverture/eval_tenus_canonique.jsonl",
+        "pas": 800,
+        "lot": 4,
+        "lr": 0.0001,
+        "terminateur": true,
+        "graine_torch": 1,
+        "graine_melange": 0,
+        "checkpoint": "work/n4-robustesse/bras-a-34m-800.pt",
+        "commande_entrainement": [
+          "/home/stephane/gpu-env/bin/python",
+          "tools/sft_natif.py",
+          "--init",
+          "work/n2ac/mix1024-60k.pt",
+          "--data",
+          "work/n4-couverture/corpus_train_couverture.jsonl",
+          "--pas",
+          "800",
+          "--lot",
+          "4",
+          "--lr",
+          "0.0001",
+          "--device",
+          "cuda",
+          "--terminateur",
+          "--sortie",
+          "work/n4-robustesse/bras-a-34m-800.pt"
+        ],
+        "debut_entrainement_utc": "2026-12-18 16:30:51 UTC",
+        "statut": "termine",
+        "fin_entrainement_utc": "2026-12-18 16:31:31 UTC",
+        "code_entrainement": 0,
+        "log_entrainement": "work/n4-robustesse/bras-a-34m-800-train.log",
+        "taille_checkpoint_octets": 137248740,
+        "eval_json": "work/n4-robustesse/eval-bras-a-34m-800.json",
+        "log_eval": "work/n4-robustesse/bras-a-34m-800-eval.log",
+        "commande_eval": [
+          "/home/stephane/gpu-env/bin/python",
+          "work/n4-sft-142m/eval_split.py",
+          "--modele",
+          "work/n4-robustesse/bras-a-34m-800.pt",
+          "--device",
+          "cuda",
+          "--jeu",
+          "E80=work/n4-couverture/eval_tenus_canonique.jsonl",
+          "--sortie",
+          "work/n4-robustesse/eval-bras-a-34m-800.json"
+        ],
+        "debut_eval_utc": "2026-12-18 16:31:31 UTC",
+        "fin_eval_utc": "2026-12-18 16:31:41 UTC"
+      },
+      "B": {
+        "nom": "stabilite_142m_1200pas",
+        "titre": "Bras B — stabilité 142 M (q28), 1 200 pas",
+        "init": "work/nuit-26-11/q28.pt",
+        "corpus": "work/n4-couverture/corpus_train_couverture.jsonl",
+        "eval_jeu": "work/n4-couverture/eval_tenus_canonique.jsonl",
+        "pas": 1200,
+        "lot": 4,
+        "lr": 0.0001,
+        "terminateur": true,
+        "graine_torch": 1,
+        "graine_melange": 0,
+        "checkpoint": "work/n4-robustesse/bras-b-142m-1200.pt",
+        "commande_entrainement": [
+          "/home/stephane/gpu-env/bin/python",
+          "tools/sft_natif.py",
+          "--init",
+          "work/nuit-26-11/q28.pt",
+          "--data",
+          "work/n4-couverture/corpus_train_couverture.jsonl",
+          "--pas",
+          "1200",
+          "--lot",
+          "4",
+          "--lr",
+          "0.0001",
+          "--device",
+          "cuda",
+          "--terminateur",
+          "--sortie",
+          "work/n4-robustesse/bras-b-142m-1200.pt"
+        ],
+        "debut_entrainement_utc": "2026-12-18 16:31:44 UTC",
+        "statut": "termine",
+        "fin_entrainement_utc": "2026-12-18 16:33:12 UTC",
+        "code_entrainement": 0,
+        "log_entrainement": "work/n4-robustesse/bras-b-142m-1200-train.log",
+        "taille_checkpoint_octets": 567785774,
+        "eval_json": "work/n4-robustesse/eval-bras-b-142m-1200.json",
+        "log_eval": "work/n4-robustesse/bras-b-142m-1200-eval.log",
+        "commande_eval": [
+          "/home/stephane/gpu-env/bin/python",
+          "work/n4-sft-142m/eval_split.py",
+          "--modele",
+          "work/n4-robustesse/bras-b-142m-1200.pt",
+          "--device",
+          "cuda",
+          "--jeu",
+          "E80=work/n4-couverture/eval_tenus_canonique.jsonl",
+          "--sortie",
+          "work/n4-robustesse/eval-bras-b-142m-1200.json"
+        ],
+        "debut_eval_utc": "2026-12-18 16:33:12 UTC",
+        "fin_eval_utc": "2026-12-18 16:33:23 UTC"
+      }
+    },
+    "bases": {
+      "base_q28_non_entrainee": {
+        "nom": "base_q28_non_entrainee",
+        "titre": "Base q28 142 M non entraînée",
+        "modele": "work/nuit-26-11/q28.pt",
+        "eval_json": "work/n4-robustesse/eval-base-q28.json",
+        "log": "work/n4-robustesse/eval-base-q28.log",
+        "commande": [
+          "/home/stephane/gpu-env/bin/python",
+          "work/n4-sft-142m/eval_split.py",
+          "--modele",
+          "work/nuit-26-11/q28.pt",
+          "--device",
+          "cuda",
+          "--jeu",
+          "E80=work/n4-couverture/eval_tenus_canonique.jsonl",
+          "--sortie",
+          "work/n4-robustesse/eval-base-q28.json"
+        ],
+        "debut_eval_utc": "2026-12-18 16:33:26 UTC",
+        "fin_eval_utc": "2026-12-18 16:33:51 UTC",
+        "code": 0,
+        "statut": "termine"
+      },
+      "base_34m_init": {
+        "nom": "base_34m_init",
+        "titre": "Base 34 M `mix1024-60k.pt` non entraînée",
+        "modele": "work/n2ac/mix1024-60k.pt",
+        "eval_json": "work/n4-robustesse/eval-base-34m.json",
+        "log": "work/n4-robustesse/eval-base-34m.log",
+        "commande": [
+          "/home/stephane/gpu-env/bin/python",
+          "work/n4-sft-142m/eval_split.py",
+          "--modele",
+          "work/n2ac/mix1024-60k.pt",
+          "--device",
+          "cuda",
+          "--jeu",
+          "E80=work/n4-couverture/eval_tenus_canonique.jsonl",
+          "--sortie",
+          "work/n4-robustesse/eval-base-34m.json"
+        ],
+        "debut_eval_utc": "2026-12-18 16:33:51 UTC",
+        "fin_eval_utc": "2026-12-18 16:34:14 UTC",
+        "code": 0,
+        "statut": "termine"
+      }
+    }
+  }
+}

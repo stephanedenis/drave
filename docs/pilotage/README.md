@@ -26,7 +26,7 @@
 l'état du jour.
 
 **Documents datés — ne pas charger par défaut** : [`manques.md`](manques.md) (18/12),
-[`utilisation.md`](utilisation.md) (27/10), [`chantiers.md`](chantiers.md) (02/11),
+[`utilisation.md`](utilisation.md) (29/11), [`chantiers.md`](chantiers.md) (02/11),
 [`plan-travail.md`](plan-travail.md) (02/11).
 
 **Hors liste** : [`references-non-regression.md`](references-non-regression.md) — court, et **à lire dès

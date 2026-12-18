@@ -224,4 +224,4 @@ entraînement ni GPU, et ils disent si le reste vaut la dépense.
 - **Le corps à deux identités** : [`reports/rapport-rsn-atomes.md`](../../reports/rapport-rsn-atomes.md).
 - **La sonde des atomes** : [`reports/rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md).
 - **La généalogie** : [`genealogie-des-langues.md`](genealogie-des-langues.md).
-- **Le plan et l'état** : [`roadmap.md`](../pilotage/roadmap.md) § N6 · [`en-cours.md`](../pilotage/en-cours.md).
+- **Le plan et l'état** : [`roadmap-n-natif.md`](../pilotage/roadmap-n-natif.md) · [`en-cours.md`](../pilotage/en-cours.md).

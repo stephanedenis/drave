@@ -1,0 +1,1130 @@
+{
+ "schema": "drave.a6.2-flux-int6",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne": "A6.2",
+ "titre": "A6.2 — quantification par groupes int6/int4 des tenseurs d'experts : porte ÷10 vs top-2 f32 ATTEINTE",
+ "dispositif": {
+  "modele": {
+   "chemin": "work/n2h/base-propre.drvm",
+   "octets_fichier": 47278428,
+   "sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+   "n_blocks": 6,
+   "n_experts": 8,
+   "top_k_oracle": 2,
+   "d_model": 224,
+   "expert_hidden": 288,
+   "n_heads": 4,
+   "kwta": 0.25,
+   "fenetre": 256,
+   "parametres_experts_par_expert_et_par_bloc": [
+    194112,
+    194112,
+    194112,
+    194112,
+    194112,
+    194112
+   ],
+   "parametres_par_expert_total": 1164672,
+   "tenseurs_experts_quantifies": [
+    "ffn.gate.weight",
+    "ffn.gate.bias",
+    "ffn.up.weight",
+    "ffn.up.bias",
+    "ffn.down.weight"
+   ],
+   "tenseurs_partages_non_quantifies": [
+    "router.weight",
+    "router.bias",
+    "down.bias"
+   ]
+  },
+  "corpus": {
+   "chemin": "data/corpus_en_val.txt",
+   "octets_fichier": 2032162,
+   "seq": 128,
+   "n_train_jetons": 2048,
+   "n_dev_jetons": 512,
+   "n_test_jetons": 1024,
+   "offsets_octets": {
+    "train": [
+     0,
+     2048
+    ],
+    "dev": [
+     10000,
+     10512
+    ],
+    "test": [
+     20000,
+     21024
+    ]
+   },
+   "tailles_octets": {
+    "train": 2048,
+    "dev": 512,
+    "test": 1024
+   },
+   "fuite_octets": 0,
+   "sha256": {
+    "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+    "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+    "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+   }
+  },
+  "politique": {
+   "type_features": "etat",
+   "features": "état d'entrée routeur (d_model) + position normalisée",
+   "selection": "top-1 appris (k=1)",
+   "l2_candidats": [
+    0.0001,
+    0.01
+   ],
+   "l2_choisi": 0.0001,
+   "score_dev": 0.9954,
+   "epochs": 250,
+   "lr": 0.05,
+   "seed": 20261218,
+   "norme_max_train": 16.863073,
+   "octets_train_distincts": 72
+  },
+  "flux_f32": {
+   "formule": "k * somme_blocs(octets_propres_expert)",
+   "octets_experts_par_bloc": [
+    776448,
+    776448,
+    776448,
+    776448,
+    776448,
+    776448
+   ],
+   "octets_partages_par_jeton": 48576,
+   "flux_top1_par_jeton": 4658688,
+   "flux_top2_par_jeton": 9317376,
+   "flux_dense_par_jeton": 37269504,
+   "note": "routeur, down.bias et activations hors flux experts routés"
+  },
+  "formats_groupes": {
+   "int6_g16": {
+    "bits_par_parametre": 6,
+    "G": 16,
+    "echelle": "f32 par groupe de G poids",
+    "octets_echelle": 4,
+    "description": "int6 par groupes de 16 poids, échelle f32 par groupe",
+    "flux_k1_par_jeton": 1164672
+   },
+   "int6_g32": {
+    "bits_par_parametre": 6,
+    "G": 32,
+    "echelle": "f32 par groupe de G poids",
+    "octets_echelle": 4,
+    "description": "int6 par groupes de 32 poids, échelle f32 par groupe",
+    "flux_k1_par_jeton": 1019088
+   },
+   "int6_g64": {
+    "bits_par_parametre": 6,
+    "G": 64,
+    "echelle": "f32 par groupe de G poids",
+    "octets_echelle": 4,
+    "description": "int6 par groupes de 64 poids, échelle f32 par groupe",
+    "flux_k1_par_jeton": 946320
+   },
+   "int4_g32": {
+    "bits_par_parametre": 4,
+    "G": 32,
+    "echelle": "f32 par groupe de G poids",
+    "octets_echelle": 4,
+    "description": "int4 par groupes de 32 poids, échelle f32 par groupe",
+    "flux_k1_par_jeton": 727920
+   },
+   "int2_g32": {
+    "bits_par_parametre": 2,
+    "G": 32,
+    "echelle": "f32 par groupe de G poids",
+    "octets_echelle": 4,
+    "description": "contrôle négatif : int2 groupé G=32, 3 niveaux -1/0/+1",
+    "flux_k1_par_jeton": 436752
+   }
+  },
+  "convention_echelles": "groupes contigus de G poids dans chaque tranche d'expert de chaque tenseur (le dernier groupe peut être partiel) ; échelle f32 = max(|groupe|)/qmax ; coût = données compactées + 4 o par groupe, par expert et par bloc, ×k=1",
+  "appareil": {
+   "device": "cpu",
+   "torch": "2.11.0+cu130",
+   "numpy": "2.4.4",
+   "nb_threads_torch": 1,
+   "n_boot": 1000
+  }
+ },
+ "resultats": {
+  "controle_f32_appris_top1": {
+   "description": "référence : f32, politique apprise top-1",
+   "schema_quantification": "f32",
+   "bits_par_parametre": 32,
+   "G": null,
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "G": null,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_experts_par_jeton": 4658688,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0
+   },
+   "octets_experts_par_jeton": 4658688,
+   "reduction_flux_vs_top2_f32": 2.0,
+   "reduction_flux_vs_dense_f32": 8.0,
+   "perplexite_test": 32.2952,
+   "nll_moyen_test": 3.47492,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.0,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.0,
+    "ic95_bas": 0.0,
+    "ic95_haut": 0.0
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.10824,
+    "ic95_bas": -0.1798,
+    "ic95_haut": -0.03088
+   },
+   "qualite_egale_vs_reference": true,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": true,
+   "porte_flux_div10_vs_top2_f32": false,
+   "porte_flux_div10_vs_dense_f32": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "controle_f32_oracle_top2": {
+   "description": "référence : routeur existant top-2 f32 (oracle)",
+   "schema_quantification": "f32",
+   "bits_par_parametre": 32,
+   "G": null,
+   "mode_politique": "oracle",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "flux": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "G": null,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 2,
+    "experts_par_jeton_total": 12,
+    "octets_experts_par_jeton": 9317376,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 1.0,
+    "reduction_flux_vs_dense_f32": 4.0
+   },
+   "octets_experts_par_jeton": 9317376,
+   "reduction_flux_vs_top2_f32": 1.0,
+   "reduction_flux_vs_dense_f32": 4.0,
+   "perplexite_test": 35.987,
+   "nll_moyen_test": 3.58316,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.114314,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.10824,
+    "ic95_bas": 0.04029,
+    "ic95_haut": 0.18416
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": 0.0,
+    "ic95_bas": 0.0,
+    "ic95_haut": 0.0
+   },
+   "qualite_egale_vs_reference": false,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": false,
+   "porte_flux_div10_vs_top2_f32": false,
+   "porte_flux_div10_vs_dense_f32": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": false,
+   "fidelite_apprise_test": null
+  },
+  "int6_g16_appris_top1": {
+   "description": "int6 par groupes de 16 poids, échelle f32 par groupe, politique apprise top-1",
+   "schema_quantification": "int6_g16",
+   "bits_par_parametre": 6,
+   "G": 16,
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int6_g16",
+    "bits_par_parametre": 6,
+    "G": 16,
+    "echelle": "par_groupe",
+    "octets_echelle": 4,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "convention_echelles": "par tenseur d'expert et par tranche d'expert, groupes de G poids contigus",
+    "parametres_experts_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "n_echelles_par_expert_par_bloc": [
+     12132,
+     12132,
+     12132,
+     12132,
+     12132,
+     12132
+    ],
+    "octets_donnees_par_expert_par_bloc": [
+     145584,
+     145584,
+     145584,
+     145584,
+     145584,
+     145584
+    ],
+    "octets_echelles_par_expert_par_bloc": [
+     48528,
+     48528,
+     48528,
+     48528,
+     48528,
+     48528
+    ],
+    "octets_donnees_par_jeton": 873504,
+    "octets_echelles_par_jeton": 291168,
+    "octets_experts_par_jeton": 1164672,
+    "bits_effectifs_par_parametre": 8.0,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 8.0,
+    "reduction_flux_vs_dense_f32": 32.0,
+    "reduction_flux_vs_top1_f32": 4.0,
+    "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))",
+    "formule_agregee": {
+     "description": "variante littérale : les 5 tenseurs d'un expert par bloc sont agrégés en un pool",
+     "donnees_par_expert_par_bloc": [
+      145584,
+      145584,
+      145584,
+      145584,
+      145584,
+      145584
+     ],
+     "echelles_par_expert_par_bloc": [
+      48528,
+      48528,
+      48528,
+      48528,
+      48528,
+      48528
+     ],
+     "octets_experts_par_jeton": 1164672,
+     "reduction_flux_vs_top2_f32": 8.0
+    }
+   },
+   "octets_experts_par_jeton": 1164672,
+   "reduction_flux_vs_top2_f32": 8.0,
+   "reduction_flux_vs_dense_f32": 32.0,
+   "perplexite_test": 32.2614,
+   "nll_moyen_test": 3.47387,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": -0.001047,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": -0.00105,
+    "ic95_bas": -0.01338,
+    "ic95_haut": 0.00941
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.10929,
+    "ic95_bas": -0.17846,
+    "ic95_haut": -0.04333
+   },
+   "qualite_egale_vs_reference": true,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": true,
+   "porte_flux_div10_vs_top2_f32": false,
+   "porte_flux_div10_vs_dense_f32": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": true,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "int6_g32_appris_top1": {
+   "description": "int6 par groupes de 32 poids, échelle f32 par groupe, politique apprise top-1",
+   "schema_quantification": "int6_g32",
+   "bits_par_parametre": 6,
+   "G": 32,
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int6_g32",
+    "bits_par_parametre": 6,
+    "G": 32,
+    "echelle": "par_groupe",
+    "octets_echelle": 4,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "convention_echelles": "par tenseur d'expert et par tranche d'expert, groupes de G poids contigus",
+    "parametres_experts_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "n_echelles_par_expert_par_bloc": [
+     6066,
+     6066,
+     6066,
+     6066,
+     6066,
+     6066
+    ],
+    "octets_donnees_par_expert_par_bloc": [
+     145584,
+     145584,
+     145584,
+     145584,
+     145584,
+     145584
+    ],
+    "octets_echelles_par_expert_par_bloc": [
+     24264,
+     24264,
+     24264,
+     24264,
+     24264,
+     24264
+    ],
+    "octets_donnees_par_jeton": 873504,
+    "octets_echelles_par_jeton": 145584,
+    "octets_experts_par_jeton": 1019088,
+    "bits_effectifs_par_parametre": 7.0,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 9.1429,
+    "reduction_flux_vs_dense_f32": 36.5714,
+    "reduction_flux_vs_top1_f32": 4.5714,
+    "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))",
+    "formule_agregee": {
+     "description": "variante littérale : les 5 tenseurs d'un expert par bloc sont agrégés en un pool",
+     "donnees_par_expert_par_bloc": [
+      145584,
+      145584,
+      145584,
+      145584,
+      145584,
+      145584
+     ],
+     "echelles_par_expert_par_bloc": [
+      24264,
+      24264,
+      24264,
+      24264,
+      24264,
+      24264
+     ],
+     "octets_experts_par_jeton": 1019088,
+     "reduction_flux_vs_top2_f32": 9.1429
+    }
+   },
+   "octets_experts_par_jeton": 1019088,
+   "reduction_flux_vs_top2_f32": 9.1429,
+   "reduction_flux_vs_dense_f32": 36.5714,
+   "perplexite_test": 32.1865,
+   "nll_moyen_test": 3.47155,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": -0.003366,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": -0.00337,
+    "ic95_bas": -0.01429,
+    "ic95_haut": 0.00738
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.11161,
+    "ic95_bas": -0.17812,
+    "ic95_haut": -0.0403
+   },
+   "qualite_egale_vs_reference": true,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": true,
+   "porte_flux_div10_vs_top2_f32": false,
+   "porte_flux_div10_vs_dense_f32": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": true,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "int6_g64_appris_top1": {
+   "description": "int6 par groupes de 64 poids, échelle f32 par groupe, politique apprise top-1",
+   "schema_quantification": "int6_g64",
+   "bits_par_parametre": 6,
+   "G": 64,
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int6_g64",
+    "bits_par_parametre": 6,
+    "G": 64,
+    "echelle": "par_groupe",
+    "octets_echelle": 4,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "convention_echelles": "par tenseur d'expert et par tranche d'expert, groupes de G poids contigus",
+    "parametres_experts_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "n_echelles_par_expert_par_bloc": [
+     3034,
+     3034,
+     3034,
+     3034,
+     3034,
+     3034
+    ],
+    "octets_donnees_par_expert_par_bloc": [
+     145584,
+     145584,
+     145584,
+     145584,
+     145584,
+     145584
+    ],
+    "octets_echelles_par_expert_par_bloc": [
+     12136,
+     12136,
+     12136,
+     12136,
+     12136,
+     12136
+    ],
+    "octets_donnees_par_jeton": 873504,
+    "octets_echelles_par_jeton": 72816,
+    "octets_experts_par_jeton": 946320,
+    "bits_effectifs_par_parametre": 6.5002,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 9.8459,
+    "reduction_flux_vs_dense_f32": 39.3836,
+    "reduction_flux_vs_top1_f32": 4.923,
+    "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))",
+    "formule_agregee": {
+     "description": "variante littérale : les 5 tenseurs d'un expert par bloc sont agrégés en un pool",
+     "donnees_par_expert_par_bloc": [
+      145584,
+      145584,
+      145584,
+      145584,
+      145584,
+      145584
+     ],
+     "echelles_par_expert_par_bloc": [
+      12132,
+      12132,
+      12132,
+      12132,
+      12132,
+      12132
+     ],
+     "octets_experts_par_jeton": 946296,
+     "reduction_flux_vs_top2_f32": 9.8462
+    }
+   },
+   "octets_experts_par_jeton": 946320,
+   "reduction_flux_vs_top2_f32": 9.8459,
+   "reduction_flux_vs_dense_f32": 39.3836,
+   "perplexite_test": 32.4714,
+   "nll_moyen_test": 3.48036,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.005456,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.00544,
+    "ic95_bas": -0.00521,
+    "ic95_haut": 0.01621
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.1028,
+    "ic95_bas": -0.17253,
+    "ic95_haut": -0.03199
+   },
+   "qualite_egale_vs_reference": true,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": true,
+   "porte_flux_div10_vs_top2_f32": false,
+   "porte_flux_div10_vs_dense_f32": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": true,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "int4_g32_appris_top1": {
+   "description": "int4 par groupes de 32 poids, échelle f32 par groupe, politique apprise top-1",
+   "schema_quantification": "int4_g32",
+   "bits_par_parametre": 4,
+   "G": 32,
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int4_g32",
+    "bits_par_parametre": 4,
+    "G": 32,
+    "echelle": "par_groupe",
+    "octets_echelle": 4,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "convention_echelles": "par tenseur d'expert et par tranche d'expert, groupes de G poids contigus",
+    "parametres_experts_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "n_echelles_par_expert_par_bloc": [
+     6066,
+     6066,
+     6066,
+     6066,
+     6066,
+     6066
+    ],
+    "octets_donnees_par_expert_par_bloc": [
+     97056,
+     97056,
+     97056,
+     97056,
+     97056,
+     97056
+    ],
+    "octets_echelles_par_expert_par_bloc": [
+     24264,
+     24264,
+     24264,
+     24264,
+     24264,
+     24264
+    ],
+    "octets_donnees_par_jeton": 582336,
+    "octets_echelles_par_jeton": 145584,
+    "octets_experts_par_jeton": 727920,
+    "bits_effectifs_par_parametre": 5.0,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 12.8,
+    "reduction_flux_vs_dense_f32": 51.2,
+    "reduction_flux_vs_top1_f32": 6.4,
+    "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))",
+    "formule_agregee": {
+     "description": "variante littérale : les 5 tenseurs d'un expert par bloc sont agrégés en un pool",
+     "donnees_par_expert_par_bloc": [
+      97056,
+      97056,
+      97056,
+      97056,
+      97056,
+      97056
+     ],
+     "echelles_par_expert_par_bloc": [
+      24264,
+      24264,
+      24264,
+      24264,
+      24264,
+      24264
+     ],
+     "octets_experts_par_jeton": 727920,
+     "reduction_flux_vs_top2_f32": 12.8
+    }
+   },
+   "octets_experts_par_jeton": 727920,
+   "reduction_flux_vs_top2_f32": 12.8,
+   "reduction_flux_vs_dense_f32": 51.2,
+   "perplexite_test": 32.4768,
+   "nll_moyen_test": 3.48053,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.005623,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.00561,
+    "ic95_bas": -0.01636,
+    "ic95_haut": 0.02806
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.10263,
+    "ic95_bas": -0.17194,
+    "ic95_haut": -0.03219
+   },
+   "qualite_egale_vs_reference": true,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": true,
+   "porte_flux_div10_vs_top2_f32": true,
+   "porte_flux_div10_vs_dense_f32": true,
+   "porte_div10_vs_top2_f32": true,
+   "porte_div10_vs_dense_f32": true,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": true,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "int2_g32_appris_top1": {
+   "description": "contrôle négatif : int2 groupé G=32, 3 niveaux -1/0/+1, politique apprise top-1",
+   "schema_quantification": "int2_g32",
+   "bits_par_parametre": 2,
+   "G": 32,
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "int2_g32",
+    "bits_par_parametre": 2,
+    "G": 32,
+    "echelle": "par_groupe",
+    "octets_echelle": 4,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "convention_echelles": "par tenseur d'expert et par tranche d'expert, groupes de G poids contigus",
+    "parametres_experts_par_bloc": [
+     194112,
+     194112,
+     194112,
+     194112,
+     194112,
+     194112
+    ],
+    "n_echelles_par_expert_par_bloc": [
+     6066,
+     6066,
+     6066,
+     6066,
+     6066,
+     6066
+    ],
+    "octets_donnees_par_expert_par_bloc": [
+     48528,
+     48528,
+     48528,
+     48528,
+     48528,
+     48528
+    ],
+    "octets_echelles_par_expert_par_bloc": [
+     24264,
+     24264,
+     24264,
+     24264,
+     24264,
+     24264
+    ],
+    "octets_donnees_par_jeton": 291168,
+    "octets_echelles_par_jeton": 145584,
+    "octets_experts_par_jeton": 436752,
+    "bits_effectifs_par_parametre": 3.0,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 21.3333,
+    "reduction_flux_vs_dense_f32": 85.3333,
+    "reduction_flux_vs_top1_f32": 10.6667,
+    "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))",
+    "formule_agregee": {
+     "description": "variante littérale : les 5 tenseurs d'un expert par bloc sont agrégés en un pool",
+     "donnees_par_expert_par_bloc": [
+      48528,
+      48528,
+      48528,
+      48528,
+      48528,
+      48528
+     ],
+     "echelles_par_expert_par_bloc": [
+      24264,
+      24264,
+      24264,
+      24264,
+      24264,
+      24264
+     ],
+     "octets_experts_par_jeton": 436752,
+     "reduction_flux_vs_top2_f32": 21.3333
+    }
+   },
+   "octets_experts_par_jeton": 436752,
+   "reduction_flux_vs_top2_f32": 21.3333,
+   "reduction_flux_vs_dense_f32": 85.3333,
+   "perplexite_test": 35.4535,
+   "nll_moyen_test": 3.56822,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.097795,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.0933,
+    "ic95_bas": 0.01508,
+    "ic95_haut": 0.16888
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": -0.01494,
+    "ic95_bas": -0.11104,
+    "ic95_haut": 0.0826
+   },
+   "qualite_egale_vs_reference": false,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": false,
+   "porte_flux_div10_vs_top2_f32": true,
+   "porte_flux_div10_vs_dense_f32": true,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  },
+  "poids_aleatoires_appris_top1": {
+   "description": "contrôle négatif : poids d'experts aléatoires, politique apprise top-1",
+   "schema_quantification": "f32",
+   "bits_par_parametre": 32,
+   "G": null,
+   "mode_politique": "appris",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "flux": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "G": null,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "experts_par_jeton_total": 6,
+    "octets_experts_par_jeton": 4658688,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0,
+    "note": "poids aléatoires : le coût affiché est celui du schéma f32 pour la politique k (contrôle négatif de qualité, pas un format)"
+   },
+   "octets_experts_par_jeton": 4658688,
+   "reduction_flux_vs_top2_f32": 2.0,
+   "reduction_flux_vs_dense_f32": 8.0,
+   "perplexite_test": 62.6681,
+   "nll_moyen_test": 4.13785,
+   "tokens_test": 1016,
+   "ecart_relatif_ppl_vs_controle_f32_appris_top1": 0.940477,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.66293,
+    "ic95_bas": 0.54842,
+    "ic95_haut": 0.77195
+   },
+   "delta_nll_vs_oracle_top2_f32": {
+    "delta_moyen": 0.55469,
+    "ic95_bas": 0.42632,
+    "ic95_haut": 0.7008
+   },
+   "qualite_egale_vs_reference": false,
+   "porte_qualite_ppl_le_1_01_fois_32_2952": false,
+   "porte_flux_div10_vs_top2_f32": false,
+   "porte_flux_div10_vs_dense_f32": false,
+   "porte_div10_vs_top2_f32": false,
+   "porte_div10_vs_dense_f32": false,
+   "porte_atteinte_qualite_et_flux_vs_top2_f32": false,
+   "fidelite_apprise_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   }
+  }
+ },
+ "verdict": {
+  "reference_qualite": "controle_f32_appris_top1",
+  "perplexite_reference_f32": 32.2952,
+  "seuil_qualite_ppl": 32.618152,
+  "seuil_qualite_formule": "PPL_test <= 1.01 * 32.2952 = 32.618152",
+  "seuil_qualite_ppl_mesure": 32.618152,
+  "seuil_reduction_div10": 10.0,
+  "reference_cout_top2_f32_par_jeton": 9317376,
+  "reference_cout_dense_f32_par_jeton": 37269504,
+  "seuil_flux_div10_vs_top2_f32": 931737.6,
+  "candidats_groupes": [
+   "int6_g16_appris_top1",
+   "int6_g32_appris_top1",
+   "int6_g64_appris_top1",
+   "int4_g32_appris_top1"
+  ],
+  "candidats_porte_atteinte_vs_top2_f32": [
+   "int4_g32_appris_top1"
+  ],
+  "candidats_porte_qualite": [
+   "int6_g16_appris_top1",
+   "int6_g32_appris_top1",
+   "int6_g64_appris_top1",
+   "int4_g32_appris_top1"
+  ],
+  "candidats_porte_flux_div10_vs_top2_f32": [
+   "int4_g32_appris_top1"
+  ],
+  "porte_div10_atteinte_vs_top2_f32": true,
+  "porte_div10_atteinte_vs_dense_f32": true,
+  "meilleur_regime_porte_atteinte": "int4_g32_appris_top1",
+  "meilleur_regime_qualite_egale": "int4_g32_appris_top1",
+  "meilleur_regime_flux_div10_vs_top2": "int4_g32_appris_top1",
+  "bits_max_pour_div10_vs_top2_a_k1": 6.4,
+  "note": "÷10 vs top-2 f32 ATTEINTE par int4_g32_appris_top1 : PPL 32.4768 <= 32.618152 et flux 727920 <= 931737.6 (÷12.8 vs top-2, ÷51.2 vs dense)."
+ },
+ "controles": {
+  "split": {
+   "offsets_octets": {
+    "train": [
+     0,
+     2048
+    ],
+    "dev": [
+     10000,
+     10512
+    ],
+    "test": [
+     20000,
+     21024
+    ]
+   },
+   "tailles_octets": {
+    "train": 2048,
+    "dev": 512,
+    "test": 1024
+   },
+   "fuite_octets": 0,
+   "sha256": {
+    "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+    "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+    "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+   }
+  },
+  "reference_f32": {
+   "attendus_rapport_a6_2_flux_quant": {
+    "ppl_f32_appris_top1_attendue": 32.2952,
+    "ppl_f32_oracle_top2_attendue": 35.987,
+    "flux_f32_top1_attendu": 4658688,
+    "flux_f32_top2_attendu": 9317376,
+    "flux_f32_dense_attendu": 37269504
+   },
+   "ppl_f32_appris_top1_mesuree": 32.2952,
+   "ppl_f32_oracle_top2_mesuree": 35.987,
+   "flux_f32_top1_mesure": 4658688,
+   "flux_f32_top2_mesure": 9317376,
+   "flux_f32_dense_mesure": 37269504,
+   "fidelite_apprise_top1_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   },
+   "f32_reference_reproduite": true,
+   "calcule_sur_taille_reduite": false
+  },
+  "determinisme": {
+   "ecart_max_reentrainement_politique_bloc0": 0.0,
+   "ecart_max_quantification_repetee": 0.0,
+   "ecarts_quantification_par_regime": {
+    "int6_g16": 0.0,
+    "int6_g32": 0.0,
+    "int6_g64": 0.0,
+    "int4_g32": 0.0,
+    "int2_g32": 0.0
+   },
+   "deterministe_quantification": true,
+   "deterministe": true,
+   "l2_choisi": 0.0001,
+   "score_dev_politique": 0.9954
+  },
+  "quantification_grossiere_int2": {
+   "perplexite_test": 35.4535,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.0933,
+    "ic95_bas": 0.01508,
+    "ic95_haut": 0.16888
+   },
+   "chute_confirmee": true,
+   "critere": "PPL_int2 > 32.618152 (1,01 × 32,2952)"
+  },
+  "poids_aleatoires": {
+   "perplexite_test": 62.6681,
+   "delta_nll_vs_controle_f32_appris_top1": {
+    "delta_moyen": 0.66293,
+    "ic95_bas": 0.54842,
+    "ic95_haut": 0.77195
+   },
+   "chute_confirmee": true,
+   "critere": "PPL_poids_aleatoires > 32.618152 (1,01 × 32,2952)"
+  },
+  "refus": {
+   "bits_invalide_5": {
+    "statut": "BITS_INVALIDE"
+   },
+   "bits_invalide_0": {
+    "statut": "BITS_INVALIDE"
+   },
+   "bits_invalide_3": {
+    "statut": "BITS_INVALIDE"
+   },
+   "groupe_0": {
+    "statut": "GROUPE_INVALIDE"
+   },
+   "groupe_24": {
+    "statut": "GROUPE_INVALIDE"
+   },
+   "groupe_negatif": {
+    "statut": "GROUPE_INVALIDE"
+   },
+   "groupe_non_entier": {
+    "statut": "GROUPE_INVALIDE"
+   },
+   "tenseur_nan": {
+    "statut": "VALEUR_NON_FINIE"
+   },
+   "tenseur_inf": {
+    "statut": "VALEUR_NON_FINIE"
+   },
+   "tenseur_vide": {
+    "statut": "TENSEUR_VIDE"
+   },
+   "divisibilite_expert": {
+    "statut": "DIVISIBILITE_EXPERT"
+   },
+   "axe_expert_inconnu": {
+    "statut": "AXE_EXPERT_INCONNU"
+   },
+   "parametres_negatifs": {
+    "statut": "PARAMETRES_INVALIDES"
+   }
+  },
+  "refus_tous_nommes": true,
+  "json_strict": {
+   "nan_rejete": true,
+   "inf_rejete": true,
+   "serialisation_stricte": true
+  },
+  "modele_original_intact": true,
+  "modele_original_sha256_avant": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "modele_original_sha256_apres": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "modele_original_sha256_identique": true,
+  "stats_quantification": {
+   "int6_g16": {
+    "schema": "int6_g16",
+    "bits_par_parametre": 6,
+    "G": 16,
+    "n_tenseurs_experts": 30,
+    "n_echelles": 582336,
+    "echelle_min": 0.00083432,
+    "echelle_max": 0.0095514,
+    "echelle_moyenne": 0.0035325,
+    "erreur_abs_max": 0.0045068,
+    "erreur_rel_max": 0.01603131,
+    "erreur_rel_moyenne": 0.01537617
+   },
+   "int6_g32": {
+    "schema": "int6_g32",
+    "bits_par_parametre": 6,
+    "G": 32,
+    "n_tenseurs_experts": 30,
+    "n_echelles": 291168,
+    "echelle_min": 0.00089029,
+    "echelle_max": 0.0095514,
+    "echelle_moyenne": 0.00396569,
+    "erreur_abs_max": 0.0045068,
+    "erreur_rel_max": 0.01609182,
+    "erreur_rel_moyenne": 0.01570449
+   },
+   "int6_g64": {
+    "schema": "int6_g64",
+    "bits_par_parametre": 6,
+    "G": 64,
+    "n_tenseurs_experts": 30,
+    "n_echelles": 145632,
+    "echelle_min": 0.0015498,
+    "echelle_max": 0.0095514,
+    "echelle_moyenne": 0.00436164,
+    "erreur_abs_max": 0.00477502,
+    "erreur_rel_max": 0.01612675,
+    "erreur_rel_moyenne": 0.01596614
+   },
+   "int4_g32": {
+    "schema": "int4_g32",
+    "bits_par_parametre": 4,
+    "G": 32,
+    "n_tenseurs_experts": 30,
+    "n_echelles": 291168,
+    "echelle_min": 0.00394272,
+    "echelle_max": 0.04229904,
+    "echelle_moyenne": 0.01756236,
+    "erreur_abs_max": 0.02014132,
+    "erreur_rel_max": 0.07119207,
+    "erreur_rel_moyenne": 0.0693692
+   },
+   "int2_g32": {
+    "schema": "int2_g32",
+    "bits_par_parametre": 2,
+    "G": 32,
+    "n_tenseurs_experts": 30,
+    "n_echelles": 291168,
+    "echelle_min": 0.02759901,
+    "echelle_max": 0.29609329,
+    "echelle_moyenne": 0.12293654,
+    "erreur_abs_max": 0.14474888,
+    "erreur_rel_max": 0.49911584,
+    "erreur_rel_moyenne": 0.4775801
+   }
+  }
+ },
+ "limites": [
+  "petit modèle local 11,8 M paramètres (6 blocs, 8 experts, top-2), pas le 30B",
+  "un seul corpus (data/corpus_en_val.txt), 1 024 jetons de test (8 séquences de 128)",
+  "aucun run 30B : les conclusions 30B restent non testées",
+  "politique apprise entraînée sur le modèle f32, évaluée en boucle fermée sur modèle quantifié",
+  "quantification post-entraînement (PTQ) sans calibration ni réentraînement",
+  "le débit est un compte d'octets (données + échelles f32 par groupe), pas une mesure matérielle (latence, bande passante, surcoût d'accès aux échelles, activations, lots)",
+  "groupes contigus par tranche d'expert et par tenseur : un autre découpage (groupes partagés entre tenseurs, par ligne/colonne) déplace le coût de quelques octets d'échelle",
+  "une seule graine pour la politique et les contrôles ; pas de mesure de latence"
+ ],
+ "prochaine_action": "Qualifier int4_g32_appris_top1 sur d'autres graines/corpus et avec calibration ou réentraînement, mesurer latence et coût réel d'accès aux échelles, puis vérifier la transposition au 30B.",
+ "duree_mesure_s": 14.462,
+ "fichiers": {
+  "outil": "tools/a62_flux_int6.py",
+  "tests": "tools/tests/test_a62_flux_int6.py",
+  "rapport": "reports/rapport-a6.2-flux-int6.md",
+  "json": "reports/a6.2-flux-int6.json"
+ }
+}

@@ -1,0 +1,739 @@
+{
+ "tache": "N4.13 — mots accentués supplémentaires dans le train N4.11",
+ "ligne_roadmap": "N4",
+ "date_utc": "2026-12-18 16:47:57 UTC",
+ "pre_enregistrement": {
+  "fichier": "work/n4-diacritiques/preregistrement.md",
+  "sha256": "770caf7f5cef6a010df07fe7d21fad635aee2e2a7323afc8c5eb98e61826415c",
+  "gele_avant_entrainement": true,
+  "horodatage_section_utc": "2026-12-18 16:45:21 UTC",
+  "debut_entrainement_utc": "2026-12-18 16:46:03 UTC",
+  "fin_entrainement_utc": "2026-12-18 16:47:02 UTC",
+  "seuils_inchanges": true,
+  "critere": "exact(E80) > 73/80 strictement, base 0/80, fuite 0",
+  "prereg_sha256_verifie_avant_train": true
+ },
+ "selection": {
+  "regle": "mots alphabétiques uniques (len >= 3) contenant au moins un accent (àâäçéèêëîïôöùûüÿœæ), hors 49 mots vus et hors 10 mots tenus ni leurs sous-chaînes (dans les deux sens), triés par fréquence décroissante dans data/corpus_fr_train.txt puis ordre lexicographique ; 30 premiers",
+  "corpus_source": "data/corpus_fr_train.txt",
+  "corpus_source_sha256": "1696ccf2b9ad8f85d5e01002cff2bbb98ff0c4028a458e28bfc195636cbd5d9f",
+  "mots_vus": 49,
+  "mots_tenus": 10,
+  "liste_mots_tenus": [
+   "désert",
+   "forêt",
+   "neige",
+   "nuage",
+   "orage",
+   "plage",
+   "pont",
+   "tour",
+   "vent",
+   "île"
+  ],
+  "mots_selectionnes": [
+   {
+    "mot": "même",
+    "frequence": 2682,
+    "accents": [
+     "ê"
+    ]
+   },
+   {
+    "mot": "modèle",
+    "frequence": 2603,
+    "accents": [
+     "è"
+    ]
+   },
+   {
+    "mot": "écart",
+    "frequence": 1292,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "mesuré",
+    "frequence": 1283,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "était",
+    "frequence": 1158,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "tête",
+    "frequence": 1091,
+    "accents": [
+     "ê"
+    ]
+   },
+   {
+    "mot": "état",
+    "frequence": 1068,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "perplexité",
+    "frequence": 940,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "été",
+    "frequence": 924,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "déjà",
+    "frequence": 788,
+    "accents": [
+     "à",
+     "é"
+    ]
+   },
+   {
+    "mot": "après",
+    "frequence": 782,
+    "accents": [
+     "è"
+    ]
+   },
+   {
+    "mot": "référence",
+    "frequence": 770,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "être",
+    "frequence": 702,
+    "accents": [
+     "ê"
+    ]
+   },
+   {
+    "mot": "coûte",
+    "frequence": 680,
+    "accents": [
+     "û"
+    ]
+   },
+   {
+    "mot": "écrit",
+    "frequence": 675,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "résultat",
+    "frequence": 665,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "fidélité",
+    "frequence": 632,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "entrée",
+    "frequence": 628,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "mémoire",
+    "frequence": 616,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "échelle",
+    "frequence": 593,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "dépôt",
+    "frequence": 580,
+    "accents": [
+     "é",
+     "ô"
+    ]
+   },
+   {
+    "mot": "coût",
+    "frequence": 554,
+    "accents": [
+     "û"
+    ]
+   },
+   {
+    "mot": "clés",
+    "frequence": 550,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "défaut",
+    "frequence": 533,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "nœud",
+    "frequence": 482,
+    "accents": [
+     "œ"
+    ]
+   },
+   {
+    "mot": "événements",
+    "frequence": 462,
+    "accents": [
+     "é"
+    ]
+   },
+   {
+    "mot": "mêmes",
+    "frequence": 441,
+    "accents": [
+     "ê"
+    ]
+   },
+   {
+    "mot": "complète",
+    "frequence": 430,
+    "accents": [
+     "è"
+    ]
+   },
+   {
+    "mot": "modèles",
+    "frequence": 411,
+    "accents": [
+     "è"
+    ]
+   },
+   {
+    "mot": "réseau",
+    "frequence": 411,
+    "accents": [
+     "é"
+    ]
+   }
+  ],
+  "verification": {
+   "n": 30,
+   "n_attendu": 30,
+   "uniques": true,
+   "tous_accentues": true,
+   "tous_dans_corpus": true,
+   "aucun_vu": true,
+   "aucun_tenu": true,
+   "mots_contenant_un_tenu": [],
+   "mots_sous_chaine_d_un_tenu": [],
+   "conforme": true
+  }
+ },
+ "corpus": {
+  "base_n4_11": "work/n4-couverture/corpus_train_couverture.jsonl",
+  "base_sha256": "c92226303cb74df5968faae277f58ebcee489cc56160e90396f00ef3dca67aac",
+  "n_base": 784,
+  "n_ajoute": 480,
+  "n_total": 1264,
+  "par_regle": {
+   "repete": 158,
+   "maj": 158,
+   "min": 158,
+   "deux": 158,
+   "parentheses": 158,
+   "guillemets": 158,
+   "crochets": 158,
+   "trois_fois": 158
+  },
+  "corpus_augmente": "work/n4-diacritiques/corpus_train_augmente.jsonl",
+  "corpus_augmente_sha256": "77c9a94dfd82ad4b751ed4e093d9e28c1ac49cdf0d8e304a7872c713b451ecea",
+  "ajout_seul": "work/n4-diacritiques/corpus_train_accentue_ajoute.jsonl",
+  "ajout_seul_sha256": "d6751aa87832ca3bdc1561b8c745b2f3ca52b1adcd940737d31bb79d374a0214",
+  "fuite": {
+   "mots_tenus": [
+    "désert",
+    "forêt",
+    "neige",
+    "nuage",
+    "orage",
+    "plage",
+    "pont",
+    "tour",
+    "vent",
+    "île"
+   ],
+   "occurrences_train": 0,
+   "occurrences_par_mot": {},
+   "fuite": false,
+   "methode": "sous-chaîne insensible à la casse (casefold) sur q + ' ' + r"
+  },
+  "graine_ajout": 0,
+  "ordre": "base N4.11 (784) conservée puis ajout (480) mélangé avec Random(0)"
+ },
+ "dispositif": {
+  "init": {
+   "chemin": "work/nuit-26-11/q28.pt",
+   "sha256": "eb9606b1e51b8446f5bd24498437ae9c0d17595182d0c34883a1b720ec5ec52e"
+  },
+  "hyperparametres": {
+   "pas": 800,
+   "lot": 4,
+   "lr": 0.0001,
+   "terminateur": true,
+   "device": "cuda",
+   "cuda_visible_devices": "1"
+  },
+  "commande_entrainement": [
+   "/home/stephane/gpu-env/bin/python",
+   "tools/sft_natif.py",
+   "--init",
+   "work/nuit-26-11/q28.pt",
+   "--data",
+   "work/n4-diacritiques/corpus_train_augmente.jsonl",
+   "--pas",
+   "800",
+   "--lot",
+   "4",
+   "--lr",
+   "0.0001",
+   "--device",
+   "cuda",
+   "--terminateur",
+   "--sortie",
+   "work/n4-diacritiques/q28-diacritiques.pt"
+  ],
+  "cuda_visible_devices": "1",
+  "evaluation": "work/n4-sft-142m/eval_split.py, greedy 32 octets, arrêt sur \\n, device cuda",
+  "eval_e80": {
+   "chemin": "work/n4-couverture/eval_tenus_canonique.jsonl",
+   "sha256": "854e7b4bfcb7205c9a77d9b8b668319124c3bc5ea3d9f98df6d9427c12a126cb",
+   "n": 80
+  },
+  "eval_e160": {
+   "chemin": "work/n4-couverture/eval_tenus_deux_casses.jsonl",
+   "sha256": "06ed30c09eda3f2717b7e4d9b60c5328dc898b9259841ef9b124ea1e8f889d1f",
+   "n": 160
+  },
+  "reference_n4_11": {
+   "exact_n": 73,
+   "n": 80,
+   "exact_pct": 91.25
+  }
+ },
+ "resultats": {
+  "base_q28_e80": {
+   "jeu": "tenus_canonique",
+   "n": 80,
+   "exact_n": 0,
+   "prefixe_n": 0,
+   "exact": "0/80",
+   "prefixe": "0/80",
+   "exact_pct": 0.0,
+   "prefixe_pct": 0.0,
+   "par_regle": {
+    "repete": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "maj": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "min": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "deux": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "parentheses": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "guillemets": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "crochets": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "trois_fois": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    }
+   }
+  },
+  "e80": {
+   "jeu": "tenus_canonique",
+   "n": 80,
+   "exact_n": 78,
+   "prefixe_n": 78,
+   "exact": "78/80",
+   "prefixe": "78/80",
+   "exact_pct": 97.5,
+   "prefixe_pct": 97.5,
+   "par_regle": {
+    "repete": {
+     "n": 10,
+     "exact_n": 10,
+     "prefixe_n": 10,
+     "exact": "10/10",
+     "prefixe": "10/10",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "maj": {
+     "n": 10,
+     "exact_n": 9,
+     "prefixe_n": 9,
+     "exact": "9/10",
+     "prefixe": "9/10",
+     "exact_pct": 90.0,
+     "prefixe_pct": 90.0
+    },
+    "min": {
+     "n": 10,
+     "exact_n": 9,
+     "prefixe_n": 9,
+     "exact": "9/10",
+     "prefixe": "9/10",
+     "exact_pct": 90.0,
+     "prefixe_pct": 90.0
+    },
+    "deux": {
+     "n": 10,
+     "exact_n": 10,
+     "prefixe_n": 10,
+     "exact": "10/10",
+     "prefixe": "10/10",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "parentheses": {
+     "n": 10,
+     "exact_n": 10,
+     "prefixe_n": 10,
+     "exact": "10/10",
+     "prefixe": "10/10",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "guillemets": {
+     "n": 10,
+     "exact_n": 10,
+     "prefixe_n": 10,
+     "exact": "10/10",
+     "prefixe": "10/10",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "crochets": {
+     "n": 10,
+     "exact_n": 10,
+     "prefixe_n": 10,
+     "exact": "10/10",
+     "prefixe": "10/10",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "trois_fois": {
+     "n": 10,
+     "exact_n": 10,
+     "prefixe_n": 10,
+     "exact": "10/10",
+     "prefixe": "10/10",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    }
+   },
+   "echecs": [
+    {
+     "q": "Mets en majuscules : île",
+     "attendu": "ÎLE",
+     "obtenu": "ÊLE",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en minuscules : ÎLE",
+     "attendu": "île",
+     "obtenu": "éle",
+     "prefixe": false,
+     "regle": "min"
+    }
+   ]
+  },
+  "e160": {
+   "jeu": "tenus_deux_casses",
+   "n": 160,
+   "exact_n": 153,
+   "prefixe_n": 154,
+   "exact": "153/160",
+   "prefixe": "154/160",
+   "exact_pct": 95.62,
+   "prefixe_pct": 96.25,
+   "par_regle": {
+    "repete": {
+     "n": 20,
+     "exact_n": 20,
+     "prefixe_n": 20,
+     "exact": "20/20",
+     "prefixe": "20/20",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "maj": {
+     "n": 20,
+     "exact_n": 18,
+     "prefixe_n": 18,
+     "exact": "18/20",
+     "prefixe": "18/20",
+     "exact_pct": 90.0,
+     "prefixe_pct": 90.0
+    },
+    "min": {
+     "n": 20,
+     "exact_n": 18,
+     "prefixe_n": 18,
+     "exact": "18/20",
+     "prefixe": "18/20",
+     "exact_pct": 90.0,
+     "prefixe_pct": 90.0
+    },
+    "deux": {
+     "n": 20,
+     "exact_n": 19,
+     "prefixe_n": 19,
+     "exact": "19/20",
+     "prefixe": "19/20",
+     "exact_pct": 95.0,
+     "prefixe_pct": 95.0
+    },
+    "parentheses": {
+     "n": 20,
+     "exact_n": 20,
+     "prefixe_n": 20,
+     "exact": "20/20",
+     "prefixe": "20/20",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "guillemets": {
+     "n": 20,
+     "exact_n": 20,
+     "prefixe_n": 20,
+     "exact": "20/20",
+     "prefixe": "20/20",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "crochets": {
+     "n": 20,
+     "exact_n": 20,
+     "prefixe_n": 20,
+     "exact": "20/20",
+     "prefixe": "20/20",
+     "exact_pct": 100.0,
+     "prefixe_pct": 100.0
+    },
+    "trois_fois": {
+     "n": 20,
+     "exact_n": 18,
+     "prefixe_n": 19,
+     "exact": "18/20",
+     "prefixe": "19/20",
+     "exact_pct": 90.0,
+     "prefixe_pct": 95.0
+    }
+   },
+   "echecs": [
+    {
+     "q": "Mets en majuscules : île",
+     "attendu": "ÎLE",
+     "obtenu": "ÊLE",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : ÎLE",
+     "attendu": "ÎLE",
+     "obtenu": "ÊLE",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en minuscules : île",
+     "attendu": "île",
+     "obtenu": "êle",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : ÎLE",
+     "attendu": "île",
+     "obtenu": "éle",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Écris deux fois : ÎLE",
+     "attendu": "ÎLE ÎLE",
+     "obtenu": "ÊLE ÊLE",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris trois fois : DÉSERT",
+     "attendu": "DÉSERT DÉSERT DÉSERT",
+     "obtenu": "DÉSERT DÉSERT DÉSERT DÉSERT",
+     "prefixe": true,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : ÎLE",
+     "attendu": "ÎLE ÎLE ÎLE",
+     "obtenu": "ÊLE ÊLE ÊLE",
+     "prefixe": false,
+     "regle": "trois_fois"
+    }
+   ]
+  }
+ },
+ "controles_negatifs": {
+  "base_q28_non_entrainee_e80": {
+   "exact": "0/80",
+   "prefixe": "0/80",
+   "exact_n": 0,
+   "n": 80
+  },
+  "fuite_mots_tenus_train_augmente": {
+   "mots_tenus": [
+    "désert",
+    "forêt",
+    "neige",
+    "nuage",
+    "orage",
+    "plage",
+    "pont",
+    "tour",
+    "vent",
+    "île"
+   ],
+   "occurrences_train": 0,
+   "occurrences_par_mot": {},
+   "fuite": false,
+   "methode": "sous-chaîne insensible à la casse (casefold) sur q + ' ' + r"
+  }
+ },
+ "verdict": {
+  "code": "POSITIF_N4_13",
+  "positif": true,
+  "negatif_nomme": null,
+  "libelle": "POSITIF_N4_13 : exact(E80) = 78/80 (97.50 %) > 73/80 (91.25 %)",
+  "critere": "exact(E80) > 73/80 strictement, avec base q28 0/80 et fuite 0",
+  "exact_n": 78,
+  "n": 80,
+  "reference_exact_n": 73,
+  "reference_n": 80,
+  "base_exact_n": 0,
+  "base_n": 80,
+  "fuite_occurrences": 0
+ },
+ "limites": [
+  "un seul seed (torch.manual_seed(1), random.Random(0))",
+  "800 pas, lot 4, lr 1e-4, un seul run",
+  "30 mots accentués ajoutés (480 paires), E80 = 80 paires / 10 mots tenus",
+  "sélection par fréquence dans corpus_fr_train.txt : un seul dispositif",
+  "aucune prétention sur la généralisation zéro-shot des règles ni la stabilité multi-seed"
+ ],
+ "tests": {
+  "chemin": "tools/tests/test_n4_diacritiques.py",
+  "commande": "python3 -m pytest tools/tests/test_n4_diacritiques.py -q",
+  "resultat": "7 passed"
+ },
+ "fichiers": {
+  "outil": "tools/n4_diacritiques.py",
+  "test": "tools/tests/test_n4_diacritiques.py",
+  "rapport": "reports/rapport-n4-13-diacritiques.md",
+  "resultats_json": "reports/resultats-n4-13-diacritiques.json",
+  "work": "work/n4-diacritiques/"
+ },
+ "sha256_fichiers": {
+  "corpus_train_augmente": "77c9a94dfd82ad4b751ed4e093d9e28c1ac49cdf0d8e304a7872c713b451ecea",
+  "preregistrement": "770caf7f5cef6a010df07fe7d21fad635aee2e2a7323afc8c5eb98e61826415c",
+  "modele": "c9ec4ced46c57cfb635843a5978bcb09caca44c94b4ebd0ce7fdc69b73d199a2",
+  "eval_base_q28_e80": "e39454297b391bbbe1b88b076eb1f99fc2af678c4dce67ccbe4ccb4de86d50ba",
+  "eval_q28_diacritiques": "96d6de372e139b49b5582880c50fa706cab834d2a7092cb96561a67f35ef49df"
+ }
+}

@@ -1,0 +1,527 @@
+{
+  "tache": "N4.11 — couverture des règles à l'entraînement, split par donnée (mots tenus)",
+  "ligne_roadmap": "N4",
+  "date_utc": "2026-12-18",
+  "pre_enregistrement": {
+    "fichier": "work/n4-couverture/preregistrement.md",
+    "sha256": "ac90f2991c220888b211de95cbe26ba7169c4a3ee05d27361b8a9a3caf7d0822",
+    "gele_avant_entrainement": true,
+    "horodatage_section_utc": "2026-12-18 16:15:22 UTC",
+    "debut_entrainement_utc": "2026-12-18 16:15:50 UTC",
+    "seuils_inchanges": true,
+    "critere_porte": "exact >= 80 % sur E80 (8 règles × 10 mots tenus = 80 paires)",
+    "seuil_porte_pct": 80.0
+  },
+  "split": {
+    "type": "par_donnee (mots tenus à l'écart, toutes les règles couvertes à l'entraînement)",
+    "data_train": "data/consignes_train.jsonl",
+    "data_val": "data/consignes_val.jsonl",
+    "mots_vus": 49,
+    "mots_tenus": 10,
+    "liste_mots_tenus": [
+      "désert",
+      "forêt",
+      "neige",
+      "nuage",
+      "orage",
+      "plage",
+      "pont",
+      "tour",
+      "vent",
+      "île"
+    ],
+    "overlap_mots_vus_tenus": 0,
+    "regles_couvertes": [
+      {
+        "regle": "repete",
+        "libelle": "Répète",
+        "transformation": "m",
+        "paires_train": 98
+      },
+      {
+        "regle": "maj",
+        "libelle": "Mets en majuscules",
+        "transformation": "m.upper()",
+        "paires_train": 98
+      },
+      {
+        "regle": "min",
+        "libelle": "Mets en minuscules",
+        "transformation": "m.lower()",
+        "paires_train": 98
+      },
+      {
+        "regle": "deux",
+        "libelle": "Écris deux fois",
+        "transformation": "m m",
+        "paires_train": 98
+      },
+      {
+        "regle": "parentheses",
+        "libelle": "Mets entre parenthèses",
+        "transformation": "(m)",
+        "paires_train": 98
+      },
+      {
+        "regle": "guillemets",
+        "libelle": "Mets entre guillemets",
+        "transformation": "« m »",
+        "paires_train": 98
+      },
+      {
+        "regle": "crochets",
+        "libelle": "Mets entre crochets",
+        "transformation": "[m]",
+        "paires_train": 98
+      },
+      {
+        "regle": "trois_fois",
+        "libelle": "Écris trois fois",
+        "transformation": "m m m",
+        "paires_train": 98
+      }
+    ],
+    "train_paires": 784,
+    "train_par_regle": {
+      "repete": 98,
+      "maj": 98,
+      "min": 98,
+      "deux": 98,
+      "parentheses": 98,
+      "guillemets": 98,
+      "crochets": 98,
+      "trois_fois": 98
+    },
+    "graine_corpus": 0,
+    "generateur": "tools/generer_consignes_couverture.py",
+    "sha256_generateur": "663f5bb938ed80c92250c73069d48ce0183b7a1107f7008b4ebb03e8af5d7629",
+    "sha256_corpus_train": "c92226303cb74df5968faae277f58ebcee489cc56160e90396f00ef3dca67aac",
+    "fuite_mots_tenus": {
+      "occurrences_train": 0,
+      "lignes_train_affectees": 0,
+      "fuite": false,
+      "methode": "sous-chaîne insensible à la casse dans q et r du corpus train"
+    }
+  },
+  "entrainement": {
+    "init": "work/nuit-26-11/q28.pt",
+    "modele": "q28 142 M",
+    "parametres": 141935400,
+    "outil": "tools/sft_natif.py",
+    "options": {
+      "pas": 800,
+      "lot": 4,
+      "lr": 0.0001,
+      "terminateur": true,
+      "device": "cuda",
+      "cuda_visible_devices": 1
+    },
+    "graines": {
+      "corpus": 0,
+      "torch_manuel": "1",
+      "echantillonnage_sft": "random.Random(0)"
+    },
+    "debut_utc": "2026-12-18 16:15:50 UTC",
+    "fin_utc": "2026-12-18 16:16:47 UTC",
+    "perte_finale_pas_800": 0.0003,
+    "checkpoint": "work/n4-couverture/q28-couverture.pt",
+    "sha256_checkpoint": "4cbfcf5423361591cc0589d8e1c89efe080f79dca45cae0ee326c2056e3e3b6d",
+    "log": "work/n4-couverture/train.log"
+  },
+  "evaluation": {
+    "outil": "work/n4-sft-142m/eval_split.py",
+    "decodage": "greedy 32 octets, arrêt sur \\n",
+    "device": "cuda (CUDA_VISIBLE_DEVICES=1)",
+    "jeu_primaire_E80": {
+      "fichier": "work/n4-couverture/eval_tenus_canonique.jsonl",
+      "n": 80,
+      "exact_n": 73,
+      "exact_pct": 91.25,
+      "prefixe_n": 73,
+      "prefixe_pct": 91.25,
+      "seuil_exact_pct": 80.0,
+      "porte_atteinte": true,
+      "par_regle": {
+        "repete": {
+          "n": 10,
+          "exact_n": 9,
+          "exact_pct": 90.0,
+          "prefixe_n": 9,
+          "prefixe_pct": 90.0
+        },
+        "maj": {
+          "n": 10,
+          "exact_n": 7,
+          "exact_pct": 70.0,
+          "prefixe_n": 7,
+          "prefixe_pct": 70.0
+        },
+        "min": {
+          "n": 10,
+          "exact_n": 8,
+          "exact_pct": 80.0,
+          "prefixe_n": 8,
+          "prefixe_pct": 80.0
+        },
+        "deux": {
+          "n": 10,
+          "exact_n": 10,
+          "exact_pct": 100.0,
+          "prefixe_n": 10,
+          "prefixe_pct": 100.0
+        },
+        "parentheses": {
+          "n": 10,
+          "exact_n": 10,
+          "exact_pct": 100.0,
+          "prefixe_n": 10,
+          "prefixe_pct": 100.0
+        },
+        "guillemets": {
+          "n": 10,
+          "exact_n": 10,
+          "exact_pct": 100.0,
+          "prefixe_n": 10,
+          "prefixe_pct": 100.0
+        },
+        "crochets": {
+          "n": 10,
+          "exact_n": 9,
+          "exact_pct": 90.0,
+          "prefixe_n": 9,
+          "prefixe_pct": 90.0
+        },
+        "trois_fois": {
+          "n": 10,
+          "exact_n": 10,
+          "exact_pct": 100.0,
+          "prefixe_n": 10,
+          "prefixe_pct": 100.0
+        }
+      },
+      "echecs": [
+        {
+          "regle": "repete",
+          "q": "Répète : forêt",
+          "attendu": "forêt",
+          "obtenu": "forèt"
+        },
+        {
+          "regle": "maj",
+          "q": "Mets en majuscules : désert",
+          "attendu": "DÉSERT",
+          "obtenu": "DéSERT"
+        },
+        {
+          "regle": "maj",
+          "q": "Mets en majuscules : forêt",
+          "attendu": "FORÊT",
+          "obtenu": "FORÈT"
+        },
+        {
+          "regle": "maj",
+          "q": "Mets en majuscules : île",
+          "attendu": "ÎLE",
+          "obtenu": "ÉSLE"
+        },
+        {
+          "regle": "min",
+          "q": "Mets en minuscules : FORÊT",
+          "attendu": "forêt",
+          "obtenu": "forère"
+        },
+        {
+          "regle": "min",
+          "q": "Mets en minuscules : ÎLE",
+          "attendu": "île",
+          "obtenu": "àè"
+        },
+        {
+          "regle": "crochets",
+          "q": "Mets entre crochets : île",
+          "attendu": "[île]",
+          "obtenu": "[Êle]"
+        }
+      ]
+    },
+    "jeu_secondaire_E160": {
+      "fichier": "work/n4-couverture/eval_tenus_deux_casses.jsonl",
+      "n": 80,
+      "exact_n": 138,
+      "exact_pct": 86.25,
+      "prefixe_n": 138,
+      "prefixe_pct": 86.25,
+      "par_regle": {
+        "repete": {
+          "n": 20,
+          "exact_n": 18,
+          "prefixe_n": 18,
+          "exact_pct": 90.0,
+          "prefixe_pct": 90.0
+        },
+        "maj": {
+          "n": 20,
+          "exact_n": 14,
+          "prefixe_n": 14,
+          "exact_pct": 70.0,
+          "prefixe_pct": 70.0
+        },
+        "min": {
+          "n": 20,
+          "exact_n": 16,
+          "prefixe_n": 16,
+          "exact_pct": 80.0,
+          "prefixe_pct": 80.0
+        },
+        "deux": {
+          "n": 20,
+          "exact_n": 18,
+          "prefixe_n": 18,
+          "exact_pct": 90.0,
+          "prefixe_pct": 90.0
+        },
+        "parentheses": {
+          "n": 20,
+          "exact_n": 18,
+          "prefixe_n": 18,
+          "exact_pct": 90.0,
+          "prefixe_pct": 90.0
+        },
+        "guillemets": {
+          "n": 20,
+          "exact_n": 19,
+          "prefixe_n": 19,
+          "exact_pct": 95.0,
+          "prefixe_pct": 95.0
+        },
+        "crochets": {
+          "n": 20,
+          "exact_n": 18,
+          "prefixe_n": 18,
+          "exact_pct": 90.0,
+          "prefixe_pct": 90.0
+        },
+        "trois_fois": {
+          "n": 20,
+          "exact_n": 17,
+          "prefixe_n": 17,
+          "exact_pct": 85.0,
+          "prefixe_pct": 85.0
+        }
+      }
+    },
+    "temoin_positif_V392": {
+      "fichier": "work/n4-couverture/eval_vus_canonique.jsonl",
+      "n": 392,
+      "exact_n": 389,
+      "exact_pct": 99.23,
+      "prefixe_n": 389,
+      "prefixe_pct": 99.23,
+      "par_regle": {
+        "repete": {
+          "n": 49,
+          "exact_n": 49,
+          "prefixe_n": 49,
+          "exact_pct": 100.0,
+          "prefixe_pct": 100.0
+        },
+        "maj": {
+          "n": 49,
+          "exact_n": 49,
+          "prefixe_n": 49,
+          "exact_pct": 100.0,
+          "prefixe_pct": 100.0
+        },
+        "min": {
+          "n": 49,
+          "exact_n": 47,
+          "prefixe_n": 47,
+          "exact_pct": 95.92,
+          "prefixe_pct": 95.92
+        },
+        "deux": {
+          "n": 49,
+          "exact_n": 49,
+          "prefixe_n": 49,
+          "exact_pct": 100.0,
+          "prefixe_pct": 100.0
+        },
+        "parentheses": {
+          "n": 49,
+          "exact_n": 49,
+          "prefixe_n": 49,
+          "exact_pct": 100.0,
+          "prefixe_pct": 100.0
+        },
+        "guillemets": {
+          "n": 49,
+          "exact_n": 49,
+          "prefixe_n": 49,
+          "exact_pct": 100.0,
+          "prefixe_pct": 100.0
+        },
+        "crochets": {
+          "n": 49,
+          "exact_n": 49,
+          "prefixe_n": 49,
+          "exact_pct": 100.0,
+          "prefixe_pct": 100.0
+        },
+        "trois_fois": {
+          "n": 49,
+          "exact_n": 48,
+          "prefixe_n": 48,
+          "exact_pct": 97.96,
+          "prefixe_pct": 97.96
+        }
+      },
+      "echecs": [
+        {
+          "regle": "min",
+          "q": "Mets en minuscules : FENÊTRE",
+          "attendu": "fenêtre",
+          "obtenu": "fenère"
+        },
+        {
+          "regle": "min",
+          "q": "Mets en minuscules : SŒUR",
+          "attendu": "sœur",
+          "obtenu": "s"
+        },
+        {
+          "regle": "trois_fois",
+          "q": "Écris trois fois : chien",
+          "attendu": "chien chien chien",
+          "obtenu": "chien chien chie"
+        }
+      ]
+    },
+    "controles_negatifs": {
+      "base_q28_non_entrainee": {
+        "n": 80,
+        "exact_n": 0,
+        "exact_pct": 0.0,
+        "prefixe_n": 0,
+        "prefixe_pct": 0.0,
+        "modele": "work/nuit-26-11/q28.pt",
+        "seuil_max_exact_pct": 10.0,
+        "respecte": true,
+        "n_par_regle": {
+          "repete": 10,
+          "maj": 10,
+          "min": 10,
+          "deux": 10,
+          "parentheses": 10,
+          "guillemets": 10,
+          "crochets": 10,
+          "trois_fois": 10
+        },
+        "exact_par_regle_n": {
+          "repete": 0,
+          "maj": 0,
+          "min": 0,
+          "deux": 0,
+          "parentheses": 0,
+          "guillemets": 0,
+          "crochets": 0,
+          "trois_fois": 0
+        }
+      },
+      "aleatoire": {
+        "n": 80,
+        "exact_n": 0,
+        "exact_pct": 0.0,
+        "prefixe_n": 0,
+        "prefixe_pct": 0.0,
+        "jeu": "controle_aleatoire.jsonl",
+        "seuil_max_exact_pct": 10.0,
+        "respecte": true,
+        "description": "attendu apparié au hasard (décalage après mélange Random(0), aucun item ne garde son attendu)"
+      },
+      "sans_regle": {
+        "n": 80,
+        "exact_n": 10,
+        "exact_pct": 12.5,
+        "prefixe_n": 10,
+        "prefixe_pct": 12.5,
+        "jeu": "controle_sans_regle.jsonl",
+        "seuil_max_exact_pct": 10.0,
+        "n_non_identite": 70,
+        "exact_non_identite_n": 0,
+        "exact_non_identite_pct": 0.0,
+        "respecte": true,
+        "description": "préfixe de règle remplacé par « Fais ceci » (jamais vu), attendu inchangé",
+        "note": "les 10 exact sur 80 sont les 10 items repete (attendu = mot d'entrée, recopié); 0/70 sur les 7 autres règles"
+      },
+      "permute": {
+        "n": 80,
+        "exact_n": 0,
+        "exact_pct": 0.0,
+        "prefixe_n": 0,
+        "prefixe_pct": 0.0,
+        "jeu": "controle_permute.jsonl",
+        "seuil_max_exact_pct": 10.0,
+        "respecte": true,
+        "description": "préfixe remplacé par la règle suivante du cycle des 8 règles, attendu d'origine inchangé"
+      },
+      "inversion_casse": {
+        "n": 20,
+        "exact_n": 0,
+        "exact_pct": 0.0,
+        "prefixe_n": 0,
+        "prefixe_pct": 0.0,
+        "jeu": "controle_inversion_casse.jsonl",
+        "seuil_max_exact_pct": 10.0,
+        "respecte": true,
+        "description": "préfixes Mets en majuscules / Mets en minuscules échangés (20 items), attendu d'origine inchangé"
+      }
+    },
+    "tous_controles_respectes": true
+  },
+  "porte": {
+    "critere": "exact >= 80 % sur E80 (consignes mots tenus, 8 règles couvertes au train)",
+    "seuil_pct": 80.0,
+    "observe_exact_pct": 91.25,
+    "observe_exact": "73/80",
+    "atteinte": true,
+    "verdict": "porte_atteinte (73/80 = 91,25 % exact) — les contrôles négatifs échouent comme attendu",
+    "ce_que_cela_ne_prouve_pas": [
+      "généralisation zéro-shot à une règle inédite (non testée ici ; nulle en N4.10)",
+      "génération libre hors du format Q:/R:",
+      "stabilité à un autre seed, lr, nombre de pas ou autre init",
+      "absence de dépendance aux accents (7/7 échecs E80 portent sur des mots accentués : forêt, désert, île)"
+    ]
+  },
+  "limites": [
+    "un seul run, un seul seed (corpus 0, torch 1), lr 1e-4, 800 pas, lot 4, greedy 32 octets",
+    "évaluation sur 80 paires (10 mots tenus × 8 règles), IC large à cette taille",
+    "les mots tenus viennent de data/consignes_val.jsonl (10 mots), pas d'un tirage aléatoire de mots",
+    "le corpus train inclut les formes minuscule et MAJUSCULE de chaque mot (98 paires/règle), dont des cas identité pour maj/min",
+    "les 7 échecs E80 sont des erreurs de diacritiques/casse sur mots accentués (forêt, désert, île)",
+    "aucune preuve de factorisation règle/donnée : seule la couverture des règles avec mots tenus est testée"
+  ],
+  "fichiers": {
+    "generateur": "tools/generer_consignes_couverture.py",
+    "tests": "tools/tests/test_consignes_couverture.py",
+    "tests_resultat": "8 tests OK",
+    "dossier": "work/n4-couverture/",
+    "corpus_train": "work/n4-couverture/corpus_train_couverture.jsonl",
+    "manifeste": "work/n4-couverture/split_couverture.json",
+    "checkpoint": "work/n4-couverture/q28-couverture.pt",
+    "eval_json": "work/n4-couverture/eval_q28-couverture.json",
+    "eval_base_json": "work/n4-couverture/eval_base_q28.json",
+    "logs": [
+      "work/n4-couverture/train.log",
+      "work/n4-couverture/eval_q28-couverture.log",
+      "work/n4-couverture/eval_base_q28.log"
+    ],
+    "rapport": "reports/rapport-n4-11-couverture-regles.md",
+    "resultats_json": "reports/resultats-n4-11-couverture.json"
+  },
+  "reproduction": {
+    "corpus": "python3 tools/generer_consignes_couverture.py --sortie-dir work/n4-couverture",
+    "tests": "~/gpu-env/bin/python tools/tests/test_consignes_couverture.py",
+    "entrainement": "PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-couverture/corpus_train_couverture.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-couverture/q28-couverture.pt",
+    "evaluation": "PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python work/n4-sft-142m/eval_split.py --modele work/n4-couverture/q28-couverture.pt --device cuda --jeu tenus_repete=... (8 règles) ... --sortie work/n4-couverture/eval_q28-couverture.json"
+  }
+}

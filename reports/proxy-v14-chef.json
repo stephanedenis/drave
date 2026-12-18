@@ -1,0 +1,862 @@
+{
+ "schema": "drave.proxy-v14-chef",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne_roadmap": "N6.6f/v14 pièce 4 — proxy bout-en-bout (états → chef → calibration → lexique)",
+ "statut": "proxy_bout_en_bout_mesure_non_integre",
+ "sous_lexique": true,
+ "integre": false,
+ "verdict": {
+  "chiffre": "3 articles DUDH, 150 états × 5 folds moyennisés : calibration chef couverture 0.8053 / inconnu 0.1947 / confiance 0.2340 (lexique 0.2193) ; statut Ł3 31 vrai/11 inconnu/0 faux vs lexique 33/9/0 ; 53 paires : corr. centrée 0.0745, MRR 0.1262 (aléatoire 0.0944, identité lexique 1.0000) ; chef sous le lexique, non intégré.",
+  "sous_lexique": true,
+  "integre": false
+ },
+ "dispositif": {
+  "chaine": "états natifs fins-de-mots (150×384) → 5 folds chef MLP torch moyennisés → tête calibration_v14 (τ=0,01) → comparaison lexique sur mêmes mots/paires",
+  "etats": {
+   "npz": "work/adaptateur-v14/etats-fins-mots-dudh.npz",
+   "sha256": "a8bd428d2403a31059643ad02a293127931a009e8abc0b5f25f5981658cf663f",
+   "forme_X": [
+    150,
+    384
+   ],
+   "mots": 150,
+   "articles": {
+    "1": 34,
+    "2": 99,
+    "3": 17
+   },
+   "mots_couverts_lexique": 55,
+   "paires_alignees_couvertes": 53
+  },
+  "chef": {
+   "npz": "reports/chef-v14-mlp-torch.npz",
+   "meta": "reports/chef-v14-mlp-torch.meta.json",
+   "sha256": "330c22d7baa9a59a1fb2f0074c1a6759d6e0f31f8047859997897e3655b37b3e",
+   "folds": 5,
+   "entree": 384,
+   "cache": 64,
+   "sortie": 14,
+   "statut_meta": "sous_le_lexique_non_integre",
+   "sous_lexique_meta": true,
+   "integre_meta": false,
+   "choix_folds": "les 5 folds sont appliqués à chacun des 150 états ; leurs prédictions normalisées sont moyennées puis renormalisées",
+   "rechargement": "numpy seul, sans torch",
+   "cpu_uniquement": true
+  },
+  "lexique": {
+   "meta": "reports/lexique-v14-30k.meta.json",
+   "npz": "reports/lexique-v14-30k.npz",
+   "sha256_attendu": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+   "sha256_calcule": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+   "sha256_verifie": true,
+   "mots": 22999,
+   "atomes": 14
+  },
+  "corpus": {
+   "txt": "data/udhr/_fra.txt",
+   "sha256_txt": "60afb568319a860cc16966b2146af15c52d027a85df58b9b062cbbafeb7f3dec",
+   "identique_articles_propres_jsonl": true,
+   "articles": {
+    "1": {
+     "id": "DUDH_fr_art_1",
+     "caracteres": 186,
+     "sha256_texte": "45bd2c4d3b45b2524729cdb7a2616bb7e9b7861f243f07326029c8232fe410bf"
+    },
+    "2": {
+     "id": "DUDH_fr_art_2",
+     "caracteres": 623,
+     "sha256_texte": "3a56d6335a0e8eb779f6a0af6e2d2957bd6efa1070ffa980d96ceec183d96601"
+    },
+    "3": {
+     "id": "DUDH_fr_art_3",
+     "caracteres": 75,
+     "sha256_texte": "350bee53d9f17eee890e249953ad32f1ce934e632e4a9d50e82935f1f637a816"
+    }
+   }
+  },
+  "calibration": {
+   "outil": "tools/calibration_v14.py",
+   "tau_vrai": 0.01,
+   "seuil_couverture": 0.9,
+   "formule_confiance": "1 - H/log(14)",
+   "mots_agreges": "mêmes 55 mots couverts (76 mots de contenu) pour chef et lexique"
+  },
+  "graines": {
+   "poids_permutes": 0,
+   "poids_aleatoires": 1,
+   "texte_melange": 3
+  },
+  "outil": "tools/proxy_v14.py",
+  "sorties": {
+   "json": "reports/proxy-v14-chef.json",
+   "work": "work/proxy-v14"
+  }
+ },
+ "predictions_chef": {
+  "n_lignes": 150,
+  "finies": true,
+  "non_negatif": true,
+  "normalisees": true,
+  "sommes_min": 1.0,
+  "sommes_max": 1.0,
+  "atomes_non_nuls_min": 10,
+  "atomes_non_nuls_max": 13,
+  "argmax_distincts": 1,
+  "confiance_moyenne": 0.285733,
+  "std_entre_mots_moyenne": 0.012194,
+  "non_trivial": true,
+  "folds_appliques": 5,
+  "moyenne_pred_normalisees": true,
+  "choix_folds": "les 5 folds sont appliqués à chacun des 150 états ; leurs prédictions normalisées sont moyennées puis renormalisées (moyenne de probabilités)",
+  "sha256_moyenne": "54cde97d564aa31f4eb3ab82088f5609398f99ee1f6bc2140578ff302a03cd05",
+  "sha256_par_fold": [
+   "11a237faa90d84dcd63ef274d8d69d4b517a460b820871884fbbe138791a8984",
+   "45145ebca680940d53db8918612fa0d62457dcd34df54b613f17ee8823848b58",
+   "947d5f21fe7d7bcce0b68616bb095b133d3f04147bcf484cfd6da3199011be0c",
+   "108b04445a12af614b39412c041b5421cf8fcc979fe1a9fee04569551044826e",
+   "aec762570d5817d026a8b1281cba36df6988e4a96ae38c2d2732691c66890a6a"
+  ]
+ },
+ "calibration": {
+  "articles": {
+   "1": {
+    "chef": {
+     "degres": {
+      "∃": 0.400109,
+      "∆": 0.022677,
+      "∼": 0.070293,
+      "↗": 0.00028,
+      "⊙": 0.137302,
+      "⧖": 0.072895,
+      "◇": 0.033711,
+      "№": 0.005871,
+      "⊕": 0.087397,
+      "⊗": 0.10514,
+      "λ": 0.021807,
+      "⊞": 0.042518,
+      "≍": 0.0,
+      "≡": 0.0
+     },
+     "couverture": 0.9412,
+     "inconnu": 0.0588,
+     "confiance": 0.2645,
+     "statut_l3": {
+      "∃": "vrai",
+      "∆": "vrai",
+      "∼": "vrai",
+      "↗": "inconnu",
+      "⊙": "vrai",
+      "⧖": "vrai",
+      "◇": "vrai",
+      "№": "inconnu",
+      "⊕": "vrai",
+      "⊗": "vrai",
+      "λ": "vrai",
+      "⊞": "vrai",
+      "≍": "inconnu",
+      "≡": "inconnu"
+     },
+     "statut_l3_compte": {
+      "vrai": 10,
+      "inconnu": 4,
+      "faux": 0
+     },
+     "inconnu_declare": true,
+     "couverture_sous_seuil": false,
+     "jetons": 34,
+     "mots_contenu": 17,
+     "mots_connus": 16,
+     "mots_hors_lexique": 1,
+     "mots_sans_degres": 0,
+     "n_mots_avec_degres": 16,
+     "degres_somme": 1.0,
+     "tau_vrai": 0.01,
+     "seuil_couverture": 0.9,
+     "confiance_distribution": {
+      "mots_contenu": {
+       "n": 17,
+       "min": 0.0,
+       "p25": 0.2432,
+       "mediane": 0.2779,
+       "p75": 0.2995,
+       "max": 0.3543,
+       "moyenne": 0.2645
+      },
+      "mots_avec_degres": {
+       "n": 16,
+       "min": 0.199,
+       "p25": 0.2526,
+       "mediane": 0.2793,
+       "p75": 0.3065,
+       "max": 0.3543,
+       "moyenne": 0.281
+      }
+     },
+     "confiance_moyenne_avec_degres": 0.281
+    },
+    "lexique": {
+     "degres": {
+      "∃": 0.402441,
+      "∆": 0.033775,
+      "∼": 0.060591,
+      "↗": 0.00527,
+      "⊙": 0.139706,
+      "⧖": 0.061813,
+      "◇": 0.044517,
+      "№": 0.0279,
+      "⊕": 0.067538,
+      "⊗": 0.088654,
+      "λ": 0.020849,
+      "⊞": 0.044723,
+      "≍": 1.2e-05,
+      "≡": 0.002211
+     },
+     "couverture": 0.9412,
+     "inconnu": 0.0588,
+     "confiance": 0.2451,
+     "statut_l3": {
+      "∃": "vrai",
+      "∆": "vrai",
+      "∼": "vrai",
+      "↗": "inconnu",
+      "⊙": "vrai",
+      "⧖": "vrai",
+      "◇": "vrai",
+      "№": "vrai",
+      "⊕": "vrai",
+      "⊗": "vrai",
+      "λ": "vrai",
+      "⊞": "vrai",
+      "≍": "inconnu",
+      "≡": "inconnu"
+     },
+     "statut_l3_compte": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "inconnu_declare": true,
+     "couverture_sous_seuil": false,
+     "jetons": 34,
+     "mots_contenu": 17,
+     "mots_connus": 16,
+     "mots_hors_lexique": 1,
+     "mots_sans_degres": 0,
+     "n_mots_avec_degres": 16,
+     "degres_somme": 1.0,
+     "tau_vrai": 0.01,
+     "seuil_couverture": 0.9,
+     "confiance_distribution": {
+      "mots_contenu": {
+       "n": 17,
+       "min": 0.0,
+       "p25": 0.2273,
+       "mediane": 0.2378,
+       "p75": 0.2661,
+       "max": 0.5262,
+       "moyenne": 0.2451
+      },
+      "mots_avec_degres": {
+       "n": 16,
+       "min": 0.1742,
+       "p25": 0.2294,
+       "mediane": 0.2407,
+       "p75": 0.2674,
+       "max": 0.5262,
+       "moyenne": 0.2604
+      }
+     },
+     "confiance_moyenne_avec_degres": 0.2604
+    },
+    "degres_ecart_abs_moyen": 0.008298,
+    "statut_l3_identique": false,
+    "statut_l3_divergences": {
+     "№": [
+      "inconnu",
+      "vrai"
+     ]
+    }
+   },
+   "2": {
+    "chef": {
+     "degres": {
+      "∃": 0.412153,
+      "∆": 0.027139,
+      "∼": 0.060961,
+      "↗": 0.0,
+      "⊙": 0.146923,
+      "⧖": 0.063044,
+      "◇": 0.03344,
+      "№": 0.010401,
+      "⊕": 0.090129,
+      "⊗": 0.084359,
+      "λ": 0.026034,
+      "⊞": 0.0453,
+      "≍": 0.000117,
+      "≡": 0.0
+     },
+     "couverture": 0.6415,
+     "inconnu": 0.3585,
+     "confiance": 0.1808,
+     "statut_l3": {
+      "∃": "vrai",
+      "∆": "vrai",
+      "∼": "vrai",
+      "↗": "inconnu",
+      "⊙": "vrai",
+      "⧖": "vrai",
+      "◇": "vrai",
+      "№": "vrai",
+      "⊕": "vrai",
+      "⊗": "vrai",
+      "λ": "vrai",
+      "⊞": "vrai",
+      "≍": "inconnu",
+      "≡": "inconnu"
+     },
+     "statut_l3_compte": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "inconnu_declare": true,
+     "couverture_sous_seuil": true,
+     "jetons": 99,
+     "mots_contenu": 53,
+     "mots_connus": 34,
+     "mots_hors_lexique": 19,
+     "mots_sans_degres": 0,
+     "n_mots_avec_degres": 34,
+     "degres_somme": 1.0,
+     "tau_vrai": 0.01,
+     "seuil_couverture": 0.9,
+     "confiance_distribution": {
+      "mots_contenu": {
+       "n": 53,
+       "min": 0.0,
+       "p25": 0.0,
+       "mediane": 0.2565,
+       "p75": 0.2908,
+       "max": 0.3647,
+       "moyenne": 0.1808
+      },
+      "mots_avec_degres": {
+       "n": 34,
+       "min": 0.2153,
+       "p25": 0.2574,
+       "mediane": 0.2758,
+       "p75": 0.2972,
+       "max": 0.3647,
+       "moyenne": 0.2819
+      }
+     },
+     "confiance_moyenne_avec_degres": 0.2819
+    },
+    "lexique": {
+     "degres": {
+      "∃": 0.395276,
+      "∆": 0.027254,
+      "∼": 0.065742,
+      "↗": 0.006066,
+      "⊙": 0.144566,
+      "⧖": 0.05706,
+      "◇": 0.03786,
+      "№": 0.027264,
+      "⊕": 0.071331,
+      "⊗": 0.090724,
+      "λ": 0.024686,
+      "⊞": 0.049856,
+      "≍": 3.2e-05,
+      "≡": 0.002283
+     },
+     "couverture": 0.6415,
+     "inconnu": 0.3585,
+     "confiance": 0.1638,
+     "statut_l3": {
+      "∃": "vrai",
+      "∆": "vrai",
+      "∼": "vrai",
+      "↗": "inconnu",
+      "⊙": "vrai",
+      "⧖": "vrai",
+      "◇": "vrai",
+      "№": "vrai",
+      "⊕": "vrai",
+      "⊗": "vrai",
+      "λ": "vrai",
+      "⊞": "vrai",
+      "≍": "inconnu",
+      "≡": "inconnu"
+     },
+     "statut_l3_compte": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "inconnu_declare": true,
+     "couverture_sous_seuil": true,
+     "jetons": 99,
+     "mots_contenu": 53,
+     "mots_connus": 34,
+     "mots_hors_lexique": 19,
+     "mots_sans_degres": 0,
+     "n_mots_avec_degres": 34,
+     "degres_somme": 1.0,
+     "tau_vrai": 0.01,
+     "seuil_couverture": 0.9,
+     "confiance_distribution": {
+      "mots_contenu": {
+       "n": 53,
+       "min": 0.0,
+       "p25": 0.0,
+       "mediane": 0.226,
+       "p75": 0.2621,
+       "max": 0.3651,
+       "moyenne": 0.1638
+      },
+      "mots_avec_degres": {
+       "n": 34,
+       "min": 0.1715,
+       "p25": 0.234,
+       "mediane": 0.2595,
+       "p75": 0.2706,
+       "max": 0.3651,
+       "moyenne": 0.2554
+      }
+     },
+     "confiance_moyenne_avec_degres": 0.2554
+    },
+    "degres_ecart_abs_moyen": 0.006493,
+    "statut_l3_identique": true,
+    "statut_l3_divergences": {}
+   },
+   "3": {
+    "chef": {
+     "degres": {
+      "∃": 0.428382,
+      "∆": 0.027592,
+      "∼": 0.058542,
+      "↗": 0.0,
+      "⊙": 0.144595,
+      "⧖": 0.062866,
+      "◇": 0.02662,
+      "№": 0.003362,
+      "⊕": 0.092931,
+      "⊗": 0.101006,
+      "λ": 0.021644,
+      "⊞": 0.03246,
+      "≍": 0.0,
+      "≡": 0.0
+     },
+     "couverture": 0.8333,
+     "inconnu": 0.1667,
+     "confiance": 0.2567,
+     "statut_l3": {
+      "∃": "vrai",
+      "∆": "vrai",
+      "∼": "vrai",
+      "↗": "inconnu",
+      "⊙": "vrai",
+      "⧖": "vrai",
+      "◇": "vrai",
+      "№": "inconnu",
+      "⊕": "vrai",
+      "⊗": "vrai",
+      "λ": "vrai",
+      "⊞": "vrai",
+      "≍": "inconnu",
+      "≡": "inconnu"
+     },
+     "statut_l3_compte": {
+      "vrai": 10,
+      "inconnu": 4,
+      "faux": 0
+     },
+     "inconnu_declare": true,
+     "couverture_sous_seuil": true,
+     "jetons": 17,
+     "mots_contenu": 6,
+     "mots_connus": 5,
+     "mots_hors_lexique": 1,
+     "mots_sans_degres": 0,
+     "n_mots_avec_degres": 5,
+     "degres_somme": 1.0,
+     "tau_vrai": 0.01,
+     "seuil_couverture": 0.9,
+     "confiance_distribution": {
+      "mots_contenu": {
+       "n": 6,
+       "min": 0.0,
+       "p25": 0.2841,
+       "mediane": 0.295,
+       "p75": 0.3076,
+       "max": 0.358,
+       "moyenne": 0.2567
+      },
+      "mots_avec_degres": {
+       "n": 5,
+       "min": 0.282,
+       "p25": 0.2905,
+       "mediane": 0.2995,
+       "p75": 0.3102,
+       "max": 0.358,
+       "moyenne": 0.3081
+      }
+     },
+     "confiance_moyenne_avec_degres": 0.3081
+    },
+    "lexique": {
+     "degres": {
+      "∃": 0.449972,
+      "∆": 0.019594,
+      "∼": 0.055979,
+      "↗": 0.002829,
+      "⊙": 0.145686,
+      "⧖": 0.052811,
+      "◇": 0.037862,
+      "№": 0.018429,
+      "⊕": 0.074186,
+      "⊗": 0.076887,
+      "λ": 0.023698,
+      "⊞": 0.040323,
+      "≍": 0.000168,
+      "≡": 0.001576
+     },
+     "couverture": 0.8333,
+     "inconnu": 0.1667,
+     "confiance": 0.249,
+     "statut_l3": {
+      "∃": "vrai",
+      "∆": "vrai",
+      "∼": "vrai",
+      "↗": "inconnu",
+      "⊙": "vrai",
+      "⧖": "vrai",
+      "◇": "vrai",
+      "№": "vrai",
+      "⊕": "vrai",
+      "⊗": "vrai",
+      "λ": "vrai",
+      "⊞": "vrai",
+      "≍": "inconnu",
+      "≡": "inconnu"
+     },
+     "statut_l3_compte": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "inconnu_declare": true,
+     "couverture_sous_seuil": true,
+     "jetons": 17,
+     "mots_contenu": 6,
+     "mots_connus": 5,
+     "mots_hors_lexique": 1,
+     "mots_sans_degres": 0,
+     "n_mots_avec_degres": 5,
+     "degres_somme": 1.0,
+     "tau_vrai": 0.01,
+     "seuil_couverture": 0.9,
+     "confiance_distribution": {
+      "mots_contenu": {
+       "n": 6,
+       "min": 0.0,
+       "p25": 0.257,
+       "mediane": 0.2844,
+       "p75": 0.3103,
+       "max": 0.3586,
+       "moyenne": 0.249
+      },
+      "mots_avec_degres": {
+       "n": 5,
+       "min": 0.2561,
+       "p25": 0.2596,
+       "mediane": 0.3093,
+       "p75": 0.3106,
+       "max": 0.3586,
+       "moyenne": 0.2988
+      }
+     },
+     "confiance_moyenne_avec_degres": 0.2988
+    },
+    "degres_ecart_abs_moyen": 0.009069,
+    "statut_l3_identique": false,
+    "statut_l3_divergences": {
+     "№": [
+      "inconnu",
+      "vrai"
+     ]
+    }
+   }
+  },
+  "agregat": {
+   "chef": {
+    "couverture_moyenne": 0.805333,
+    "inconnu_moyen": 0.194667,
+    "confiance_moyenne": 0.234,
+    "statut_l3_total": {
+     "vrai": 31,
+     "inconnu": 11,
+     "faux": 0
+    }
+   },
+   "lexique": {
+    "couverture_moyenne": 0.805333,
+    "inconnu_moyen": 0.194667,
+    "confiance_moyenne": 0.2193,
+    "statut_l3_total": {
+     "vrai": 33,
+     "inconnu": 9,
+     "faux": 0
+    }
+   },
+   "statut_l3_divergences_total": 2,
+   "statut_l3_divergences": [
+    {
+     "art": 1,
+     "atome": "№",
+     "chef": "inconnu",
+     "lexique": "vrai"
+    },
+    {
+     "art": 3,
+     "atome": "№",
+     "chef": "inconnu",
+     "lexique": "vrai"
+    }
+   ],
+   "statut_l3_accord_atomes": 40,
+   "statut_l3_total_atomes": 42,
+   "couverture_inconnu_identiques_par_construction": true,
+   "note": "couverture/inconnu mesurés contre le lexique sur les mêmes 76 mots de contenu (55 connus) : identiques par construction ; le chef n'a pas de vocabulaire propre"
+  }
+ },
+ "comparaison_paires": {
+  "n_paires": 53,
+  "n_mots_uniques": 47,
+  "correlation_profil_moyenne": 0.977651,
+  "correlation_profil_mediane": 0.984747,
+  "correlation_profil_min": 0.870239,
+  "correlation_profil_max": 0.998135,
+  "correlation_centree_paires": 0.074478,
+  "cosinus_moyen": 0.982996,
+  "mae_moyen": 0.016812,
+  "ecart_max_moyen": 0.058532,
+  "confiance_chef_moyenne": 0.28424,
+  "confiance_lexique_moyenne": 0.258401,
+  "concentration_max_atome_chef": 0.409974,
+  "concentration_max_atome_lexique": 0.40052,
+  "statut_l3_chef": {
+   "vrai": 539,
+   "inconnu": 41,
+   "faux": 162
+  },
+  "statut_l3_lexique": {
+   "vrai": 580,
+   "inconnu": 160,
+   "faux": 2
+  },
+  "statut_l3_accord_cellules": 539,
+  "statut_l3_total_cellules": 742,
+  "statut_l3_accord_taux": 0.726415,
+  "mrr": {
+   "n_paires": 53,
+   "n_cibles_uniques": 47,
+   "chef": 0.126243,
+   "chef_rang_median": 23.0,
+   "lexique_identite": 1.0,
+   "attendu_aleatoire": 0.094425,
+   "gain_chef_vs_aleatoire": 0.031818,
+   "note": "cibles = 47 vecteurs lexique uniques ; le lexique se retrouve lui-même (identité triviale, pas une performance apprise)"
+  },
+  "par_article": {
+   "1": 16,
+   "2": 32,
+   "3": 5
+  }
+ },
+ "ecart_au_lexique": {
+  "sous_lexique": true,
+  "integre": false,
+  "reference_entrainement": {
+   "mrr_mlp_torch": 0.0209,
+   "mrr_lexique": 0.0262,
+   "ecart_mrr": 0.0053,
+   "corr_mlp_torch": 0.0878,
+   "corr_lexique": 0.1617,
+   "source": "reports/chef-v14-mlp-torch.meta.json"
+  },
+  "proxy_dudh": {
+   "statut_l3_vrai_chef": 31,
+   "statut_l3_vrai_lexique": 33,
+   "ecart_statut_vrai": -2,
+   "confiance_chef_moyenne": 0.234,
+   "confiance_lexique_moyenne": 0.2193,
+   "ecart_confiance": 0.0147,
+   "correlation_centree_paires": 0.074478,
+   "mrr_chef": 0.126243,
+   "mrr_attendu_aleatoire": 0.094425,
+   "mrr_lexique_identite": 1.0,
+   "ecart_mrr_vs_identite_triviale": -0.873757
+  },
+  "phrase": "Le chef reste sous le lexique (référence : MRR 0,0209 < 0,0262 ; corr. 0,0878 < 0,1617 ; proxy : 2 atomes vrai perdus au statut Ł3 et corr. centrée 0,0745) ; la couverture/inconnu sont celles du lexique (mêmes mots, identiques par construction). L'intégration n'est pas faite."
+ },
+ "controles_negatifs": {
+  "poids_permutes": {
+   "graine": 0,
+   "permutation_atomes": [
+    3,
+    2,
+    0,
+    5,
+    4,
+    7,
+    13,
+    10,
+    11,
+    6,
+    9,
+    12,
+    8,
+    1
+   ],
+   "predictions": {
+    "n_lignes": 150,
+    "finies": true,
+    "non_negatif": true,
+    "normalisees": true,
+    "sommes_min": 1.0,
+    "sommes_max": 1.0,
+    "atomes_non_nuls_min": 10,
+    "atomes_non_nuls_max": 13,
+    "argmax_distincts": 1,
+    "confiance_moyenne": 0.285733,
+    "std_entre_mots_moyenne": 0.012194,
+    "non_trivial": true,
+    "ecart_max_vs_reference": 0.545986,
+    "ecart_moyen_vs_reference": 0.092647,
+    "differente_de_reference": true,
+    "non_trivial_et_divergente": true
+   },
+   "vs_lexique_paires": {
+    "correlation_profil_moyenne": -0.090485,
+    "correlation_centree_paires": -0.025959,
+    "confiance_chef_moyenne": 0.28424,
+    "statut_l3_chef": {
+     "vrai": 539,
+     "inconnu": 41,
+     "faux": 162
+    },
+    "mrr_chef": 0.091113
+   }
+  },
+  "poids_aleatoires": {
+   "graine": 1,
+   "echelle": 0.1,
+   "predictions": {
+    "n_lignes": 150,
+    "finies": true,
+    "non_negatif": true,
+    "normalisees": true,
+    "sommes_min": 1.0,
+    "sommes_max": 1.0,
+    "atomes_non_nuls_min": 11,
+    "atomes_non_nuls_max": 14,
+    "argmax_distincts": 13,
+    "confiance_moyenne": 0.077654,
+    "std_entre_mots_moyenne": 0.036977,
+    "non_trivial": true,
+    "ecart_max_vs_reference": 0.514901,
+    "ecart_moyen_vs_reference": 0.077278,
+    "differente_de_reference": true,
+    "non_trivial_et_divergente": true
+   },
+   "vs_lexique_paires": {
+    "correlation_profil_moyenne": 0.032489,
+    "correlation_centree_paires": -0.019302,
+    "confiance_chef_moyenne": 0.078432,
+    "statut_l3_chef": {
+     "vrai": 693,
+     "inconnu": 31,
+     "faux": 18
+    },
+    "mrr_chef": 0.10389
+   }
+  },
+  "texte_melange": {
+   "graine": 3,
+   "longueur_caracteres": 886,
+   "note": "texte sans états natifs précalculés : degres_mots vide pour le chef",
+   "chef": {
+    "couverture": 0.0,
+    "inconnu": 1.0,
+    "confiance": 0.0,
+    "statut_l3_compte": {
+     "vrai": 0,
+     "inconnu": 14,
+     "faux": 0
+    },
+    "inconnu_declare": true,
+    "jetons": 140,
+    "mots_contenu": 102,
+    "mots_connus": 0
+   },
+   "lexique": {
+    "couverture": 0.0,
+    "inconnu": 1.0,
+    "confiance": 0.0,
+    "statut_l3_compte": {
+     "vrai": 0,
+     "inconnu": 14,
+     "faux": 0
+    },
+    "inconnu_declare": true,
+    "jetons": 140,
+    "mots_contenu": 102,
+    "mots_connus": 0
+   },
+   "attendu": "couverture=0, inconnu=1, confiance=0, 14 inconnu"
+  },
+  "sha256_altere_chef": {
+   "refuse": true,
+   "code": "sha256_altere"
+  },
+  "sha256_altere_lexique": {
+   "refuse": true,
+   "code": "CALIB_LEX_SHA256"
+  },
+  "determinisme": {
+   "identique": true,
+   "sha256_run1": "a9f4e82f74ce7772d0305cb70729729f73690f41145eed7545ba58f923c87673",
+   "sha256_run2": "a9f4e82f74ce7772d0305cb70729729f73690f41145eed7545ba58f923c87673"
+  },
+  "json_strict": {
+   "allow_nan": false,
+   "relecture_stricte": true,
+   "constantes_refusees": [
+    "NaN",
+    "Infinity",
+    "-Infinity"
+   ],
+   "sha256_mesure": "a9f4e82f74ce7772d0305cb70729729f73690f41145eed7545ba58f923c87673"
+  }
+ },
+ "limites": [
+  "Corpus minuscule : 3 articles DUDH français, 150 états fins-de-mots ; n = 53 paires alignées couvertes (47 mots uniques).",
+  "Couverture et inconnu sont mesurés contre le lexique sur les mêmes 76 mots de contenu (55 connus) : identiques par construction ; le chef produit aussi 14 degrés pour les 95 mots hors lexique, non évalués par le contrat RSN.",
+  "Choix des folds : les 5 folds (entraînés sur 80 % chacun) sont appliqués à tous les états puis moyennisés ; ce n'est pas une validation croisée sur DUDH.",
+  "La corrélation de profil 0,9777 est portée par le profil moyen commun (∃≈0,40) ; la corrélation centrée 0,0745 mesure la structure par mot.",
+  "Le MRR 0,1262 porte sur 53 paires / 47 cibles, non comparable au MRR 0,0209 du checkpoint (2000 paires) ; l'identité lexique 1,0 est triviale.",
+  "Confiance = 1 - H/log(14) non validée empiriquement ; statut Ł3 dépend de τ=0,01 et du seuil de couverture 0,90.",
+  "Texte mélangé testé sans états natifs précalculés (degres_mots vide) ; poids de contrôle modifiés en mémoire, sans réentraînement ni nouveau checkpoint.",
+  "Pas de rôles/ordre/identité, pas d'intégration moteur ; CPU uniquement, aucun torch requis pour ce proxy."
+ ],
+ "non_integration": "Proxy mesuré hors moteur : aucune intégration dans Drave, aucun basculement du décomposeur Panini vers le chef, aucune prétention que le chef bat le lexique.",
+ "sorties_work": {
+  "dossier": "work/proxy-v14",
+  "predictions_npz": "work/proxy-v14/predictions-chef-dudh.npz",
+  "mesure_copie": "work/proxy-v14/mesure-copie.json"
+ },
+ "reproduction": "python3 tools/proxy_v14.py --json reports/proxy-v14-chef.json --work work/proxy-v14"
+}

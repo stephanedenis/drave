@@ -1,0 +1,215 @@
+{
+  "schema": "drave.a6.2-int4-robustesse",
+  "version": 1,
+  "date": "2026-12-18",
+  "ligne": "A6.2",
+  "titre": "A6.2 — robustesse de int4 groupé G=32 : autre graine (A) et autre corpus français (B)",
+  "dispositif": {
+    "outil_reutilise": "tools/a62_flux_int6.py (non modifié)",
+    "orchestrateur": "tools/a62_int4_robustesse.py",
+    "modele": "work/n2h/base-propre.drvm",
+    "corpus": [
+      "data/corpus_en_val.txt",
+      "data/corpus_fr_val.txt"
+    ],
+    "tranches_octets": {
+      "train": [
+        0,
+        2048
+      ],
+      "dev": [
+        10000,
+        10512
+      ],
+      "test": [
+        20000,
+        21024
+      ]
+    },
+    "seq": 128,
+    "device": "cpu",
+    "seuil_qualite": "PPL_int4 <= 1,01 * PPL_f32_appris_top1 du même run",
+    "seuil_flux": "flux <= 931737,6 o/jeton ou ratio / top-2 f32 >= 10"
+  },
+  "configuration": {
+    "A": "autre graine de politique (--seed 7), corpus data/corpus_en_val.txt",
+    "B": "autre corpus français data/corpus_fr_val.txt (graine par défaut)"
+  },
+  "commandes_pre_enregistrees": [
+    "~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json work/a6.2-int4-robustesse/mesure_A_seed7_en.json --seed 7 --corpus data/corpus_en_val.txt",
+    "~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json work/a6.2-int4-robustesse/mesure_B_seed20261218_fr.json --corpus data/corpus_fr_val.txt"
+  ],
+  "resultats": [
+    {
+      "id": "A",
+      "description": "autre graine de politique (seed=7), corpus anglais",
+      "statut": "MESURE",
+      "corpus": "data/corpus_en_val.txt",
+      "graine_politique": 7,
+      "graine_demandee": 7,
+      "commande": [
+        "/home/stephane/gpu-env/bin/python",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/a62_flux_int6.py",
+        "--mesure",
+        "--json",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/a6.2-int4-robustesse/mesure_A_seed7_en.json",
+        "--seed",
+        "7",
+        "--corpus",
+        "data/corpus_en_val.txt"
+      ],
+      "json_mesure": "work/a6.2-int4-robustesse/mesure_A_seed7_en.json",
+      "duree_mesure_s": 15.917,
+      "reference_f32": {
+        "perplexite_test": 32.2952,
+        "seuil_qualite_1_01_ref": 32.618152,
+        "formule": "PPL_test <= 1,01 * PPL(f32 appris top-1 du même run)",
+        "corpus_sha256_test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+      },
+      "int4_g32": {
+        "perplexite_test": 32.4768,
+        "ecart_ppl_vs_ref_pct": 0.5623,
+        "ecart_relatif_ppl_vs_ref": 0.005623,
+        "delta_nll_vs_ref": {
+          "delta_moyen": 0.00561,
+          "ic95_bas": -0.01787,
+          "ic95_haut": 0.02919
+        },
+        "flux_octets_par_jeton": 727920,
+        "reference_top2_f32_par_jeton": 9317376,
+        "ratio_flux_div_top2": 12.8,
+        "ratio_flux_div_dense": 51.2,
+        "seuil_flux_allegement": 931737.6,
+        "qualite_ok": true,
+        "flux_ok": true,
+        "porte_atteinte": true
+      },
+      "controle_int2": {
+        "perplexite_test": 35.4535,
+        "ecart_ppl_vs_ref_pct": 9.7795,
+        "chute_confirmee": true,
+        "critere": "PPL_int2 > 32.618152"
+      },
+      "cli": {
+        "seuil_qualite_verdict": 32.618152,
+        "seuil_qualite_mesure": 32.618152,
+        "booleen_qualite": true,
+        "booleen_porte": true,
+        "booleen_int2_chute": true,
+        "coherent_qualite": true,
+        "coherent_porte": true,
+        "coherent_int2": true
+      },
+      "controles_cli": {
+        "determinisme": true,
+        "modele_original_intact": true,
+        "refus_tous_nommes": true,
+        "json_strict_serialisation": true,
+        "split_fuite_octets": 0
+      },
+      "verdict_nomme": "PORTE_ATTEINTE",
+      "negatifs_nommes": []
+    },
+    {
+      "id": "B",
+      "description": "autre corpus français, graine par défaut",
+      "statut": "MESURE",
+      "corpus": "data/corpus_fr_val.txt",
+      "graine_politique": 20261218,
+      "graine_demandee": null,
+      "commande": [
+        "/home/stephane/gpu-env/bin/python",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/a62_flux_int6.py",
+        "--mesure",
+        "--json",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/a6.2-int4-robustesse/mesure_B_seed20261218_fr.json",
+        "--corpus",
+        "data/corpus_fr_val.txt"
+      ],
+      "json_mesure": "work/a6.2-int4-robustesse/mesure_B_seed20261218_fr.json",
+      "duree_mesure_s": 15.453,
+      "reference_f32": {
+        "perplexite_test": 3.9254,
+        "seuil_qualite_1_01_ref": 3.964654,
+        "formule": "PPL_test <= 1,01 * PPL(f32 appris top-1 du même run)",
+        "corpus_sha256_test": "ba51d5bc42e67fcfed29efcf8c02b7246e2be8b5d66675fbdee2d5bf8056b510"
+      },
+      "int4_g32": {
+        "perplexite_test": 3.9899,
+        "ecart_ppl_vs_ref_pct": 1.6431,
+        "ecart_relatif_ppl_vs_ref": 0.016431,
+        "delta_nll_vs_ref": {
+          "delta_moyen": 0.01631,
+          "ic95_bas": -7e-05,
+          "ic95_haut": 0.03414
+        },
+        "flux_octets_par_jeton": 727920,
+        "reference_top2_f32_par_jeton": 9317376,
+        "ratio_flux_div_top2": 12.8,
+        "ratio_flux_div_dense": 51.2,
+        "seuil_flux_allegement": 931737.6,
+        "qualite_ok": false,
+        "flux_ok": true,
+        "porte_atteinte": false
+      },
+      "controle_int2": {
+        "perplexite_test": 5.5495,
+        "ecart_ppl_vs_ref_pct": 41.3741,
+        "chute_confirmee": true,
+        "critere": "PPL_int2 > 3.964654"
+      },
+      "cli": {
+        "seuil_qualite_verdict": 32.618152,
+        "seuil_qualite_mesure": 3.964654,
+        "booleen_qualite": true,
+        "booleen_porte": true,
+        "booleen_int2_chute": false,
+        "coherent_qualite": false,
+        "coherent_porte": false,
+        "coherent_int2": false
+      },
+      "controles_cli": {
+        "determinisme": true,
+        "modele_original_intact": true,
+        "refus_tous_nommes": true,
+        "json_strict_serialisation": true,
+        "split_fuite_octets": 0
+      },
+      "verdict_nomme": "PORTE_NON_ATTEINTE_QUALITE",
+      "negatifs_nommes": [
+        "PORTE_NON_ATTEINTE_QUALITE",
+        "INCOHERENCE_SEUIL_QUALITE_CLI",
+        "INCOHERENCE_PORTE_CLI",
+        "INCOHERENCE_CONTROLE_INT2_CLI"
+      ]
+    }
+  ],
+  "verdict_global": {
+    "critere": "porte tenue ssi qualité (PPL <= 1,01 x réf f32 du run) ET flux (<= 931737,6 o ou ratio >= 10) ET mesure non refusée",
+    "porte_tient_sur_les_deux": false,
+    "configurations_porte_atteinte": [
+      "A"
+    ],
+    "configurations_en_negatif_ou_refus": [
+      "B"
+    ],
+    "configurations_refusees": [],
+    "negatifs_nommes": [
+      "B:PORTE_NON_ATTEINTE_QUALITE",
+      "B:INCOHERENCE_SEUIL_QUALITE_CLI",
+      "B:INCOHERENCE_PORTE_CLI",
+      "B:INCOHERENCE_CONTROLE_INT2_CLI"
+    ],
+    "note": "1/2 configuration(s) satisfont la porte ; négatifs : B:PORTE_NON_ATTEINTE_QUALITE, B:INCOHERENCE_SEUIL_QUALITE_CLI, B:INCOHERENCE_PORTE_CLI, B:INCOHERENCE_CONTROLE_INT2_CLI"
+  },
+  "limites": [
+    "petit modèle local 11,8 M (6 blocs, 8 experts, top-2), pas le 30B",
+    "quantification post-entraînement (PTQ) sans calibration ni réentraînement",
+    "1 024 jetons de test par configuration (8 séquences de 128), un seul corpus par config",
+    "le CLI --seed ne modifie pas les poids de la politique (init zéro, Adam pleine passe déterministe) : A reproduit exactement les métriques de la référence, seule la graine du bootstrap change ; la robustesse à une vraie variation de politique n'est pas testée",
+    "le CLI utilise SEUIL_PPL en dur (32,618152) pour ses booléens qualité/porte et int2 ; en FR il déclare à tort qualité/porte vraies et int2 non concluant ; l'orchestrateur recalcule relativement à la référence f32 du même run",
+    "le contrôle reference_f32 du CLI est calibré sur le corpus anglais et vaut faux en FR ; il n'est pas utilisé comme critère de verdict ici",
+    "le flux est un compte d'octets, pas une mesure matérielle (latence, bande passante, lots)",
+    "corpus FR court (231 694 octets) et très prévisible (PPL f32 de référence 3,9254) : la marge relative qualité y est plus fragile (+1,64 % pour int4 G=32)"
+  ]
+}

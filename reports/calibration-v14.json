@@ -1,0 +1,470 @@
+{
+ "schema": "drave.calibration-v14",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne_roadmap": "N6.6f",
+ "statut": "tete_calibration_lexique_proxy_non_integree",
+ "instrument": {
+  "lexique_npz": "reports/lexique-v14-30k.npz",
+  "lexique_meta": "reports/lexique-v14-30k.meta.json",
+  "sha256_attendu": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+  "sha256_calcule": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+  "sha256_verifie": true,
+  "mots": 22999,
+  "atomes": 14,
+  "ybar_somme": 0.986101,
+  "conversion_par_mot": "clip(Ȳ + ligne_du_lexique, 0) / somme",
+  "confiance_par_mot": "1 - H(p)/log(14) (concentration normalisée)"
+ },
+ "parametres": {
+  "tau_vrai": 0.01,
+  "source_tau": "tools/rsn_atomes.py:TAU_VRAI",
+  "seuil_couverture": 0.9,
+  "seuil_couverture_note": "seuil de garde documenté (non mesuré), paramétrable",
+  "tokenisation": "NFC + minuscules + regex lettres Unicode [^\\W\\d_]+ (élisions coupées)",
+  "mots_contenu": "proxy jetons de longueur >= 2 hors STOPWORDS_FR (repris de dhatu_v14_fr.py)",
+  "normalisation_degres": "moyenne des distributions par mot des mots de contenu avec degré ; somme 1 ; arrondi 6 + ajustement du plus grand atome",
+  "statut_l3_regle": "vrai si degre_non_arrondi >= tau_vrai ; sinon inconnu si degre > 0 ou inconnu_declare ; sinon faux",
+  "inconnu_declare_regle": "couverture < seuil_couverture ou mot hors lexique ou mot sans degre ou aucun mot de contenu",
+  "graine_melange": 0
+ },
+ "corpus": {
+  "source": "data/udhr/articles_propres.jsonl",
+  "source_sha256": "7ccac9c3c641a72ac3aaa726c743ada8369d2419fbcb334c1da0a4833d2d7a6d",
+  "iso3": "fra",
+  "articles": [
+   1,
+   2,
+   3
+  ],
+  "textes_sha256": {
+   "1": "45bd2c4d3b45b2524729cdb7a2616bb7e9b7861f243f07326029c8232fe410bf",
+   "2": "3a56d6335a0e8eb779f6a0af6e2d2957bd6efa1070ffa980d96ceec183d96601",
+   "3": "350bee53d9f17eee890e249953ad32f1ce934e632e4a9d50e82935f1f637a816"
+  }
+ },
+ "articles": [
+  {
+   "degres": {
+    "∃": 0.402441,
+    "∆": 0.033775,
+    "∼": 0.060591,
+    "↗": 0.00527,
+    "⊙": 0.139706,
+    "⧖": 0.061813,
+    "◇": 0.044517,
+    "№": 0.0279,
+    "⊕": 0.067538,
+    "⊗": 0.088654,
+    "λ": 0.020849,
+    "⊞": 0.044723,
+    "≍": 1.2e-05,
+    "≡": 0.002211
+   },
+   "confiance": 0.2451,
+   "inconnu": 0.0588,
+   "couverture": 0.9412,
+   "statut_l3": {
+    "∃": "vrai",
+    "∆": "vrai",
+    "∼": "vrai",
+    "↗": "inconnu",
+    "⊙": "vrai",
+    "⧖": "vrai",
+    "◇": "vrai",
+    "№": "vrai",
+    "⊕": "vrai",
+    "⊗": "vrai",
+    "λ": "vrai",
+    "⊞": "vrai",
+    "≍": "inconnu",
+    "≡": "inconnu"
+   },
+   "langue": "fra",
+   "tau_vrai": 0.01,
+   "seuil_couverture": 0.9,
+   "inconnu_declare": true,
+   "couverture_sous_seuil": false,
+   "jetons": 34,
+   "mots_contenu": 17,
+   "mots_connus": 16,
+   "mots_hors_lexique": 1,
+   "mots_sans_degres": 0,
+   "hors_lexique": [
+    "autres"
+   ],
+   "couverture_tous_jetons": 0.4706,
+   "inconnu_tous_jetons": 0.5294,
+   "degres_somme": 1.0,
+   "confiance_moyenne_avec_degres": 0.2604,
+   "n_mots_avec_degres": 16,
+   "confiance_distribution": {
+    "mots_contenu": {
+     "n": 17,
+     "min": 0.0,
+     "p25": 0.2273,
+     "mediane": 0.2378,
+     "p75": 0.2661,
+     "max": 0.5262,
+     "moyenne": 0.2451
+    },
+    "mots_avec_degres": {
+     "n": 16,
+     "min": 0.1742,
+     "p25": 0.2294,
+     "mediane": 0.2407,
+     "p75": 0.2674,
+     "max": 0.5262,
+     "moyenne": 0.2604
+    }
+   },
+   "statut_l3_compte": {
+    "vrai": 11,
+    "inconnu": 3,
+    "faux": 0
+   },
+   "sha256_texte": "45bd2c4d3b45b2524729cdb7a2616bb7e9b7861f243f07326029c8232fe410bf",
+   "art": 1,
+   "source": {
+    "fichier": "udhr_fra.xml",
+    "iso3": "fra",
+    "nom": "French",
+    "art": 1,
+    "variante": "fra"
+   }
+  },
+  {
+   "degres": {
+    "∃": 0.395276,
+    "∆": 0.027254,
+    "∼": 0.065742,
+    "↗": 0.006066,
+    "⊙": 0.144566,
+    "⧖": 0.05706,
+    "◇": 0.03786,
+    "№": 0.027264,
+    "⊕": 0.071331,
+    "⊗": 0.090724,
+    "λ": 0.024686,
+    "⊞": 0.049856,
+    "≍": 3.2e-05,
+    "≡": 0.002283
+   },
+   "confiance": 0.1638,
+   "inconnu": 0.3585,
+   "couverture": 0.6415,
+   "statut_l3": {
+    "∃": "vrai",
+    "∆": "vrai",
+    "∼": "vrai",
+    "↗": "inconnu",
+    "⊙": "vrai",
+    "⧖": "vrai",
+    "◇": "vrai",
+    "№": "vrai",
+    "⊕": "vrai",
+    "⊗": "vrai",
+    "λ": "vrai",
+    "⊞": "vrai",
+    "≍": "inconnu",
+    "≡": "inconnu"
+   },
+   "langue": "fra",
+   "tau_vrai": 0.01,
+   "seuil_couverture": 0.9,
+   "inconnu_declare": true,
+   "couverture_sous_seuil": true,
+   "jetons": 99,
+   "mots_contenu": 53,
+   "mots_connus": 34,
+   "mots_hors_lexique": 19,
+   "mots_sans_degres": 0,
+   "hors_lexique": [
+    "autonome",
+    "autre",
+    "fait",
+    "libertés",
+    "limitation",
+    "non",
+    "notamment",
+    "personne",
+    "peut",
+    "proclamés",
+    "prévaloir",
+    "ressortissante",
+    "sans",
+    "sociale",
+    "soit",
+    "sous",
+    "souveraineté",
+    "tutelle"
+   ],
+   "couverture_tous_jetons": 0.3434,
+   "inconnu_tous_jetons": 0.6566,
+   "degres_somme": 1.0,
+   "confiance_moyenne_avec_degres": 0.2554,
+   "n_mots_avec_degres": 34,
+   "confiance_distribution": {
+    "mots_contenu": {
+     "n": 53,
+     "min": 0.0,
+     "p25": 0.0,
+     "mediane": 0.226,
+     "p75": 0.2621,
+     "max": 0.3651,
+     "moyenne": 0.1638
+    },
+    "mots_avec_degres": {
+     "n": 34,
+     "min": 0.1715,
+     "p25": 0.234,
+     "mediane": 0.2595,
+     "p75": 0.2706,
+     "max": 0.3651,
+     "moyenne": 0.2554
+    }
+   },
+   "statut_l3_compte": {
+    "vrai": 11,
+    "inconnu": 3,
+    "faux": 0
+   },
+   "sha256_texte": "3a56d6335a0e8eb779f6a0af6e2d2957bd6efa1070ffa980d96ceec183d96601",
+   "art": 2,
+   "source": {
+    "fichier": "udhr_fra.xml",
+    "iso3": "fra",
+    "nom": "French",
+    "art": 2,
+    "variante": "fra"
+   }
+  },
+  {
+   "degres": {
+    "∃": 0.449972,
+    "∆": 0.019594,
+    "∼": 0.055979,
+    "↗": 0.002829,
+    "⊙": 0.145686,
+    "⧖": 0.052811,
+    "◇": 0.037862,
+    "№": 0.018429,
+    "⊕": 0.074186,
+    "⊗": 0.076887,
+    "λ": 0.023698,
+    "⊞": 0.040323,
+    "≍": 0.000168,
+    "≡": 0.001576
+   },
+   "confiance": 0.249,
+   "inconnu": 0.1667,
+   "couverture": 0.8333,
+   "statut_l3": {
+    "∃": "vrai",
+    "∆": "vrai",
+    "∼": "vrai",
+    "↗": "inconnu",
+    "⊙": "vrai",
+    "⧖": "vrai",
+    "◇": "vrai",
+    "№": "vrai",
+    "⊕": "vrai",
+    "⊗": "vrai",
+    "λ": "vrai",
+    "⊞": "vrai",
+    "≍": "inconnu",
+    "≡": "inconnu"
+   },
+   "langue": "fra",
+   "tau_vrai": 0.01,
+   "seuil_couverture": 0.9,
+   "inconnu_declare": true,
+   "couverture_sous_seuil": true,
+   "jetons": 17,
+   "mots_contenu": 6,
+   "mots_connus": 5,
+   "mots_hors_lexique": 1,
+   "mots_sans_degres": 0,
+   "hors_lexique": [
+    "personne"
+   ],
+   "couverture_tous_jetons": 0.2941,
+   "inconnu_tous_jetons": 0.7059,
+   "degres_somme": 1.0,
+   "confiance_moyenne_avec_degres": 0.2988,
+   "n_mots_avec_degres": 5,
+   "confiance_distribution": {
+    "mots_contenu": {
+     "n": 6,
+     "min": 0.0,
+     "p25": 0.257,
+     "mediane": 0.2844,
+     "p75": 0.3103,
+     "max": 0.3586,
+     "moyenne": 0.249
+    },
+    "mots_avec_degres": {
+     "n": 5,
+     "min": 0.2561,
+     "p25": 0.2596,
+     "mediane": 0.3093,
+     "p75": 0.3106,
+     "max": 0.3586,
+     "moyenne": 0.2988
+    }
+   },
+   "statut_l3_compte": {
+    "vrai": 11,
+    "inconnu": 3,
+    "faux": 0
+   },
+   "sha256_texte": "350bee53d9f17eee890e249953ad32f1ce934e632e4a9d50e82935f1f637a816",
+   "art": 3,
+   "source": {
+    "fichier": "udhr_fra.xml",
+    "iso3": "fra",
+    "nom": "French",
+    "art": 3,
+    "variante": "fra"
+   }
+  }
+ ],
+ "agregat": {
+  "couverture_moyenne": 0.8053,
+  "inconnu_moyen": 0.1947,
+  "confiance_moyenne": 0.2193,
+  "statut_l3_total": {
+   "vrai": 33,
+   "inconnu": 9,
+   "faux": 0
+  },
+  "articles_inconnu_declare": 3,
+  "confiance_distribution_pool": {
+   "n": 76,
+   "min": 0.0,
+   "p25": 0.0,
+   "mediane": 0.2384,
+   "p75": 0.2662,
+   "max": 0.5262,
+   "moyenne": 0.1887
+  }
+ },
+ "controles": {
+  "determinisme": {
+   "repetitions": 2,
+   "identique": true,
+   "par_article": {
+    "1": {
+     "identique": true,
+     "sha256": "b5dec487f01f866a0c621702340359ec24287019007a2f2f8ce21f6f7b850e4b"
+    },
+    "2": {
+     "identique": true,
+     "sha256": "ec6c67510224c81135b9225c430cd895b945e4ffd0ebf5f309895e5cb525dac6"
+    },
+    "3": {
+     "identique": true,
+     "sha256": "8949b7500f519a9c4e05e226bf9a691d661bfa7826b24150ae97e7c212418b95"
+    }
+   }
+  },
+  "melange_mots": {
+   "attendu": "annotation invariante (sac de mots)",
+   "identique": true,
+   "par_article": [
+    {
+     "art": 1,
+     "identique": true,
+     "couverture": 0.9412,
+     "confiance": 0.2451
+    },
+    {
+     "art": 2,
+     "identique": true,
+     "couverture": 0.6415,
+     "confiance": 0.1638
+    },
+    {
+     "art": 3,
+     "identique": true,
+     "couverture": 0.8333,
+     "confiance": 0.249
+    }
+   ]
+  },
+  "hors_lexique": {
+   "texte": "zorglub xanadu qwerty blorft zzzzz qqqqq xxxxx",
+   "couverture": 0.0,
+   "inconnu": 1.0,
+   "confiance": 0.0,
+   "inconnu_declare": true,
+   "statut_l3_compte": {
+    "vrai": 0,
+    "inconnu": 14,
+    "faux": 0
+   },
+   "degres_somme": 0.0,
+   "couverture_nulle": true,
+   "inconnu_eleve": true
+  },
+  "melange_caracteres": {
+   "attendu": "couverture ~0 et inconnu eleve",
+   "graines": [
+    {
+     "graine": 0,
+     "couverture": 0.0476,
+     "inconnu": 0.9524,
+     "confiance": 0.0188,
+     "statut_l3_compte": {
+      "vrai": 10,
+      "inconnu": 4,
+      "faux": 0
+     },
+     "degres_somme": 1.0
+    },
+    {
+     "graine": 1,
+     "couverture": 0.0,
+     "inconnu": 1.0,
+     "confiance": 0.0,
+     "statut_l3_compte": {
+      "vrai": 0,
+      "inconnu": 14,
+      "faux": 0
+     },
+     "degres_somme": 0.0
+    }
+   ],
+   "couverture_nulle": true,
+   "inconnu_eleve": true
+  },
+  "refus_nan": {
+   "refuse": true,
+   "code": "CALIB_NAN",
+   "message": "CALIB_NAN: droits/∃ = NaN"
+  },
+  "refus_inf": {
+   "refuse": true,
+   "code": "CALIB_INF",
+   "message": "CALIB_INF: droits/∃ = +inf"
+  },
+  "refus_sha256": {
+   "refuse": true,
+   "code": "CALIB_LEX_SHA256",
+   "message": "CALIB_LEX_SHA256: LEX_SHA256 : attendu aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae, calculé da3aab254f029d8ea41c69ed36d57779580de17c0a22c6f475643abbd7fb5c32"
+  },
+  "json_strict": {
+   "allow_nan": false,
+   "verifie": true
+  }
+ },
+ "limites": [
+  "calibration sur le lexique/proxy, pas sur le chef v14",
+  "pas de roles ni de tokenisation du decomposeur (regex + STOPWORDS_FR comme proxy)",
+  "confiance = concentration normalisee par mot, non validee empiriquement",
+  "seuil de couverture 0,90 = garde documentee, non mesuree",
+  "aucune integration dans le moteur, aucun golden des 3 articles",
+  "checkpoint chef-v14-mlp-torch present mais non consomme/evalue ici",
+  "le lexique reste l'instrument de reference ; on ne pretend pas le battre"
+ ]
+}

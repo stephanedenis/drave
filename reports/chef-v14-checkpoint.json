@@ -1,0 +1,254 @@
+{
+ "schema": "drave.chef-v14-checkpoint",
+ "version": 1,
+ "date": "2026-12-18",
+ "piece": "N6.6f/v14 piece 1",
+ "chef": "v14-mlp-torch",
+ "statut": "sous_le_lexique_non_integre",
+ "sous_lexique": true,
+ "integre": false,
+ "fichiers": {
+  "npz": "reports/chef-v14-mlp-torch.npz",
+  "meta": "reports/chef-v14-mlp-torch.meta.json",
+  "predictions_entrainement": "work/chef-v14/predictions-entrainement.npz",
+  "reference_json": "reports/chef-v14-mlp-torch.json",
+  "rapport": "reports/rapport-chef-v14-checkpoint.md"
+ },
+ "sha256_npz": "330c22d7baa9a59a1fb2f0074c1a6759d6e0f31f8047859997897e3655b37b3e",
+ "npz_taille_octets": 509505,
+ "nb_flottants_poids": 127750,
+ "nb_flottants_scalers": 3840,
+ "dispositif": {
+  "paires": 2000,
+  "features": "Z_mots",
+  "etats": "work/nuit-27-11/etats-2k.npz",
+  "source": "work/nuit-27-11/paires-30k.json",
+  "torch": "2.15.0+cpu",
+  "graine": 0,
+  "folds": 5,
+  "cpu_uniquement": true
+ },
+ "hyperparametres": {
+  "architecture": "384->64->14",
+  "entree": 384,
+  "cache": 64,
+  "sortie": 14,
+  "activation": "ReLU",
+  "dropout": 0.2,
+  "optimiseur": "Adam",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "epoques_max": 300,
+  "patience": 20,
+  "fraction_validation": 0.1,
+  "perte": "MSE sur distribution normalisee (clamp >= 0, somme = 1)",
+  "arret_precoce": "perte de validation, patience 20, delta 1e-6, poids finaux conserves (pas de restauration du meilleur poids)",
+  "restauration_meilleur_poids": false,
+  "graine_par_fold": "graine + fold",
+  "decoupage": "random.Random(graine).shuffle(range(2000)), 5 folds contigus de 400",
+  "standardisation": "ajustee sur le train du fold, std nul remplace par 1.0"
+ },
+ "verification": {
+  "ok": true,
+  "sha256_verifie": true,
+  "sha256": "330c22d7baa9a59a1fb2f0074c1a6759d6e0f31f8047859997897e3655b37b3e",
+  "tenseurs_verifies": true,
+  "nb_tenseurs": 30,
+  "npz_taille_octets": 509505,
+  "tolerance": {
+   "max_abs": 1e-05,
+   "moyenne_abs": 1e-06
+  },
+  "max_abs_diff": 1.5090455107724665e-07,
+  "moyenne_abs_diff": 8.264210709379009e-09,
+  "paires_verifiees": 2000,
+  "predictions_reproduites": true,
+  "metriques_reproduites": true,
+  "folds": [
+   {
+    "fold": 0,
+    "n_test": 400,
+    "max_abs_diff": 1.3976992041531133e-07,
+    "moyenne_abs_diff": 8.08676244105441e-09,
+    "mrr": 0.0203,
+    "corr": 0.0782,
+    "mrr_meta": 0.0203,
+    "corr_meta": 0.0782
+   },
+   {
+    "fold": 1,
+    "n_test": 400,
+    "max_abs_diff": 1.3027069822868498e-07,
+    "moyenne_abs_diff": 8.430140407355646e-09,
+    "mrr": 0.0248,
+    "corr": 0.0902,
+    "mrr_meta": 0.0248,
+    "corr_meta": 0.0902
+   },
+   {
+    "fold": 2,
+    "n_test": 400,
+    "max_abs_diff": 1.262661442069657e-07,
+    "moyenne_abs_diff": 7.987025606931984e-09,
+    "mrr": 0.0203,
+    "corr": 0.0868,
+    "mrr_meta": 0.0203,
+    "corr_meta": 0.0868
+   },
+   {
+    "fold": 3,
+    "n_test": 400,
+    "max_abs_diff": 1.444350345991552e-07,
+    "moyenne_abs_diff": 8.570560562616411e-09,
+    "mrr": 0.0228,
+    "corr": 0.0991,
+    "mrr_meta": 0.0228,
+    "corr_meta": 0.0991
+   },
+   {
+    "fold": 4,
+    "n_test": 400,
+    "max_abs_diff": 1.5090455107724665e-07,
+    "moyenne_abs_diff": 8.246564528936595e-09,
+    "mrr": 0.0163,
+    "corr": 0.0845,
+    "mrr_meta": 0.0163,
+    "corr_meta": 0.0845
+   }
+  ],
+  "metriques_recalculees": {
+   "mlp_torch": {
+    "mrr_moyen": 0.0209,
+    "mrr_ecart": 0.0029,
+    "mrr_par_fold": [
+     0.0203,
+     0.0248,
+     0.0203,
+     0.0228,
+     0.0163
+    ],
+    "corr_moyenne": 0.0878,
+    "corr_par_fold": [
+     0.0782,
+     0.0902,
+     0.0868,
+     0.0991,
+     0.0845
+    ]
+   }
+  }
+ },
+ "metriques": {
+  "lexique": {
+   "mrr_moyen": 0.0262,
+   "mrr_ecart": 0.0027,
+   "mrr_par_fold": [
+    0.0219,
+    0.0275,
+    0.0301,
+    0.0262,
+    0.0251
+   ],
+   "corr_moyenne": 0.1617,
+   "corr_par_fold": [
+    0.1521,
+    0.175,
+    0.1729,
+    0.1572,
+    0.1514
+   ]
+  },
+  "ridge": {
+   "mrr_moyen": 0.0183,
+   "mrr_ecart": 0.0009,
+   "mrr_par_fold": [
+    0.019,
+    0.0178,
+    0.0169,
+    0.0195,
+    0.0181
+   ],
+   "corr_moyenne": 0.1046,
+   "corr_par_fold": [
+    0.1219,
+    0.1262,
+    0.109,
+    0.0906,
+    0.0752
+   ]
+  },
+  "mlp_torch": {
+   "mrr_moyen": 0.0209,
+   "mrr_ecart": 0.0029,
+   "mrr_par_fold": [
+    0.0203,
+    0.0248,
+    0.0203,
+    0.0228,
+    0.0163
+   ],
+   "corr_moyenne": 0.0878,
+   "corr_par_fold": [
+    0.0782,
+    0.0902,
+    0.0868,
+    0.0991,
+    0.0845
+   ]
+  },
+  "mlp_torch_nul": {
+   "mrr_moyen": 0.0168,
+   "mrr_ecart": 0.0015,
+   "mrr_par_fold": [
+    0.0142,
+    0.0185,
+    0.0177,
+    0.0162,
+    0.0172
+   ]
+  }
+ },
+ "comparaison": {
+  "torch_bat_ridge": true,
+  "torch_bat_lexique": false,
+  "sous_lexique": true,
+  "integre": false,
+  "verdict": "sous_le_lexique_non_integre",
+  "ecart_mrr_lexique_moins_torch": 0.0053
+ },
+ "reference_json_identique": true,
+ "controles_negatifs": {
+  "sha256_altere": {
+   "refus_attendu": "sha256_altere",
+   "refus_obtenu": "sha256_altere",
+   "nomme": true,
+   "message": "REFUS[sha256_altere] sha256 du npz 330c22d7baa9a59a1fb2f0074c1a6759d6e0f31f8047859997897e3655b37b3e != sha256 du meta 030c22d7baa9a59a1fb2f0074c1a6759d6e0f31f8047859997897e3655b37b3e"
+  },
+  "tenseur_manquant": {
+   "refus_attendu": "tenseur_manquant",
+   "refus_obtenu": "tenseur_manquant",
+   "nomme": true,
+   "message": "REFUS[tenseur_manquant] tenseur manquant : f0_w1"
+  },
+  "forme_invalide": {
+   "refus_attendu": "forme_invalide",
+   "refus_obtenu": "forme_invalide",
+   "nomme": true,
+   "message": "REFUS[forme_invalide] tenseur f1_w2 : forme (14, 63) != attendue (14, 64)"
+  },
+  "prediction_divergente": {
+   "refus_attendu": "prediction_divergente",
+   "refus_obtenu": "prediction_divergente",
+   "nomme": true,
+   "message": "REFUS[prediction_divergente] fold 0 : max_abs=1.242e-01 (tol 1.0e-05), moyenne_abs=6.689e-03 (tol 1.0e-06)"
+  }
+ },
+ "limites": [
+  "inférence vérifiée sur les 2 000 paires de work/nuit-27-11/etats-2k.npz (chaque paire est test dans exactement un fold) ; pas de nouvelles entrées",
+  "chargement numpy float64 à partir de poids float32 : écart borné par la tolérance documentée",
+  "sha256 couvre le .npz ; le .meta n'est pas scellé cryptographiquement (pas de signature)",
+  "dropout 0.2 actif à l'entraînement seulement ; inférence en mode eval",
+  "le chef reste sous le lexique et non intégré ; aucun checkpoint existant modifié",
+  "reproduction dépendante de torch 2.15.0+cpu, du découpage et de la graine (testée avec work/venv-torch)"
+ ]
+}

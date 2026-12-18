@@ -84,7 +84,7 @@ règle) et la consolidation des trois tables de bandes de `materiel.rs` restent 
 ## Voir aussi
 
 - [la bande des experts](rapport-a2.6-bande-experts.md) · [la règle](rapport-a2.6-bande-experts.md#la-règle-sait-chiffrer-les-experts-18-11-après-la-mesure) ·
-  [le backlog A2.6](../docs/pilotage/backlog/A2.6-ordonnanceur.md) · [le mode d'emploi](../docs/pilotage/backlog/A2.6-ordonnanceur.md#le-branchement-mode-demploi-relevé-le-19-11)
+  [le backlog A2.6](../docs/pilotage/backlog/A2.6-ordonnanceur.md) · [le mode d'emploi](../docs/pilotage/backlog/A2.6-ordonnanceur.md#le-branchement-mode-demploi-relevé-le-1911--fait-le-2411)
 
 ## La décision (19/11, 12 h) — le cache des experts passe par la règle
 

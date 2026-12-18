@@ -50,4 +50,4 @@ inchangé). La question est : **adopte-t-on le routage (b) comme comportement pa
 ## Voir aussi
 
 - [le tagger sur le gold 612](rapport-tagger-612.md) · [la préparation du lot](rapport-tagger-lot-612-prep.md) ·
-  [le lecteur](../docs/pilotage/roadmap.md#programme-r--le-lecteur)
+  [le lecteur](../docs/pilotage/roadmap-r-lecteur.md#programme-r--le-lecteur-la-nouvelle-cible)

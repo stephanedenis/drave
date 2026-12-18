@@ -1,0 +1,168 @@
+{
+  "tache": "N6.7",
+  "statut": "echantillon",
+  "date": "2026-12-18",
+  "chiffre": {
+    "documents": 3,
+    "documents_ok": 3,
+    "refus": 0,
+    "pages": 9,
+    "caracteres": 13010,
+    "octets": 13458,
+    "duree_totale_s": 87.865,
+    "durees_documents_s": [
+      1.214,
+      11.099,
+      75.55
+    ]
+  },
+  "selection": {
+    "critere": "langue == 'fra', 1 <= pages <= 5, uniques par id, tri croissant par id, N premiers",
+    "n_eligibles": 92,
+    "n_demandes": 3,
+    "n_selectionnes": 3,
+    "pages_max_selection": 5,
+    "ids": [
+      "00ef43742237f5ce",
+      "01ddd1cb88a1ef00",
+      "045fff6a8cfbf10d"
+    ],
+    "sources": [
+      "/home/stephane/Data13TB/stephane/Documents/pdf/f202028024_Radar_de_positionnement_facilitation_visuelle.png.pdf",
+      "/home/stephane/Data13TB/stephane/GitHub/Biblio/catalogue_OLD_20260419/Inconnu(e)/001.0 Plans annotes (418)/001.0 Plans annotes - Inconnu(e).pdf",
+      "/home/stephane/Data13TB/stephane/GitHub/Biblio/catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2022, DiagSamCD Douglas (959)/004.0 Inconnu(e) 2022, DiagSamCD Douglas - Inconnu(e).pdf"
+    ]
+  },
+  "documents": [
+    {
+      "id": "00ef43742237f5ce",
+      "source": "/home/stephane/Data13TB/stephane/Documents/pdf/f202028024_Radar_de_positionnement_facilitation_visuelle.png.pdf",
+      "relpath": "f202028024_Radar_de_positionnement_facilitation_visuelle.png.pdf",
+      "source_collection": "pdf",
+      "langue": "fra",
+      "pages": 1,
+      "pages_declarees": 1,
+      "octets": 363,
+      "caracteres": 352,
+      "sha256": "98250e358c862fb38d6df9660940bce453877523d5bccf1629a993669545b630",
+      "duree_s": 1.214,
+      "fichier": "00ef43742237f5ce.txt"
+    },
+    {
+      "id": "01ddd1cb88a1ef00",
+      "source": "/home/stephane/Data13TB/stephane/GitHub/Biblio/catalogue_OLD_20260419/Inconnu(e)/001.0 Plans annotes (418)/001.0 Plans annotes - Inconnu(e).pdf",
+      "relpath": "catalogue_OLD_20260419/Inconnu(e)/001.0 Plans annotes (418)/001.0 Plans annotes - Inconnu(e).pdf",
+      "source_collection": "Biblio",
+      "langue": "fra",
+      "pages": 4,
+      "pages_declarees": 4,
+      "octets": 3502,
+      "caracteres": 3403,
+      "sha256": "742032a752e53f9e4b53bf184cc4b5f4356b87f4f410a7edb7fbe276d1247c7c",
+      "duree_s": 11.099,
+      "fichier": "01ddd1cb88a1ef00.txt"
+    },
+    {
+      "id": "045fff6a8cfbf10d",
+      "source": "/home/stephane/Data13TB/stephane/GitHub/Biblio/catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2022, DiagSamCD Douglas (959)/004.0 Inconnu(e) 2022, DiagSamCD Douglas - Inconnu(e).pdf",
+      "relpath": "catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2022, DiagSamCD Douglas (959)/004.0 Inconnu(e) 2022, DiagSamCD Douglas - Inconnu(e).pdf",
+      "source_collection": "Biblio",
+      "langue": "fra",
+      "pages": 4,
+      "pages_declarees": 4,
+      "octets": 9593,
+      "caracteres": 9255,
+      "sha256": "14a11ba39aa953511fd600c938b83165587aa842af29a31dfaaa5c7bf3968529",
+      "duree_s": 75.55,
+      "fichier": "045fff6a8cfbf10d.txt"
+    }
+  ],
+  "stabilite": {
+    "id_rejoue": "00ef43742237f5ce",
+    "sha256_initial": "98250e358c862fb38d6df9660940bce453877523d5bccf1629a993669545b630",
+    "sha256_rejeu": "98250e358c862fb38d6df9660940bce453877523d5bccf1629a993669545b630",
+    "identique": true,
+    "duree_rejeu_s": 1.209,
+    "commande": "python3 tools/ocr_brut.py --id 00ef43742237f5ce --sortie <tmp>"
+  },
+  "refus_nommes": [
+    {
+      "cas": "pdf_absent",
+      "code": "PDF_ABSENT",
+      "rc": 1,
+      "txt_cree": false,
+      "statut_manifeste": "termine_avec_refus"
+    },
+    {
+      "cas": "non_fra",
+      "code": "LANGUE_NON_FRA",
+      "rc": 1,
+      "txt_cree": false,
+      "statut_manifeste": "termine_avec_refus"
+    },
+    {
+      "cas": "pages_zero",
+      "code": "PAGES_ZERO",
+      "rc": 1,
+      "txt_cree": false,
+      "statut_manifeste": "termine_avec_refus"
+    },
+    {
+      "cas": "non_pdf_texte",
+      "code": "PDF_SANS_PAGES",
+      "rc": 1,
+      "txt_cree": false,
+      "statut_manifeste": "termine_avec_refus"
+    },
+    {
+      "cas": "ocr_vide",
+      "code": "OCR_VIDE",
+      "rc": 1,
+      "txt_cree": false,
+      "statut_manifeste": "termine_avec_refus",
+      "source": "test_unitaire"
+    }
+  ],
+  "controle_negatif": {
+    "cas": "fichier texte non-PDF",
+    "code": "PDF_SANS_PAGES",
+    "rc": 1,
+    "txt_cree": false,
+    "statut_manifeste": "termine_avec_refus",
+    "succes_silencieux": false
+  },
+  "campagne": {
+    "lancee": false,
+    "documents_fra": 186,
+    "contenus_uniques_hash": 76,
+    "selection_prete": 76,
+    "contenus_stockes_par_campagne": 0,
+    "critere": "langue == 'fra', uniques par hash de work/dossier-vivant/ocr-index.jsonl, representant = plus petit id, tri croissant par id",
+    "commande": "python3 tools/ocr_brut.py --campagne"
+  },
+  "dispositif": {
+    "outil": "tools/ocr_brut.py",
+    "reutilise": "tools/ocr_scans.py:ocr_pdf",
+    "tesseract": "5.5.4",
+    "tesseract_chemin": "work/ocr/root/usr/bin/tesseract",
+    "pdftoppm_dpi": 150,
+    "sortie": "work/n6-7-ocr-brut/",
+    "manifeste": "work/n6-7-ocr-brut/manifeste.json",
+    "test": "tools/tests/test_ocr_brut.py",
+    "tests": {
+      "nb": 8,
+      "ok": true,
+      "duree_s": 2.893,
+      "commande": "python3 tools/tests/test_ocr_brut.py"
+    },
+    "commande_echantillon": "python3 tools/ocr_brut.py --echantillon 3",
+    "rapport": "reports/rapport-n6-7-ocr-brut.md"
+  },
+  "limites": [
+    "echantillon de 3 documents (9 pages) seulement ; la campagne des 76 contenus uniques n'est pas lancee et aucun de ces 76 contenus n'est pretendu stocke",
+    "le texte brut re-OCRise n'est pas le texte d'origine de la campagne (non stocke) : la comparaison directe est impossible",
+    "le rejeu identique n'a ete mesure que sur 1 document (1 page) ; tesseract/version/thread pourraient varier",
+    "le cout observe est heterogene (1,214 s a 75,550 s pour 1 a 4 pages) ; pas d'estimation fiable de la duree de la campagne",
+    "en campagne, le texte est plafonne a --pages-max 40 et normalise par ocr_pdf, comme ocr_scans.py"
+  ]
+}

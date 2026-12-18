@@ -12,10 +12,10 @@
 
 | fichier | rôle | remarque |
 |---|---|---|
-| `README.md` | ce qu'est Drave, trois commandes, **où est quoi** | la vitrine, 283 lignes |
+| `README.md` | ce qu'est Drave, trois commandes, **où est quoi** | la vitrine, 333 lignes |
 | `REPRISE.md` | la **check-list de démarrage** : quoi lire, quoi vérifier, les pièges, où écrire | revu le 27/10 |
 | `docs/pilotage/en-cours.md` | l'**état courant** (synthèse, chantiers, questions) | la page vivante |
-| `docs/pilotage/roadmap.md` | le **plan unique** : A, B, N, R et la prochaine action | la feuille de route |
+| `docs/pilotage/roadmap.md` | le **plan unique** : A, B, N, R, I (et S/L/D) et la prochaine action | la feuille de route |
 | `docs/pilotage/backlog/index.md` | le **backlog** : une fiche par fonctionnalité (R et lignes ouvertes A/B/N) | le suivi des contrats |
 | `docs/pilotage/references-non-regression.md` | les **repères chiffrés** (ce qui ne doit pas bouger) | repères + historique |
 | `docs/README.md` | l'**inventaire** de `docs/` | la carte d'orientation |
@@ -53,7 +53,7 @@ Nommage :
 | `plan-*.md`, `roadmap-*.md` (daté), `etat-*.md`, `note-*.md`, `*-pour-drave.md` | un **plan, une note ou un état daté** : ce qui n'est plus vrai quand les chiffres changent | `docs/archive/` — **hors du chargement par défaut** |
 | (sans préfixe) | un **domaine vivant** : méthode, pilotage, théorie, implantation, produit | `docs/<famille>/` |
 
-> **Exception unique** : `docs/pilotage/roadmap.md` est le **plan vivant** (A/B/N/R) ; il ne va pas dans
+> **Exception unique** : `docs/pilotage/roadmap.md` est le **plan vivant** (A/B/N/R/I) ; il ne va pas dans
 > `docs/archive/`. Dès qu'un plan est remplacé, il est archivé sous `roadmap-<sujet>-AAAA-MM-JJ.md`.
 
 ### 1bis. Un tableau qui ne rend pas est un tableau qui n'existe pas

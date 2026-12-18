@@ -25,9 +25,11 @@ mieux que des paramètres ajoutés. La mesure a déjà tranché : la sonde est *
 
 ## Les deux programmes
 
-> La **roadmap** découpe ces deux programmes en **quatre chantiers** : **A** (moteur), **B** (intelligence),
-> **N** (natif) et **R** (lecteur). Les deux programmes de la vision restent l'ordre : le moteur et l'intelligence
-> ne se bloquent pas l'un l'autre ; N et R sont les lignes qui les rendent mesurables.
+> La **roadmap** découpe ces deux programmes en **cinq programmes** : **A** (moteur), **B** (intelligence),
+> **N** (natif), **R** (lecteur) et **I** (interactions), plus les lignes **S** (structures), **L** (langue) et
+> **D** (données). Les deux programmes de la vision restent l'ordre : le moteur et l'intelligence
+> ne se bloquent pas l'un l'autre ; N et R les rendent mesurables, I étend la neutralité aux formats,
+> actions et interactions.
 
 ### Le moteur
 

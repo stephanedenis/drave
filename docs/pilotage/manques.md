@@ -17,10 +17,15 @@
   pas (modules sans CDR), le diagnostic logiciel ne lit ni ID ni verrou (refclk/calibration),
   **3/4 JTAG** (`1-3.2` HS) et les **DAC/CDR** manquent. Mesures : [`usb-4-liens`](../../reports/rapport-usb-4-liens.md),
   [`synthèse 40G`](../../reports/rapport-synthese-40g.md), [`ring-40g-phy`](../../reports/rapport-ring-40g-phy.md).
-- **A6.2 — coût ÷10 non atteint, run 30B non relancé.** Le flux est mesuré (16,6 Mo = 3,12 %,
-  experts 1,097 Go/jeton en RAM, HC 838,86 Mo/passe de 128) et le routage appris donne **÷2 vs
-  top-2 / ÷8 vs dense** (PPL 32,30 vs 35,99) ; la porte « qualité égale, coût ÷10 » reste ouverte.
-  Mesure : [`a6.2-routage-appris`](../../reports/rapport-a6.2-routage-appris.md).
+- **A6.2 — 30B non relancé, marge int4 faible.** Le flux est mesuré (16,6 Mo = 3,12 %, experts
+  1,097 Go/jeton en RAM, HC 838,86 Mo/passe de 128) ; routage appris ÷2 vs top-2 ; int8 ÷8 vs
+  top-2 ; **int4 groupé G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 vs top-2 /
+  ÷51,2 vs dense → porte ÷10 vs top-2 atteinte localement sur l'anglais** (marge qualité 0,43 %, IC95 ΔNLL
+  inclut 0 ; int6 G=64 946 320 manque la cible de 6,50 bits/param). **Négatif robustesse** : le
+  corpus français échoue la qualité (+1,64 %, PPL 3,9899 > 3,9647) et le seed 7 reproduit
+  l'identique (graine inopérante). Restent : calibration/QAT, latence, seuil relatif du CLI et
+  transposition au 30B. Mesures :
+  [`routage`](../../reports/rapport-a6.2-routage-appris.md) · [`quant`](../../reports/rapport-a6.2-flux-quant.md) · [`int6/int4`](../../reports/rapport-a6.2-flux-int6.md).
 - **A3.4 — Colab bloqué** par l'absence de compte/runtime ; **A8.3** reste opt-in (défaut non
   tranché : [`A8.3`](../../reports/rapport-a83-defaut.md)).
 - **Capacité au-delà de la RAM / encodeurs / apprentissage embarqué** : les manques historiques
@@ -31,15 +36,18 @@
 
 - **N1 neural sous le seuil.** Naturel 10× : **13/61 (21,31 %), F1 0,474** (32k : F1 0,505,
   littérature 10,67 %, externe 6,6 %) ; critère 50 % / F1 0,5 non atteint ; **N1 classique reste
-  défaut** ([fiche](../../reports/rapport-n1-neural-naturel-10x.md)).
+  défaut** ; décodage par rôles **négatif** (8/61 F1 0,3730 vs 9/61 F1 0,4308) ([naturel](../../reports/rapport-n1-neural-naturel-10x.md) · [rôles](../../reports/rapport-n1-decodage-roles.md)).
 - **N2 — porte propre à 2,6835** (manque 0,1835) et **palier 1 v4 non validé** (aucun candidat ne
-  passe A, B échoue ; 34 M RoPE à recharger) ([repin](../../reports/rapport-porte-n2-repin.md) ·
+  passe A, B échoue ; 34 M RoPE rechargé en confirmation : refusé R2 0,0920, verdict inchangé) ([repin](../../reports/rapport-porte-n2-repin.md) ·
   [v4](../../reports/palier1-critere-v4.md)).
-- **N4.9/N4.10** : inédites 9/20 exact (0/10 crochets), analogie casse 0/20 ; **N4.6** 0/4 tenus
-  hors échantillon.
-- **N6.6f** : preuve Python+Rust 42/42 faite, mais **v14 seulement audité** (chef sous le lexique,
-  checkpoint/adaptateur/calibration manquants) ; **N6.7** OCR FR 0,477 mesuré, **texte brut de la
-  campagne non conservé** ; **N6.3** signature V14 multilingue à faire.
+- **N4** : split par donnée à 8 règles couvertes **73/80 exact (91,25 %)** (N4.11 ; robuste :
+  34 M 66/80, 1 200 pas 70/80, N4.12) ; mais **règle inédite zéro-shot 0/20 / 0/98** (N4.10) et
+  fragilité aux diacritiques (7/7 échecs accentués) ; **N4.6** 0/4 tenus hors échantillon.
+- **N6.6f** : preuve Python+Rust 42/42 faite ; v14 **non intégré** — pièces 1–2 mesurées
+  (checkpoint MLP torch sérialisé/rejoué, sous le lexique 0,0209 vs 0,0262 ; adaptateur
+  fins-de-mots 150 vs 146 tokens, 4 en trop, 1,351 %), pièces 1–3 livrées + proxy pièce 4 (3 articles, 53 paires, corr. centrée 0,0745, MRR 0,1262,
+  chef sous le lexique, non intégré) ; restent rôles/tokenisation, kind `v14`, golden/parité et
+  intégration ; **N6.7** OCR FR 0,477 mesuré, texte brut **campagne 75/76** stocké (1 refus `OCR_VIDE`, 1 230 pages, 2,65 M car.) ; reste à statuer sur `4167db004ad76d13` (40 p., OCR quasi vide) ; **N6.3** signature V14 multilingue à faire.
 - **N5 gelé** (échelle 50–100 M) jusqu'au verdict de R11 ; négatif de mémoire à 8 pas acquis.
 
 ## 3. Intelligence et lecteur (B, R)

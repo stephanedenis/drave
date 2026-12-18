@@ -29,7 +29,7 @@ un fichier qui s'appelle DRVM.
 | le mot | ce qu'il désigne | où il vit |
 |---|---|---|
 | **DRVM** | le **conteneur** : manifeste, graphe, tenseurs, exécution | [`architecture-native.md`](architecture-native.md) |
-| **`drave-n0`** | le **modèle** : l'instance de 6 blocs qui remplit ce conteneur | [`roadmap.md`](../pilotage/roadmap.md) § N |
+| **`drave-n0`** | le **modèle** : l'instance de 6 blocs qui remplit ce conteneur | [`roadmap-n-natif.md`](../pilotage/roadmap-n-natif.md) |
 | **le régime** | la **manière d'exécuter** : listes valuées, sorties précoces, routes, rejeu | [`format-flux.md`](../implantation/format-flux.md) |
 
 **Ce que le natif n'est pas** : un consommateur de GGUF, un petit Qwen3-MoE, un transformeur dans une boîte
@@ -278,7 +278,7 @@ L'unité de conception n'est pas la couche, c'est le **bloc**. Un bloc a des ent
 **`drave-n0` en une ligne** : 11,47 M de paramètres, **6 blocs**, un vocabulaire d'**octets** (256), une
 attention locale (fenêtre 256), un **FFN creux routé** (8 experts, top-2, k-WTA 25 %), **3 têtes précoces**
 (après les blocs 2, 4, 6), une **cellule de pensée** récurrente et un **pont** entre deux régions. Les chiffres
-et l'état sont dans [`roadmap.md`](../pilotage/roadmap.md) § N ; la décision de conception dans
+et l'état sont dans [`roadmap-n-natif.md`](../pilotage/roadmap-n-natif.md) ; la décision de conception dans
 [`architecture-native.md`](architecture-native.md).
 
 **Les huit types de blocs de DRVM v0** :
@@ -457,7 +457,7 @@ Le graphe ne sert à rien s'il n'est pas **exécuté autrement**. Cinq mécanism
 | **sortie précoce** | on répond avant la fin quand la confiance suffit | [`rapport-deepseek.md`](../../reports/rapport-deepseek.md) |
 | **pensée contractante** | λ < 1, contenu conservé après k pas | [`rapport-deepseek.md`](../../reports/rapport-deepseek.md) |
 | **pont tardif** | une projection entre régions, 30× moins chère que le pont précoce (cible) | [`architecture-native.md`](architecture-native.md) |
-| **FFN creux routé** | 8 experts, top-2, k-WTA 25 % : la sparsité est un budget | [`roadmap.md`](../pilotage/roadmap.md) § N |
+| **FFN creux routé** | 8 experts, top-2, k-WTA 25 % : la sparsité est un budget | [`roadmap-n-natif.md`](../pilotage/roadmap-n-natif.md) |
 | **cache et placement** | le cache KV natif, le placement par bloc | [`rapport-native-cache.md`](../../reports/rapport-native-cache.md) |
 
 ### Rejouer : la pile de déterminisme
@@ -494,7 +494,7 @@ c'est ce qui transforme « ça a l'air de marcher » en « voici le premier pas 
 - **la mémoire manque** : le signal courant est lisible, celui d'il y a 8 pas ne l'est pas ; le tampon gelé lit,
   mais le réseau ne s'en sert pas.
 
-Les trois leçons sont écrites dans [`roadmap.md`](../pilotage/roadmap.md) § N, avec leurs fiches. Elles ne
+Les trois leçons sont écrites dans [`roadmap-n-natif.md`](../pilotage/roadmap-n-natif.md), avec leurs fiches. Elles ne
 condamnent pas le natif : elles disent **où** il faut changer de schéma, ce qui est plus utile qu'un score.
 
 **La quatrième leçon (27/11) : `z` n'est pas un canoniseur.** Le protocole sémantique définit `z` comme la
@@ -704,7 +704,7 @@ Deux corollaires :
   [`format-clusters.md`](../implantation/format-clusters.md)
 - **Le sens** : [`protocole-semantique.md`](protocole-semantique.md) · [`jeux-symboliques.md`](jeux-symboliques.md) ·
   [`semantique-universaux.md`](semantique-universaux.md)
-- **Le plan et l'état** : [`roadmap.md`](../pilotage/roadmap.md) § N · [`en-cours.md`](../pilotage/en-cours.md) ·
+- **Le plan et l'état** : [`roadmap-n-natif.md`](../pilotage/roadmap-n-natif.md) · [`en-cours.md`](../pilotage/en-cours.md) ·
   [`reports/README.md`](../../reports/README.md)
 - **Un bloc impulsionnel concret** : [`diehl-cook.md`](../implantation/diehl-cook.md) — comment un réseau de type
   Diehl & Cook (2015) devient un bloc Drave sans franchir les niveaux.

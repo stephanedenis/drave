@@ -10,8 +10,10 @@
 
 ## Ce qui existe et ce qui manque
 
-Le Programme I est clos : 6 formats, 12 actions, 3 surfaces, 34 commandes, socle I06/I08,
-adaptateurs I12 (fichiers/FUSE/OntoWave/file/sessions/comptes/TLS), 577 tests. Le système
+Le Programme I (I01–I12) est clos : 6 formats, 12 actions, 3 surfaces, 34 commandes, socle I06/I08,
+adaptateurs I12 (fichiers/FUSE/OntoWave/file/sessions/comptes/TLS), 577 tests. Avec **I13
+Interlingua** (vagues 1–10), la suite interaction compte **713 tests** et la porte
+`porte-interlingua` **128 tests**. Le système
 **symbolique** opère les formats/actions/interactions ; le **modèle natif** (`drave-n0`) est
 un MLP numpy jouet (N1/N2 égalité 1,0 ; N3 0,1667 contre minimax 1,0 ; négatif écrit), sans
 décodeur ni politique d'action/dialogue, sans tête dans DRVM (`torch`/B13-T15 absents).
@@ -83,7 +85,11 @@ déterminisme.
 | **3** | C4 étendu (encodeur/décodeur sémantique entraîné, head DRVM si `torch`/gold), corpus enrichi, A/B par surface/action | négatif écrit ou gain mesuré ; limites nommées ; commit |
 | **suite** | C5/C6 durcis, porte/conformité interlingua, docs/roadmap, tout vert | portes vertes, budgets, état/roadmap à jour |
 
-## État au 2026-12-17 (vagues 1–2)
+## État au 2026-12-18 (vagues 1–10)
+
+**Bilan au 18/12** : **713 tests** interaction, porte `porte-interlingua` **128 tests**, gold de
+référence non humain 1 014 items ; les 6 chantiers C1–C6 sont mesurés (la table ci-dessous donne
+les vagues 1–2, le détail des vagues suit).
 
 | chantier | module | tests | résultat clé |
 |---|---|---|---|
@@ -95,7 +101,7 @@ déterminisme.
 | C6 | `boucle_verification.py` | 6 | 36/36 actions×surfaces, 17/17 refus, barrière+audit+rejeu |
 
 Synthèse : [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md).
-**Vague 3 livrée** : parcours intégral (`parcours_interlingua.py`, 3 tests, 13/13 refus), porte `porte-interlingua` (113ᵉ porte, 65 tests, 4,31 s), audit/propriétés (16 tests, 693 cas/397 refus) ; anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression). **Vague 5 livrée** : C3c corpus stratifié/bruité/60 traces, C5c FUSE+verrou Panini, C6c audit chaîné 8/8 tampering ; porte 75 tests, 6,08 s. **Vague 6 livrée** : C4c encodeur bruité, interpréteur stratifié (capacité 1,0=1,0 ; action 0,7857/0,6071), politique 60 traces (famille 0,65 vs 0,7 ; acte final 0,7 vs 0,55) ; porte 79 tests, 9,51 s. **Vague 7 livrée** : C6d audit HMAC+ancre (13 tests), C2d contrats exécutables (211 contrôles, 10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests), fiche backlog I13 ; porte 93 tests, 14,33 s. **Vague 8 post-torch** : T-1 PyTorch C4 CUDA (négatifs C3d/action/politique), T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (exact 0/180 vs symbolique 180/180), T-4 signature Ed25519+rotation ; porte 115 tests, 41,97 s. **Vague 9** : T-5 gold de référence non humain 1 014 items + protocole T15/B13, I13 mesurée, 701 tests, porte 124 tests. **Vague 10 (18/12)** : A6.2 routage appris ÷2 (PPL 32,30 vs 35,99, ÷10 non atteint, 30B non relancé), décodeur hybride gabarit+COPY 180/180 exact (libre 0/180, ablation sans copie 0,0), DRVM renforcé 0,6296 vs NB 0,80 (négatif) ; porte 128 tests.
+**Vague 3 livrée** : parcours intégral (`parcours_interlingua.py`, 3 tests, 13/13 refus), porte `porte-interlingua` (113ᵉ porte, 65 tests, 4,31 s), audit/propriétés (16 tests, 693 cas/397 refus) ; anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression). **Vague 5 livrée** : C3c corpus stratifié/bruité/60 traces, C5c FUSE+verrou Panini, C6c audit chaîné 8/8 tampering ; porte 75 tests, 6,08 s. **Vague 6 livrée** : C4c encodeur bruité, interpréteur stratifié (capacité 1,0=1,0 ; action 0,7857/0,6071), politique 60 traces (famille 0,65 vs 0,7 ; acte final 0,7 vs 0,55) ; porte 79 tests, 9,51 s. **Vague 7 livrée** : C6d audit HMAC+ancre (13 tests), C2d contrats exécutables (211 contrôles, 10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests), fiche backlog I13 ; porte 93 tests, 14,33 s. **Vague 8 post-torch** : T-1 PyTorch C4 CUDA (négatifs C3d/action/politique), T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (exact 0/180 vs symbolique 180/180), T-4 signature Ed25519+rotation ; porte 115 tests, 41,97 s. **Vague 9** : T-5 gold de référence non humain 1 014 items + protocole T15/B13, I13 mesurée (alors 701 tests, porte 124 tests). **Vague 10 (18/12)** : A6.2 routage appris ÷2 (PPL 32,30 vs 35,99, ÷10 non atteint, 30B non relancé), décodeur hybride gabarit+COPY 180/180 exact (libre 0/180, ablation sans copie 0,0), DRVM renforcé 0,6296 vs NB 0,80 (négatif) ; porte 128 tests, **total interaction 713 tests**.
 
 ## Voir aussi
 

@@ -57,7 +57,7 @@ périmètre : ils sont signalés quand ils portent un chiffre utilisé partout.
 
 ## Parcours de lecture conseillé
 
-**Si tu ne lis qu'un document, lis [la vision](vision.md)** (121 lignes) : c'est la
+**Si tu ne lis qu'un document, lis [la vision](vision.md)** (147 lignes) : c'est la
 vision — des listes d'activation plutôt que des matrices, cinq axes, ce que le
 projet n'est pas, et le nom. Tout le reste du dépôt en découle.
 
@@ -67,13 +67,13 @@ Ensuite, dans cet ordre :
    s'appelle Drave, et la table de conversion des anciens noms de variables. À
    lire tôt : tous les rapports antérieurs au 30/09/2026 emploient encore
    « Qtrinet », `QT_*` et `qtrinet-core`.
-2. **[la roadmap](../pilotage/roadmap.md)** — le **plan unique** (A, B, N, R) : l'état réel de chaque
+2. **[la roadmap](../pilotage/roadmap.md)** — le **plan unique** (A, B, N, R, I) : l'état réel de chaque
    chantier et sa prochaine action. C'est le document qui dit ce qui est
-   fait (✅), en cours (🔬), à faire (⏳) ou bloqué (🧱) ; le détail mesuré est dans l'archive liée.
-3. **[le format DRVF](../implantation/format-flux.md)** (209 lignes) — le format `DRVF` : ce qu'est une trace,
+   fait (✅), en cours (🔬), à faire (⏳) ou bloqué (🧱) ; le détail est dans les pages de programme et les fiches liées.
+3. **[le format DRVF](../implantation/format-flux.md)** (187 lignes) — le format `DRVF` : ce qu'est une trace,
    comment elle se relit, et le protocole réseau **v5** avec ses cinq modes. Le
    cœur technique du projet est là.
-4. **[la méthode des résultats](../methode/resultats.md)** (47 lignes) — ce qu'un résultat doit porter
+4. **[la méthode des résultats](../methode/resultats.md)** (54 lignes) — ce qu'un résultat doit porter
    (chiffre, dispositif, contrôle négatif, fiche) : la méthode qui donne son sens
    au reste.
 5. **[la mesure fondatrice](../../reports/rapport-inference.md)** — la mesure fondatrice : un moteur de

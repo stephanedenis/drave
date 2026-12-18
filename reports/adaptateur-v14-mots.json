@@ -1,0 +1,2050 @@
+{
+ "articles": [
+  {
+   "adapter": {
+    "apparies": 34,
+    "couverture_caracteres": 0.811828,
+    "couverture_lettres": 1.0,
+    "couverture_octets": 0.816754,
+    "en_trop_natif": 0,
+    "exemples_en_trop_natif": [],
+    "exemples_manquants_decomp": [],
+    "manquants_decomp": 0,
+    "n_decomp": 34,
+    "n_natif": 34,
+    "part_caracteres_dans_mots_natifs": 0.811828,
+    "part_octets_dans_mots_natifs": 0.816754,
+    "spans_ordonnes": true,
+    "spans_valides": true,
+    "taux_desalignement": 0.0
+   },
+   "caracteres": 186,
+   "comparaison": {
+    "delta_apparies": 0,
+    "delta_couverture_caracteres": 0.0,
+    "delta_en_trop_natif": 0,
+    "delta_manquants_decomp": 0,
+    "delta_taux_desalignement": 0.0,
+    "delta_tokens_natif": 0
+   },
+   "decomposeur": {
+    "surface_confiances_moyenne": 0.416176,
+    "surface_contenus": 34,
+    "surface_inconnus": 33,
+    "surface_jetons": 34,
+    "tokens": 34
+   },
+   "etats_natifs": {
+    "dimension": 384,
+    "finies": true,
+    "forme": [
+     34,
+     384
+    ],
+    "sha256": "e150fde65de62fdf33b70d249afc33a7af06d83f95703ac2e76ed40b5844d499"
+   },
+   "id": "DUDH_fr_art_1",
+   "lexique": {
+    "apparies_natif_decomp": 34,
+    "apparies_natif_lexique": 16,
+    "couverture_caracteres_mots": 0.668874,
+    "couverture_mots_fr": 1.0,
+    "couverture_tokens": 0.470588,
+    "mots_adaptateur": 34,
+    "mots_couverts_lexique": 16,
+    "mots_fr": 16,
+    "mots_fr_couverts": 16,
+    "part_texte_en_mots_couverts": 0.543011,
+    "projection_lexique_14": {
+     "λ": 0.020847,
+     "№": 0.0279,
+     "↗": 0.00527,
+     "∃": 0.402443,
+     "∆": 0.033773,
+     "∼": 0.060591,
+     "≍": 1.2e-05,
+     "≡": 0.002211,
+     "⊕": 0.067538,
+     "⊗": 0.088654,
+     "⊙": 0.139706,
+     "⊞": 0.044723,
+     "◇": 0.044517,
+     "⧖": 0.061813
+    }
+   },
+   "octets": 191,
+   "separateurs": {
+    "apparies": 34,
+    "couverture_caracteres": 0.811828,
+    "couverture_lettres": 1.0,
+    "couverture_octets": 0.816754,
+    "en_trop_natif": 0,
+    "exemples_en_trop_natif": [],
+    "exemples_manquants_decomp": [],
+    "manquants_decomp": 0,
+    "n_decomp": 34,
+    "n_natif": 34,
+    "omise_finale": false,
+    "part_caracteres_dans_mots_natifs": 0.811828,
+    "part_octets_dans_mots_natifs": 0.816754,
+    "spans_ordonnes": true,
+    "spans_valides": true,
+    "taux_desalignement": 0.0
+   },
+   "sha256_texte": "45bd2c4d3b45b2524729cdb7a2616bb7e9b7861f243f07326029c8232fe410bf",
+   "source": "data/udhr/_fra.txt (ligne non vide 1)",
+   "tokens_adapter": [
+    {
+     "index_etat": 3,
+     "mot": "Tous",
+     "mot_norm": "tous",
+     "span_octets": [
+      0,
+      4
+     ]
+    },
+    {
+     "index_etat": 7,
+     "mot": "les",
+     "mot_norm": "les",
+     "span_octets": [
+      5,
+      8
+     ]
+    },
+    {
+     "index_etat": 14,
+     "mot": "êtres",
+     "mot_norm": "êtres",
+     "span_octets": [
+      9,
+      15
+     ]
+    },
+    {
+     "index_etat": 22,
+     "mot": "humains",
+     "mot_norm": "humains",
+     "span_octets": [
+      16,
+      23
+     ]
+    },
+    {
+     "index_etat": 31,
+     "mot": "naissent",
+     "mot_norm": "naissent",
+     "span_octets": [
+      24,
+      32
+     ]
+    },
+    {
+     "index_etat": 38,
+     "mot": "libres",
+     "mot_norm": "libres",
+     "span_octets": [
+      33,
+      39
+     ]
+    },
+    {
+     "index_etat": 41,
+     "mot": "et",
+     "mot_norm": "et",
+     "span_octets": [
+      40,
+      42
+     ]
+    },
+    {
+     "index_etat": 48,
+     "mot": "égaux",
+     "mot_norm": "égaux",
+     "span_octets": [
+      43,
+      49
+     ]
+    },
+    {
+     "index_etat": 51,
+     "mot": "en",
+     "mot_norm": "en",
+     "span_octets": [
+      50,
+      52
+     ]
+    },
+    {
+     "index_etat": 60,
+     "mot": "dignité",
+     "mot_norm": "dignité",
+     "span_octets": [
+      53,
+      61
+     ]
+    },
+    {
+     "index_etat": 63,
+     "mot": "et",
+     "mot_norm": "et",
+     "span_octets": [
+      62,
+      64
+     ]
+    },
+    {
+     "index_etat": 66,
+     "mot": "en",
+     "mot_norm": "en",
+     "span_octets": [
+      65,
+      67
+     ]
+    },
+    {
+     "index_etat": 73,
+     "mot": "droits",
+     "mot_norm": "droits",
+     "span_octets": [
+      68,
+      74
+     ]
+    },
+    {
+     "index_etat": 78,
+     "mot": "Ils",
+     "mot_norm": "ils",
+     "span_octets": [
+      76,
+      79
+     ]
+    },
+    {
+     "index_etat": 83,
+     "mot": "sont",
+     "mot_norm": "sont",
+     "span_octets": [
+      80,
+      84
+     ]
+    },
+    {
+     "index_etat": 90,
+     "mot": "doués",
+     "mot_norm": "doués",
+     "span_octets": [
+      85,
+      91
+     ]
+    },
+    {
+     "index_etat": 93,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      92,
+      94
+     ]
+    },
+    {
+     "index_etat": 100,
+     "mot": "raison",
+     "mot_norm": "raison",
+     "span_octets": [
+      95,
+      101
+     ]
+    },
+    {
+     "index_etat": 103,
+     "mot": "et",
+     "mot_norm": "et",
+     "span_octets": [
+      102,
+      104
+     ]
+    },
+    {
+     "index_etat": 106,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      105,
+      107
+     ]
+    },
+    {
+     "index_etat": 117,
+     "mot": "conscience",
+     "mot_norm": "conscience",
+     "span_octets": [
+      108,
+      118
+     ]
+    },
+    {
+     "index_etat": 120,
+     "mot": "et",
+     "mot_norm": "et",
+     "span_octets": [
+      119,
+      121
+     ]
+    },
+    {
+     "index_etat": 128,
+     "mot": "doivent",
+     "mot_norm": "doivent",
+     "span_octets": [
+      122,
+      129
+     ]
+    },
+    {
+     "index_etat": 133,
+     "mot": "agir",
+     "mot_norm": "agir",
+     "span_octets": [
+      130,
+      134
+     ]
+    },
+    {
+     "index_etat": 137,
+     "mot": "les",
+     "mot_norm": "les",
+     "span_octets": [
+      135,
+      138
+     ]
+    },
+    {
+     "index_etat": 141,
+     "mot": "uns",
+     "mot_norm": "uns",
+     "span_octets": [
+      139,
+      142
+     ]
+    },
+    {
+     "index_etat": 148,
+     "mot": "envers",
+     "mot_norm": "envers",
+     "span_octets": [
+      143,
+      149
+     ]
+    },
+    {
+     "index_etat": 152,
+     "mot": "les",
+     "mot_norm": "les",
+     "span_octets": [
+      150,
+      153
+     ]
+    },
+    {
+     "index_etat": 159,
+     "mot": "autres",
+     "mot_norm": "autres",
+     "span_octets": [
+      154,
+      160
+     ]
+    },
+    {
+     "index_etat": 164,
+     "mot": "dans",
+     "mot_norm": "dans",
+     "span_octets": [
+      161,
+      165
+     ]
+    },
+    {
+     "index_etat": 167,
+     "mot": "un",
+     "mot_norm": "un",
+     "span_octets": [
+      166,
+      168
+     ]
+    },
+    {
+     "index_etat": 174,
+     "mot": "esprit",
+     "mot_norm": "esprit",
+     "span_octets": [
+      169,
+      175
+     ]
+    },
+    {
+     "index_etat": 177,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      176,
+      178
+     ]
+    },
+    {
+     "index_etat": 189,
+     "mot": "fraternité",
+     "mot_norm": "fraternité",
+     "span_octets": [
+      179,
+      190
+     ]
+    }
+   ],
+   "tokens_decomp": [
+    "tous",
+    "les",
+    "êtres",
+    "humains",
+    "naissent",
+    "libres",
+    "et",
+    "égaux",
+    "en",
+    "dignité",
+    "et",
+    "en",
+    "droits",
+    "ils",
+    "sont",
+    "doués",
+    "de",
+    "raison",
+    "et",
+    "de",
+    "conscience",
+    "et",
+    "doivent",
+    "agir",
+    "les",
+    "uns",
+    "envers",
+    "les",
+    "autres",
+    "dans",
+    "un",
+    "esprit",
+    "de",
+    "fraternité"
+   ]
+  },
+  {
+   "adapter": {
+    "apparies": 95,
+    "couverture_caracteres": 0.789727,
+    "couverture_lettres": 0.968504,
+    "couverture_octets": 0.787736,
+    "en_trop_natif": 4,
+    "exemples_en_trop_natif": [
+     {
+      "index_etat": 204,
+      "mot": "d",
+      "mot_norm": "d",
+      "natif": 32,
+      "span_octets": [
+       204,
+       205
+      ]
+     },
+     {
+      "index_etat": 214,
+      "mot": "opinion",
+      "mot_norm": "opinion",
+      "natif": 33,
+      "span_octets": [
+       208,
+       215
+      ]
+     },
+     {
+      "index_etat": 253,
+      "mot": "d",
+      "mot_norm": "d",
+      "natif": 40,
+      "span_octets": [
+       253,
+       254
+      ]
+     },
+     {
+      "index_etat": 263,
+      "mot": "origine",
+      "mot_norm": "origine",
+      "natif": 41,
+      "span_octets": [
+       257,
+       264
+      ]
+     }
+    ],
+    "exemples_manquants_decomp": [],
+    "manquants_decomp": 0,
+    "n_decomp": 95,
+    "n_natif": 99,
+    "part_caracteres_dans_mots_natifs": 0.815409,
+    "part_octets_dans_mots_natifs": 0.812893,
+    "spans_ordonnes": true,
+    "spans_valides": true,
+    "taux_desalignement": 0.020619
+   },
+   "caracteres": 623,
+   "comparaison": {
+    "delta_apparies": 0,
+    "delta_couverture_caracteres": 0.0,
+    "delta_en_trop_natif": 2,
+    "delta_manquants_decomp": 0,
+    "delta_taux_desalignement": 0.010202,
+    "delta_tokens_natif": 2
+   },
+   "decomposeur": {
+    "surface_confiances_moyenne": 0.486842,
+    "surface_contenus": 95,
+    "surface_inconnus": 80,
+    "surface_jetons": 95,
+    "tokens": 95
+   },
+   "etats_natifs": {
+    "dimension": 384,
+    "finies": true,
+    "forme": [
+     99,
+     384
+    ],
+    "sha256": "b4e3be0ca2574e82bc82b4258862c98e15de80f09ddfc23257f54a0b2e21a519"
+   },
+   "id": "DUDH_fr_art_2",
+   "lexique": {
+    "apparies_natif_decomp": 95,
+    "apparies_natif_lexique": 32,
+    "couverture_caracteres_mots": 0.511811,
+    "couverture_mots_fr": 0.772727,
+    "couverture_tokens": 0.343434,
+    "mots_adaptateur": 99,
+    "mots_couverts_lexique": 34,
+    "mots_fr": 44,
+    "mots_fr_couverts": 34,
+    "part_texte_en_mots_couverts": 0.417335,
+    "projection_lexique_14": {
+     "λ": 0.024685,
+     "№": 0.027265,
+     "↗": 0.006066,
+     "∃": 0.395271,
+     "∆": 0.027254,
+     "∼": 0.065745,
+     "≍": 3.2e-05,
+     "≡": 0.002283,
+     "⊕": 0.07133,
+     "⊗": 0.090724,
+     "⊙": 0.144566,
+     "⊞": 0.049859,
+     "◇": 0.037861,
+     "⧖": 0.057058
+    }
+   },
+   "octets": 636,
+   "separateurs": {
+    "apparies": 95,
+    "couverture_caracteres": 0.789727,
+    "couverture_lettres": 0.968504,
+    "couverture_octets": 0.787736,
+    "en_trop_natif": 2,
+    "exemples_en_trop_natif": [
+     {
+      "index_etat": 214,
+      "mot": "d’opinion",
+      "mot_norm": "d’opinion",
+      "natif": 32,
+      "span_octets": [
+       204,
+       215
+      ]
+     },
+     {
+      "index_etat": 263,
+      "mot": "d’origine",
+      "mot_norm": "d’origine",
+      "natif": 39,
+      "span_octets": [
+       253,
+       264
+      ]
+     }
+    ],
+    "exemples_manquants_decomp": [],
+    "manquants_decomp": 0,
+    "n_decomp": 95,
+    "n_natif": 97,
+    "omise_finale": false,
+    "part_caracteres_dans_mots_natifs": 0.81862,
+    "part_octets_dans_mots_natifs": 0.822327,
+    "spans_ordonnes": true,
+    "spans_valides": true,
+    "taux_desalignement": 0.010417
+   },
+   "sha256_texte": "3a56d6335a0e8eb779f6a0af6e2d2957bd6efa1070ffa980d96ceec183d96601",
+   "source": "data/udhr/_fra.txt (ligne non vide 2)",
+   "tokens_adapter": [
+    {
+     "index_etat": 5,
+     "mot": "Chacun",
+     "mot_norm": "chacun",
+     "span_octets": [
+      0,
+      6
+     ]
+    },
+    {
+     "index_etat": 10,
+     "mot": "peut",
+     "mot_norm": "peut",
+     "span_octets": [
+      7,
+      11
+     ]
+    },
+    {
+     "index_etat": 13,
+     "mot": "se",
+     "mot_norm": "se",
+     "span_octets": [
+      12,
+      14
+     ]
+    },
+    {
+     "index_etat": 24,
+     "mot": "prévaloir",
+     "mot_norm": "prévaloir",
+     "span_octets": [
+      15,
+      25
+     ]
+    },
+    {
+     "index_etat": 27,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      26,
+      28
+     ]
+    },
+    {
+     "index_etat": 32,
+     "mot": "tous",
+     "mot_norm": "tous",
+     "span_octets": [
+      29,
+      33
+     ]
+    },
+    {
+     "index_etat": 36,
+     "mot": "les",
+     "mot_norm": "les",
+     "span_octets": [
+      34,
+      37
+     ]
+    },
+    {
+     "index_etat": 43,
+     "mot": "droits",
+     "mot_norm": "droits",
+     "span_octets": [
+      38,
+      44
+     ]
+    },
+    {
+     "index_etat": 46,
+     "mot": "et",
+     "mot_norm": "et",
+     "span_octets": [
+      45,
+      47
+     ]
+    },
+    {
+     "index_etat": 49,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      48,
+      50
+     ]
+    },
+    {
+     "index_etat": 56,
+     "mot": "toutes",
+     "mot_norm": "toutes",
+     "span_octets": [
+      51,
+      57
+     ]
+    },
+    {
+     "index_etat": 60,
+     "mot": "les",
+     "mot_norm": "les",
+     "span_octets": [
+      58,
+      61
+     ]
+    },
+    {
+     "index_etat": 70,
+     "mot": "libertés",
+     "mot_norm": "libertés",
+     "span_octets": [
+      62,
+      71
+     ]
+    },
+    {
+     "index_etat": 81,
+     "mot": "proclamés",
+     "mot_norm": "proclamés",
+     "span_octets": [
+      72,
+      82
+     ]
+    },
+    {
+     "index_etat": 86,
+     "mot": "dans",
+     "mot_norm": "dans",
+     "span_octets": [
+      83,
+      87
+     ]
+    },
+    {
+     "index_etat": 89,
+     "mot": "la",
+     "mot_norm": "la",
+     "span_octets": [
+      88,
+      90
+     ]
+    },
+    {
+     "index_etat": 99,
+     "mot": "présente",
+     "mot_norm": "présente",
+     "span_octets": [
+      91,
+      100
+     ]
+    },
+    {
+     "index_etat": 112,
+     "mot": "Déclaration",
+     "mot_norm": "déclaration",
+     "span_octets": [
+      101,
+      113
+     ]
+    },
+    {
+     "index_etat": 118,
+     "mot": "sans",
+     "mot_norm": "sans",
+     "span_octets": [
+      115,
+      119
+     ]
+    },
+    {
+     "index_etat": 130,
+     "mot": "distinction",
+     "mot_norm": "distinction",
+     "span_octets": [
+      120,
+      131
+     ]
+    },
+    {
+     "index_etat": 137,
+     "mot": "aucune",
+     "mot_norm": "aucune",
+     "span_octets": [
+      132,
+      138
+     ]
+    },
+    {
+     "index_etat": 148,
+     "mot": "notamment",
+     "mot_norm": "notamment",
+     "span_octets": [
+      140,
+      149
+     ]
+    },
+    {
+     "index_etat": 151,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      150,
+      152
+     ]
+    },
+    {
+     "index_etat": 156,
+     "mot": "race",
+     "mot_norm": "race",
+     "span_octets": [
+      153,
+      157
+     ]
+    },
+    {
+     "index_etat": 160,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      159,
+      161
+     ]
+    },
+    {
+     "index_etat": 168,
+     "mot": "couleur",
+     "mot_norm": "couleur",
+     "span_octets": [
+      162,
+      169
+     ]
+    },
+    {
+     "index_etat": 172,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      171,
+      173
+     ]
+    },
+    {
+     "index_etat": 177,
+     "mot": "sexe",
+     "mot_norm": "sexe",
+     "span_octets": [
+      174,
+      178
+     ]
+    },
+    {
+     "index_etat": 181,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      180,
+      182
+     ]
+    },
+    {
+     "index_etat": 188,
+     "mot": "langue",
+     "mot_norm": "langue",
+     "span_octets": [
+      183,
+      189
+     ]
+    },
+    {
+     "index_etat": 192,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      191,
+      193
+     ]
+    },
+    {
+     "index_etat": 201,
+     "mot": "religion",
+     "mot_norm": "religion",
+     "span_octets": [
+      194,
+      202
+     ]
+    },
+    {
+     "index_etat": 204,
+     "mot": "d",
+     "mot_norm": "d",
+     "span_octets": [
+      204,
+      205
+     ]
+    },
+    {
+     "index_etat": 214,
+     "mot": "opinion",
+     "mot_norm": "opinion",
+     "span_octets": [
+      208,
+      215
+     ]
+    },
+    {
+     "index_etat": 224,
+     "mot": "politique",
+     "mot_norm": "politique",
+     "span_octets": [
+      216,
+      225
+     ]
+    },
+    {
+     "index_etat": 227,
+     "mot": "ou",
+     "mot_norm": "ou",
+     "span_octets": [
+      226,
+      228
+     ]
+    },
+    {
+     "index_etat": 230,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      229,
+      231
+     ]
+    },
+    {
+     "index_etat": 236,
+     "mot": "toute",
+     "mot_norm": "toute",
+     "span_octets": [
+      232,
+      237
+     ]
+    },
+    {
+     "index_etat": 242,
+     "mot": "autre",
+     "mot_norm": "autre",
+     "span_octets": [
+      238,
+      243
+     ]
+    },
+    {
+     "index_etat": 250,
+     "mot": "opinion",
+     "mot_norm": "opinion",
+     "span_octets": [
+      244,
+      251
+     ]
+    },
+    {
+     "index_etat": 253,
+     "mot": "d",
+     "mot_norm": "d",
+     "span_octets": [
+      253,
+      254
+     ]
+    },
+    {
+     "index_etat": 263,
+     "mot": "origine",
+     "mot_norm": "origine",
+     "span_octets": [
+      257,
+      264
+     ]
+    },
+    {
+     "index_etat": 273,
+     "mot": "nationale",
+     "mot_norm": "nationale",
+     "span_octets": [
+      265,
+      274
+     ]
+    },
+    {
+     "index_etat": 276,
+     "mot": "ou",
+     "mot_norm": "ou",
+     "span_octets": [
+      275,
+      277
+     ]
+    },
+    {
+     "index_etat": 284,
+     "mot": "sociale",
+     "mot_norm": "sociale",
+     "span_octets": [
+      278,
+      285
+     ]
+    },
+    {
+     "index_etat": 288,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      287,
+      289
+     ]
+    },
+    {
+     "index_etat": 296,
+     "mot": "fortune",
+     "mot_norm": "fortune",
+     "span_octets": [
+      290,
+      297
+     ]
+    },
+    {
+     "index_etat": 300,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      299,
+      301
+     ]
+    },
+    {
+     "index_etat": 310,
+     "mot": "naissance",
+     "mot_norm": "naissance",
+     "span_octets": [
+      302,
+      311
+     ]
+    },
+    {
+     "index_etat": 313,
+     "mot": "ou",
+     "mot_norm": "ou",
+     "span_octets": [
+      312,
+      314
+     ]
+    },
+    {
+     "index_etat": 316,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      315,
+      317
+     ]
+    },
+    {
+     "index_etat": 322,
+     "mot": "toute",
+     "mot_norm": "toute",
+     "span_octets": [
+      318,
+      323
+     ]
+    },
+    {
+     "index_etat": 328,
+     "mot": "autre",
+     "mot_norm": "autre",
+     "span_octets": [
+      324,
+      329
+     ]
+    },
+    {
+     "index_etat": 338,
+     "mot": "situation",
+     "mot_norm": "situation",
+     "span_octets": [
+      330,
+      339
+     ]
+    },
+    {
+     "index_etat": 342,
+     "mot": "De",
+     "mot_norm": "de",
+     "span_octets": [
+      341,
+      343
+     ]
+    },
+    {
+     "index_etat": 347,
+     "mot": "plus",
+     "mot_norm": "plus",
+     "span_octets": [
+      344,
+      348
+     ]
+    },
+    {
+     "index_etat": 351,
+     "mot": "il",
+     "mot_norm": "il",
+     "span_octets": [
+      350,
+      352
+     ]
+    },
+    {
+     "index_etat": 354,
+     "mot": "ne",
+     "mot_norm": "ne",
+     "span_octets": [
+      353,
+      355
+     ]
+    },
+    {
+     "index_etat": 359,
+     "mot": "sera",
+     "mot_norm": "sera",
+     "span_octets": [
+      356,
+      360
+     ]
+    },
+    {
+     "index_etat": 364,
+     "mot": "fait",
+     "mot_norm": "fait",
+     "span_octets": [
+      361,
+      365
+     ]
+    },
+    {
+     "index_etat": 371,
+     "mot": "aucune",
+     "mot_norm": "aucune",
+     "span_octets": [
+      366,
+      372
+     ]
+    },
+    {
+     "index_etat": 383,
+     "mot": "distinction",
+     "mot_norm": "distinction",
+     "span_octets": [
+      373,
+      384
+     ]
+    },
+    {
+     "index_etat": 391,
+     "mot": "fondée",
+     "mot_norm": "fondée",
+     "span_octets": [
+      385,
+      392
+     ]
+    },
+    {
+     "index_etat": 395,
+     "mot": "sur",
+     "mot_norm": "sur",
+     "span_octets": [
+      393,
+      396
+     ]
+    },
+    {
+     "index_etat": 398,
+     "mot": "le",
+     "mot_norm": "le",
+     "span_octets": [
+      397,
+      399
+     ]
+    },
+    {
+     "index_etat": 405,
+     "mot": "statut",
+     "mot_norm": "statut",
+     "span_octets": [
+      400,
+      406
+     ]
+    },
+    {
+     "index_etat": 415,
+     "mot": "politique",
+     "mot_norm": "politique",
+     "span_octets": [
+      407,
+      416
+     ]
+    },
+    {
+     "index_etat": 426,
+     "mot": "juridique",
+     "mot_norm": "juridique",
+     "span_octets": [
+      418,
+      427
+     ]
+    },
+    {
+     "index_etat": 429,
+     "mot": "ou",
+     "mot_norm": "ou",
+     "span_octets": [
+      428,
+      430
+     ]
+    },
+    {
+     "index_etat": 443,
+     "mot": "international",
+     "mot_norm": "international",
+     "span_octets": [
+      431,
+      444
+     ]
+    },
+    {
+     "index_etat": 446,
+     "mot": "du",
+     "mot_norm": "du",
+     "span_octets": [
+      445,
+      447
+     ]
+    },
+    {
+     "index_etat": 451,
+     "mot": "pays",
+     "mot_norm": "pays",
+     "span_octets": [
+      448,
+      452
+     ]
+    },
+    {
+     "index_etat": 454,
+     "mot": "ou",
+     "mot_norm": "ou",
+     "span_octets": [
+      453,
+      455
+     ]
+    },
+    {
+     "index_etat": 457,
+     "mot": "du",
+     "mot_norm": "du",
+     "span_octets": [
+      456,
+      458
+     ]
+    },
+    {
+     "index_etat": 468,
+     "mot": "territoire",
+     "mot_norm": "territoire",
+     "span_octets": [
+      459,
+      469
+     ]
+    },
+    {
+     "index_etat": 473,
+     "mot": "dont",
+     "mot_norm": "dont",
+     "span_octets": [
+      470,
+      474
+     ]
+    },
+    {
+     "index_etat": 477,
+     "mot": "une",
+     "mot_norm": "une",
+     "span_octets": [
+      475,
+      478
+     ]
+    },
+    {
+     "index_etat": 486,
+     "mot": "personne",
+     "mot_norm": "personne",
+     "span_octets": [
+      479,
+      487
+     ]
+    },
+    {
+     "index_etat": 490,
+     "mot": "est",
+     "mot_norm": "est",
+     "span_octets": [
+      488,
+      491
+     ]
+    },
+    {
+     "index_etat": 505,
+     "mot": "ressortissante",
+     "mot_norm": "ressortissante",
+     "span_octets": [
+      492,
+      506
+     ]
+    },
+    {
+     "index_etat": 510,
+     "mot": "que",
+     "mot_norm": "que",
+     "span_octets": [
+      508,
+      511
+     ]
+    },
+    {
+     "index_etat": 513,
+     "mot": "ce",
+     "mot_norm": "ce",
+     "span_octets": [
+      512,
+      514
+     ]
+    },
+    {
+     "index_etat": 518,
+     "mot": "pays",
+     "mot_norm": "pays",
+     "span_octets": [
+      515,
+      519
+     ]
+    },
+    {
+     "index_etat": 521,
+     "mot": "ou",
+     "mot_norm": "ou",
+     "span_octets": [
+      520,
+      522
+     ]
+    },
+    {
+     "index_etat": 532,
+     "mot": "territoire",
+     "mot_norm": "territoire",
+     "span_octets": [
+      523,
+      533
+     ]
+    },
+    {
+     "index_etat": 537,
+     "mot": "soit",
+     "mot_norm": "soit",
+     "span_octets": [
+      534,
+      538
+     ]
+    },
+    {
+     "index_etat": 550,
+     "mot": "indépendant",
+     "mot_norm": "indépendant",
+     "span_octets": [
+      539,
+      551
+     ]
+    },
+    {
+     "index_etat": 556,
+     "mot": "sous",
+     "mot_norm": "sous",
+     "span_octets": [
+      553,
+      557
+     ]
+    },
+    {
+     "index_etat": 564,
+     "mot": "tutelle",
+     "mot_norm": "tutelle",
+     "span_octets": [
+      558,
+      565
+     ]
+    },
+    {
+     "index_etat": 569,
+     "mot": "non",
+     "mot_norm": "non",
+     "span_octets": [
+      567,
+      570
+     ]
+    },
+    {
+     "index_etat": 578,
+     "mot": "autonome",
+     "mot_norm": "autonome",
+     "span_octets": [
+      571,
+      579
+     ]
+    },
+    {
+     "index_etat": 581,
+     "mot": "ou",
+     "mot_norm": "ou",
+     "span_octets": [
+      580,
+      582
+     ]
+    },
+    {
+     "index_etat": 588,
+     "mot": "soumis",
+     "mot_norm": "soumis",
+     "span_octets": [
+      583,
+      589
+     ]
+    },
+    {
+     "index_etat": 591,
+     "mot": "à",
+     "mot_norm": "à",
+     "span_octets": [
+      590,
+      592
+     ]
+    },
+    {
+     "index_etat": 595,
+     "mot": "une",
+     "mot_norm": "une",
+     "span_octets": [
+      593,
+      596
+     ]
+    },
+    {
+     "index_etat": 606,
+     "mot": "limitation",
+     "mot_norm": "limitation",
+     "span_octets": [
+      597,
+      607
+     ]
+    },
+    {
+     "index_etat": 617,
+     "mot": "quelconque",
+     "mot_norm": "quelconque",
+     "span_octets": [
+      608,
+      618
+     ]
+    },
+    {
+     "index_etat": 620,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      619,
+      621
+     ]
+    },
+    {
+     "index_etat": 634,
+     "mot": "souveraineté",
+     "mot_norm": "souveraineté",
+     "span_octets": [
+      622,
+      635
+     ]
+    }
+   ],
+   "tokens_decomp": [
+    "chacun",
+    "peut",
+    "se",
+    "prévaloir",
+    "de",
+    "tous",
+    "les",
+    "droits",
+    "et",
+    "de",
+    "toutes",
+    "les",
+    "libertés",
+    "proclamés",
+    "dans",
+    "la",
+    "présente",
+    "déclaration",
+    "sans",
+    "distinction",
+    "aucune",
+    "notamment",
+    "de",
+    "race",
+    "de",
+    "couleur",
+    "de",
+    "sexe",
+    "de",
+    "langue",
+    "de",
+    "religion",
+    "politique",
+    "ou",
+    "de",
+    "toute",
+    "autre",
+    "opinion",
+    "nationale",
+    "ou",
+    "sociale",
+    "de",
+    "fortune",
+    "de",
+    "naissance",
+    "ou",
+    "de",
+    "toute",
+    "autre",
+    "situation",
+    "de",
+    "plus",
+    "il",
+    "ne",
+    "sera",
+    "fait",
+    "aucune",
+    "distinction",
+    "fondée",
+    "sur",
+    "le",
+    "statut",
+    "politique",
+    "juridique",
+    "ou",
+    "international",
+    "du",
+    "pays",
+    "ou",
+    "du",
+    "territoire",
+    "dont",
+    "une",
+    "personne",
+    "est",
+    "ressortissante",
+    "que",
+    "ce",
+    "pays",
+    "ou",
+    "territoire",
+    "soit",
+    "indépendant",
+    "sous",
+    "tutelle",
+    "non",
+    "autonome",
+    "ou",
+    "soumis",
+    "à",
+    "une",
+    "limitation",
+    "quelconque",
+    "de",
+    "souveraineté"
+   ]
+  },
+  {
+   "adapter": {
+    "apparies": 17,
+    "couverture_caracteres": 0.76,
+    "couverture_lettres": 1.0,
+    "couverture_octets": 0.777778,
+    "en_trop_natif": 0,
+    "exemples_en_trop_natif": [],
+    "exemples_manquants_decomp": [],
+    "manquants_decomp": 0,
+    "n_decomp": 17,
+    "n_natif": 17,
+    "part_caracteres_dans_mots_natifs": 0.76,
+    "part_octets_dans_mots_natifs": 0.777778,
+    "spans_ordonnes": true,
+    "spans_valides": true,
+    "taux_desalignement": 0.0
+   },
+   "caracteres": 75,
+   "comparaison": {
+    "delta_apparies": 0,
+    "delta_couverture_caracteres": 0.0,
+    "delta_en_trop_natif": 0,
+    "delta_manquants_decomp": 0,
+    "delta_taux_desalignement": 0.0,
+    "delta_tokens_natif": 0
+   },
+   "decomposeur": {
+    "surface_confiances_moyenne": 0.5375,
+    "surface_contenus": 16,
+    "surface_inconnus": 12,
+    "surface_jetons": 17,
+    "tokens": 17
+   },
+   "etats_natifs": {
+    "dimension": 384,
+    "finies": true,
+    "forme": [
+     17,
+     384
+    ],
+    "sha256": "2599bffc678978077fb546e4f5402e6bf3c924a08f39fcadf349015ece93557d"
+   },
+   "id": "DUDH_fr_art_3",
+   "lexique": {
+    "apparies_natif_decomp": 17,
+    "apparies_natif_lexique": 5,
+    "couverture_caracteres_mots": 0.508772,
+    "couverture_mots_fr": 1.0,
+    "couverture_tokens": 0.294118,
+    "mots_adaptateur": 17,
+    "mots_couverts_lexique": 5,
+    "mots_fr": 5,
+    "mots_fr_couverts": 5,
+    "part_texte_en_mots_couverts": 0.386667,
+    "projection_lexique_14": {
+     "λ": 0.023697,
+     "№": 0.018418,
+     "↗": 0.002828,
+     "∃": 0.44994,
+     "∆": 0.019593,
+     "∼": 0.055997,
+     "≍": 0.000169,
+     "≡": 0.001572,
+     "⊕": 0.074171,
+     "⊗": 0.076923,
+     "⊙": 0.145618,
+     "⊞": 0.040344,
+     "◇": 0.037871,
+     "⧖": 0.052859
+    }
+   },
+   "octets": 81,
+   "separateurs": {
+    "apparies": 17,
+    "couverture_caracteres": 0.76,
+    "couverture_lettres": 1.0,
+    "couverture_octets": 0.777778,
+    "en_trop_natif": 0,
+    "exemples_en_trop_natif": [],
+    "exemples_manquants_decomp": [],
+    "manquants_decomp": 0,
+    "n_decomp": 17,
+    "n_natif": 17,
+    "omise_finale": false,
+    "part_caracteres_dans_mots_natifs": 0.76,
+    "part_octets_dans_mots_natifs": 0.777778,
+    "spans_ordonnes": true,
+    "spans_valides": true,
+    "taux_desalignement": 0.0
+   },
+   "sha256_texte": "350bee53d9f17eee890e249953ad32f1ce934e632e4a9d50e82935f1f637a816",
+   "source": "data/udhr/_fra.txt (ligne non vide 3)",
+   "tokens_adapter": [
+    {
+     "index_etat": 3,
+     "mot": "Tout",
+     "mot_norm": "tout",
+     "span_octets": [
+      0,
+      4
+     ]
+    },
+    {
+     "index_etat": 12,
+     "mot": "individu",
+     "mot_norm": "individu",
+     "span_octets": [
+      5,
+      13
+     ]
+    },
+    {
+     "index_etat": 14,
+     "mot": "a",
+     "mot_norm": "a",
+     "span_octets": [
+      14,
+      15
+     ]
+    },
+    {
+     "index_etat": 20,
+     "mot": "droit",
+     "mot_norm": "droit",
+     "span_octets": [
+      16,
+      21
+     ]
+    },
+    {
+     "index_etat": 23,
+     "mot": "à",
+     "mot_norm": "à",
+     "span_octets": [
+      22,
+      24
+     ]
+    },
+    {
+     "index_etat": 26,
+     "mot": "la",
+     "mot_norm": "la",
+     "span_octets": [
+      25,
+      27
+     ]
+    },
+    {
+     "index_etat": 30,
+     "mot": "vie",
+     "mot_norm": "vie",
+     "span_octets": [
+      28,
+      31
+     ]
+    },
+    {
+     "index_etat": 34,
+     "mot": "à",
+     "mot_norm": "à",
+     "span_octets": [
+      33,
+      35
+     ]
+    },
+    {
+     "index_etat": 37,
+     "mot": "la",
+     "mot_norm": "la",
+     "span_octets": [
+      36,
+      38
+     ]
+    },
+    {
+     "index_etat": 46,
+     "mot": "liberté",
+     "mot_norm": "liberté",
+     "span_octets": [
+      39,
+      47
+     ]
+    },
+    {
+     "index_etat": 49,
+     "mot": "et",
+     "mot_norm": "et",
+     "span_octets": [
+      48,
+      50
+     ]
+    },
+    {
+     "index_etat": 52,
+     "mot": "à",
+     "mot_norm": "à",
+     "span_octets": [
+      51,
+      53
+     ]
+    },
+    {
+     "index_etat": 55,
+     "mot": "la",
+     "mot_norm": "la",
+     "span_octets": [
+      54,
+      56
+     ]
+    },
+    {
+     "index_etat": 64,
+     "mot": "sûreté",
+     "mot_norm": "sûreté",
+     "span_octets": [
+      57,
+      65
+     ]
+    },
+    {
+     "index_etat": 67,
+     "mot": "de",
+     "mot_norm": "de",
+     "span_octets": [
+      66,
+      68
+     ]
+    },
+    {
+     "index_etat": 70,
+     "mot": "sa",
+     "mot_norm": "sa",
+     "span_octets": [
+      69,
+      71
+     ]
+    },
+    {
+     "index_etat": 79,
+     "mot": "personne",
+     "mot_norm": "personne",
+     "span_octets": [
+      72,
+      80
+     ]
+    }
+   ],
+   "tokens_decomp": [
+    "tout",
+    "individu",
+    "a",
+    "droit",
+    "à",
+    "la",
+    "vie",
+    "à",
+    "la",
+    "liberté",
+    "et",
+    "à",
+    "la",
+    "sûreté",
+    "de",
+    "sa",
+    "personne"
+   ]
+  }
+ ],
+ "controles_negatifs": {
+  "decomposeur_absent": {
+   "chemin_test": "work/adaptateur-v14/__panini_absent__",
+   "message": "source Panini introuvable (attendu : <panini>/src/nipada) dans /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/adaptateur-v14/__panini_absent__",
+   "ok": true,
+   "refus": "DECOMPOSEUR_ABSENT"
+  },
+  "determinisme": {
+   "ok": true,
+   "rejeu_identique": true,
+   "sha256_etats_run1": "3c509d56de1bde961e83cec6b99f67e614248be49d344e443fed7984f7eabdb4",
+   "sha256_etats_run2": "3c509d56de1bde961e83cec6b99f67e614248be49d344e443fed7984f7eabdb4",
+   "sha256_json_run1": "6b351186605b8fa09ae002bffdc5bc0ba4ac9fa8b642d27d693ef54b8abc014a",
+   "sha256_json_run2": "6b351186605b8fa09ae002bffdc5bc0ba4ac9fa8b642d27d693ef54b8abc014a",
+   "sha256_texte": "93d3549f9ade1db6ee0304b06d5104a09193650cf3f3077d4eb1157f670a2314",
+   "texte": "Été à Noël, déjà !"
+  },
+  "texte_melange": {
+   "ok": true,
+   "rejeu_tokens_identique": true,
+   "sha256_texte": "021f5237ae2428be27d7323a1456a391ff873dfeb06660cbc024185d3973bc2d",
+   "spans_valides": true,
+   "taux_desalignement": 0.0,
+   "texte": "asetnêelesi .ar s, nsin taTiuésrfuslbe  hmosc",
+   "tokens_adapter": 6,
+   "tokens_decomp": 6
+  },
+  "texte_vide": {
+   "forme_etats": [
+    0,
+    384
+   ],
+   "ok": true,
+   "taux_desalignement": 0.0,
+   "tokens_adapter": 0,
+   "tokens_decomp": 0
+  },
+  "utf8_multi_octets": {
+   "caracteres": 8,
+   "indices_etats": [
+    1,
+    4,
+    10
+   ],
+   "octets": 11,
+   "ok": true,
+   "spans_octets": [
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     6,
+     11
+    ]
+   ],
+   "texte": "é à café",
+   "verifie_octets_pas_caracteres": true
+  }
+ },
+ "date": "2026-12-18",
+ "determinisme": {
+  "articles_rejoues": [
+   "DUDH_fr_art_3"
+  ],
+  "note": "rejeu de l'article 3 (81 octets) ; les 3 articles ne sont pas repassés deux fois (coût CPU)",
+  "ok": true,
+  "rejeu_identique": true,
+  "sha256_etats_run1": "2599bffc678978077fb546e4f5402e6bf3c924a08f39fcadf349015ece93557d",
+  "sha256_etats_run2": "2599bffc678978077fb546e4f5402e6bf3c924a08f39fcadf349015ece93557d"
+ },
+ "dispositif": {
+  "articles": [
+   {
+    "caracteres": 186,
+    "id": "DUDH_fr_art_1",
+    "octets": 191,
+    "sha256_texte": "45bd2c4d3b45b2524729cdb7a2616bb7e9b7861f243f07326029c8232fe410bf",
+    "source": "data/udhr/_fra.txt (ligne non vide 1)"
+   },
+   {
+    "caracteres": 623,
+    "id": "DUDH_fr_art_2",
+    "octets": 636,
+    "sha256_texte": "3a56d6335a0e8eb779f6a0af6e2d2957bd6efa1070ffa980d96ceec183d96601",
+    "source": "data/udhr/_fra.txt (ligne non vide 2)"
+   },
+   {
+    "caracteres": 75,
+    "id": "DUDH_fr_art_3",
+    "octets": 81,
+    "sha256_texte": "350bee53d9f17eee890e249953ad32f1ce934e632e4a9d50e82935f1f637a816",
+    "source": "data/udhr/_fra.txt (ligne non vide 3)"
+   }
+  ],
+  "decomposeur": {
+   "graphe": "/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json",
+   "mwe_desactivees": true,
+   "racine": "/home/stephane/Data13TB/stephane/GitHub/Panini/research",
+   "tokenisation": "text.lower().replace('.','').replace(',','').split() puis isalpha()"
+  },
+  "definitions": {
+   "couverture_caracteres": "caractères des mots appariés / caractères du texte",
+   "couverture_lettres": "lettres des mots appariés / lettres du texte",
+   "couverture_octets": "octets des mots appariés / octets du texte",
+   "en_trop_natif": "fins de mots natives sans token du décomposeur",
+   "index_etat": "dernier octet du mot = fin - 1 (état natif x[index_etat])",
+   "manquants_decomp": "tokens du décomposeur sans fin de mot appariée",
+   "separateurs": "approximation exacte de tools/etats_mots.py:SEPARATEURS",
+   "span_octets": "demi-ouvert [debut, fin) dans texte.encode('utf-8')",
+   "taux_desalignement": "(manquants_decomp + en_trop_natif) / (n_natif + n_decomp)"
+  },
+  "lexique": {
+   "atomes": 14,
+   "meta": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexique-v14-30k.meta.json",
+   "mots": 22999,
+   "npz": "lexique-v14-30k.npz",
+   "sha256": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae"
+  },
+  "modele_natif": {
+   "cfg": {
+    "d_model": 384,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "expert_hidden": 512,
+    "kind": "drave-n0",
+    "kwta": 0.25,
+    "n_blocks": 6,
+    "n_experts": 8,
+    "n_heads": 4,
+    "thought_steps": 2,
+    "top_k": 2,
+    "vocab": 256,
+    "window": 1024
+   },
+   "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2ac/mix1024-60k.drvm",
+   "octets_fichier": 137224476
+  },
+  "outil": "tools/adaptateur_v14_mots.py"
+ },
+ "ligne_roadmap": "N6.6f (pièce n°2 — adaptateur fins-de-mots natif → 14 degrés)",
+ "limites": [
+  "Fenêtre native 1024 octets : au-delà refus TEXTE_TROP_LONG, pas de découpage.",
+  "3 articles DUDH français (art. 1–3, data/udhr/_fra.txt) : pas de corpus large.",
+  "Le décomposeur filtre isalpha() : les tokens à apostrophe (d’opinion, d’origine) sont absents de ses tokens.",
+  "La projection état natif → 14 degrés exige un checkpoint entraîné et une calibration, hors de cette pièce.",
+  "SEPARATEURS est reproduit à l'identique (même règle que etats_mots.py), y compris son omission du dernier mot sans séparateur final.",
+  "Les états natifs sont mesurés sur le modèle mix1024-60k.drvm présent ; un autre .drvm reste rechargeable via --drvm."
+ ],
+ "non_integration": "Pièce mesurée, non intégrée : l'instrument reste le décomposeur Panini ; aucune prétention que le chef bat le lexique.",
+ "projection_natif_vers_14": {
+  "code": "CHECKPOINT_CALIBRATION_ABSENTS",
+  "detail": "Aucune tête apprise sérialisée 384→14 (poids, scaler/ACP, vocabulaire) ni calibration (inconnu/couverture/confiance/statut_l3) n'est fournie dans cette pièce. L'adaptateur fournit les paires alignées (état natif fin de mot, vecteur lexique) et les états natifs, mais la projection directe état natif → 14 degrés reste la pièce checkpoint/calibration.",
+  "etats_natifs_dim": 384,
+  "mots_adaptateur_couverts_lexique_total": 55,
+  "mots_adaptateur_total": 150,
+  "paires_alignees_couvertes_par_article": {
+   "DUDH_fr_art_1": 16,
+   "DUDH_fr_art_2": 32,
+   "DUDH_fr_art_3": 5
+  },
+  "paires_alignees_couvertes_total": 53,
+  "projection_lexique_sur_mots": "disponible (couverture et vecteurs par article, champ lexique)",
+  "statut": "indisponible"
+ },
+ "reproduction": "python3 tools/adaptateur_v14_mots.py --json reports/adaptateur-v14-mots.json --work work/adaptateur-v14",
+ "schema": "drave.adaptateur-v14-mots",
+ "sorties_work": {
+  "npz": "work/adaptateur-v14/etats-fins-mots-dudh.npz",
+  "npz_formes": {
+   "X": [
+    150,
+    384
+   ],
+   "Y_lexique": [
+    150,
+    14
+   ],
+   "spans_octets": [
+    150,
+    2
+   ]
+  },
+  "sha256_X": "d7078f532539d3ef5feb7aa3583f88af063d3339dd923212b17b1adc77085e29"
+ },
+ "statut": "adaptateur_mesure_non_integre",
+ "version": 1
+}

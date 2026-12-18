@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 1.7 h |
+| Durée | 2.7 h |
 | Tours | 2 |
-| Messages | 53 |
-| Appels d'outils | 125 |
+| Messages | 362 |
+| Appels d'outils | 443 |
 | Fichiers touchés | 9 |
-| Commandes | 90 |
-| Sous-agents | 0 |
-| Commits | 1 |
+| Commandes | 356 |
+| Sous-agents | 18 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -77,7 +77,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*73 appels d'outils.* Actions notables :
+*391 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +93,11 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 48 autres
+- … et 332 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit (hook pre-commit)
+⏵ Attente de la fin du commit (hook journal arc)
 
 ## 3. Travail accompli
 
@@ -114,6 +114,27 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 1 | 0 |
+
+### Sous-agents lancés
+
+- tour 2 — A6.2 porte ÷10 quantification flux
+- tour 2 — N4 couverture règles couverture
+- tour 2 — Audit cohérence docs vivants
+- tour 2 — N6.6f série checkpoint chef v14
+- tour 2 — N1 décodage contraint par rôles
+- tour 2 — A6.2 quantification flux (brief léger)
+- tour 2 — N6.6f v14 série checkpoint (léger)
+- tour 2 — N6.6f adaptateur mots v14
+- tour 2 — N4.12 robustesse N4.11
+- tour 2 — N6.6f calibration v14
+- tour 2 — A6.2 flux int6/int4 groupés
+- tour 2 — N6.7 OCR brut échantillon
+- tour 2 — A6.2 flux int6/int4 (incrémental)
+- tour 2 — N4.13 diacritiques augmentation
+- tour 2 — N6.6f proxy v14 complet
+- tour 2 — N6.7 campagne OCR brute parallèle
+- tour 2 — A6.2 int4 robustesse seed/corpus
+- tour 2 — N4.14 second seed N4.13
 
 ### Commandes exécutées (échantillon)
 
@@ -157,7 +178,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 50 autres
+- … et 316 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -285,11 +306,21 @@
 
 ## 5. Erreurs rencontrées
 
-1 sorties en erreur ou divergentes. Les premières :
+9 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+- **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
+- **T2** : ven 18 déc 2026 11:25:19 EST -rw-------. 1 stephane stephane 4373 2026-12-18 11:25 reports/rapport-n1-decodage-roles.md [exit code: 2]
+- **T2** : revue de documentation · 1145 fiche(s) · 1623 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)   ❌ 2 anomalie(s) :      · compteurs : en-cours.md dit 1143 fichiers, le disque en a 1145      · compteur
+- **T2** : ven 18 déc 2026 11:31:52 EST work/n4-robustesse: total 134080 -rw-r--r--. 1 stephane stephane       286 18 déc 11:31 bras-b-142m-1200-train.log -rw-r--r--. 1 stephane stephane      5253 18 déc 11:31 m
+- **T2** : ven 18 déc 2026 11:35:17 EST -rw-------. 1 stephane stephane 40232 18 déc 11:34 tools/n4_robustesse.py -rw-------. 1 stephane stephane  8867 18 déc 11:34 tools/tests/test_n4_robustesse.py work/adaptat
+- **T2** : ven 18 déc 2026 11:35:37 EST --- work/adaptateur-v14: total 512 -rw-r--r--. 1 stephane stephane  37292 18 déc 11:34 mesure-copie.json -rw-r--r--. 1 stephane stephane 482028 18 déc 11:34 etats-fins-mot
+- **T2** : ven 18 déc 2026 11:44:59 EST --- work/n4-diacritiques: total 0 --- -rw-r--r--. 1 stephane stephane 49017 18 déc 11:44 tools/a62_flux_int6.py -rw-------. 1 stephane stephane 27636 18 déc 11:44 tools/n4
+- **T2** : ven 18 déc 2026 12:04:39 EST [exit code: 2]
 
 ## 6. Commits
 
 - Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour" | tail -5 git log --onel
+- ps -eo pid,etime,cmd | grep -E 'git commit|pre-commit|revue|porte|python' | grep -v grep | head -20; echo '---'; git status -sb | head -10
+- Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fi
 

@@ -1,17 +1,19 @@
 # Plan — les quatre FPGA, le ring 40G et Hauru
 
-> **Résumé —** Les quatre Storey Peak du rig sont **programmables** (JTAG 4/4) mais **aucune n'est
+> **Résumé —** Les quatre Storey Peak du rig sont **programmables** (**3/4 JTAG au 14/12** : `1-3.2` HS ; 4/4 le 10/12) mais **aucune n'est
 > énumérée en PCIe** : le rig n'expose que le PEG0, occupé par sa NIC. Le **ring 40G est donc le seul
 > chemin de données** vers les quatre cartes, et la **NIC 2 ports de Hauru** en est la porte. **La NIC
 > est installée (10/12)** : Mellanox ConnectX-3 Pro **MCX314A-BCCT**, **x8 Gen3** (la carte est x8 par
-> construction), **NUMA 1**, deux ports 40GBASE-CR4/SR4 — mais **aucun lien up** : la PHY 40G des
-> cartes n'émet pas encore. Le câblage **B** (anneau à 5 nœuds, 3 DAC + 2 AOC, 2 × 40G) est **câblé**.
+> construction), **NUMA 1**, deux ports 40GBASE-CR4/SR4 — mais **aucun lien up** : la **PHY 40G
+> émet depuis le 11/12** sans que le carrier monte (0/2 liens, refclk/calibration sans verrou, NIC sans CDR).
+> Le câblage **B** (anneau à 5 nœuds, 3 DAC + 2 AOC, 2 × 40G) est **câblé**.
 > Le plan : quatre rôles par étage (ring, workers K1/K2, modèle S3/S4, bus) ; **une image par
 > fonction**, un ID de nœud par énumération ; les portes **G0–G10**, avec **G6 scindé** en G6a (NIC
 > énumérée, fait le 10/12) et G6b (lien, echo, débit, après G3).
 >
-> **Ligne de roadmap** : A5.4 · **Statut** : NIC en place et câblée ; `ring_phy` (PHY 40G) est le
-> prochain verrou · **Date** : 2026-12-10.
+> **Ligne de roadmap** : A5.4 · **Statut** : NIC en place et câblée ; PHY 40G construite (11/12),
+> carrier 0 ; `ring_phy` + DAC/CDR sont le prochain verrou ; **état au 14/12 : 3/4 JTAG** (`1-3.2` HS)
+> · **Date** : 2026-12-10.
 > **Glossaire** : [FPGA](../theorie/glossaire/entrees/fpga.md) · [QSFP+](../theorie/glossaire/entrees/qsfp.md) · [PE](../theorie/glossaire/entrees/pe.md).
 
 ## 1. Le point de départ
@@ -308,7 +310,7 @@ chemin critique, et la NIC est déjà en place.
 
 | phase | moment | travail | porte |
 |---|---|---|---|
-| **P0** | fait, sauf G3 | **licence faite** ; **M1 calculé** ; JTAG 4/4 ; **PRBS 40G sur 2 cartes à faire** ; **G2/G2b conditionnels** | G0–G5 (hors G2) |
+| **P0** | fait, sauf G3 | **licence faite** ; **M1 calculé** ; JTAG 3/4 (14/12 ; 4/4 le 10/12) ; **PRBS 40G sur 2 cartes à faire** ; **G2/G2b conditionnels** | G0–G5 (hors G2) |
 | **P1** | **en cours (10/12)** | **NIC installée** (G6a fait) et **B câblé** ; **G3** (PHY) d'abord, puis **G5** (ring), puis **G6b** (lien, echo, débit) | G3–G6 |
 | **P2** | après P1 | quatre workers K1/K2 | G7 |
 | **P3** | après M1 | S3 (4 répliques) ou S4 (4 étages) | G8 |

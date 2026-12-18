@@ -2,7 +2,7 @@
 
 > **Ce que ce document est.** Le **plan d'exécution** du programme I : vagues de travail, fichiers
 > et dossiers à créer, portes d'acceptation, contrôles négatifs, parallélisation et
-> **coexistence** avec la session `5bfd42e1`. **État au 2026-12-16 : planification détaillée v3 (17/12 : I09/I12 clos).**
+> **coexistence** avec la session `5bfd42e1`. **État au 2026-12-18 : planification détaillée v3 (I09 et I12 clos le 17/12 ; I13 Interlingua mesuré les 17–18/12 — voir [`programme-i.md`](programme-i.md) et [`interlingua-6-chantiers.md`](interlingua-6-chantiers.md)).**
 > La théorie est [`interactions-modules.md`](../theorie/interactions-modules.md), la charte
 > [`programme-i.md`](programme-i.md), les contrats [`backlog/index.md`](backlog/index.md).
 > **Ne pas charger par défaut** : on charge la fiche de la vague en cours.

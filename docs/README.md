@@ -42,7 +42,7 @@
 | [`pilotage/natif-plan.md`](pilotage/natif-plan.md) · [`pilotage/plans-tarif.md`](pilotage/plans-tarif.md) | plan natif · files par fenêtre tarifaire |
 | [`pilotage/backlog/index.md`](pilotage/backlog/index.md) | le **backlog** : une fiche par fonctionnalité |
 | [`pilotage/references-non-regression.md`](pilotage/references-non-regression.md) | **rouges tolérées**, repères d'une passe |
-| [`pilotage/utilisation.md`](pilotage/utilisation.md) | ce qui marche aujourd'hui *(daté 27/10)* |
+| [`pilotage/utilisation.md`](pilotage/utilisation.md) | ce qui marche aujourd'hui *(daté 29/11)* |
 | [`pilotage/manques.md`](pilotage/manques.md) | les manques mesurés *(daté 18/12)* |
 | [`pilotage/semaine-autonome.md`](pilotage/semaine-autonome.md) | chantier 7–14/11, Panini *(clos, daté)* |
 

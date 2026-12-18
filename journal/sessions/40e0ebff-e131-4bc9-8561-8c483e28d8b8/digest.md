@@ -2888,3 +2888,6605 @@ index 70f015597..71d54c38d 100644
 ⏵ Commit de la documentation unifiée (roadmap découpée, état et compteurs à jour)
 
 - **bash** `{"command": "ls -la journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/\nsed -i 's/2026-12-18 10:58 EST/2026-12-18 11:10 EST/' journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md\nsed -i 's/2026-12-18, 11 h 35 HNE/2026-12-18, 11 h 10 HNE/' docs/pilotage/en-cours.md\ngit add docs/README. … [1127 caractères tronqués]`
+
+  ```
+total 356
+drwxr-xr-x. 1 stephane stephane     94 18 déc 11:01 .
+drwxr-xr-x. 1 stephane stephane  33064 18 déc 10:17 ..
+-rw-r--r--. 1 stephane stephane  84424 18 déc 10:17 digest.md
+-rw-r--r--. 1 stephane stephane   1015 18 déc 11:01 plan.md
+-rw-r--r--. 1 stephane stephane  11861 18 déc 10:17 rapport.md
+-rw-------. 1 stephane stephane 260833 18 déc 09:34 session.v4.jsonl.zstd
+  ✅ index : aucun fait stagé sans état
+hook:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1888]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit (hook pre-commit)
+
+- **job_output** `{"job_id": "bash-1888", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle du hook de commit en cours
+
+- **bash** `{"command": "ps -eo pid,etime,cmd | grep -E 'git commit|pre-commit|revue|porte|python' | grep -v grep | head -20; echo '---'; git status -sb | head -10", "description": "Inspect commit hook process and git status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2277  8-11:58:49 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   2478  8-11:58:49 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf start
+   3352  8-11:58:42 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+ 208625  8-00:03:03 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+ 235097  7-22:19:18 /opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-92063bf04a7d, --change-stack-guard-on-fork=enable
+ 235098  7-22:19:18 /opt/google/chrome/chrome --type=zygote --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-92063bf04a7d, --change-stack-guard-on-fork=enable
+ 235100  7-22:19:17 /opt/google/chrome/chrome --type=zygote --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-92063bf04a7d, --change-stack-guard-on-fork=enable
+ 235130  7-22:19:17 /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-9206
+… [8318 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du hook pre-commit et de son attente
+
+- **bash** `{"command": "cat .git/hooks/pre-commit 2>/dev/null; echo '---'; ps -eo pid,ppid,etime,cmd | grep -E 'git|hooks|commit' | grep -v grep | head -20", "description": "Inspect pre-commit hook and running git processes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+… [1792 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Repérage des scripts et données pour préparer les sous-agents
+
+- **bash** `{"command": "ls tools/ | grep -Ei 'n1|n2|n4|a62|sft|analog|lexique|v14|referent|retro|ocr|structure|s_' | head -80; echo '---'; ls work/ | tail -40; echo '---'; nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader 2>/dev/null || echo 'pas de nvidia-smi'", "description": " … [120 caractères tronqués]`
+
+  ```
+a62_routage_appris.py
+analyse_experts_statique.py
+analyse_octets_par_jeton.py
+atomes_prediction.py
+banc_trois_mondes.py
+canal_structure.py
+cas_usage
+census_routage.py
+chef_v14_3b.py
+chef_v14_folds.py
+chef_v14_lectures.py
+chef_v14_mlp.py
+chef_v14_mlp_torch.py
+chef_v14_mots.py
+chef_v14.py
+clusters_moe.py
+construire_profils_udhr.py
+contrastif_hors_echantillon.py
+corpus_commun.py
+corpus_diabla.py
+corpus_eurlex.py
+corpus_gele.py
+corpus_jrc.py
+corpus_jw.py
+corpus_natif.py
+corpus_neuf.py
+corpus_onu.py
+corpus_opensubtitles.py
+corpus_pidgin_asp_raw.py
+corpus_pidgin_bbc.py
+corpus_pidgin_bible.py
+corpus_pidgin.py
+corpus_pidgin_wiki_local.py
+corpus_presse.py
+corpus_propre.py
+corpus_raisonnement_paires.py
+corpus_raisonnement.py
+corpus_wikimatrix.py
+corpus_wikipedia.py
+corpus_wikipedia_texte.py
+decouper_sous_familles.py
+detecte_scans_pdf.py
+dhatu_v14_fr.py
+dhatu_v14.py
+etat_ocr.py
+etats_mots.py
+etats_sans_langue.py
+eval_n2_budget.py
+eval_n2_propre.py
+eval_n2.py
+evaluer_sft.py
+extraire_evals_langues.py
+extraire_lignes_longues.py
+extraire_tables_ggml.c
+extraire_tables_ggml.sh
+generer_consignes_analogie.py
+graphe_document_ocr.py
+impulsions_activation.py
+installer_ocr.sh
+integrer_traductions_de.py
+i
+… [1191 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' docs/pilotage/backlog/N4-usage-sft.md; echo '---'; sed -n '1,100p' reports/rapport-n4-9-regles-analogues.md; echo '---'; ls reports/ | grep -Ei 's-|structure|referent|retro|v14|lexique|n6-|n4-|n1-' | head -60", "description": "Inspect N4 backlog, N4.9 report and related  … [71 caractères tronqués]`
+
+  ```
+# N4 — Usage : SFT, service, sûreté
+
+> **Statut** : partiel · **Priorité** : P1 · **Programme** : N · **Dépend de** : — · **Plafonné par** : N2 (la qualité du student)
+> **Ligne de roadmap** : N4 · **Fiche de résultat attendue** : rapport-n4-usage.md (à créer dans `reports/`)
+> **Résumé** : Rendre le natif utilisable : répondre, s'arrêter, suivre une consigne, servir sur une API.
+> **Glossaire** : [SFT](../../theorie/glossaire/entrees/sft.md) · [perplexité](../../theorie/glossaire/entrees/perplexite.md) · [jeton](../../theorie/glossaire/entrees/jeton.md).
+
+## Le besoin
+
+Le service tourne (69 octets, 611 ms) mais le SFT mémorise : 24/24 vus, 0/4 tenus. Sans tenue à l'écart, il n'y a pas d'assistant.
+
+**Périmètre arrêté le 2026-10-29** : la **consigne courte, sans document** (format, arrêt, refus). La restitution depuis un document lu est **R31** ; les deux partagent le même protocole de partage par document, écrit une fois.
+
+## L'état
+
+Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/200, pas d'alignement SFT.
+
+**N4.9 (14/12)** : les consignes courtes généralisent aux **mots tenus** — **142 M q28 : 35/40** en préfixe ; **34 M pré-entraîné (`mix1024-60k`) :
+… [11460 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh work/n1-naturel-10x work/n1-neural work/n2-repin work/palier1-v4 work/n4-analogie 2>/dev/null | head -80; echo '---'; ls work/n2h 2>/dev/null | head -20; ls -lh work/n2h/base-propre.drvm 2>/dev/null", "description": "Inspect model checkpoints and experiment workspaces", "workdir" … [52 caractères tronqués]`
+
+  ```
+work/n1-naturel-10x:
+total 132M
+-rw-r--r--. 1 stephane stephane  16K 17 déc 09:09 corpus.json
+-rw-r--r--. 1 stephane stephane 1,8M 17 déc 09:09 empreintes.json
+-rw-r--r--. 1 stephane stephane  95K 17 déc 09:40 template_lexical_norm.jsonl
+-rw-r--r--. 1 stephane stephane  91K 17 déc 09:40 template_random_norm.jsonl
+-rw-r--r--. 1 stephane stephane 402K 17 déc 09:09 test_externe.jsonl
+-rw-r--r--. 1 stephane stephane 399K 17 déc 09:09 test_externe_norm.jsonl
+-rw-r--r--. 1 stephane stephane 727K 17 déc 09:09 test.jsonl
+-rw-r--r--. 1 stephane stephane 726K 17 déc 09:09 test_norm.jsonl
+-rw-r--r--. 1 stephane stephane  26K 17 déc 09:40 test_reel_64_norm.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:09 train.jsonl
+-rw-r--r--. 1 stephane stephane  31M 17 déc 09:06 train_mix10.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:09 train_norm.jsonl
+-rw-r--r--. 1 stephane stephane  31M 17 déc 09:40 train_norm_mix.jsonl
+-rw-r--r--. 1 stephane stephane 731K 17 déc 09:09 val.jsonl
+-rw-r--r--. 1 stephane stephane 729K 17 déc 09:09 val_norm.jsonl
+
+work/n1-neural:
+total 236K
+-rw-r--r--. 1 stephane stephane    0 15 déc 19:49 branche0.done
+-rw-r--r--. 1 stephane stephane    0 15 déc 19:32 branch
+… [4087 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"référent\\|retro-traduction\\|rétro-traduction\\|S —\\|structures\" docs/pilotage/backlog/*.md reports/README.md | head -40; echo '---'; grep -rn \"V14.*21\\|signature.*V14\\|21 langues\" docs/ reports/README.md | head -30", "description": "Find S and L next-action artifacts" … [63 caractères tronqués]`
+
+  ```
+tW0HrJgscsDmepkhJ+1/LU6jaLWWxgLHl0NgnyekD2aF4aDvttygITLhWc7JADKVnKLEb3hoi2lfvXX3g5ZMv6HYAQ1HLjsbsLe3BhWyP/Dy4HbqxaQdKbzNYepUeNN/0OPB4wKqALnvmUlz8rdeQJFB7SjXqtgnQ3q/Jtz8w1+qPxeDJe2of+0mp5sgXkViRc5v7MBU9MN1NHvgDbBcrO8fDwJfL/FZ7b74f3BqGIfxxO/R+647Nd3ni8O7t3LkjIXE8miY7YIB7U3Q5HuNdQHgwnIYzokJyV6FhbLQ4rGwYJPYTqYW1lWWYJDw9iPCSqfVPKt8YgCZa41py1S4A6ZrdD+jSTp2CKN5Ko+ZiBH6+MJOTdupsNfjpTbetC+Qa9m9n91vndFFlq1saLt86b908c7CZ4uB/rKVPvcaEb1gvMgffIP5/E+bYtXP1YSc5tmZWp45sTw63E5X9CmZiygLymqXlLp272fSqS25cL/0xjgp8Pj2oFma5SvaCYTbtbaJjfNwpv+hcqkijenM8h/WH7UU1BlnK5d3CnCV/saGt37ftMhuR1HinnkZN7iMdf3ZIRqWp+L8aeug28Ir9YtfOMWVZz74yJcJNQGcZrq3+TzfuHT/Q/3mMddpveZK4dPjYbLysvGGrfRaFd2Y8s/V8YgmjvRuG8pyCd3J076jf6NPQ0D35So5E/ZKz6/ERplzLKLxrvyXaB8hDmwJaYrCfausRigvY8KfVGSFYyp9EGwomHbuDDMaxjpX0u497f+3wTkIrpNg7r3SscfUNmq7GINwUWhf3Tt0NEPAH4+PqHi5LbHywT3rj9BcKd+ARJB4YsIG/b1LzDUw+TszWAEluqFGPvO/Z1VzSO07qdmjIUECwjlcYde2m4hdzjxWE2cVZcrWZOKuu3W2PvfeqtfotVlpO/gvaqaKYHffytw0OUVyz24nOabmHgCFguIqd6Z8LCrUbnZvk4d+lrOoCRuSVb5Wv+ibsbgmHiGxsJpKbslCqwsZmmh/WU+mERQuHxl3eko7+XRnw7oorp7IZ4B+rPUZw3ni9tqn9TY4Q9xCy5jmX556x/9ge/eB3ImHeot3j5xiMVn9rJ24fwSd0gpej6OkW9SH/yw1Zu04gcrsZn51Z6iHum+MjfwnY4FEgXbIszKsuHJxQjRsfH5SUqnB1nQOeaosmAqVpJyyAIo3hES1
+… [48729 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1888 (bash: ls -la journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/
+sed -i 's/2026-12-18 10:58 EST/2026-12-18 11:10 EST/' journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+sed -i 's/2026-12-18, 11 h 35 HNE/2026-12-18, 11 h 10 HNE/' docs/pilotage/en-cours.md
+git add docs/README.md docs/methode/illustrations.md docs/pilotage/README.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/roadmap-a-moteur.md docs/pilotage/roadmap-b-intelligence.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/programme-i.md docs/pilotage/programme-r.md docs/pilotage/manques.md docs/pilotage/references-non-regression.md docs/pilotage/backlog docs/schemas/README.md docs/schemas/backlog-dependances.svg docs/schemas/chantiers-decision.svg docs/archive/roadmap-gantt-2026-11-25.md reports/rapport-interlingua-synthese.md tools/taille_documents.py journal/README.md journal/sessions/MANIFEST.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741 journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8
+python3 tools/verifie_etat_a_jour.py --index; echo "hook:$?"
+git commit -m "Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour" | tail -5
+git log --oneline -2) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Validation du commit et calcul de la durée d'une passe complète
+
+- **job_output** `{"job_id": "bash-1888"}`
+
+  ```
+create mode 100644 docs/pilotage/roadmap-n-natif.md
+ create mode 100644 docs/pilotage/roadmap-r-lecteur.md
+ create mode 100644 journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ create mode 100644 journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+ create mode 100644 journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+db5a68d4f Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour
+ce89e8c64 18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "awk '$1 ~ /^porte-/ {s+=$3} END {print \"total 17/12:\", s, \"s =\", s/60, \"min\"}' work/portes/jour-1217/registre.txt; git log --oneline -3; echo '---'; ls work/n2-repin work/palier1-v4 work/n4-analogie 2>/dev/null | head -80", "description": "Check commit, gate duration and experimen … [70 caractères tronqués]`
+
+  ```
+total 17/12: 7243 s = 120.717 min
+db5a68d4f Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour
+ce89e8c64 18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre
+7e0dfafc9 Clôture session e860c41f — rapport de session final (archive)
+---
+work/n2-repin:
+analyse_v4.err
+analyse_v4.out
+analyse_v4.py
+apres-archive.json
+apres-archive.log
+apres-chantier.json
+apres-chantier.log
+apres-defaut.json
+apres-defaut.log
+apres-defaut-propre.code
+apres-defaut-propre.json
+apres-defaut-propre.log
+apres-permutation-identite.json
+apres-permutation-identite.log
+avant-142m.json
+avant-142m.log
+avant-defaut.json
+avant-defaut.log
+porte_n2.py.avant
+porte-n2.sh.avant
+porte-trois-niveaux.log
+test_n1_neural_rsn.log
+test-porte-n2-integration.log
+test_rsn_noyau.log
+toutes-portes-n2.code
+toutes-portes-n2.log
+v4-calculs.json
+
+work/n4-analogie:
+assembler_resultats.py
+chaine_34m.sh
+chaine_n410.sh
+consignes_train_analogie_regen.jsonl
+consignes_train_echantillon40.jsonl
+consignes_train_n410_analogieA.jsonl
+consignes_train_n410_analogieB.jsonl
+controle_negatif.py
+controles_negatifs.json
+eval-base_q28.json
+eval-base_q28.log
+eval_
+… [796 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rniE \"référent|referent\" docs/pilotage/backlog docs/pilotage/roadmap*.md reports/README.md tools/*.py 2>/dev/null | head -40; echo '---'; ls reports/ | grep -Ei '^rapport-s|structure|referent|retro' | head -30", "description": "Locate S-program artifacts and referent task", "wor … [57 caractères tronqués]`
+
+  ```
+docs/pilotage/roadmap.md:58:| **S — les structures** | coloration, rôles, validation, banque | ✅ **v7** : 61/61 types, 56 tests ; 19/19 verdicts `/paragraphes` ; migration `/` faite (324/369 à profondeur) ; rétro-traduction 9/9 | les **référents** ; l'alignement de la rétro-traduction |
+docs/pilotage/roadmap.md:82:5. **S / L / D** : les **référents** et l'alignement de la rétro-traduction ; **L** : la signature
+docs/pilotage/roadmap.md:100:  **N4** (consigne courte) ; **A8.3** (défaut ou opt-in) ; **S** (référents, rétro-traduction) ;
+tools/profil_langues.py:22:l'apport doit augmenter PRÉFÉRENTIELLEMENT sur les langues faiblement
+---
+rapport-consolidation-structure-partagee.md
+rapport-s065.md
+rapport-s4-prechargement-moteur.md
+rapport-s-analyseur.md
+rapport-s-analyseur-roles.md
+rapport-s-arbre-referents.md
+rapport-s-banque-partielle.md
+rapport-schema-v1.md
+rapport-schema-v2-doc.md
+rapport-schema-v2.md
+rapport-s-clitiques.md
+rapport-s-corpus-reel.md
+rapport-selection-contenu.md
+rapport-semaine-2.json
+rapport-semaine-2.md
+rapport-semaine.json
+rapport-semaine.md
+rapport-semantique.md
+rapport-session-2026-09-30.md
+rapport-sessions-plans.md
+rapport-seuil-reseau.md
+rapport-s-fait-divers.
+… [228 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh work/n4-sft-142m 2>/dev/null | head -40; echo '---'; git log -1 --format=%h -- tools/sft_natif.py; grep -n \"800\\|pas\\|lr\\|temps\" reports/rapport-n4-9-regles-analogues.md | tail -20", "description": "Inspect N4 training workspace and runtime clues", "workdir": "/home/stephane … [35 caractères tronqués]`
+
+  ```
+total 4,1G
+-rw-r--r--. 1 stephane stephane   95 14 déc 17:56 chaine.log
+-rwxr-xr-x. 1 stephane stephane 1,2K 14 déc 17:53 chaine.sh
+-rwxr-xr-x. 1 stephane stephane 1,4K 15 déc 11:11 chaine-split-regles.sh
+-rwxr-xr-x. 1 stephane stephane 1,1K 15 déc 09:32 chaine-terminateur.sh
+-rw-r--r--. 1 stephane stephane 1,6K 15 déc 09:32 consignes_inedites.jsonl
+-rw-r--r--. 1 stephane stephane  66K 17 déc 08:51 consignes_train_analogie.jsonl
+-rw-r--r--. 1 stephane stephane  47K 15 déc 11:11 consignes_train_regles23.jsonl
+-rw-r--r--. 1 stephane stephane 6,1K 15 déc 11:03 critere-v3.log
+-rw-r--r--. 1 stephane stephane  12K 14 déc 18:02 eval-base-34m.json
+-rw-r--r--. 1 stephane stephane  133 14 déc 18:02 eval-base-34m.log
+-rw-r--r--. 1 stephane stephane  12K 14 déc 17:54 eval-base.json
+-rw-r--r--. 1 stephane stephane  129 14 déc 17:54 eval-base.log
+-rw-r--r--. 1 stephane stephane 3,3K 15 déc 09:32 eval_consignes.py
+-rw-r--r--. 1 stephane stephane  13K 17 déc 09:01 eval-fewshot-analogie1200.json
+-rw-r--r--. 1 stephane stephane  13K 17 déc 08:55 eval-fewshot-analogie1600.json
+-rw-r--r--. 1 stephane stephane  13K 17 déc 08:58 eval-fewshot-analogie400.json
+-rw-r--r--. 1 stephane stephane  13K 17 déc 0
+… [3583 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la première vague de sous-agents
+
+- **bash** `{"command": "ls -l --time-style=long-iso work/n4-analogie/*.log work/n4-sft-142m/*.log 2>/dev/null | head -30; echo '---'; tail -5 work/n4-analogie/sft-n410-analogieA.log 2>/dev/null; head -5 work/n4-analogie/sft-n410-analogieA.log 2>/dev/null; echo '---'; ls -lh work/n4-sft-142m/*.pt 2>/dev/null |  … [135 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane  297 2026-12-17 09:11 work/n4-analogie/eval-base_q28.log
+-rw-r--r--. 1 stephane stephane  309 2026-12-17 09:15 work/n4-analogie/eval-q28_analogie1200.log
+-rw-r--r--. 1 stephane stephane  310 2026-12-17 09:16 work/n4-analogie/eval-q28_analogie1600.log
+-rw-r--r--. 1 stephane stephane  310 2026-12-17 09:14 work/n4-analogie/eval-q28_analogie400.log
+-rw-r--r--. 1 stephane stephane  310 2026-12-17 09:15 work/n4-analogie/eval-q28_analogie800.log
+-rw-r--r--. 1 stephane stephane  305 2026-12-17 09:20 work/n4-analogie/eval-q28_n410_analogieA.log
+-rw-r--r--. 1 stephane stephane  305 2026-12-17 09:22 work/n4-analogie/eval-q28_n410_analogieB.log
+-rw-r--r--. 1 stephane stephane  305 2026-12-17 09:13 work/n4-analogie/eval-q28_sft_regles23.log
+-rw-r--r--. 1 stephane stephane  309 2026-12-17 09:12 work/n4-analogie/eval-q28_sft_termin.log
+-rw-r--r--. 1 stephane stephane  215 2026-12-17 09:24 work/n4-analogie/eval-ref34m_analogie800.log
+-rw-r--r--. 1 stephane stephane  671 2026-12-17 09:19 work/n4-analogie/sft-n410-analogieA.log
+-rw-r--r--. 1 stephane stephane  671 2026-12-17 09:22 work/n4-analogie/sft-n410-analogieB.log
+-rw-r--r--. 1 stephane stephane  670 2026-12-17 
+… [2962 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,80p' work/n2-repin/analyse_v4.py 2>/dev/null; echo '---'; grep -rn \"34 M\\|34m\\|34M\" reports/palier1-critere-v4.md reports/rapport-palier1-critere-v4-confirmation.md | head -30; echo '---'; ls -lh work/n2ac 2>/dev/null | head -30; find work -maxdepth 2 -iname '*34m*' -o -in … [162 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""analyse_v4.py — vérifie le critère palier 1 v4 sur les données v3 existantes (sans entraînement)."""
+import json, math, pathlib, sys
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+import tools.banc_palier1_critere as bc
+
+bc.VOCAB_V14 = bc.charger_vocab_v14()
+bc.VOCAB_50K = set()
+analyseur = bc.bl.Heuristique()
+d = json.loads((RACINE / "reports/palier1-critere-v3.json").read_text(encoding="utf-8"))
+p142 = json.loads((RACINE / "reports/n2-porte-propre-142m.json").read_text(encoding="utf-8"))
+
+def recomp(lignes):
+    """Re-mesure les lignes strictes UTF-8 depuis le texte sauvé (pas de GPU)."""
+    out = []
+    for l in lignes:
+        b = l["texte"].encode("utf-8")
+        try:
+            strict = b.decode("utf-8").encode("utf-8") == b and l["texte"].encode("utf-8") is not None
+        except UnicodeDecodeError:
+            strict = False
+        if "\ufffd" in l["texte"]:
+            out.append({"strict": False, "skip": True, "boucle_v3_sauvee": l["boucle_v3"]})
+            continue
+        m = bc.mesurer_gen(b, analyseur)
+        out.append({
+            "strict": m["utf8"]["strict"], "v14": m["mots_valides_v14_generat
+… [10140 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du statut réel du rechargement 34 M RoPE
+
+- **bash** `{"command": "sed -n '1,120p' reports/rapport-palier1-critere-v4-confirmation.md; echo '---'; ls -l --time-style=long-iso reports/palier1-critere-v4-confirmation.* reports/rapport-palier1-critere-v4-confirmation.md reports/palier1-critere-v4.* 2>/dev/null", "description": "Read palier 1 v4 confirmati … [88 caractères tronqués]`
+
+  ```
+# N — confirmation du critère palier 1 v4 : q28 et 142 M RoPE **refusés en A**, B échoue (2,6835 > 2,5), palier 1 **NON validé**
+
+> **Ligne de roadmap** : **N** (le palier 1) · **Date** : 2026-12-17 · **Statut** : confirmation exécutée
+> sur les 5 graines pré-enregistrées (2 026, 2 718, 31 415, 1 618, 4 242), sans entraînement.
+> **Verdict** : ❌ **le palier 1 reste NON validé**.
+> **A (génération) v4** : aucun candidat ne passe les 25 sorties. **q28 base refusé** (R1 UTF-8
+> **24/25** — une troncature à 200 o au milieu d'un caractère, 0 octet de remplacement — et R3
+> **trigrammes max 4 > 3** ; boucles 2/25 = 8 % ≤ 10 %, V14 0,6786 et GV min 4/5 conformes).
+> **`142m_rope_8k` refusé** (R1 25/25 et R4 min 4/5 conformes, mais R2 V14 **0,1139** et R3
+> **13/25 = 52 % de boucles, trigrammes max 60** : générations dégradées, chiffres/zéros en boucle).
+> **Noté 73 M refusé** (R1, R3, R4), **34 M refusé** (R2 ; 0,0586 avec le chargeur absolu v3,
+> **0,0920 avec le chargeur RoPE correct** — les deux échouent), **aléatoire et unigramme refusés**
+> (R1/R2). **La falsification n° 3 de v4 est déclenchée** : q28 échoue A sur les nouvelles graines,
+> et pas seulement par l'artefact de troncature
+… [8450 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Repérage des tâches S (référents) et L (signature V14 multilingue)
+
+- **bash** `{"command": "sed -n '1,120p' reports/rapport-s-arbre-referents.md 2>/dev/null; echo '---'; sed -n '1,100p' reports/rapport-s-limites-v6.md 2>/dev/null; echo '---'; ls tools/ | grep -Ei 'structure|arbre|referent|s_|coloration|paragraphe' | head -40", "description": "Read S referent report and locate  … [71 caractères tronqués]`
+
+  ```
+# S — L'arbre a une profondeur et les référents sont proposés : 99 candidats à ≥3, 294/371 formes
+
+> **Ligne de roadmap** : S · **Date** : 2026-11-03 · **Verdict** : la validation humaine s'était
+> arrêtée sur deux manques — « il manque trop souvent de profondeur » et « les référents ne
+> semblent pas résolus avant que je tranche ». Le cycle les traite : l'arbre a maintenant un
+> **père** et une **profondeur** réelle (**99 candidats sur 359** atteignent la profondeur 3 ou
+> plus, contre **277 sur 369** bloqués à 1 avant), et `referents()` propose un antécédent pour
+> **294 des 371 formes** pronominales/possessives des 207 phrases ; les **77** qui restent sont
+> ceux qui demandent le **contexte d'un paragraphe**. L'exemple complet, en SVG, est
+> [`docs/schemas/arbre-referents.svg`](../docs/schemas/arbre-referents.svg).
+
+## Le problème, tel que l'humain l'a posé
+
+La banque de 200 phrases réelles s'est arrêtée après 142 verdicts : les candidats s'affichent
+comme une liste de segments plats, et rien ne dit à quoi renvoient « elle », « son » ou « lui »
+avant que le valideur tranche. Le chiffre donnait raison à l'humain : 277 candidats sur 369
+avaient une profondeur maximale de 1, et l'o
+… [12100 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' tools/lexique_v14.py 2>/dev/null; echo '---'; ls -lh data/ | head -40; echo '---'; find data work -maxdepth 2 -iname '*udhr*' -o -iname '*21*lang*' -o -iname '*corpus_commun*' 2>/dev/null | head -40", "description": "Inspect V14 lexicon tool and language corpora", "workd … [55 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""lexique_v14.py — l'artefact du lexique V14 français : compact, empreinté, refusable.
+
+POURQUOI. Le lexique de 30 000 paires pesait 6 Mo de JSON (22 999 mots × 14 flottants) et vivait
+dans `work/`, non versionné. Un lexique qui n'est ni **compact**, ni **empreinté**, ni **refusable**
+n'est pas un instrument : c'est un fichier. Ce module le range :
+
+  FORMAT  un `.npz` (la matrice `poids` en **float16**, les `mots`) + un `.meta.json`
+          (format, version, sha256 du npz, provenance, évaluation).
+  REFUS   format inconnu, version inconnue, sha256 faux, forme incohérente (mots × 14).
+  CHARGE  `charger()` vérifie l'empreinte, puis rend `{mot: {atome: float}}`.
+
+SORTIE de `--construire` : `reports/lexique-v14-30k.npz` + `.meta.json`.
+
+USAGE.
+  python3 tools/lexique_v14.py --construire --source work/nuit-27-11/v14-lexique-fr-30k.json
+  python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json
+  python3 tools/lexique_v14.py --autotest
+"""
+from __future__ import annotations
+
+import argparse, base64, hashlib, json, pathlib, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+ATOMES = ["∃", "∆", "∼", "↗", "⊙", "⧖", "◇
+… [7350 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,90p' tools/a62_routage_appris.py; echo '---'; grep -n \"drvm\\|manifest\\|q4\\|f32\\|float\\|expert\" tools/a62_routage_appris.py | head -50", "description": "Inspect A6.2 routing tool format and model loading", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""a62_routage_appris.py — A6.2 : mesurer un routage appris AVEC le coût de flux.
+
+POURQUOI CE FICHIER. Le flux d'experts est le joint dominant d'un MoE (A6.2 :
+1,097 Go/jeton sur le 30B, dérivé puis compté ; 210,6 Go par passe de 192 jetons).
+La question de ce chantier n'est pas « le routeur existant est-il bon ? » mais
+« une politique de routage APPRISE, à partir de features d'entrée, réduit-elle
+le flux (experts routés par jeton) tout en gardant la qualité ? ».
+
+DISPOSITIF LOCAL RÉALISTE (aucun 137 Go lu) :
+  * modèle `work/n2h/base-propre.drvm` (DRVM v0 `drave-n0`, 11,8 M paramètres,
+    47,28 Mo, 6 blocs, d_model 224, 8 experts, top-2, fenêtre 256, bytes) ;
+  * corpus réel `data/corpus_en_val.txt` (2 032 162 o), fenêtres de 128 octets,
+    trois tranches DISJOINTES train / dev / test (offsets 0 / 10 000 / 20 000) ;
+  * pour chaque jeton et chaque bloc, on collecte l'état d'entrée du routeur
+    (sortie de LayerNorm avant FFN, 224 dims), les logits du routeur existant,
+    son top-2 (oracle), l'octet courant et la position ;
+  * politiques linéaires par bloc (softmax 8 classes, distillation des logits
+    du routeur existant), deux jeux de features :
+    
+… [6301 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,100p' work/n4-analogie/chaine_n410.sh; echo '---'; head -30 work/n4-analogie/eval-q28_n410_analogieA.log; echo '---'; sed -n '1,80p' tools/sft_natif.py", "description": "Inspect N4 chain scripts and SFT tool", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/bin/bash
+# N4.10 analogie de casse : 2 runs (variante A « Écris en … », B « Mets en … »), GPU1.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=1
+D=work/n4-sft-142m
+OUT=work/n4-analogie
+JEUX="--jeu val40=data/consignes_val.jsonl --jeu train40=$OUT/consignes_train_echantillon40.jsonl --jeu inedites=$D/consignes_inedites.jsonl --jeu vues_mots_tenus=$D/eval_regles_vues_mots_tenus.jsonl --jeu tenues_mots_tenus=$D/eval_regles_tenues_mots_tenus.jsonl --jeu vues_mots_vus=$D/eval_regles_vues_mots_vus.jsonl --jeu tenues_mots_vus=$D/eval_regles_tenues_mots_vus.jsonl"
+for v in A B; do
+  echo "=== train $v $(date '+%F %T') ==="
+  ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt \
+    --data "$OUT/consignes_train_n410_analogie$v.jsonl" \
+    --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur \
+    --sortie "$OUT/q28-n410-analogie$v.pt" > "$OUT/sft-n410-analogie$v.log" 2>&1
+  echo "train $v code $? $(date '+%F %T')"
+  tail -12 "$OUT/sft-n410-analogie$v.log"
+  ~/gpu-env/bin/python "$D/eval_split.py" --modele "$OUT/q28-n410-analogie$v.pt" --device cuda $JEUX \
+    --sortie "$OUT/eval-q28_n410_analogie$v.json"
+… [3660 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification rapide de la faisabilité d'une tâche S et du corpus N4
+
+- **bash** `{"command": "ls tools/structures 2>/dev/null | head -40; echo '---'; wc -l data/consignes_train.jsonl data/consignes_val.jsonl work/n4-sft-142m/consignes_inedites.jsonl work/n4-sft-142m/eval_regles_*.jsonl 2>/dev/null; echo '---'; head -3 data/consignes_train.jsonl; head -2 work/n4-sft-142m/eval_reg … [241 caractères tronqués]`
+
+  ```
+arbre_svg.py
+candidats_corpus.py
+construire_donnees.py
+donnees
+exporter_corpus.py
+generateur.py
+gold-retro-traduction.json
+llm.py
+mesure_analyseur.py
+mesure_arbre.py
+mesure_corpus.py
+__pycache__
+README.md
+regenerer_banque.py
+retro_traduction.py
+serveur.py
+static
+tests
+verifier_corpus.py
+---
+  2000 data/consignes_train.jsonl
+    40 data/consignes_val.jsonl
+    20 work/n4-sft-142m/consignes_inedites.jsonl
+    20 work/n4-sft-142m/eval_regles_tenues_mots_tenus.jsonl
+    98 work/n4-sft-142m/eval_regles_tenues_mots_vus.jsonl
+    20 work/n4-sft-142m/eval_regles_vues_mots_tenus.jsonl
+    98 work/n4-sft-142m/eval_regles_vues_mots_vus.jsonl
+  2296 total
+---
+{"q": "Répète : canard", "r": "canard"}
+{"q": "Mets en majuscules : lait", "r": "LAIT"}
+{"q": "Écris deux fois : mouton", "r": "mouton mouton"}
+{"q": "Mets en majuscules : désert", "r": "DÉSERT"}
+{"q": "Mets en minuscules : DÉSERT", "r": "désert"}
+---
+test_a62_routage_appris.py
+test_consignes_analogie.py
+  ```
+
+- **bash** `{"command": "find work -maxdepth 2 -iname '*udhr*' -o -iname '*corpus*commun*' -o -iname '*21*' 2>/dev/null | head -40; echo '---'; ls data/udhr | head -40; echo '---'; sed -n '1,80p' tools/corpus_commun.py", "description": "Check data for multilingual V14 signature task", "workdir": "/home/stephane … [35 caractères tronqués]`
+
+  ```
+work/n2k/base-fr21.log
+work/n2k/base-fr21.pt
+work/n2k/base-fr21.drvm
+work/n2k/base-fr21.pt.json
+work/n2k/eval-fr21.json
+work/n2k/base-multi-21m.log
+work/n2k/base-multi-21m.pt
+work/n2k/base-multi-21m.drvm
+work/n2k/base-multi-21m.pt.json
+work/n2k/eval-multi-21m.json
+work/n2ac/cap2165.out
+work/n2ac/cap-2165m-512.log
+work/n2ac/cap-2165m-512.pt
+work/n2ac/cap-2165m-512.drvm
+work/n2ac/cap-2165m-512.pt.json
+work/n2ac/cap-2165m-128.log
+work/n2ac/cap-2165m-128.pt
+work/n2ac/cap-2165m-128.drvm
+work/n2ac/cap-2165m-128.pt.json
+work/n2ac/eval-cap-2165m-512.json
+work/n2ac/eval-cap-2165m-128.json
+work/n2ac/propre-2165m-512z.log
+work/n2ac/propre-2165m-512z.pt
+work/n2ac/propre-2165m-512z.drvm
+work/n2ac/propre-2165m-512z.pt.json
+work/n2ac/eval-propre-2165m-512z-val.json
+work/portes/roue-1121-0410
+work/portes/nuit-1213
+work/portes/nuit-1213b
+work/portes/jour-1215
+work/portes/rsn-n3-1215
+work/portes/soir-1215
+work/portes/lancer_passe_1217.sh
+work/portes/lancer_passe_1217.pid
+work/portes/lancer_passe_1217.out
+work/portes/jour-1217
+work/portes/jour-1217.log
+work/portes/jour-1217.done
+work/portes/final-1217.log
+work/portes/final-1217
+---
+articles.jsonl
+articles_propres.jsonl
+_eng.txt
+familles
+_fra.txt
+gene
+… [3030 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la vague 1 : A6.2 quant, N4 couverture, audit documentaire
+
+- **subagent** `{"description": "A6.2 porte ÷10 quantification flux", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Tâche autonome, échéance 90 min, arrêt sur résultat mesuré ou blocage nommé.\n\nOBJECTIF : sur A6.2 (routage MoE local), tester si le coût de flux peut atteindre la porte … [2637 caractères tronqués]`
+- **subagent** `{"description": "N4 couverture règles couverture", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Tâche autonome, échéance 90 min, arrêt sur résultat mesuré ou blocage nommé.\n\nOBJECTIF : sur N4 (consigne courte), clore la question « couvrir chaque règle à l'entraînemen … [3032 caractères tronqués]`
+- **subagent** `{"description": "Audit cohérence docs vivants", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Tâche autonome, échéance 60 min, contexte léger.\n\nOBJECTIF : auditer les documents vivants hors pilotage mis à jour, corriger uniquement les faits manifestement périmés/contr … [2878 caractères tronqués]`
+
+  ```
+started subagent 0eeb6148-b5c7-4dcb-b086-9a823a153109
+  ```
+
+
+  ```
+started subagent 21c78ae0-fc27-47ac-90e8-72987dbdc92f
+  ```
+
+
+  ```
+started subagent 29c6617f-51ff-48d6-88d5-bd48e15cad17
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration d'une seconde vague (V14 multilingue, OCR brut) pendant la vague 1
+
+- **bash** `{"command": "date; sed -n '1,100p' tools/dhatu_v14.py; echo '---'; sed -n '1,80p' reports/rapport-corpus-commun.md 2>/dev/null; echo '---'; head -3 data/udhr/langues.jsonl; wc -l data/udhr/langues.jsonl data/udhr/articles_propres.jsonl", "description": "Inspect V14 and UDHR corpus feasibility", "wor … [57 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:12:21 EST
+#!/usr/bin/env python3
+"""dhatu_v14.py — le pont entre les 7 dhātu (Panini-FS) et les 14 atomes V14 (Panini).
+
+POURQUOI. Drave sait signer un texte en atomes V14 (le décomposeur de Panini) et, séparément,
+compter les 7 opérateurs informationnels de Panini-FS (COMM, ITER, TRANS, DECIDE, LOCATE, GROUP,
+SEQ) sur des listes de mots. Les deux vocabulaires prétendent décrire la même matière —
+l'information d'un texte — sans qu'aucun pont n'ait été mesuré. Ce script mesure le pont :
+chaque atome V14 est affecté A PRIORI à un dhātu (une table déclarée, 14 → 7), puis on vérifie
+mot par mot si le dhātu prédit par l'atome est bien celui que le mot déclenche dans les listes.
+
+LE DISPOSITIF. Pour chaque mot de contenu du texte :
+  - le décomposeur donne son atome dominant et sa confiance (source « lexicon » seulement —
+    un atome deviné par le repli morphologique n'est pas une certitude) ;
+  - les listes de dhātu donnent l'ensemble des dhātu que ce mot déclenche ;
+  - le mot est un SUCCÈS si le dhātu prédit par la table appartient à cet ensemble.
+La statistique est le taux de succès sur tous les mots observables. Le hasard est simulé par
+permutation de la table (l
+… [10927 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,100p' work/portes/lancer_passe_1217.sh 2>/dev/null; echo '---'; grep -rn \"34 M\\|34M\\|RoPE\" docs/pilotage/backlog/N2-distillation.md docs/pilotage/en-cours.md docs/pilotage/roadmap*.md docs/pilotage/backlog/dependances.md | head -20; echo '---'; grep -rn \"OCR bruts\\|texte … [243 caractères tronqués]`
+
+  ```
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+mkdir -p work/portes/jour-1217
+( while true; do python3 /tmp/refresh_hb.py >/dev/null 2>&1 || true; sleep 300; done ) &
+HB=$!
+JOURNAUX=work/portes/jour-1217 bash tools/toutes-les-portes.sh > work/portes/jour-1217.log 2>&1
+RC=$?
+kill $HB 2>/dev/null || true
+echo "rc=$RC fin=$(date '+%F %T')" > work/portes/jour-1217.done
+echo "passe terminée rc=$RC $(date '+%F %T')"
+---
+docs/pilotage/backlog/N2-distillation.md:12:La **hiérarchie** (l'état de section) a été **écartée** : R11 ne la retient pas. Le levier mesuré le **03/11** est la **fenêtre entraînée** (RoPE) — 1 024 est la recette de production.
+docs/pilotage/backlog/N2-distillation.md:44:(init `work/nuit-26-11/q28.pt`, RoPE 512, 8 000 pas, lr 1e-4) donne **2,6835** val / **2,7368**
+docs/pilotage/backlog/N2-distillation.md:46:2,9612**, **142 M lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M init palier 1
+docs/pilotage/en-cours.md:45:- **N2 — porte re-pinnée, palier 1 v4 (17/12).** Porte sur `142m_rope_8k.pt` : val **2,6835**, test 2,7368, manque **0,1835** ; critère v4 : aucun candidat ne passe A, B échoue → **palier 1 non validé** ; 34 
+… [5172 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/ | grep -Ei 'ocr|scan|campagne' | head -30; echo '---'; ls -lh work/ocr* work/n6-7-ocr-fr data/corpus_ocr* 2>/dev/null | head -60; echo '---'; grep -n \"OCR\\|texte brut\" reports/rapport-n6-7-ocr-fr.md | head -30", "description": "Check OCR campaign tools and data availability … [64 caractères tronqués]`
+
+  ```
+campagne-benefices.sh
+campagne_synthese.py
+detecte_scans_pdf.py
+etat_ocr.py
+graphe_document_ocr.py
+installer_ocr.sh
+mesurer_ocr.py
+mesurer_pont_ocr_fr.py
+mesurer_scans.py
+nettoyer_scan.py
+ocr_pdf.py
+ocr_scans.py
+ocr_termes.py
+porte-ocr-scans.sh
+porte-ocr.sh
+simuler_scan.py
+suivi_campagne.sh
+table_campagne.py
+verifier_ocr.py
+---
+-rw-r--r--. 1 stephane stephane  413  1 déc 12:03 work/ocr-echantillon.log
+-rw-r--r--. 1 stephane stephane 1,4K  1 déc 11:52 work/ocr_echantillon.py
+
+data/corpus_ocr:
+total 15M
+-rw-r--r--. 1 stephane stephane    0  1 nov 20:45 test.txt
+-rw-r--r--. 1 stephane stephane  14M  2 nov 04:44 train.txt
+-rw-r--r--. 1 stephane stephane 913K  2 nov 05:07 val.txt
+
+data/corpus_ocr_cegep:
+total 4,3M
+-rw-r--r--. 1 stephane stephane  11K  4 nov 16:15 test.txt
+-rw-r--r--. 1 stephane stephane 4,3M  4 nov 16:15 train.txt
+-rw-r--r--. 1 stephane stephane  13K  4 nov 16:15 val.txt
+
+data/corpus_ocr_cegep_avant_micro:
+total 4,0M
+-rw-r--r--. 1 stephane stephane  11K  2 nov 18:33 test.txt
+-rw-r--r--. 1 stephane stephane 3,9M  2 nov 18:33 train.txt
+-rw-r--r--. 1 stephane stephane  13K  2 nov 18:33 val.txt
+
+data/corpus_ocr_cegep_micro:
+total 348K
+-rw-r--r--. 1 stephane stephane    0  2
+… [5113 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Évaluation des tâches candidates pour la vague 2
+
+- **bash** `{"command": "sed -n '1,80p' tools/ocr_scans.py; echo '---'; head -2 work/dossier-vivant/ocr-index.jsonl 2>/dev/null; wc -l work/dossier-vivant/ocr-index.jsonl 2>/dev/null; echo '---'; sed -n '1,100p' tools/porte-n6.7? 2>/dev/null || true; ls tools/porte-*.sh | grep -Ei 'ocr|n67|brut'", "description" … [123 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""ocr_scans.py — la campagne OCR des scans du dossier vivant.
+
+POURQUOI. Le run des 17 537 documents a laissé 1 232 « texte vide (scan ?) » : des PDF dont les
+pages sont des images (pdfinfo rend leurs pages), et 166 PDF corrompus (pas de Pages, exclus). Ce
+script prend les vrais scans, océrise leurs pages avec tesseract 5.5.4 (installé sans root dans
+work/ocr/root), signe le texte (la RSN : le lexique pour le français, le décomposeur pour l'anglais),
+écrit un index dédié, affiche l'ETA à chaque document et reprend là où il s'est arrêté.
+
+LE DISPOSITIF. L'index `work/dossier-vivant/index.jsonl` (les « texte vide ») ; `pdfinfo` (les
+pages) ; `pdftoppm` (les images, 150 dpi) ; `tesseract` (le texte, fra+eng) ; le signataire du CLI ;
+`work/dossier-vivant/ocr-index.jsonl` ; `work/dossier-vivant/rsn-ocr/` ; l'ETA ; la reprise.
+
+USAGE.
+  python3 tools/ocr_scans.py --limite 2        # l'essai
+  python3 tools/ocr_scans.py                   # la campagne (les 794 scans, 15–25 h)
+"""
+from __future__ import annotations
+
+import argparse, glob, json, os, pathlib, subprocess, sys, time
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+… [2348 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' reports/rapport-a83-defaut.md 2>/dev/null; echo '---'; grep -rn \"DRAVE_PERTE_MAX\\|choisir_avec_perte\\|A8.3\" tools/*.py tools/porte-*.sh | head -30; echo '---'; sed -n '1,100p' docs/pilotage/backlog/A8.3-defaut.md", "description": "Inspect A8.3 default decision task r … [75 caractères tronqués]`
+
+  ```
+# A8.3 — le défaut place+perte n'est pas neutre : les portes épinglées bougent de −5,9 % à +19,5 %
+
+> **Ligne de roadmap** : A8.3 (et A8.0) · **Date** : 2026-10-29 · **Verdict** : ❌ **le
+> passage par défaut est refusé, chiffres en main** — la règle place+perte déplace la PPL
+> des portes épinglées de **−5,9 %** (flux mode 0, budget 1 %) à **+19,5 %** (flux mode 3,
+> budget 10 %). Elle **reste opt-in** ; ce qui manque n'est pas une porte, c'est un
+> **régime** de référence.
+>
+> **Dispositif** : `DRAVE_PERTE_MAX` (budget en %) sur les portes déjà épinglées par A8.0 ;
+> trois budgets — **0,001 %** (aucune couche ne passe en int8), **1 %** (le défaut prévu),
+> **10 %** (toutes les couches) ; CPU/GPU comme les portes ; JSON
+> [`a83-defaut.json`](a83-defaut.json) ; porte
+> [`porte-flux.sh`](../tools/porte-flux.sh) et [`porte-pont.sh`](../tools/porte-pont.sh).
+
+## La question
+
+A8.0 a épinglé deux portes qui mesurent une PPL (flux **61,9920 / 60,8135**, pont
+**113,0068**). A8.3 demandait : la règle **place et perte** peut-elle devenir le **défaut** ?
+La réponse devait être oui si les portes épinglées ne bougeaient pas. Elles bougent.
+
+## Ce qui est mesuré
+
+| budget `DRAVE_PERTE_MAX` | flu
+… [7196 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' tools/structures/retro_traduction.py 2>/dev/null; echo '---'; sed -n '1,80p' tools/structures/README.md 2>/dev/null; echo '---'; grep -rn \"rétro-traduction\\|retro\" reports/README.md docs/pilotage/backlog docs/pilotage/roadmap*.md | head -20", "description": "Inspect r … [105 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""retro_traduction.py — la rétro-traduction : le français → l'anglais, et les référents qui reviennent.
+
+POURQUOI. Le 03/11, les trois premiers paragraphes ont montré que la **traduction** est un lecteur
+indépendant qui résout les référents pour traduire (a001-a003 : 14/14 confirmés). L'état de S du
+06/11 a mesuré ce qui manquait : **0/9** paragraphe, **0 script**, **0 mesure**. Ce fichier est le
+script, et la mesure est le **retour** : pour chaque anaphore du français, la forme anglaise que
+rend la traduction, comparée à la forme de la **source** (l'original de Carroll) — même **classe**
+(personne / objet / réflexif), ou pas.
+
+Usage :
+  source ~/.bashrc && python3 tools/structures/retro_traduction.py --json reports/retro-traduction.json
+  python3 tools/structures/retro_traduction.py --sans-api   # le témoin : aucune traduction
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.request
+
+RACINE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(RACINE))
+import generateur  # noqa: E402
+
+PARAGRAPHES = RACINE / "donnees" / "paragraphes.json"
+MODELE = "deepseek-flash"
+URL =
+… [10318 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Repérage d'une tâche de seconde vague sur N6.6f/v14 ou N1
+
+- **bash** `{"command": "grep -rln \"v14\" reports/rapport-*.md | head -25; echo '---'; grep -rn \"audit\\|checkpoint\\|adaptateur\\|calibration\\|lexique\" docs/pilotage/roadmap-n-natif.md reports/rapport-rsn-preuve*.md reports/rapport-chef-v14*.md 2>/dev/null | head -50", "description": "Find v14 audit detail … [84 caractères tronqués]`
+
+  ```
+reports/rapport-banc-trois-mondes.md
+reports/rapport-bilan-chantier.md
+reports/rapport-bilan-exploitable.md
+reports/rapport-chef-v14-3b.md
+reports/rapport-chef-v14-lectures.md
+reports/rapport-chef-v14.md
+reports/rapport-chef-v14-mlp.md
+reports/rapport-chef-v14-mots.md
+reports/rapport-composition-sens.md
+reports/rapport-corpus-palier1.md
+reports/rapport-corpus-wikipedia.md
+reports/rapport-corpus-wiki-texte.md
+reports/rapport-dossier-vivant.md
+reports/rapport-flou-calibration.md
+reports/rapport-genealogie-deux-faces.md
+reports/rapport-inventaire-panini.md
+reports/rapport-journee-17-12-autonomie.md
+reports/rapport-lexique-consolide.md
+reports/rapport-lexique-de.md
+reports/rapport-livres-paralleles.md
+reports/rapport-n2-anglais.md
+reports/rapport-n6-7-ocr-fr.md
+reports/rapport-nuit-palier1-110k.md
+reports/rapport-palier1-resumes.md
+reports/rapport-panini-manifeste.md
+---
+docs/pilotage/roadmap-n-natif.md:7:> v4 non validé), **N4** (N4.9 9/20, N4.10 0/20), **N6.6f** v14 audit et **N6.7** texte brut ;
+docs/pilotage/roadmap-n-natif.md:18:| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ / 🔬 **Classique = défaut** : 3 niveaux 22/22, porte 99, miroir réel **28
+… [9093 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,130p' tools/n1_neural_decode.py; echo '---'; sed -n '1,100p' reports/rapport-n1-neural-decode.md; echo '---'; sed -n '1,90p' tools/n1_neural_naturel.py", "description": "Inspect N1 neural decoding and training tooling", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrin … [4 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""n1_neural_decode.py — décodage structuré du N1 neural (grammaire RSN1).
+
+La sortie attendue est `RSN1|role=forme>cible;...\\n` (voir tools/n1_neural_rsn.py).
+Ici :
+  - un automate d'états valide les préfixes et fournit le masque des octets autorisés ;
+  - `greedy_contraint` force la grammaire à chaque pas ;
+  - `beam` explore plusieurs sorties valides et choisit la meilleure score log-prob ;
+  - `evaluer` compare greedy standard / contraint / beam (exact, parse, F1 des faits).
+La grammaire impose la SYNTAXE, pas le contenu sémantique : elle garantit une sortie
+parsable et évite les sorties tronquées/malformées ; l'exact ne peut progresser que si
+le modèle préfère une meilleure suite valide.
+
+CLI :
+  ~/gpu-env/bin/python tools/n1_neural_decode.py --modele M.pt --data D.jsonl \\
+      --mode contraint --limite 61 --json out.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+import time
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+PREFIXE = b"RSN1|"
+# états : ("prefixe", i) | ("role", n) | ("forme", n) | ("cible", n) | ("fin", None)
+… [9548 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh work/n1-neural/ckpt 2>/dev/null | tail -20; echo '---'; ls -lh work/n1-neural/evals 2>/dev/null | tail -20; echo '---'; tail -20 work/n1-neural/nuit.log 2>/dev/null", "description": "Check N1 checkpoints and evaluation artifacts", "workdir": "/home/stephane/Data13TB/stephane/GitH … [12 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 542M 16 déc 12:20 q28_nat_grand_mix_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 12:20 q28_nat_grand_mix_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 14:16 q28_nat_grand_mix_lr1e4_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 14:16 q28_nat_grand_mix_lr1e4_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 11:04 q28_nat_mix_lr5e5_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 11:04 q28_nat_mix_lr5e5_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 15 déc 19:55 q28_qa_grand_l1_8000.pt
+-rw-r--r--. 1 stephane stephane 4,9K 15 déc 19:55 q28_qa_grand_l1_8000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 15 déc 19:43 q28_qa_l1_4000.pt
+-rw-r--r--. 1 stephane stephane 2,6K 15 déc 19:43 q28_qa_l1_4000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 13:02 q28_reel_mix_lr5e5_8000.pt
+-rw-r--r--. 1 stephane stephane 4,9K 16 déc 13:02 q28_reel_mix_lr5e5_8000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 12:55 q28_reel_only_lr5e5_8000.pt
+-rw-r--r--. 1 stephane stephane 4,9K 16 déc 12:55 q28_reel_only_lr5e5_8000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 15 déc 22:53 q28_riche_l1_8000.pt
+-rw-r--r--. 1 stephane ste
+… [3072 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la vague 2 (chef v14 sérialisé) pendant que la vague 1 tourne
+
+- **bash** `{"command": "sed -n '139,195p' reports/rapport-rsn-preuve.md; echo '---'; sed -n '1,120p' tools/chef_v14_mlp_torch.py; echo '---'; ls -lh work/n6-6f-preuve 2>/dev/null; ls -lh work/n6-6f-preuve/* 2>/dev/null | head -30", "description": "Inspect v14 checkpoint serialization task context", "workdir":  … [50 caractères tronqués]`
+
+  ```
+## 5. Ce qui reste pour le chef `v14` (audit N6.3b3 / chef-v14*)
+
+**Ce qui existe** : le lexique français consolidé (`reports/lexique-v14-30k.npz`, 0,86 Mo,
+`meta.json`), la cible V14 française (`tools/v14_francais.py`, `reports/v14-lexique-fr.json`),
+les corpus d'états du natif (`work/nuit-27-11/etats-mots.npz` : `X` mots×384, `offsets`, `Y` ;
+`etats-2k.npz`, `paire-30k.json`) et du 3B (`work/sonde-3b/z_*`, `Y14_atomes.npy`), et les
+scripts de banc (`tools/chef_v14.py`, `chef_v14_lectures.py`, `chef_v14_mlp.py`,
+`chef_v14_mlp_torch.py`, `chef_v14_mots.py`, `chef_v14_3b.py`, `etats_mots.py`).
+
+**Ce que les mesures disent (ne pas intégrer aujourd'hui)** :
+
+| banc | résultat | conséquence |
+|---|---|---|
+| N6.3b3 (MLP numpy, lecture `mots`, 5 folds) | MRR 0,0193 ± 0,0037, corr **−0,006** ; nul 0,0175 | négatif, artefact de réglage |
+| N6.3b3bis (MLP torch, dropout + arrêt précoce) | MRR 0,0209 ± 0,0029, corr **+0,088** ; nul 0,0168 | signal réel mais **sous le lexique** (0,0262, corr +0,162) |
+| N6.3b4 (chef par mot + attention) | corr +0,078 / +0,068 ; nul MRR 0,0285 | la localité n'ajoute pas ; le MRR seul ment |
+| N6.3 (chef 3B, FR→EN, 30 articles) | R² +0,390 / +0,293 (p 0,005) ;
+… [12587 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,100p' tools/etats_mots.py; echo '---'; sed -n '1,80p' tools/ecart_natif_nipada.py", "description": "Inspect word-end adapter and native state scripts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""etats_mots.py — N6.3b4 : les états PAR MOT du natif (la lecture locale, pas la moyenne).
+
+POURQUOI. Toutes les lectures testées (moyenne, dernière, max, fin de mot moyennée) sont des
+**poolings** : elles écrasent les mots. Or un atome V14 est porté par un **mot** — la moyenne dilue.
+Ce script sauve, pour chaque paire, l'état du natif à la **fin de chaque mot** (le dernier octet
+avant un séparateur) : une matrice `(mots, 384)` par paire, aplatie avec des offsets. C'est l'entrée
+du chef par token (N6.3b4) : un mot → 14 atomes, la paire = la somme des mots.
+
+SORTIE. `work/nuit-27-11/etats-mots.npz` : `X` (mots × 384), `offsets` (paires + 1), `Y` (paires × 14),
+et `etats-mots.docs.json` (les mots de chaque paire).
+
+USAGE.
+  python3 tools/etats_mots.py --paires 2000
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.v14_francais import mots_fr
+from tools.sonde_atomes import charger_decomposeur, signature_v14
+
+SEPARATEURS = b" .,;:!?\n\t-'\"()"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(
+… [4984 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du statut 34 M RoPE (déjà rechargé et refusé en v4)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path, pairs):\n    p=pathlib.Path(path); t=p.read_text(); o=t\n    for a,b in pairs:\n        if a not in t: print('MISS',path,a[:60])\n        t=t.replace(a,b)\n    if t!=o: p.write_text(t)\n\nrep('docs/pilotage/en-cours.md', [\n(\"critère v4 : … [1912 caractères tronqués]`
+
+  ```
+docs/pilotage/backlog/dependances.md:52:| **N2** | en cours | N1 acquis ; la fenêtre 1 024 (2,4759 / 2,4373) est la recette | porte propre **2,6835** (reste 0,1835) ; palier 1 v4 non validé ; 34 M RoPE évalué (refusé R2) |
+docs/pilotage/roadmap-n-natif.md:19:| **N2** | la distillation : corpus, professeur, [curriculum](../theorie/glossaire/entrees/curriculum.md) | 🔬 **porte propre ouverte** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5) ; porte propre **2,6835** re-pinnée 142 M RoPE (test 2,7368, manque **0,1835** ; archive 2,7856) ; contrôle aléatoire 2,9612, lr 2e-4 2,8170 ; N2.ac 3,49/6,03/8,34 ; anglais seul et capacité paient, multilingue dilue ; canal revit à 34,3 M (3,53 sur 2 graines) ; erratum 04/11 : la distillation ne gagne rien à parité stricte ; plongement : sonde ridge .74 texte→RSN / .57 question→fait, contrôles au hasard, pas d'intégration | **palier 1 v4** : **aucun candidat ne passe A** (q28 R1/R3, 142m R2/R3), B échoue → **non validé** ; reste **0,1835** ; **34 M RoPE** évalué en confirmation (refusé R2 0,0920, verdict inchangé ; fiches [`repin`](../../reports/rapport-porte-n2-repin.md) · [`v4`](../../reports/palier1-critere-v4.md) · [`confirmation`](../../
+… [1026 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement d'un 4e sous-agent : sérialisation du chef v14 (pièce manquante N6.6f)
+
+- **subagent** `{"description": "N6.6f série checkpoint chef v14", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Tâche autonome, échéance 60 min, contexte léger.\n\nOBJECTIF : avancer N6.6f « v14 audit seulement » en réalisant la **pièce manquante n°1** du rapport `reports/rapport-rsn- … [2542 caractères tronqués]`
+
+  ```
+started subagent 412fbc00-0c63-45a4-80a8-224bc199174a
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du script de passe complète avec rafraîchissement du heartbeat
+
+- **bash** `{"command": "ls -l /tmp/refresh_hb.py 2>/dev/null && cat /tmp/refresh_hb.py 2>/dev/null; echo '---'; grep -n \"PERIME\\|perim\\|age >\\|age >\\|minutes\\|seuil\" tools/sessions.py | head -20; sed -n '170,215p' tools/sessions.py", "description": "Inspect heartbeat refresh and staleness threshold", "w … [59 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 325 15 déc 11:26 /tmp/refresh_hb.py
+from pathlib import Path
+import re, datetime
+p=Path('/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')
+t=p.read_text()
+now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M EST')
+t=re.sub(r"- \*\*Heartbeat\*\* : .*", f"- **Heartbeat** : {now}", t)
+p.write_text(t)
+---
+63:    for alias, cible in (("role", "rôle"), ("perimetre", "périmètre"),
+83:    return {"id": sid, "chemin": chemin, "champs": champs, "perimetre": per,
+200:            commun = sorted(set(a["perimetre"]) & set(b["perimetre"]))
+230:        per = ", ".join(p["perimetre"]) or "—"
+def verifier(racine: Path, strict: bool = False) -> tuple[list[str], list[str]]:
+    erreurs: list[str] = []
+    avertissements: list[str] = []
+    plans = decouvrir(racine)
+    actifs = [p for p in plans if p["etat"] in ACTIFS]
+    claims = sessions_avec_claim(racine)
+    vus: dict[str, str] = {}
+    for p in plans:
+        manquants = [c for c in CHAMPS if c not in p["champs"]]
+        if manquants:
+            erreurs.append(f"{p['chemin']} : champ(s) manquant(s) — {', '.join(manquants)}")
+        if p["etat"] not 
+… [1927 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short | head -30; echo '---'; date", "description": "Check working tree and time", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+---
+ven 18 déc 2026 11:14:02 EST
+  ```
+
+- **bash** `{"command": "grep -n \"PEREMPTION_MIN\" tools/sessions.py; mkdir -p work/portes; cat > /tmp/refresh_hb_40e0ebff.py <<'PY'\nfrom pathlib import Path\nimport re, datetime\np=Path('/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md')\nt=p.read_ … [974 caractères tronqués]`
+
+  ```
+40:PEREMPTION_MIN = 45
+192:        if a["age"] is not None and a["age"] > PEREMPTION_MIN:
+229:        marque = "⏰" if p["age"] is not None and p["age"] > PEREMPTION_MIN and p["etat"] in ACTIFS else " "
+-rwxr-xr-x. 1 stephane stephane 541 18 déc 11:14 work/lancer_passe_18_12.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Point d'étape sur les sous-agents en cours
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [running] — N6.6f série checkpoint chef v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration de deux pistes pour la vague 2 (B13 T132/T133, OCR brut)
+
+- **bash** `{"command": "grep -rn \"T132\\|T133\\|132\\|133\" docs/pilotage/backlog/B13* reports/README.md reports/rapport-*B13* 2>/dev/null | head -40; echo '---'; ls tools/ | grep -Ei 'B13|pensee|t132|t133|moteur_pensee' | head -30; ls reports/ | grep -Ei 'B13|pensee|t132|t133' | head -30", "description": "Lo … [100 caractères tronqués]`
+
+  ```
+---
+moteur_pensee.py
+operateur_pensee.py
+pas_de_pensee_contracte.py
+pas_de_pensee_corrige.py
+pas_de_pensee_mlp.py
+pas_de_pensee_non_lineaire.py
+pas_de_pensee.py
+pas_de_pensee_recurrent.py
+pensee
+pensee_multilingue.py
+pensee_silencieuse.py
+b13-porte-134.json
+b13-porte-138.json
+b13-porte-140.json
+native-pensee.json
+pas-de-pensee-14b.json
+pas-de-pensee-7b.json
+pas-de-pensee-contracte-3b.json
+pas-de-pensee-contracte-7b.json
+pas-de-pensee-corrige-14b.json
+pas-de-pensee-corrige-3b.json
+pas-de-pensee-corrige-7b.json
+pas-de-pensee-corrige-large.json
+pas-de-pensee.json
+pas-de-pensee-mlp-18.json
+pas-de-pensee-mlp-6.json
+pas-de-pensee-non-lineaire-3b.json
+pas-de-pensee-non-lineaire-large.json
+pas-de-pensee-recurrent.json
+pensee-absents.json
+pensee-ac3-alphabeta.json
+pensee-adaptive.json
+pensee-aleatoire.json
+pensee-alternance.json
+pensee-anaphore-103.json
+pensee-anaphore-68.json
+pensee-anaphore-bilan.json
+pensee-anaphore-chaines.json
+pensee-anaphore-corrige.json
+pensee-anaphore-cv-graines.json
+pensee-anaphore-cv.json
+[stderr]
+grep: write error: Broken pipe
+  ```
+
+- **bash** `{"command": "grep -rn \"T132\\|T133\" docs/theorie docs/implantation docs/pilotage/backlog reports/*.md 2>/dev/null | head -40", "description": "Search T132/T133 across theory and reports", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+docs/implantation/moteur-de-pensee.md:304:| **T132** | le lien automatique tient-il ? | **0/5** | le sujet ne suffit pas (ordre du gold) |
+docs/implantation/moteur-de-pensee.md:305:| **T133** | et après réparation ? | **5/5** (réordonné + repli) | le lien trouve la phrase, pas le sens |
+reports/dossier-decisions-2026-12-17.md:30:- **Preuve** : la porte B13 est à **183/183** (T132/T133 2/5 alignés) et le gold réel 432 donne
+reports/INDEX.md:109:| [rapport-b13-porte-138.md](rapport-b13-porte-138.md) | B13 — la porte est à 138/140 : les six attendus du sous-module S 00d2a01 sont fixés ; T132/T133 restent |
+reports/INDEX.md:110:| [rapport-b13-porte-140.md](rapport-b13-porte-140.md) | B13 — la porte est à 140/140 : les six attendus du sous-module S 00d2a01 sont fixés ; T132/T133 alignés sur 2/5 (distracteurs r428–r432) |
+reports/rapport-b13-porte-134.md:5:> (T111, T113–T115 ; l'ancien `3b68143` les passe, **138/140**) et **2** (T132/T133) d'un
+reports/rapport-b13-porte-134.md:18:(segmentation/hybride) et T132, T133 (lien anaphorique). L'hypothèse initiale — « six rouges
+reports/rapport-b13-porte-134.md:35:| arbre | sous-module | anaphora T132/T133 | 4 tests S | porte |
+reports/rapport-b
+… [4586 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,100p' tools/semaine_2* 2>/dev/null; find tools -maxdepth 2 -name '*B13*' -o -name '*b13*' -o -name '*pensee*' | head -30; echo '---'; grep -rn \"13/13\\|I13\" docs/pilotage/backlog/index.md | head", "description": "Search B13 source files", "workdir": "/home/stephane/Data13TB/ … [25 caractères tronqués]`
+
+  ```
+tools/__pycache__/operateur_pensee.cpython-313.pyc
+tools/__pycache__/pensee_silencieuse.cpython-313.pyc
+tools/__pycache__/pensee_multilingue.cpython-313.pyc
+tools/__pycache__/pas_de_pensee.cpython-313.pyc
+tools/__pycache__/pas_de_pensee_mlp.cpython-313.pyc
+tools/__pycache__/pas_de_pensee_contracte.cpython-313.pyc
+tools/__pycache__/pas_de_pensee_recurrent.cpython-313.pyc
+tools/__pycache__/pas_de_pensee_non_lineaire.cpython-313.pyc
+tools/__pycache__/pas_de_pensee_corrige.cpython-313.pyc
+tools/__pycache__/moteur_pensee.cpython-313.pyc
+tools/pensee_silencieuse.py
+tools/operateur_pensee.py
+tools/pensee_multilingue.py
+tools/pas_de_pensee.py
+tools/pas_de_pensee_contracte.py
+tools/pas_de_pensee_mlp.py
+tools/pas_de_pensee_recurrent.py
+tools/pas_de_pensee_corrige.py
+tools/pas_de_pensee_non_lineaire.py
+tools/jeux/pensee.py
+tools/tests/test_pensee_politique.py
+tools/tests/test_pensee_store.py
+tools/pensee
+tools/moteur_pensee.py
+---
+119:| I13 | [Interlingua sémantique Drave/Panini-FS et modules natifs](I13-interlingua-semantique.md) | mesurée | P3 | I06, I10, I12 | I5.1 |
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la piste OCR brut (vérification des sources)
+
+- **bash** `{"command": "find work/dossier-vivant -maxdepth 2 -type f | head -30; echo '---'; head -1 work/dossier-vivant/terms-ocr.jsonl 2>/dev/null || head -1 work/dossier-vivant/termes-ocr.jsonl 2>/dev/null; echo '---'; python3 - <<'PY'\nimport json,pathlib\nfor nom in ['work/dossier-vivant/termes-ocr.jsonl' … [375 caractères tronqués]`
+
+  ```
+work/dossier-vivant/rsn/8bba914f5fa6fc09.rsn.json
+work/dossier-vivant/rsn/24cda6ceeadaccc4.rsn.json
+work/dossier-vivant/rsn/9a8bd3c1d5481d2a.rsn.json
+work/dossier-vivant/rsn/6720b2fa050a27dc.rsn.json
+work/dossier-vivant/rsn/baddfcd79b900e92.rsn.json
+work/dossier-vivant/rsn/2e93e6402e957b2b.rsn.json
+work/dossier-vivant/rsn/8077e46d2ba15dd2.rsn.json
+work/dossier-vivant/rsn/be694e60ee62ca42.rsn.json
+work/dossier-vivant/rsn/5e02988ca3e2455f.rsn.json
+work/dossier-vivant/rsn/4931174984a77f54.rsn.json
+work/dossier-vivant/rsn/19a1bb9b575b94b6.rsn.json
+work/dossier-vivant/rsn/a12e5f0e41fabbb9.rsn.json
+work/dossier-vivant/rsn/1dbc03ea59e140ba.rsn.json
+work/dossier-vivant/rsn/4209713cbcb8f373.rsn.json
+work/dossier-vivant/rsn/8d5a72999aff58c5.rsn.json
+work/dossier-vivant/rsn/af3562c6b43f12a2.rsn.json
+work/dossier-vivant/rsn/37477eb5e2843aa1.rsn.json
+work/dossier-vivant/rsn/607a0098ccb3f823.rsn.json
+work/dossier-vivant/rsn/68804fe416a49c70.rsn.json
+work/dossier-vivant/rsn/8bd67a8792632282.rsn.json
+work/dossier-vivant/rsn/793d8005ae4d5e7a.rsn.json
+work/dossier-vivant/rsn/1f832805d09951c8.rsn.json
+work/dossier-vivant/rsn/b00d735d5e233c7d.rsn.json
+work/dossier-vivant/rsn/0fef6ded390672d3.rsn.json
+
+… [9601 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification intermédiaire des documents et statut des sous-agents
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -4; python3 tools/taille_documents.py 2>&1 | tail -3; git status --short | head -40", "description": "Check docs after 34M corrections and view workspace changes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+revue de documentation · 1143 fiche(s) · 1620 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [running] — N6.6f série checkpoint chef v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du brief vague 2 (adaptateur v14) en attendant la vague 1
+
+- **bash** `{"command": "grep -n \"def \" tools/rsn_atomes.py | head -30; echo '---'; sed -n '1,80p' tools/rsn_atomes.py; echo '---'; grep -n \"def etats\\|class Natif\\|def __init__\" tools/ecart_natif_nipada.py | head -20", "description": "Read decomposer and native interfaces for adapter brief", "workdir": " … [49 caractères tronqués]`
+
+  ```
+56:def canonique(objet) -> str:
+61:def sha(texte: str) -> str:
+65:def charger_decomposeur():
+76:def surface(decomp, texte: str) -> dict:
+126:def corps(decomp, texte: str) -> dict:
+161:def melange_mots(texte: str, graine: int) -> str:
+167:def melange_caracteres(texte: str, graine: int) -> str:
+173:def memes_degres(a: dict, b: dict, tolerance: float = 1e-5) -> bool:
+179:def main():
+---
+#!/usr/bin/env python3
+"""rsn_atomes.py — le corps RSN à deux identités : le sac exact et l'ordre exact.
+
+POURQUOI. La confrontation du natif et de Nipada a montré que les deux « sens » déclarés
+manquent chacun la moitié de l'objet : la signature V14 est un **sac** (0,000 sur l'ordre),
+et `z` ne sépare pas l'ordre du contenu. Ce banc construit le corps qui les réunit, et il
+le teste :
+
+  - **le sac** : les comptes d'atomes (entiers) → le **produit de premiers**
+    `∏ p_a^{compte_a}` — exact, unique (théorème fondamental de l'arithmétique) ;
+  - **l'ordre** : un atome (ou `·` pour un mot fonction) par token → le **hash** du corps —
+    exact, et sensible à l'ordre ;
+  - **l'annotation** : les degrés (14 flottants), la confiance, l'inconnu, la langue, la
+    généalogie — **hors du hash** : c'est le chem
+… [2981 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passage rapide des portes documentaires après les corrections
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -4; python3 tools/verifie_en_cours.py; python3 tools/verifie_journal.py | tail -3", "description": "Run quick document gates on current tree", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+✅ 2438 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6667 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 60 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+  en-cours · 1525 mots · 7 sections · 2 session(s) · 8 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 76 jour(s) · 443 session(s) · 4676 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [running] — N6.6f série checkpoint chef v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des fichiers produits par la vague 1
+
+- **bash** `{"command": "git status --short | head -60; echo '---'; ls -lt reports/ | head -10", "description": "Check progress files from subagents", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+---
+total 45920
+-rw-------. 1 stephane stephane    6039 18 déc 11:15 rapport-n4-11-couverture-regles.md
+-rw-r--r--. 1 stephane stephane   18723 18 déc 11:05 rapport-interlingua-synthese.md
+-rw-r--r--. 1 stephane stephane    5096 18 déc 08:51 interlingua-synthese.json
+-rw-------. 1 stephane stephane    3365 18 déc 08:51 rapport-interlingua-porte.md
+-rw-------. 1 stephane stephane    3255 18 déc 08:51 interlingua-porte.json
+-rw-------. 1 stephane stephane   12389 18 déc 08:48 rapport-a6.2-routage-appris.md
+-rw-------. 1 stephane stephane    7918 18 déc 08:48 rapport-interlingua-decodeur-appris.md
+-rw-r--r--. 1 stephane stephane   30676 18 déc 08:46 interlingua-decodeur-appris.json
+-rw-r--r--. 1 stephane stephane   20669 18 déc 08:46 a6.2-routage-appris.json
+[stderr]
+ls: write error: Broken pipe
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture anticipée du verdict N4 pour préparer l'intégration
+
+- **bash** `{"command": "sed -n '1,100p' reports/rapport-n4-11-couverture-regles.md; echo '---'; ls -lt work/n4-couverture 2>/dev/null | head -20", "description": "Read N4 report draft and work outputs", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# N4.11 — couverture des règles à l'entraînement, split par donnée (mots tenus)
+
+> **Statut de ce fichier au moment de l'écriture** : section de **pré-enregistrement** rédigée
+> le **2026-12-18 16:15 UTC**, **avant tout entraînement**. Les résultats mesurés seront
+> ajoutés **après** la section « Pré-enregistrement », sans modifier celle-ci ni ses seuils.
+
+## 0. Pré-enregistrement (écrit avant entraînement, seuils gelés)
+
+### Question
+
+Clore la question de N4/R31 : « couvrir chaque règle à l'entraînement vs séparer règle/donnée ».
+Le split **par règle** N4.10 a montré **0 transfert zéro-shot** (0/20, 0/98 sur les règles tenues).
+Ce run teste le pendant **split par donnée** : toutes les **8 règles** sont couvertes à
+l'entraînement, mais les **mots** de l'évaluation sont **tenus à l'écart**.
+
+### Split par donnée et corpus d'entraînement
+
+| élément | valeur gelée |
+|---|---|
+| mots vus (train) | les **49** mots uniques de `data/consignes_train.jsonl` |
+| mots tenus (évaluation) | les **10** mots uniques de `data/consignes_val.jsonl` : `désert, forêt, neige, nuage, orage, plage, pont, tour, vent, île` (aucun overlap avec les 49) |
+| règles couvertes (8) | `repete` (Répète), `maj` (Met
+… [6070 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche résiduelle de chiffres périmés dans les docs vivants
+
+- **bash** `{"command": "grep -rInE \"49 fiches|65 arêtes|112 portes|158 docs|porte 124|701 tests|vagues 1–9|4/4 cartes en JTAG|34 M RoPE à recharger\" docs/ --include='*.md' | grep -v '/archive/' | head -60", "description": "Scan living docs for residual stale figures", "workdir": "/home/stephane/Data13TB/step … [21 caractères tronqués]`
+
+  ```
+docs/pilotage/backlog/I13-interlingua-semantique.md:82:4. ✅ vague 9 : gold de référence T15/B13 non humain (1 014 items, humain=false, protocole) + I13 mesurée ; porte 124 tests ; 701 tests interaction ; limites nommées : gold humain T15/B13, ACME, HSM/révocation, tête native dans le binaire DRVM, qualité du décodeur appris ;
+docs/pilotage/interlingua-6-chantiers.md:98:**Vague 3 livrée** : parcours intégral (`parcours_interlingua.py`, 3 tests, 13/13 refus), porte `porte-interlingua` (113ᵉ porte, 65 tests, 4,31 s), audit/propriétés (16 tests, 693 cas/397 refus) ; anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression). **Vague 5 livrée** : C3c corpus stratifié/bruité/60 traces, C5c FUSE+verrou Panini, C6c audit chaîné 8/8 tampering ; porte 75 tests, 6,08 s. **Vague 6 livrée** : C4c encodeur bruité, interpréteur stratifié (capacité 1,0=1,0 ; action 0,7857/0,6071), politique 60 traces (famille 0,65 vs 0,7 ; acte final 0,7 vs 0,55) ; porte 79 tests, 9,51 s. **Vague 7 livrée** : C6d audit HMAC+ancre (13 tests), C2d contrats exécutables (211 contrôles, 10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests), fiche backlog I13 ; porte 93 tests, 14,33 s. 
+… [1143 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état d'entraînement N4
+
+- **bash** `{"command": "cat work/n4-couverture/train.log 2>/dev/null; echo '---'; ls -lt work/n4-couverture 2>/dev/null | head -5; date", "description": "Check N4 training log progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+start 2026-12-18 16:15:50 UTC
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sft_natif.py:63: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"pas {pas} · perte {float(perte):.4f}", flush=True)
+pas 100 · perte 0.0713
+---
+total 208
+-rw-r--r--. 1 stephane stephane   425 18 déc 11:16 train.log
+-rw-------. 1 stephane stephane  6039 18 déc 11:15 preregistrement.md
+-rw-r--r--. 1 stephane stephane  3310 18 déc 11:14 generation.log
+-rw-r--r--. 1 stephane stephane  3310 18 déc 11:14 split_couverture.json
+ven 18 déc 2026 11:16:01 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Repérage des portes qui exécutent les tests A6.2/N4/v14
+
+- **bash** `{"command": "grep -ln \"test_a62\\|a62_routage\\|test_consignes_analogie\\|chef_v14_mlp_torch\\|test_n1_neural\" tools/porte-*.sh | head -20; echo '---'; grep -n \"pytest\\|unittest\\|tools/tests\" tools/porte-interlingua.sh tools/porte-rsn.sh tools/porte-n2.sh tools/porte-n3-inventaire.sh 2>/dev/nu … [262 caractères tronqués]`
+
+  ```
+tools/porte-trois-niveaux.sh
+---
+tools/porte-interlingua.sh:20:if ! python3 -m unittest \
+tools/porte-rsn.sh:343:d = json.load(open('tools/tests/cic/corpus_dor_cic_v1.json', encoding='utf-8'))
+---
+tools/tests/test_consignes_analogie.py:2:"""test_consignes_analogie.py — verrouille le corpus d'analogie N4.9.
+  ```
+
+- **bash** `{"command": "head -60 tools/tests/test_a62_routage_appris.py; echo '---'; head -40 tools/tests/test_consignes_analogie.py; echo '---'; ls tools/tests | wc -l; grep -rln \"tools/tests\" tools/porte-*.sh | head -20", "description": "Inspect test style and gate test runner coverage", "workdir": "/home/ … [43 caractères tronqués]`
+
+  ```
+"""Tests rapides (<20 s) de A6.2 — routage appris avec le coût de flux.
+
+Tout est borné :
+  * fixtures synthétiques pour la formule de flux (aucune constante en dur),
+    l'apprentissage linéaire, la permutation des étiquettes, le déterminisme,
+    les splits disjoints, les refus nommés et le JSON strict ;
+  * un seul appel CLI borné sur le petit modèle local `work/n2h/base-propre.drvm`
+    (47 Mo, échantillon 256/128/128 jetons, seq 64, 60 époques, JSON en tmpdir)
+    — jamais de lecture des gros GGUF de 137 Go, jamais d'écriture dans reports/.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+import torch
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE / "tools") not in sys.path:
+    sys.path.insert(0, str(RACINE / "tools"))
+
+import a62_routage_appris as a62  # noqa: E402
+
+
+def _manifest_synthetique(ne: int, eh: int, d: int, nb: int) -> tuple[dict, dict]:
+    """Manifeste minimal avec les seuls tenseurs FFN lus par la formule de flux."""
+    tenseurs = []
+    for b in range(nb):
+        specs = {
+            f"blocks.{b}.ffn.gate.weight": (ne * eh, d),
+           
+… [2735 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des portes qui exécutent les tests unitaires
+
+- **bash** `{"command": "grep -rn \"unittest\\|pytest\\|tests/\" tools/porte-*.sh | head -60", "description": "Inspect how gate scripts run tests", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+tools/porte-action.sh:10:python3 -m unittest tools.tests.interactions.test_actions >/tmp/porte-action-tests.log 2>&1
+tools/porte-banc-performance.sh:16:if python3 tools/tests/test_banc_performance.py >"$tmp/tests.log" 2>&1; then
+tools/porte-bloc-linguistique.sh:7:python3 -m unittest discover -s tools/tests/linguistique -p 'test_bloc_linguistique.py' || { echo "❌ tests"; exit 1; }
+tools/porte-bloc-linguistique.sh:8:python3 tools/tests/test_profils.py || { echo "❌ profils CLI"; exit 1; }
+tools/porte-bloc-linguistique.sh:11:python3 tools/tests/linguistique/gold.py >/dev/null || { echo "❌ gold"; exit 1; }
+tools/porte-bloc-linguistique.sh:12:python3 tools/tests/linguistique/evaluer_gold.py --json /tmp/pensee-gold-porte.json >/dev/null || { echo "❌ évaluation gold"; exit 1; }
+tools/porte-cic.sh:85:src = "tools/tests/cic/corpus_dor_cic_v1.json"
+tools/porte-cic.sh:104:src = "tools/tests/cic/corpus_dor_cic_v1.json"
+tools/porte-cic.sh:119:python3 tools/tests/test_verificateur_cic.py > "$T/tests-j122.log" 2>&1 || {
+tools/porte-cic.sh:124:python3 tools/tests/test_verificateur_cic_v2.py > "$T/tests-b3.log" 2>&1 || {
+tools/porte-corpus-interactions.sh:6:python3 -m unittest tools.tests.interactio
+… [3782 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' tools/porte-trois-niveaux.sh; echo '---'; sed -n '1,80p' tools/porte-rsn.sh | head -60", "description": "Read gates likely to own new tests", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/bin/bash
+# porte-trois-niveaux.sh — le modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN, N3 pensée).
+#
+# Ce qu'elle verrouille :
+#   N1 : surface → RSN (prédications neutres, variantes de surface, questions naturelles
+#        24/24 + 72/72 variantes + 6/6 refus), RSN → surface canonique, miroir exact sur la
+#        notation canonique (10/10 + 20/20 synthétiques), refus (vide, malformé), et N1 sur texte
+#        réel (banc 64 phrases : déterminisme, refus, limites nommées) ;
+#   N2 : RSN à trois niveaux — noyau formel (tri-état, égalité/ordre/implication, preuves
+#        vérifiées, degré None), faits flous (min/max Zadeh jamais promus), affirmations
+#        (contexte source validé, falsificateur), conformité des 5 adaptateurs ;
+#   N3 : pensée sur la RSN seule (vue sans surface) — or 29/29 (dont 24 questions naturelles et 4 chaînes
+#        bout en bout), déterminisme, table vide → inconnu, permutation des rôles → 1/12,
+#        retrait des prédicats → 7/12, boucle qui termine.
+set -u
+cd "$(dirname "$0")/.."
+T=$(mktemp -d "${TMPDIR:-/tmp}/porte-trois-niveaux-XXXXXX")
+trap 'rm -rf "$T"' EXIT
+
+echo "=== N2 : interface RSN (5 adaptateurs) ==="
+python3 tools/rsn_inte
+… [7572 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"n4\\|consignes\\|a62\" tools/porte-*.sh | head -40; echo '---'; grep -rn \"test_consignes_analogie\\|test_a62\" tools/porte-*.sh tools/*.sh 2>/dev/null | head -20", "description": "Check whether N4/A6.2 tests are in existing gates", "workdir": "/home/stephane/Data13TB/stephan … [18 caractères tronqués]`
+
+  ```
+tools/porte-adaptateur-sortie.sh:6:# (`reports/rapport-n4-dessin-b.md`) ; la **porte d'exécution** consiste à rendre ce modèle
+tools/porte-consolidation.sh:6:# mettre dans les poids. Elle passe par `tools/n4_dessin_b.py` (LoRA appris) et
+tools/porte-homeostasie.sh:45:BASE_LORA=${BASE_LORA:-/tmp/n4/rang4-lora.pt}
+tools/porte-homeostasie.sh:57:    "$PYT" tools/n4_dessin_b.py --objectif plein --train 10 --rang 4 --bras lora \
+tools/porte-homeostasie.sh:81:[ -s /tmp/n4/ids-en.txt ] && $P - "$T" <<'PY'
+tools/porte-homeostasie.sh:84:ids = [int(x) for x in re.split(r"[,\s]+", pathlib.Path("/tmp/n4/ids-en.txt").read_text()) if x.strip()]
+tools/porte-reflexe.sh:184:    $PYT tools/n4_dessin_b.py --objectif tronque --train 1 --val 2 --test 3 --epoques 1 --graine 0 \
+tools/porte-speculatif.sh:31:DISTILLE=${DISTILLE:-/tmp/n4/e5-distille.gguf}
+tools/porte-speculatif.sh:32:ADAPTATEUR=${ADAPTATEUR:-/tmp/n4/e5-adaptateur.f32}
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du contenu de porte-interlingua et des tests non branchés
+
+- **bash** `{"command": "sed -n '1,80p' tools/porte-interlingua.sh; echo '---'; grep -rn \"test_a62\\|test_consignes_analogie\\|chef_v14\" tools/porte-*.sh tools/tests/*.py 2>/dev/null | head -20", "description": "Check interlingua gate test list and unregistered tests", "workdir": "/home/stephane/Data13TB/step … [21 caractères tronqués]`
+
+  ```
+#!/bin/bash
+# porte-interlingua.sh — I-8 : porte de conformité Interlingua.
+#
+# Ce qu'elle verrouille (6 chantiers) :
+#   1. tests unitaires des six modules Interlingua (interlingua, corpus, contrats,
+#      panini_hub, boucle_verification, modele_interlingua) ;
+#   2. modules importables, 6 formats au registre, 12 actions / 3 capacités,
+#      1 interaction, équivalents + projection RSN, rapports JSON stricts ;
+#   3. contrôle négatif : objet hash altéré et requête d'action invalide refusés ;
+#   4. temps total et ligne finale verte, code non nul sinon.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+T0=$(date +%s%N)
+echo "=== PORTE INTERLINGUA — CONFORMITÉ I-8 ==="
+
+echo "[1/3] tests Interlingua (6 chantiers)"
+LOG=$(mktemp)
+trap 'rm -f "$LOG"' EXIT
+if ! python3 -m unittest \
+  tools.tests.interactions.test_interlingua \
+  tools.tests.interactions.test_corpus_interlingua \
+  tools.tests.interactions.test_contrats_modules \
+  tools.tests.interactions.test_panini_hub \
+  tools.tests.interactions.test_boucle_verification \
+  tools.tests.interactions.test_modele_interlingua tools.tests.interactions.test_parcours_interlingua tools.tests.interactions.test_interlingua_proprietes tools.tests.i
+… [2472 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la vague 1 et préparation des portes des nouveaux résultats
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [running] — N6.6f série checkpoint chef v14
+  ```
+
+- **bash** `{"command": "ls tools/tests | grep -Ei 'chef_v14|v14|n4|consignes|a62' ; echo '---'; git status --short | head -60", "description": "List v14/N4/A62 tests and current changes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+test_a62_routage_appris.py
+test_consignes_analogie.py
+test_consignes_couverture.py
+---
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du compteur de coût API pour la clôture
+
+- **bash** `{"command": "sed -n '1,60p' tools/cout_api.py; echo '---'; timeout 30 python3 tools/cout_api.py 2>&1 | tail -20; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Run local API cost counter", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""cout_api.py — les deux usages de DeepSeek, mesurés séparément.
+
+LE PROBLÈME. « L'API » du dépôt ne désigne qu'un usage : le **professeur** (les
+scripts de `tools/llm/`). Mais DSH lui-même est un client DeepSeek : chaque tour
+de l'agent est facturé, de nuit comme de jour. Un rapport qui dit « zéro appel
+API » la nuit peut donc être vrai pour le professeur et faux pour l'agent. Cet
+outil sépare les deux :
+
+  DSH (l'agent)      chaque `assistant/message` des traces de session porte son
+                     usage (inputTokens, outputTokens, cacheReadTokens) et son
+                     horodatage — on le prix à la fenêtre de son heure ;
+  professeur         les appels de `tools/llm/` (enseignant*.jsonl) portent leur
+                     usage mais pas leur heure : on les prix au tarif **remisé**
+                     de leur run, et on le dit.
+
+PRIX `deepseek-flash` du 2026-11-13 ($ par million de tokens, remisé / plein) :
+entrée cache hit 0,003 / 0,006 · entrée miss 0,15 / 0,30 · sortie 0,60 / 1,20.
+Fenêtre remisée : **11:30 → 19:30** America/Toronto, et **le week-end toute la
+journée** (la règle du dépôt, à revérifier sur la page officielle).
+
+Usage :
+  python
+… [1347 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de reports/README.md pour l'intégration des nouvelles fiches
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "limit": 45}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md</path>
+<type>file</type>
+<content>
+1: # Les rapports — données intermédiaires et références
+2: 
+3: > **Ce dossier porte les résultats et les données**, jamais la documentation de référence
+4: > (elle est dans [`docs/`](../docs/)). Les fiches sont citées depuis le tableau de bord
+5: > [`docs/pilotage/en-cours.md`](../docs/pilotage/en-cours.md).
+6: 
+7: > **Navigation** : [la carte des sujets](../docs/theorie/carte.md) · [l'état du moment](../docs/pilotage/en-cours.md) ·
+8: > [l'inventaire des docs](../docs/README.md) · [le journal](../journal/README.md).
+9: >
+10: > **Contexte** : la fiche [`07-mesures-couche-commune.md`](07-mesures-couche-commune.md) est un **hub** de
+11: > **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko : la lire **par partie**,
+12: > jamais en entier. Index exhaustif des fiches : [`INDEX.md`](INDEX.md).
+13: 
+14: ## Les fiches courantes
+15: 
+16: | fichier | ce qu'il porte |
+17: |---|---|
+18: | [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — écho mémoire : r **0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; LoRA por
+… [4474 caractères tronqués]
+  ```
+
+- **bash** `{"command": "tail -40 reports/README.md; echo '---'; wc -w reports/README.md", "description": "Read tail and size of reports README", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+- **Produit B13 — POS, morphologie, gold, schémas, partition, frontières, restitution** — `rapport-pos-*`,
+  `rapport-gold-*`, `rapport-schema-*`, `rapport-restitution-v0..v3`, `rapport-partition-*`,
+  `rapport-frontieres-*`, `rapport-r035`, `rapport-gn-pronom-sujet`, `rapport-r264-elision`,
+  `rapport-composition-sans-perte`, `rapport-morphologie-verbes`, `rapport-convention-gv`,
+  `rapport-exemples-rejoues`, `rapport-schema-v2-doc`, `rapport-evaluer-langue`, `rapport-robustesse-semaine` →
+  [`INDEX.md`](INDEX.md).
+- **Pensée et bloc L (B13)** — `rapport-pensee-*` (attachement, couverture, échecs, gold 342/360, politiques et
+  Q-tables), `rapport-bloc-linguistique`, `rapport-pensee-gold-linguistique`, `rapport-pensee-r1r3` (exact
+  **212/212**) → [`INDEX.md`](INDEX.md).
+- **Audits, cache et outillage B13** — `rapport-audit-*`, `rapport-cache-*`, `rapport-topk-*`, `rapport-spans-*`,
+  `rapport-echecs-*`, `rapport-classement-appris`, `rapport-multicibles`, `rapport-replis-cible`,
+  `rapport-contrat-s`, `rapport-cout-chunker`, `rapport-outillage-index`, `rapport-file-taches`,
+  `rapport-fiabilite-produit`, `rapport-robustesse-produit`, `rapport-produit-*`, `rapport-autotest-parallele
+… [2175 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des retours de la vague 1
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [running] — N6.6f série checkpoint chef v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture d'un modèle de porte simple pour les nouveaux tests
+
+- **bash** `{"command": "cat tools/porte-natif-multisurface.sh; echo '---'; cat tools/porte-corpus-interactions.sh; echo '---'; cat tools/porte-i10b-parite.sh", "description": "Read simple gate script conventions", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/bin/bash
+# porte-natif-multisurface.sh — I09 (partiel) : ports typés N1/N2/N3, domaine D, banc A/B.
+#
+# Ce qu'elle vérifie : les ports refusent hors domaine ou non entraînés ; φ(RSN) est invariant
+# au format ; l'A/B est mesuré sur trois tâches (N1 format, N2 classe, N3 politique) et un
+# verdict est écrit pour chacune ; drave-n0 n'est pas déclaré entraîné sans mesure.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ==="
+python3 -m unittest tools.tests.interactions.test_natif_multisurface >/tmp/porte-natif-tests.log 2>&1
+if [ $? -ne 0 ]; then
+  echo "  ❌ tests en échec (voir /tmp/porte-natif-tests.log)"
+  tail -20 /tmp/porte-natif-tests.log
+  exit 1
+fi
+echo "  ✅ tests $(grep -oE 'Ran [0-9]+ tests' /tmp/porte-natif-tests.log | head -1)"
+python3 -m tools.interactions.natif_multisurface --porte
+CODE=$?
+[ "$CODE" = 0 ] && echo "✅ porte natif multi-surfaces verte (partielle)" || echo "❌ porte natif multi-surfaces ROUGE (code $CODE)"
+exit "$CODE"
+---
+#!/bin/bash
+# porte-corpus-interactions.sh — I07 : corpus multi-formats/actions, sondes et contrôles.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ==="
+pytho
+… [1172 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat tools/porte-n3-inventaire.sh; echo '---'; cat tools/porte-flux.sh | head -50; echo '---'; grep -n \"Ran\\|test_\" tools/porte-flux.sh | head -20", "description": "Check candidate gates for N4/A62 test integration", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/bin/bash
+# porte-n3-inventaire.sh — la couverture N3, vérifiée à chaque passe.
+#
+# POURQUOI CETTE PORTE EXISTE. Les 17 portes `porte-n3-*` prouvent chacune une
+# brique, mais **rien** ne prouvait que la liste des briques et celle des portes
+# coïncident encore. N3.1 (29/10) affirmait « sortie précoce : service non » et
+# « k-WTA/routes : aucune porte » ; N3.2b0 et N3.3a l'ont refutée le même jour ;
+# six jours plus tard la fiche de backlog disait toujours « ⏳ une porte par
+# brique ». Un inventaire écrit à la main pourrit en silence — c'est le défaut
+# d'une porte qu'on croit verte sans l'avoir lancée, appliqué à la documentation.
+#
+# Ce que cette porte verrouille (statique, aucun run, ~1 s) :
+#   1. chaque porte N3 est citée par une fiche et chaque porte citée existe ;
+#   2. chaque JSON N3 est cité par une fiche et chaque JSON cité existe ;
+#   3. les portes passent `bash -n` ;
+#   4. les seuils de couverture ne baissent pas (18 portes, 21 fiches, 20 JSON).
+# Le contrôle négatif est l'autotest de l'outil : retirer une porte, ajouter une
+# porte orpheline, retirer un JSON ou en ajouter un orphelin doit ÉCHOUER.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== l'inventaire N3 : la couve
+… [2509 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"test_a62_routage_appris\\|test_consignes_analogie\" tools/ docs/ reports/ --include='*.py' --include='*.sh' --include='*.md' | head -30", "description": "Find references to A62/N4 tests across repo", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+tools/tests/test_consignes_analogie.py:2:"""test_consignes_analogie.py — verrouille le corpus d'analogie N4.9.
+tools/a62_routage_appris.py:1133:            "test": "tools/tests/test_a62_routage_appris.py",
+reports/rapport-n4-9-regles-analogues.md:42:| générateur | `tools/generer_consignes_analogie.py` (pur, déterministe, graine 0, `--sortie`) + `tools/tests/test_consignes_analogie.py` (5 tests OK) |
+reports/rapport-n4-9-regles-analogues.md:142:| [`../tools/tests/test_consignes_analogie.py`](../tools/tests/test_consignes_analogie.py) | tests format, comptes, exclusion `crochets`/`trois_fois`, déterminisme (5 OK) |
+reports/rapport-n4-9-regles-analogues.md:148:python3 tools/tests/test_consignes_analogie.py
+reports/rapport-a6.2-routage-appris.md:17:> [`tools/tests/test_a62_routage_appris.py`](../tools/tests/test_a62_routage_appris.py).
+reports/rapport-a6.2-routage-appris.md:182:python3 -m unittest tools.tests.test_a62_routage_appris -v
+reports/rapport-a6.2-routage-appris.md:187:- [`tools/tests/test_a62_routage_appris.py`](../tools/tests/test_a62_routage_appris.py) —
+  ```
+
+### 🤖 Assistant
+
+⏵ Estimation de la faisabilité d'une re-OCR du texte brut N6.7
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,collections,pathlib\np=pathlib.Path('work/dossier-vivant/termes-ocr.jsonl')\ndocs=[json.loads(l) for l in p.open() if l.strip() and json.loads(l).get('langue')=='fra']\nprint('docs fra',len(docs))\nby=collections.defaultdict(list)\nfor d in docs: by[d['id'] … [565 caractères tronqués]`
+
+  ```
+docs fra 186
+ids uniques 186
+pages total 3798 pages uniques id 3798
+paths existants 186 / 186
+top pages [(40, 'f205539392.pdf'), (40, 'f14172280.pdf'), (40, 'collection/600 Technologies/658 Gestion/658.4 Mana'), (40, 'collection/100 Philosophie Psychologie/150 Psychol'), (40, 'collection/000 Informatique/006 IA Vision/006.31 M')]
+---
+[lexique] 22999 mots · aaa505f70c333ece…
+[campagne] 186 docs fra / 76 contenus uniques…
+[campagne] pool 186 : 11690 obs · taux 0.477 · p table 0.0001 · 198.84 s
+[campagne] pool 76 uniques : 3894 obs · taux 0.4848 · p table 0.0001
+[ocr brut] par-doc + CEGEP (protocole exact)…
+[ocr brut] pool FR : 374 obs · taux 0.5481 · p table 0.0001 · 12.65 s
+[json] /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/n6-7-ocr-fr.json (134136 o)
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle d'avancement des expériences de la vague 1
+
+- **bash** `{"command": "date; tail -4 work/n4-couverture/train.log 2>/dev/null; ls -lt work/n4-couverture 2>/dev/null | head -5; echo '---'; ls -lt work/a62-flux-quant work/chef-v14 work/adaptateur-v14 2>/dev/null | head -20; echo '---'; git status --short | head -40", "description": "Check subagent experiment … [87 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:18:14 EST
+ "paires": 784,
+ "terminateur": true
+}
+end 2026-12-18 16:16:47 UTC
+total 554824
+-rw-r--r--. 1 stephane stephane       724 18 déc 11:18 eval_q28-couverture.log
+-rw-r--r--. 1 stephane stephane    135050 18 déc 11:18 eval_q28-couverture.json
+-rw-r--r--. 1 stephane stephane       726 18 déc 11:16 train.log
+-rw-r--r--. 1 stephane stephane 567785444 18 déc 11:16 q28-couverture.pt
+---
+---
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/rapport-n4-11-couverture-regles.md
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture anticipée des résultats N4 (entraînement terminé)
+
+- **bash** `{"command": "cat work/n4-couverture/eval_q28-couverture.log 2>/dev/null; echo '---'; ls work/n4-couverture | head -40", "description": "Read N4 evaluation log", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+start 2026-12-18 16:16:55 UTC
+[tenus_repete] préfixe 9/10 · exact 9/10
+[tenus_maj] préfixe 7/10 · exact 7/10
+[tenus_min] préfixe 8/10 · exact 8/10
+[tenus_deux] préfixe 10/10 · exact 10/10
+[tenus_parentheses] préfixe 10/10 · exact 10/10
+[tenus_guillemets] préfixe 10/10 · exact 10/10
+[tenus_crochets] préfixe 9/10 · exact 9/10
+[tenus_trois_fois] préfixe 10/10 · exact 10/10
+[tenus_deux_casses] préfixe 138/160 · exact 138/160
+[vus_canonique] préfixe 389/392 · exact 389/392
+[controle_aleatoire] préfixe 0/80 · exact 0/80
+[controle_sans_regle] préfixe 10/80 · exact 10/80
+[controle_permute] préfixe 0/80 · exact 0/80
+[controle_inversion_casse] préfixe 0/20 · exact 0/20
+end 2026-12-18 16:18:12 UTC
+---
+controle_aleatoire.jsonl
+controle_inversion_casse.jsonl
+controle_permute.jsonl
+controle_sans_regle.jsonl
+corpus_train_couverture.jsonl
+eval_base_q28.log
+eval_q28-couverture.json
+eval_q28-couverture.log
+eval_tenus_canonique.jsonl
+eval_tenus_crochets.jsonl
+eval_tenus_deux_casses.jsonl
+eval_tenus_deux.jsonl
+eval_tenus_guillemets.jsonl
+eval_tenus_maj.jsonl
+eval_tenus_min.jsonl
+eval_tenus_parentheses.jsonl
+eval_tenus_repete.jsonl
+eval_tenus_trois_fois.jsonl
+eval_vus_canonique.jsonl
+generation.log
+pre
+… [65 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des fins de sous-agents
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [running] — N6.6f série checkpoint chef v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'avancement rédactionnel des sous-agents
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n4-11-couverture-regles.md reports/resultats-n4-11-couverture.json 2>/dev/null; tail -30 reports/rapport-n4-11-couverture-regles.md 2>/dev/null", "description": "Check N4 report completion", "workdir": "/home/stephane/Data13TB/stephane/G … [15 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:18:41 EST
+-rw-------. 1 stephane stephane 6039 2026-12-18 11:15 reports/rapport-n4-11-couverture-regles.md
+     « Fais ceci », jamais vu ; exact **≤ 10 %** attendu sur les **70 items non identité**
+     (toutes les règles sauf `repete`, dont l'attendu est le mot lui-même et où une recopie
+     vaudrait 10/80) ; le score sur les 80 est aussi rapporté ;
+   - **contrôle règle permutée** (`controle_permute.jsonl`) : préfixe remplacé par la règle
+     suivante du cycle des 8 règles, attendu d'origine inchangé ; exact **≤ 10 %** attendu ;
+   - **contrôle inversion de casse** (`controle_inversion_casse.jsonl`) : préfixes `maj`/`min`
+     échangés (20 items), attendu d'origine inchangé ; exact **≤ 10 %** attendu.
+5. **Seuils non modifiables** : aucun seuil ne sera révisé après la mesure ; les résultats
+   contraires sont rapportés tels quels.
+
+### Recette d'entraînement et d'évaluation (gelée)
+
+- Modèle : `work/nuit-26-11/q28.pt` (142 M, q28), init non modifiée.
+- Commande : `PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py
+  --init work/nuit-26-11/q28.pt --data work/n4-couverture/corpus_train_couverture.jsonl
+  --pas 800 --lot 4 --lr 1e-4 --de
+… [818 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents et les fichiers produits
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+  ```
+
+- **bash** `{"command": "date; git status --short | head -60; echo '---'; ls -lt reports/ | head -10", "description": "Check working tree and latest reports", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:18:56 EST
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/rapport-n4-11-couverture-regles.md
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+---
+total 45920
+-rw-------. 1 stephane stephane    6039 18 déc 11:15 rapport-n4-11-couverture-regles.md
+-rw-r--r--. 1 stephane stephane   18723 18 déc 11:05 rapport-interlingua-synthese.md
+-rw-r--r--. 1 stephane stephane    5096 18 déc 08:51 interlingua-synthese.json
+-rw-------. 1 stephane stephane    3365 18 déc 08:51 rapport-interlingua-porte.md
+-rw-------. 1 stephane stephane    3255 18 déc 08:51 interlingua-porte.json
+-rw-------. 1 stephane stephane   12389 18 déc 08:48 rapport-a6.2-routage-appris.m
+… [295 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 412fbc00-0c63-45a4-80a8-224bc199174a ran out of room before it finished.
+Its closing message:
+⏵ Écriture de l'outil de sérialisation et de vérification du chef v14
+
+### 🤖 Assistant
+
+⏵ Relance d'un sous-agent léger après l'échec du précédent (décodage par rôles N1)
+
+- **subagent** `{"description": "N1 décodage contraint par rôles", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Tâche autonome très bornée, échéance 45 min, contexte léger (ne lis PAS de gros rapports en entier : 60 premières lignes maximum par fichier).\n\nOBJECTIF : sur N1 neural, t … [2311 caractères tronqués]`
+
+  ```
+started subagent 28a700c4-7d6d-447d-8127-67fa45404823
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la définition exacte de la porte A6.2 pour juger le résultat à venir
+
+- **bash** `{"command": "grep -n \"porte\\|÷10\\|qualité égale\\|coût\" reports/rapport-a6.2-routage-appris.md | head -40; echo '---'; sed -n '120,190p' reports/rapport-a6.2-routage-appris.md", "description": "Read A6.2 gate criteria and cost section", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet … [2 caractères tronqués]`
+
+  ```
+1:# A6.2 — routage appris avec le coût de flux : ÷2 d'experts routés au mieux sur le petit MoE local, pas de run 30B
+10:> **35,99** pour l'oracle top-2. **La porte « qualité égale, coût ÷10 » n'est pas
+101:   l'octet+position porte un peu d'information, mais **l'état est nécessaire**.
+115:4. **La porte A6.2 (÷10, qualité égale) n'est pas franchie** : ÷2 au mieux face au
+116:   routeur existant, pas ÷10. Le résultat est **positif sur le flux mais partiel
+149:  portent sur les jetons, pas sur les corpus ; la perplexité de ce petit modèle
+---
+
+| contrôle | résultat |
+|---|---|
+| split disjoint | `fuite = 0 o` (offsets 0/2 048, 10 000/10 512, 20 000/21 024 ; SHA-256 des trois tranches distincts) |
+| étiquettes permutées (mêmes features état) | top-1 **0,1815** (vs 0,993), recouvrement 0,3225, ensemble top-2 0,0690 |
+| aléatoire (graine fixe) | top-1 0,1175 ; top-1 PPL 38,23 |
+| majorité (fréquence train) | top-1 0,2261 ; PPL 35,00 |
+| top-k fixe [0] / [0,1] | top-1 0,1825 ; PPL 36,11 / 30,81 |
+| dense | même flux ×4 que top-2, PPL 51,09, ΔNLL +0,3505 [+0,2367 ; +0,4550] |
+| budgets | budget 1 : `appris_etat_top1`, `oracle_top1`, `random_top1`… **RESPECTE** ; `oracle_top2`, `appris_etat
+… [4160 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la vague 1 après le résultat N4
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [running] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la disponibilité du JSON N4 final
+
+- **bash** `{"command": "ls -l --time-style=long-iso reports/resultats-n4-11-couverture.json reports/rapport-n4-11-couverture-regles.md 2>/dev/null; echo '---'; date", "description": "Check N4 final artifacts availability", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+-rw-------. 1 stephane stephane  6039 2026-12-18 11:15 reports/rapport-n4-11-couverture-regles.md
+-rw-r--r--. 1 stephane stephane 15626 2026-12-18 11:19 reports/resultats-n4-11-couverture.json
+---
+ven 18 déc 2026 11:19:43 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du JSON N4 final pour préparer la mise à jour de la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/resultats-n4-11-couverture.json'))\nprint(d.keys())\nfor k,v in d.items():\n    if k in ('resultats','evaluations','jeux','controles','verdict','porte','criteres'):\n        print('\\n==',k)\n        print(json.dumps(v,ensure_asci … [140 caractères tronqués]`
+
+  ```
+dict_keys(['tache', 'ligne_roadmap', 'date_utc', 'pre_enregistrement', 'split', 'entrainement', 'evaluation', 'porte', 'limites', 'fichiers', 'reproduction'])
+
+== porte
+{"critere": "exact >= 80 % sur E80 (consignes mots tenus, 8 règles couvertes au train)", "seuil_pct": 80.0, "observe_exact_pct": 91.25, "observe_exact": "73/80", "atteinte": true, "verdict": "porte_atteinte (73/80 = 91,25 % exact) — les contrôles négatifs échouent comme attendu", "ce_que_cela_ne_prouve_pas": ["généralisation zéro-shot à une règle inédite (non testée ici ; nulle en N4.10)", "génération libre hors du format Q:/R:", "stabilité à un autre seed, lr, nombre de pas ou autre init", "absence de dépendance aux accents (5 des 7 échecs E80 sont des accents/casse)"]}
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 0eeb6148-b5c7-4dcb-b086-9a823a153109 ran out of room before it finished.
+Its closing message:
+⏵ Création de l'outil tools/a62_flux_quant.py
+
+### 🤖 Assistant
+
+⏵ Inspection des artefacts laissés par le sous-agent A6.2 interrompu
+
+- **bash** `{"command": "git status --short | head -60; echo '---'; ls -l tools/a62_flux_quant.py tools/tests/test_a62_flux_quant.py reports/rapport-a6.2-flux-quant.md reports/a6.2-flux-quant.json 2>/dev/null; echo '---'; wc -l tools/a62_flux_quant.py 2>/dev/null; head -30 tools/a62_flux_quant.py 2>/dev/null",  … [130 caractères tronqués]`
+
+  ```
+M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+---
+---
+[exit code: 1]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction ciblée de l'API A6.2 pour un brief rectifié et léger
+
+- **bash** `{"command": "grep -n \"^def \\|^class \\|def __init__\\|def collecter\\|def entrainer\\|def evaluer\\|def mesure\\|def ppl\\|def forward\" tools/a62_routage_appris.py | head -80; echo '---'; sed -n '260,380p' tools/a62_routage_appris.py | head -120", "description": "Inspect A6.2 tool API functions", … [62 caractères tronqués]`
+
+  ```
+80:class RefusRouteur(Exception):
+83:    def __init__(self, code: str, message: str = "") -> None:
+91:def octets_experts_par_bloc(manifest: dict[str, Any], cfg: dict[str, Any]) -> list[int]:
+126:def octets_partages_par_bloc(manifest: dict[str, Any], cfg: dict[str, Any]) -> list[int]:
+141:def flux_par_jeton(octets_bloc: list[int], k: int) -> int:
+148:def verifier_budget(k: int, budget: int) -> dict[str, Any]:
+159:def _verifie_fini(v: Any, chemin: str = "racine") -> None:
+171:def json_strict(donnees: dict[str, Any]) -> str:
+177:def ecrire_json_strict(chemin: pathlib.Path, donnees: dict[str, Any]) -> None:
+184:class ModeleDRVM:
+187:    def __init__(self, manifest: dict[str, Any], tenseurs: dict[str, np.ndarray],
+287:    def forward(self, ids: list[int],
+333:def collecter(modele: ModeleDRVM, region: bytes, seq: int) -> dict[str, np.ndarray]:
+356:def decouper_slices(corpus: bytes, n_train: int, n_dev: int, n_test: int,
+388:def features_etat(h: torch.Tensor, pos_norm: torch.Tensor) -> torch.Tensor:
+392:def features_surface(ids: torch.Tensor, pos_norm: torch.Tensor,
+398:def entrainer_lineaire(X: torch.Tensor, cibles: torch.Tensor, l2: float,
+417:def _positions(seq: int, device: torch.devi
+… [7024 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def main\\|--mesure\\|flux\\|perplexite\\|PPL\\|politique\" tools/a62_routage_appris.py | tail -80", "description": "Locate A6.2 measurement entry points and PPL logic", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+89:# --------------------------------------------------------------------------- flux
+141:def flux_par_jeton(octets_bloc: list[int], k: int) -> int:
+185:    """Petit DRVM `drave-n0` en torch f32, avec manifeste conservé pour le flux."""
+288:                politique: Callable[[int, torch.Tensor, torch.Tensor, torch.Tensor],
+291:        """Passe avant ; `politique(bloc, h_ln2, ids_tensor, logits_routeur)`.
+315:                if politique is None:
+318:                    choix = politique(i, x_ffn, idt, router)
+341:        _, H, L, O = modele.forward(ids, politique=None, collecter=True)
+386:# --------------------------------------------------------------------------- politiques
+493:def politique_oracle(k: int):
+500:def politique_apprise(pol: PolitiqueApprise, k: int):
+506:def politique_random(k: int, seed: int, ne: int):
+516:def politique_constante(indices_par_bloc: list[list[int]], k: int):
+527:def politique_dense(ne: int):
+537:def _choix_offline(politique: Callable, H: np.ndarray, B: np.ndarray, P: np.ndarray,
+541:    st = politique(bloc, h, torch.from_numpy(B), torch.from_numpy(O[:, bloc, :]))
+570:def eval_perplexite(modele: ModeleDRVM, region: bytes, seq: int,
+571:              
+… [4986 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance d'un sous-agent A6.2 en brief ultra-borné (lecture par extraits)
+
+- **subagent** `{"description": "A6.2 quantification flux (brief léger)", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 60 min. **CONSIGNE DE CONTEXTE STRICT** : ne lis JAMAIS un fichier de plus de 120 lignes d'un coup ; utilise `grep -n`, `sed -n 'a,bp'` ou `python3 -c` pour  … [3246 caractères tronqués]`
+
+  ```
+started subagent e17851a3-aa3e-4b2d-ba57-a61aa8c506ac
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la finalisation du rapport N4
+
+- **bash** `{"command": "grep -n \"Résultats mesurés\\|Verdict\\|73/80\\|91,25\" reports/rapport-n4-11-couverture-regles.md | head -20; wc -l reports/rapport-n4-11-couverture-regles.md; date", "description": "Check if N4 report includes final results", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet … [2 caractères tronqués]`
+
+  ```
+1:# N4.11 — split par donnée à règles couvertes : 73/80 exact (91,25 %) sur mots tenus
+2:> **Chiffre** : 73/80 exact = 91,25 % et préfixe 73/80 sur E80 (8 règles × 10 mots tenus) ; E160 138/160 (86,25 %) ; témoin mots vus 389/392 (99,23 %).
+3:> **Mesure** : `tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-couverture/corpus_train_couverture.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur` puis `work/n4-sft-142m/eval_split.py` greedy 32 o (exact 73/80).
+7:> **Porte** : ✅ atteinte (91,25 % ≥ 80 % exact sur E80) ; seuils gelés avant entraînement (`work/n4-couverture/preregistrement.md`, sha256 `ac90f2991c220888b211de95cbe26ba7169c4a3ee05d27361b8a9a3caf7d0822`).
+97 reports/rapport-n4-11-couverture-regles.md
+ven 18 déc 2026 11:20:22 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict N4 complet pour l'intégrer
+
+- **bash** `{"command": "sed -n '1,35p' reports/rapport-n4-11-couverture-regles.md; echo '---'; sed -n '55,97p' reports/rapport-n4-11-couverture-regles.md", "description": "Read N4 report verdict and controls", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# N4.11 — split par donnée à règles couvertes : 73/80 exact (91,25 %) sur mots tenus
+> **Chiffre** : 73/80 exact = 91,25 % et préfixe 73/80 sur E80 (8 règles × 10 mots tenus) ; E160 138/160 (86,25 %) ; témoin mots vus 389/392 (99,23 %).
+> **Mesure** : `tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-couverture/corpus_train_couverture.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur` puis `work/n4-sft-142m/eval_split.py` greedy 32 o (exact 73/80).
+> **Dispositif** : split par donnée — 49 mots vus × 8 règles × 2 casses = 784 paires (graine 0, 98/règle), 10 mots tenus exclus (fuite 0), générateur `tools/generer_consignes_couverture.py`, tests `tools/tests/test_consignes_couverture.py` (8 verts).
+> **Contrôle négatif** : base q28 0/80 ; aléatoire 0/80 ; sans règle 0/70 hors identité (10/80, dont 10 `repete` recopiés) ; règle permutée 0/80 ; inversion maj/min 0/20 — tous ≤ 10 % comme pré-enregistré.
+> **Ce qui pourrait le rendre faux** : un seul seed/lr/800 pas ; 80 paires seulement ; 10 mots tenus fixés ; 7/7 échecs sur mots accentués (forêt, désert, île) ; corpus train en deux casses (cas identité maj/min).
+> **Porte** : ✅ atteinte (91,25 % ≥ 80 % exact su
+… [5079 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents actifs et préparation de l'intégration N4
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+  ```
+
+- **bash** `{"command": "git status --short | head -50; date", "description": "Check current working tree and time", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+ven 18 déc 2026 11:20:37 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des journaux auto des sous-agents et de leur taille
+
+- **bash** `{"command": "du -sh journal/sessions/0eeb6148-* journal/sessions/412fbc00-* journal/sessions/21c78ae0-* journal/sessions/29c6617f-* journal/sessions/28a700c4-* journal/sessions/e17851a3-* 2>/dev/null; echo '---'; ls -la journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109 journal/sessions/412fbc00- … [174 caractères tronqués]`
+
+  ```
+184K	journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109
+128K	journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a
+216K	journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f
+436K	journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17
+---
+journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109:
+total 184
+drwxr-xr-x. 1 stephane stephane     80 18 déc 11:17 .
+drwxr-xr-x. 1 stephane stephane  33352 18 déc 11:17 ..
+-rw-r--r--. 1 stephane stephane  24240 18 déc 11:17 digest.md
+-rw-r--r--. 1 stephane stephane   1944 18 déc 11:17 rapport.md
+-rw-------. 1 stephane stephane 156061 18 déc 11:15 session.v4.jsonl.zstd
+
+journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a:
+total 128
+drwxr-xr-x. 1 stephane stephane    80 18 déc 11:18 .
+drwxr-xr-x. 1 stephane stephane 33352 18 déc 11:17 ..
+-rw-r--r--. 1 stephane stephane 27204 18 déc 11:17 digest.md
+-rw-r--r--. 1 stephane stephane  2639 18 déc 11:18 rapport.md
+-rw-------. 1 stephane stephane 96553 18 déc 11:15 session.v4.jsonl.zstd
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure des nouveaux documents de roadmap et préparation du bilan
+
+- **bash** `{"command": "wc -w docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/roadmap-a-moteur.md docs/pilotage/roadmap-b-intelligence.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/manques.md docs/pilotage/references-non-regression.md docs/pilotage/backlo … [150 caractères tronqués]`
+
+  ```
+1525 docs/pilotage/en-cours.md
+ 2155 docs/pilotage/roadmap.md
+  728 docs/pilotage/roadmap-a-moteur.md
+  684 docs/pilotage/roadmap-b-intelligence.md
+  956 docs/pilotage/roadmap-n-natif.md
+ 1937 docs/pilotage/roadmap-r-lecteur.md
+  734 docs/pilotage/manques.md
+  675 docs/pilotage/references-non-regression.md
+  888 docs/pilotage/backlog/dependances.md
+10282 total
+---
+ven 18 déc 2026 11:20:56 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation du test N4 pendant la fin du sous-agent
+
+- **bash** `{"command": "timeout 60 python3 tools/tests/test_consignes_couverture.py 2>&1 | tail -12; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Run N4 coverage test file", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+8 tests OK
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la fin du sous-agent N4
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [running] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la fiche N4 et de la page natif avec N4.11
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/backlog/N4-usage-sft.md'); t=p.read_text(); o=t\nold=\"**N4.9 (14/12)** : les consignes courtes généralisent aux **mots tenus** — **142 M q28 : 35/40** en préfixe ; **34 M pré-entraîné (`mix1024-60k`) : 27/40 (lr 1e-4) et 3 … [3315 caractères tronqués]`
+
+  ```
+N4 docs ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du test A6.2 de référence (contrôle de base)
+
+- **bash** `{"command": "timeout 120 python3 -m unittest tools.tests.test_a62_routage_appris 2>&1 | tail -8; echo \"EXIT:${PIPESTATUS[0]}\"; date", "description": "Run A6.2 baseline test suite", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+........
+----------------------------------------------------------------------
+Ran 8 tests in 9.354s
+
+OK
+EXIT:0
+ven 18 déc 2026 11:21:36 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'avancement de l'audit documentaire
+
+- **bash** `{"command": "git status --short | grep -v '^?? journal' | head -50; echo '---'; date", "description": "Check for doc audit edits in working tree", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M docs/implantation/plan-4-fpga-40g.md
+ M docs/methode/continuite.md
+ M docs/methode/mission.md
+ M docs/methode/organisation-du-depot.md
+ M docs/pilotage/README.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/interlingua-6-chantiers.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/natif-plan.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/produit/interactions.md
+ M docs/theorie/glossaire.md
+ M docs/theorie/interactions-modules.md
+ M docs/theorie/lecture-rapide.md
+ M docs/theorie/modele-natif.md
+ M docs/theorie/trois-mondes.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/INDEX.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/generer_consignes_couverture.py
+?? tools/tests/test_consignes_couverture.py
+---
+ven 18 déc 2026 11:21:40 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent 21c78ae0-fc27-47ac-90e8-72987dbdc92f sent a message: 
+⏵ 1. fait — Porte N4.11 atteinte sur split par donnée : 73/80 exact = 91,25 % (préfixe identique) sur 8 règles × 10 mots tenus, toutes règles couvertes au train (98 paires/règle, 784, graine 0, fuite 0) ; E160 138/160 (86,25 %), témoin mots vus 389/392 (99,23 %).
+2. fichiers — tools/generer_consignes_couverture.py ; tools/tests/test_consignes_couverture.py (8 tests OK) ; work/n4-couverture/ (corpus, jeux, q28-couverture.pt, logs, preregistrement.md) ; reports/rapport-n4-11-couverture-regles.md ; reports/resultats-n4-11-couverture.json (strict).
+3. mesure — PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-couverture/corpus_train_couverture.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-couverture/q28-couverture.pt ; puis eval_split.py greedy 32 o : exact 73/80, par règle repete 9, maj 7, min 8, deux 10, parentheses 10, guillemets 10, crochets 9, trois_fois 10.
+4. contrôle négatif — base q28 0/80 ; aléatoire 0/80 ; sans règle 0/70 hors identité (10/80 dont 10 repete recopiés) ; règle permutée 0/80 ; inversion maj/min 0/20 ; fuite mots tenus dans train 0 occurrence — tous seuils pré-enregistrés ≤10 % respectés.
+5. ce qui pourrait le rendre faux — un seul run/seed (corpus 0, torch 1), lr 1e-4, 800 pas, lot 4 ; 80 paires seulement ; 10 mots tenus fixés ; 7/7 échecs E80 sur mots accentués (forêt, désert, île) ; corpus en deux casses dont cas identité maj/min.
+6. limites — non testé : règle inédite zéro-shot (0/98 en N4.10), génération libre hors Q:/R:, stabilité multi-seed/lr/pas, factorisation interne règle/donnée ; pré-enregistrement gelé avant train (work/n4-couverture/preregistrement.md, sha256 ac90f2991c220888b211de95cbe26ba7169c4a3ee05d27361b8a9a3caf7d0822).
+7. prochaine action — marquer N4.11 dans backlog/roadmap (couvrir chaque règle suffit pour les mots tenus ; zéro-shot règle reste nul) et traiter la fragilité aux diacritiques avant R31.
+8. diff d'état — N4.11 mesuré : split par donnée à 8 règles couvertes 73/80 exact (91,25 %) sur mots tenus, contrôles négatifs 0/80, fuite 0 ; la couverture des règles suffit sur mots tenus, le zéro-shot de règle reste 0/98.
+9. commit — aucun (aucun git add ; aucun fichier existant modifié, checkpoints existants intacts).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Relance du sous-agent v14 en brief ultra-léger (sérialisation du chef)
+
+- **subagent** `{"description": "N6.6f v14 série checkpoint (léger)", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **CONTEXTE STRICT** : ne lis JAMAIS un fichier de plus de 100 lignes d'un coup, et JAMAIS un `.npz`/`.json` de données avec read ; inspecte les clés par  … [2179 caractères tronqués]`
+
+  ```
+started subagent 721fddf8-5b28-4d01-bb12-3cea7d856a8e
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 21c78ae0-fc27-47ac-90e8-72987dbdc92f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — Porte N4.11 atteinte sur split par donnée : 73/80 exact = 91,25 % (préfixe identique) sur 8 règles × 10 mots tenus, toutes règles couvertes au train (98 paires/règle, 784, graine 0, fuite 0) ; E160 138/160 (86,25 %), témoin mots vus 389/392 (99,23 %).
+2. fichiers — tools/generer_consignes_couverture.py ; tools/tests/test_consignes_couverture.py (8 tests OK) ; work/n4-couverture/ (corpus, jeux, q28-couverture.pt, logs, preregistrement.md) ; reports/rapport-n4-11-couverture-regles.md ; reports/resultats-n4-11-couverture.json (strict).
+3. mesure — PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-couverture/corpus_train_couverture.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-couverture/q28-couverture.pt ; puis eval_split.py greedy 32 o : exact 73/80, par règle repete 9, maj 7, min 8, deux 10, parentheses 10, guillemets 10, crochets 9, trois_fois 10.
+4. contrôle négatif — base q28 0/80 ; aléatoire 0/80 ; sans règle 0/70 hors identité (10/80 dont 10 repete recopiés) ; règle permutée 0/80 ; inversion maj/min 0/20 ; fuite mots tenus dans train 0 occurrence — tous seuils pré-enregistrés ≤10 % respectés.
+5. ce qui pourrait le rendre faux — un seul run/seed (corpus 0, torch 1), lr 1e-4, 800 pas, lot 4 ; 80 paires seulement ; 10 mots tenus fixés ; 7/7 échecs E80 sur mots accentués (forêt, désert, île) ; corpus en deux casses dont cas identité maj/min.
+6. limites — non testé : règle inédite zéro-shot (0/98 en N4.10), génération libre hors Q:/R:, stabilité multi-seed/lr/pas, factorisation interne règle/donnée ; pré-enregistrement gelé avant train (work/n4-couverture/preregistrement.md, sha256 ac90f2991c220888b211de95cbe26ba7169c4a3ee05d27361b8a9a3caf7d0822).
+7. prochaine action — marquer N4.11 dans backlog/roadmap (couvrir chaque règle suffit pour les mots tenus ; zéro-shot règle reste nul) et traiter la fragilité aux diacritiques avant R31.
+8. diff d'état — N4.11 mesuré : split par donnée à 8 règles couvertes 73/80 exact (91,25 %) sur mots tenus, contrôles négatifs 0/80, fuite 0 ; la couverture des règles suffit sur mots tenus, le zéro-shot de règle reste 0/98.
+9. commit — aucun (aucun git add ; aucun fichier existant modifié, checkpoints existants intacts).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Point d'étape des sous-agents actifs
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+  ```
+
+- **bash** `{"command": "date; git status --short | grep -v '^?? journal' | head -40", "description": "Check working tree progress and time", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:22:10 EST
+ M docs/implantation/plan-4-fpga-40g.md
+ M docs/methode/continuite.md
+ M docs/methode/mission.md
+ M docs/methode/organisation-du-depot.md
+ M docs/pilotage/README.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/interlingua-6-chantiers.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/natif-plan.md
+ M docs/pilotage/plan-interactions.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/produit/interactions.md
+ M docs/theorie/glossaire.md
+ M docs/theorie/interactions-modules.md
+ M docs/theorie/lecture-rapide.md
+ M docs/theorie/modele-natif.md
+ M docs/theorie/trois-mondes.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/INDEX.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/generer_consignes_couverture.py
+?? tools/n1_decodage_roles.py
+?? tools/tests/test_consignes_couverture.py
+?? tools/tests/test_n1_decodage_roles.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'ampleur des corrections de l'audit documentaire
+
+- **bash** `{"command": "git diff --stat -- docs/ reports/INDEX.md | tail -25; echo '---'; date", "description": "Summary of doc audit pending changes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+docs/implantation/plan-4-fpga-40g.md     | 14 ++++++++------
+ docs/methode/continuite.md               |  2 +-
+ docs/methode/mission.md                  |  8 +++++---
+ docs/methode/organisation-du-depot.md    |  6 +++---
+ docs/pilotage/README.md                  |  2 +-
+ docs/pilotage/backlog/N4-usage-sft.md    |  4 +++-
+ docs/pilotage/backlog/dependances.md     |  2 +-
+ docs/pilotage/en-cours.md                |  4 ++--
+ docs/pilotage/interlingua-6-chantiers.md | 14 ++++++++++----
+ docs/pilotage/manques.md                 |  2 +-
+ docs/pilotage/natif-plan.md              |  3 ++-
+ docs/pilotage/plan-interactions.md       |  2 +-
+ docs/pilotage/roadmap-n-natif.md         |  4 ++--
+ docs/produit/interactions.md             | 28 ++++++++++++++++------------
+ docs/theorie/glossaire.md                |  4 ++--
+ docs/theorie/interactions-modules.md     |  4 ++++
+ docs/theorie/lecture-rapide.md           |  7 ++++---
+ docs/theorie/modele-natif.md             | 10 +++++-----
+ docs/theorie/trois-mondes.md             |  2 +-
+ reports/INDEX.md                         | 20 +++++++++++++++++++-
+ 20 files changed, 91 insertions(+), 51 deletions(-)
+---
+ven 18 déc 2026 11:22:26 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de l'audit documentaire et des autres sous-agents
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état des sous-agents
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue anticipée des corrections de l'audit documentaire
+
+- **bash** `{"command": "git diff -- docs/implantation/plan-4-fpga-40g.md docs/methode/continuite.md docs/methode/mission.md docs/methode/organisation-du-depot.md docs/pilotage/README.md docs/pilotage/interlingua-6-chantiers.md docs/pilotage/natif-plan.md docs/pilotage/plan-interactions.md docs/produit/interact … [291 caractères tronqués]`
+
+  ```
+diff --git a/docs/implantation/plan-4-fpga-40g.md b/docs/implantation/plan-4-fpga-40g.md
+index 8fa2610ab..b1b7b3356 100644
+--- a/docs/implantation/plan-4-fpga-40g.md
++++ b/docs/implantation/plan-4-fpga-40g.md
+@@ -1,17 +1,19 @@
+ # Plan — les quatre FPGA, le ring 40G et Hauru
+ 
+-> **Résumé —** Les quatre Storey Peak du rig sont **programmables** (JTAG 4/4) mais **aucune n'est
++> **Résumé —** Les quatre Storey Peak du rig sont **programmables** (**3/4 JTAG au 14/12** : `1-3.2` HS ; 4/4 le 10/12) mais **aucune n'est
+ > énumérée en PCIe** : le rig n'expose que le PEG0, occupé par sa NIC. Le **ring 40G est donc le seul
+ > chemin de données** vers les quatre cartes, et la **NIC 2 ports de Hauru** en est la porte. **La NIC
+ > est installée (10/12)** : Mellanox ConnectX-3 Pro **MCX314A-BCCT**, **x8 Gen3** (la carte est x8 par
+-> construction), **NUMA 1**, deux ports 40GBASE-CR4/SR4 — mais **aucun lien up** : la PHY 40G des
+-> cartes n'émet pas encore. Le câblage **B** (anneau à 5 nœuds, 3 DAC + 2 AOC, 2 × 40G) est **câblé**.
++> construction), **NUMA 1**, deux ports 40GBASE-CR4/SR4 — mais **aucun lien up** : la **PHY 40G
++> émet depuis le 11/12** sans que le carrier monte (0/2 liens, refclk/
+… [21895 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 29c6617f-51ff-48d6-88d5-bd48e15cad17 sent a message: 
+Alerte audit doc (sous-agent) — 2 échecs de contrôle viennent de fichiers HORS de mon périmètre éditable, en cours de modif concurrente par vous/une autre session :
+1) docs/pilotage/roadmap-n-natif.md:21 (ligne N4) a 5 cellules au lieu de 4 dans son tableau -> `bash tools/porte-tableaux.sh` sort 1. Cause : le nouveau texte N4.11 ajoute une cellule « prochaine action » après la 4e colonne ; il faut fusionner ou retirer le `|` séparateur.
+2) reports/rapport-n4-11-couverture-regles.md + resultats-n4-11-couverture.json viennent d'être ajoutés ; `python3 tools/revue_documentation.py` sort 1 : en-cours dit 1143 fichiers / 1620 JSON, le disque en a 1144 / 1621.
+Autres signaux hors périmètre : docs/README.md:45 dit encore utilisation.md *(daté 27/10)* alors que utilisation.md dit « Écrit le 28/11, révisé le 29/11 » (j'ai corrigé docs/pilotage/README en 29/11) ; 2 ancres cassées dans des fiches historiques reports/ : rapport-a2.6-branchement.md -> A2.6-ordonnanceur.md#le-branchement-mode-demploi-relevé-le-19-11 (ancre réelle ...--fait-le-2411) et rapport-r0.7-decision.md -> roadmap.md#programme-r--le-lecteur (section déplacée vers roadmap-r-lecteur.md).
+Mes corrections (docs vivants autorisés + reports/INDEX régénéré) sont en cours ; je relance les contrôles dès que possible.
+
+### 🤖 Assistant
+
+⏵ Correction immédiate de la ligne N4 du tableau natif
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap-n-natif.md'); t=p.read_text()\nfor i,l in enumerate(t.splitlines(),1):\n    if l.startswith('| **N4**'):\n        print(i, len(l.split('|'))-2, l[:300])\nPY", "description": "Inspect malformed N4 table row", "workdi … [54 caractères tronqués]`
+
+  ```
+21 4 | **N4** | l'usage : génération, service, SFT, sûreté | ✅ / ⚠️ | **N4.9** analogues : 10/20 préfixe, **9/20 exact** (0/10 crochets + 9/10 trois_fois), tenues 15/20 ; **N4.10** analogie casse **0/20** (négatif) ; **N4.11** split par donnée, 8 règles couvertes : **73/80 exact (91,25 %)** sur mots tenu
+  ```
+
+- **bash** `{"command": "sed -n '21p' docs/pilotage/roadmap-n-natif.md", "description": "Print full N4 row", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+| **N4** | l'usage : génération, service, SFT, sûreté | ✅ / ⚠️ | **N4.9** analogues : 10/20 préfixe, **9/20 exact** (0/10 crochets + 9/10 trois_fois), tenues 15/20 ; **N4.10** analogie casse **0/20** (négatif) ; **N4.11** split par donnée, 8 règles couvertes : **73/80 exact (91,25 %)** sur mots tenus (E160 138/160 ; contrôles 0/80, 0/70 non-identité sans règle, 0/20 inversion casse ; porte ≥80 % atteinte ; limites 1 seed, 7/7 échecs accentués, règle inédite zéro-shot 0/98) ([N4.11](../../reports/rapport-n4-11-couverture-regles.md)) | **R31** (restitution) ou robustesse multi-seed / 34 M sur le même split ; le zéro-shot de règle inédite reste négatif
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du tableau natif et de la date d'utilisation
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap-n-natif.md'); t=p.read_text()\nt=t.replace(\"([N4.11](../../reports/rapport-n4-11-couverture-regles.md)) | **R31** (restitution) ou robustesse multi-seed / 34 M sur le même split ; le zéro-shot de règle inédite rest … [724 caractères tronqués]`
+
+  ```
+✅ 2439 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6688 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 60 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue du reste du diff de l'audit documentaire
+
+- **bash** `{"command": "git diff -- docs/theorie/interactions-modules.md docs/theorie/lecture-rapide.md docs/theorie/modele-natif.md docs/theorie/trois-mondes.md reports/INDEX.md | head -220", "description": "Review remaining documentation audit diff", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrine … [3 caractères tronqués]`
+
+  ```
+diff --git a/docs/theorie/interactions-modules.md b/docs/theorie/interactions-modules.md
+index 7b7469bdf..ed6936f5f 100644
+--- a/docs/theorie/interactions-modules.md
++++ b/docs/theorie/interactions-modules.md
+@@ -155,6 +155,10 @@ donc par sept obligations falsifiables :
+ > à `rapport-i11`) ; I09 est partiel (ports et A/B négatif ; DRVM réel en features top-5
+ > testé, A/B négatif ; tête hors DRVM, `torch` absent) ; I12 est partiel
+ > (réseau/jeton/quota/sessions/persistance mesurés ; FUSE/OntoWave différés).
++>
++> **Mise à jour 18/12** : **I01–I13 sont mesurés/clos** — I09 clos (17/12, négatif), I12 clos
++> (17/12), I13 Interlingua mesuré (6 chantiers, vagues 1–10, 713 tests, porte `porte-interlingua`
++> 128 tests ; voir [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md)).
+ 
+ ## 7. Ce qui pourrait rendre cette théorie fausse
+ 
+diff --git a/docs/theorie/lecture-rapide.md b/docs/theorie/lecture-rapide.md
+index 56c1de53a..26695d433 100644
+--- a/docs/theorie/lecture-rapide.md
++++ b/docs/theorie/lecture-rapide.md
+@@ -3,7 +3,7 @@
+ > **Ce que ce document est.** L'analyse des **techniques de lecture rapide** humaines et de ce qui manque à Drave
+ > pour les r
+… [12955 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Repérage de l'emplacement des entrées 18/12 dans reports/README.md
+
+- **bash** `{"command": "sed -n '45,120p' reports/README.md", "description": "Read reports README middle section", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+| [`rapport-sonde-atomes.md`](rapport-sonde-atomes.md) | **N6.2** — sonde des atomes **négative** (p 0,067/0,334) : `z` ne décode pas les atomes ; cible V14 française requise |
+| [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — format RSN v0 : 12/12 refus, 8/8 documents, corps 2,5× texte, encodeur 0,036 ms ; sidecar, pas encore la porte |
+| [`rapport-flou-calibration.md`](rapport-flou-calibration.md) | **N6.2c** — degré = confiance de **présence** (τ_haut **0,01**, 0/2 922 > 0,02) ; absence non certifiable ; l'`inconnu` n'est pas la stabilité (ρ 0,19) |
+| [`rapport-v14-francais.md`](rapport-v14-francais.md) | **N6.3a** — cible V14 **française** : 2 265 mots par projection, corr. 0,21, MRR 0,044 vs 0,029, p 0,013 ; ⧖ a appris le temps |
+| [`rapport-v14-francais-30k.md`](rapport-v14-francais-30k.md) | **N6.3c** — lexique élargi : 22 999 mots, couverture 90,4 % (vs 57,4 %), corr. 0,346 (vs 0,209), MRR 2,3× hasard, p 0,010 ; ridge MRR 0,0288 (3×) ; noms dominent |
+| [`rapport-chef-v14.md`](rapport-chef-v14.md) | **N6.3b** — chef `v14` négatif : `z(FR)→v14(EN)` MRR 0,0169 vs 0,0219 lexique et 0,0164 hasard, p 0,317 ; `z` est pauvre |
+| [`rapport-chef-v14-lectures.md`](rapp
+… [13100 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents en cours et l'heure
+
+- **bash** `{"command": "date", "description": "Show current time", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:23:34 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [running] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des artefacts de la vague 1 (sans lecture des rapports en cours)
+
+- **bash** `{"command": "ls -lt work/n1-roles work/n6-6f-preuve/chef-v14 work/a62-flux-quant 2>/dev/null | head -30; echo '---'; git status --short | grep -v '^ M docs\\|^?? journal' | head -30", "description": "Check new experiment artifacts progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrine … [3 caractères tronqués]`
+
+  ```
+work/n1-roles:
+total 16
+-rw-r--r--. 1 stephane stephane 9824 18 déc 11:23 predictions_standard.jsonl
+-rw-r--r--. 1 stephane stephane  133 18 déc 11:23 run.log
+---
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/INDEX.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/generer_consignes_couverture.py
+?? tools/n1_decodage_roles.py
+?? tools/tests/test_consignes_couverture.py
+?? tools/tests/test_n1_decodage_roles.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle des fichiers produits par les relances A6.2 et v14
+
+- **bash** `{"command": "date; ls -lt work/chef-v14 work/a62-flux-quant 2>/dev/null | head -20; echo '---'; ls -lt reports/ | head -12", "description": "Check retry subagent artifacts progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:24:01 EST
+work/chef-v14:
+total 0
+---
+total 45948
+-rw-r--r--. 1 stephane stephane  161000 18 déc 11:21 INDEX.md
+-rw-------. 1 stephane stephane   14961 18 déc 11:21 rapport-n4-11-couverture-regles.md
+-rw-r--r--. 1 stephane stephane   15655 18 déc 11:20 resultats-n4-11-couverture.json
+-rw-r--r--. 1 stephane stephane   18723 18 déc 11:05 rapport-interlingua-synthese.md
+-rw-r--r--. 1 stephane stephane    5096 18 déc 08:51 interlingua-synthese.json
+-rw-------. 1 stephane stephane    3365 18 déc 08:51 rapport-interlingua-porte.md
+-rw-------. 1 stephane stephane    3255 18 déc 08:51 interlingua-porte.json
+-rw-------. 1 stephane stephane   12389 18 déc 08:48 rapport-a6.2-routage-appris.md
+-rw-------. 1 stephane stephane    7918 18 déc 08:48 rapport-interlingua-decodeur-appris.md
+-rw-r--r--. 1 stephane stephane   30676 18 déc 08:46 interlingua-decodeur-appris.json
+-rw-r--r--. 1 stephane stephane   20669 18 déc 08:46 a6.2-routage-appris.json
+[stderr]
+ls: write error: Broken pipe
+  ```
+
+### 👤 Utilisateur
+
+Agent 29c6617f-51ff-48d6-88d5-bd48e15cad17 sent a message: 
+⏵ 1. fait — 31 corrections dans 15 docs vivants autorisés + reports/INDEX régénéré (18 fiches ajoutées, 1123→1141) ; 2. fichiers — docs/implantation/plan-4-fpga-40g.md, docs/methode/{continuite,mission,organisation-du-depot}.md, docs/pilotage/{README,interlingua-6-chantiers,natif-plan,plan-interactions}.md, docs/produit/interactions.md, docs/theorie/{glossaire,interactions-modules,lecture-rapide,modele-natif,parcours,trois-mondes}.md, reports/INDEX.md ; 3. mesure — `python3 tools/revue_documentation.py` code 1 (dernières lignes : 1144 fiches/1621 JSON/162 docs/113 portes/8 chapitres ; ❌ compteurs en-cours 1143/1620 vs disque 1144/1621) ; `python3 tools/taille_documents.py` code 0 (T0 max 3650/4000 ; ✅ tous les documents chargeables dans leur budget) ; `bash tools/porte-tableaux.sh` code 1 (❌ roadmap-n-natif.md:21 — 5 cellules ≠ 4 attendues ; 2439 fichiers examinés) ; 4. contrôle négatif — 0 lien cassé dans mes 15 docs, 0 ancre introduite cassée, budgets OK (organisation 1603/1800, glossaire 1180/1500, mission 763/1200, reports/README 2779/2800 inchangé), `index_reports.py --verifier`=0, aucun tableau cassé par mes edits, aucun fichier ajouté/supprimé, pas de git add/commit ; 5. ce qui pourrait le rendre faux — éditions concurrentes pendant l'audit (N4.11 + rapport/JSON n4-11 créés, roadmap-n-natif:21 cassé, en-cours non recompté) et reports/README non complété pour les fiches 18/12 ; 6. limites — cas ambigus laissés : docs/README.md:45 utilisation.md encore *(daté 27/10)* (exclu ; en-tête du fichier dit 28/11–29/11, pilotage/README corrigé en 29/11), backlog/{A5.4:135 4/4 cartes historique, I13:82 701/124 historique}, backlog/index:156 omet I (exclu), compteurs de lignes obsolètes glossaire/parcours (vision 121 vs 147, format-flux 209 vs 187, resultats 47 vs 54), reports/README sans les fiches 18/12 (budget plein), 2 ancres cassées dans fiches historiques reports/ (rapport-a2.6-branchement.md, rapport-r0.7-decision.md) signalées seules, plan-interactions §9 reste daté 16–17/12 ; 7. prochaine action — corriger roadmap-n-natif.md:21 (fusionner la 5e cellule N4) et en-cours compteurs 1144/1621, docs/README utilisation 29/11, puis relancer revue/tableaux et intégrer/committer ; 8. diff d'état — 18/12 — Audit docs vivants : 15 docs corrigés (I01–I13, JTAG 3/4, N2 34 M, renvois roadmap, compteurs), reports/INDEX régénéré (1141 fiches) ; taille verte ; revue/tableaux rouges sur edits concurrents hors périmètre (compteurs en-cours, tableau roadmap-n-natif N4). ; 9. commit — aucun ; 10. blocage — aucun pour mes corrections ; contrôles revue/tableaux bloqués par modifications concurrentes hors périmètre (roadmap-n-natif.md:21, compteurs en-cours).
+
+### 👤 Utilisateur
+
+Background subagent 29c6617f-51ff-48d6-88d5-bd48e15cad17 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — 31 corrections dans 15 docs vivants autorisés + reports/INDEX régénéré (18 fiches ajoutées, 1123→1141)
+2. fichiers — docs/implantation/plan-4-fpga-40g.md, docs/methode/{continuite,mission,organisation-du-depot}.md, docs/pilotage/{README,interlingua-6-chantiers,natif-plan,plan-interactions}.md, docs/produit/interactions.md, docs/theorie/{glossaire,interactions-modules,lecture-rapide,modele-natif,parcours,trois-mondes}.md, reports/INDEX.md
+3. mesure — `python3 tools/revue_documentation.py` code 1 (1144 fiches/1621 JSON/162 doc/113 portes/8 chapitres ; ❌ compteurs en-cours 1143/1620 vs disque 1144/1621) ; `python3 tools/taille_documents.py` code 0 (T0 max 3650/4000 ; ✅ tous les documents chargeables dans leur budget) ; `bash tools/porte-tableaux.sh` code 1 (❌ docs/pilotage/roadmap-n-natif.md:21 — 5 cellules ≠ 4 attendues ; 2439 fichiers examinés)
+4. contrôle négatif — 0 lien cassé dans mes 15 docs, 0 ancre introduite cassée, budgets respectés (organisation 1603/1800, glossaire 1180/1500, mission 763/1200, reports/README 2779/2800 inchangé), `index_reports.py --verifier`=0, aucun tableau cassé par mes edits, aucun fichier ajouté/supprimé, pas de git add/commit
+5. ce qui pourrait le rendre faux — éditions concurrentes pendant l'audit (N4.11 + rapport/JSON n4-11 créés, roadmap-n-natif.md:21 cassé, en-cours non recompté) et reports/README non complété pour les fiches 18/12
+6. limites — cas ambigus laissés : docs/README.md:45 utilisation.md encore *(daté 27/10)* (exclu ; en-tête dit 28/11–29/11, pilotage/README corrigé en 29/11), backlog/{A5.4:135 4/4 cartes historique, I13:82 701/124 historique}, backlog/index:156 omet I (exclu), compteurs de lignes obsolètes glossaire/parcours (vision 121 vs 147, format-flux 209 vs 187, resultats 47 vs 54), reports/README sans les fiches 18/12 (budget plein), 2 ancres cassées dans fiches historiques reports/ (rapport-a2.6-branchement.md, rapport-r0.7-decision.md) signalées seules, plan-interactions §9 reste daté 16–17/12
+7. prochaine action — corriger roadmap-n-natif.md:21 (fusionner la 5e cellule N4) et en-cours compteurs 1144/1621, docs/README utilisation 29/11, puis relancer revue/tableaux et intégrer/committer
+8. diff d'état — 18/12 — Audit docs vivants : 15 docs corrigés (I01–I13, JTAG 3/4, N2 34 M, renvois roadmap, compteurs), reports/INDEX régénéré (1141 fiches) ; taille verte ; revue/tableaux rouges sur edits concurrents hors périmètre (compteurs en-cours, tableau roadmap-n-natif N4).
+9. commit — aucun
+10. blocage — aucun pour mes corrections ; contrôles revue/tableaux bloqués par modifications concurrentes hors périmètre (roadmap-n-natif.md:21, compteurs en-cours)
+
+### 🤖 Assistant
+
+⏵ Lancement du sous-agent « adaptateur v14 fins-de-mots » (pièce 2 de N6.6f)
+
+- **subagent** `{"description": "N6.6f adaptateur mots v14", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **CONTEXTE STRICT** : ne lis jamais un fichier de plus de 100 lignes d'un coup ; utilise `sed -n 'a,bp'` et `grep -n 'def '` ; n'ouvre aucun gros JSON avec read.  … [2586 caractères tronqués]`
+
+  ```
+started subagent 425aee4a-285a-40d5-b8f4-5cf6bdc334a7
+  ```
+
+### 🤖 Assistant
+
+⏵ Corrections résiduelles d'audit (compteurs de lignes, backlog, ancres)
+
+- **bash** `{"command": "grep -rn \"121\\|209 lignes\\|47 lignes\\|A, B, N, R et l'ordre\" docs/theorie/glossaire.md docs/theorie/parcours.md docs/pilotage/backlog/index.md docs/methode/organisation-du-depot.md 2>/dev/null | head -30; echo '---'; grep -n \"programme-r\\|programme-r--\" reports/rapport-r0.7-deci … [230 caractères tronqués]`
+
+  ```
+docs/theorie/glossaire.md:60:**Si tu ne lis qu'un document, lis [la vision](vision.md)** (121 lignes) : c'est la
+docs/theorie/glossaire.md:73:3. **[le format DRVF](../implantation/format-flux.md)** (209 lignes) — le format `DRVF` : ce qu'est une trace,
+docs/theorie/glossaire.md:76:4. **[la méthode des résultats](../methode/resultats.md)** (47 lignes) — ce qu'un résultat doit porter
+docs/pilotage/backlog/index.md:156:- [La roadmap unique](../roadmap.md) — les programmes A, B, N, R et l'ordre du jour.
+---
+53:  [le lecteur](../docs/pilotage/roadmap.md#programme-r--le-lecteur)
+87:  [le backlog A2.6](../docs/pilotage/backlog/A2.6-ordonnanceur.md) · [le mode d'emploi](../docs/pilotage/backlog/A2.6-ordonnanceur.md#le-branchement-mode-demploi-relevé-le-19-11)
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des compteurs de lignes, du backlog et des ancres historiques
+
+- **bash** `{"command": "wc -l docs/theorie/vision.md docs/implantation/format-flux.md docs/methode/resultats.md; grep -n \"^## \" docs/pilotage/backlog/A2.6-ordonnanceur.md | head -10; python3 - <<'PY'\nimport pathlib\ndef rep(path, pairs):\n    p=pathlib.Path(path); t=p.read_text(); o=t\n    for a,b in pairs: … [1363 caractères tronqués]`
+
+  ```
+147 docs/theorie/vision.md
+  187 docs/implantation/format-flux.md
+   54 docs/methode/resultats.md
+  388 total
+9:## Le besoin
+16:## L'état
+28:## Le contrat
+37:## Portes
+43:## Contrôles négatifs
+49:## Ce qui pourrait le rendre faux
+55:## Étapes
+65:## Voir aussi
+71:## Le branchement, mode d'emploi (relevé le 19/11 ; fait le 24/11)
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'ancre historique A2.6 et vérification des ancres
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef slug(s):\n    s=re.sub(r'`','',s).strip().lower().replace('—','').replace('–','')\n    out=[]\n    for ch in s:\n        if ch.isalnum() or ch in '-_': out.append(ch)\n        elif ch==' ': out.append('-')\n    return ''.join(out)\np=pathlib.Path … [1384 caractères tronqués]`
+
+  ```
+heading: ## Le branchement, mode d'emploi (relevé le 19/11 ; fait le 24/11) slug: le-branchement-mode-demploi-relevé-le-1911--fait-le-2411
+bad anchors docs: 0
+[]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents actifs (N1 rôles, A6.2, v14)
+
+- **bash** `{"command": "date; git status --short | grep -v '^ M docs\\|^ M reports/INDEX\\|^?? journal' | head -40; echo '---'; ls -lt reports/ | head -12", "description": "Check new files and latest reports from active agents", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:24:37 EST
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/rapport-a2.6-branchement.md
+ M reports/rapport-r0.7-decision.md
+?? reports/n1-decodage-roles.json
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/a62_flux_quant.py
+?? tools/generer_consignes_couverture.py
+?? tools/n1_decodage_roles.py
+?? tools/tests/test_consignes_couverture.py
+?? tools/tests/test_n1_decodage_roles.py
+---
+total 45960
+-rw-------. 1 stephane stephane    7511 18 déc 11:24 rapport-a2.6-branchement.md
+-rw-r--r--. 1 stephane stephane    9884 18 déc 11:24 n1-decodage-roles.json
+-rw-r--r--. 1 stephane stephane    3014 18 déc 11:24 rapport-r0.7-decision.md
+-rw-r--r--. 1 stephane stephane  161000 18 déc 11:21 INDEX.md
+-rw-------. 1 stephane stephane   14961 18 déc 11:21 rapport-n4-11-couverture-regles.md
+-rw-r--r--. 1 stephane stephane   15655 18 déc 11:20 resultats-n4-11-couverture.json
+-rw-r--r--. 1 stephane stephane   18723 18 déc 11:05 rapport-interlingua-synthese.md
+-rw-r--r--. 1 stephane stephane
+… [327 caractères tronqués]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture anticipée du JSON N1 rôles pour préparer l'intégration
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/n1-decodage-roles.json'))\nprint(d.keys())\nfor k in ['verdict','resultats','synthese','controles','modes']:\n    if k in d: print(k, json.dumps(d[k],ensure_ascii=False)[:1800])\nPY", "description": "Inspect N1 role decoding JSON  … [71 caractères tronqués]`
+
+  ```
+dict_keys(['schema', 'version', 'ligne', 'modele', 'modele_sha256', 'data', 'roles_vocabulaire', 'roles_n', 'max_octets', 'controles_negatifs', 'resultats'])
+resultats {"standard": {"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "tp": 70, "fp": 83, "fn": 102, "duree_s": 39.3, "echecs": [{"id": "reel-00", "texte": "Le chat de la voisine qui dort sur le toit se réveille.", "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille", "obtenu": "RSN1|possession=de la voisine>chat;qualite=qui dort sur le toit se réveille>la", "parse": true}, {"id": "reel-01", "texte": "J'ai vu l'homme avec le télescope.", "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu", "obtenu": "RSN1|agent=j'ai>vu;moyen=avec le télescope>vu;patient=l'homme>vu;predicat=avec le télescope>vu", "parse": true}, {"id": "reel-03", "texte": "Il a couru pour attraper le bus.", "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru", "obtenu": "RSN1|agent=il>couru;but=pour attraper le bus>cou
+… [768 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du §9 de plan-interactions signalé par l'audit
+
+- **bash** `{"command": "grep -n \"^## \\|2026-12-16\\|2026-12-17\\|I13\" docs/pilotage/plan-interactions.md | tail -30", "description": "Inspect plan-interactions late sections", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+5:> **coexistence** avec la session `5bfd42e1`. **État au 2026-12-18 : planification détaillée v3 (I09 et I12 clos le 17/12 ; I13 Interlingua mesuré les 17–18/12 — voir [`programme-i.md`](programme-i.md) et [`interlingua-6-chantiers.md`](interlingua-6-chantiers.md)).**
+10:## 1. Principes d'exécution
+26:## 2. Arborescence cible (proposée, non créée en v0)
+48:## 3. Vagues et ordre
+63:## 4. Ce que chaque vague livre, fichier par fichier
+142:## 5. Portes à créer (et ce qu'elles vérifient)
+160:## 6. Parallélisation et coexistence avec l'autre session
+173:## 7. Questions humaines (non bloquantes)
+185:## 8. Definition of done
+193:## 9. Exécution au 16/12/2026
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des nouveaux fichiers de la vague 1
+
+- **bash** `{"command": "date; git status --short | grep '^??' | head -40", "description": "List untracked artifacts from active subagents", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:24:51 EST
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/a6.2-flux-quant.json
+?? reports/n1-decodage-roles.json
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/a62_flux_quant.py
+?? tools/generer_consignes_couverture.py
+?? tools/n1_decodage_roles.py
+?? tools/tests/test_consignes_couverture.py
+?? tools/tests/test_n1_decodage_roles.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Point d'étape sur les trois sous-agents restants
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [running] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des résultats N1 rôles (JSON déjà écrit)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/n1-decodage-roles.json'))\nfor k,v in d['resultats'].items():\n    if isinstance(v,dict): print(k, {x:v.get(x) for x in ('n','exact','exact_taux','parse','f1_faits','duree_s') if x in v})\nprint('roles_n', d.get('roles_n'), 'roles … [212 caractères tronqués]`
+
+  ```
+standard {'n': 61, 'exact': 9, 'exact_taux': 0.1475, 'parse': 61, 'f1_faits': 0.4308, 'duree_s': 39.3}
+roles {'n': 61, 'exact': 8, 'exact_taux': 0.1311, 'parse': 61, 'f1_faits': 0.373, 'duree_s': 34.2}
+roles_octets {'n': 61, 'exact': 8, 'exact_taux': 0.1311, 'parse': 61, 'f1_faits': 0.373, 'duree_s': 34.3}
+roles_n 25 roles_vocabulaire ['agent', 'attribut', 'but', 'cause', 'complement', 'complément', 'concession', 'consequence', 'contenu', 'destinataire', 'groupe nominal', 'groupe_nominal', 'hypothese', 'instrument', 'lieu', 'maniere', 'moyen', 'patient', 'possession', 'predicat', 'qualite', 'qualité', 'source', 'temps', 'theme']
+controles {'roles_inconnus_refuses': True, 'malformees_refusees': True, 'valides_acceptees': True, 'prefixe_force': True, 'role_hors_vocab_refuse_au_masque': True, 'json_nan_refuse': True, 'json_infinity_refuse': True, 'json_strict_ok': True, 'exemples_inconnus': ['RSN1|sujet=le chat>dort', 'RSN1|objet=le chat>dort', 'RSN1|role_inconnu=le chat>dort', 'RSN1|agentx=le chat>dort'], 'masque_role_vide_taille': 13, 'tout_ok': True}
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection rapide du JSON A6.2 quant (en cours de rédaction)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/a6.2-flux-quant.json')\nif p.exists():\n d=json.load(open(p))\n print(d.keys())\n for k in ['verdict','porte','resultats','regimes','dispositif']:\n  if k in d: print(k, json.dumps(d[k],ensure_ascii=False)[:1500])\nelse: pri … [142 caractères tronqués]`
+
+  ```
+dict_keys(['schema', 'version', 'date', 'ligne', 'titre', 'dispositif', 'resultats', 'verdict', 'controles', 'limites', 'prochaine_action', 'duree_mesure_s', 'fichiers'])
+verdict {"reference_qualite": "controle_f32_appris_top1", "perplexite_reference_f32": 32.2952, "seuil_qualite_ecart_relatif_ppl": 0.01, "seuil_reduction_div10": 10.0, "reference_cout_top2_f32_par_jeton": 9317376, "reference_cout_dense_f32_par_jeton": 37269504, "meilleur_regime_qualite_egale": "int8_par_tenseur_appris_top1", "meilleur_schema": "int8_par_tenseur", "meilleur_k": 1, "meilleur_ppl_test": 32.0441, "meilleur_flux_par_jeton": 1164792, "meilleur_reduction_vs_top2_f32": 7.9992, "meilleur_reduction_vs_dense_f32": 31.9967, "porte_div10_atteinte_vs_top2_f32": false, "porte_div10_atteinte_vs_dense_f32": true, "bits_max_pour_div10_vs_top2_a_k1": 6.4, "note": "÷10 vs routeur existant top-2 f32 : NON ATTEINT ; ÷10 vs dense f32 : ATTEINT. À k=1, diviser le flux top-2 f32 par 10 exige <= 6.4 bits/paramètre (hors échelles) ; int8 donne ~÷8, f16 ~÷4."}
+resultats {"controle_f32_appris_top1": {"description": "référence : f32, politique apprise top-1", "schema_quantification": "f32", "schema_flux": "f32", "mode_politique
+… [2854 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la finalisation des rapports N1 rôles et A6.2
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n1-decodage-roles.md reports/rapport-a6.2-flux-quant.md reports/rapport-chef-v14-checkpoint.md reports/rapport-adaptateur-v14-mots.md 2>/dev/null", "description": "Check creation of active subagent reports", "workdir": "/home/stephane/Da … [32 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:25:19 EST
+-rw-------. 1 stephane stephane 4373 2026-12-18 11:25 reports/rapport-n1-decodage-roles.md
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+Agent 28a700c4-7d6d-447d-8127-67fa45404823 sent a message: 
+Tâche terminée — verdict NÉGATIF NOMMÉ : restreindre le décodage N1 neural aux rôles connus n'améliore pas l'exact/F1 sur les 61 phrases réelles.
+
+Fichiers créés (aucun fichier existant modifié, aucun commit/git add) :
+- tools/n1_decodage_roles.py
+- tools/tests/test_n1_decodage_roles.py
+- reports/rapport-n1-decodage-roles.md
+- reports/n1-decodage-roles.json (JSON strict, sans NaN/Infinity)
+- work/n1-roles/{predictions_standard,predictions_roles,predictions_roles_octets}.jsonl + run.log
+
+Mesure : CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_roles.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --modes standard,roles,roles_octets --limite 61 --max-octets 320 --device cuda --json reports/n1-decodage-roles.json --sorties-dir work/n1-roles
+Checkpoint : work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt, sha256 6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252.
+Vocabulaire : 25 rôles connus (union corpus entraînement brut 24 + normalisé 22 + ROLES_CONNUES de modele_natif_3niveaux.py).
+
+Résultats (61 réelles) :
+- greedy standard : 9/61 exact (14,75 %), parse 61/61, F1 0,4308, 39,3 s — reproduit exactement le rapport de décodage.
+- greedy rôles connus : 8/61 exact (13,11 %), parse 61/61, F1 0,3730, 34,2 s.
+- rôles connus + octets de l'entrée : 8/61 exact (13,11 %), parse 61/61, F1 0,3730, 34,3 s ; 0/61 sortie différente de la variante rôles.
+Le masque de rôles modifie 39/61 sorties mais perd 1 exact et baisse le F1.
+
+Contrôles négatifs : rôles hors vocabulaire (sujet, objet, role_inconnu, agentx) refusés par l'automate/masque ; 12 chaînes malformées refusées ; préfixe RSN1| forcé ; JSON strict refuse NaN/Infinity/-Infinity et la sortie n'en contient aucun. Test unitaire rapide : CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/tests/test_n1_decodage_roles.py → OK.
+
+Limites : un seul checkpoint, jeu réel brut work/n1-neural/test_reel_64.jsonl (le baseline publié porte sur ce fichier ; work/n1-naturel-10x/test_reel_64_norm.jsonl a des rôles normalisés et n'a pas été rejoué), pas de beam/reranking/réentraînement, contrainte forme/cible limitée à l'alphabet d'octets (pas de sous-chaînes exactes). Ce qui pourrait rendre faux : vocabulaire large 25 rôles et greedy standard déjà parse 61/61 ; un vocabulaire strictement normalisé 22 ou un autre checkpoint pourrait différer.
+
+Ligne d'état proposée pour en-cours (non écrite car seuls les fichiers autorisés pouvaient être créés) : « N1 décodage par rôles : négatif nommé — masque de rôles connus 8/61 exact F1 0,3730 vs greedy standard 9/61 F1 0,4308 (61 réelles, q28_nat_grand_continue_mix_16000.pt, sans réentraînement) ; contrainte d'octets entrée sans effet ; ne pas imposer le masque. »
+Blocage : aucun. Commit : aucun.
+
+### 🤖 Assistant
+
+⏵ Lancement du sous-agent robustesse N4.12 (contrôle 34 M et 1 200 pas)
+
+- **subagent** `{"description": "N4.12 robustesse N4.11", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **CONTEXTE STRICT** : ne lis chaque fichier que par extraits ≤ 80 lignes (sed/grep) ; n'ouvre pas les .jsonl en entier ; pas de récit de tâtonnement.\n\nOBJECTIF : r … [2337 caractères tronqués]`
+
+  ```
+started subagent c0ba5e11-7a78-494e-8a6d-53c85a3414f0
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 28a700c4-7d6d-447d-8127-67fa45404823 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — négatif nommé : greedy standard 9/61 exact, F1 0,4308 ; rôles connus 8/61, F1 0,3730 ; rôles+octets entrée 8/61, F1 0,3730 ; masque modifie 39/61 sorties sans gagner.
+⏵ 2. fichiers — `tools/n1_decodage_roles.py`, `tools/tests/test_n1_decodage_roles.py`, `reports/rapport-n1-decodage-roles.md`, `reports/n1-decodage-roles.json`, `work/n1-roles/`.
+⏵ 3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_roles.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --modes standard,roles,roles_octets --limite 61 --json reports/n1-decodage-roles.json --sorties-dir work/n1-roles` → standard 9/61, F1 0,4308 (39,3 s) ; roles 8/61, F1 0,3730 (34,2 s) ; roles_octets 8/61, F1 0,3730 (34,3 s) ; sha256 modèle `6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252`.
+⏵ 4. contrôle négatif — rôles `sujet`, `objet`, `role_inconnu`, `agentx` refusés ; 12 chaînes malformées refusées ; JSON strict refuse `NaN`/`Infinity`/`-Infinity` ; test `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/tests/test_n1_decodage_roles.py` OK.
+⏵ 5. ce qui pourrait le rendre faux — vocabulaire large de 25 rôles (variantes accentuées et normalisées) ; le greedy standard parse déjà 61/61, donc le masque ne répare rien et dévie le choix ; vocabulaire normalisé 22 ou autre checkpoint non testé.
+⏵ 6. limites — un seul checkpoint, 61 phrases réelles brutes (`work/n1-naturel-10x/test_reel_64_norm.jsonl` non rejoué), pas de beam/reranking/réentraînement, contrainte forme/cible limitée à l'alphabet d'octets, pas de sous-chaînes exactes.
+⏵ 7. prochaine action — ne pas imposer le masque de rôles par défaut ; tester reclassement par score/perte structurée ou contrainte de sous-chaînes exactes sur checkpoint normalisé.
+⏵ 8. diff d'état — ligne pour en-cours (≤ 60 mots) : « N1 décodage par rôles : négatif nommé — masque de rôles connus 8/61 exact F1 0,3730 vs greedy standard 9/61 F1 0,4308 (61 réelles, q28_nat_grand_continue_mix_16000.pt, sans réentraînement) ; contrainte d'octets entrée sans effet ; ne pas imposer le masque. »
+⏵ 9. commit — aucun.
+⏵ 10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Intégration du verdict N1 rôles (négatif) dans la page natif
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap-n-natif.md'); t=p.read_text(); o=t\nold=\"adaptateur + repli 8/8, décodage négatif 8/61 vs 9/61. **N1 neural** :\"\nnew=\"adaptateur + repli 8/8, décodage négatif 8/61 vs 9/61 ; **décodage par rôles** négatif : 8/61 … [428 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des rapports A6.2 et v14 en cours
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-quant.md reports/rapport-chef-v14-checkpoint.md reports/rapport-adaptateur-v14-mots.md reports/rapport-n4-12-robustesse.md 2>/dev/null; echo '---'; ls -lt work/chef-v14 work/adaptateur-v14 work/n4-robustesse 2>/dev/null | head  … [122 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:25:45 EST
+---
+work/chef-v14:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Allègement de reports/README.md pour accueillir les fiches du 18/12
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('| [`rapport-tagger-h50.md`]'):\n        lines[i]='| [`rapport-tagger-h50.md`](rapport-tagger-h50.md) | **W2** — tagger : 402 **0,96 … [711 caractères tronqués]`
+
+  ```
+2736 reports/README.md
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des sous-agents restants
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+  ```
+
+- **bash** `{"command": "date; ls -lt reports/ | head -12; echo '---'; git status --short | grep '^??' | head -30", "description": "Check latest reports and untracked files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:26:00 EST
+total 46000
+-rw-r--r--. 1 stephane stephane   22844 18 déc 11:25 README.md
+-rw-------. 1 stephane stephane    4373 18 déc 11:25 rapport-n1-decodage-roles.md
+-rw-r--r--. 1 stephane stephane   29493 18 déc 11:24 a6.2-flux-quant.json
+-rw-------. 1 stephane stephane    7511 18 déc 11:24 rapport-a2.6-branchement.md
+-rw-r--r--. 1 stephane stephane    9884 18 déc 11:24 n1-decodage-roles.json
+-rw-r--r--. 1 stephane stephane    3014 18 déc 11:24 rapport-r0.7-decision.md
+-rw-r--r--. 1 stephane stephane  161000 18 déc 11:21 INDEX.md
+-rw-------. 1 stephane stephane   14961 18 déc 11:21 rapport-n4-11-couverture-regles.md
+-rw-r--r--. 1 stephane stephane   15655 18 déc 11:20 resultats-n4-11-couverture.json
+-rw-r--r--. 1 stephane stephane   18723 18 déc 11:05 rapport-interlingua-synthese.md
+-rw-r--r--. 1 stephane stephane    5096 18 déc 08:51 interlingua-synthese.json
+---
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/a6.2-flux-quant.json
+?? reports/n1-decodage-roles.json
+?? r
+… [383 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents restants et préparation des mises à jour d'état
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-quant.md reports/rapport-chef-v14-checkpoint.md reports/rapport-adaptateur-v14-mots.md reports/rapport-n4-12-robustesse.md 2>/dev/null; echo '---'; ls -lt work/n4-robustesse work/chef-v14 work/adaptateur-v14 2>/dev/null | head  … [117 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:26:11 EST
+---
+work/chef-v14:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation du test N1 rôles pendant l'attente des autres sous-agents
+
+- **bash** `{"command": "head -30 tools/tests/test_n1_decodage_roles.py; echo '---'; timeout 60 env CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/tests/test_n1_decodage_roles.py 2>&1 | tail -8; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Inspect and run N1 role decoding tests", "workdir": "/home/stepha … [37 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""test_n1_decodage_roles.py — masque de rôles connus, automate et JSON strict (sans torch)."""
+import pathlib
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+
+from tools.n1_decodage_roles import (  # noqa: E402
+    ROLES_N1_CONNUS,
+    AutomateRoles,
+    charger_json_strict,
+    controles_negatifs,
+    dumps_strict,
+    octets_entree,
+)
+
+
+def main():
+    auto = AutomateRoles()
+    assert "agent" in ROLES_N1_CONNUS and "groupe nominal" in ROLES_N1_CONNUS
+    assert len(ROLES_N1_CONNUS) == 25
+
+    # Chaînes valides acceptées, chaînes malformées ou rôles inconnus refusés.
+    bons = [
+        b"RSN1|agent=le chat>dort;predicat=dort>chat\n",
+        "RSN1|qualité=qui dort sur le toit>réveille\n".encode("utf-8"),
+        b"RSN1|groupe nominal=le chat>dort\n",
+        b"RSN1|agent=le chat>dort;but=manger>chat\n",
+    ]
+---
+décodage par rôles : 4 valides, 4 rôles inconnus + 12 malformées refusés, masque/octets/JSON strict OK
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des compteurs courants pendant la fin des sous-agents
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -5; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-quant.md reports/rapport-chef-v14-checkpoint.md reports/rapport-adaptateur-v14-mots.md reports/rapport-n4-12-robustesse.md 2>/dev/null", "description": "Check current report  … [86 caractères tronqués]`
+
+  ```
+revue de documentation · 1145 fiche(s) · 1623 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1143 fichiers, le disque en a 1145
+     · compteurs : en-cours.md dit 1620 JSON, le disque en a 1623
+ven 18 déc 2026 11:26:36 EST
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents restants
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la section 18/12 à reports/README.md
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text(); o=t\nmarker=\"## Les autres fiches — par famille\"\nsec=\"\"\"## Les fiches du 18/12\n\n- **18/12** — N4.11 [`rapport-n4-11-couverture-regles.md`](rapport-n4-11-couverture-regles.md) (**73/80 exact,  … [668 caractères tronqués]`
+
+  ```
+2780 reports/README.md
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'avancement des quatre sous-agents restants
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-quant.md 2>/dev/null; ls -lt work/n4-robustesse work/chef-v14 work/adaptateur-v14 2>/dev/null | head -30", "description": "Check active subagent work progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:26:51 EST
+work/chef-v14:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des processus de sous-agents en cours
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,pmem,cmd | grep -E 'python|pytest|unittest' | grep -vE 'grep|firewalld|eqdaemon|chrome' | head -20", "description": "Check running python processes from subagents", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2478  8-12:16:05  0.1  0.0 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf start
+ 208625  8-00:20:18  0.5  0.0 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+1146046  4-02:15:57  0.0  0.3 /usr/bin/python3.14 /usr/bin/ebook-viewer --detach /home/stephane/Downloads/agent_engineering_using_claude.epub
+1146070  4-02:15:54  0.0  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.utils.safe_atexit import main; main()
+1146131  4-02:15:53  0.0  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.srv.render_book import viewer_main; viewer_main()
+1151057  4-02:08:30  0.0  0.4 /usr/bin/python3.14 /usr/bin/ebook-viewer --detach /home/stephane/Downloads/emergence-agentic-ai.epub
+1151086  4-02:08:27  0.0  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.utils.safe_atexit import main; main()
+1151162  4-02:08:26  0.0  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.srv.render_book import viewer_main; viewer_main()
+1151343  4-02:08:17  0.0  0.2 /usr/bin/python3.14 /usr/bin/eboo
+… [1286 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des rapports A6.2 et v14 en fin de rédaction
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-quant.md reports/rapport-chef-v14-checkpoint.md reports/rapport-adaptateur-v14-mots.md reports/rapport-n4-12-robustesse.md 2>/dev/null; echo '---'; ls -lt work/n4-robustesse work/chef-v14 work/adaptateur-v14 2>/dev/null | head  … [116 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:27:14 EST
+---
+work/chef-v14:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de l'intégration A6.2 (lecture de la ligne actuelle de la page moteur)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\nfor i,l in enumerate(pathlib.Path('docs/pilotage/roadmap-a-moteur.md').read_text().splitlines(),1):\n    if l.startswith('| **A6**'):\n        print(i, len(l)); print(l[-800:])\nPY", "description": "Inspect A6 row tail for update", "workdir": "/home/ste … [40 caractères tronqués]`
+
+  ```
+22 1456
+** : top-1 0,993, top-2 0,996, k=1 4 658 688 o/jeton = **÷2 vs top-2 et ÷8 vs dense**, PPL 32,30 vs 35,99 (oracle top-1 32,39 ; dense 51,09), contrôles permuté 0,1815 / random 0,117 / surface seule 0,381 ; **porte « qualité égale, coût ÷10 » non atteinte** (÷2), **30B non relancé** (fiches [`flux`](../../reports/rapport-flux-a6.2.md) · [`chrono`](../../reports/rapport-chrono-couches.md) · [`experts`](../../reports/rapport-compteur-experts.md) · [`coupe`](../../reports/rapport-frontiere-coupe.md) · [`trace`](../../reports/rapport-trace-v3.md) · [`lot`](../../reports/rapport-placement-lot.md) · [`HC`](../../reports/rapport-a6.2-hc.md) · [`routage`](../../reports/rapport-a6.2-routage-appris.md)) ; A6.1/A6.3 ont rendu leurs négatifs ; l'élagage topologique démarre sur un modèle non quantifié |
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du résultat de quantification A6.2 dans la page moteur
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap-a-moteur.md'); t=p.read_text(); o=t\nold=\"· [`routage`](../../reports/rapport-a6.2-routage-appris.md)) ; A6.1/A6.3 ont rendu leurs négatifs ; l'élagage topologique démarre sur un modèle non quantifié |\"\nnew=\"· [ … [979 caractères tronqués]`
+
+  ```
+['**A6**', 'apprendre des flux : capteur hebbien, routage MoE, [élagage](../theorie/glossaire/entrees/elagage.md)', '✅ / ⏳', '**A6.2** : flux **16,6 Mo = 3,12 %** du fichier, **5 400 o/bloc/jeton** ; experts **1,097 Go/jeton** en RAM (11,4× le fichier), le disque ne voit que le chargem']
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents restants
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [running] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la fiche backlog A6.2 avec la quantification
+
+- **bash** `{"command": "sed -n '1,45p' docs/pilotage/backlog/A6.2-moe-local.md", "description": "Read A6.2 backlog fiche current sections", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# A6.2 — Routage MoE appris (MoE local)
+
+> **Statut** : partiel · **Priorité** : P0 · **Programme** : A · **Dépend de** : — (A6 est le programme, pas une arête) · **Bloqué par** : aucun
+> **Ligne de roadmap** : A6.2 · **Fiches de résultat** : [`rapport-a6.2-residence`](../../../reports/rapport-a6.2-residence.md), [`rapport-flux-a6.2`](../../../reports/rapport-flux-a6.2.md), [`rapport-a6.2-hc`](../../../reports/rapport-a6.2-hc.md) (mesurés)
+> **Résumé** : Faire choisir les experts par les logs, avec une qualité égale et un coût de routage divisé.
+> **Glossaire** : [MoE](../../theorie/glossaire/entrees/moe.md) · [expert](../../theorie/glossaire/entrees/expert.md) · [routeur](../../theorie/glossaire/entrees/routeur.md) · [k-WTA](../../theorie/glossaire/entrees/k-wta.md).
+
+## Le besoin
+
+Le **MoE 18,56 Go tient** (17,3 Go lus) ; le routage appris reste à mesurer **avec le flux**, pas avec le chargement.
+
+## L'état
+
+**A6.2 mesuré** (25/11) : les 17,3 Go lus sont le **chargement** (257 Mio par couche + 1 480 Mio de base), pas les experts ([fiche](../../../reports/rapport-a6.2-residence.md)). A6.1 et A6.3 ont rendu leurs négatifs ; le **flux** est mesuré (16,6 Mo/128 jetons, 5 400 o/bloc/j
+… [1854 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la fiche A6.2 (quantification int8 et porte ÷10)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/backlog/A6.2-moe-local.md'); t=p.read_text(); o=t\nt=t.replace(\"> **Ligne de roadmap** : A6.2 · **Fiches de résultat** : [`rapport-a6.2-residence`](../../../reports/rapport-a6.2-residence.md), [`rapport-flux-a6.2`](../../. … [1853 caractères tronqués]`
+
+  ```
+A6.2 fiche ok
+  ```
+
+### 👤 Utilisateur
+
+Agent e17851a3-aa3e-4b2d-ba57-a61aa8c506ac sent a message: 
+A6.2 flux quantifié terminé (outil créé, mesuré, testé, rapport + JSON écrits, aucun commit, aucun fichier existant modifié).
+
+Verdict : la porte « qualité égale, coût ÷10 » n'est PAS atteinte contre le routeur existant top-2 f32 ; elle l'est contre le dense f32.
+- Référence f32 reproduite exactement : appris_etat_top1 PPL test 32,2952, flux 4 658 688 o/jeton ; oracle_top2 PPL 35,987, flux 9 317 376 ; dense 37 269 504 ; fidélité top-1 0,9930 ; fuite 0.
+- Meilleur régime : int8 symétrique par tenseur à k=1 → PPL test 32,0441 (ΔNLL vs réf f32 apprise top-1 = −0,00781, IC95 [−0,01947 ; +0,00283]), flux 1 164 792 o/jeton = ÷7,9992 vs top-2, ÷31,9967 vs dense.
+- f16 k=1 : PPL 32,2533 (ΔNLL −0,00130 [−0,00535 ; +0,00209]), flux 2 329 344 o/jeton = ÷4 vs top-2, ÷16 vs dense.
+- int8 par expert k=1 : PPL 32,3426 (+0,15 %), flux identique 1 164 792 ; k=2 f16/int8 : PPL 35,42/35,66, ÷2/÷4 vs top-2.
+- Raison du négatif : à k=1, ÷10 vs top-2 exige ≤ 6,4 bits/paramètre hors échelles ; int8 = 8 bits → max théorique ÷8 (réel ÷7,9992 avec 120 o/jeton d'échelles), f16 = ÷4.
+- Contrôles négatifs : int2 k=1 PPL 57,8537 (÷31,99 vs top-2 mais qualité effondrée) ; poids d'experts aléatoires PPL 62,6681 ; déterminisme écart 0 ; original bit-à-bit intact ; refus nommés SCHEME_INCONNU, VALEUR_NON_FINIE, DIVISIBILITE_EXPERT, REFUS_NAN, REFUS_DIMENSION ; JSON strict sans NaN/Inf.
+- Limites : petit modèle 11,8 M, un corpus, 1 024 jetons de test, une graine, PTQ sans calibration/réentraînement, pas de run 30B.
+- Commandes : `~/gpu-env/bin/python tools/a62_flux_quant.py --mesure --json reports/a6.2-flux-quant.json` (15,281 s) ; `~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_quant -v` (11/11 OK, 7,0 s).
+- Fichiers : tools/a62_flux_quant.py, tools/tests/test_a62_flux_quant.py, reports/rapport-a6.2-flux-quant.md, reports/a6.2-flux-quant.json, work/a62-flux-quant/mesure.log.
+
+### 🤖 Assistant
+
+⏵ Vérification de l'avancement v14 et N4.12
+
+- **bash** `{"command": "date; ls -lt work/chef-v14 work/adaptateur-v14 work/n4-robustesse 2>/dev/null | head -30; echo '---'; git status --short | grep '^??' | head -40", "description": "Check subagent outputs and untracked files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:28:02 EST
+work/chef-v14:
+total 84
+-rw-r--r--. 1 stephane stephane 84745 18 déc 11:27 predictions-entrainement.npz
+---
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/a6.2-flux-quant.json
+?? reports/chef-v14-mlp-torch.meta.json
+?? reports/chef-v14-mlp-torch.npz
+?? reports/n1-decodage-roles.json
+?? reports/rapport-a6.2-flux-quant.md
+?? reports/rapport-n1-decodage-roles.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/a62_flux_quant.py
+?? tools/chef_v14_serialiser.py
+?? tools/generer_consignes_couverture.py
+?? tools/n1_decodage_roles.py
+?? tools/tests/test_a62_flux_quant.py
+?? tools/tests/test_consignes_couverture.py
+?? tools/tests/test_n1_decodage_roles.py
+  ```
+
+### 👤 Utilisateur
+
+Background subagent e17851a3-aa3e-4b2d-ba57-a61aa8c506ac finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — porte « qualité égale, coût ÷10 » NON atteinte vs routeur top-2 f32 ; ATTEINTE vs dense f32 ; int8/tenseur k=1 PPL 32,0441 (réf. 32,2952), flux 1 164 792 o/jeton = ÷7,9992 vs top-2 (9 317 376) et ÷31,9967 vs dense (37 269 504) ; f16 k=1 PPL 32,2533, flux 2 329 344 = ÷4 vs top-2, ÷16 vs dense.
+2. fichiers — tools/a62_flux_quant.py, tools/tests/test_a62_flux_quant.py, reports/rapport-a6.2-flux-quant.md, reports/a6.2-flux-quant.json, work/a62-flux-quant/mesure.log.
+3. mesure — `~/gpu-env/bin/python tools/a62_flux_quant.py --mesure --json reports/a6.2-flux-quant.json` → 15,281 s ; référence f32 exacte (PPL 32,2952, oracle top-2 35,987, flux 4 658 688/9 317 376/37 269 504, fidélité 0,9930) ; tests `~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_quant -v` → 11/11 OK en 7,0 s.
+4. contrôle négatif — int2 k=1 PPL 57,8537 (÷31,99 vs top-2 mais qualité effondrée), poids aléatoires dégradés PPL 62,6681, déterminisme écart 0, modèle original intact bit-à-bit, refus nommés SCHEME_INCONNU/VALEUR_NON_FINIE/DIVISIBILITE_EXPERT/REFUS_NAN/REFUS_DIMENSION, JSON strict rejette NaN/Inf.
+5. ce qui pourrait le rendre faux — un seul corpus, une seule graine, 1 024 jetons de test ; politique entraînée sur f32 évaluée en boucle fermée sur modèle quantifié ; quantification post-entraînement sans calibration ni réentraînement ; flux = compte d'octets sans mesure matérielle ; format ≤6,4 bits/paramètre ou routage k<1 par bloc changerait le verdict coût.
+6. limites — non testé : modèle 11,8 M seulement, un corpus, 1 024 jetons de test, pas de run 30B, pas de latence/bande passante réelle, int2 contrôle seulement, une graine, échelles comptées 4 o/échelle.
+7. prochaine action — mesurer int6/int4 groupés avec calibration ou réentraînement, ou réduire k par bloc/partager le payload, pour viser ÷10 vs top-2 f32 ; sinon acter que la quantification f16/int8 seule ne l'atteint pas.
+8. diff d'état — A6.2 flux quantifié : f16 k=1 PPL 32,2533 ÷4 vs top-2 ; int8 k=1 PPL 32,0441 flux 1 164 792 o/jeton ÷8 vs top-2, ÷32 vs dense ; porte ÷10 non atteinte vs top-2, atteinte vs dense ; contrôles et tests verts.
+9. commit — aucun
+10. blocage — aucun
+
+### 🤖 Assistant
+
+⏵ Validation du test A6.2 quantification
+
+- **bash** `{"command": "timeout 120 ~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_quant 2>&1 | tail -8; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Run A6.2 flux quantization test suite", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 8.755s
+
+OK
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement du sous-agent « calibration v14 » (pièce 3 de N6.6f)
+
+- **subagent** `{"description": "N6.6f calibration v14", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **CONTEXTE STRICT** : ne lis chaque fichier que par extraits ≤ 80 lignes ; jamais de gros JSON/npz avec read (inspecte par `python3 -c`). Écris l'outil tôt.\n\nOBJECT … [2703 caractères tronqués]`
+
+  ```
+started subagent 3c7676a7-7e44-4f6e-a8e1-d1b667700b6d
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict A6.2 quantification pour cohérence documentaire
+
+- **bash** `{"command": "sed -n '1,28p' reports/rapport-a6.2-flux-quant.md 2>/dev/null", "description": "Read A6.2 flux quantization verdict header", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# A6.2 — flux d'experts quantifié (f16/int8/int2) : ÷8 vs top-2 (non ÷10), ÷32 vs dense (÷10 atteint)
+- **Chiffre** : int8 symétrique par tenseur à k=1, PPL test **32,0441** (référence f32 apprise top-1 **32,2952**, ΔNLL −0,00781 [IC95 −0,01947 ; +0,00283]), flux **1 164 792 o/jeton** = **÷7,9992** vs top-2 f32 (**9 317 376**) et **÷31,9967** vs dense f32 (**37 269 504**). **La porte « qualité égale, coût ÷10 » vs le routeur existant top-2 n'est PAS atteinte** ; elle l'est vs dense.
+- **Chiffre (f16)** : k=1, PPL test **32,2533** (ΔNLL −0,00130 [−0,00535 ; +0,00209]), flux **2 329 344 o/jeton** = **÷4** vs top-2, **÷16** vs dense.
+- **Mesure** : `~/gpu-env/bin/python tools/a62_flux_quant.py --mesure --json reports/a6.2-flux-quant.json` → 15,281 s, JSON strict sans NaN/Inf ; 11 tests verts : `~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_quant -v` (7,019 s).
+- **Dispositif** : `work/n2h/base-propre.drvm` (11,8 M paramètres, 6 blocs, 8 experts, top-2), corpus `data/corpus_en_val.txt`, tranches disjointes 0/2048, 10000/512, 20000/1024, seq 128, politique `etat` apprise top-1, PPL test en boucle fermée sur copie du modèle (30 tenseurs d'experts quantifiés ; routeur et `dow
+… [2597 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des artefacts v14 et N4.12
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-chef-v14-checkpoint.md reports/rapport-adaptateur-v14-mots.md reports/rapport-n4-12-robustesse.md reports/rapport-calibration-v14.md 2>/dev/null; echo '---'; git status --short | grep '^??' | head -40", "description": "Check v14 and N4.1 … [82 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:28:51 EST
+-rw-r--r--. 1 stephane stephane 4632 2026-12-18 11:28 reports/rapport-chef-v14-checkpoint.md
+---
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/a6.2-flux-quant.json
+?? reports/chef-v14-checkpoint.json
+?? reports/chef-v14-mlp-torch.meta.json
+?? reports/chef-v14-mlp-torch.npz
+?? reports/n1-decodage-roles.json
+?? reports/rapport-a6.2-flux-quant.md
+?? reports/rapport-chef-v14-checkpoint.md
+?? reports/rapport-n1-decodage-roles.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/a62_flux_quant.py
+?? tools/chef_v14_serialiser.py
+?? tools/generer_consignes_couverture.py
+?? tools/n1_decodage_roles.py
+?? tools/tests/test_a62_flux_quant.py
+?? tools/tests/test_consignes_couverture.py
+?? tools/tests/test_n1_decodage_roles.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict v14 checkpoint (rapport prêt)
+
+- **bash** `{"command": "sed -n '1,35p' reports/rapport-chef-v14-checkpoint.md; echo '---'; python3 - <<'PY'\nimport json\nd=json.load(open('reports/chef-v14-checkpoint.json'))\nprint(d.keys())\nfor k in ['verdict','metriques','folds','controles_negatifs','limites']:\n    if k in d: print(k, json.dumps(d[k],ens … [154 caractères tronqués]`
+
+  ```
+# Rapport — chef v14 MLP torch : checkpoint sérialisé et rechargé
+
+Date : 2026-12-18 · pièce **N6.6f/v14 pièce 1** · statut : **sous le lexique, non intégré**.
+
+## Verdict
+
+Le chef v14 MLP torch (384→64→14, ReLU, dropout 0,2, arrêt précoce, 5 folds, graine 0) est sérialisé dans un `.npz` compact avec `.meta.json` (sha256, hyperparamètres, scalers, métriques par fold). Le rechargement sans torch reproduit les prédictions d'entraînement (écart max absolu 1.509e-07 ≤ tolérance 1.0e-05 ; moyenne 8.264e-09 ≤ 1.0e-06) et les métriques par fold et agrégées (égalité exacte après arrondi à 4 décimales).
+
+**Le chef reste sous le lexique et n'est pas intégré** : MRR MLP torch 0,0209 (corr. +0.0878) < lexique 0,0262 (corr. +0.1617), écart MRR 0,0053. Le MLP bat le ridge (0,0183) et le nul (0,0168) mais pas l'instrument lexique.
+
+## Chiffres et dispositif
+
+| lecture | MRR moyen | écart | corr. moyenne |
+|---|---:|---:|---:|
+| lexique | 0,0262 | 0,0027 | +0.1617 |
+| ridge | 0,0183 | 0,0009 | +0.1046 |
+| mlp_torch | 0,0209 | 0,0029 | +0.0878 |
+| mlp_torch_nul | 0,0168 | 0,0015 | — |
+
+- Dispositif : 2000 paires, features `Z_mots` (384), 5 folds, graine 0, torch 2.15.0+cpu, CPU uniquement.
+- Métriq
+… [3659 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du test v14 checkpoint
+
+- **bash** `{"command": "ls -l tools/tests/test_chef_v14_serialiser.py 2>/dev/null; date; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -25", "description": "Check v14 test and other subagent artifacts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:29:01 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la quantification A6.2 à l'index des fiches du 18/12
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nold=\"A6.2 [`rapport-a6.2-routage-appris.md`](rapport-a6.2-routage-appris.md) (÷2 top-2, ÷8 dense) ;\"\nnew=\"A6.2 [`rapport-a6.2-routage-appris.md`](rapport-a6.2-routage-appris.md) (÷2 top-2, ÷8 den … [327 caractères tronqués]`
+
+  ```
+2789 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents v14 et N4.12
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+  ```
+
+- **bash** `{"command": "date; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -30; echo '---'; ls -l tools/tests/test_chef_v14_serialiser.py 2>/dev/null", "description": "Check active subagent artifacts and tests", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrine … [3 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:29:15 EST
+---
+-rw-------. 1 stephane stephane 14887 18 déc 11:29 tools/tests/test_chef_v14_serialiser.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des tableaux et liens après les mises à jour N4/N1/A6.2
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -4; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Run table and link gate after doc updates", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+✅ 2442 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6699 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 60 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la fin du sous-agent v14 checkpoint
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'avancement N4.12, v14 adaptateur et calibration
+
+- **bash** `{"command": "date; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -30; echo '---'; git status --short | grep '^??' | head -50", "description": "Check active subagent directories", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:29:47 EST
+---
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/a6.2-flux-quant.json
+?? reports/chef-v14-checkpoint.json
+?? reports/chef-v14-mlp-torch.meta.json
+?? reports/chef-v14-mlp-torch.npz
+?? reports/n1-decodage-roles.json
+?? reports/rapport-a6.2-flux-quant.md
+?? reports/rapport-chef-v14-checkpoint.md
+?? reports/rapport-n1-decodage-roles.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/resultats-n4-11-couverture.json
+?? tools/a62_flux_quant.py
+?? tools/chef_v14_serialiser.py
+?? tools/generer_consignes_couverture.py
+?? tools/n1_decodage_roles.py
+?? tools/n4_robustesse.py
+?? tools/tests/test_a62_flux_quant.py
+?? tools/tests/test_chef_v14_serialiser.py
+?? tools/tests/test_consignes_couverture.py
+?? tools/tests/test_n1_decodage_roles.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la fin des sous-agents v14/N4.12
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-n4-12-robustesse.md reports/rapport-calibration-v14.md 2>/dev/null; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -25; echo '---'; ls -lt work/chef-v14 2>/dev … [131 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:29:58 EST
+---
+total 84
+-rw-r--r--. 1 stephane stephane 84765 18 déc 11:28 predictions-entrainement.npz
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état courant avec les résultats A6.2, N4.11 et N1 rôles
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text(); o=t\n# bullet A6.2\nold=\"- **A6.2 — flux et routage appris (17–18/12).** Flux **16,6 Mo = 3,12 %** du fichier, **5 400 o/bloc/jeton** ; experts **1,097 Go/jeton** en RAM ; HC 1 638 400 val/j … [4977 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1638 mots · 7 sections · 2 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'avancement de N4.12 et des pièces v14
+
+- **bash** `{"command": "date; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -30; echo '---'; ps -eo pid,etime,cmd | grep -E 'sft_natif|eval_split|n4_robust|chef_v14|adaptateur|calibration|pytest' | grep -v grep | head -15", "description": "Check active subagent processes … [78 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:30:24 EST
+---
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [running] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+  ```
+
+### 🤖 Assistant
+
+⏵ Simplification de trois lignes de reports/README.md pour faire place aux fiches v14
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('| [`rapport-memoire-horizon.md`]'):\n        lines[i]='| [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — éc … [800 caractères tronqués]`
+
+  ```
+2745 reports/README.md
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 👤 Utilisateur
+
+Agent 721fddf8-5b28-4d01-bb12-3cea7d856a8e sent a message: 
+N6.6f/v14 pièce 1 terminée (CPU, aucun fichier existant modifié, aucun commit/git add).
+
+Livrables créés :
+- tools/chef_v14_serialiser.py (entraînement même recette/graine que chef_v14_mlp_torch.py + sérialisation + rechargement/validation + contrôles négatifs ; sous-commandes serialiser/verifier/controles ; chargement 100 % numpy sans torch)
+- tools/tests/test_chef_v14_serialiser.py (10 tests)
+- reports/chef-v14-mlp-torch.npz (509 505 octets, 30 tenseurs : 5 folds × w1/b1/w2/b2/x_mean/x_std ; 127 750 flottants de poids = 25 550/fold × 5 + 3 840 scalers ; sha256 330c22d7baa9a59a1fb2f0074c1a6759d6e0f31f8047859997897e3655b37b3e)
+- reports/chef-v14-mlp-torch.meta.json (sha256, hyperparamètres, scalers complets par fold, indices de test, métriques par fold, tolérances)
+- reports/rapport-chef-v14-checkpoint.md (fiche verdict)
+- reports/chef-v14-checkpoint.json (JSON strict, allow_nan=False, contrôles négatifs inclus)
+- work/chef-v14/predictions-entrainement.npz (prédictions de référence des 5 folds)
+
+Mesures : entraînement 5 folds 100 % conforme à reports/chef-v14-mlp-torch.json (MLP torch MRR 0.0209 / corr +0.0878 ; lexique 0.0262 / +0.1617 ; ridge 0.0183 / +0.1046 ; nul 0.0168 ; comparaison torch_bat_lexique=false). Rechargement sans torch : 2 000 paires, max_abs_diff=1.5090455107724665e-07, moyenne_abs_diff=8.264210709754552e-09 (tolérances documentées 1e-5 max / 1e-6 moyenne), métriques par fold et agrégées identiques après arrondi 4 décimales. Statut explicite : sous_le_lexique_non_integre (sous_lexique=true, integre=false).
+
+Tests : `python3 -m pytest tools/tests/test_chef_v14_serialiser.py -q` → 10 passed in 2.20s. Contrôles négatifs nommés : sha256_altere, tenseur_manquant (f0_w1), forme_invalide (f1_w2 (14,63) != (14,64)), prediction_divergente (fold 0, max_abs=1.242e-01).
+
+Limites : meta non signé cryptographiquement ; reproduction dépendante de torch 2.15.0+cpu/threads/graine ; arrêt précoce conserve les poids finaux (comme le banc d'origine) ; pas de test hors etats-2k Z_mots.
+
+Ligne pour en-cours (≤60 mots) : « N6.6f/v14 pièce 1 : checkpoint MLP torch sérialisé (reports/chef-v14-mlp-torch.npz, 509 Ko, 5 folds, 127 750 poids) + meta sha256 + rechargement numpy vérifié (écart max 1,5e-7, métriques identiques) ; chef sous le lexique (0,0209 < 0,0262), non intégré. »
+
+### 🤖 Assistant
+
+⏵ Lancement du sous-agent A6.2 int6/int4 groupés (suite pour viser ÷10 vs top-2)
+
+- **subagent** `{"description": "A6.2 flux int6/int4 groupés", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **CONTEXTE STRICT** : ne lis jamais un fichier de plus de 80 lignes d'un coup ; utilise `grep -n 'def '` et `sed -n 'a,bp'` ; n'ouvre pas les gros JSON avec rea … [2573 caractères tronqués]`
+
+  ```
+started subagent 7dde7bc7-f4fe-4f24-a241-76cf21dcc90d
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 721fddf8-5b28-4d01-bb12-3cea7d856a8e finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — checkpoint MLP torch 5 folds sérialisé et rechargé : 127 750 poids (25 550/fold × 5) + 3 840 scalers, 509 505 octets ; MLP MRR 0,0209 / corr +0,0878 < lexique 0,0262 / +0,1617, **sous le lexique, non intégré**.
+2. fichiers — tools/chef_v14_serialiser.py, tools/tests/test_chef_v14_serialiser.py, reports/chef-v14-mlp-torch.npz, reports/chef-v14-mlp-torch.meta.json, reports/rapport-chef-v14-checkpoint.md, reports/chef-v14-checkpoint.json, work/chef-v14/predictions-entrainement.npz.
+3. mesure — `work/venv-torch/bin/python tools/chef_v14_serialiser.py serialiser` puis `python3 -m pytest tools/tests/test_chef_v14_serialiser.py -q` → 10 passed ; rechargement : 2 000 paires, max_abs 1,509e-07 / moyenne 8,264e-09 (tolérance 1e-5 / 1e-6), métriques identiques (sha256 330c22d7…7b3e).
+4. contrôle négatif — échouent avec refus nommés : sha256 altéré → `sha256_altere` ; tenseur manquant → `tenseur_manquant` (f0_w1) ; mauvaise forme → `forme_invalide` (f1_w2 (14,63)≠(14,64)) ; poids b2 altéré → `prediction_divergente` (fold 0).
+5. ce qui pourrait le rendre faux — dépendance à torch 2.15.0+cpu, threads CPU, graine et ordre du split ; arrêt précoce conserve les poids finaux (comme le banc d'origine) ; reconstruction float64 depuis poids float32 ; meta non signé (sha non scellé).
+6. limites — non testé : entrées hors `work/nuit-27-11/etats-2k.npz`, autres features (`Z_moyenne`, `Z_derniere`, `Z_max`), GPU, export ONNX/safetensors, intégration (volontairement absente).
+7. prochaine action — pièce suivante de N6.6f/v14 ; ne pas intégrer le chef tant qu'il reste sous le lexique.
+8. diff d'état — N6.6f/v14 pièce 1 : checkpoint MLP torch sérialisé (reports/chef-v14-mlp-torch.npz, 509 Ko, 5 folds, 127 750 poids) + meta sha256 + rechargement numpy vérifié (écart max 1,5e-7, métriques identiques) ; chef sous le lexique (0,0209 < 0,0262), non intégré.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Validation du test v14 checkpoint après livraison
+
+- **bash** `{"command": "timeout 60 python3 -m pytest tools/tests/test_chef_v14_serialiser.py -q 2>&1 | tail -5; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Run v14 checkpoint tests", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+..........                                                               [100%]
+10 passed in 2.09s
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des quatre sous-agents actifs
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n4-12-robustesse.md reports/rapport-a6.2-flux-int6.md 2>/dev/null; echo '---'; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 work/a62-flux-int … [137 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:31:08 EST
+-rw-r--r--. 1 stephane stephane 5038 2026-12-18 11:30 reports/rapport-n4-12-robustesse.md
+---
+work/n4-robustesse:
+total 24
+-rw-r--r--. 1 stephane stephane  704 18 déc 11:31 bras-a-34m-800-train.log
+-rw-r--r--. 1 stephane stephane 3391 18 déc 11:30 manifest.json
+-rw-r--r--. 1 stephane stephane 5038 18 déc 11:30 rapport-pre-enregistrement.md
+-rw-r--r--. 1 stephane stephane 4556 18 déc 11:30 preregistrement.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du graphe du backlog après mises à jour des fiches
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py | tail -10; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Validate backlog graph after fiche updates", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== GRAPHE DU BACKLOG ===
+  fiches 50 · lignes sans fiche 1 · arêtes dures 68 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (3) : A6.2, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de l'entraînement N4.12 (34 M)
+
+- **bash** `{"command": "tail -4 work/n4-robustesse/bras-a-34m-800-train.log 2>/dev/null; echo '---'; date; ls -lt work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -15", "description": "Check N4.12 training progress and v14 dirs", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+pas 200 · perte 0.2280
+pas 300 · perte 0.2606
+pas 400 · perte 0.0066
+pas 500 · perte 0.0040
+---
+ven 18 déc 2026 11:31:21 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état des sous-agents actifs
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [running] — A6.2 flux int6/int4 groupés
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'avancement des entraînements et des rapports en cours
+
+- **bash** `{"command": "date; tail -3 work/n4-robustesse/bras-a-34m-800-train.log 2>/dev/null; echo '---'; ls -lt reports/ | head -8; echo '---'; ls -lt work/adaptateur-v14 work/calibration-v14 work/a62-flux-int6 2>/dev/null | head -20", "description": "Monitor active subagent experiments", "workdir": "/home/s … [42 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:31:34 EST
+}
+code 0
+end 2026-12-18 16:31:31 UTC
+---
+total 46656
+-rw-r--r--. 1 stephane stephane    5038 18 déc 11:30 rapport-n4-12-robustesse.md
+-rw-r--r--. 1 stephane stephane   23214 18 déc 11:30 README.md
+-rw-r--r--. 1 stephane stephane    4652 18 déc 11:29 rapport-chef-v14-checkpoint.md
+-rw-r--r--. 1 stephane stephane    6455 18 déc 11:28 chef-v14-checkpoint.json
+-rw-r--r--. 1 stephane stephane  122593 18 déc 11:28 chef-v14-mlp-torch.meta.json
+-rw-r--r--. 1 stephane stephane  509505 18 déc 11:28 chef-v14-mlp-torch.npz
+-rw-------. 1 stephane stephane   11176 18 déc 11:27 rapport-a6.2-flux-quant.md
+---
+[stderr]
+ls: write error: Broken pipe
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents restants et artefacts frais
+
+- **bash** `{"command": "date; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 work/a62-flux-int6 2>/dev/null | head -40; echo '---'; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n4-12-robustesse.md reports/rapport-a6.2- … [148 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:31:52 EST
+work/n4-robustesse:
+total 134080
+-rw-r--r--. 1 stephane stephane       286 18 déc 11:31 bras-b-142m-1200-train.log
+-rw-r--r--. 1 stephane stephane      5253 18 déc 11:31 manifest.json
+-rw-r--r--. 1 stephane stephane       345 18 déc 11:31 bras-a-34m-800-eval.log
+-rw-r--r--. 1 stephane stephane     12154 18 déc 11:31 eval-bras-a-34m-800.json
+-rw-r--r--. 1 stephane stephane       988 18 déc 11:31 bras-a-34m-800-train.log
+-rw-r--r--. 1 stephane stephane 137248740 18 déc 11:31 bras-a-34m-800.pt
+-rw-r--r--. 1 stephane stephane      5038 18 déc 11:30 rapport-pre-enregistrement.md
+-rw-r--r--. 1 stephane stephane      4556 18 déc 11:30 preregistrement.md
+---
+-rw-r--r--. 1 stephane stephane 5038 2026-12-18 11:30 reports/rapport-n4-12-robustesse.md
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture anticipée du résultat du bras 34 M (N4.12)
+
+- **bash** `{"command": "cat work/n4-robustesse/bras-a-34m-800-eval.log 2>/dev/null; echo '---'; tail -4 work/n4-robustesse/bras-b-142m-1200-train.log 2>/dev/null", "description": "Read N4.12 arm A eval and arm B progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+start 2026-12-18 16:31:31 UTC
+commande: /home/stephane/gpu-env/bin/python work/n4-sft-142m/eval_split.py --modele work/n4-robustesse/bras-a-34m-800.pt --device cuda --jeu E80=work/n4-couverture/eval_tenus_canonique.jsonl --sortie work/n4-robustesse/eval-bras-a-34m-800.json
+[E80] préfixe 66/80 · exact 66/80
+code 0
+end 2026-12-18 16:31:41 UTC
+---
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sft_natif.py:63: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print(f"pas {pas} · perte {float(perte):.4f}", flush=True)
+pas 100 · perte 0.0713
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du checkpoint v14 à l'index des fiches du 18/12
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nold=\"A6.2 quant [`rapport-a6.2-flux-quant.md`](rapport-a6.2-flux-quant.md) (int8 ÷8 top-2, ÷32 dense) ;\"\nnew=\"A6.2 quant [`rapport-a6.2-flux-quant.md`](rapport-a6.2-flux-quant.md) (int8 ÷8 top-2, … [350 caractères tronqués]`
+
+  ```
+2752 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des sous-agents restants
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [running] — A6.2 flux int6/int4 groupés
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du bras B N4.12 et de l'avancement des autres sous-agents
+
+- **bash** `{"command": "date; tail -3 work/n4-robustesse/bras-b-142m-1200-train.log 2>/dev/null; ls -lt work/n4-robustesse | head -12; echo '---'; ls -lt work/adaptateur-v14 work/calibration-v14 work/a62-flux-int6 2>/dev/null | head -25", "description": "Check N4.12 arm B and other active workspaces", "workdir … [53 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:32:16 EST
+pas 200 · perte 0.0470
+pas 300 · perte 0.0031
+pas 400 · perte 0.0029
+total 134080
+-rw-r--r--. 1 stephane stephane       753 18 déc 11:32 bras-b-142m-1200-train.log
+-rw-r--r--. 1 stephane stephane      5253 18 déc 11:31 manifest.json
+-rw-r--r--. 1 stephane stephane       345 18 déc 11:31 bras-a-34m-800-eval.log
+-rw-r--r--. 1 stephane stephane     12154 18 déc 11:31 eval-bras-a-34m-800.json
+-rw-r--r--. 1 stephane stephane       988 18 déc 11:31 bras-a-34m-800-train.log
+-rw-r--r--. 1 stephane stephane 137248740 18 déc 11:31 bras-a-34m-800.pt
+-rw-r--r--. 1 stephane stephane      5038 18 déc 11:30 rapport-pre-enregistrement.md
+-rw-r--r--. 1 stephane stephane      4556 18 déc 11:30 preregistrement.md
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de propreté du diff en attendant les sous-agents
+
+- **bash** `{"command": "git diff --check | head -20; echo \"EXIT:${PIPESTATUS[0]}\"; date", "description": "Check whitespace errors in pending diff", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md:3256: trailing whitespace.
++-rw-r--r--. 1 stephane stephane  670 2026-12-17 
+journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md:3399: trailing whitespace.
++    
+journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md:3594: trailing whitespace.
++docs/pilotage/en-cours.md:45:- **N2 — porte re-pinnée, palier 1 v4 (17/12).** Porte sur `142m_rope_8k.pt` : val **2,6835**, test 2,7368, manque **0,1835** ; critère v4 : aucun candidat ne passe A, B échoue → **palier 1 non validé** ; 34 
+journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md:3961: trailing whitespace.
++        if p["etat"] not 
+journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md:4289: trailing whitespace.
++docs/pilotage/interlingua-6-chantiers.md:98:**Vague 3 livrée** : parcours intégral (`parcours_interlingua.py`, 3 tests, 13/13 refus), porte `porte-interlingua` (113ᵉ porte, 65 tests, 4,31 s), audit/propriétés (16 tests, 693 cas/397 refus) ; anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression). **Vague 5 livrée** : C3c corpus stratifié/bruité/60 traces, C5c FUSE+verrou Panini, C6c aud
+… [590 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents actifs (attente de livrables)
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n4-12-robustesse.md reports/rapport-a6.2-flux-int6.md 2>/dev/null; ls -lt work/n4-robustesse work/adaptateur-v14 work/calibration-v14 work/a62-flux-int6 2>/dev/nul … [124 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:32:38 EST
+-rw-r--r--. 1 stephane stephane 5038 2026-12-18 11:30 reports/rapport-n4-12-robustesse.md
+work/n4-robustesse:
+total 134080
+-rw-r--r--. 1 stephane stephane       825 18 déc 11:32 bras-b-142m-1200-train.log
+-rw-r--r--. 1 stephane stephane      5253 18 déc 11:31 manifest.json
+-rw-r--r--. 1 stephane stephane       345 18 déc 11:31 bras-a-34m-800-eval.log
+-rw-r--r--. 1 stephane stephane     12154 18 déc 11:31 eval-bras-a-34m-800.json
+-rw-r--r--. 1 stephane stephane       988 18 déc 11:31 bras-a-34m-800-train.log
+-rw-r--r--. 1 stephane stephane 137248740 18 déc 11:31 bras-a-34m-800.pt
+-rw-r--r--. 1 stephane stephane      5038 18 déc 11:30 rapport-pre-enregistrement.md
+-rw-r--r--. 1 stephane stephane      4556 18 déc 11:30 preregistrement.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des livrables en cours
+
+- **bash** `{"command": "sleep 25; date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n4-12-robustesse.md reports/rapport-a6.2-flux-int6.md 2>/dev/null; tail -2 work/n4-robustesse/bras-b-142m-1200-train.log 2>/dev/null", "description": "Wa … [101 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:33:08 EST
+-rw-r--r--. 1 stephane stephane 5038 2026-12-18 11:30 reports/rapport-n4-12-robustesse.md
+pas 1000 · perte 0.0005
+pas 1100 · perte 0.1028
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du checkpoint v14 dans la page natif
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap-n-natif.md'); t=p.read_text(); o=t\nold=\"· [`bloc preuve`](../../reports/rapport-bloc-preuve.md)) |\"\nnew=\"· [`bloc preuve`](../../reports/rapport-bloc-preuve.md)) ; **18/12 v14 pièce 1** : checkpoint MLP torch s … [497 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la fin de N4.12
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n4-12-robustesse.md reports/resultats-n4-12-robustesse.json 2>/dev/null; tail -3 work/n4-robustesse/bras-b-142m-1200-eval.log 2>/dev/null; ls -lt work/n4-robustesse | head -10", "description": "Check N4.12 final eval and report", "workdi … [54 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:33:18 EST
+-rw-r--r--. 1 stephane stephane 5038 2026-12-18 11:30 reports/rapport-n4-12-robustesse.md
+start 2026-12-18 16:33:12 UTC
+commande: /home/stephane/gpu-env/bin/python work/n4-sft-142m/eval_split.py --modele work/n4-robustesse/bras-b-142m-1200.pt --device cuda --jeu E80=work/n4-couverture/eval_tenus_canonique.jsonl --sortie work/n4-robustesse/eval-bras-b-142m-1200.json
+total 688564
+-rw-r--r--. 1 stephane stephane       278 18 déc 11:33 bras-b-142m-1200-eval.log
+-rw-r--r--. 1 stephane stephane      1091 18 déc 11:33 bras-b-142m-1200-train.log
+-rw-r--r--. 1 stephane stephane 567785774 18 déc 11:33 bras-b-142m-1200.pt
+-rw-r--r--. 1 stephane stephane      5253 18 déc 11:31 manifest.json
+-rw-r--r--. 1 stephane stephane       345 18 déc 11:31 bras-a-34m-800-eval.log
+-rw-r--r--. 1 stephane stephane     12154 18 déc 11:31 eval-bras-a-34m-800.json
+-rw-r--r--. 1 stephane stephane       988 18 déc 11:31 bras-a-34m-800-train.log
+-rw-r--r--. 1 stephane stephane 137248740 18 déc 11:31 bras-a-34m-800.pt
+-rw-r--r--. 1 stephane stephane      5038 18 déc 11:30 rapport-pre-enregistrement.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du résumé master roadmap avec les résultats A6.2/N4.11/N1
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\nlines=pathlib.Path('docs/pilotage/roadmap.md').read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('| **[A —') or l.startswith('| **[N —'):\n        print(i+1,l[:200])\n        print('...tail:',l[-500:])\nPY", "description": "Ins … [100 caractères tronqués]`
+
+  ```
+53 | **[A — le moteur](roadmap-a-moteur.md)** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : ring 5 nœuds 7/7 en simulation, PHY 40G émet mais **carrie
+...tail: *A3.4 bloqué** (Colab) ; **A5.4** : ring 5 nœuds 7/7 en simulation, PHY 40G émet mais **carrier 0**, NIC ne verrouille pas, **3/4 JTAG** (`1-3.2` HS), DAC/CDR manquants ; **A6.2** : flux 16,6 Mo = 3,12 %, experts 1,097 Go/jeton en RAM, HC 838,86 Mo/passe, routage appris **÷2 vs top-2 / ÷8 vs dense**, PPL 32,30 vs 35,99, **÷10 non atteint**, **30B non relancé** | **A6.2** : ÷10 et 30B (décision) ; **A5.4** : `ring_phy` + DAC/CDR ; **A3.4** bloqué ; **A8.3e** : décider le défaut ou garder opt-in |
+55 | **[N — le natif](roadmap-n-natif.md)** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | N6.1/N6.2/N6.3/N6.6f mesurés (preuve Python+Rust **42/42**, `porte-rsn` 12 cas, c
+...tail: .6f mesurés (preuve Python+Rust **42/42**, `porte-rsn` 12 cas, cargo 174) ; **N2** : fenêtre 1 024 2,4759/2,4373, porte propre **2,6835** (manque 0,1835), palier 1 v4 **non validé** ; **N4.9** 9/20, **N4.10** 0/20 ; **N1 neural naturel 10× 13/61 (21,31 %) F1 0,474** (seuil
+… [227 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des résultats récents dans les lignes A et N de la roadmap
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); t=p.read_text(); o=t\noldA=\"routage appris **÷2 vs top-2 / ÷8 vs dense**, PPL 32,30 vs 35,99, **÷10 non atteint**, **30B non relancé**\"\nnewA=\"routage appris **÷2 vs top-2 / ÷8 vs dense**, PPL 32,30 vs 35,9 … [1264 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la finalisation N4.12 et des autres agents
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n4-12-robustesse.md reports/resultats-n4-12-robustesse.json reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-a6.2-flux-int6.md 2>/dev/null; echo '---'; cat work/n4-robustesse/bras-b-142m-1200-eval … [242 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:33:38 EST
+-rw-r--r--. 1 stephane stephane 5038 2026-12-18 11:30 reports/rapport-n4-12-robustesse.md
+---
+start 2026-12-18 16:33:12 UTC
+commande: /home/stephane/gpu-env/bin/python work/n4-sft-142m/eval_split.py --modele work/n4-robustesse/bras-b-142m-1200.pt --device cuda --jeu E80=work/n4-couverture/eval_tenus_canonique.jsonl --sortie work/n4-robustesse/eval-bras-b-142m-1200.json
+[E80] préfixe 70/80 · exact 70/80
+code 0
+end 2026-12-18 16:33:23 UTC
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des livrables N4.12 et v14
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n4-12-robustesse.md reports/resultats-n4-12-robustesse.json reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-a6.2-flux-int6.md 2>/dev/null; echo '---'; ls -lt work/adaptateur-v14 work/ca … [173 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:34:01 EST
+-rw-r--r--. 1 stephane stephane 5038 2026-12-18 11:30 reports/rapport-n4-12-robustesse.md
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents actifs
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [running] — A6.2 flux int6/int4 groupés
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des résultats N4.12 et v14
+
+- **bash** `{"command": "sleep 10; date; ls -l --time-style=long-iso reports/rapport-n4-12-robustesse.md reports/resultats-n4-12-robustesse.json reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-a6.2-flux-int6.md 2>/dev/null; ls -lt work/adaptateur-v14 work/calibration-v1 … [161 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:34:33 EST
+-rw-r--r--. 1 stephane stephane 10471 2026-12-18 11:34 reports/rapport-n4-12-robustesse.md
+-rw-r--r--. 1 stephane stephane 24452 2026-12-18 11:34 reports/resultats-n4-12-robustesse.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict N4.12 pour intégration
+
+- **bash** `{"command": "sed -n '1,24p' reports/rapport-n4-12-robustesse.md", "description": "Read N4.12 robustness verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# N4.12 — Robustesse de N4.11 : capacité 34 M et stabilité 142 M à 1 200 pas
+> **Chiffre** : bras A (capacité 34 M, 800 pas) **66/80 exact (82,50 %)**, préfixe 66/80 ; bras B (stabilité 142 M, 1 200 pas) **70/80 exact (87,50 %)**, préfixe 70/80 ; sur E80 (80 paires) ; référence N4.11 73/80 exact (91,25 %).
+> **Mesure** : `tools/sft_natif.py` (corpus 784 paires, lot 4, lr 1e-4, `--terminateur`, GPU 1) puis `work/n4-sft-142m/eval_split.py` greedy 32 o, arrêt sur `\n`, exact/préfixe globaux et par règle sur E80.
+> **Dispositif** : split par donnée N4.11 (49 mots vus × 8 règles × 2 casses = 784 ; 10 mots tenus × 8 règles = 80), graines `torch.manual_seed(1)` / `random.Random(0)`, pré-enregistrement horodaté avant entraînement, sorties sous `work/n4-robustesse/`.
+> **Contrôle négatif** : base q28 non entraînée 0/80 exact ; base 34 M `mix1024-60k.pt` non entraînée 0/80 exact ; fuite mots tenus 0 occurrence(s) dans le train (attendu 0).
+> **Ce qui pourrait le rendre faux** : un seul seed par bras, un seul couple lot/lr, E80 limité à 80 paires / 10 mots tenus, évaluation greedy 32 o, un seul run par bras ; un item vaut 1,25 point de pourcentage sur la porte.
+> **Porte (pré-enregistrée ≥ 80
+… [1164 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de N4.12 (robustesse 34 M et 1 200 pas) dans la fiche, la roadmap et l'état
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/backlog/N4-usage-sft.md',[\n(\"([fiche](../../../reports … [2047 caractères tronqués]`
+
+  ```
+en-cours · 1665 mots · 7 sections · 2 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des sous-agents v14 et A6.2 int6
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-a6.2-flux-int6.md 2>/dev/null; ls -lt work/adaptateur-v14 work/calibration-v14 work/a62-flux-int6 2>/dev/null | head -25", "description": "Check v14 and int6 subag … [75 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:34:59 EST
+work/adaptateur-v14:
+total 512
+-rw-r--r--. 1 stephane stephane  37292 18 déc 11:34 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 482028 18 déc 11:34 etats-fins-mots-dudh.npz
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [running] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [inactive] — A6.2 flux int6/int4 groupés
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 7dde7bc7-f4fe-4f24-a241-76cf21dcc90d ran out of room before it finished.
+Its closing message:
+⏵ Écriture de l'outil `tools/a62_flux_int6.py` (format groupé int6/int4)
+
+### 🤖 Assistant
+
+⏵ Inspection de l'API de quantification A6.2 pour un brief int6 minimal
+
+- **bash** `{"command": "grep -n \"^def \\|^class \" tools/a62_flux_quant.py | head -60; echo '---'; sed -n '1,80p' tools/a62_flux_quant.py", "description": "Inspect A6.2 quantization helper functions", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+96:class RefusQuant(Exception):
+107:def tenseurs_experts_par_bloc(modele: a62.ModeleDRVM) -> list[list[str]]:
+111:def parametres_experts_par_bloc(modele: a62.ModeleDRVM) -> list[int]:
+125:def octets_bruts_par_parametre(schema: str) -> int:
+131:def octets_tenseur_quantifie(n_params: int, schema: str, n_echelles: int = 0) -> int:
+145:def _spec_schema(schema: str) -> dict[str, Any]:
+151:def flux_quantifie(modele: a62.ModeleDRVM, schema: str, k: int,
+228:def _verifier_tenseur(t: torch.Tensor, nom: str = "") -> None:
+237:def _quantifier_int8_sym(t: torch.Tensor) -> tuple[torch.Tensor, float]:
+247:def _quantifier_int2_sym(t: torch.Tensor) -> tuple[torch.Tensor, float]:
+257:def _axe_expert(nom: str) -> int:
+268:def quantifier_tenseur(t: torch.Tensor, schema: str, nom: str = "",
+303:def copier_modele(modele: a62.ModeleDRVM) -> a62.ModeleDRVM:
+320:def quantifier_modele(modele: a62.ModeleDRVM, schema: str) -> tuple[a62.ModeleDRVM, dict[str, Any]]:
+355:def degrader_poids_aleatoires(modele: a62.ModeleDRVM, seed: int = 424242,
+379:def _ic_delta(nll_a: np.ndarray, nll_ref: np.ndarray, nom: str, n_boot: int,
+388:def _fidelite_apprise_test(modele: a62.ModeleDRVM, donnees_test: dict[str, np.ndarray
+… [3179 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la clôture N4.12 et de l'adaptateur v14
+
+- **bash** `{"command": "date; ls -l tools/tests/test_n4_robustesse.py tools/n4_robustesse.py 2>/dev/null; ls -lt work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -20; echo '---'; ls -l reports/rapport-adaptateur-v14-mots.md reports/adaptateur-v14-mots.json reports/rapport-calibration-v14.md reports/ … [147 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:35:17 EST
+-rw-------. 1 stephane stephane 40232 18 déc 11:34 tools/n4_robustesse.py
+-rw-------. 1 stephane stephane  8867 18 déc 11:34 tools/tests/test_n4_robustesse.py
+work/adaptateur-v14:
+total 512
+-rw-r--r--. 1 stephane stephane  37292 18 déc 11:34 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 482028 18 déc 11:34 etats-fins-mots-dudh.npz
+---
+-rw-r--r--. 1 stephane stephane 37292 18 déc 11:34 reports/adaptateur-v14-mots.json
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture anticipée du JSON adaptateur v14
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/adaptateur-v14-mots.json'))\nprint(d.keys())\nfor k in ['verdict','resume','mesures','dudh','controles_negatifs','limites']:\n    if k in d: print('\\n==',k, json.dumps(d[k],ensure_ascii=False)[:1200])\nPY", "description": "Inspec … [90 caractères tronqués]`
+
+  ```
+dict_keys(['articles', 'controles_negatifs', 'date', 'determinisme', 'dispositif', 'ligne_roadmap', 'limites', 'non_integration', 'projection_natif_vers_14', 'reproduction', 'schema', 'sorties_work', 'statut', 'version'])
+
+== controles_negatifs {"decomposeur_absent": {"chemin_test": "work/adaptateur-v14/__panini_absent__", "message": "source Panini introuvable (attendu : <panini>/src/nipada) dans /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/adaptateur-v14/__panini_absent__", "ok": true, "refus": "DECOMPOSEUR_ABSENT"}, "determinisme": {"ok": false, "rejeu_identique": false, "sha256_etats_run1": "e150fde65de62fdf33b70d249afc33a7af06d83f95703ac2e76ed40b5844d499", "sha256_etats_run2": "e150fde65de62fdf33b70d249afc33a7af06d83f95703ac2e76ed40b5844d499", "sha256_json_run1": "0c1aa4d826d663eb392596b018c0e98778a33fdd28758a52c8452c8832548a08", "sha256_json_run2": "534ff68b56b1fa6d9d0d4adc00085498d19d13bc388dfcdda8736fce70a1c248"}, "texte_melange": {"ok": true, "rejeu_tokens_identique": true, "sha256_texte": "021f5237ae2428be27d7323a1456a391ff873dfeb06660cbc024185d3973bc2d", "spans_valides": true, "taux_desalignement": 0.0, "texte": "asetnêelesi .ar s, nsin taTiuésrfuslbe  hmosc", "to
+… [899 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du résumé de l'adaptateur v14 (statut provisoire)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/adaptateur-v14-mots.json'))\nfor k in ['statut','non_integration','projection_natif_vers_14','articles','determinisme']:\n    print('\\n==',k, json.dumps(d.get(k),ensure_ascii=False)[:1600])\nPY", "description": "Inspect adapter v … [82 caractères tronqués]`
+
+  ```
+== statut "adaptateur_mesure_non_integre"
+
+== non_integration "Pièce mesurée, non intégrée : l'instrument reste le décomposeur Panini ; aucune prétention que le chef bat le lexique."
+
+== projection_natif_vers_14 {"code": "CHECKPOINT_CALIBRATION_ABSENTS", "detail": "Aucune tête apprise sérialisée 384→14 (poids, scaler/ACP, vocabulaire) ni calibration (inconnu/couverture/confiance/statut_l3) n'est fournie dans cette pièce. L'adaptateur fournit les paires alignées (état natif fin de mot, vecteur lexique) et les états natifs, mais la projection directe état natif → 14 degrés reste la pièce checkpoint/calibration.", "etats_natifs_dim": 384, "mots_adaptateur_couverts_lexique_total": 55, "mots_adaptateur_total": 150, "paires_alignees_couvertes_par_article": {"DUDH_fr_art_1": 16, "DUDH_fr_art_2": 32, "DUDH_fr_art_3": 5}, "paires_alignees_couvertes_total": 53, "projection_lexique_sur_mots": "disponible (couverture et vecteurs par article, champ lexique)", "statut": "indisponible"}
+
+== articles [{"adapter": {"apparies": 34, "couverture_caracteres": 0.811828, "couverture_lettres": 1.0, "couverture_octets": 0.816754, "en_trop_natif": 0, "exemples_en_trop_natif": [], "exemples_manquants_decomp"
+… [1772 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent c0ba5e11-7a78-494e-8a6d-53c85a3414f0 sent a message: 
+N4.12 robustesse terminé (aucun fichier existant modifié, aucun commit).
+
+Pré-enregistrement horodaté : 2026-12-18 16:30:44 UTC (work/n4-robustesse/preregistrement.md, sha256 fe29cb429278ea26ed1b2d840446994b4ea9e6d4a12591518267ae75420ec70b), écrit dans reports/rapport-n4-12-robustesse.md avant tout entraînement (A débuté 16:30:51 UTC ; B 16:31:44 UTC). Critère gelé : exact ≥ 80 % sur E80 (≥ 64/80).
+
+Résultats E80 (80 paires), exact=préfixe :
+- Bras A capacité 34 M (work/n2ac/mix1024-60k.pt), 800 pas : 66/80 exact = 82,50 %, préfixe 66/80, porte ✅ ; par règle : repete 9/10, maj 7/10, min 8/10, deux 9/10, parentheses 7/10, guillemets 8/10, crochets 9/10, trois_fois 9/10.
+- Bras B stabilité q28 142 M (work/nuit-26-11/q28.pt), 1 200 pas : 70/80 exact = 87,50 %, préfixe 70/80, porte ✅ ; par règle : repete 9/10, maj 7/10, min 8/10, deux 10/10, parentheses 9/10, guillemets 9/10, crochets 9/10, trois_fois 9/10.
+- Référence N4.11 (142 M, 800 pas) : 73/80 exact (91,25 %). Aucun bras ne retombe sous 80 % ; B est toutefois sous la référence de 3 items (−3,75 pts), A sous la référence de 7 items (marge +2 items au-dessus du seuil).
+- Contrôles négatifs : base q28 non entraînée 0/80 exact (préfixe 0/80) ; base 34 M non entraînée 0/80 exact (préfixe 0/80) ; fuite mots tenus 0 occurrence dans le train (fuite=false).
+
+Commandes : `python3 tools/n4_robustesse.py pre-registrer`, puis `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_robustesse.py bras --bras A`, `... bras --bras B`, `... bases`, `python3 tools/n4_robustesse.py agreger`. Entraînements via tools/sft_natif.py (lot 4, lr 1e-4, --terminateur, GPU 1 uniquement) ; évals via work/n4-sft-142m/eval_split.py (--jeu E80=work/n4-couverture/eval_tenus_canonique.jsonl, greedy 32 o).
+Tests : `python3 -m pytest tools/tests/test_n4_robustesse.py -q` → 9 passed. JSON strict vérifié (parse_constant refuse NaN/Infinity).
+
+Fichiers créés uniquement : tools/n4_robustesse.py ; tools/tests/test_n4_robustesse.py ; reports/rapport-n4-12-robustesse.md ; reports/resultats-n4-12-robustesse.json ; work/n4-robustesse/ (preregistrement.md, rapport-pre-enregistrement.md, manifest.json, logs, checkpoints bras-a-34m-800.pt et bras-b-142m-1200.pt, eval JSONs).
+Verdict honnête : les deux bras tiennent la porte pré-enregistrée ; pas de négatif sous 80 %, mais B baisse de 3 items vs 800 pas (70/80 vs 73/80) et A n'a que +2 items de marge (66/80 vs 64/80).
+Limites : un seul seed/lr/lot, E80 80 paires (1,25 pt/item), greedy unique ; E160/V392 et contrôles N4.11 non rejoués sur les nouveaux checkpoints.
+Ligne en-cours (47 mots) : « N4.12 robustesse : bras A 34 M 800 pas 66/80 exact (82,50 %), bras B q28 1 200 pas 70/80 (87,50 %), porte ≥80 % tenue des deux côtés (réf. N4.11 73/80) ; bases non entraînées 0/80, fuite 0 ; pré-enregistrement horodaté 16:30:44 UTC avant entraînement ; JSON strict + 9 tests verts. »
+Blocage : aucun. Commit : aucun.
+
+### 🤖 Assistant
+
+⏵ Point sur l'adaptateur v14, la calibration et éventuel reliquat int6
+
+- **bash** `{"command": "date; ls -l tools/a62_flux_int6.py reports/rapport-a6.2-flux-int6.md 2>/dev/null; echo '---'; ls -lt work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -25; echo '---'; ls -l reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md 2>/dev/null", "description":  … [106 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:35:37 EST
+---
+work/adaptateur-v14:
+total 512
+-rw-r--r--. 1 stephane stephane  37292 18 déc 11:34 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 482028 18 déc 11:34 etats-fins-mots-dudh.npz
+---
+[exit code: 2]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [running] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [inactive] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [running] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [inactive] — A6.2 flux int6/int4 groupés
+  ```
+
+### 👤 Utilisateur
+
+Background subagent c0ba5e11-7a78-494e-8a6d-53c85a3414f0 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — N4.12 : les deux bras tiennent la porte ≥80 % exact sur E80 ; A 34 M/800 pas = 66/80 (82,50 %), B 142 M/1 200 pas = 70/80 (87,50 %), réf. N4.11 800 pas = 73/80 (91,25 %) ; pré-enregistrement 16:30:44 UTC avant entraînements.
+2. fichiers — tools/n4_robustesse.py, tools/tests/test_n4_robustesse.py, reports/rapport-n4-12-robustesse.md, reports/resultats-n4-12-robustesse.json, work/n4-robustesse/ (preregistrement.md, manifest.json, logs, checkpoints, évals).
+3. mesure — CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_robustesse.py {pre-registrer, bras --bras A, bras --bras B, bases, agreger} via sft_natif.py (lot 4, lr 1e-4, --terminateur) puis eval_split.py --jeu E80=… ; par règle A [repete 9, maj 7, min 8, deux 9, parentheses 7, guillemets 8, crochets 9, trois_fois 9]/10, B [9,7,8,10,9,9,9,9]/10 (exact=préfixe) ; pytest 9 passed.
+4. contrôle négatif — base q28 non entraînée 0/80 exact (0/80 préfixe), base 34 M mix1024-60k non entraînée 0/80 exact (0/80 préfixe), fuite mots tenus 0 occurrence (fuite=false).
+5. ce qui pourrait le rendre faux — un seul seed/lr/lot, E80=80 paires (1,25 pt/item), marge A +2 items seulement, B sous la référence de 3 items (70 vs 73), greedy 32 o unique.
+6. limites — non testé : multi-seed, autres lr/capacités/pas, E160/V392 et contrôles N4.11 sur les nouveaux checkpoints, règle inédite, génération libre.
+7. prochaine action — rejouer ≥3 graines et balayer 600/1200 pas pour chiffrer la marge A et la baisse B, ou clore N4.12.
+8. diff d'état — N4.12 robustesse : bras A 34 M 800 pas 66/80 exact (82,50 %), bras B q28 1 200 pas 70/80 (87,50 %), porte ≥80 % tenue des deux côtés (réf. N4.11 73/80) ; bases non entraînées 0/80, fuite 0 ; pré-enregistrement horodaté 16:30:44 UTC avant entraînement ; JSON strict + 9 tests verts.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Lecture ciblée des fonctions de quantification A6.2 pour concevoir un brief int6 minimal
+
+- **bash** `{"command": "sed -n '125,310p' tools/a62_flux_quant.py", "description": "Read A6.2 quantization helpers for int6 extension", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+def octets_bruts_par_parametre(schema: str) -> int:
+    if schema not in SCHEMAS_QUANT:
+        raise RefusQuant("SCHEME_INCONNU", str(schema))
+    return 32 if schema not in SCHEMAS_QUANT else int(SCHEMAS_QUANT[schema]["bits"])
+
+
+def octets_tenseur_quantifie(n_params: int, schema: str, n_echelles: int = 0) -> int:
+    """Octets d'un tenseur quantifié : données compactées + échelles f32."""
+    spec = _spec_schema(schema)
+    n_params = int(n_params)
+    if n_params < 0:
+        raise RefusQuant("PARAMETRES_NEGATIFS", str(n_params))
+    if n_echelles < 0:
+        raise RefusQuant("ECHELLES_NEGATIVES", str(n_echelles))
+    bits = int(spec["bits"])
+    donnees = (n_params * bits + 7) // 8
+    echelles = int(n_echelles) * OCTETS_ECHELLE if spec["echelle"] else 0
+    return int(donnees + echelles)
+
+
+def _spec_schema(schema: str) -> dict[str, Any]:
+    if schema not in SCHEMAS_QUANT:
+        raise RefusQuant("SCHEME_INCONNU", str(schema))
+    return SCHEMAS_QUANT[schema]
+
+
+def flux_quantifie(modele: a62.ModeleDRVM, schema: str, k: int,
+                   octets_top2_f32: int | None = None,
+                   octets_dense_f32: int | None = None) -> dict[str, Any]:
+    """Flux d'experts r
+… [6942 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse rapide des échecs N4.11 (diacritiques) pour cadrer N4.13
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/n4-couverture/eval_q28-couverture.json'))\nprint(d.keys())\n# inspect structure\nfor k,v in d.items():\n    print(k, type(v), (len(v) if hasattr(v,'__len__') else ''))\nPY", "description": "Inspect N4.11 eval JSON structure", "workdi … [54 caractères tronqués]`
+
+  ```
+dict_keys(['modele', 'parametres', 'jeux'])
+modele <class 'str'> 36
+parametres <class 'int'> 
+jeux <class 'dict'> 14
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/n4-couverture/eval_q28-couverture.json'))\nfor name,j in d['jeux'].items():\n    if 'tenus' in name and 'deux_casses' not in name:\n        items=j.get('items') or j.get('details') or []\n        if not items: \n            print(nam … [397 caractères tronqués]`
+
+  ```
+tenus_repete 9/10 / None bad 1
+  Répète : forêt | attendu: forêt | obtenu: forèt
+tenus_maj 7/10 / None bad 3
+  Mets en majuscules : désert | attendu: DÉSERT | obtenu: DéSERT
+  Mets en majuscules : forêt | attendu: FORÊT | obtenu: FORÈT
+  Mets en majuscules : île | attendu: ÎLE | obtenu: ÉSLE
+tenus_min 8/10 / None bad 2
+  Mets en minuscules : FORÊT | attendu: forêt | obtenu: forère
+  Mets en minuscules : ÎLE | attendu: île | obtenu: àè
+tenus_deux 10/10 / None bad 0
+tenus_parentheses 10/10 / None bad 0
+tenus_guillemets 10/10 / None bad 0
+tenus_crochets 9/10 / None bad 1
+  Mets entre crochets : île | attendu: [île] | obtenu: [Êle]
+tenus_trois_fois 10/10 / None bad 0
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor nom in ['data/consignes_train.jsonl','data/consignes_val.jsonl']:\n ws=sorted({json.loads(l)['q'].split(' : ',1)[1] for l in open(nom) if l.strip()})\n print(nom,len(ws),ws)\nPY", "description": "List seen and held-out words for N4", "workdir": "/home/ … [43 caractères tronqués]`
+
+  ```
+data/consignes_train.jsonl 98 ['AMI', 'ARBRE', 'CANARD', 'CHAT', 'CHEVAL', 'CHIEN', 'EAU', 'ENFANT', 'FEMME', 'FENÊTRE', 'FLEUR', 'FRÈRE', 'HOMME', 'JARDIN', 'JOUR', 'LAIT', 'LAPIN', 'LIVRE', 'LOUP', 'LUNE', 'MAISON', 'MATIN', 'MER', 'MONTAGNE', 'MOUTON', 'MÈRE', 'NUIT', 'OISEAU', 'OURS', 'PAIN', 'PAYS', 'POISSON', 'POMME', 'PORTE', 'POULE', 'PÈRE', 'RENARD', 'RIVIÈRE', 'ROUTE', 'SOIR', 'SOLEIL', 'SOURIS', 'SŒUR', 'TABLE', 'TIGRE', 'VACHE', 'VILLAGE', 'VILLE', 'ami', 'arbre', 'canard', 'chat', 'cheval', 'chien', 'eau', 'enfant', 'femme', 'fenêtre', 'fleur', 'frère', 'homme', 'jardin', 'jour', 'lait', 'lapin', 'livre', 'loup', 'lune', 'maison', 'matin', 'mer', 'montagne', 'mouton', 'mère', 'nuit', 'oiseau', 'ours', 'pain', 'pays', 'poisson', 'pomme', 'porte', 'poule', 'père', 'renard', 'rivière', 'route', 'soir', 'soleil', 'souris', 'sœur', 'table', 'tigre', 'vache', 'village', 'ville', 'ÉTOILE', 'étoile']
+data/consignes_val.jsonl 20 ['DÉSERT', 'FORÊT', 'NEIGE', 'NUAGE', 'ORAGE', 'PLAGE', 'PONT', 'TOUR', 'VENT', 'désert', 'forêt', 'neige', 'nuage', 'orage', 'plage', 'pont', 'tour', 'vent', 'ÎLE', 'île']
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement d'un sous-agent N6.7 OCR brut (persistance et échantillon mesuré)
+
+- **subagent** `{"description": "N6.7 OCR brut échantillon", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **CONTEXTE STRICT** : ne lis chaque fichier que par extraits ≤ 90 lignes (`sed -n 'a,bp'`, `grep -n`) ; n'ouvre pas les gros JSONL avec read (inspecte par python  … [2250 caractères tronqués]`
+
+  ```
+started subagent 1675720e-7cd5-4e00-be86-ecf52ac8c8cf
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur l'adaptateur v14 et la calibration
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n6-7-ocr-brut.md 2>/dev/null; echo '---'; ls -lt work/adaptateur-v14 work/calibration-v14 work/n6-7-ocr-brut 2>/dev/null | head -30", "description": "Check v14 ada … [97 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:36:50 EST
+---
+work/adaptateur-v14:
+total 512
+-rw-r--r--. 1 stephane stephane  37292 18 déc 11:34 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 482028 18 déc 11:34 etats-fins-mots-dudh.npz
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de N4.12 à l'index des fiches du 18/12
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nold=\"N4.11 [`rapport-n4-11-couverture-regles.md`](rapport-n4-11-couverture-regles.md) (**73/80 exact, 91,25 %** sur mots tenus, 8 règles couvertes) ;\"\nnew=\"N4.11 [`rapport-n4-11-couverture-regles … [422 caractères tronqués]`
+
+  ```
+2762 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des livrables v14/OCR
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n6-7-ocr-brut.md 2>/dev/null; echo '---'; ls -lt work/calibration-v14 work/n6-7-ocr-brut 2>/dev/null | head -20", "description": "Wait briefly for v14/OC … [78 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:37:17 EST
+---
+work/calibration-v14:
+total 16
+-rw-r--r--. 1 stephane stephane 1107 18 déc 11:37 empreintes.json
+-rw-r--r--. 1 stephane stephane  397 18 déc 11:37 instrument.json
+-rw-r--r--. 1 stephane stephane 2273 18 déc 11:37 controles.json
+drwxr-xr-x. 1 stephane stephane   78 18 déc 11:37 articles
+-rw-r--r--. 1 stephane stephane 1500 18 déc 11:37 _test_texte.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du registre des manques avec A6.2, N1 rôles et N4
+
+- **bash** `{"command": "sed -n '20,50p' docs/pilotage/manques.md", "description": "Read manques sections to update", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+- **A6.2 — coût ÷10 non atteint, run 30B non relancé.** Le flux est mesuré (16,6 Mo = 3,12 %,
+  experts 1,097 Go/jeton en RAM, HC 838,86 Mo/passe de 128) et le routage appris donne **÷2 vs
+  top-2 / ÷8 vs dense** (PPL 32,30 vs 35,99) ; la porte « qualité égale, coût ÷10 » reste ouverte.
+  Mesure : [`a6.2-routage-appris`](../../reports/rapport-a6.2-routage-appris.md).
+- **A3.4 — Colab bloqué** par l'absence de compte/runtime ; **A8.3** reste opt-in (défaut non
+  tranché : [`A8.3`](../../reports/rapport-a83-defaut.md)).
+- **Capacité au-delà de la RAM / encodeurs / apprentissage embarqué** : les manques historiques
+  M4/M6 et M7 ne sont pas rouverts par une mesure nouvelle ; voir les fiches M4 dans
+  [`lecture-rapide.md`](../theorie/lecture-rapide.md) et les fiches A/R du backlog.
+
+## 2. Natif (N)
+
+- **N1 neural sous le seuil.** Naturel 10× : **13/61 (21,31 %), F1 0,474** (32k : F1 0,505,
+  littérature 10,67 %, externe 6,6 %) ; critère 50 % / F1 0,5 non atteint ; **N1 classique reste
+  défaut** ([fiche](../../reports/rapport-n1-neural-naturel-10x.md)).
+- **N2 — porte propre à 2,6835** (manque 0,1835) et **palier 1 v4 non validé** (aucun candidat ne
+  passe A, B échoue ; 34 M RoPE rech
+… [946 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du registre des manques (A6.2, N1, N4)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/manques.md'); t=p.read_text(); o=t\nold=\"\"\"- **A6.2 — coût ÷10 non atteint, run 30B non relancé.** Le flux est mesuré (16,6 Mo = 3,12 %,\n  experts 1,097 Go/jeton en RAM, HC 838,86 Mo/passe de 128) et le routage appris d … [1871 caractères tronqués]`
+
+  ```
+manques ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des livrables adaptateur/calibration/OCR
+
+- **bash** `{"command": "sleep 12; date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n6-7-ocr-brut.md 2>/dev/null; echo '---'; ls -lt work/calibration-v14 work/n6-7-ocr-brut 2>/dev/null | head -20", "description": "Wait and check adapter/ … [87 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:37:49 EST
+---
+work/calibration-v14:
+total 12
+-rw-r--r--. 1 stephane stephane 1107 18 déc 11:37 empreintes.json
+-rw-r--r--. 1 stephane stephane  397 18 déc 11:37 instrument.json
+-rw-r--r--. 1 stephane stephane 2273 18 déc 11:37 controles.json
+drwxr-xr-x. 1 stephane stephane   78 18 déc 11:37 articles
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des fichiers d'adaptateur/calibration en cours
+
+- **bash** `{"command": "date; ls -l tools/adaptateur_v14_mots.py tools/tests/test_adaptateur_v14_mots.py tools/calibration_v14.py tools/tests/test_calibration_v14.py tools/ocr_brut.py 2>/dev/null; echo '---'; ls -lt work/adaptateur-v14 work/calibration-v14 2>/dev/null | head -20", "description": "Check source/ … [95 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:37:55 EST
+-rw-------. 1 stephane stephane 37476 18 déc 11:35 tools/adaptateur_v14_mots.py
+-rw-------. 1 stephane stephane 38956 18 déc 11:37 tools/calibration_v14.py
+-rw-------. 1 stephane stephane 11713 18 déc 11:37 tools/tests/test_adaptateur_v14_mots.py
+-rw-------. 1 stephane stephane 13428 18 déc 11:37 tools/tests/test_calibration_v14.py
+---
+work/calibration-v14:
+total 12
+-rw-r--r--. 1 stephane stephane 1107 18 déc 11:37 empreintes.json
+-rw-r--r--. 1 stephane stephane  397 18 déc 11:37 instrument.json
+-rw-r--r--. 1 stephane stephane 2273 18 déc 11:37 controles.json
+drwxr-xr-x. 1 stephane stephane   78 18 déc 11:37 articles
+
+work/adaptateur-v14:
+total 512
+-rw-r--r--. 1 stephane stephane  37381 18 déc 11:37 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 482028 18 déc 11:37 etats-fins-mots-dudh.npz
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'ordre du jour master pour mise à jour
+
+- **bash** `{"command": "sed -n '68,88p' docs/pilotage/roadmap.md", "description": "Read master roadmap order section", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[`en-cours.md`](en-cours.md) ; la file « jamais en attente » est plus bas.
+
+1. **A — A6.2 et A5.4** : A6.2 a mesuré le flux, le HC et le routage appris **÷2** (÷8 vs dense) ;
+   restent la **porte ÷10** (qualité égale) et la décision sur le **run 30B**. A5.4 : NIC 2 × 40G
+   installée, câblage B, PHY 40G émet, mais **carrier 0**, 3/4 JTAG, refclk/calibration sans
+   verrou → prochaine : `ring_phy` sur 2 cartes + DAC/CDR. A3.4 bloqué (Colab).
+2. **N — le natif** : N1/N2/N3 fonctionnels (22/22, porte 99) ; N1 neural naturel 10× sous le
+   seuil (13/61, F1 0,474) ; N2 porte propre 2,6835 (reste 0,1835), palier 1 v4 non validé ;
+   N4.9 9/20, N4.10 0/20 ; N6.6f preuve Python+Rust 42/42 (v14 audit) ; N6.7 OCR FR 0,477 ;
+   N5 gelé jusqu'au verdict de R11.
+3. **B — B13** : le **gold de pensée** (à définir, T15) ; **T132/T133** (2/5) ; **B10.3 bloqué**
+   par l'encodeur ; **J4** (l'or de rôles).
+4. **R — J4 et R4.4** : arbitrer les **41 désaccords** de J4 ; **Panini** (26 signatures) ;
+   R4.4 : **10 pages scannées** à transcrire (vérité humaine) ; R2/R3 attendent N5/N4.
+5. **S / L / D** : les **référents** et l'alignement de la rétro-traduction ; **L** : la signature
+   V14 des 21 langue
+… [300 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'ordre du jour avec A6.2 quant, N4.11/12 et N1 rôles
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); t=p.read_text(); o=t\nold=\"\"\"1. **A — A6.2 et A5.4** : A6.2 a mesuré le flux, le HC et le routage appris **÷2** (÷8 vs dense) ;\n   restent la **porte ÷10** (qualité égale) et la décision sur le **run 30B** … [1806 caractères tronqués]`
+
+  ```
+order ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports adaptateur et calibration
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n6-7-ocr-brut.md 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-brut 2>/dev/null | head -10", "description": "Wait briefly and check v14/OCR reports", "wo … [58 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:38:27 EST
+-rw-------. 1 stephane stephane 10456 2026-12-18 11:38 reports/rapport-adaptateur-v14-mots.md
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict adaptateur v14
+
+- **bash** `{"command": "sed -n '1,28p' reports/rapport-adaptateur-v14-mots.md 2>/dev/null", "description": "Read v14 word adapter verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# N6.6f — Adaptateur fins-de-mots natif → 14 degrés (pièce n°2)
+> **Ligne de roadmap** : N6.6f (les trois mondes, pièce n°2 de l'audit chef v14) · **Date** : 2026-12-18
+> **Verdict** : ✅ l'adaptateur est **mesuré** (bornes de mots en octets, états natifs aux fins de mots, alignement sur les tokens du décomposeur) — **pas intégré** ; aucune prétention que le chef bat le lexique.
+> **Chiffre** : 3 articles DUDH français : **150** mots adaptateur pour **146** tokens décomposeur, **146 appariés, 0 manquant, 4 en trop** (désalignement symétrique **1,351 %**, couverture des lettres **97,77 %**, des caractères **79,19 %**) ; `SEPARATEURS` : 148 tokens, 146 appariés, 2 en trop (**0,680 %**), mêmes tokens appariés mais 2 fins de mots internes perdues.
+> **Mesure** : art. 1 34/34 appariés (0 %) · art. 2 99 vs 95, 95 appariés, 4 en trop (2,062 %, lettres 96,85 %) · art. 3 17/17 (0 %) ; couverture caractères 81,18 % / 78,97 % / 76,00 % ; `SEPARATEURS` identique art. 1 et 3, art. 2 97 vs 95 (2 en trop, 1,042 %) ; états natifs 150×384, déterministes.
+> **Dispositif** : `tools/adaptateur_v14_mots.py` (`spans_mots`, `etats_fins_de_mots`, `aligner_tokens`, `mesurer_article`) ; natif `work/n2ac/mix1
+… [3193 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la calibration v14 et de l'OCR brut
+
+- **bash** `{"command": "sleep 12; date; ls -l --time-style=long-iso reports/rapport-adaptateur-v14-mots.md reports/rapport-calibration-v14.md reports/rapport-n6-7-ocr-brut.md 2>/dev/null; echo '---'; ls -lt work/calibration-v14 work/n6-7-ocr-brut 2>/dev/null | head -15", "description": "Wait and check calibrat … [84 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:38:51 EST
+-rw-------. 1 stephane stephane 10456 2026-12-18 11:38 reports/rapport-adaptateur-v14-mots.md
+---
+work/calibration-v14:
+total 16
+-rw-r--r--. 1 stephane stephane 1107 18 déc 11:38 empreintes.json
+-rw-r--r--. 1 stephane stephane 1263 18 déc 11:38 sortie.txt
+-rw-r--r--. 1 stephane stephane  397 18 déc 11:38 instrument.json
+-rw-r--r--. 1 stephane stephane 2273 18 déc 11:38 controles.json
+drwxr-xr-x. 1 stephane stephane   78 18 déc 11:37 articles
+  ```
+
+### 👤 Utilisateur
+
+Agent 425aee4a-285a-40d5-b8f4-5cf6bdc334a7 sent a message: 
+⏵ 1. fait — adaptateur fins-de-mots natif → 14 degrés mesuré (spans octets + états natifs 384 d + alignement décomposeur) sur 3 articles DUDH français : 150 mots vs 146 tokens, 146 appariés, 0 manquant, 4 en trop, désalignement 1,351 %, couverture lettres 97,77 %, caractères 79,19 % ; non intégré, aucune prétention chef > lexique.
+2. fichiers — tools/adaptateur_v14_mots.py, tools/tests/test_adaptateur_v14_mots.py, reports/rapport-adaptateur-v14-mots.md, reports/adaptateur-v14-mots.json, work/adaptateur-v14/etats-fins-mots-dudh.npz (+ mesure-copie.json).
+3. mesure — python3 tools/adaptateur_v14_mots.py --json reports/adaptateur-v14-mots.json --work work/adaptateur-v14 → art1 34/34 (0 %), art2 99 vs 95, 95 appariés, 4 en trop (2,062 %), art3 17/17 (0 %) ; SEPARATEURS 148 tokens, 146 appariés, 2 en trop (0,680 %), art2 97 vs 95 ; 18/18 tests verts ; JSON strict 37 381 octets.
+4. contrôle négatif — texte vide 0 token/état, texte mélangé spans valides + rejeu identique, UTF-8 multi-octets é à café spans [[0,2],[3,5],[6,11]] indices [1,4,10] en octets, refus nommé DECOMPOSEUR_ABSENT (CLI code 3, aucun fichier écrit), déterminisme bit à bit art3 + texte court (sha256 identiques).
+5. ce qui pourrait le rendre faux — corpus 3 articles DUDH seulement ; décomposeur filtre isalpha() et perd d’opinion/d’origine (adaptateur retrouve 4 mots lexicaux, dont opinion/origine couverts) ; taux symétrique pénalise l'adaptateur vs SEPARATEURS sur ce corpus propre ; fenêtre 1024 non découpée ; un seul modèle ; déterminisme complet des 3 articles non rejoué (coût CPU).
+6. limites — non testé : autres corpus/domaines, autres .drvm, textes >1024 octets, modèles multi-langues ; projection état natif → 14 degrés indisponible (CHECKPOINT_CALIBRATION_ABSENTS : pas de tête 384→14 ni calibration dans cette pièce ; 150 états, 55 mots lexique, 53 paires alignées fournies ; projection lexicale de référence par article).
+7. prochaine action — brancher un checkpoint 384→14 sérialisé + calibration (inconnu/couverture/confiance/statut_l3), tester la parité avec le décomposeur et un golden avant toute intégration ; ne pas modifier l'instrument tant que le chef ne bat pas le lexique.
+8. diff d'état — N6.6f/v14 pièce n°2 : adaptateur fins-de-mots natif→14 degrés écrit et mesuré sur 3 articles DUDH fr (150 mots, 146 appariés, 4 en trop, 1,351 %) ; 18 tests verts ; projection native→14 reste checkpoint/calibration.
+9. commit — aucun (pas de git add).
+10. blocage — aucun ; pièce restante nommée : checkpoint/calibration pour la projection état natif → 14 degrés.
+
+### 🤖 Assistant
+
+⏵ Inspection de la structure de mesure A6.2 pour un brief int6 court
+
+- **bash** `{"command": "grep -n \"SCHEMAS\\|regimes\\|pour schema\\|schema\" tools/a62_flux_quant.py | sed -n '1,80p'; sed -n '401,520p' tools/a62_flux_quant.py", "description": "Inspect A6.2 measurement loop to design int6 extension", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+72:SCHEMAS_QUANT: dict[str, dict[str, Any]] = {
+125:def octets_bruts_par_parametre(schema: str) -> int:
+126:    if schema not in SCHEMAS_QUANT:
+127:        raise RefusQuant("SCHEME_INCONNU", str(schema))
+128:    return 32 if schema not in SCHEMAS_QUANT else int(SCHEMAS_QUANT[schema]["bits"])
+131:def octets_tenseur_quantifie(n_params: int, schema: str, n_echelles: int = 0) -> int:
+133:    spec = _spec_schema(schema)
+145:def _spec_schema(schema: str) -> dict[str, Any]:
+146:    if schema not in SCHEMAS_QUANT:
+147:        raise RefusQuant("SCHEME_INCONNU", str(schema))
+148:    return SCHEMAS_QUANT[schema]
+151:def flux_quantifie(modele: a62.ModeleDRVM, schema: str, k: int,
+162:    spec = _spec_schema(schema)
+183:            octets_exp += octets_tenseur_quantifie(n // ne, schema, 0)
+201:        "schema": schema,
+268:def quantifier_tenseur(t: torch.Tensor, schema: str, nom: str = "",
+271:    spec = _spec_schema(schema)
+274:    if schema == "f32":
+276:    if schema == "f16":
+281:    if schema == "int8_par_tenseur":
+284:    if schema == "int2_par_tenseur":
+287:    if schema == "int8_par_expert":
+300:    raise RefusQuant("SCHEME_INCONNU", schema)
+320:def quantifier_modele(modele: a62.ModeleD
+… [8669 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 425aee4a-285a-40d5-b8f4-5cf6bdc334a7 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — adaptateur fins-de-mots natif → 14 degrés mesuré (spans octets + états natifs 384 d + alignement décomposeur) sur 3 articles DUDH français : 150 mots vs 146 tokens, 146 appariés, 0 manquant, 4 en trop, désalignement 1,351 %, couverture lettres 97,77 %, caractères 79,19 % ; non intégré, aucune prétention chef > lexique.
+2. fichiers — tools/adaptateur_v14_mots.py, tools/tests/test_adaptateur_v14_mots.py, reports/rapport-adaptateur-v14-mots.md, reports/adaptateur-v14-mots.json, work/adaptateur-v14/etats-fins-mots-dudh.npz (+ mesure-copie.json).
+3. mesure — python3 tools/adaptateur_v14_mots.py --json reports/adaptateur-v14-mots.json --work work/adaptateur-v14 → art1 34/34 (0 %), art2 99 vs 95, 95 appariés, 4 en trop (2,062 %), art3 17/17 (0 %) ; SEPARATEURS 148 tokens, 146 appariés, 2 en trop (0,680 %), art2 97 vs 95 ; 18/18 tests verts ; JSON strict 37 381 octets.
+4. contrôle négatif — texte vide 0 token/état, texte mélangé spans valides + rejeu identique, UTF-8 multi-octets é à café spans [[0,2],[3,5],[6,11]] indices [1,4,10] en octets, refus nommé DECOMPOSEUR_ABSENT (CLI code 3, aucun fichier écrit), déterminisme bit à bit art3 + texte court (sha256 identiques).
+5. ce qui pourrait le rendre faux — corpus 3 articles DUDH seulement ; décomposeur filtre isalpha() et perd d’opinion/d’origine (adaptateur retrouve 4 mots lexicaux, dont opinion/origine couverts) ; taux symétrique pénalise l'adaptateur vs SEPARATEURS sur ce corpus propre ; fenêtre 1024 non découpée ; un seul modèle ; déterminisme complet des 3 articles non rejoué (coût CPU).
+6. limites — non testé : autres corpus/domaines, autres .drvm, textes >1024 octets, modèles multi-langues ; projection état natif → 14 degrés indisponible (CHECKPOINT_CALIBRATION_ABSENTS : pas de tête 384→14 ni calibration dans cette pièce ; 150 états, 55 mots lexique, 53 paires alignées fournies ; projection lexicale de référence par article).
+7. prochaine action — brancher un checkpoint 384→14 sérialisé + calibration (inconnu/couverture/confiance/statut_l3), tester la parité avec le décomposeur et un golden avant toute intégration ; ne pas modifier l'instrument tant que le chef ne bat pas le lexique.
+8. diff d'état — N6.6f/v14 pièce n°2 : adaptateur fins-de-mots natif→14 degrés écrit et mesuré sur 3 articles DUDH fr (150 mots, 146 appariés, 4 en trop, 1,351 %) ; 18 tests verts ; projection native→14 reste checkpoint/calibration.
+9. commit — aucun (pas de git add).
+10. blocage — aucun ; pièce restante nommée : checkpoint/calibration pour la projection état natif → 14 degrés.
+
+### 🤖 Assistant
+
+⏵ Relance A6.2 int6/int4 en écriture incrémentale (contre la limite de sortie)
+
+- **subagent** `{"description": "A6.2 flux int6/int4 (incrémental)", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **RÈGLE ANTI-DÉBORDEMENT** : écris les fichiers par petits blocs (≤ 80 lignes par appel d'outil, avec `cat >>` ou edits successifs) et exécute un premier  … [2812 caractères tronqués]`
+
+  ```
+started subagent 778e3881-ad18-4228-9a49-dc9ad5c4a5c9
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement du sous-agent N4.13 (augmentation diacritique sur mots vus)
+
+- **subagent** `{"description": "N4.13 diacritiques augmentation", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **RÈGLE ANTI-DÉBORDEMENT** : écris les fichiers par blocs ≤ 80 lignes (append/edits), exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`sed`/`grep` … [2585 caractères tronqués]`
+
+  ```
+started subagent a619f656-2491-44a5-ac0a-d1fb07c00e6a
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de l'adaptateur v14 (pièce 2) dans les documents de pilotage
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap-n-natif.md'); t=p.read_text(); o=t\nold=\"non intégré ([checkpoint](../../reports/rapport-chef-v14-checkpoint.md)) |\"\nnew=\"non intégré ([checkpoint](../../reports/rapport-chef-v14-checkpoint.md)) ; **pièce 2** ad … [1351 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 👤 Utilisateur
+
+Agent 3c7676a7-7e44-4f6e-a8e1-d1b667700b6d sent a message: 
+⏵ 1. fait — tête de calibration V14 livrée : 3 articles DUDH fra, couverture moyenne 0,8053 (0,9412/0,6415/0,8333), inconnu moyen 0,1947, inconnu_déclaré 3/3, confiance moyenne par article 0,2193 (poolée 0,1887, médiane 0,2384), statut_l3 33 vrai / 9 inconnu / 0 faux à τ=0,01 ; 11 tests verts.
+2. fichiers — tools/calibration_v14.py ; tools/tests/test_calibration_v14.py ; reports/rapport-calibration-v14.md ; reports/calibration-v14.json ; work/calibration-v14/ (articles/*, controles.json, instrument.json, empreintes.json, sortie.txt).
+3. mesure — python3 tools/calibration_v14.py --mesurer --json reports/calibration-v14.json --travail work/calibration-v14 → 3 articles fra lus, JSON strict relu, sha256 lexique aaa505f7…0dae vérifié, degrés somme 1 (14 atomes), déterminisme identique ; python3 tools/tests/test_calibration_v14.py → 11 tests OK (~1 s).
+4. contrôle négatif — mots hors lexique : couverture 0,0, inconnu 1,0, confiance 0,0, 0 vrai/14 inconnu ; caractères mélangés graines 0/1 : couverture 0,0476/0,0, inconnu 0,9524/1,0 ; NaN/±∞ refusés CALIB_NAN/CALIB_INF ; sha256 lexique altéré refusé CALIB_LEX_SHA256 ; JSON strict allow_nan=False ; mélange de mots invariant (sac).
+5. ce qui pourrait le rendre faux — calibration sur lexique/proxy (pas chef), tokenisation regex + STOPWORDS_FR proxy sans rôles du décomposeur, confiance = concentration normalisée non validée, seuil couverture 0,90 de garde non mesuré, vecteurs centrés float16 dépendants de Ȳ, corpus 3 articles/76 mots de contenu.
+6. limites — non testé : rôles/ordre (identite), intégration moteur, golden des 3 articles, comparaison au chef (checkpoint reports/chef-v14-mlp-torch.npz présent mais non consommé) ; on ne prétend pas battre le lexique.
+7. prochaine action — évaluer le chef (matrice+mots) avec la même tête sur les 3 articles et comparer au lexique sous protocole identique ; puis mesurer le seuil de couverture et étendre le corpus.
+8. diff d'état — N6.6f pièce n°3 : tête de calibration livrée (calibration_v14.py, 11 tests verts, JSON strict) ; mesure DUDH fra 3 articles : couverture 0,8053, inconnu 0,1947, statut 33 vrai/9 inconnu/0 faux ; non intégrée, aucun golden.
+9. commit — aucun (aucun git add, aucun fichier existant modifié).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Lancement du sous-agent « proxy v14 » (adaptateur + chef sérialisé + calibration)
+
+- **subagent** `{"description": "N6.6f proxy v14 complet", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n 'a,bp'`), n'ouvre aucu … [2293 caractères tronqués]`
+
+  ```
+started subagent 4d47d0b0-17d9-41f5-a045-508e97833420
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 3c7676a7-7e44-4f6e-a8e1-d1b667700b6d finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — tête de calibration V14 livrée : 3 articles DUDH fra, couverture moyenne 0,8053 (0,9412/0,6415/0,8333), inconnu moyen 0,1947, inconnu_déclaré 3/3, confiance moyenne par article 0,2193 (poolée 0,1887, médiane 0,2384), statut_l3 33 vrai / 9 inconnu / 0 faux à τ=0,01 ; 11 tests verts.
+2. fichiers — tools/calibration_v14.py ; tools/tests/test_calibration_v14.py ; reports/rapport-calibration-v14.md ; reports/calibration-v14.json ; work/calibration-v14/ (articles/*, controles.json, instrument.json, empreintes.json, sortie.txt).
+3. mesure — python3 tools/calibration_v14.py --mesurer --json reports/calibration-v14.json --travail work/calibration-v14 → 3 articles fra lus, JSON strict relu, sha256 lexique aaa505f7…0dae vérifié, degrés somme 1 (14 atomes), déterminisme identique ; python3 tools/tests/test_calibration_v14.py → 11 tests OK (~1 s).
+4. contrôle négatif — mots hors lexique : couverture 0,0, inconnu 1,0, confiance 0,0, 0 vrai/14 inconnu ; caractères mélangés graines 0/1 : couverture 0,0476/0,0, inconnu 0,9524/1,0 ; NaN/±∞ refusés CALIB_NAN/CALIB_INF ; sha256 lexique altéré refusé CALIB_LEX_SHA256 ; JSON strict allow_nan=False ; mélange de mots invariant (sac).
+5. ce qui pourrait le rendre faux — calibration sur lexique/proxy (pas chef), tokenisation regex + STOPWORDS_FR proxy sans rôles du décomposeur, confiance = concentration normalisée non validée, seuil couverture 0,90 de garde non mesuré, vecteurs centrés float16 dépendants de Ȳ, corpus 3 articles/76 mots de contenu.
+6. limites — non testé : rôles/ordre (identite), intégration moteur, golden des 3 articles, comparaison au chef (checkpoint reports/chef-v14-mlp-torch.npz présent mais non consommé) ; on ne prétend pas battre le lexique.
+7. prochaine action — évaluer le chef (matrice+mots) avec la même tête sur les 3 articles et comparer au lexique sous protocole identique ; puis mesurer le seuil de couverture et étendre le corpus.
+8. diff d'état — N6.6f pièce n°3 : tête de calibration livrée (calibration_v14.py, 11 tests verts, JSON strict) ; mesure DUDH fra 3 articles : couverture 0,8053, inconnu 0,1947, statut 33 vrai/9 inconnu/0 faux ; non intégrée, aucun golden.
+9. commit — aucun (aucun git add, aucun fichier existant modifié).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Intégration de la calibration v14 (pièce 3) dans roadmap, manques et index
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"18 tests, non intégré ([adapta … [1326 caractères tronqués]`
+
+  ```
+2775 reports/README.md
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la pièce v14 à l'état courant (dix puces)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text(); o=t\nold=\"- **R / D / décisions (17/12).**\"\nnew=\"- **N6.6f v14 — pièces 1–3 (18/12).** Checkpoint MLP torch sérialisé/rejoué (MRR 0,0209 vs lexique 0,0262, rechargement 1,5e-7 ; sous le l … [935 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1734 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation groupée des nouveaux tests (N4.12, adaptateur, calibration)
+
+- **bash** `{"command": "set +e\npython3 -m pytest tools/tests/test_n4_robustesse.py -q 2>&1 | tail -4; echo \"n4rob:$?\"\npython3 tools/tests/test_adaptateur_v14_mots.py 2>&1 | tail -4; echo \"adapt:$?\"\npython3 tools/tests/test_calibration_v14.py 2>&1 | tail -4; echo \"calib:$?\"", "description": "Run new te … [108 caractères tronqués]`
+
+  ```
+.........                                                                [100%]
+9 passed in 0.13s
+n4rob:0
+Ran 18 tests in 4.802s
+
+OK
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+adapt:0
+
+OK
+jetons=6 contenu=4 connus=4 couverture=1.0000 inconnu=0.0000 inconnu_declare=False confiance=0.2174 statut_l3=11v/3i/0f
+degres: ∃=0.3519, ∆=0.0339, ∼=0.0692, ↗=0.0024, ⊙=0.1323, ⧖=0.0841, ◇=0.0499, №=0.0351, ⊕=0.0653, ⊗=0.0939, λ=0.0249, ⊞=0.0526, ≍=0.0000, ≡=0.0045
+calib:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les quatre sous-agents actifs (OCR, int6, N4.13, proxy v14)
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut.md reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-brut work/a62-flux-int6 work/n4-diacritiques work/proxy-v14 2>/dev/n … [138 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:40:40 EST
+---
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [inactive] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [inactive] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [inactive] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [inactive] — A6.2 flux int6/int4 groupés
+1675720e-7cd5-4e00-be86-ecf52ac8c8cf [running] — N6.7 OCR brut échantillon
+778e3881-ad18-4228-9a49-dc9ad5c4a5c9 [running] — A6.2 flux int6/int4 (incrémental)
+a619f656-2491-44a5-ac0a-d1fb07c00e6a [running] — N4.13 diacritiques augmentation
+4d47d0b0-17d9-41f5-a045-508e97833420 [running] — N6.6f proxy v14 complet
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de N4.12 au résumé natif de la roadmap master
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); t=p.read_text(); o=t\nold=\"**N4.11** **73/80 exact (91,25 %)** sur mots tenus (8 règles), règle inédite zéro-shot 0/98 ;\"\nnew=\"**N4.11** **73/80 exact (91,25 %)** sur mots tenus (8 règles), **N4.12 robuste … [270 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats OCR/int6/N4.13/proxy v14
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut.md reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-brut work/a62-flux-int6 work/n4-diacritiques work/proxy-v1 … [140 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:41:21 EST
+---
+work/n4-diacritiques:
+total 0
+
+work/n6-7-ocr-brut:
+total 8
+-rw-r--r--. 1 stephane stephane 1877 18 déc 11:41 manifeste.json
+-rw-r--r--. 1 stephane stephane  363 18 déc 11:41 00ef43742237f5ce.txt
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des tableaux après les éditions de résultats
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -4; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Check tables/links after latest doc edits", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+✅ 2445 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6709 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 62 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des prochains rapports de sous-agents
+
+- **bash** `{"command": "sleep 15; date; ls -lt reports/ | head -10; echo '---'; ls -lt work/n6-7-ocr-brut work/n4-diacritiques work/a62-flux-int6 work/proxy-v14 2>/dev/null | head -30", "description": "Wait and check incoming reports", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:41:51 EST
+total 46760
+-rw-r--r--. 1 stephane stephane   23608 18 déc 11:40 README.md
+-rw-------. 1 stephane stephane   12089 18 déc 11:39 rapport-calibration-v14.md
+-rw-------. 1 stephane stephane   10456 18 déc 11:38 rapport-adaptateur-v14-mots.md
+-rw-r--r--. 1 stephane stephane   10988 18 déc 11:38 calibration-v14.json
+-rw-r--r--. 1 stephane stephane   37381 18 déc 11:37 adaptateur-v14-mots.json
+-rw-r--r--. 1 stephane stephane   10752 18 déc 11:34 rapport-n4-12-robustesse.md
+-rw-r--r--. 1 stephane stephane   24452 18 déc 11:34 resultats-n4-12-robustesse.json
+-rw-r--r--. 1 stephane stephane    4652 18 déc 11:29 rapport-chef-v14-checkpoint.md
+-rw-r--r--. 1 stephane stephane    6455 18 déc 11:28 chef-v14-checkpoint.json
+---
+work/n6-7-ocr-brut:
+total 12
+-rw-r--r--. 1 stephane stephane 2506 18 déc 11:41 manifeste.json
+-rw-r--r--. 1 stephane stephane 3502 18 déc 11:41 01ddd1cb88a1ef00.txt
+-rw-r--r--. 1 stephane stephane  363 18 déc 11:41 00ef43742237f5ce.txt
+
+work/n4-diacritiques:
+total 0
+[stderr]
+ls: write error: Broken pipe
+  ```
+
+### 🤖 Assistant
+
+⏵ Allègement de reports/README pour accueillir les fiches de la fin de journée
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('| [`rapport-sonde-atomes-3b.md`]'):\n        lines[i]='| [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md) | **N6.2 (3B)** … [1303 caractères tronqués]`
+
+  ```
+2756 reports/README.md
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des retours des sous-agents OCR/int6/N4.13/proxy
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut.md reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-brut work/n4-diacritiques work/a62-flux-int6 work/proxy-v1 … [135 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:42:26 EST
+---
+work/n6-7-ocr-brut:
+total 12
+-rw-r--r--. 1 stephane stephane 2506 18 déc 11:41 manifeste.json
+-rw-r--r--. 1 stephane stephane 3502 18 déc 11:41 01ddd1cb88a1ef00.txt
+-rw-r--r--. 1 stephane stephane  363 18 déc 11:41 00ef43742237f5ce.txt
+
+work/n4-diacritiques:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle des processus OCR et des sous-agents
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E 'tesseract|pdftoppm|sft_natif|eval_split|python' | grep -vE 'grep|fail2ban|docwatch|ebook|calibre' | head -20; echo '---'; date", "description": "Check running OCR/training processes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2277  8-12:31:42  0.0 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   3352  8-12:31:35  0.1 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+1926321       01:21  0.4 python3 tools/ocr_brut.py --echantillon 3
+1927056       00:05  187 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/usr/bin/tesseract /tmp/ocr-brut-uyoxaxjo/page-2.png - -l fra+eng
+---
+ven 18 déc 2026 11:42:32 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des livrables restants
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut.md reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-brut work/n4-diacritiques work/a62-flux-int6 work/proxy-v1 … [139 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:42:59 EST
+---
+work/n6-7-ocr-brut:
+total 24
+-rw-r--r--. 1 stephane stephane 3216 18 déc 11:42 manifeste.json
+-rw-r--r--. 1 stephane stephane 9593 18 déc 11:42 045fff6a8cfbf10d.txt
+-rw-r--r--. 1 stephane stephane 3502 18 déc 11:41 01ddd1cb88a1ef00.txt
+-rw-r--r--. 1 stephane stephane  363 18 déc 11:41 00ef43742237f5ce.txt
+
+work/n4-diacritiques:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports OCR, int6, N4.13 et proxy
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut.md reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n4-diacritiques work/a62-flux-int6 work/proxy-v14 2>/dev/null | hea … [129 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:43:31 EST
+---
+work/n4-diacritiques:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des statuts des sous-agents actifs
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [inactive] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [inactive] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [inactive] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [inactive] — A6.2 flux int6/int4 groupés
+1675720e-7cd5-4e00-be86-ecf52ac8c8cf [running] — N6.7 OCR brut échantillon
+778e3881-ad18-4228-9a49-dc9ad5c4a5c9 [running] — A6.2 flux int6/int4 (incrémental)
+a619f656-2491-44a5-ac0a-d1fb07c00e6a [running] — N4.13 diacritiques augmentation
+4d47d0b0-17d9-41f5-a045-508e97833420 [running] — N6.6f proxy v14 complet
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des retours OCR/int6/N4.13/proxy v14
+
+- **bash** `{"command": "sleep 20; date; ls -lt reports/ | head -12; echo '---'; ls -lt work/n6-7-ocr-brut work/n4-diacritiques work/a62-flux-int6 work/proxy-v14 2>/dev/null | head -35", "description": "Wait and check reports and work directories", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 11:44:02 EST
+total 46772
+-rw-------. 1 stephane stephane    2828 18 déc 11:43 rapport-n6-7-ocr-brut.md
+-rw-------. 1 stephane stephane    6085 18 déc 11:43 n6-7-ocr-brut.json
+-rw-r--r--. 1 stephane stephane   23470 18 déc 11:42 README.md
+-rw-------. 1 stephane stephane   12089 18 déc 11:39 rapport-calibration-v14.md
+-rw-------. 1 stephane stephane   10456 18 déc 11:38 rapport-adaptateur-v14-mots.md
+-rw-r--r--. 1 stephane stephane   10988 18 déc 11:38 calibration-v14.json
+-rw-r--r--. 1 stephane stephane   37381 18 déc 11:37 adaptateur-v14-mots.json
+-rw-r--r--. 1 stephane stephane   10752 18 déc 11:34 rapport-n4-12-robustesse.md
+-rw-r--r--. 1 stephane stephane   24452 18 déc 11:34 resultats-n4-12-robustesse.json
+-rw-r--r--. 1 stephane stephane    4652 18 déc 11:29 rapport-chef-v14-checkpoint.md
+-rw-r--r--. 1 stephane stephane    6455 18 déc 11:28 chef-v14-checkpoint.json
+---
+work/n6-7-ocr-brut:
+total 24
+-rw-r--r--. 1 stephane stephane 3216 18 déc 11:42 manifeste.json
+-rw-r--r--. 1 stephane stephane 9593 18 déc 11:42 045fff6a8cfbf10d.txt
+-rw-r--r--. 1 stephane stephane 3502 18 déc 11:41 01ddd1cb88a1ef00.txt
+-rw-r--r--. 1 stephane stephane  363 18 déc 11:41 00ef43742237
+… [77 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict OCR brut (N6.7)
+
+- **bash** `{"command": "sed -n '1,22p' reports/rapport-n6-7-ocr-brut.md", "description": "Read OCR raw sample verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# OCR brut de l'échantillon N6.7 — 3 documents fra, 9 pages (limite « texte brut non stocké »)
+
+> **Statut** : ✅ **mesuré le 2026-12-18** — **échantillon** de 3 documents `fra` ≤ 5 pages (9 pages OCRisées) sur les 186 documents / 76 contenus uniques de la campagne ; campagne **non lancée**.
+> **Chiffre** : 3/3 succès, 0 refus, **13 010 caractères**, **13 458 octets**, **9 pages**, **87,865 s** au total (1,214 s ; 11,099 s ; 75,550 s) ; rejeu `00ef43742237f5ce` : sha256 identique `98250e35…` (1,209 s).
+> **Mesure** : `python3 tools/ocr_brut.py --echantillon 3` → `termine: 3 ok, 0 refus, duree_totale_s=87.865` ; sélection : 92 documents fra uniques 1..5 pages, tri par id croissant, 3 premiers = `00ef43742237f5ce` (1 p., f202028024_Radar_de_positionnement_facilitation_visuelle.png.pdf), `01ddd1cb88a1ef00` (4 p., 001.0 Plans annotes - Inconnu(e).pdf), `045fff6a8cfbf10d` (4 p., 004.0 Inconnu(e) 2022, DiagSamCD Douglas - Inconnu(e).pdf) ; chemins complets dans le manifeste.
+> **Dispositif** : [`../tools/ocr_brut.py`](../tools/ocr_brut.py) ré-utilise par import `tools/ocr_scans.py:ocr_pdf` (tesseract 5.5.4, pdftoppm 150 dpi) avec TMP privé nettoyé ; sortie `work/n6-7-ocr-brut/<id>.txt` + 
+… [1560 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de l'échantillon OCR brut (N6.7) dans l'état et les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"**N6.7 OCR FR** 186 docs / 76  … [1662 caractères tronqués]`
+
+  ```
+MISS docs/pilotage/roadmap-n-natif.md **N6.7 OCR FR** 186 docs / 76 uniques / 3 798 pages, 11 690 
+  en-cours · 1749 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2765 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'insertion OCR brut dans la page natif
+
+- **bash** `{"command": "grep -o \"\\*\\*N6.7\\*\\* OCR français[^|]*\" docs/pilotage/roadmap-n-natif.md | head -2", "description": "Find exact N6.7 text in natif roadmap", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+**N6.7** OCR français 186 docs / 76 uniques / 3 798 pages, 11 690 observables, **0,4770 vs 0,1529** (p 0,0001), anglais 0,511
+  ```
+
+### 👤 Utilisateur
+
+Agent 1675720e-7cd5-4e00-be86-ecf52ac8c8cf sent a message: 
+N6.7 OCR brut — échantillon mesuré (2026-12-18), fichiers autorisés créés uniquement, aucun commit.
+
+FAIT : outil non intrusif tools/ocr_brut.py ré-OCRise via import tools/ocr_scans.py:ocr_pdf (tesseract 5.5.4, pdftoppm 150 dpi, TMP privé nettoyé) et stocke work/n6-7-ocr-brut/<id>.txt + manifeste.json (sha256, octets, pages, durée, source). Sélection --echantillon 3 déterministe : 92 docs fra uniques 1..5 pages triés par id → 00ef43742237f5ce, 01ddd1cb88a1ef00, 045fff6a8cfbf10d. Mode --campagne prêt : 186 docs fra dédupliqués par hash de ocr-index.jsonl → 76 contenus uniques (représentant = plus petit id), NON lancé, aucun des 76 contenus n'est prétendu stocké.
+
+MESURE : `python3 tools/ocr_brut.py --echantillon 3` → 3 ok, 0 refus, 9 pages, 13 010 caractères, 13 458 octets, 87,865 s (1,214 + 11,099 + 75,550 s). Rejeu `--id 00ef43742237f5ce` : sha256 identique 98250e358c862fb38d6df9660940bce453877523d5bccf1629a993669545b630 (1,209 s). Tests : `python3 tools/tests/test_ocr_brut.py` → 8 tests OK en 2,85 s.
+
+CONTRÔLE NÉGATIF : fichier texte non-PDF ou vide → REFUS ... PDF_SANS_PAGES, rc 1, aucun .txt créé, manifeste termine_avec_refus. Refus nommés mesurés via CLI : PDF_ABSENT, LANGUE_NON_FRA, PAGES_ZERO, PDF_SANS_PAGES (tous rc 1, 0 .txt) ; OCR_VIDE couvert par test unitaire.
+
+FICHIERS : tools/ocr_brut.py, tools/tests/test_ocr_brut.py, reports/rapport-n6-7-ocr-brut.md (10 lignes), reports/n6-7-ocr-brut.json (JSON strict validé), work/n6-7-ocr-brut/ (3 .txt + manifeste.json). Aucun fichier existant modifié ; pyc nettoyés.
+
+LIMITES / FAUX POSSIBLE : échantillon 3/186 seulement ; ré-OCR ≠ texte d'origine non stocké ; rejeu identique mesuré sur 1 doc/1 page ; coût très hétérogène (1,2–75,6 s pour 1–4 pages), campagne non estimée ; en campagne texte plafonné à --pages-max 40 et normalisé par ocr_pdf ; durées/horodatage du manifeste non déterministes.
+
+LIGNE EN-COURS (≤60 mots) : N6.7 OCR brut : échantillon 3 docs fra (00ef…, 01dd…, 045f…) ré-OCRisés avec tools/ocr_brut.py → work/n6-7-ocr-brut/ (13 010 car., 13 458 o., 9 p., 87,9 s ; rejeu identique ; refus et contrôle négatif OK ; JSON/fiche) ; campagne 76 contenus prête via --campagne, non lancée.
+
+PROCHAINE ACTION : lancer la campagne `python3 tools/ocr_brut.py --campagne` (76 contenus uniques) dans une fenêtre CPU, puis rapprocher du rapport N6.7. COMMIT : aucun. BLOCAGE : aucun.
+
+### 🤖 Assistant
+
+⏵ Insertion du résultat OCR brut dans la ligne N6
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap-n-natif.md'); t=p.read_text()\nold=\"**N6.7** OCR français 186 docs / 76 uniques / 3 798 pages, 11 690 observables, **0,4770 vs 0,1529** (p 0,0001), anglais 0,511 \"\nnew=\"**N6.7** OCR français 186 docs / 76 unique … [448 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Estimation du coût d'une campagne OCR brute parallèle (N6.7)
+
+- **bash** `{"command": "nproc; python3 - <<'PY'\nimport json,collections\np='work/dossier-vivant/ocr-index.jsonl'\nrows=[json.loads(l) for l in open(p) if l.strip()]\nfra=[r for r in rows if r.get('langue')=='fra'] if any('langue' in r for r in rows) else []\nprint('ocr-index keys',list(rows[0].keys())[:10])\n … [759 caractères tronqués]`
+
+  ```
+40
+ocr-index keys ['id', 'source', 'relpath', 'erreur', 'ms']
+fra docs 186 uniques approx 74 pages uniques 1228 pages total 3798
+sample pages [('25e7492a43c7fb3d', 1, 'Notes, chiefly intended - Inconnu(e).pdf'), ('5d464305ecf61f8c', 1, '/001.0 WXX@DFROBOT-WXX, New Printout.pdf'), ('38e2dcf921fdec24', 5, '/My Kindle Content/MachineConsciente.pdf'), ('02aa29c0d3a47a26', 40, 'iblio/My Kindle Content/Electronique.pdf'), ('0df16d2ead2f5b34', 40, 're un projet informatique - Eyrolles.pdf')]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 1675720e-7cd5-4e00-be86-ecf52ac8c8cf finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — échantillon N6.7 ré-OCRisé et stocké : 3 docs fra (00ef43742237f5ce, 01ddd1cb88a1ef00, 045fff6a8cfbf10d), 9 pages, 13 010 car., 13 458 octets, 87,865 s, rejeu sha256 identique ; 76 contenus uniques prêts mais campagne NON lancée.
+2. fichiers — tools/ocr_brut.py ; tools/tests/test_ocr_brut.py ; reports/rapport-n6-7-ocr-brut.md ; reports/n6-7-ocr-brut.json ; work/n6-7-ocr-brut/ (3 .txt + manifeste.json).
+3. mesure — python3 tools/ocr_brut.py --echantillon 3 → 3 ok, 0 refus, 87,865 s ; python3 tools/tests/test_ocr_brut.py → 8 tests OK (2,9 s) ; rejeu --id 00ef43742237f5ce → sha256 identique 98250e35… (1,209 s).
+4. contrôle négatif — fichier texte non-PDF ou vide → REFUS PDF_SANS_PAGES, rc 1, aucun .txt, manifeste termine_avec_refus ; refus mesurés PDF_ABSENT, LANGUE_NON_FRA, PAGES_ZERO, PDF_SANS_PAGES (OCR_VIDE en test).
+5. ce qui pourrait le rendre faux — ré-OCR ≠ texte d'origine non stocké ; échantillon 3/186 non représentatif ; coût hétérogène 1,2–75,6 s ; plafond --pages-max 40 et normalisation ocr_pdf ; rejeu mesuré sur 1 doc seulement.
+6. limites — non testé : campagne des 76 contenus (non lancée, 0 stocké), comparaison au texte original, rejeu multi-page/multi-processus, OCR réel au-delà d'1 page.
+7. prochaine action — lancer python3 tools/ocr_brut.py --campagne (76 contenus uniques) en fenêtre CPU puis rapprocher du N6.7.
+8. diff d'état — en-cours (≤60 mots) : N6.7 OCR brut : échantillon 3 docs fra (00ef…, 01dd…, 045f…) ré-OCRisés avec tools/ocr_brut.py → work/n6-7-ocr-brut/ (13 010 car., 13 458 o., 9 p., 87,9 s ; rejeu identique ; refus et contrôle négatif OK ; JSON/fiche) ; campagne 76 contenus prête via --campagne, non lancée.
+9. commit — aucun.
+10. blocage — aucun (campagne non lancée volontairement : coût hétérogène observé).
+
+### 🤖 Assistant
+
+⏵ Point sur int6, N4.13 et proxy v14
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n4-diacritiques work/a62-flux-int6 work/proxy-v14 2>/dev/null | head -30; echo '---'; ls -l tools/a62_flux_int … [179 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:44:59 EST
+---
+work/n4-diacritiques:
+total 0
+---
+-rw-r--r--. 1 stephane stephane 49017 18 déc 11:44 tools/a62_flux_int6.py
+-rw-------. 1 stephane stephane 27636 18 déc 11:44 tools/n4_diacritiques.py
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection rapide du CLI ocr_brut pour concevoir la campagne parallèle
+
+- **bash** `{"command": "grep -n \"add_argument\\|def main\\|def ocr_un\\|def campagne\\|--campagne\\|--id\\|--sortie\\|work\" tools/ocr_brut.py | head -60", "description": "Inspect ocr_brut CLI options", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+7:dans `work/n6-7-ocr-brut/<id>.txt` avec un manifeste JSON (sha256, octets, pages, durée,
+14:  * `--campagne` : lignes `fra` dédupliquées par le champ `hash` de
+15:    `work/dossier-vivant/ocr-index.jsonl` (76 contenus uniques attendus sur les 186 documents),
+17:  * `--id ID` : traite une ligne précise (rejeu, contrôle des refus).
+26:  python3 tools/ocr_brut.py --campagne
+27:  python3 tools/ocr_brut.py --id <id> --sortie /tmp/essai
+47:TERMES_DEFAUT = RACINE / "work/dossier-vivant/termes-ocr.jsonl"
+48:OCR_INDEX_DEFAUT = RACINE / "work/dossier-vivant/ocr-index.jsonl"
+49:SORTIE_DEFAUT = RACINE / "work/n6-7-ocr-brut"
+330:def main(argv=None) -> int:
+333:    g.add_argument("--echantillon", type=int, metavar="N",
+335:    g.add_argument("--campagne", action="store_true",
+337:    g.add_argument("--id", dest="id_cible", help="traite une ligne précise (rejeu/refus)")
+338:    ap.add_argument("--entree", type=pathlib.Path, default=TERMES_DEFAUT)
+339:    ap.add_argument("--index-ocr", type=pathlib.Path, default=OCR_INDEX_DEFAUT)
+340:    ap.add_argument("--sortie", type=pathlib.Path, default=SORTIE_DEFAUT)
+341:    ap.add_argument("--pages-max", type=int, default=40)
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la campagne OCR brute parallèle (N6.7, 76 contenus)
+
+- **subagent** `{"description": "N6.7 campagne OCR brute parallèle", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 50 min (si dépassé, arrête-toi proprement et rends le partiel mesuré). **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichie … [2712 caractères tronqués]`
+
+  ```
+started subagent aed44b73-d356-401f-9360-1e682d58433f
+  ```
+
+### 🤖 Assistant
+
+⏵ Allègement supplémentaire de reports/README pour les dernières fiches
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('| [`rapport-protocole-date.md`]'):\n        lines[i]='| [`rapport-protocole-date.md`](rapport-protocole-date.md) | **Panini** — pro … [901 caractères tronqués]`
+
+  ```
+2756 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents int6/N4.13/proxy/OCR campagne
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls -lt work/n4-diacritiques work/a62-flux-int6 work/proxy-v14 work/n6- … [163 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:45:53 EST
+---
+work/n4-diacritiques:
+total 152
+-rw-r--r--. 1 stephane stephane   239 18 déc 11:45 train.log
+-rw-r--r--. 1 stephane stephane  5868 18 déc 11:45 manifeste.json
+-rw-r--r--. 1 stephane stephane  3311 18 déc 11:45 preregistrement.md
+-rw-r--r--. 1 stephane stephane 37260 18 déc 11:45 corpus_train_accentue_ajoute.jsonl
+-rw-r--r--. 1 stephane stephane 94774 18 déc 11:45 corpus_train_augmente.jsonl
+
+work/a62-flux-int6:
+total 4
+-rw-r--r--. 1 stephane stephane 2241 18 déc 11:45 resume.txt
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du résumé int6 (A6.2)
+
+- **bash** `{"command": "cat work/a62-flux-int6/resume.txt 2>/dev/null", "description": "Read A6.2 int6 measurement summary", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== A6.2 — FLUX D'EXPERTS QUANTIFIÉ PAR GROUPES (int6 G=16/32/64, int4 G=32) ===
+  modèle : work/n2h/base-propre.drvm (6 blocs, 8 experts, top-2)
+  corpus : data/corpus_en_val.txt · train/dev/test = 2048 / 512 / 1024 jetons · seq=128 · fuite=0 o
+  flux f32 : top1 4658688 · top2 9317376 · dense 37269504 o/jeton
+
+  régime                           schéma      k  flux o/jet   ÷top2  ÷dense       PPL   ΔPPL% qual. ÷10/top2 ÷10/dense
+  controle_f32_appris_top1         f32         1     4658688    2.00    8.00   32.2952    0.00   oui      non       non
+  controle_f32_oracle_top2         f32         2     9317376    1.00    4.00    35.987   11.43   non      non       non
+  int6_g16_appris_top1             int6_g16    1     1164672    8.00   32.00   32.2614   -0.10   oui      non       non
+  int6_g32_appris_top1             int6_g32    1     1019088    9.14   36.57   32.1865   -0.34   oui      non       non
+  int6_g64_appris_top1             int6_g64    1      946320    9.85   39.38   32.4714    0.55   oui      non       non
+  int4_g32_appris_top1             int4_g32    1      727920   12.80   51.20   32.4768    0.56   oui      OUI       OUI
+  int2_g32_appris_top1             int2_g32    
+… [1007 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la finalisation du rapport int6 et de N4.13
+
+- **bash** `{"command": "sleep 10; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n4-diacritiques work/proxy-v14 work/n6-7-ocr-brut-campagne 2>/dev/null | head -30", "description": " … [108 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:46:19 EST
+---
+work/n4-diacritiques:
+total 152
+-rw-r--r--. 1 stephane stephane   874 18 déc 11:46 train.log
+-rw-r--r--. 1 stephane stephane  5868 18 déc 11:45 manifeste.json
+-rw-r--r--. 1 stephane stephane  3311 18 déc 11:45 preregistrement.md
+-rw-r--r--. 1 stephane stephane 37260 18 déc 11:45 corpus_train_accentue_ajoute.jsonl
+-rw-r--r--. 1 stephane stephane 94774 18 déc 11:45 corpus_train_augmente.jsonl
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports int6 / N4.13 / proxy / campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; tail -3 work/n4-diacritiques/train.log 2>/dev/null; ls -lt work/a62-fl … [190 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:46:42 EST
+---
+pas 300 · perte 0.0013
+pas 400 · perte 0.0498
+pas 500 · perte 0.0009
+work/a62-flux-int6:
+total 4
+-rw-r--r--. 1 stephane stephane 2241 18 déc 11:45 resume.txt
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des prochains résultats de sous-agents
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; tail -2 work/n4-diacritiques/train.log 2>/dev/null; ls -lt work/proxy- … [164 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:47:09 EST
+---
+}
+end 2026-12-18 16:47:02 UTC
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'évaluation N4.13 et des rapports int6/proxy
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/n4-diacritiques | head -8; echo '---'; ls -lt work/proxy-v14 work/n6-7-ocr-brut-campagne 2>/dev/null … [134 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:47:32 EST
+---
+total 554660
+-rw-r--r--. 1 stephane stephane       510 18 déc 11:47 eval_q28-diacritiques.log
+-rw-r--r--. 1 stephane stephane       490 18 déc 11:47 eval_base_q28_e80.log
+-rw-r--r--. 1 stephane stephane     14166 18 déc 11:47 eval_base_q28_e80.json
+-rw-r--r--. 1 stephane stephane       924 18 déc 11:47 train_meta.json
+-rw-r--r--. 1 stephane stephane      1228 18 déc 11:47 train.log
+-rw-r--r--. 1 stephane stephane 567785774 18 déc 11:47 q28-diacritiques.pt
+-rw-r--r--. 1 stephane stephane      5868 18 déc 11:45 manifeste.json
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture anticipée du résultat N4.13
+
+- **bash** `{"command": "cat work/n4-diacritiques/eval_q28-diacritiques.log 2>/dev/null", "description": "Read N4.13 evaluation log", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+start 2026-12-18 16:47:32 UTC
+commande: /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques/q28-diacritiques.pt --device cuda --jeu tenus_canonique=work/n4-couverture/eval_tenus_canonique.jsonl --jeu tenus_deux_casses=work/n4-couverture/eval_tenus_deux_casses.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques/eval_q28-diacritiques.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'évaluation N4.13 et des rapports int6/proxy
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; cat work/n4-diacritiques/eval_q28-diacritiques.log 2>/dev/null | tail -8; echo '---'; ls -lt work/proxy-v14 work/n6-7-ocr-br … [156 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:47:58 EST
+start 2026-12-18 16:47:32 UTC
+commande: /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques/q28-diacritiques.pt --device cuda --jeu tenus_canonique=work/n4-couverture/eval_tenus_canonique.jsonl --jeu tenus_deux_casses=work/n4-couverture/eval_tenus_deux_casses.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques/eval_q28-diacritiques.json
+[tenus_canonique] préfixe 78/80 · exact 78/80
+[tenus_deux_casses] préfixe 154/160 · exact 153/160
+end 2026-12-18 16:47:57 UTC
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la rédaction des rapports N4.13 et int6
+
+- **bash** `{"command": "sleep 12; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls -lt work/proxy-v14 work/n6-7-ocr-brut-campagne 2>/dev/null | head - … [166 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:48:16 EST
+---
+---
+total 554716
+-rw-r--r--. 1 stephane stephane     20467 18 déc 11:47 synthese.json
+-rw-r--r--. 1 stephane stephane       640 18 déc 11:47 eval_q28-diacritiques.log
+-rw-r--r--. 1 stephane stephane     36254 18 déc 11:47 eval_q28-diacritiques.json
+-rw-r--r--. 1 stephane stephane       490 18 déc 11:47 eval_base_q28_e80.log
+-rw-r--r--. 1 stephane stephane     14166 18 déc 11:47 eval_base_q28_e80.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance discrète du sous-agent proxy v14 pour un noyau minimal
+
+- **send_message** `{"agent_id": "4d47d0b0-17d9-41f5-a045-508e97833420", "message": "Point de cadrage : écris immédiatement un noyau minimal de `tools/proxy_v14.py` (≤80 lignes, chargement du npz d'états par adapter + checkpoint npz numpy + calibration) et exécute-le ; n'ouvre aucun gros fichier avec read. Si une pièce … [77 caractères tronqués]`
+
+  ```
+message delivered to agent 4d47d0b0-17d9-41f5-a045-508e97833420
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports N4.13, int6 et proxy
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-a6.2-flux-int6.md reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md 2>/dev/null; echo '---'; ls -lt work/proxy-v14 work/n6-7-ocr-brut-campagne 2>/dev/null | head -20", "description": "Wait and check report … [65 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:48:45 EST
+-rw-r--r--. 1 stephane stephane 5250 2026-12-18 11:48 reports/rapport-a6.2-flux-int6.md
+---
+work/proxy-v14:
+total 96
+-rw-r--r--. 1 stephane stephane 22602 18 déc 11:48 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 73521 18 déc 11:48 predictions-chef-dudh.npz
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict A6.2 int6/int4 groupé
+
+- **bash** `{"command": "sed -n '1,22p' reports/rapport-a6.2-flux-int6.md", "description": "Read A6.2 int6/int4 verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# A6.2 — flux d'experts quantifié par groupes (int6/int4) : porte ÷10 vs top-2 **ATTEINTE** par int4 G=32
+- **Chiffre** : quantification **int4 par groupes de 32** (échelle f32/groupe) sur les tenseurs d'experts, politique apprise top-1 k=1 : PPL test **32,4768** (référence f32 apprise top-1 **32,2952**, ΔNLL +0,00561 [IC95 −0,01636 ; +0,02806], +0,56 %), **≤ seuil qualité 32,618152** (1,01 × 32,2952), flux **727 920 o/jeton** = **÷12,8000** vs top-2 f32 (**9 317 376**) et **÷51,2000** vs dense f32 (**37 269 504**) → **porte qualité ET flux ≤ 931 737,6 : ATTEINTE**.
+- **Chiffre (int6)** : G=16 PPL 32,2614 / flux 1 164 672 (÷8,00, non) ; G=32 PPL 32,1865 / flux 1 019 088 (÷9,14, non) ; G=64 PPL 32,4714 (qualité oui) / flux **946 320** (÷9,8459, **non** : dépasse 931 737,6 de 14 582,4 o, soit 6,50 bits/param effectifs > 6,4).
+- **Mesure** : `~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json reports/a6.2-flux-int6.json` → **14,462 s**, JSON strict sans NaN/Inf ; **10 tests verts** : `~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6 -v` (6,239 s).
+- **Dispositif** : `work/n2h/base-propre.drvm` (11,8 M paramètres, 6 blocs, 8 experts, top-2), corpus `data/corpus_
+… [2320 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de la porte A6.2 ÷10 atteinte (int4 groupé) dans tous les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:80])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n\n# fiche A6.2\nrep('docs/pilotage/backlog/A6.2-moe-local.md',[\n(\"**18/12 … [6152 caractères tronqués]`
+
+  ```
+MISS docs/pilotage/roadmap-a-moteur.md **A6.2** : chronomètre par couche **fait**
+  en-cours · 1747 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2764 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la ligne A6 pour corriger la prochaine action
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\nfor l in pathlib.Path('docs/pilotage/roadmap-a-moteur.md').read_text().splitlines():\n if l.startswith('| **A6**'):\n  cells=[c.strip() for c in l.split('|')[1:-1]]\n  print(len(cells)); print(cells[3][:500])\nPY", "description": "Inspect roadmap A6 row … [76 caractères tronqués]`
+
+  ```
+4
+**A6.2** : flux **16,6 Mo = 3,12 %** du fichier, **5 400 o/bloc/jeton** ; experts **1,097 Go/jeton** en RAM (11,4× le fichier), le disque ne voit que le chargement ; chrono 23/24 à ±2 %, MLP 84,6 % ; cache d'abord, routage à 32 jetons r 0,84 ; compteur 1,097 Go/jeton (0,773 au lot 4) ; coupe 12+12 à +0,4 % (3 584 o/jeton) ; trace v3 2,12 % pour +0,12 % de PPL ; lot 32 ×1,64 de temps, ÷4,4 de flux, −0,03 % PPL ; **HC 17/12** : 1 638 400 val/jeton = 6,55 Mo f32, 838,86 Mo/passe de 128, borne haute
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des rapports N4.13, proxy v14 et campagne OCR
+
+- **bash** `{"command": "sleep 12; date; ls -l --time-style=long-iso reports/rapport-n4-13-diacritiques.md reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls -lt work/proxy-v14 work/n4-diacritiques work/n6-7-ocr-brut-campagne 2>/dev/null | head -30", "descrip … [119 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:49:40 EST
+-rw-------. 1 stephane stephane 8010 2026-12-18 11:49 reports/rapport-n4-13-diacritiques.md
+---
+work/proxy-v14:
+total 96
+-rw-r--r--. 1 stephane stephane 22602 18 déc 11:48 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 73521 18 déc 11:48 predictions-chef-dudh.npz
+
+work/n4-diacritiques:
+total 554716
+-rw-r--r--. 1 stephane stephane     20467 18 déc 11:47 synthese.json
+-rw-r--r--. 1 stephane stephane       640 18 déc 11:47 eval_q28-diacritiques.log
+-rw-r--r--. 1 stephane stephane     36254 18 déc 11:47 eval_q28-diacritiques.json
+-rw-r--r--. 1 stephane stephane       490 18 déc 11:47 eval_base_q28_e80.log
+-rw-r--r--. 1 stephane stephane     14166 18 déc 11:47 eval_base_q28_e80.json
+-rw-r--r--. 1 stephane stephane       924 18 déc 11:47 train_meta.json
+-rw-r--r--. 1 stephane stephane      1228 18 déc 11:47 train.log
+-rw-r--r--. 1 stephane stephane 567785774 18 déc 11:47 q28-diacritiques.pt
+-rw-r--r--. 1 stephane stephane      5868 18 déc 11:45 manifeste.json
+-rw-r--r--. 1 stephane stephane      3311 18 déc 11:45 preregistrement.md
+-rw-r--r--. 1 stephane stephane     37260 18 déc 11:45 corpus_train_accentue_ajoute.jsonl
+-rw-r--r--. 1 stephane stephane     
+… [46 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict N4.13 (diacritiques)
+
+- **bash** `{"command": "sed -n '1,24p' reports/rapport-n4-13-diacritiques.md", "description": "Read N4.13 diacritics augmentation verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# N4.13 — 30 mots accentués ajoutés au train N4.11 : 78/80 exact (97,50 %) sur E80
+> **Chiffre** : 78/80 exact (97,50 %) et préfixe 78/80 sur E80 (8 règles × 10 mots tenus) ; référence N4.11 73/80 (91,25 %), gain +5 items ; E160 indicatif 153/160 exact (95,62 %), préfixe 154/160 (96,25 %).
+> **Mesure** : `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-diacritiques/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-diacritiques/q28-diacritiques.pt` puis `work/n4-sft-142m/eval_split.py --device cuda` (greedy 32 octets, arrêt sur `\n`) sur E80 et E160 ; base q28 0/80.
+> **Dispositif** : corpus N4.11 784 paires + 8 règles × 30 mots accentués × 2 casses = 480 paires (1264 paires, graine 0, ajout mélangé par `random.Random(0)` puis concaténé), fuite 0 ; sélection déterministe par fréquence décroissante puis ordre lexicographique dans `data/corpus_fr_train.txt`, hors 49 mots vus et hors 10 mots tenus ni leurs sous-chaînes (vérifié) ; pré-enregistrement horodaté avant entraînement (`work/n4-diacritiques/preregistrement.md`, sha256 `770caf7f...`, écrit 16:45:21 UTC ; entraînement 1
+… [2530 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la longueur des puces avant intégration N4.13
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\nt=pathlib.Path('docs/pilotage/en-cours.md').read_text()\nsec=t.split('## Ce qui est en cours')[1].split('## Les chiffres')[0]\nfor l in sec.splitlines():\n if l.startswith('- '):\n  print(len(l.split()), l[:70])\nPY", "description": "Measure en-cours … [79 caractères tronqués]`
+
+  ```
+49 - **I — interactions (17–18/12).** I01–I12 clos/mesurés ; **I13 Interl
+75 - **A6.2 — flux, routage et quantification (17–18/12).** Flux 16,6 Mo 
+51 - **N1 neural — naturel 10× (17/12).** 45 000 paires, 1 000 val/test, 
+53 - **N1 surface, adaptateur, décodages (17–18/12).** Projection neutre 
+55 - **N2 — porte re-pinnée, palier 1 v4 (17/12).** Porte sur `142m_rope_
+66 - **N4 / N6 / N6.7 (15–17/12).** N4.9 inédites 9/20 exact, N4.10 casse
+75 - **N4.11 — règles couvertes, split par donnée (18/12).** 8 règles cou
+56 - **N6.6f v14 — pièces 1–3 (18/12).** Checkpoint MLP torch sérialisé/r
+45 - **R / D / décisions (17/12).** J4 41/46 désaccords, Panini 26 signat
+35 - **Pilotage (18/12).** Roadmap découpée en pages A/B/N/R ; backlog 50
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de N4.13 (diacritiques) dans fiche, roadmap et état
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/backlog/N4-usage-sft.md',[\n(\"([fiche](../../../reports … [3028 caractères tronqués]`
+
+  ```
+en-cours · 1736 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2768 reports/README.md
+  ```
+
+### 👤 Utilisateur
+
+Agent a619f656-2491-44a5-ac0a-d1fb07c00e6a sent a message: 
+⏵ 1. fait — N4.13 positif pré-enregistré : exact E80 = 78/80 (97,50 %), préfixe 78/80 ; référence N4.11 73/80 (91,25 %) ; E160 indicatif 153/160 exact (95,62 %), préfixe 154/160 (96,25 %) ; base q28 0/80 ; fuite 0 ; échecs restants E80 : 2 sur « île » (maj ÎLE→ÊLE, min ÎLE→éle) ; 5/7 échecs N4.11 corrigés.
+2. fichiers — tools/n4_diacritiques.py ; tools/tests/test_n4_diacritiques.py ; reports/rapport-n4-13-diacritiques.md ; reports/resultats-n4-13-diacritiques.json ; work/n4-diacritiques/ (corpus_train_augmente.jsonl 1264 paires, preregistrement.md, manifeste.json, q28-diacritiques.pt, eval_*.json, synthese.json).
+3. mesure — python3 tools/n4_diacritiques.py --etape preparer puis CUDA_VISIBLE_DEVICES=1 python3 tools/n4_diacritiques.py --etape entrainer (sft_natif.py --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur) puis --etape evaluer (work/n4-sft-142m/eval_split.py, greedy 32 o) → base 0/80, E80 78/80 exact/préfixe, E160 153/160 exact (154/160 préfixe), par règle E80 : repete 10/10, maj 9/10, min 9/10, deux 10/10, parentheses 10/10, guillemets 10/10, crochets 10/10, trois_fois 10/10 ; tests 7 passed.
+4. contrôle négatif — base q28 non entraînée 0/80 (0/80 préfixe) ; fuite des 10 mots tenus 0 occurrence (sous-chaîne insensible à la casse) sur les 1264 paires ; 30 mots sélectionnés uniques/accentués hors vus/tenus et sous-chaînes.
+5. ce qui pourrait le rendre faux — un seul seed, un seul couple lot/lr, 800 pas, 30 mots ajoutés, E80 = 80 paires / 10 mots tenus fixés (1 item = 1,25 point), un seul run, évaluation greedy 32 octets ; sélection top-30 fréquence sans î/ç/ù ; score non testé multi-seed.
+6. limites — non testé : généralisation zéro-shot des règles, stabilité multi-seed, autres corpus/tailles, transfert isolé par accent ; pré-enregistrement 16:45:21 UTC, entraînement 16:46:03–16:47:02 UTC, sha256 prereg 770caf7f5cef6a010df07fe7d21fad635aee2e2a7323afc8c5eb98e61826415c.
+7. prochaine action — tester un second seed et/ou une sélection incluant î (pré-enregistrée séparément) pour cibler « île » ; ne pas requalifier ce run.
+8. diff d'état — en-cours : N4.13 positif pré-enregistré, 78/80 exact E80 (97,50 %) vs 73/80 N4.11, E160 153/160, base 0/80, fuite 0 ; 2 échecs restants sur île ; rapport/JSON/tests livrés, aucun commit.
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Background subagent a619f656-2491-44a5-ac0a-d1fb07c00e6a finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — N4.13 positif pré-enregistré : exact E80 = 78/80 (97,50 %), préfixe 78/80 ; référence N4.11 73/80 (91,25 %) ; E160 indicatif 153/160 exact (95,62 %), préfixe 154/160 (96,25 %) ; base q28 0/80 ; fuite 0 ; échecs restants E80 : 2 sur « île » (maj ÎLE→ÊLE, min ÎLE→éle) ; 5/7 échecs N4.11 corrigés.
+2. fichiers — tools/n4_diacritiques.py ; tools/tests/test_n4_diacritiques.py ; reports/rapport-n4-13-diacritiques.md ; reports/resultats-n4-13-diacritiques.json ; work/n4-diacritiques/ (corpus_train_augmente.jsonl 1264 paires, preregistrement.md, manifeste.json, q28-diacritiques.pt, eval_*.json, synthese.json).
+3. mesure — python3 tools/n4_diacritiques.py --etape preparer puis CUDA_VISIBLE_DEVICES=1 python3 tools/n4_diacritiques.py --etape entrainer (sft_natif.py --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur) puis --etape evaluer (work/n4-sft-142m/eval_split.py, greedy 32 o) → base 0/80, E80 78/80 exact/préfixe, E160 153/160 exact (154/160 préfixe), par règle E80 : repete 10/10, maj 9/10, min 9/10, deux 10/10, parentheses 10/10, guillemets 10/10, crochets 10/10, trois_fois 10/10 ; tests 7 passed.
+4. contrôle négatif — base q28 non entraînée 0/80 (0/80 préfixe) ; fuite des 10 mots tenus 0 occurrence (sous-chaîne insensible à la casse) sur les 1264 paires ; 30 mots sélectionnés uniques/accentués hors vus/tenus et sous-chaînes.
+5. ce qui pourrait le rendre faux — un seul seed, un seul couple lot/lr, 800 pas, 30 mots ajoutés, E80 = 80 paires / 10 mots tenus fixés (1 item = 1,25 point), un seul run, évaluation greedy 32 octets ; sélection top-30 fréquence sans î/ç/ù ; score non testé multi-seed.
+6. limites — non testé : généralisation zéro-shot des règles, stabilité multi-seed, autres corpus/tailles, transfert isolé par accent ; pré-enregistrement 16:45:21 UTC, entraînement 16:46:03–16:47:02 UTC, sha256 prereg 770caf7f5cef6a010df07fe7d21fad635aee2e2a7323afc8c5eb98e61826415c.
+7. prochaine action — tester un second seed et/ou une sélection incluant î (pré-enregistrée séparément) pour cibler « île » ; ne pas requalifier ce run.
+8. diff d'état — en-cours : N4.13 positif pré-enregistré, 78/80 exact E80 (97,50 %) vs 73/80 N4.11, E160 153/160, base 0/80, fuite 0 ; 2 échecs restants sur île ; rapport/JSON/tests livrés, aucun commit.
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Point sur le proxy v14 et la campagne OCR brute
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls -lt work/proxy-v14 work/n6-7-ocr-brut-campagne 2>/dev/null | head -30; echo '---'; ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut|tesseract|proxy' | g … [142 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:50:10 EST
+---
+work/proxy-v14:
+total 96
+-rw-r--r--. 1 stephane stephane 22602 18 déc 11:48 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 73521 18 déc 11:48 predictions-chef-dudh.npz
+---
+ 176551  8-01:54:47  0.0 /usr/bin/gmenudbusmenuproxy
+ 176556  8-01:54:47  0.0 /usr/bin/xembedsniproxy
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des scripts proxy et campagne OCR
+
+- **bash** `{"command": "ls -l tools/proxy_v14.py tools/tests/test_proxy_v14.py tools/ocr_brut_campagne.py tools/tests/test_ocr_brut_campagne.py 2>/dev/null; date", "description": "Check proxy and campaign source files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+-rw-------. 1 stephane stephane 24644 18 déc 11:50 tools/ocr_brut_campagne.py
+-rw-------. 1 stephane stephane 39044 18 déc 11:48 tools/proxy_v14.py
+-rw-------. 1 stephane stephane 13706 18 déc 11:49 tools/tests/test_proxy_v14.py
+ven 18 déc 2026 11:50:18 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent 778e3881-ad18-4228-9a49-dc9ad5c4a5c9 sent a message: 
+A6.2 flux int6/int4 groupé terminé (aucun fichier existant modifié, aucun commit).
+
+Résultat : int4 par groupes de 32 (k=1, politique apprise top-1) ATTEINT la porte ÷10 vs top-2 f32 : PPL test 32,4768 ≤ 32,618152 (1,01×32,2952, ΔNLL +0,00561 [−0,01636 ; +0,02806]) et flux 727 920 o/jeton ≤ 931 737,6 (÷12,8000 vs top-2 9 317 376 ; ÷51,2000 vs dense 37 269 504).
+int6 : G=16 PPL 32,2614 / flux 1 164 672 (÷8,00) ; G=32 PPL 32,1865 / flux 1 019 088 (÷9,14) ; G=64 PPL 32,4714 (qualité oui) / flux 946 320 (÷9,8459, échec flux de 14 582,4 o ; 946 296 avec pool agrégé, échec aussi). 6,5002 bits/param effectifs > 6,4.
+Contrôles négatifs : int2 G=32 PPL 35,4535 (+9,78 %, chute confirmée) ; poids aléatoires PPL 62,6681 (+94,05 %) ; déterminisme quantification écart 0 ; original intact bit-à-bit + SHA identique ; référence f32 reproduite (32,2952 / flux 4 658 688, 9 317 376, 37 269 504) ; 13 refus nommés (BITS_INVALIDE, GROUPE_INVALIDE, VALEUR_NON_FINIE, TENSEUR_VIDE, DIVISIBILITE_EXPERT, AXE_EXPERT_INCONNU, PARAMETRES_INVALIDES, K_INVALIDE) ; JSON strict rejette NaN/Inf.
+Mesure : `~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json reports/a6.2-flux-int6.json` → 14,462 s, JSON strict `drave.a6.2-flux-int6` v1, 8 régimes. Tests : `~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6 -v` → 10 tests OK (6,2–6,6 s).
+Fichiers créés : tools/a62_flux_int6.py, tools/tests/test_a62_flux_int6.py, reports/rapport-a6.2-flux-int6.md, reports/a6.2-flux-int6.json, work/a62-flux-int6/resume.txt et sortie_mesure.log.
+Limites : petit modèle 11,8 M, un corpus, 1 024 jetons test, PTQ sans calibration/réentraînement, pas de 30B, pas de latence, une graine ; marge qualité int4 0,43 %.
+Prochaine action : qualifier int4_g32 sur autres graines/corpus + calibration/réentraînement, mesurer latence/coût réel des échelles, puis 30B ; tester int6 G=128/partage d'échelles.
+
+### 🤖 Assistant
+
+⏵ Attente des résultats proxy v14 et campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls -lt work/proxy-v14 work/n6-7-ocr-brut-campagne 2>/dev/null | head -25; echo '---'; ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut|tesseract| … [161 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:50:44 EST
+-rw-------. 1 stephane stephane 8858 2026-12-18 11:50 reports/rapport-proxy-v14-chef.md
+---
+work/proxy-v14:
+total 96
+-rw-r--r--. 1 stephane stephane 22602 18 déc 11:48 mesure-copie.json
+-rw-r--r--. 1 stephane stephane 73521 18 déc 11:48 predictions-chef-dudh.npz
+---
+1931588       00:00 25.5 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m py_compile tools/ocr_brut_campagne.py && python3 -c " from tools import ocr_brut_campagne as oc docs, sel = oc.preparer_selection() print('sel', sel['n_selectionnes'], sel['n_hash_uniques'], sel['n_documents_fra'], sel['conforme_attendu'], sel['ids'][:2], sel['ids'][-1]) print('pages_decl', sel['pages_declarees_total']) try:     oc.preparer_selection(attendu=75) except oc.RefusCampagne as e:     print('refus attendu', e.code) " && echo "---neg---" && time python3 tools/ocr_brut_campagne.py --controle-negatif-seul && echo "rc=$?" && date
+1931602       00:00  150 python3 tools/ocr_brut_campagne.py --controle-negatif-seul
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 778e3881-ad18-4228-9a49-dc9ad5c4a5c9 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — chiffre : int4 groupé G=32 (k=1, top-1 appris) atteint la porte ÷10 vs top-2 f32 : PPL test 32,4768 ≤ 32,618152 (1,01 × 32,2952), flux 727 920 o/jeton ≤ 931 737,6 (÷12,80 vs top-2, ÷51,20 vs dense) ; int6 G=64 PPL 32,4714 mais flux 946 320 (÷9,85, échec) ; int6 G=16/32 flux 1 164 672/1 019 088.
+2. fichiers — chemins : `tools/a62_flux_int6.py`, `tools/tests/test_a62_flux_int6.py`, `reports/rapport-a6.2-flux-int6.md`, `reports/a6.2-flux-int6.json`, `work/a62-flux-int6/` ; aucun fichier existant modifié.
+3. mesure — commande + résultat : `~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json reports/a6.2-flux-int6.json` → 14,462 s, JSON strict 8 régimes ; `~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6 -v` → 10 tests OK (6,2–6,6 s).
+4. contrôle négatif — ce qui échoue : int2 G=32 PPL 35,4535 (+9,78 %) ; poids aléatoires PPL 62,6681 (+94,05 %) ; déterminisme 0 ; référence f32 reproduite ; original intact SHA ; 13 refus nommés ; JSON strict rejette NaN/Inf.
+5. ce qui pourrait le rendre faux : marge qualité int4 faible (0,43 %, IC95 ΔNLL inclut 0), un seul corpus/graine, 1 024 jetons de test, politique entraînée sur f32, PTQ sans calibration, débit = compte d'octets non matériel.
+6. limites — non testé : petit modèle 11,8 M, un corpus, 1 024 jetons, PTQ naïf, pas de run 30B, pas de latence, une seule graine.
+7. prochaine action : qualifier int4_g32 sur autres graines/corpus avec calibration/réentraînement, mesurer latence/coût réel des échelles, puis 30B ; tester int6 G=128/partage d'échelles.
+8. diff d'état — ligne pour en-cours : A6.2 flux int6/int4 groupé mesuré (outil `a62_flux_int6.py`, JSON strict, 10 tests verts) ; int4 G=32 atteint la porte ÷10 vs top-2 (PPL 32,4768, flux 727 920) ; int6 G=64 échoue le flux (946 320) ; contrôles int2 35,4535, aléatoire 62,6681 ; limite 11,8 M/PTQ.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict proxy v14
+
+- **bash** `{"command": "sed -n '1,24p' reports/rapport-proxy-v14-chef.md 2>/dev/null", "description": "Read proxy v14 verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Rapport — proxy bout-en-bout v14 : états natifs fins-de-mots → chef MLP torch → calibration → lexique
+
+> **Ligne de roadmap** : **N6.6f/v14 pièce 4** (proxy bout-en-bout, suite des pièces 1–3) · **Date** : 2026-12-18
+> **Verdict (chiffre)** : ✅ **proxy mesuré sur 3 articles DUDH français (150 états × 5 folds moyennisés)** — calibration chef : couverture **0,8053**, inconnu **0,1947**, confiance **0,2340** (lexique **0,2193**), statut Ł3 **31 vrai / 11 inconnu / 0 faux** contre **33 / 9 / 0** pour le lexique (2 divergences `№`, art. 1 et 3) ; **53 paires** alignées couvertes (47 mots uniques) : corrélation de profil **0,9777** mais corrélation centrée **0,0745**, MRR **0,1262** (aléatoire uniforme **0,0944**, identité lexique **1,0000** triviale). **Le chef reste sous le lexique et n'est pas intégré.**
+> **Mesure** : `python3 tools/proxy_v14.py --json reports/proxy-v14-chef.json --work work/proxy-v14` → `reports/proxy-v14-chef.json` strict relu, `work/proxy-v14/predictions-chef-dudh.npz` (5×150×14 + moyenne), 150 lignes, 3 articles `fra` de `data/udhr/_fra.txt` (lignes 1–3, identiques à `articles_propres.jsonl`), 76 mots de contenu dont 55 connus, 3×14 atomes.
+> **Dispositif** : é
+… [3667 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du proxy v14 (pièce 4) dans roadmap, manques et état
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"([calibration](../../reports/r … [1748 caractères tronqués]`
+
+  ```
+en-cours · 1754 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2775 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la campagne OCR brute en cours
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-proxy-v14-chef.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-brut-campagne 2>/dev/null | head -20; echo '---'; ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut|tesseract|pdftoppm' | grep -v grep  … [132 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:51:02 EST
+-rw-------. 1 stephane stephane 8858 2026-12-18 11:50 reports/rapport-proxy-v14-chef.md
+---
+total 16
+-rw-r--r--. 1 stephane stephane 7347 18 déc 11:50 manifeste.json
+-rw-r--r--. 1 stephane stephane   72 18 déc 11:50 059f5a65f460e372.txt
+-rw-r--r--. 1 stephane stephane  363 18 déc 11:50 00ef43742237f5ce.txt
+-rw-r--r--. 1 stephane stephane    0 18 déc 11:50 campagne.log
+---
+1931771       00:05  1.6 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/n6-7-ocr-brut-campagne && python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3 > work/n6-7-ocr-brut-campagne/campagne.log 2>&1; echo "EXIT=$?" >> work/n6-7-ocr-brut-campagne/campagne.log
+1931781       00:05  3.8 python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3
+1931790       00:05  2.4 /usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ocr_brut.py --id 01ddd1cb88a1ef00 --entree /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/termes-ocr.jsonl --index-ocr /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/ocr-index.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr-tmp/ocr-brut-campagne-kwy6m90y/worke
+… [4827 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 4d47d0b0-17d9-41f5-a045-508e97833420 sent a message: 
+N6.6f/v14 pièce 4 livrée (proxy bout-en-bout, sans toucher aux fichiers existants, aucun commit/git add).
+FICHIERS : tools/proxy_v14.py (821 l.), tools/tests/test_proxy_v14.py (14 tests verts, pytest et unittest), reports/rapport-proxy-v14-chef.md (10 premières lignes = chiffre, mesure, dispositif, contrôles, ce qui pourrait le rendre faux), reports/proxy-v14-chef.json (strict, sha256 3a00068b078ca9eb1f1f053a6a5fbffb8c5ee9aeccc16475f00b49cfe35a356d), work/proxy-v14/predictions-chef-dudh.npz + mesure-copie.json.
+MESURE : python3 tools/proxy_v14.py --json reports/proxy-v14-chef.json --work work/proxy-v14 → 3 articles DUDH français, 150 états×384, 5 folds appliqués et prédictions normalisées moyennisées puis renormalisées (choix documenté), tête calibration_v14 τ=0,01 sur les mêmes 55 mots couverts (76 mots de contenu) : couverture 0,8053, inconnu 0,1947 (identiques lexique par construction), confiance chef 0,2340 vs lexique 0,2193, statut Ł3 31 vrai/11 inconnu/0 faux vs 33/9/0 (2 divergences № art. 1 et 3) ; 53 paires alignées (47 mots uniques ; 16/32/5) : corr. profil 0,9777 mais corr. centrée 0,0745, MRR 0,1262 vs aléatoire 0,0944 et identité lexique 1,0 triviale ; statut paires 539/41/162 vs 580/160/2, accord 539/742=0,7264. Écart nommé : chef sous le lexique (réf. entraînement MRR 0,0209<0,0262, corr. 0,0878<0,1617), non intégré ; rien ne prétend qu'il bat le lexique.
+CONTRÔLES NÉGATIFS : poids permutés (graine 0) et aléatoires (graine 1, σ=0,1) → distributions normalisées, 10–13 atomes non nuls, divergentes (écart max 0,546/0,515 ; corr. profil −0,090/+0,032 ; MRR 0,091/0,104) ; texte mélangé graine 3 (140 jetons, 102 contenus) → couverture 0, inconnu 1,0, confiance 0, confiance 0, 14 inconnu ; sha256 altéré refusé (chef sha256_altere, lexique CALIB_LEX_SHA256) ; déterminisme identique (sha256_run1=run2=a9f4e82f… sur sortie par défaut) ; JSON strict relu avec refus NaN/Infinity.
+LIMITES : 3 articles, 53 paires/47 mots ; couverture/inconnu partagés avec le lexique ; pas de rôles/ordre/identité, pas de torch, pas d'intégration. PROCHAINE ACTION : accepter la mesure du proxy ou entraîner une tête 384→14 sur paires DUDH pour réduire l'écart de structure par mot. Blocage : aucun.
+
+### 🤖 Assistant
+
+⏵ Validation des tests int6, N4.13 et proxy v14
+
+- **bash** `{"command": "set +e\ntimeout 120 ~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6 2>&1 | tail -5; echo \"int6:$?\"\ntimeout 120 python3 -m pytest tools/tests/test_n4_diacritiques.py -q 2>&1 | tail -4; echo \"n413:$?\"\ntimeout 120 python3 -m pytest tools/tests/test_proxy_v14.py -q 2>& … [150 caractères tronqués]`
+
+  ```
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 6.842s
+
+OK
+int6:0
+.......                                                                  [100%]
+7 passed in 3.34s
+n413:0
+..............                                                           [100%]
+14 passed in 2.21s
+proxy:0
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 4d47d0b0-17d9-41f5-a045-508e97833420 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. Fait — chiffre : proxy bout-en-bout mesuré (chef sous le lexique, non intégré) : couverture 0,8053, inconnu 0,1947, confiance chef 0,2340 vs lexique 0,2193, statut Ł3 31 vrai/11 inconnu/0 faux vs 33/9/0 (2 divergences №) ; 53 paires : corr. centrée 0,0745, MRR 0,1262 (aléatoire 0,0944, identité lexique 1,0 triviale).
+2. Fichiers — tools/proxy_v14.py, tools/tests/test_proxy_v14.py, reports/rapport-proxy-v14-chef.md, reports/proxy-v14-chef.json, work/proxy-v14/{predictions-chef-dudh.npz,mesure-copie.json} ; aucun fichier existant modifié.
+3. Mesure — python3 tools/proxy_v14.py --json reports/proxy-v14-chef.json --work work/proxy-v14 → 3 articles DUDH, 150 états, 5 folds moyennisés, 76 mots de contenu dont 55 connus ; 14 tests verts (pytest 14 passed).
+4. Contrôle négatif — poids permutés/aléatoires non triviaux et divergents (écart max 0,546/0,515, MRR 0,091/0,104) ; texte mélangé → couverture 0/inconnu 1/14 inconnu ; sha256 altéré refusé (sha256_altere, CALIB_LEX_SHA256) ; déterminisme identique ; JSON strict.
+5. Ce qui pourrait le rendre faux — 3 articles/53 paires/47 mots ; couverture-inconnu partagés avec le lexique ; corr. profil 0,9777 portée par le profil moyen (corr. centrée 0,0745) ; confiance non validée ; moyenne 5 folds = choix ; MRR non comparable au checkpoint.
+6. Limites — non testé : rôles/ordre/identité, intégration moteur, golden 3 articles, au-delà des 3 articles DUDH, torch/réentraînement ; texte mélangé sans états natifs précalculés.
+7. Prochaine action — accepter la mesure du proxy ou entraîner une tête 384→14 sur paires DUDH pour réduire l'écart de structure par mot.
+8. Diff d'état (en-cours) — Proxy v14 pièce 4 mesuré : 3 articles DUDH, 150 états, chef 5 folds, calibration couverture 0,8053, confiance 0,2340 vs lexique 0,2193, statut Ł3 31/11/0 vs 33/9/0, 53 paires corr. centrée 0,0745, MRR 0,1262 vs 0,0944 ; chef sous lexique, non intégré ; 14 tests verts.
+9. Commit — aucun (pas de git add, aucun fichier existant modifié).
+10. Blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Inspection des options a62_flux_int6 pour un brief de robustesse
+
+- **bash** `{"command": "grep -n \"add_argument\\|def mesurer\\|def main\" tools/a62_flux_int6.py | head -40; echo '---'; grep -n \"CORPUS\\|seed\\|graine\" tools/a62_flux_int6.py | head -40", "description": "Inspect A6.2 int6 tool options for robustness task", "workdir": "/home/stephane/Data13TB/stephane/GitHu … [11 caractères tronqués]`
+
+  ```
+370:def mesurer(modele_chemin: pathlib.Path = MODELE_DEFAUT,
+968:def main(argv: list[str] | None = None) -> int:
+971:    ap.add_argument("--mesure", action="store_true", help="lance la mesure complète")
+972:    ap.add_argument("--json", type=pathlib.Path, default=None,
+974:    ap.add_argument("--modele", type=pathlib.Path, default=MODELE_DEFAUT)
+975:    ap.add_argument("--corpus", type=pathlib.Path, default=CORPUS_DEFAUT)
+976:    ap.add_argument("--n-train", type=int, default=2048)
+977:    ap.add_argument("--n-dev", type=int, default=512)
+978:    ap.add_argument("--n-test", type=int, default=1024)
+979:    ap.add_argument("--seq", type=int, default=128)
+980:    ap.add_argument("--epochs", type=int, default=250)
+981:    ap.add_argument("--lr", type=float, default=0.05)
+982:    ap.add_argument("--device", default="cpu")
+983:    ap.add_argument("--seed", type=int, default=20261218)
+984:    ap.add_argument("--boot", type=int, default=1000)
+---
+14:  * politique linéaire apprise `etat` top-1 k=1, mêmes graines/hyperparamètres ;
+53:CORPUS_DEFAUT = a62.CORPUS_DEFAUT
+347:              seed: int) -> dict[str, float]:
+351:    graine_nom = sum((i + 1) * ord(c) for i, c in enumerate(nom))
+352:  
+… [1251 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de deux sous-agents de robustesse : A6.2 int4 (seed/corpus) et N4.14 (second seed)
+
+- **subagent** `{"description": "A6.2 int4 robustesse seed/corpus", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 35 min. **CONTEXTE STRICT** : ne lis aucun fichier > 70 lignes d'un coup (`sed`/`grep`) ; n'ouvre pas les gros JSON avec read ; CPU uniquement, pas de GPU. Règle a … [2377 caractères tronqués]`
+- **subagent** `{"description": "N4.14 second seed N4.13", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 35 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`sed`/`grep`, `grep -n 'def '`). GPU 1 uniquemen … [1888 caractères tronqués]`
+
+  ```
+started subagent a0fc05da-8094-4e4a-bbe2-3fdefbfc4d61
+  ```
+
+
+  ```
+started subagent 2f085528-fc64-48ed-9622-da9ee605dfad
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la campagne OCR brute et les robustesses A6.2/N4.14
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md 2>/dev/null; echo '---'; tail -5 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-brut-campa … [222 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:52:29 EST
+---
+---
+total 404
+-rw-r--r--. 1 stephane stephane 21822 18 déc 11:52 manifeste.json
+-rw-r--r--. 1 stephane stephane   150 18 déc 11:52 4023af686a2331f8.txt
+-rw-r--r--. 1 stephane stephane 78253 18 déc 11:52 141c49d0bcecfdbe.txt
+-rw-r--r--. 1 stephane stephane    56 18 déc 11:52 37c5164f1f454af4.txt
+-rw-r--r--. 1 stephane stephane  1847 18 déc 11:52 2b675ad04694e54f.txt
+-rw-r--r--. 1 stephane stephane  3147 18 déc 11:52 328e3e71e511766d.txt
+-rw-r--r--. 1 stephane stephane  1959 18 déc 11:52 2313609f03566918.txt
+-rw-r--r--. 1 stephane stephane 63884 18 déc 11:52 02aa29c0d3a47a26.txt
+-rw-r--r--. 1 stephane stephane 65009 18 déc 11:52 0a4f14f93e8d03a8.txt
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la campagne OCR brute et des deux robustesses
+
+- **bash** `{"command": "sleep 15; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -3 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md 2>/dev/null; ls -lt work/n4-seed2 work/a … [171 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:52:59 EST
+31
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats A6.2 robustesse, N4.14 et campagne OCR
+
+- **bash** `{"command": "sleep 20; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; echo '---'; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md 2>/dev/null; ls -lt work/n4-seed2 work/a6.2-int4-robustesse  … [151 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:53:26 EST
+31
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+work/a6.2-int4-robustesse:
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des robustesses et de la campagne OCR
+
+- **bash** `{"command": "sleep 20; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -3 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md 2>/dev/null; ls -lt work/a6.2-int4-robus … [168 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:53:51 EST
+34
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+work/a6.2-int4-robustesse:
+total 32
+-rw-r--r--. 1 stephane stephane 32388 18 déc 11:53 mesure_A_seed7_en.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des prochains résultats (A6.2 robustesse, N4.14, OCR)
+
+- **bash** `{"command": "sleep 20; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -3 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md reports/rapport-n6-7-ocr-brut-campagne.m … [196 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:54:17 EST
+37
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+work/a6.2-int4-robustesse:
+total 64
+-rw-r--r--. 1 stephane stephane 32368 18 déc 11:53 mesure_B_seed20261218_fr.json
+-rw-r--r--. 1 stephane stephane 32388 18 déc 11:53 mesure_A_seed7_en.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture anticipée des deux runs de robustesse A6.2 int4
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,glob\nfor f in sorted(glob.glob('work/a6.2-int4-robustesse/mesure_*.json')):\n d=json.load(open(f))\n print('\\n',f)\n print(json.dumps(d.get('verdict'),ensure_ascii=False)[:800])\nPY", "description": "Summarize A6.2 int4 robustness run verdicts", "workdir" … [52 caractères tronqués]`
+
+  ```
+work/a6.2-int4-robustesse/mesure_A_seed7_en.json
+{"reference_qualite": "controle_f32_appris_top1", "perplexite_reference_f32": 32.2952, "seuil_qualite_ppl": 32.618152, "seuil_qualite_formule": "PPL_test <= 1.01 * 32.2952 = 32.618152", "seuil_qualite_ppl_mesure": 32.618152, "seuil_reduction_div10": 10.0, "reference_cout_top2_f32_par_jeton": 9317376, "reference_cout_dense_f32_par_jeton": 37269504, "seuil_flux_div10_vs_top2_f32": 931737.6, "candidats_groupes": ["int6_g16_appris_top1", "int6_g32_appris_top1", "int6_g64_appris_top1", "int4_g32_appris_top1"], "candidats_porte_atteinte_vs_top2_f32": ["int4_g32_appris_top1"], "candidats_porte_qualite": ["int6_g16_appris_top1", "int6_g32_appris_top1", "int6_g64_appris_top1", "int4_g32_appris_top1"], "candidats_porte_flux_div10_vs_top2_f32": ["int4_g32_appris_top1"], "porte_div10_atteinte_vs_top2_
+
+ work/a6.2-int4-robustesse/mesure_B_seed20261218_fr.json
+{"reference_qualite": "controle_f32_appris_top1", "perplexite_reference_f32": 3.9254, "seuil_qualite_ppl": 32.618152, "seuil_qualite_formule": "PPL_test <= 1.01 * 32.2952 = 32.618152", "seuil_qualite_ppl_mesure": 3.964654, "seuil_reduction_div10": 10.0, "reference_cout_top2_f32_par_jeton": 9
+… [508 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports de robustesse et de la campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -3 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md reports/rapport-n6-7-ocr-brut-campagne.m … [183 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:54:45 EST
+40
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports A6.2 robustesse, N4.14 et campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -2 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md 2>/dev/null; ls -lt work/n4-seed2 work/a … [160 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:55:14 EST
+46
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+work/n4-seed2:
+total 4
+-rw-r--r--. 1 stephane stephane 1818 18 déc 11:55 preregistrement.md
+
+work/a6.2-int4-robustesse:
+total 64
+-rw-r--r--. 1 stephane stephane 32368 18 déc 11:53 mesure_B_seed20261218_fr.json
+-rw-r--r--. 1 stephane stephane 32388 18 déc 11:53 mesure_A_seed7_en.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats en cours (campagne OCR, robustesse A6.2, N4.14)
+
+- **bash** `{"command": "sleep 20; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -2 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md 2>/dev/null; ls -lt work/n4-seed2 2>/dev … [131 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:55:40 EST
+48
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+total 8
+-rw-r--r--. 1 stephane stephane  126 18 déc 11:55 train.log
+-rw-r--r--. 1 stephane stephane 1818 18 déc 11:55 preregistrement.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de la campagne OCR et des robustesses
+
+- **bash** `{"command": "sleep 15; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -2 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md reports/rapport-n6-7-ocr-brut-campagne.m … [169 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:56:06 EST
+51
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+pas 500 · perte 0.0021
+pas 600 · perte 0.0056
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin des trois sous-agents actifs
+
+- **bash** `{"command": "sleep 20; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -2 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-a6.2-int4-robustesse.md reports/rapport-n4-14-seed2.md reports/rapport-n6-7-ocr-brut-campagne.m … [174 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:56:33 EST
+57
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+total 554496
+-rw-r--r--. 1 stephane stephane       526 18 déc 11:56 eval_seed2.log
+-rw-r--r--. 1 stephane stephane       887 18 déc 11:56 train_meta.json
+-rw-r--r--. 1 stephane stephane 567784779 18 déc 11:56 q28-seed2.pt
+-rw-r--r--. 1 stephane stephane       298 18 déc 11:56 train.log
+-rw-r--r--. 1 stephane stephane      1818 18 déc 11:55 preregistrement.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'évaluation N4.14 et des derniers résultats
+
+- **bash** `{"command": "sleep 15; date; cat work/n4-seed2/eval_seed2.log 2>/dev/null | tail -8; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-14-seed2.md reports/rapport-a6.2-int4-robustesse.md 2>/dev/null; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l", "description": "Check N4.14 eval … [76 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:56:52 EST
+start 2026-12-18 16:56:18 UTC
+commande: /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-seed2/q28-seed2.pt --device cuda --jeu tenus_canonique=work/n4-couverture/eval_tenus_canonique.jsonl --jeu tenus_deux_casses=work/n4-couverture/eval_tenus_deux_casses.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-seed2/eval_seed2.json
+[tenus_canonique] préfixe 73/80 · exact 73/80
+[tenus_deux_casses] préfixe 146/160 · exact 146/160
+end 2026-12-18 16:56:48 UTC
+---
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+62
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la finalisation N4.14 / A6.2 robustesse / OCR campagne
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n4-14-seed2.md reports/rapport-a6.2-int4-robustesse.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -2 work/n6-7-ocr-brut-campagne/campagne.lo … [167 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:57:12 EST
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+---
+66
+---
+total 554536
+-rw-r--r--. 1 stephane stephane       473 18 déc 11:56 eval_base.log
+-rw-r--r--. 1 stephane stephane       608 18 déc 11:56 eval_seed2.log
+-rw-r--r--. 1 stephane stephane     36257 18 déc 11:56 eval_seed2.json
+-rw-r--r--. 1 stephane stephane       887 18 déc 11:56 train_meta.json
+-rw-r--r--. 1 stephane stephane 567784779 18 déc 11:56 q28-seed2.pt
+-rw-r--r--. 1 stephane stephane       298 18 déc 11:56 train.log
+-rw-r--r--. 1 stephane stephane      1818 18 déc 11:55 preregistrement.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports finaux de la vague
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-14-seed2.md reports/rapport-a6.2-int4-robustesse.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -3 work/n6-7-ocr-brut-campagne/campagne.lo … [129 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:57:38 EST
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+---
+67
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les trois sous-agents restants
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n4-14-seed2.md reports/rapport-a6.2-int4-robustesse.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; ls -lt work/n4-seed2 work/a6.2-int4-robustesse  … [125 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:58:00 EST
+-rw-------. 1 stephane stephane 2624 2026-12-18 11:53 reports/rapport-a6.2-int4-robustesse.md
+---
+69
+work/n4-seed2:
+total 554580
+-rw-r--r--. 1 stephane stephane       597 18 déc 11:57 eval_base.log
+-rw-r--r--. 1 stephane stephane     42106 18 déc 11:57 eval_base.json
+-rw-r--r--. 1 stephane stephane       608 18 déc 11:56 eval_seed2.log
+-rw-r--r--. 1 stephane stephane     36257 18 déc 11:56 eval_seed2.json
+-rw-r--r--. 1 stephane stephane       887 18 déc 11:56 train_meta.json
+-rw-r--r--. 1 stephane stephane 567784779 18 déc 11:56 q28-seed2.pt
+-rw-r--r--. 1 stephane stephane       298 18 déc 11:56 train.log
+-rw-r--r--. 1 stephane stephane      1818 18 déc 11:55 preregistrement.md
+
+work/a6.2-int4-robustesse:
+total 72
+-rw-r--r--. 1 stephane stephane 32368 18 déc 11:57 mesure_B_seed20261218_fr.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports N4.14 et A6.2 robustesse
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-14-seed2.md reports/rapport-a6.2-int4-robustesse.md reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; echo '---'; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; ls -lt work/n4-seed2 work/a6.2-int4-robustesse  … [121 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:58:26 EST
+-rw-------. 1 stephane stephane 11746 2026-12-18 11:58 reports/rapport-a6.2-int4-robustesse.md
+-rw-r--r--. 1 stephane stephane  3614 2026-12-18 11:58 reports/rapport-n4-14-seed2.md
+---
+72
+work/n4-seed2:
+total 554580
+-rw-r--r--. 1 stephane stephane       597 18 déc 11:57 eval_base.log
+-rw-r--r--. 1 stephane stephane     42106 18 déc 11:57 eval_base.json
+-rw-r--r--. 1 stephane stephane       608 18 déc 11:56 eval_seed2.log
+-rw-r--r--. 1 stephane stephane     36257 18 déc 11:56 eval_seed2.json
+-rw-r--r--. 1 stephane stephane       887 18 déc 11:56 train_meta.json
+-rw-r--r--. 1 stephane stephane 567784779 18 déc 11:56 q28-seed2.pt
+-rw-r--r--. 1 stephane stephane       298 18 déc 11:56 train.log
+-rw-r--r--. 1 stephane stephane      1818 18 déc 11:55 preregistrement.md
+
+work/a6.2-int4-robustesse:
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des verdicts A6.2 robustesse et N4.14
+
+- **bash** `{"command": "echo '=== A6.2 robustesse ==='; sed -n '1,18p' reports/rapport-a6.2-int4-robustesse.md; echo '=== N4.14 ==='; sed -n '1,18p' reports/rapport-n4-14-seed2.md", "description": "Read robustness report verdicts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== A6.2 robustesse ===
+# A6.2 — robustesse de int4 groupé G=32 : porte tenue sur A (graine 7), négatif nommé sur B (corpus FR)
+- **Chiffre** : A (`--seed 7`, anglais) `int4_g32` PPL **32,4768** (réf f32 **32,2952**, +0,56 %, ≤ seuil 32,618152), flux **727 920 o/jeton** (÷12,8 vs top-2 9 317 376, ÷51,2 vs dense) → **porte ATTEINTE** ; B (français, graine 20261218) PPL **3,9899** (réf f32 **3,9254**, +1,64 %, **> seuil 3,964654**), flux **727 920** (÷12,8) → **qualité NON, flux OUI → PORTE_NON_ATTEINTE_QUALITE**. Bilan : **1/2, la porte ne tient pas sur les deux**.
+- **Mesure** : CLI existant `tools/a62_flux_int6.py --mesure`, deux runs CPU (~15,5 s chacun ; orchestré : A 15,917 s, B 15,453 s), JSON agrégé strict sans NaN/Inf ; test léger de l'orchestrateur `TEST_LEGER_OK`.
+- **Dispositif** : `work/n2h/base-propre.drvm` (11,8 M, 6 blocs, 8 experts, top-2), tranches 0..2048 / 10000..10512 / 20000..21024, seq 128, politique apprise top-1, PTQ int4 G=32 sur 30 tenseurs d'experts (routeur et `down.bias` f32). Qualité recalculée relativement à la **référence f32 du même run** (≤1,01×) car le CLI utilise `SEUIL_PPL = 32,618152` en dur.
+- **Contrôle négatif** : `int2_g32` PPL **35,4535** (
+… [2961 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de la robustesse A6.2 (négatif FR) et de N4.14 (seed 2)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n\n# A6.2 fiche\nrep('docs/pilotage/backlog/A6.2-moe-local.md',[\n(\"int2 G= … [7112 caractères tronqués]`
+
+  ```
+en-cours · 1757 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 👤 Utilisateur
+
+Agent 2f085528-fc64-48ed-9622-da9ee605dfad sent a message: 
+N4.14 terminé (GPU 1, pré-enregistré avant entraînement). Critère gelé : POSITIF si exact(E80) seed=2 >= 64/80 (80 %), base q28 0/80, fuite 0.
+- Verdict : POSITIF_N4_14_SEED2 — E80 seed=2 = 73/80 (91,25 %), préfixe 73/80 ; E160 indicatif = 146/160 (91,25 %). Seed=1 = 78/80 (97,50 %, delta -5). Base q28 fraîche = 0/80 (E160 0/160), fuite mots tenus = 0 occurrence sur 1264 paires.
+- Entraînement : même corpus work/n4-diacritiques/corpus_train_augmente.jsonl (sha256 77c9a94d…), depuis work/nuit-26-11/q28.pt, seed=2 (torch.manual_seed(2), random.Random(2)), 800 pas, lot 4, lr 1e-4, terminateur, sans modifier tools/sft_natif.py.
+- Fichiers créés uniquement : tools/n4_seed2.py, tools/tests/test_n4_seed2.py (6 tests passent), work/n4-seed2/{preregistrement.md,q28-seed2.pt,train.log,train_meta.json,eval_seed2.json,eval_base.json}, reports/rapport-n4-14-seed2.md, reports/resultats-n4-14-seed2.json. Aucun fichier existant modifié, aucun commit, pas de git add.
+- Échecs E80 seed=2 : 7/80, tous sur le mot tenu « île » (obtenu « êle » / « ÊLE ») ; les autres règles 9/10 ou 10/10.
+- Limites : deux seeds seulement (pas preuve de stabilité multi-seed complète), un seul corpus/hyperparamètres, E80=80 paires, comparaison seed=1 réutilise l'éval N4.13 existante.
+- Ligne en-cours (23 mots) : N4.14 seed=2 : POSITIF_N4_14_SEED2 — E80 73/80 (91.25 %), base 0/80, fuite 0, seed=1 78/80 ; deux seeds seulement, pas preuve multi-seed complète.
+- Blocage : aucun. Prochaine action : 3–5 seeds supplémentaires, même protocole pré-enregistré, moyenne/écart-type E80.
+
+### 👤 Utilisateur
+
+Background subagent 2f085528-fc64-48ed-9622-da9ee605dfad finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — seed=2 tient 73/80 exact sur E80 (91,25 %, POSITIF_N4_14_SEED2 ≥ 64/80) ; E160 146/160 ; seed=1 78/80 (delta -5).
+2. fichiers — tools/n4_seed2.py, tools/tests/test_n4_seed2.py, work/n4-seed2/, reports/rapport-n4-14-seed2.md, reports/resultats-n4-14-seed2.json.
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_seed2.py --etape tout` → 73/80 E80, 146/160 E160, 6 tests passent.
+4. contrôle négatif — base q28 0/80 (E160 0/160) et fuite 0 occurrence sur 1264 paires ; 7 échecs E80 seed=2 (mot tenu « île »).
+5. ce qui pourrait le rendre faux — non-déterminisme d'optimisation/CUDA, variance entre seeds non bornée par un seul second seed, petits jeux (±1 exemple = ±1,25 point).
+6. limites — non testé : plus de deux seeds, autres couples lot/lr ou pas, autres corpus/jeux, généralisation zéro-shot, oubli catastrophique ; comparaison seed=1 réutilise l'éval N4.13.
+7. prochaine action — répéter le protocole pré-enregistré sur 3–5 seeds supplémentaires et reporter moyenne/écart-type de l'exact E80.
+8. diff d'état — N4.14 seed=2 : POSITIF_N4_14_SEED2 — E80 73/80 (91,25 %), base 0/80, fuite 0, seed=1 78/80 ; deux seeds seulement, pas preuve multi-seed complète.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Agent a0fc05da-8094-4e4a-bbe2-3fdefbfc4d61 sent a message: 
+A6.2 robustesse int4 groupé G=32 — terminé, négatif nommé honnête.
+
+RÉSULTAT (critère pré-enregistré : qualité PPL <= 1,01×réf f32 du même run ET flux <= 931737,6 o ou ÷top2 >= 10) :
+- A (autre graine --seed 7, corpus EN data/corpus_en_val.txt) : réf f32 32,2952 ; seuil 32,618152 ; int4_g32 PPL 32,4768 (+0,56 %) ; flux 727 920 o/jeton (÷12,8 vs top-2 9 317 376, ÷51,2 vs dense) → PORTE_ATTEINTE. ATTENTION : métriques strictement identiques à la référence reports/a6.2-flux-int6.json (seul l'IC bootstrap change) car le CLI --seed n'influence pas la politique (W=b=0, Adam pleine passe déterministe) : la robustesse à une vraie autre graine n'est donc PAS testée.
+- B (autre corpus FR data/corpus_fr_val.txt, seed défaut 20261218) : préalable validé (231 694 o, 3 tranches tiennent, UTF-8, fuite 0) ; réf f32 3,9254 ; seuil 3,964654 ; int4_g32 PPL 3,9899 (+1,64 %, ΔNLL +0,01631 IC95 [-0,00007 ; +0,03414]) → qualité NON ; flux 727 920 (÷12,8) → flux OUI → négatif nommé B:PORTE_NON_ATTEINTE_QUALITE.
+- Contrôle int2 : PPL 35,4535 (A, +9,78 %) et 5,5495 (B, +41,37 %), > seuil du run dans les deux cas → chute confirmée. Poids aléatoires : 62,6681 (A) / 26,0807 (B).
+- Incohérence CLI découverte en B : le CLI utilise SEUIL_PPL=32,618152 en dur, donc déclare à tort qualité/porte vraies et int2 non concluant en FR ; son contrôle reference_f32 vaut false (calibré EN). L'orchestrateur recalcule sur la réf f32 du run et nomme : B:PORTE_NON_ATTEINTE_QUALITE, B:INCOHERENCE_SEUIL_QUALITE_CLI, B:INCOHERENCE_PORTE_CLI, B:INCOHERENCE_CONTROLE_INT2_CLI.
+- Global : porte_tient_sur_les_deux = false ; 1/2 (A seule).
+
+COMMANDES :
+- A : ~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json work/a6.2-int4-robustesse/mesure_A_seed7_en.json --seed 7 --corpus data/corpus_en_val.txt (15,599 s)
+- B : ~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json work/a6.2-int4-robustesse/mesure_B_seed20261218_fr.json --corpus data/corpus_fr_val.txt (15,484 s)
+- Agrégat : ~/gpu-env/bin/python tools/a62_int4_robustesse.py --json reports/a6.2-int4-robustesse.json --work-dir work/a6.2-int4-robustesse (A PORTE_ATTEINTE, B PORTE_NON_ATTEINTE_QUALITE, GLOBAL 1/2)
+- Test léger : ~/gpu-env/bin/python work/a6.2-int4-robustesse/test_leger.py → TEST_LEGER_OK
+
+FICHIERS CRÉÉS (aucun autre, aucun existant modifié, CLI intact mtime 11:47 taille 49392, pas de commit/git add) :
+- tools/a62_int4_robustesse.py (orchestrateur mince, préalable corpus, appels CLI, recalcul relatif au run, JSON strict)
+- reports/rapport-a6.2-int4-robustesse.md (pré-enregistrement conservé + fiche verdict + résultats + limites)
+- reports/a6.2-int4-robustesse.json (strict sans NaN/Inf, validé)
+- work/a6.2-int4-robustesse/{mesure_A_seed7_en.json,mesure_B_seed20261218_fr.json,test_leger.py}
+
+LIMITES : petit modèle 11,8 M (pas 30B), PTQ sans calibration, 1 024 jetons test/config, un seul autre corpus FR court/très prévisible (PPL réf 3,9254), graine A inopérante, flux = compte d'octets non matériel. Blocage : aucun.
+
+### 🤖 Assistant
+
+⏵ Vérification de la fin de la campagne OCR brute
+
+- **bash** `{"command": "date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -5 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut|tesseract' | grep -v … [128 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:59:08 EST
+73
+---
+1931771       08:12  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/n6-7-ocr-brut-campagne && python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3 > work/n6-7-ocr-brut-campagne/campagne.log 2>&1; echo "EXIT=$?" >> work/n6-7-ocr-brut-campagne/campagne.log
+1931781       08:12  0.1 python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3
+1936022       02:23  0.1 /usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ocr_brut.py --id c7fbabc5cdef3ccc --entree /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/termes-ocr.jsonl --index-ocr /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/ocr-index.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr-tmp/ocr-brut-campagne-kwy6m90y/worker-01 --pages-max 40
+1936401       01:51  0.1 /usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ocr_brut.py --id f0ad6f4befae6c0c --entree /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/termes-ocr.jsonl --index-ocr /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/ocr-index.jsonl --sortie /home/stephane/Data
+… [401 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation du test N4.14 (second seed)
+
+- **bash** `{"command": "timeout 60 python3 -m pytest tools/tests/test_n4_seed2.py -q 2>&1 | tail -4; echo \"EXIT:${PIPESTATUS[0]}\"; timeout 60 ~/gpu-env/bin/python work/a6.2-int4-robustesse/test_leger.py 2>&1 | tail -4; echo \"EXIT:${PIPESTATUS[0]}\"", "description": "Run N4.14 and A6.2 robustness tests", "wo … [58 caractères tronqués]`
+
+  ```
+......                                                                   [100%]
+6 passed in 1.71s
+EXIT:0
+TEST_LEGER_OK
+EXIT:0
+  ```
+
+### 👤 Utilisateur
+
+Background subagent a0fc05da-8094-4e4a-bbe2-3fdefbfc4d61 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — A (`--seed 7`, EN) : int4_g32 PPL 32,4768 (réf f32 32,2952, seuil 32,618152), flux 727 920 o/jeton (÷12,8 vs top-2, ÷51,2 vs dense) → porte atteinte ; B (FR) : PPL 3,9899 > seuil 3,964654 (1,01×réf 3,9254), flux 727 920 (÷12,8) → négatif nommé `PORTE_NON_ATTEINTE_QUALITE` ; 1/2, porte non tenue sur les deux.
+2. fichiers — `tools/a62_int4_robustesse.py`, `reports/rapport-a6.2-int4-robustesse.md`, `reports/a6.2-int4-robustesse.json`, `work/a6.2-int4-robustesse/{mesure_A_seed7_en.json,mesure_B_seed20261218_fr.json,test_leger.py}` ; aucun existant modifié.
+3. mesure — `~/gpu-env/bin/python tools/a62_int4_robustesse.py --json reports/a6.2-int4-robustesse.json --work-dir work/a6.2-int4-robustesse` (appelle le CLI pour A et B) → A `PORTE_ATTEINTE`, B `PORTE_NON_ATTEINTE_QUALITE`, `porte_tient_sur_les_deux=false`, JSON strict sans NaN/Inf ; `test_leger.py` → `TEST_LEGER_OK`.
+4. contrôle négatif — int2_g32 PPL 35,4535 (A, +9,78 %) et 5,5495 (B, +41,37 %), > seuil du run → chute confirmée dans les deux ; en B le CLI déclare à tort qualité/porte vraies et int2 non concluant (seuil 32,618152 en dur) → incohérences nommées `INCOHERENCE_SEUIL_QUALITE_CLI`, `INCOHERENCE_PORTE_CLI`, `INCOHERENCE_CONTROLE_INT2_CLI`.
+5. ce qui pourrait le rendre faux — marge A faible (0,43 % avant seuil) ; échec B fragile (ΔNLL +0,01631, IC95 [−0,00007 ; +0,03414] inclut 0) ; `--seed` n'a pas modifié la politique (init zéro + Adam déterministe, métriques A identiques à la référence) donc vraie variabilité de graine non testée ; un seul corpus FR court/très prévisible (PPL réf 3,9254) ; PTQ sans calibration ; flux = compte d'octets non matériel.
+6. limites — petit modèle 11,8 M, PTQ naïf, pas de 30B, 1 024 jetons de test par configuration, pas de latence, un seul autre corpus, graine A inopérante.
+7. prochaine action — tester une graine réellement stochastique (init aléatoire) et des corpus plus variés, corriger le seuil relatif au run dans un futur outil, calibration/QAT, puis transposer au 30B.
+8. diff d'état — A6.2 robustesse int4 G=32 : A (seed 7, EN) porte atteinte (PPL 32,4768 ; flux 727 920 o) ; B (FR) négatif nommé PORTE_NON_ATTEINTE_QUALITE (PPL 3,9899 > 3,964654 = 1,01×réf 3,9254 ; flux ÷12,8) ; int2 chute confirmée ; 1/2.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Suivi des derniers documents de la campagne OCR brute
+
+- **bash** `{"command": "sleep 15; date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; tail -6 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut --id' | grep -v grep | head -6", "description": "Check remaining OCR campaign docs", "workdir … [53 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:59:37 EST
+73
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état du processus de campagne OCR
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut|tesseract|pdftoppm' | grep -v grep | head -15; echo '---'; tail -20 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; echo '---'; date", "description": "Inspect OCR campaign process and log", "workdir": "/home/stephane/Data13TB/stephane/ … [16 caractères tronqués]`
+
+  ```
+1931771       08:44  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/n6-7-ocr-brut-campagne && python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3 > work/n6-7-ocr-brut-campagne/campagne.log 2>&1; echo "EXIT=$?" >> work/n6-7-ocr-brut-campagne/campagne.log
+1931781       08:44  0.1 python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3
+1936022       02:56  0.1 /usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ocr_brut.py --id c7fbabc5cdef3ccc --entree /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/termes-ocr.jsonl --index-ocr /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/ocr-index.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr-tmp/ocr-brut-campagne-kwy6m90y/worker-01 --pages-max 40
+1936401       02:24  0.1 /usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ocr_brut.py --id f0ad6f4befae6c0c --entree /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/termes-ocr.jsonl --index-ocr /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/ocr-index.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/oc
+… [402 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Allègement d'une ligne de reports/README avant les dernières entrées
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('| [`rapport-a83e-lot.md`]'):\n        lines[i]='| [`rapport-a83e-lot.md`](rapport-a83e-lot.md) | **A8.3e** — lot aligné jeton : 61, … [469 caractères tronqués]`
+
+  ```
+2756 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des entrées robustesse A6.2 et N4.14 à reports/README.md
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nold=\"A6.2 quant [`rapport-a6.2-flux-quant.md`](rapport-a6.2-flux-quant.md) (int8 ÷8 top-2) · [`rapport-a6.2-flux-int6.md`](rapport-a6.2-flux-int6.md) (int4 groupé ÷12,8 top-2 : porte ÷10 atteinte) ; … [844 caractères tronqués]`
+
+  ```
+2768 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la fin de la campagne OCR brute
+
+- **bash** `{"command": "date; ls work/n6-7-ocr-brut-campagne/*.txt 2>/dev/null | wc -l; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; tail -10 work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut --id' | grep -v grep | head -5" … [111 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 11:59:55 EST
+73
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du manifeste de campagne OCR (73 textes)
+
+- **bash** `{"command": "date; ls -l work/n6-7-ocr-brut-campagne/manifeste.json work/n6-7-ocr-brut-campagne/campagne.log 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/n6-7-ocr-brut-campagne/manifeste.json')\nif p.exists():\n d=json.load(open(p))\n print(d.keys())\n for k in ['resume', … [277 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:00:00 EST
+-rw-r--r--. 1 stephane stephane     0 18 déc 11:50 work/n6-7-ocr-brut-campagne/campagne.log
+-rw-r--r--. 1 stephane stephane 61270 18 déc 11:58 work/n6-7-ocr-brut-campagne/manifeste.json
+dict_keys(['outil', 'version', 'date', 'statut', 'entree', 'index_ocr', 'sortie', 'pages_max', 'workers_demandes', 'workers_effectifs', 'selection', 'documents', 'refus', 'workers', 'chiffre', 'duree_totale_s', 'controle_negatif', 'stabilite'])
+refus [{'id': '4167db004ad76d13', 'source': '/home/stephane/Data13TB/stephane/GitHub/Biblio/collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f1556658616.pdf', 'relpath': 'collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f1556658616.pdf', 'source_collection': 'Biblio', 'langue': 'fra', 'pages_declarees': 40, 'worker': 7, 'ok': False, 'statut': 'refus', 'code': 'OCR_VIDE', 'message': '53 caractère(s) OCR (< 50) : /home/stephane/Data13TB/stephane/GitHub/Bibli
+1931771       09:04  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/n6-7-ocr-brut-campagne && python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3 > work/n6-7-ocr-brut-campagne/campagne.log 2>&1; 
+… [1024 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du résumé du manifeste OCR campagne
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'))\nprint('selection', {k:v for k,v in d.get('selection',{}).items() if k!='ids'})\nprint('chiffre',d.get('chiffre'))\nprint('duree',d.get('duree_totale_s'))\npri … [359 caractères tronqués]`
+
+  ```
+statut en_cours
+selection {'critere': "langue == 'fra', uniques par hash de ocr-index.jsonl, représentant = plus petit id, tri croissant par id", 'entree': '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/termes-ocr.jsonl', 'index_ocr': '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/ocr-index.jsonl', 'n_documents_fra': 186, 'n_hash_uniques': 76, 'n_selectionnes': 76, 'n_attendu': 76, 'conforme_attendu': True, 'pages_declarees_total': 1270}
+chiffre {'documents_selection': 76, 'documents_traites': 74, 'documents_ok': 73, 'refus': 1, 'taux_succes': 0.9605, 'pages': 1150, 'caracteres': 2098584, 'octets': 2179377, 'duree_totale_s': 452.652, 'somme_durees_documents_s': 3309.698, 'duree_moyenne_document_wall_s': 44.726, 'duree_worker_min_s': 414.421, 'duree_worker_max_s': 452.65, 'debit_pages_par_s': 2.541}
+duree 452.652
+refus 1
+docs 74
+stabilite None
+    PID     ELAPSED %CPU CMD
+1937688       00:09  100 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/usr/bin/tesseract /tmp/ocr-brut-053kzuz7/page-018.png - -l fra+eng
+    PID     ELAPSED %CPU CMD
+1937748       00:00  101 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/us
+… [64 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin des deux derniers documents OCR
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'),'ok',d.get('chiffre',{}).get('documents_ok'),'traités',d.get( … [279 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:00:30 EST
+statut en_cours ok 74 traités 75 refus 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale de la campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'),'chiffre',d.get('chiffre' … [264 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:00:49 EST
+statut en_cours chiffre {'documents_selection': 76, 'documents_traites': 75, 'documents_ok': 74, 'refus': 1, 'taux_succes': 0.9737, 'pages': 1190, 'caracteres': 2224620, 'octets': 2310074, 'duree_totale_s': 570.437, 'somme_durees_documents_s': 3500.443, 'duree_moyenne_document_wall_s': 46.673, 'duree_worker_min_s': 414.421, 'duree_worker_max_s': 570.434, 'debit_pages_par_s': 2.086}
+refus [('4167db004ad76d13', 'OCR_VIDE')]
+1931771       09:52 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/n6-7-ocr-brut-campagne && python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3 > work/n6-7-ocr-brut-campagne/campagne.log 2>&1; echo "EXIT=$?" >> work/n6-7-ocr-brut-campagne/campagne.log
+1931781       09:52 python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3
+1936022       04:04 /usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ocr_brut.py --id c7fbabc5cdef3ccc --entree /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/termes-ocr.jsonl --index-ocr /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/dossier-vivant/ocr-index.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr-
+… [55 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du dernier document de la campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'),'ok',d.get('chiffre',{}). … [290 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:01:10 EST
+statut en_cours ok 74 traités 75 refus 1
+    PID     ELAPSED %CPU CMD
+1938152       00:04  100 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/usr/bin/tesseract /tmp/ocr-brut-053kzuz7/page-024.png - -l fra+eng
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de la fin de page OCR (dernier document)
+
+- **bash** `{"command": "sleep 25; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'),'ok',d.get('chiffre',{}). … [231 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:01:39 EST
+statut en_cours ok 74 traités 75 refus 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'achèvement de la campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'),'ok',d.get('chiffre',{}). … [301 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:01:58 EST
+statut en_cours ok 74 traités 75 refus 1
+    PID     ELAPSED %CPU CMD
+1938421       00:06  100 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/usr/bin/tesseract /tmp/ocr-brut-053kzuz7/page-028.png - -l fra+eng
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des dernières pages OCR
+
+- **bash** `{"command": "sleep 25; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'),'ok',d.get('chiffre',{}). … [238 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:02:27 EST
+statut en_cours ok 74 traités 75 refus 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du dernier worker OCR (page ~28/40)
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; ps --ppid 1936022 -o pid,etime,pcpu,cmd 2>/dev/null | head -4; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.js … [260 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:03:05 EST
+    PID     ELAPSED %CPU CMD
+1938723       00:08  100 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/usr/bin/tesseract /tmp/ocr-brut-053kzuz7/page-034.png - -l fra+eng
+statut en_cours ok 74 traités 75
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des dernières pages OCR (34/40)
+
+- **bash** `{"command": "sleep 35; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; ps --ppid 1936022 -o pid,etime,pcpu,cmd 2>/dev/null | head -3; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.js … [257 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:03:48 EST
+    PID     ELAPSED %CPU CMD
+1939004       00:07  100 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/usr/bin/tesseract /tmp/ocr-brut-053kzuz7/page-038.png - -l fra+eng
+statut en_cours ok 74 traités 75
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du worker OCR (page 38/40) et du rejeu
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'),'ok',d.get('chiffre',{}). … [270 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:04:25 EST
+statut termine_avec_refus ok 75 traités 76
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict de la campagne OCR brute (76 contenus)
+
+- **bash** `{"command": "sleep 10; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; sed -n '1,22p' reports/rapport-n6-7-ocr-brut-campagne.md 2>/dev/null", "description": "Wait and read OCR campaign report verdict", "workdir": "/home/ste … [40 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:04:39 EST
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la rédaction du rapport de campagne OCR
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; ls -lt work/n6-7-ocr-brut-campagne | head -8", "description": "Wait and check campaign report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtri … [5 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:04:58 EST
+total 2936
+-rw-r--r--. 1 stephane stephane  11872 18 déc 12:04 campagne.log
+-rw-r--r--. 1 stephane stephane  64435 18 déc 12:04 manifeste.json
+-rw-r--r--. 1 stephane stephane 443241 18 déc 12:04 c7fbabc5cdef3ccc.txt
+-rw-r--r--. 1 stephane stephane 130697 18 déc 12:00 f0ad6f4befae6c0c.txt
+-rw-r--r--. 1 stephane stephane  91194 18 déc 11:58 b2084b26efdcf02d.txt
+-rw-r--r--. 1 stephane stephane  83643 18 déc 11:58 b21e396430a652df.txt
+-rw-r--r--. 1 stephane stephane  98878 18 déc 11:58 9e140ab91c994010.txt
+  ```
+
+### 🤖 Assistant
+
+⏵ Résumé final du manifeste OCR campagne pour préparer l'intégration
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/n6-7-ocr-brut-campagne/manifeste.json'))\nprint('statut',d.get('statut'))\nprint('chiffre',d.get('chiffre'))\nprint('refus',[(r.get('id'),r.get('code'),r.get('message','')[:60]) for r in d.get('refus',[])])\nprint('stabilite', {k:v f … [344 caractères tronqués]`
+
+  ```
+statut termine_avec_refus
+chiffre {'documents_selection': 76, 'documents_traites': 76, 'documents_ok': 75, 'refus': 1, 'taux_succes': 0.9868, 'pages': 1230, 'caracteres': 2650025, 'octets': 2753315, 'duree_totale_s': 799.343, 'somme_durees_documents_s': 3949.981, 'duree_moyenne_document_wall_s': 51.973, 'duree_worker_min_s': 414.421, 'duree_worker_max_s': 797.695, 'debit_pages_par_s': 1.539}
+refus [('4167db004ad76d13', 'OCR_VIDE', '53 caractère(s) OCR (< 50) : /home/stephane/Data13TB/stephan')]
+stabilite {'ids': ['00ef43742237f5ce', '059f5a65f460e372', '121a73e298ec947a']}
+controle_negatif {'id_absent': {'id': 'absent-neg-0000000000', 'code': 'DOCUMENT_INTROUVABLE', 'rc': 1, 'ok_sortie': False, 'txt_crees': 0, 'conforme': True}, 'pdf_absent': {'id': 'pdfabsent-neg-000000', 'code': 'PDF_
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport OCR campagne et notification
+
+- **bash** `{"command": "sleep 12; date; ls -l --time-style=long-iso reports/rapport-n6-7-ocr-brut-campagne.md reports/n6-7-ocr-brut-campagne.json 2>/dev/null; ls -l tools/tests/test_ocr_brut_campagne.py 2>/dev/null", "description": "Wait for campaign report/test files", "workdir": "/home/stephane/Data13TB/step … [21 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:05:21 EST
+-rw-r--r--. 1 stephane stephane 65825 2026-12-18 12:04 reports/n6-7-ocr-brut-campagne.json
+-rw-------. 1 stephane stephane  6006 2026-12-18 12:05 reports/rapport-n6-7-ocr-brut-campagne.md
+-rw-------. 1 stephane stephane 9454 18 déc 11:51 tools/tests/test_ocr_brut_campagne.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict campagne OCR brute
+
+- **bash** `{"command": "sed -n '1,22p' reports/rapport-n6-7-ocr-brut-campagne.md", "description": "Read OCR campaign verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Campagne OCR brut N6.7 — 76 contenus uniques `fra` : 75/76 ok, 1 refus nommé `OCR_VIDE`
+
+> **Statut** : ✅ **campagne lancée et mesurée le 2026-12-18** — les **76/76** contenus uniques tentés en 13 min 19 s ; **75 succès, 1 refus nommé** (`OCR_VIDE`, id `4167db004ad76d13`, `001.0 f1556658616.pdf`, 40 pages déclarées) ; **75 `.txt` stockés** dans `work/n6-7-ocr-brut-campagne/`, aucun `.txt` fantôme ; aucun contenu laissé non tenté par manque de temps.
+> **Chiffre** : **75/76 succès** (98,68 %), **1 refus** `OCR_VIDE`, **1 230 pages**, **2 650 025 caractères**, **2 753 315 octets**, **799,343 s** de temps mural ; somme des durées documents **3 949,981 s** ; durée par worker (0→7) : 452,655 ; 797,695 ; 414,421 ; 431,306 ; 414,927 ; 570,435 ; 427,406 ; 441,502 s ; rejeu **3/3 identiques** (1,643 s).
+> **Mesure** : `python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3` → `termine_avec_refus: 75 ok, 1 refus / 76 ; pages=1230 caracteres=2650025 octets=2753315 duree_totale_s=799.343` ; `rejeu: 3/3 identiques duree_totale_s=1.643` ; vérification indépendante des 75 `.txt` (sha256/octets/caractères/pages recalculés) : **0 écart**, 75 fichiers = 75 entrées ok, aucun extra.
+> **Dispositif
+… [3324 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de la campagne OCR brute (75/76, 1 refus) dans l'état et les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"**texte brut** : échantillon 3 … [2091 caractères tronqués]`
+
+  ```
+en-cours · 1759 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2772 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Régénération de l'index des fiches et calcul des compteurs finaux
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -5; echo '---'; python3 tools/revue_documentation.py 2>&1 | tail -12; echo '---'; python3 tools/taille_documents.py 2>&1 | tail -6", "description": "Regenerate reports index and compute counts", "workdir": "/home/stephane/Data13TB/stephane/GitH … [12 caractères tronqués]`
+
+  ```
+1154 fiches → reports/INDEX.md
+---
+  revue de documentation · 1157 fiche(s) · 1635 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1143 fichiers, le disque en a 1157
+     · compteurs : en-cours.md dit 1620 JSON, le disque en a 1635
+---
+  T0 max : 3884 mots (budget 4 000)
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 👤 Utilisateur
+
+Agent aed44b73-d356-401f-9360-1e682d58433f sent a message: 
+Résultat N6.7 campagne OCR brut (76 contenus fra uniques) — terminé, partiel honnête 75/76 + 1 refus nommé.
+
+Fichiers créés (aucun fichier existant modifié, aucun commit/git add) :
+- tools/ocr_brut_campagne.py (sélection identique à ocr_brut.py via import ; 8 workers CPU max ; sous-processus ocr_brut.py --id ; copie .txt seulement après rc=0 + OK + sha256/octets/caractères recalculés ; manifeste incrémental ; contrôle négatif intégré ; rejeu)
+- tools/tests/test_ocr_brut_campagne.py (6 tests, 0.44 s, OK, sans OCR complet)
+- reports/rapport-n6-7-ocr-brut-campagne.md (fiche 10 premières lignes conformes)
+- reports/n6-7-ocr-brut-campagne.json (JSON strict validé)
+- work/n6-7-ocr-brut-campagne/ (75 .txt + manifeste.json + campagne.log)
+Intacts vérifiés par sha256 avant/après : tools/ocr_brut.py et work/n6-7-ocr-brut/ (échantillon 3 docs).
+
+Chiffre : 76/76 contenus tentés, 75 succès, 1 refus nommé OCR_VIDE (id 4167db004ad76d13, 001.0 f1556658616.pdf, 40 pages déclarées, 53 caractères bruts < 50 après strip) ; 75 fichiers .txt, 1 230 pages, 2 650 025 caractères, 2 753 315 octets ; durée totale murale 799,343 s (13 min 19 s) ; somme durées documents 3 949,981 s ; durées workers 0→7 : 452,655 / 797,695 / 414,421 / 431,306 / 414,927 / 570,435 / 427,406 / 441,502 s ; rejeu 3/3 identiques (ids 00ef43742237f5ce, 059f5a65f460e372, 121a73e298ec947a ; 1,643 s).
+
+Mesure : `python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3` → `termine_avec_refus: 75 ok, 1 refus / 76 ; pages=1230 caracteres=2650025 octets=2753315 duree_totale_s=799.343` ; rejeu `3/3 identiques duree_totale_s=1.643` ; vérification indépendante des 75 .txt (sha256/octets/caractères/pages) : 0 écart, 0 fichier manquant/extra, aucun .txt pour le refus.
+
+Contrôle négatif : id absent absent-neg-0000000000 → DOCUMENT_INTROUVABLE, rc=1, 0 .txt ; PDF inexistant pdfabsent-neg-000000 → PDF_ABSENT, rc=1, 0 .txt (ok=true dans manifeste) ; test sha256 incohérent → INCOHERENCE_SORTIE, aucun .txt final.
+
+Ce qui pourrait rendre faux : texte OCR d'origine non stocké (pas de comparaison bit à bit) ; rejeu limité à 3 documents courts ; 1/76 sans .txt (refus OCR_VIDE) ; --pages-max 40 plafonne ; durées/horodatages non déterministes, CPU partagé ; tests unitaires avec runner factice (OCR réel non testé unitairement, contrôle négatif réel seul).
+
+Aucun id non tenté par manque de temps ; aucun blocage. Prochaine action : statuer sur 4167db004ad76d13 (refus documenté ou prétraitement).
+
+### 🤖 Assistant
+
+⏵ Mise à jour finale des compteurs et de l'état avant commit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text(); o=t\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-18, [^*]+\\*\\*', '**Mis à jour : 2026-12-18, 12 h 05 HNE (**A6.2** porte ÷10 atteinte EN par int4 G=32, FR échoue ; **N4.13** 78/80 et **N4.14** … [1760 caractères tronqués]`
+
+  ```
+en-cours · 1811 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1157 fiche(s) · 1635 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+---
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 👤 Utilisateur
+
+Background subagent aed44b73-d356-401f-9360-1e682d58433f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — 76/76 contenus `fra` uniques tentés, **75/76 stockés** (75 `.txt`, 1 230 pages, 2 650 025 caractères, 2 753 315 octets), **1 refus nommé `OCR_VIDE`** (`4167db004ad76d13`, `001.0 f1556658616.pdf`, 40 p. déclarées), 0 non tenté, aucun `.txt` fantôme.
+2. fichiers — `tools/ocr_brut_campagne.py`, `tools/tests/test_ocr_brut_campagne.py`, `reports/rapport-n6-7-ocr-brut-campagne.md`, `reports/n6-7-ocr-brut-campagne.json`, `work/n6-7-ocr-brut-campagne/` (75 `.txt` + `manifeste.json` + `campagne.log`) ; `tools/ocr_brut.py` et `work/n6-7-ocr-brut/` intacts (sha256 identiques avant/après).
+3. mesure — `python3 tools/ocr_brut_campagne.py --workers 8 --rejeu 3` → `termine_avec_refus: 75 ok, 1 refus / 76 ; pages=1230 caracteres=2650025 octets=2753315 duree_totale_s=799.343` (13 min 19 s) ; durées workers 0→7 : 452,655 / 797,695 / 414,421 / 431,306 / 414,927 / 570,435 / 427,406 / 441,502 s ; rejeu `3/3 identiques` (1,643 s) ; vérification indépendante des 75 sha256/octets/caractères/pages : 0 écart ; tests 6/6 OK (0,44 s).
+4. contrôle négatif — id absent `absent-neg-0000000000` → `DOCUMENT_INTROUVABLE`, rc 1, **0 `.txt`** ; PDF inexistant `pdfabsent-neg-000000` → `PDF_ABSENT`, rc 1, **0 `.txt`** ; test sha256 incohérent → `INCOHERENCE_SORTIE`, aucun `.txt` final.
+5. ce qui pourrait le rendre faux — texte OCR d'origine non stocké (pas de comparaison bit à bit) ; rejeu limité à 3 documents courts ; le refus `OCR_VIDE` laisse 1 contenu sur 76 sans `.txt` ; `--pages-max 40` plafonne ; durées/horodatages non déterministes et CPU partagé.
+6. limites — non testé : comparaison au texte OCR d'origine, ré-essai du refus avec prétraitement, rejeu des 75 documents, OCR réel dans les tests unitaires (runner factice + contrôle négatif réel seulement).
+7. prochaine action — statuer sur `4167db004ad76d13` (`001.0 f1556658616.pdf`, 40 p., OCR quasi vide) : refus documenté ou prétraitement dédié, puis clore N6.7.
+8. diff d'état — Campagne OCR brut N6.7 : 76 contenus `fra` uniques tentés en parallèle (8 workers CPU), 75 `.txt` stockés (1 230 pages, 2 650 025 caractères), 1 refus nommé `OCR_VIDE` (`4167db004ad76d13`), rejeu 3/3 identique ; manifeste et JSON dans `work/n6-7-ocr-brut-campagne/` et `reports/`.
+9. commit — aucun.
+10. blocage — aucun (1 refus nommé `OCR_VIDE` documenté, campagne terminée sans id non tenté).
+
+### 🤖 Assistant
+
+⏵ Validation groupée de tous les nouveaux tests et portes avant commit
+
+- **bash** `{"command": "set +e\nfor t in \"python3 tools/tests/test_consignes_couverture.py\" \"python3 tools/tests/test_n1_decodage_roles.py\" \"python3 tools/tests/test_adaptateur_v14_mots.py\" \"python3 tools/tests/test_calibration_v14.py\" \"python3 tools/tests/test_ocr_brut.py\" \"python3 tools/tests/test … [782 caractères tronqués]`
+
+  ```
+=== python3 tools/tests/test_consignes_couverture.py
+8 tests OK
+rc=0
+=== python3 tools/tests/test_n1_decodage_roles.py
+décodage par rôles : 4 valides, 4 rôles inconnus + 12 malformées refusés, masque/octets/JSON strict OK
+rc=0
+=== python3 tools/tests/test_adaptateur_v14_mots.py
+
+OK
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+rc=0
+=== python3 tools/tests/test_calibration_v14.py
+OK
+jetons=6 contenu=4 connus=4 couverture=1.0000 inconnu=0.0000 inconnu_declare=False confiance=0.2174 statut_l3=11v/3i/0f
+degres: ∃=0.3519, ∆=0.0339, ∼=0.0692, ↗=0.0024, ⊙=0.1323, ⧖=0.0841, ◇=0.0499, №=0.0351, ⊕=0.0653, ⊗=0.0939, λ=0.0249, ⊞=0.0526, ≍=0.0000, ≡=0.0045
+rc=0
+=== python3 tools/tests/test_ocr_brut.py
+Ran 8 tests in 2.870s
+
+OK
+rc=0
+=== python3 tools/tests/test_ocr_brut_campagne.py
+Ran 6 tests in 0.423s
+
+OK
+rc=0
+=== python3 -m pytest tools/tests/test_n4_robustesse.py -q
+.........                                                                [100%]
+9 passed in 0.14s
+rc=0
+=== python3 -m pytest tools/tests/test_n4_diacritiques.py -q
+.......                                                                  [100%]
+7 passed in 3.28s
+rc=0
+=== python3 -m pytest tools/tests/test_n4_seed2.py -q
+......     
+… [646 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passage des portes documentaires et structurelles finales
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -4; echo \"tableaux:${PIPESTATUS[0]}\"; python3 tools/verifie_journal.py | tail -3; echo \"journal:${PIPESTATUS[0]}\"; python3 tools/verifier_schemas.py 2>&1 | tail -3; echo \"schemas:${PIPESTATUS[0] … [517 caractères tronqués]`
+
+  ```
+1154 fiches → reports/INDEX.md
+  ✅ 2452 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6738 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 64 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+tableaux:0
+  journal · 76 jour(s) · 447 session(s) · 4692 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+journal:0
+  schémas · 503 document(s) · 70 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+schemas:0
+  fiches 50 · lignes sans fiche 1 · arêtes dures 68 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (3) : A6.2, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ plans cohérents
+sessions:0
+  revue de documentation · 1157 fiche(s) · 1635 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue:0
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, ja
+… [3157 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la liste complète des fichiers à committer
+
+- **bash** `{"command": "git status --short | grep '^??' | sed -n '1,200p'; echo '---counts---'; git status --short | grep '^??' | wc -l; git status --short | grep -v '^??' | wc -l", "description": "List all untracked files before staging", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+?? journal/sessions/0eeb6148-b5c7-4dcb-b086-9a823a153109/
+?? journal/sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/
+?? journal/sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/
+?? journal/sessions/412fbc00-0c63-45a4-80a8-224bc199174a/
+?? reports/a6.2-flux-int6.json
+?? reports/a6.2-flux-quant.json
+?? reports/a6.2-int4-robustesse.json
+?? reports/adaptateur-v14-mots.json
+?? reports/calibration-v14.json
+?? reports/chef-v14-checkpoint.json
+?? reports/chef-v14-mlp-torch.meta.json
+?? reports/chef-v14-mlp-torch.npz
+?? reports/n1-decodage-roles.json
+?? reports/n6-7-ocr-brut-campagne.json
+?? reports/n6-7-ocr-brut.json
+?? reports/proxy-v14-chef.json
+?? reports/rapport-a6.2-flux-int6.md
+?? reports/rapport-a6.2-flux-quant.md
+?? reports/rapport-a6.2-int4-robustesse.md
+?? reports/rapport-adaptateur-v14-mots.md
+?? reports/rapport-calibration-v14.md
+?? reports/rapport-chef-v14-checkpoint.md
+?? reports/rapport-n1-decodage-roles.md
+?? reports/rapport-n4-11-couverture-regles.md
+?? reports/rapport-n4-12-robustesse.md
+?? reports/rapport-n4-13-diacritiques.md
+?? reports/rapport-n4-14-seed2.md
+?? reports/rapport-n6-7-ocr-brut-campagne.md
+?? reports/rapport-n6-7-ocr-brut.md
+?? reports/rapport-proxy-v14-chef.m
+… [1084 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des résultats de la journée (N4, A6.2, N1, v14, OCR, audit docs)
+
+- **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fiches / 1 635 JSON\" | tail -8; ec … [171 caractères tronqués]`

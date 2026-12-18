@@ -209,7 +209,8 @@ Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel
   porte sur `work/n2-clean-nuit/142m_rope_8k.pt` val **2,6835**, test **2,7368**, manque **0,1835** ;
   archive 2,7856 conservée ; v4 **A refusé pour tous** (q28 R1 24/25 + trigrammes 4 ; 142m R2/R3 ;
   73 M/34 M refusés ; contrôles refusés), **B échoue** → palier 1 **non validé** ; note : 34 M est
-  un checkpoint RoPE à charger avec `charge_rope`.
+  un checkpoint RoPE rechargé avec `charge_rope` en confirmation : refusé R2 (0,0920), verdict
+  inchangé.
 - **N6.6f preuve** ([Python](../../reports/rapport-rsn-preuve.md) ·
   [Rust](../../reports/rapport-rsn-preuve-rust.md)) : `preuve` exécuté en Python et Rust ; parité
   **42/42** verdict+code+preuve+trace, **36/36** altérées rejetées, **6/6** refus typés, **3/3**

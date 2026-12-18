@@ -155,6 +155,10 @@ donc par sept obligations falsifiables :
 > à `rapport-i11`) ; I09 est partiel (ports et A/B négatif ; DRVM réel en features top-5
 > testé, A/B négatif ; tête hors DRVM, `torch` absent) ; I12 est partiel
 > (réseau/jeton/quota/sessions/persistance mesurés ; FUSE/OntoWave différés).
+>
+> **Mise à jour 18/12** : **I01–I13 sont mesurés/clos** — I09 clos (17/12, négatif), I12 clos
+> (17/12), I13 Interlingua mesuré (6 chantiers, vagues 1–10, 713 tests, porte `porte-interlingua`
+> 128 tests ; voir [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md)).
 
 ## 7. Ce qui pourrait rendre cette théorie fausse
 

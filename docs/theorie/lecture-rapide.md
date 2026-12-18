@@ -3,7 +3,7 @@
 > **Ce que ce document est.** L'analyse des **techniques de lecture rapide** humaines et de ce qui manque à Drave
 > pour les rendre utilisables sur les différents types de documents. Ce n'est **pas** une [fiche de résultat](../theorie/glossaire/entrees/fiche-de-resultat.md) : les
 > chiffres cités sont ceux des fiches [`reports/`](../../reports/) ; le plan qui en découle est le **programme R**
-> de [`roadmap.md`](../pilotage/roadmap.md) ; les fiches de fonctionnalité sont dans
+> de [`roadmap-r-lecteur.md`](../pilotage/roadmap-r-lecteur.md) ; les fiches de fonctionnalité sont dans
 > [`backlog/index.md`](../pilotage/backlog/index.md). **Chargement** : à lire quand la question est « que veut dire
 > lire vite pour Drave ? » — pas pour l'[état](../theorie/glossaire/entrees/etat.md) courant.
 
@@ -228,7 +228,7 @@ attendre N5. Sinon, le blocage est bien dans le modèle (contexte, mémoire), et
 
 ## 9. Ce que cela change pour la roadmap
 
-Le programme **R** de [`roadmap.md`](../pilotage/roadmap.md) traduit cette analyse en six phases :
+Le programme **R** de [`roadmap-r-lecteur.md`](../pilotage/roadmap-r-lecteur.md) traduit cette analyse en six phases :
 
 - **R0 — le lecteur v0** : graphe de document, contrôleur classique, banc. **Sans entraînement**, avec le moteur
   existant. C'est la priorité non bloquée.
@@ -259,7 +259,8 @@ dans [`en-cours.md`](../pilotage/en-cours.md).
 
 ---
 
-*Sources principales : [`docs/pilotage/roadmap.md`](../pilotage/roadmap.md) (programme R, états [A/B](../theorie/glossaire/entrees/a-b.md)/N) ;
+*Sources principales : [`docs/pilotage/roadmap-r-lecteur.md`](../pilotage/roadmap-r-lecteur.md) (programme R) ;
+[`docs/pilotage/roadmap.md`](../pilotage/roadmap.md) (états [A/B](../theorie/glossaire/entrees/a-b.md)/N) ;
 [`docs/pilotage/manques.md`](../pilotage/manques.md) (M4, M6, N5, architecture) ;
 [`docs/pilotage/en-cours.md`](../pilotage/en-cours.md) (têtes précoces, réflexe) ;
 [`docs/theorie/protocole-semantique.md`](protocole-semantique.md) (`z`, chrF) ;

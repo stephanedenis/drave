@@ -7,12 +7,14 @@
 > [`interactions-modules.md`](../theorie/interactions-modules.md), la **charte** dans
 > [`programme-i.md`](../pilotage/programme-i.md), le **plan** dans
 > [`plan-interactions.md`](../pilotage/plan-interactions.md), les **résultats** dans
-> [`reports/`](../../reports/) (fiches I01–I09) et l'**état** dans
+> [`reports/`](../../reports/) (fiches `rapport-i*` et `rapport-interlingua-*`) et l'**état** dans
 > [`en-cours.md`](../pilotage/en-cours.md).
 >
-> **État au 2026-12-16** : I01–I08 et I10–I11 **mesurés**, I09 **partiel** (`drave-n0` non
-> entraîné, `torch` absent), I12 **partiel** (réseau/jeton/quota/sessions/persistance ;
-> FUSE/OntoWave différés) ; **hors ligne, CPU, bibliothèque standard**.
+> **État au 2026-12-18** : **I01–I13 mesurés/clos** — I09 clos par le négatif (17/12), I12 clos
+> (17/12), **I13 Interlingua** mesuré (vagues 1–10, **713 tests**, porte `porte-interlingua`
+> 128 tests ; voir [`programme-i.md`](../pilotage/programme-i.md) et
+> [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md)) ;
+> **hors ligne, CPU, bibliothèque standard**.
 
 ## 1. Démarrage
 
@@ -114,8 +116,9 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
   `--socle JSONL` / `DRAVE_SOCLE`, `--sessions JSON` / `DRAVE_SESSIONS` (aussi lus par la console CLI : persistance inter-processus des sessions et du socle), **rôles multi-jetons**
   `--jetons-fichier JSON` / `DRAVE_JETONS_FICHIER` (`{jeton: {nom, permissions}}` ; quota par
   identité ; escalade de permissions refusée **403**), **allowlist d'hôtes** `--hotes "a.local,b.local"` / `DRAVE_HOTES` (Host/Origin http ou https acceptés sur hôte autorisé ; file d'écoute 128) pour exposer le serveur (Host/Origin acceptés en plus de 127.0.0.1/localhost) ; entrées invalides refusées ; **TLS optionnel** `--cert/--cle` /
-  `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY` (TLS ≥ 1.2, HTTP en clair refusé) ; l'administration des
-  rôles reste hors produit (I12 partiel).
+  `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY` (TLS ≥ 1.2, HTTP en clair refusé) ; **comptes persistants**
+  `--comptes-fichier`/`DRAVE_COMPTES` (rôles/permissions, CLI `comptes` + routes admin, I12 clos
+  17/12) ; limites : ACME non géré, PBKDF2 local.
 - **Sessions** (`I12`) : `POST /api/v1/sessions` `{genre:"interaction"|"executeur",
   permissions?, etat?}` → `{session_id}` ; `POST /api/v1/sessions/{id}/evenement` (interaction),
   `/executer` `{action, contexte?}`, `/annuler` `{execution_id}` (exécuteur) ;
@@ -139,7 +142,7 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
 | **I07 corpus** | (banc) | invariance 12/12, sonde format 0,1667 (fuite 1,0), classe 1,0 → mélangée 0,0, actions 36/36 ([rapport](../../reports/rapport-i07-corpus-interactions.md)) ; **A3** 60 docs, 3 classes, 5 folds : format 0,1667, classe 1,0, mélangée 0,0, invariance 60/60 ([rapport](../../reports/rapport-i07-robustesse.md)) | corpus synthétique |
 | **I08 promotion** | `promotion.*` | `dragon` 3 contenus promu, `à` refusé, patchs 4→1, ré-encodage 6/6 fidèle, 8/8 refus ([rapport](../../reports/rapport-i08-promotion.md)) | fait passé en paramètre, version SHA-256 |
 | **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) ; **DRVM réel** (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,3333/0,5/0,5) ([rapport](../../reports/rapport-i09b-drvm.md)) ; **A301b `drave-n0`** MLP numpy entraîné (N1/N2 égalité 1,0, N3 0,1667 vs minimax 1,0, négatif écrit) ([rapport](../../reports/rapport-i09-drave-n0.md)) | **clos (17/12, négatif)** : tête hors DRVM, `torch`/B13-T15 absents |
-| **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27, refus/dépendances 9/9 ([rapport](../../reports/rapport-i10b-parite-etendue.md)) ; **A19** performance ([rapport](../../reports/rapport-i10c-performance.md)) ; **A29** concurrence ([rapport](../../reports/rapport-i10d-concurrence.md)) ; **A39** audit sécurité 13/13 ([rapport](../../reports/rapport-i10e-securite.md)) | jeton/quota/sessions/TLS I12 partiel ; un seul écrivain |
+| **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27, refus/dépendances 9/9 ([rapport](../../reports/rapport-i10b-parite-etendue.md)) ; **A19** performance ([rapport](../../reports/rapport-i10c-performance.md)) ; **A29** concurrence ([rapport](../../reports/rapport-i10d-concurrence.md)) ; **A39** audit sécurité 13/13 ([rapport](../../reports/rapport-i10e-securite.md)) | jeton/quota/sessions/TLS portés par I12 **clos (17/12)** ; un seul écrivain |
 | **I11 cas d'usage** | `morpion.*`, `maths.*`, `traduire` | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4 ([rapport](../../reports/rapport-i11-cas-usage.md)) | traduction native refusée (plancher chrF 39,6) ; maths sous-ensemble LaTeX ; morpion stateless |
 | **I12 réseau/sessions** | `serve --jeton --limite-requetes --socle --sessions --comptes-fichier --ca-clients --crl` | jeton **5/5**, quota **4/4**, sessions **11/11**, persistance **5/5**, TTL **2/2**, sessions persistées **8/8**, multi-utilisateurs **8/8**, TLS **3/3**, concurrence **5/5** ([rapport](../../reports/rapport-i12-adaptateurs.md)) ; **comptes/admin**, verrou sessions, **FUSE noyau**, adaptateurs fichiers/OntoWave, file durable, **mTLS/CRL**, parcours intégral ([contrat](../implantation/adaptateurs-i12.md)) | **clos (17/12)** : FUSE ABI ctypes, OntoWave cible externe, ACME non géré, PBKDF2 local |
 
@@ -160,11 +163,12 @@ re-promotion `DEJA_PRESENT`) mais rien n'est persisté et l'état disparaît à 
   (non configuré par défaut). La RSN source est publiée en **observation** (`rsn_utilisee:
   false`).
 - **Solveur général** : pas d'intégrale, somme, matrice, équation non linéaire ; refus nommés.
-- **FUSE, OntoWave, comptes persistants, administration des rôles** : I12 partiel (réseau,
-  jetons/rôles, quota, sessions, persistance, snapshot JSON et TLS optionnel sont livrés ;
-  FUSE/OntoWave et comptes persistants restent différés).
-- **Modèle natif réel** : le banc I09 mesure le contrat des ports et l'A/B avec une référence
-  numpy ; `drave-n0` reste à entraîner quand `torch` et un corpus/gold seront disponibles.
+- **Adaptateurs I12 — limites nommées** : I12 est clos (17/12), mais FUSE est en lecture seule
+  (ABI ctypes x86_64/glibc), OntoWave n'a que sa vue neutre (cible externe absente), ACME n'est
+  pas géré, PBKDF2 local à 50 000 itérations, CRL manuelle sans expiration automatique.
+- **Modèle natif réel** : I09 est clos (17/12, négatif) — `drave-n0` MLP numpy entraîné (N1/N2
+  égalité 1,0, N3 0,1667 vs minimax 1,0, négatif écrit) ; la tête reste hors DRVM (`torch`/B13-T15
+  absents).
 
 ## 6. Vérifier
 

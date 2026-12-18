@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1123 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1154 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -38,7 +38,12 @@
 | [rapport-a2.6-tete-q8.md](rapport-a2.6-tete-q8.md) | A2.6 — la tête Q8_0/Q6_K entre dans la règle, à perte nulle |
 | [rapport-a26-bilan.md](rapport-a26-bilan.md) | A2.6 — l'ordonnanceur est partiel : le générique et le KV sont faits, la tête est refusée, les experts bloqués |
 | [rapport-a26-lot-disque.md](rapport-a26-lot-disque.md) | A2.6 / A8.3 — le lot sur le disque : il accélère le calcul, il ne divise pas les lectures |
+| [rapport-a6.2-flux-int6.md](rapport-a6.2-flux-int6.md) | A6.2 — flux d'experts quantifié par groupes (int6/int4) : porte ÷10 vs top-2 **ATTEINTE** par int4 G=32 |
+| [rapport-a6.2-flux-quant.md](rapport-a6.2-flux-quant.md) | A6.2 — flux d'experts quantifié (f16/int8/int2) : ÷8 vs top-2 (non ÷10), ÷32 vs dense (÷10 atteint) |
+| [rapport-a6.2-hc.md](rapport-a6.2-hc.md) | A6.2 — le flux HC de DeepSeek-V4.1 : **1 638 400 valeurs par jeton**, 800 Mio par passe de 128 (dérivé, sans trace moteur) |
+| [rapport-a6.2-int4-robustesse.md](rapport-a6.2-int4-robustesse.md) | A6.2 — robustesse de int4 groupé G=32 : porte tenue sur A (graine 7), négatif nommé sur B (corpus FR) |
 | [rapport-a6.2-residence.md](rapport-a6.2-residence.md) | A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures |
+| [rapport-a6.2-routage-appris.md](rapport-a6.2-routage-appris.md) | A6.2 — routage appris avec le coût de flux : ÷2 d'experts routés au mieux sur le petit MoE local, pas de run 30B |
 | [rapport-a80-audit-final.md](rapport-a80-audit-final.md) | A8.0 — audit final : 19/33, les 14 restantes classées |
 | [rapport-a80-indice-qualifie.md](rapport-a80-indice-qualifie.md) | A8.0 — `porte-indice` : rouge structurelle qualifiée |
 | [rapport-a80-melange-qualifie.md](rapport-a80-melange-qualifie.md) | A8.0 — `porte-melange` : la rouge est qualifiée, pas maquillée |
@@ -72,6 +77,7 @@
 | [rapport-a83c-lot.md](rapport-a83c-lot.md) | A8.3c — le lot n'est pas neutre : la « non-monotonie » du KV était un effet de chemin |
 | [rapport-a83d-lot-threads.md](rapport-a83d-lot-threads.md) | A8.3d — le lot n'est pas les threads : l'écart de 1,90 % survit à 1 thread |
 | [rapport-a83e-lot.md](rapport-a83e-lot.md) | A8.3e — le lot est aligné sur le jeton : l'écart de 1,90 % venait de deux différences de chemin |
+| [rapport-adaptateur-v14-mots.md](rapport-adaptateur-v14-mots.md) | N6.6f — Adaptateur fins-de-mots natif → 14 degrés (pièce n°2) |
 | [rapport-address-map-doc.md](rapport-address-map-doc.md) | Documentation externe : « TX PHY Address Map » (Intel 732147) |
 | [rapport-adresse-mif.md](rapport-adresse-mif.md) | Carte d'adresses du contrôleur : le MIF est le slot 7 (0x38) |
 | [rapport-agent-local-qwen3.md](rapport-agent-local-qwen3.md) | L'agent local — Qwen3-30B-A3B pilote DSH : 5/5 outils, 3,2× plus vite que la frontière |
@@ -152,6 +158,7 @@
 | [rapport-cache-chunker-applique.md](rapport-cache-chunker-applique.md) | B13 — le cache du chunker appliqué : ×139 en chunker, ×1 en défaut (S domine) |
 | [rapport-cache-chunker.md](rapport-cache-chunker.md) | Cache du chunker — validation indépendante : ×11,0 à 160 tokens, égalité 612/612 |
 | [rapport-cache-experts-vram.md](rapport-cache-experts-vram.md) | Rapport — un cache d'experts en VRAM pour Kimi-K3 : mesuré, et pourquoi c'est non |
+| [rapport-calibration-v14.md](rapport-calibration-v14.md) | La tête de calibration V14 — le lexique rend le contrat RSN (degrés, couverture, inconnu, confiance, statut Ł3) |
 | [rapport-campagne-parcimonie.md](rapport-campagne-parcimonie.md) | Campagne « parcimonie imposée » — synthèse |
 | [rapport-campagne-w2048.md](rapport-campagne-w2048.md) | Campagne W = 2 048 — le code d'adresses tient, la qualité de la parcimonie dépend du régime (et un confondant reste ouvert) |
 | [rapport-canaux.md](rapport-canaux.md) | Les bases des canaux physiques (0x258, 0x300, 0x4B0) rendent aussi 0x104 |
@@ -163,6 +170,7 @@
 | [rapport-cerveau-modules.md](rapport-cerveau-modules.md) | Rapport — modules cerveau-langage M1–M9 |
 | [rapport-chargement-paresseux.md](rapport-chargement-paresseux.md) | Le chargement construisait 2,7 Go de « listes » que personne ne lisait |
 | [rapport-chef-v14-3b.md](rapport-chef-v14-3b.md) | N6.3 — le chef `v14` à 7 dhātu : le transfert de langue tient, et il est propre à l'article |
+| [rapport-chef-v14-checkpoint.md](rapport-chef-v14-checkpoint.md) | Rapport — chef v14 MLP torch : checkpoint sérialisé et rechargé |
 | [rapport-chef-v14-lectures.md](rapport-chef-v14-lectures.md) | La lecture par mots — `z` est la pire des quatre, la fin de mot est la seule significative |
 | [rapport-chef-v14-mlp.md](rapport-chef-v14-mlp.md) | Le chef non linéaire — le MLP n'ajoute rien, et sa corrélation est nulle |
 | [rapport-chef-v14-mots.md](rapport-chef-v14-mots.md) | Le chef par token — la lecture locale n'ajoute pas, et le MRR ment |
@@ -378,6 +386,21 @@
 | [rapport-inference.md](rapport-inference.md) | Inférence complète en Rust — Qwen2.5-0.5B sans GPU, sans BLAS, sans dépendance |
 | [rapport-inkling-2-mini.md](rapport-inkling-2-mini.md) | Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer |
 | [rapport-integration-traductions-de.md](rapport-integration-traductions-de.md) | D — intégration des 3 traductions allemandes vérifiées dans le corpus Panini |
+| [rapport-interlingua-audit.md](rapport-interlingua-audit.md) | Audit I-9 — propriétés des modules Interlingua |
+| [rapport-interlingua-contrats.md](rapport-interlingua-contrats.md) | Rapport interlingua — contrats de modules (C2) |
+| [rapport-interlingua-corpus-reel.md](rapport-interlingua-corpus-reel.md) | Rapport — C3d : corpus de contenu réel pour l'interlingua |
+| [rapport-interlingua-corpus.md](rapport-interlingua-corpus.md) | Rapport — C3c : corpus/gold interlingua enrichi |
+| [rapport-interlingua-decodeur-appris.md](rapport-interlingua-decodeur-appris.md) | Rapport — T-3, décodeur sémantique appris v2 (hybride gabarit appris + COPY) |
+| [rapport-interlingua-drvm-torch.md](rapport-interlingua-drvm-torch.md) | T-2 — DRVM réel en torch : parité, features natives renforcées, fine-tuning et tête entraînée |
+| [rapport-interlingua-gold-reference.md](rapport-interlingua-gold-reference.md) | T-5 — Gold de référence interlingua **non humain** et protocole T15/B13 |
+| [rapport-interlingua-modele-natif.md](rapport-interlingua-modele-natif.md) | C4c — baseline modèle natif Interlingua enrichie |
+| [rapport-interlingua-modele.md](rapport-interlingua-modele.md) | Rapport — C1b, modèle interlingua neutre typé |
+| [rapport-interlingua-panini-hub.md](rapport-interlingua-panini-hub.md) | Rapport — Interlingua C5b/C5c, Panini-FS hub (FUSE + persistance verrouillée) |
+| [rapport-interlingua-parcours.md](rapport-interlingua-parcours.md) | I-7 — Parcours intégral des 6 chantiers Interlingua |
+| [rapport-interlingua-porte.md](rapport-interlingua-porte.md) | Rapport — porte de conformité Interlingua (I-8) |
+| [rapport-interlingua-synthese.md](rapport-interlingua-synthese.md) | Interlingua sémantique Drave/Panini-FS — synthèse des 6 chantiers (vagues 1–10) |
+| [rapport-interlingua-torch.md](rapport-interlingua-torch.md) | T-1 — baseline PyTorch GPU pour C4 Interlingua |
+| [rapport-interlingua-verification.md](rapport-interlingua-verification.md) | Rapport — C6d/T-4 audit persistant/signé (HMAC, ancre externe, Ed25519 + rotation) et rejeu de la boucle de vérification |
 | [rapport-inventaire-panini.md](rapport-inventaire-panini.md) | Inventaire Panini — état daté du 7 novembre 2026 |
 | [rapport-inversion-voies.md](rapport-inversion-voies.md) | Inversion des voies : aucun changement ; le driver NIC est propre |
 | [rapport-j4-seconds-cadres.md](rapport-j4-seconds-cadres.md) | J4 — les seconds cadres : un second annotateur ne confirme pas l'or de rôles (F1 0,71), et certains désaccords sont les erreurs de l'or |
@@ -473,6 +496,7 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-decodage-roles.md](rapport-n1-decodage-roles.md) | N1 neural — restreindre le décodage aux rôles connus ne gagne pas |
 | [rapport-n1-neural-adapter.md](rapport-n1-neural-adapter.md) | N1 neural — adaptateur `N1Neural` avec repli classique, défaut inchangé |
 | [rapport-n1-neural-decode.md](rapport-n1-neural-decode.md) | N1 neural — décodage structuré RSN1 : la grammaire sécurise, ne gagne pas |
 | [rapport-n1-neural-naturel-10x.md](rapport-n1-neural-naturel-10x.md) | N1 neural sur texte naturel 10× — corpus multi-sources, mélange synthétique et 13/61 réelles |
@@ -548,11 +572,17 @@
 | [rapport-n3.5f-positions.md](rapport-n3.5f-positions.md) | N3.5f — la position est vérifiée à chaque pas |
 | [rapport-n3.6-service-briques.md](rapport-n3.6-service-briques.md) | N3.6 — le pont, le placement et le seuil composent dans le service |
 | [rapport-n4-10-split-regles.md](rapport-n4-10-split-regles.md) | N4.10 — split par règle : **0 transfert zéro-shot** — 2 règles vues → 20/20 et 98/98 sur elles, **0/20 et 0/98** sur les 2 règles tenues |
+| [rapport-n4-11-couverture-regles.md](rapport-n4-11-couverture-regles.md) | N4.11 — split par donnée à règles couvertes : 73/80 exact (91,25 %) sur mots tenus |
+| [rapport-n4-12-robustesse.md](rapport-n4-12-robustesse.md) | N4.12 — Robustesse de N4.11 : capacité 34 M et stabilité 142 M à 1 200 pas |
+| [rapport-n4-13-diacritiques.md](rapport-n4-13-diacritiques.md) | N4.13 — 30 mots accentués ajoutés au train N4.11 : 78/80 exact (97,50 %) sur E80 |
+| [rapport-n4-14-seed2.md](rapport-n4-14-seed2.md) | N4.14 — Stabilité au second seed (seed=2) du train N4.13 |
 | [rapport-n4-9-regles-analogues.md](rapport-n4-9-regles-analogues.md) | N4.9 — règles analogues : **9/20 exact sur règles inédites** (0/10 crochets, 9/10 trois_fois) contre 0/20 avant ; N4.10 analogie de casse : **0/20** (négatif) |
 | [rapport-n4-9-terminateur.md](rapport-n4-9-terminateur.md) | N4.9 — l'arrêt s'apprend : jeton de fin `\n` → **exact 35/40** au 142 M q28 (0/40 sans), 28/40 au 34 M ; les règles inédites restent 0/20 |
 | [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente) |
 | [rapport-n4-dessin-b.md](rapport-n4-dessin-b.md) | N4 — le chemin court entraîné (dessin B) : ÷1,2 à ÷1,9 selon la profondeur, et deux corrections de mesure |
 | [rapport-n4-porte-execution.md](rapport-n4-porte-execution.md) | N4 — la porte d'exécution : le chemin court entraîné est mesuré par le MOTEUR (÷1,47 et ÷1,24) |
+| [rapport-n6-7-ocr-brut-campagne.md](rapport-n6-7-ocr-brut-campagne.md) | Campagne OCR brut N6.7 — 76 contenus uniques `fra` : 75/76 ok, 1 refus nommé `OCR_VIDE` |
+| [rapport-n6-7-ocr-brut.md](rapport-n6-7-ocr-brut.md) | OCR brut de l'échantillon N6.7 — 3 documents fra, 9 pages (limite « texte brut non stocké ») |
 | [rapport-n6-7-ocr-fr.md](rapport-n6-7-ocr-fr.md) | Le pont dhātu × V14 sur les textes OCR français — mesuré sur les termes de la campagne et sur les OCR bruts CEGEP (N6.7) |
 | [rapport-natif-exploitable.md](rapport-natif-exploitable.md) | Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11) |
 | [rapport-natif-listes-12m.md](rapport-natif-listes-12m.md) | Natif — le préfixe imposé gagne à l'échelle (2,3409 contre 2,3576 après coup et 2,3963 au hasard), mais 10 % de FFN coûte +10,8 % de bpb ; le format ne paie qu'en dessous de ~11 Mo |
@@ -923,6 +953,7 @@
 | [rapport-programme-evolutif.md](rapport-programme-evolutif.md) | Programme « journaliser, faire évoluer » — ce que la mesure autorise |
 | [rapport-protocole-date.md](rapport-protocole-date.md) | B1 — le protocole Panini à date contrôlée : 60 paires, trois strates, et les 26 signatures qui manquent |
 | [rapport-provenance-v41.md](rapport-provenance-v41.md) | DeepSeek-V4.1 : ce que le fichier dit, et ce qu'il ne dit pas |
+| [rapport-proxy-v14-chef.md](rapport-proxy-v14-chef.md) | Rapport — proxy bout-en-bout v14 : états natifs fins-de-mots → chef MLP torch → calibration → lexique |
 | [rapport-qsfp-id.md](rapport-qsfp-id.md) | Les AOC sont des QSFP28 qui déclarent le 40GBASE-CR4 |
 | [rapport-qsys-refclk.md](rapport-qsys-refclk.md) | `PHY_REFCLK = 1` confirmé dans le Qsys (644,53125 MHz) |
 | [rapport-quickstart.md](rapport-quickstart.md) | T3 — le démarrage en 5 minutes : clone public, installation, trois commandes, JSON, tagger, erreurs |
