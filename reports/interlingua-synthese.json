@@ -86,7 +86,10 @@
    "T3_decodeur_appris": "exact 0/180 vs symbolique 180/180 ; char 11,15% ; 1,05 M params ; 6 tests, 56 s",
    "T4_signature": "Ed25519 + rotation, 15 tests, 0,62 s"
   },
-  "9": "gold de reference T15/B13 (non humain) et cloture I13/limites restantes"
+  "9": {
+   "T5_gold_reference": "1014 items, split 444/285/285, humain=false, protocole T15/B13, 9 tests, 3,0 s",
+   "I13": "mesuree, limites humaines/ACME/HSM/DRVM binaire"
+  }
  },
  "limites": [
   "torch absent",
@@ -114,9 +117,9 @@
   "anomalies_corrigees": 3
  },
  "porte_interlingua": {
-  "tests": 115,
-  "temps_s": 41.97,
-  "modules_tests": 11
+  "tests": 124,
+  "temps_s": 40.17,
+  "modules_tests": 12
  },
  "backlog_I13": "fiche en cours, phase I5, index 13 fiches",
  "torch": {
@@ -124,5 +127,13 @@
   "cuda": "13.2",
   "gpu": "2x Quadro RTX 5000 16 Go",
   "device": "cuda"
- }
+ },
+ "tests_interaction_complets": 701,
+ "limites_restantes": [
+  "gold humain T15/B13 absent",
+  "ACME/certificats publics",
+  "HSM/revocation cle audit",
+  "tete native dans le binaire DRVM",
+  "decodeur appris qualite negative"
+ ]
 }

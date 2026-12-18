@@ -1,6 +1,6 @@
 # I13 — Interlingua sémantique Drave/Panini-FS et modules natifs
 
-> **Statut** : en cours · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10, I12
+> **Statut** : mesurée · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10, I12
 > **Ligne de roadmap** : I5.1 · **Fiches de résultat** : [`rapport-interlingua-synthese`](../../../reports/rapport-interlingua-synthese.md), [`entrée interlingua`](../../../reports/rapport-interlingua-modele.md), [`corpus`](../../../reports/rapport-interlingua-corpus.md), [`contrats`](../../../reports/rapport-interlingua-contrats.md), [`modèle natif`](../../../reports/rapport-interlingua-modele-natif.md), [`Panini hub`](../../../reports/rapport-interlingua-panini-hub.md), [`vérification`](../../../reports/rapport-interlingua-verification.md), [`parcours`](../../../reports/rapport-interlingua-parcours.md)
 > **Résumé** : Un sens neutre (Panini-FS/RSN typé), N surfaces, N modules contractuels vérifiés — formats, actions et interactions opérés sur l'interlingua sans compression comme finalité.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/rsn-jeu.md) · [contrat](../../theorie/glossaire/entrees/contrat.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
@@ -78,7 +78,7 @@ compression et une **boucle de vérification** proposer→qualifier→exécuter�
 1. ✅ vagues 1–6 : C1, C2, C3, C4, C5, C6 + parcours + porte + audit propriétés + corrections A1–A3 ;
 2. ✅ vague 7 : C6d HMAC/ancre externe (13 tests), C3d corpus réel 90 docs/540 surfaces (7 tests), C2d contrats exécutables 211 contrôles (10 tests) ; porte 93 tests ; backlog I13 créé ;
 3. ✅ vague 8 post-torch : PyTorch C4 CUDA (8 tests), tête DRVM torch (6 tests, parité 1,7e-5), décodeur appris (6 tests, négatif), signature Ed25519+rotation (15 tests) ; porte 115 tests ;
-4. ⏳ suite : gold de référence T15/B13 non humain + clôture I13 (limites : gold humain, ACME, HSM/CRL).
+4. ✅ vague 9 : gold de référence T15/B13 non humain (1 014 items, humain=false, protocole) + I13 mesurée ; porte 124 tests ; 701 tests interaction ; limites nommées : gold humain T15/B13, ACME, HSM/révocation, tête native dans le binaire DRVM, qualité du décodeur appris.
 
 ## Documents à écrire
 

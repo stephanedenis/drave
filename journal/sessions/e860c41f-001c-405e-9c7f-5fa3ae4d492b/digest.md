@@ -34664,3 +34664,242 @@ counts 1141 1618
 ⏵ Mise à jour synthèse/porte/plan/état vague 8 et commit
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 115/41.97/14 JSON\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nmt=d['verrouille']['modules_testes']\nfor t in ['tools.tests.interactions.test_modele_torch_interlingua' … [11212 caractères tronqués]`
+
+  ```
+counts 1141 1618
+1869 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3994 mots (budget 4 000)
+  revue de documentation · 1141 fiche(s) · 1618 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2308]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 9 : gold de référence T15/B13 non humain documenté (sous-agent T-5)
+
+- **subagent** `{"description": "T-5 gold référence T15/B13", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **T-5 — gold de référence T15/B13 minimal (non humain) et protocole de gold humain**, ≤15 min, écris directement. Tu écris UNIQUEMENT ces  … [2865 caractères tronqués]`
+
+  ```
+started subagent 46e5043e-a4e5-42ce-a961-914f4c106313
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('vagues 1–8, 115 tests, torche/DRVM/signature','vagues 1–8, 115 tests, torch/DRVM/signature')\np.write_text(s,encoding='utf-8')\nPY\ndate '+%Y-%m-%d %H:%M %Z'; g … [81 caractères tronqués]`
+
+  ```
+2026-12-17 21:29 EST
+3fdb75b1c Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00
+d991d8ce3 Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche backlog I13, porte 93 tests (14,33 s)
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte passe large post-torch et commit vague 8
+
+- **job_output** `{"job_id": "bash-2306", "wait": true, "timeout_ms": 240000}`
+
+  ```
+broad_final12 code=0 Ran 692 tests in 167.630s OK 
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-2308", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 tools/interactions/decodeur_appris_torch.py
+ create mode 100644 tools/interactions/modele_torch_interlingua.py
+ create mode 100644 tools/interactions/tete_drvm_torch.py
+ create mode 100644 tools/tests/interactions/test_decodeur_appris_torch.py
+ create mode 100644 tools/tests/interactions/test_modele_torch_interlingua.py
+ create mode 100644 tools/tests/interactions/test_tete_drvm_torch.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente T-5 gold de référence et préparation commit final
+
+- **bash** `{"command": "git log -2 --oneline; git status --short | head -15; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/gold_reference.py reports/rapport-interlingua-gold-reference.md 2>/dev/null || true", "description": "Check wave-8 commit and T-5 progress"}`
+
+  ```
+8ae82e967 Interlingua vague 8 post-torch — T-1 PyTorch C4 CUDA, T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (0/180 vs symbolique 180/180), T-4 signature Ed25519+rotation ; porte 115 tests (41,97 s)
+3fdb75b1c Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00
+ M docs/pilotage/en-cours.md
+2026-12-17 21:31 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente T-5 (gold de référence non humain)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"gold_reference|gold-reference\" | head -10; ls -l tools/interactions/gold_reference.py tools/tests/interactions/test_gold_reference.py reports/rapport-interlingua-gold-reference.md 2>/dev/null || true", "description": " … [46 caractères tronqués]`
+
+  ```
+2026-12-17 21:32 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente T-5 (lecture/écriture)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"gold_reference|gold-reference\" | head -10; ls -l tools/interactions/gold_reference.py 2>/dev/null || true", "description": "Wait and check T-5 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:33 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance T-5 pour finaliser le gold de référence
+
+- **send_message** `{"agent_id": "46e5043e-a4e5-42ce-a961-914f4c106313", "message": "Merci de finaliser vite T-5 : écris gold_reference.py + test + rapport/JSON directement (gold non humain, protocole, contrôles), lance test, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 46e5043e-a4e5-42ce-a961-914f4c106313
+  ```
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"gold_reference|gold-reference\" | head -10; ls -l tools/interactions/gold_reference.py reports/rapport-interlingua-gold-reference.md 2>/dev/null || true", "description": "Wait and check T-5 after nudge", "timeoutMs": 90 … [4 caractères tronqués]`
+
+  ```
+2026-12-17 21:35 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente T-5 (préparation du module gold)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"gold_reference|gold-reference\" | head -10; ls -la tools/interactions/.gold* reports/.rapport-interlingua-gold* 2>/dev/null || true", "description": "Wait and check T-5 artifacts", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:36 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée T-5
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"gold_reference|gold-reference\" | head -10; git status --short | head -8", "description": "Wait and check T-5 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:37 EST
+ M docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente T-5 et vérification d’éventuels fichiers
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/gold_reference.py tools/tests/interactions/test_gold_reference.py reports/rapport-interlingua-gold-reference.md 2>/dev/null || true; git status --short | grep -E \"gold\" | head -10", "description": "Wait and check T-5 files" … [21 caractères tronqués]`
+
+  ```
+2026-12-17 21:38 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière attente courte T-5 avant prise en charge éventuelle
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"gold\" | head -10; ls -l tools/interactions/gold_reference.py 2>/dev/null || true", "description": "Wait and check T-5 output", "timeoutMs": 70000}`
+
+  ```
+2026-12-17 21:39 EST
+?? tools/interactions/gold_reference.py
+-rw-------. 1 stephane stephane 39387 17 déc 21:39 tools/interactions/gold_reference.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Module gold T-5 écrit ; attente test/rapport
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"gold\" | head -10; ls -l tools/tests/interactions/test_gold_reference.py reports/rapport-interlingua-gold-reference.md 2>/dev/null || true", "description": "Wait and check T-5 test/report", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 21:40 EST
+?? reports/interlingua-gold-reference.json
+?? tools/interactions/gold_reference.py
+?? tools/tests/interactions/test_gold_reference.py
+-rw-------. 1 stephane stephane 10183 17 déc 21:39 tools/tests/interactions/test_gold_reference.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Test T-5 et attente du rapport md
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_gold_reference -v 2>&1 | tail -14; python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('reports/interlingua-gold-reference.json'); d=json.loads(p.read_text()); json.dumps(d,allow_nan=False); print('json ok', list(d)[:12])\nPY\nsleep 2 … [179 caractères tronqués]`
+
+  ```
+test_champs_humain_false_et_provenance (tools.tests.interactions.test_gold_reference.TestGoldReference.test_champs_humain_false_et_provenance) ... ok
+test_cli_mesure_ecrit_tmpdir_json_strict (tools.tests.interactions.test_gold_reference.TestGoldReference.test_cli_mesure_ecrit_tmpdir_json_strict) ... ok
+test_controles_negatifs_refus_nommes (tools.tests.interactions.test_gold_reference.TestGoldReference.test_controles_negatifs_refus_nommes) ... ok
+test_determinisme_et_json_strict (tools.tests.interactions.test_gold_reference.TestGoldReference.test_determinisme_et_json_strict) ... ok
+test_echantillon_annotation_humaine_jsonl (tools.tests.interactions.test_gold_reference.TestGoldReference.test_echantillon_annotation_humaine_jsonl) ... ok
+test_labels_permutes_chutent (tools.tests.interactions.test_gold_reference.TestGoldReference.test_labels_permutes_chutent) ... ok
+test_rapport_et_json_livres_si_presents (tools.tests.interactions.test_gold_reference.TestGoldReference.test_rapport_et_json_livres_si_presents) ... ok
+test_sources_c3_et_c3d_tailles (tools.tests.interactions.test_gold_reference.TestGoldReference.test_sources_c3_et_c3d_tailles) ... ok
+test_split_disjoint_fuite_zero (tools.te
+… [362 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente rapport md T-5 puis intégration et clôture
+
+- **bash** `{"command": "sleep 20; date '+%Y-%m-%d %H:%M %Z'; ls -l reports/rapport-interlingua-gold-reference.md 2>/dev/null || true; git status --short | grep -E \"gold\" | head -10", "description": "Check T-5 markdown report", "timeoutMs": 50000}`
+
+  ```
+2026-12-17 21:41 EST
+-rw-------. 1 stephane stephane 8156 17 déc 21:40 reports/rapport-interlingua-gold-reference.md
+?? reports/interlingua-gold-reference.json
+?? reports/rapport-interlingua-gold-reference.md
+?? tools/interactions/gold_reference.py
+?? tools/tests/interactions/test_gold_reference.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration T-5 gold de référence, extension porte et lecture du rapport
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte-interlingua.sh'); s=p.read_text(encoding='utf-8')\nif 'test_gold_reference' not in s:\n    s=s.replace('tools.tests.interactions.test_decodeur_appris_torch','tools.tests.interactions.test_decodeur_appris_torch tools.tests.i … [405 caractères tronqués]`
+
+  ```
+patched gate
+  ✅ tests Ran 124 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 15 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 124 tests, 40.17 s)
+counts 1142 1619
+# T-5 — Gold de référence interlingua **non humain** et protocole T15/B13
+
+> **En une ligne** : un gold de **référence non humain** (`humain=false`,
+> `revue_humaine="absente"`) construit à partir de C3/C3d, déterministe et traçable, avec
+> contrôles négatifs et un **protocole** prêt pour le futur gold humain T15/B13 — qui reste
+> **absent**. Ce rapport ne prétend jamais fournir un gold humain ni valider B13/T15.
+>
+> **Données** : [`interlingua-gold-reference.json`](interlingua-gold-reference.json)
+> · **Module** : [`gold_reference.py`](../tools/interactions/gold_reference.py)
+> · **Tests** : [`test_gold_reference.py`](../tools/tests/interactions/test_gold_reference.py)
+> · **Date** : 2026-12-17 · **Aucun commit de sous-agent**.
+
+## Dispositif
+
+- **Source C3** (`corpus_interlingua.py
+… [4894 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration gold de référence (1014 items, humain=false, protocole T15/B13), clôture I13 et passe large 701 tests
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final13.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem != 'test_natif_multisurface')\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $(cat / … [329 caractères tronqués]`
+
+  ```
+started background job bash-2338
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nif 'tools.tests.interactions.test_gold_reference' not in d['verrouille']['modules_testes']:\n    d['verrouille']['modules_testes'] … [8956 caractères tronqués]`

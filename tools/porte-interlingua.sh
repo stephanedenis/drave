@@ -23,7 +23,7 @@ if ! python3 -m unittest \
   tools.tests.interactions.test_contrats_modules \
   tools.tests.interactions.test_panini_hub \
   tools.tests.interactions.test_boucle_verification \
-  tools.tests.interactions.test_modele_interlingua tools.tests.interactions.test_parcours_interlingua tools.tests.interactions.test_interlingua_proprietes tools.tests.interactions.test_corpus_reel_interlingua tools.tests.interactions.test_modele_torch_interlingua tools.tests.interactions.test_tete_drvm_torch tools.tests.interactions.test_decodeur_appris_torch >"$LOG" 2>&1; then
+  tools.tests.interactions.test_modele_interlingua tools.tests.interactions.test_parcours_interlingua tools.tests.interactions.test_interlingua_proprietes tools.tests.interactions.test_corpus_reel_interlingua tools.tests.interactions.test_modele_torch_interlingua tools.tests.interactions.test_tete_drvm_torch tools.tests.interactions.test_decodeur_appris_torch tools.tests.interactions.test_gold_reference >"$LOG" 2>&1; then
   echo "  ❌ tests Interlingua en échec"
   tail -30 "$LOG"
   exit 1

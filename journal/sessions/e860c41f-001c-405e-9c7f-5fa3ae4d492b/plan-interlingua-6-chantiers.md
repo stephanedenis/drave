@@ -66,3 +66,8 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 - T-2 DRVM torch (6 tests) : parité 1,7e-5 ; NB 0,80 > tête DRVM 0,5852 > top-5 0,3296 (négatif).
 - T-3 décodeur appris (6 tests) : exact 0/180 vs symbolique 180/180 ; char 11,15 %. T-4 signature Ed25519+rotation (15 tests).
 - Porte 115 tests, 41,97 s. Prochaine : gold de référence T15/B13 non humain, clôture I13/limites.
+
+## Vague 9 livrée (17/12 21 h 45)
+
+- T-5 gold de référence non humain (1 014 items, split 444/285/285, humain=false, protocole T15/B13, 9 tests).
+- I13 mesurée ; porte 124 tests ; 701 tests interaction ; limites restantes : gold humain T15/B13, ACME, HSM/CRL, tête native dans binaire DRVM, qualité décodeur appris.

@@ -126,6 +126,22 @@
   après, ancien+nouveaux événements vérifiés, mauvaise clé refusée, HMAC/ancre compatibles.
 - Porte Interlingua : **115 tests verts**, 41,97 s ; 11 modules de tests ; 14 JSON stricts.
 
+## Vague 9 livrée — gold de référence non humain (17/12 21 h 45)
+
+- **T-5 gold de référence T15/B13 minimal** (`gold_reference.py`, 9 tests, 3,0 s) : **1 014 items**
+  (classe_document 900, action_stratifiee 84, dialogue 30) ; splits **444/285/285** ; sources
+  C3 synthétique + C3d réel + actions + traces ; `humain=false`, `revue_humaine="absente"`,
+  provenance complète, licence/usage, empreinte SHA-256 `0ee21612…` ; **protocole T15/B13**
+  (double codage, accord brut ≥0,85, kappa ≥0,70, adjudication, désaccords conservés, test gelé,
+  embargo/version, critères de remplacement) + `echantillon_annotation_humaine(n=30)` ; refus
+  `GOLD_HUMAIN_NON_FOURNI` (impossible de marquer humain), `GOLD_VIDE`, `GOLD_PROVENANCE_MANQUANTE`,
+  contrôles labels permutés chutent, fuite=0, déterminisme.
+- **I13 passe au statut `mesurée`** (limites nommées : gold humain T15/B13 absent, ACME externe,
+  HSM/révocation de clé, tête native intégrée au binaire DRVM non faite, qualité du décodeur
+  appris négative) ; index 13 fiches, roadmap/Programme I mis à jour.
+- **Porte Interlingua** : **124 tests verts**, 40,17 s ; 12 modules de tests ; 15 JSON stricts ;
+  suite interaction complète **701 tests**.
+
 ## Ce que cela prouve
 
 - **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6

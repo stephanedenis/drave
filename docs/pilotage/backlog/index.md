@@ -116,7 +116,7 @@ remplace ni A, ni B, ni N, ni R.
 | I10 | [Routeur de commandes et interfaces console, API, UI](I10-interfaces.md) | mesurée | P0 | I01, I02, I03 | I0.5 |
 | I11 | [Cas d'usage pilotes : morpion, maths, traduction](I11-cas-usage-pilotes.md) | mesurée | P1 | I01, I02, I03, I10 | I1.1 |
 | I12 | [Adaptateurs lourds : FUSE, OntoWave, réseau](I12-adaptateurs-lourds.md) | mesurée | P3 | I06, I10 | I4.1 |
-| I13 | [Interlingua sémantique Drave/Panini-FS et modules natifs](I13-interlingua-semantique.md) | en cours | P3 | I06, I10, I12 | I5.1 |
+| I13 | [Interlingua sémantique Drave/Panini-FS et modules natifs](I13-interlingua-semantique.md) | mesurée | P3 | I06, I10, I12 | I5.1 |
 
 ## Le modèle de fiche
 

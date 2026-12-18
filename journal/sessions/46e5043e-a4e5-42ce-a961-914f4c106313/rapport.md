@@ -7,12 +7,12 @@
 | Identifiant | `46e5043e-a4e5-42ce-a961-914f4c106313` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 21:29 |
-| Durée | 0.0 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 8 |
-| Appels d'outils | 8 |
-| Fichiers touchés | 0 |
-| Commandes | 7 |
+| Messages | 23 |
+| Appels d'outils | 21 |
+| Fichiers touchés | 3 |
+| Commandes | 16 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **T-5 — gold de … [3411 caractères tronqués]
 
-*8 appels d'outils.* Actions notables :
+*21 appels d'outils.* Actions notables :
 
 - bash — List interactions tools, tests, reports, git status
 - glob
@@ -35,10 +35,25 @@
 - bash — Read Refus class, test style, report example
 - bash — Inspect stratified examples, traces, real corpus output
 - bash — Check existing reports and I13 gold context
+- bash — Inspect probe helper and trace families
+- bash — Inspect CLI patterns and benchmark corpus builders
+- bash — Prototype probe accuracies and permuted drops
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/gold_reference.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_gold_reference.py`
+- bash — Run gold_reference unit tests
+- … et 7 autres
 
 **Synthèse produite :**
 
-⏵ Exploring existing C3/C3d interlingua modules and repo conventions
+⏵ T-5 terminé et transmis à l'agent parent
+
+- 4 nouveaux fichiers livrés : `tools/interactions/gold_reference.py`, `tools/tests/interactions/test_gold_reference.py`, `reports/rapport-interlingua-gold-reference.md`, `reports/interlingua-gold-reference.json` (aucun commit).
+- API : `gold_reference()` (1 014 items non humains, 3 tâches, splits 444/285/285, provenance C3/C3d, `humain=false`), `echantillon_annotation_humaine(n=30)` (30 items JSON/JSONL), `valider_gold(g)`, `mesurer()` / CLI `--mesure`.
+- Protocole T15/B13 complet (double codage, kappa/accord, adjudication, désaccords conservés, test gelé, provenance, embargo/version, remplacement) ; aucun gold humain revendiqué.
+- Contrôles tous verts : refus nommés (`GOLD_HUMAIN_NON_FOURNI`, `GOLD_VIDE`, `GOLD_PROVENANCE_MANQUANTE`, `GOLD_FUITE`…), fuite=0, chutes labels permutés 0,7222/1,0/0,8, déterminisme, JSON/JSONL stricts.
+- Tests : 9 OK en 3,01 s ; porte `porte-interlingua.sh` verte (124 tests, 42,23 s, 15 rapports stricts).
+- Limites documentées : non humain, corpus synthétique/réel borné, circularité actions possible, dérive, pas de validation humaine.
+- Aucun autre rapport suivi modifié ; seuls `docs/pilotage/en-cours.md` et `tools/porte-interlingua.sh` sont modifiés hors périmètre (par le parent).
 
 ## 3. Travail accompli
 
@@ -46,6 +61,9 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/gold_reference.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_gold_reference.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-gold-reference.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -56,6 +74,15 @@
 - **T1** Read Refus class, test style, report example
 - **T1** Inspect stratified examples, traces, real corpus output
 - **T1** Check existing reports and I13 gold context
+- **T1** Inspect probe helper and trace families
+- **T1** Inspect CLI patterns and benchmark corpus builders
+- **T1** Prototype probe accuracies and permuted drops
+- **T1** Run gold_reference unit tests
+- **T1** Generate gold reference JSON report
+- **T1** Extract key report numbers from JSON
+- **T1** Run tests, gate, and verify changed files
+- **T1** Inspect gate syntax error context
+- **T1** Re-run Interlingua gate
 
 ## 4. Mesures et résultats marquants
 
@@ -70,4 +97,6 @@
 - **T1** `- **C5c Panini hub** : **FUSE réel** (montage 102,1 ms, 4/4 objets, 18 fichiers/4 142 o, fidélité`
 - **T1** `100 %, démontage rc=0 sans résidu, refus nommé `FUSE_INDISPONIBLE`) ; **persistance verrouillée**`
 - **T1** `processus × 3 annotations → 6/6 sans perte) ; tests 9 (0,58 s).`
+- **T1** `print(f"  sémantique : {s['n_docs']} docs × 6 formats × {len(s['seeds'])} seeds"`
+- **T1** `print(f"  actions : {ac['n_actions']} × 3 = {ac['n_surfaces']} exemples"`
 

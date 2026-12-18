@@ -1,0 +1,2054 @@
+{
+ "schema": "drave.gold.interlingua.reference",
+ "version": 1,
+ "humain": false,
+ "revue_humaine": "absente",
+ "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+ "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13",
+ "source": {
+  "modules": [
+   "tools/interactions/corpus_interlingua.py",
+   "tools/interactions/corpus_reel_interlingua.py"
+  ],
+  "fonctions": [
+   "corpus_semantique",
+   "exemples_actions_stratifies",
+   "traces_interaction",
+   "corpus_reel"
+  ],
+  "reel_disponible": true
+ },
+ "provenance": {
+  "deterministe": true,
+  "seeds": {
+   "corpus_semantique": 0,
+   "corpus_reel": 0
+  },
+  "sources": {
+   "c3_synthetique": {
+    "module": "tools/interactions/corpus_interlingua.py",
+    "fonction": "corpus_semantique",
+    "n_documents": 60,
+    "seed": 0,
+    "formats": 6
+   },
+   "c3_actions": {
+    "module": "tools/interactions/corpus_interlingua.py",
+    "fonction": "exemples_actions_stratifies",
+    "exemples": 84
+   },
+   "c3_dialogue": {
+    "module": "tools/interactions/corpus_interlingua.py",
+    "fonction": "traces_interaction",
+    "n_traces": 30
+   },
+   "c3d_reel": {
+    "disponible": true,
+    "module": "tools/interactions/corpus_reel_interlingua.py",
+    "fonction": "corpus_reel",
+    "seed": 0,
+    "n_demande": 90,
+    "n_documents": 90,
+    "classes": [
+     "litterature",
+     "theorie-methode",
+     "technique-implantation"
+    ],
+    "folds": 3,
+    "sources": {
+     "litterature": [
+      "data/corpus_fr_litterature.txt"
+     ],
+     "theorie-methode": [
+      "docs/theorie/architecture-native.md",
+      "docs/theorie/carte.md",
+      "docs/theorie/contrat-bloc-langue.md",
+      "docs/theorie/deux-entropies.md",
+      "docs/theorie/genealogie-des-langues.md",
+      "docs/theorie/glossaire.md",
+      "docs/theorie/histoire.md",
+      "docs/theorie/interactions-modules.md",
+      "docs/methode/chantier-autonome.md",
+      "docs/methode/contexte.md",
+      "docs/methode/continuite.md",
+      "docs/methode/echantillonnage-vdc.md",
+      "docs/methode/illustrations.md",
+      "docs/methode/miroir.md",
+      "docs/methode/mission.md",
+      "docs/methode/modularisation.md"
+     ],
+     "technique-implantation": [
+      "docs/implantation/adaptateurs-i12.md",
+      "docs/implantation/banc-lecture.md",
+      "docs/implantation/bloc-code.md",
+      "docs/implantation/bloc-linguistique.md",
+      "docs/implantation/bloc-maths.md",
+      "docs/implantation/bloc-tableaux.md",
+      "docs/implantation/configuration-nvme-raid-amd.md",
+      "docs/implantation/contexte-long.md"
+     ]
+    }
+   }
+  },
+  "etiquetage": "gold de référence non humain dérivé mécaniquement des sources"
+ },
+ "chiffres": {
+  "items": 1014,
+  "par_tache": {
+   "classe_document": {
+    "total": 900,
+    "par_split": {
+     "train": 396,
+     "dev": 252,
+     "test": 252
+    }
+   },
+   "action_stratifiee": {
+    "total": 84,
+    "par_split": {
+     "train": 28,
+     "dev": 28,
+     "test": 28
+    }
+   },
+   "dialogue": {
+    "total": 30,
+    "par_split": {
+     "train": 20,
+     "dev": 5,
+     "test": 5
+    }
+   }
+  },
+  "par_split": {
+   "train": 444,
+   "dev": 285,
+   "test": 285
+  },
+  "par_source": {
+   "corpus_interlingua.corpus_semantique": 360,
+   "corpus_reel_interlingua.corpus_reel": 540,
+   "corpus_interlingua.exemples_actions_stratifies": 84,
+   "corpus_interlingua.traces_interaction": 30
+  },
+  "echantillon": 30,
+  "echantillon_repartition": {
+   "classe_document": 10,
+   "action_stratifiee": 10,
+   "dialogue": 10
+  }
+ },
+ "tailles": {
+  "items": 1014,
+  "par_tache": {
+   "classe_document": {
+    "total": 900,
+    "par_split": {
+     "train": 396,
+     "dev": 252,
+     "test": 252
+    }
+   },
+   "action_stratifiee": {
+    "total": 84,
+    "par_split": {
+     "train": 28,
+     "dev": 28,
+     "test": 28
+    }
+   },
+   "dialogue": {
+    "total": 30,
+    "par_split": {
+     "train": 20,
+     "dev": 5,
+     "test": 5
+    }
+   }
+  },
+  "par_tache_split": {
+   "classe_document": {
+    "train": 396,
+    "dev": 252,
+    "test": 252
+   },
+   "action_stratifiee": {
+    "train": 28,
+    "dev": 28,
+    "test": 28
+   },
+   "dialogue": {
+    "train": 20,
+    "dev": 5,
+    "test": 5
+   }
+  },
+  "par_split": {
+   "train": 444,
+   "dev": 285,
+   "test": 285
+  },
+  "par_source": {
+   "corpus_interlingua.corpus_semantique": 360,
+   "corpus_reel_interlingua.corpus_reel": 540,
+   "corpus_interlingua.exemples_actions_stratifies": 84,
+   "corpus_interlingua.traces_interaction": 30
+  }
+ },
+ "protocole": {
+  "titre": "Protocole T15/B13 — gold de pensée/action humain (à constituer)",
+  "version": 1,
+  "statut": "protocole seulement : aucune annotation humaine n'est fournie ; le gold livré est non humain",
+  "taches": {
+   "classe_document": {
+    "definition": "classer un document rendu dans un format selon sa classe sémantique",
+    "unite": "un document rendu dans un format (surface texte)"
+   },
+   "action_stratifiee": {
+    "definition": "extraire capacité, action canonique et paramètres d'une surface d'action",
+    "unite": "une surface d'action (commande-console, requete-http, evenement-ui)"
+   },
+   "dialogue": {
+    "definition": "déterminer l'issue et les paramètres de pensée d'une trace de dialogue",
+    "unite": "une trace d'interaction rejouable (evenements + format)"
+   },
+   "t15_b13_pensee": {
+    "definition": "tâches de pensée/action T15/B13 visées par le futur gold humain ; toujours absent aujourd'hui — les tâches ci-dessus sont des substituts de référence non humains",
+    "unite": "un item de pensée/action (document, action ou trace) accompagné de sa provenance"
+   }
+  },
+  "double_codage": {
+   "annotateurs": 2,
+   "independance": "codage séparé, sans voir le codage de l'autre ni la cible de référence",
+   "couverture": "100 % des items de l'échantillon et du corpus humain",
+   "accord_attendu": {
+    "accord_brut_min": 0.85,
+    "kappa_cohen_min": 0.7
+   },
+   "metrique": "accord brut + kappa de Cohen par tâche (macro/micro consignés)"
+  },
+  "adjudication": {
+   "principe": "un troisième annotateur (ou consensus documenté) tranche chaque désaccord",
+   "delai": "avant gel de version",
+   "trace": "décision, règle appliquée et identifiant adjudicateur conservés",
+   "non_resolu": "conservé comme désaccord non résolu, jamais supprimé"
+  },
+  "desaccords_conserves": {
+   "regle": "tous les désaccords restent dans le journal d'annotation",
+   "champs": [
+    "annotateur_1",
+    "annotateur_2",
+    "adjudication",
+    "desaccord"
+   ],
+   "rapport": "taux de désaccord et détail par tâche publiés"
+  },
+  "split_tenu_a_l_ecart": {
+   "split": "test",
+   "regle": "le split test est gelé par empreinte, jamais utilisé pour le développement du prompt, du modèle ou des règles, et reste hors annotation exploratoire",
+   "echantillon_minimal": "échantillon tiré des splits test puis dev (traçable)"
+  },
+  "provenance": {
+   "champs": [
+    "source",
+    "document_id/trace_id",
+    "ligne/offset si réel",
+    "version",
+    "date",
+    "annotateur pseudonyme",
+    "licence",
+    "empreinte"
+   ],
+   "pii": "aucune donnée personnelle ; pseudonymisation des annotateurs"
+  },
+  "embargo_version": {
+   "versionnage": "version incrémentale + changelog + empreinte SHA-256",
+   "embargo": "échantillon et codages sous embargo jusqu'à publication/validation",
+   "conservation": "codages bruts archivés à part, lecture seule"
+  },
+  "criteres_remplacement": {
+   "remplace_le_gold_de_reference_quand": [
+    "au moins 200 items double-codés couvrant les 3 tâches et le split test gelé",
+    "accord brut >= 0.85 et kappa >= 0.70 par tâche après adjudication",
+    "100 % des désaccords adjudiqués ou explicitement marqués non résolus",
+    "provenance complète et licence compatible pour chaque item",
+    "rapport humain publié et version gelée par empreinte"
+   ],
+   "jamais_remplace": "le gold de référence non humain reste archivé et étiqueté humain=false"
+  },
+  "echantillon_minimal": {
+   "n": 30,
+   "repartition": "10 items par tâche (test en priorité, équilibre des sources)",
+   "formats": [
+    "JSON",
+    "JSONL"
+   ],
+   "fonction": "echantillon_annotation_humaine(n=30)"
+  }
+ },
+ "controles": {
+  "humain_true_refuse": true,
+  "humain_item_true_refuse": true,
+  "fuite_train_test_zero": true,
+  "gold_vide_refuse": true,
+  "gold_invalide_refuse": true,
+  "provenance_manquante_refusee": true,
+  "fuite_refusee": true,
+  "revue_humaine_affirmee_refusee": true,
+  "labels_permutes_chutent": true,
+  "determinisme_deux_appels": true,
+  "json_strict": true,
+  "echantillon_valide": true,
+  "revue_humaine_absente": true,
+  "gold_valide": true
+ },
+ "controles_tous_verts": true,
+ "codes_refus": {
+  "humain_true": {
+   "refuse": true,
+   "code": "GOLD_HUMAIN_NON_FOURNI",
+   "message": "humain=true interdit : aucun gold humain T15/B13 n'est fourni"
+  },
+  "humain_item_true": {
+   "refuse": true,
+   "code": "GOLD_HUMAIN_NON_FOURNI",
+   "message": "item 0 : humain=True interdit"
+  },
+  "gold_vide": {
+   "refuse": true,
+   "code": "GOLD_VIDE",
+   "message": "gold vide ou champ items invalide"
+  },
+  "gold_invalide": {
+   "refuse": true,
+   "code": "GOLD_SCHEMA_INVALIDE",
+   "message": "schéma attendu 'drave.gold.interlingua.reference', reçu 'schema-inexistant'"
+  },
+  "provenance_manquante": {
+   "refuse": true,
+   "code": "GOLD_PROVENANCE_MANQUANTE",
+   "message": "item 0 : provenance vide ou absente"
+  },
+  "fuite_train_test": {
+   "refuse": true,
+   "code": "GOLD_FUITE",
+   "message": "fuite entre splits détectée : [{'tache': 'classe_document', 'genre': 'id', 'valeur': 'classe_document-synth-doc-000-console-texte', 'splits': ['test', 'train']}, {'tache': 'classe_document', 'genre': 'groupe', 'valeur': 'c3:doc-000', 'splits': ['test', 'train']}]"
+  },
+  "revue_humaine_affirmee": {
+   "refuse": true,
+   "code": "GOLD_REVUE_HUMAINE_NON_FOURNIE",
+   "message": "revue_humaine doit rester 'absente', reçu 'faite'"
+  }
+ },
+ "fuite": {
+  "train_test": 0,
+  "train_dev": 0,
+  "dev_test": 0,
+  "total": 0,
+  "train_test_zero": true,
+  "details": []
+ },
+ "labels_permutes": {
+  "classe_document": {
+   "tache": "classe_document",
+   "par_source": {
+    "corpus_interlingua.corpus_semantique": {
+     "n_train": 216,
+     "n_test": 72,
+     "reference": 1.0,
+     "permutees": 0.0,
+     "chute": 1.0,
+     "classes": [
+      "classe-a",
+      "classe-b",
+      "classe-c"
+     ]
+    },
+    "corpus_reel_interlingua.corpus_reel": {
+     "n_train": 180,
+     "n_test": 180,
+     "reference": 0.7111,
+     "permutees": 0.1,
+     "chute": 0.6111,
+     "classes": [
+      "litterature",
+      "technique-implantation",
+      "theorie-methode"
+     ]
+    }
+   },
+   "reference": 0.7936,
+   "permutees": 0.0714,
+   "permutees_max": 0.1,
+   "chute": 0.7222
+  },
+  "action_stratifiee": {
+   "tache": "action_stratifiee",
+   "par_source": {
+    "corpus_interlingua.exemples_actions_stratifies": {
+     "n_train": 28,
+     "n_test": 28,
+     "reference": 1.0,
+     "permutees": 0.0,
+     "chute": 1.0,
+     "classes": [
+      "maths.calculer",
+      "morpion.jouer",
+      "traduction.traduire"
+     ]
+    }
+   },
+   "reference": 1.0,
+   "permutees": 0.0,
+   "permutees_max": 0.0,
+   "chute": 1.0
+  },
+  "dialogue": {
+   "tache": "dialogue",
+   "par_source": {
+    "corpus_interlingua.traces_interaction": {
+     "n_train": 20,
+     "n_test": 5,
+     "reference": 0.8,
+     "permutees": 0.0,
+     "chute": 0.8,
+     "classes": [
+      "annulation",
+      "clarification",
+      "confirmation",
+      "execution",
+      "refus"
+     ]
+    }
+   },
+   "reference": 0.8,
+   "permutees": 0.0,
+   "permutees_max": 0.0,
+   "chute": 0.8
+  }
+ },
+ "determinisme": {
+  "deux_appels_identiques": true,
+  "empreinte": "0ee216126f0e5061ee7ca6a41020db49bedab3ae57e54eadfc73a94c505d8ac4",
+  "empreinte_2": "0ee216126f0e5061ee7ca6a41020db49bedab3ae57e54eadfc73a94c505d8ac4"
+ },
+ "echantillon": {
+  "schema": "drave.gold.interlingua.echantillon_annotation",
+  "n": 30,
+  "repartition": {
+   "classe_document": 10,
+   "action_stratifiee": 10,
+   "dialogue": 10
+  },
+  "humain": false,
+  "revue_humaine": "absente",
+  "items": [
+   {
+    "id": "ann-000",
+    "item_gold_id": "classe_document-reel-reel-002-console-texte",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "console-texte",
+     "surface": "TITRE: Extrait\nPARAGRAPHE: Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "theorie-methode"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_reel_interlingua.corpus_reel",
+    "provenance": {
+     "module": "tools/interactions/corpus_reel_interlingua.py",
+     "fonction": "corpus_reel",
+     "seed": 0,
+     "document_id": "reel-002",
+     "fold": 0,
+     "format": "console-texte",
+     "source": "docs/methode/continuite.md",
+     "ligne": 112,
+     "offset": 5091,
+     "mots": 31,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-001",
+    "item_gold_id": "classe_document-reel-reel-002-csv",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "csv",
+     "surface": "type,valeur\nTITRE,Extrait\nPARAGRAPHE,\"Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\"\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "theorie-methode"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_reel_interlingua.corpus_reel",
+    "provenance": {
+     "module": "tools/interactions/corpus_reel_interlingua.py",
+     "fonction": "corpus_reel",
+     "seed": 0,
+     "document_id": "reel-002",
+     "fold": 0,
+     "format": "csv",
+     "source": "docs/methode/continuite.md",
+     "ligne": 112,
+     "offset": 5091,
+     "mots": 31,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-002",
+    "item_gold_id": "classe_document-reel-reel-002-html",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "html",
+     "surface": "<!doctype html>\n<html lang=\"fr\">\n<head><meta charset=\"utf-8\"><title>Extrait</title></head>\n<body>\n<h1>Extrait</h1>\n<p>Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.</p>\n</body>\n</html>\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "theorie-methode"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_reel_interlingua.corpus_reel",
+    "provenance": {
+     "module": "tools/interactions/corpus_reel_interlingua.py",
+     "fonction": "corpus_reel",
+     "seed": 0,
+     "document_id": "reel-002",
+     "fold": 0,
+     "format": "html",
+     "source": "docs/methode/continuite.md",
+     "ligne": 112,
+     "offset": 5091,
+     "mots": 31,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-003",
+    "item_gold_id": "classe_document-reel-reel-002-json-rsn",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "json-rsn",
+     "surface": "{\"liste\":[],\"paragraphes\":[\"Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\"],\"titre\":\"Extrait\",\"type\":\"document\"}\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "theorie-methode"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_reel_interlingua.corpus_reel",
+    "provenance": {
+     "module": "tools/interactions/corpus_reel_interlingua.py",
+     "fonction": "corpus_reel",
+     "seed": 0,
+     "document_id": "reel-002",
+     "fold": 0,
+     "format": "json-rsn",
+     "source": "docs/methode/continuite.md",
+     "ligne": 112,
+     "offset": 5091,
+     "mots": 31,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-004",
+    "item_gold_id": "classe_document-reel-reel-002-markdown",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "markdown",
+     "surface": "# Extrait\n\n> Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "theorie-methode"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_reel_interlingua.corpus_reel",
+    "provenance": {
+     "module": "tools/interactions/corpus_reel_interlingua.py",
+     "fonction": "corpus_reel",
+     "seed": 0,
+     "document_id": "reel-002",
+     "fold": 0,
+     "format": "markdown",
+     "source": "docs/methode/continuite.md",
+     "ligne": 112,
+     "offset": 5091,
+     "mots": 31,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-005",
+    "item_gold_id": "classe_document-synth-doc-002-console-texte",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "console-texte",
+     "surface": "TITRE: Document  2  GAMMA ?\nPARAGRAPHE: gamma  delta  epsilon  zeta;  ALPHA  Beta\nPARAGRAPHE:  alpha; BETA gamma Delta epsilon...\nITEM: epsilon\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "classe-a"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.corpus_semantique",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "corpus_semantique",
+     "seed": 0,
+     "document_id": "doc-002",
+     "fold": 0,
+     "format": "console-texte",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-006",
+    "item_gold_id": "classe_document-synth-doc-002-csv",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "csv",
+     "surface": "type,valeur\nTITRE,Document  2  GAMMA ?\nPARAGRAPHE,gamma  delta  epsilon  zeta;  ALPHA  Beta\nPARAGRAPHE, alpha; BETA gamma Delta epsilon...\nITEM,epsilon\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "classe-a"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.corpus_semantique",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "corpus_semantique",
+     "seed": 0,
+     "document_id": "doc-002",
+     "fold": 0,
+     "format": "csv",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-007",
+    "item_gold_id": "classe_document-synth-doc-002-html",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "html",
+     "surface": "<!doctype html>\n<html lang=\"fr\">\n<head><meta charset=\"utf-8\"><title>Document  2  GAMMA ?</title></head>\n<body>\n<h1>Document  2  GAMMA ?</h1>\n<p>gamma  delta  epsilon  zeta;  ALPHA  Beta</p>\n<p> alpha; BETA gamma Delta epsilon...</p>\n<ul>\n<li>epsilon</li>\n</ul>\n</body>\n</html>\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "classe-a"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.corpus_semantique",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "corpus_semantique",
+     "seed": 0,
+     "document_id": "doc-002",
+     "fold": 0,
+     "format": "html",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-008",
+    "item_gold_id": "classe_document-synth-doc-002-json-rsn",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "json-rsn",
+     "surface": "{\"liste\":[\"epsilon\"],\"paragraphes\":[\"gamma  delta  epsilon  zeta;  ALPHA  Beta\",\" alpha; BETA gamma Delta epsilon...\"],\"titre\":\"Document  2  GAMMA ?\",\"type\":\"document\"}\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "classe-a"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.corpus_semantique",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "corpus_semantique",
+     "seed": 0,
+     "document_id": "doc-002",
+     "fold": 0,
+     "format": "json-rsn",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-009",
+    "item_gold_id": "classe_document-synth-doc-002-markdown",
+    "tache": "classe_document",
+    "unite_annotation": "un document rendu dans un format (surface texte)",
+    "consigne": "Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.",
+    "entree": {
+     "format": "markdown",
+     "surface": "# Document  2  GAMMA ?\n\n> gamma  delta  epsilon  zeta;  ALPHA  Beta\n\n>  alpha; BETA gamma Delta epsilon...\n\n- epsilon\n"
+    },
+    "cible_reference": {
+     "type": "document",
+     "classe": "classe-a"
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.corpus_semantique",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "corpus_semantique",
+     "seed": 0,
+     "document_id": "doc-002",
+     "fold": 0,
+     "format": "markdown",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-010",
+    "item_gold_id": "action_stratifiee-strat-test-00-base-evenement-ui",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "evenement-ui",
+     "surface": "{\"cible\": \"case:0\", \"domaine\": \"morpion\", \"evenement\": \"action\", \"parametres\": {}, \"verbe\": \"jouer\"}"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:0"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-00-base-evenement-ui",
+     "index_action": 0,
+     "variante": "base",
+     "format": "evenement-ui",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-011",
+    "item_gold_id": "action_stratifiee-strat-test-00-surface-evenement-ui",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "evenement-ui",
+     "surface": "{\"verbe\":\"jouer\",\"parametres\":{},\"evenement\":\"action\",\"domaine\":\"morpion\",\"cible\":\"case:0\"}"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:0"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-00-surface-evenement-ui",
+     "index_action": 0,
+     "variante": "surface",
+     "format": "evenement-ui",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-012",
+    "item_gold_id": "action_stratifiee-strat-test-01-base-commande-console",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "commande-console",
+     "surface": "jouer case:4"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:4"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-01-base-commande-console",
+     "index_action": 1,
+     "variante": "base",
+     "format": "commande-console",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-013",
+    "item_gold_id": "action_stratifiee-strat-test-01-surface-commande-console",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "commande-console",
+     "surface": "JOUER  case:4"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:4"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-01-surface-commande-console",
+     "index_action": 1,
+     "variante": "surface",
+     "format": "commande-console",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-014",
+    "item_gold_id": "action_stratifiee-strat-test-02-base-requete-http",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "requete-http",
+     "surface": "{\"cible\": \"case:8\", \"domaine\": \"morpion\", \"parametres\": {}, \"verbe\": \"placer\"}"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:8"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-02-base-requete-http",
+     "index_action": 2,
+     "variante": "base",
+     "format": "requete-http",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-015",
+    "item_gold_id": "action_stratifiee-strat-test-02-surface-requete-http",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "requete-http",
+     "surface": "{\"verbe\":\"placer\",\"parametres\":{},\"domaine\":\"morpion\",\"cible\":\"case:8\"}"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:8"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-02-surface-requete-http",
+     "index_action": 2,
+     "variante": "surface",
+     "format": "requete-http",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-016",
+    "item_gold_id": "action_stratifiee-strat-test-03-base-evenement-ui",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "evenement-ui",
+     "surface": "{\"cible\": \"case:2\", \"domaine\": \"morpion\", \"evenement\": \"action\", \"parametres\": {}, \"verbe\": \"play\"}"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:2"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-03-base-evenement-ui",
+     "index_action": 3,
+     "variante": "base",
+     "format": "evenement-ui",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-017",
+    "item_gold_id": "action_stratifiee-strat-test-03-surface-evenement-ui",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "evenement-ui",
+     "surface": "{\"verbe\":\"play\",\"parametres\":{},\"evenement\":\"action\",\"domaine\":\"morpion\",\"cible\":\"case:2\"}"
+    },
+    "cible_reference": {
+     "capacite": "morpion.jouer",
+     "action": {
+      "domaine": "morpion",
+      "verbe": "jouer",
+      "cible": "case:2"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-03-surface-evenement-ui",
+     "index_action": 3,
+     "variante": "surface",
+     "format": "evenement-ui",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-018",
+    "item_gold_id": "action_stratifiee-strat-test-04-base-commande-console",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "commande-console",
+     "surface": "calculer formule:1/3+1/6"
+    },
+    "cible_reference": {
+     "capacite": "maths.calculer",
+     "action": {
+      "domaine": "maths",
+      "verbe": "calculer",
+      "cible": "formule:1/3+1/6"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-04-base-commande-console",
+     "index_action": 4,
+     "variante": "base",
+     "format": "commande-console",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-019",
+    "item_gold_id": "action_stratifiee-strat-test-04-surface-commande-console",
+    "tache": "action_stratifiee",
+    "unite_annotation": "une surface d'action (commande-console, requete-http, evenement-ui)",
+    "consigne": "Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.",
+    "entree": {
+     "format": "commande-console",
+     "surface": "CALCULER  formule:1/3+1/6"
+    },
+    "cible_reference": {
+     "capacite": "maths.calculer",
+     "action": {
+      "domaine": "maths",
+      "verbe": "calculer",
+      "cible": "formule:1/3+1/6"
+     },
+     "params": {}
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.exemples_actions_stratifies",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "exemples_actions_stratifies",
+     "exemple_id": "strat-test-04-surface-commande-console",
+     "index_action": 4,
+     "variante": "surface",
+     "format": "commande-console",
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-020",
+    "item_gold_id": "dialogue-trace-00",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "commande-console",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "jouer case:0",
+       "format": "commande-console"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "execution",
+     "statut_final": "settled",
+     "ok_final": true,
+     "confirmation_requise": false,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "execution"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-00",
+     "famille": "execution",
+     "format": "commande-console",
+     "n_evenements": 1,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-021",
+    "item_gold_id": "dialogue-trace-01",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "requete-http",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "{\"cible\": \"texte\", \"domaine\": \"traduction\", \"parametres\": {\"de\": \"fr\", \"texte\": \"Le chat dort.\", \"vers\": \"en\"}, \"verbe\": \"traduire\"}",
+       "format": "requete-http"
+      },
+      {
+       "type": "confirmation",
+       "confirme": true
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "confirmation",
+     "statut_final": "settled",
+     "ok_final": true,
+     "confirmation_requise": true,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "confirmation",
+      "execution"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-01",
+     "famille": "confirmation",
+     "format": "requete-http",
+     "n_evenements": 2,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-022",
+    "item_gold_id": "dialogue-trace-02",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "commande-console",
+     "evenements": [
+      {
+       "type": "demande",
+       "candidats": [
+        {
+         "schema": "drave.action",
+         "version": 1,
+         "operation": "interpreter",
+         "ok": true,
+         "format": "commande-console",
+         "surface": "jouer case:0",
+         "corps": {
+          "domaine": "morpion",
+          "nature": "action",
+          "verbe": "jouer",
+          "cible": "case:0",
+          "parametres": {}
+         },
+         "annotation": {
+          "format": "commande-console",
+          "source": "codec-action",
+          "confiance": 1.0,
+          "langue": "und",
+          "surface_sha256": "8256beaf393d8e83d0b0224f047b76ce81b1b1b92e3120d9288b6cca8b2d4802"
+         },
+         "empreinte": "c68c8a442af002ef4fb5d7d379418567dde2e4260c79cfe26224b11a79106e6d",
+         "candidats": [],
+         "refus": null,
+         "trace": [
+          {
+           "etape": "codec",
+           "format": "commande-console"
+          },
+          {
+           "etape": "capacite",
+           "id": "morpion.jouer"
+          }
+         ],
+         "cout": {
+          "octets": 12
+         },
+         "capacite": "morpion.jouer",
+         "statut": "hypothese",
+         "preconditions": [
+          {
+           "code": "partie_en_cours",
+           "description": "la partie n'est pas terminée"
+          },
+          {
+           "code": "case_vide",
+           "description": "la case cible est vide"
+          }
+         ],
+         "effets": [
+          {
+           "code": "pose_symbole",
+           "verifiable": true
+          }
+         ],
+         "permissions": [
+          "partie.jouer"
+         ],
+         "confirmation": false,
+         "idempotente": false,
+         "annulable": true
+        },
+        {
+         "schema": "drave.action",
+         "version": 1,
+         "operation": "interpreter",
+         "ok": true,
+         "format": "commande-console",
+         "surface": "calculer formule:1/3+1/6",
+         "corps": {
+          "domaine": "maths",
+          "nature": "action",
+          "verbe": "calculer",
+          "cible": "formule:1/3+1/6",
+          "parametres": {}
+         },
+         "annotation": {
+          "format": "commande-console",
+          "source": "codec-action",
+          "confiance": 1.0,
+          "langue": "und",
+          "surface_sha256": "ab516e0fdd3597684d6a374156414abb39792a241f726677878035f2ca9d42d6"
+         },
+         "empreinte": "cd8e5f815841ec20c2425e5ad4fe5d9b248ed9a86f608df1ca3405de2d1dfa73",
+         "candidats": [],
+         "refus": null,
+         "trace": [
+          {
+           "etape": "codec",
+           "format": "commande-console"
+          },
+          {
+           "etape": "capacite",
+           "id": "maths.calculer"
+          }
+         ],
+         "cout": {
+          "octets": 24
+         },
+         "capacite": "maths.calculer",
+         "statut": "hypothese",
+         "preconditions": [
+          {
+           "code": "formule_valide",
+           "description": "la formule est dans le sous-ensemble LaTeX lu"
+          }
+         ],
+         "effets": [
+          {
+           "code": "resultat_calcule",
+           "verifiable": true
+          }
+         ],
+         "permissions": [
+          "maths.calculer"
+         ],
+         "confirmation": false,
+         "idempotente": true,
+         "annulable": false
+        }
+       ]
+      },
+      {
+       "type": "choix",
+       "choix": "c1"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "clarification",
+     "statut_final": "settled",
+     "ok_final": true,
+     "confirmation_requise": false,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "clarification",
+      "execution"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-02",
+     "famille": "clarification",
+     "format": "commande-console",
+     "n_evenements": 2,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-023",
+    "item_gold_id": "dialogue-trace-03",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "commande-console",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "voler case:0",
+       "format": "commande-console"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "refus",
+     "statut_final": "ouvert",
+     "ok_final": false,
+     "confirmation_requise": false,
+     "refus_final": true,
+     "actes": [
+      "demande",
+      "refus"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-03",
+     "famille": "refus",
+     "format": "commande-console",
+     "n_evenements": 1,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-024",
+    "item_gold_id": "dialogue-trace-04",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "requete-http",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "{\"cible\": \"case:0\", \"domaine\": \"morpion\", \"parametres\": {}, \"verbe\": \"jouer\"}",
+       "format": "requete-http"
+      },
+      {
+       "type": "annulation"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "annulation",
+     "statut_final": "ouvert",
+     "ok_final": true,
+     "confirmation_requise": false,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "execution",
+      "annulation"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "test",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-04",
+     "famille": "annulation",
+     "format": "requete-http",
+     "n_evenements": 2,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-025",
+    "item_gold_id": "dialogue-trace-05",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "evenement-ui",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "{\"cible\": \"case:4\", \"domaine\": \"morpion\", \"evenement\": \"action\", \"parametres\": {}, \"verbe\": \"jouer\"}",
+       "format": "evenement-ui"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "execution",
+     "statut_final": "settled",
+     "ok_final": true,
+     "confirmation_requise": false,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "execution"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "dev",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-05",
+     "famille": "execution",
+     "format": "evenement-ui",
+     "n_evenements": 1,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-026",
+    "item_gold_id": "dialogue-trace-06",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "commande-console",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "traduire texte texte='The cat sleeps.' de=en vers=fr",
+       "format": "commande-console"
+      },
+      {
+       "type": "confirmation",
+       "confirme": true
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "confirmation",
+     "statut_final": "settled",
+     "ok_final": true,
+     "confirmation_requise": true,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "confirmation",
+      "execution"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "dev",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-06",
+     "famille": "confirmation",
+     "format": "commande-console",
+     "n_evenements": 2,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-027",
+    "item_gold_id": "dialogue-trace-07",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "requete-http",
+     "evenements": [
+      {
+       "type": "demande",
+       "candidats": [
+        {
+         "schema": "drave.action",
+         "version": 1,
+         "operation": "interpreter",
+         "ok": true,
+         "format": "requete-http",
+         "surface": "{\"cible\": \"case:0\", \"domaine\": \"morpion\", \"parametres\": {}, \"verbe\": \"jouer\"}",
+         "corps": {
+          "domaine": "morpion",
+          "nature": "action",
+          "verbe": "jouer",
+          "cible": "case:0",
+          "parametres": {}
+         },
+         "annotation": {
+          "format": "requete-http",
+          "source": "codec-action",
+          "confiance": 1.0,
+          "langue": "und",
+          "surface_sha256": "404c5102ea2b708f25d7e7f7263d34bf15b56ff9b8cb8dc52108f8740bd924b2"
+         },
+         "empreinte": "c68c8a442af002ef4fb5d7d379418567dde2e4260c79cfe26224b11a79106e6d",
+         "candidats": [],
+         "refus": null,
+         "trace": [
+          {
+           "etape": "codec",
+           "format": "requete-http"
+          },
+          {
+           "etape": "capacite",
+           "id": "morpion.jouer"
+          }
+         ],
+         "cout": {
+          "octets": 77
+         },
+         "capacite": "morpion.jouer",
+         "statut": "hypothese",
+         "preconditions": [
+          {
+           "code": "partie_en_cours",
+           "description": "la partie n'est pas terminée"
+          },
+          {
+           "code": "case_vide",
+           "description": "la case cible est vide"
+          }
+         ],
+         "effets": [
+          {
+           "code": "pose_symbole",
+           "verifiable": true
+          }
+         ],
+         "permissions": [
+          "partie.jouer"
+         ],
+         "confirmation": false,
+         "idempotente": false,
+         "annulable": true
+        },
+        {
+         "schema": "drave.action",
+         "version": 1,
+         "operation": "interpreter",
+         "ok": true,
+         "format": "requete-http",
+         "surface": "{\"cible\": \"formule:1/3+1/6\", \"domaine\": \"maths\", \"parametres\": {}, \"verbe\": \"calculer\"}",
+         "corps": {
+          "domaine": "maths",
+          "nature": "action",
+          "verbe": "calculer",
+          "cible": "formule:1/3+1/6",
+          "parametres": {}
+         },
+         "annotation": {
+          "format": "requete-http",
+          "source": "codec-action",
+          "confiance": 1.0,
+          "langue": "und",
+          "surface_sha256": "d9f16545c67de138936ba48555d207b1433bb3bea31ac94eeef608e8e7438425"
+         },
+         "empreinte": "cd8e5f815841ec20c2425e5ad4fe5d9b248ed9a86f608df1ca3405de2d1dfa73",
+         "candidats": [],
+         "refus": null,
+         "trace": [
+          {
+           "etape": "codec",
+           "format": "requete-http"
+          },
+          {
+           "etape": "capacite",
+           "id": "maths.calculer"
+          }
+         ],
+         "cout": {
+          "octets": 87
+         },
+         "capacite": "maths.calculer",
+         "statut": "hypothese",
+         "preconditions": [
+          {
+           "code": "formule_valide",
+           "description": "la formule est dans le sous-ensemble LaTeX lu"
+          }
+         ],
+         "effets": [
+          {
+           "code": "resultat_calcule",
+           "verifiable": true
+          }
+         ],
+         "permissions": [
+          "maths.calculer"
+         ],
+         "confirmation": false,
+         "idempotente": true,
+         "annulable": false
+        }
+       ]
+      },
+      {
+       "type": "choix",
+       "choix": "c1"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "clarification",
+     "statut_final": "settled",
+     "ok_final": true,
+     "confirmation_requise": false,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "clarification",
+      "execution"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "dev",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-07",
+     "famille": "clarification",
+     "format": "requete-http",
+     "n_evenements": 2,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-028",
+    "item_gold_id": "dialogue-trace-08",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "evenement-ui",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "{",
+       "format": "requete-http"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "refus",
+     "statut_final": "ouvert",
+     "ok_final": false,
+     "confirmation_requise": false,
+     "refus_final": true,
+     "actes": [
+      "demande",
+      "refus"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "dev",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-08",
+     "famille": "refus",
+     "format": "evenement-ui",
+     "n_evenements": 1,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   },
+   {
+    "id": "ann-029",
+    "item_gold_id": "dialogue-trace-09",
+    "tache": "dialogue",
+    "unite_annotation": "une trace d'interaction rejouable (evenements + format)",
+    "consigne": "Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.",
+    "entree": {
+     "format": "commande-console",
+     "evenements": [
+      {
+       "type": "demande",
+       "surface": "jouer case:4",
+       "format": "commande-console"
+      },
+      {
+       "type": "annulation"
+      }
+     ]
+    },
+    "cible_reference": {
+     "famille": "annulation",
+     "statut_final": "ouvert",
+     "ok_final": true,
+     "confirmation_requise": false,
+     "refus_final": false,
+     "actes": [
+      "demande",
+      "execution",
+      "annulation"
+     ]
+    },
+    "cible_reference_non_humaine": true,
+    "split_source": "dev",
+    "source": "corpus_interlingua.traces_interaction",
+    "provenance": {
+     "module": "tools/interactions/corpus_interlingua.py",
+     "fonction": "traces_interaction",
+     "trace_id": "trace-09",
+     "famille": "annulation",
+     "format": "commande-console",
+     "n_evenements": 2,
+     "rejeu_identique": true,
+     "deterministe": true
+    },
+    "annotation": {
+     "annotateur_1": null,
+     "annotateur_2": null,
+     "adjudication": null,
+     "desaccord": null
+    },
+    "humain": false,
+    "revue_humaine": "absente",
+    "licence": "usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage",
+    "usage": "évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13"
+   }
+  ],
+  "jsonl": "{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"theorie-methode\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"console-texte\", \"surface\": \"TITRE: Extrait\\nPARAGRAPHE: Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\\n\"}, \"humain\": false, \"id\": \"ann-000\", \"item_gold_id\": \"classe_document-reel-reel-002-console-texte\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"reel-002\", \"fold\": 0, \"fonction\": \"corpus_reel\", \"format\": \"console-texte\", \"ligne\": 112, \"module\": \"tools/interactions/corpus_reel_interlingua.py\", \"mots\": 31, \"offset\": 5091, \"seed\": 0, \"source\": \"docs/methode/continuite.md\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_reel_interlingua.corpus_reel\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"theorie-methode\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"csv\", \"surface\": \"type,valeur\\nTITRE,Extrait\\nPARAGRAPHE,\\\"Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\\\"\\n\"}, \"humain\": false, \"id\": \"ann-001\", \"item_gold_id\": \"classe_document-reel-reel-002-csv\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"reel-002\", \"fold\": 0, \"fonction\": \"corpus_reel\", \"format\": \"csv\", \"ligne\": 112, \"module\": \"tools/interactions/corpus_reel_interlingua.py\", \"mots\": 31, \"offset\": 5091, \"seed\": 0, \"source\": \"docs/methode/continuite.md\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_reel_interlingua.corpus_reel\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"theorie-methode\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"html\", \"surface\": \"<!doctype html>\\n<html lang=\\\"fr\\\">\\n<head><meta charset=\\\"utf-8\\\"><title>Extrait</title></head>\\n<body>\\n<h1>Extrait</h1>\\n<p>Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.</p>\\n</body>\\n</html>\\n\"}, \"humain\": false, \"id\": \"ann-002\", \"item_gold_id\": \"classe_document-reel-reel-002-html\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"reel-002\", \"fold\": 0, \"fonction\": \"corpus_reel\", \"format\": \"html\", \"ligne\": 112, \"module\": \"tools/interactions/corpus_reel_interlingua.py\", \"mots\": 31, \"offset\": 5091, \"seed\": 0, \"source\": \"docs/methode/continuite.md\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_reel_interlingua.corpus_reel\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"theorie-methode\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"json-rsn\", \"surface\": \"{\\\"liste\\\":[],\\\"paragraphes\\\":[\\\"Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\\\"],\\\"titre\\\":\\\"Extrait\\\",\\\"type\\\":\\\"document\\\"}\\n\"}, \"humain\": false, \"id\": \"ann-003\", \"item_gold_id\": \"classe_document-reel-reel-002-json-rsn\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"reel-002\", \"fold\": 0, \"fonction\": \"corpus_reel\", \"format\": \"json-rsn\", \"ligne\": 112, \"module\": \"tools/interactions/corpus_reel_interlingua.py\", \"mots\": 31, \"offset\": 5091, \"seed\": 0, \"source\": \"docs/methode/continuite.md\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_reel_interlingua.corpus_reel\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"theorie-methode\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"markdown\", \"surface\": \"# Extrait\\n\\n> Reprise : date = dernier commit ; « Sessions en cours » : champs (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal, Fait) ; les questions ouvertes bloquent ; commit et fiche liés.\\n\"}, \"humain\": false, \"id\": \"ann-004\", \"item_gold_id\": \"classe_document-reel-reel-002-markdown\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"reel-002\", \"fold\": 0, \"fonction\": \"corpus_reel\", \"format\": \"markdown\", \"ligne\": 112, \"module\": \"tools/interactions/corpus_reel_interlingua.py\", \"mots\": 31, \"offset\": 5091, \"seed\": 0, \"source\": \"docs/methode/continuite.md\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_reel_interlingua.corpus_reel\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"classe-a\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"console-texte\", \"surface\": \"TITRE: Document  2  GAMMA ?\\nPARAGRAPHE: gamma  delta  epsilon  zeta;  ALPHA  Beta\\nPARAGRAPHE:  alpha; BETA gamma Delta epsilon...\\nITEM: epsilon\\n\"}, \"humain\": false, \"id\": \"ann-005\", \"item_gold_id\": \"classe_document-synth-doc-002-console-texte\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"doc-002\", \"fold\": 0, \"fonction\": \"corpus_semantique\", \"format\": \"console-texte\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"seed\": 0}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.corpus_semantique\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"classe-a\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"csv\", \"surface\": \"type,valeur\\nTITRE,Document  2  GAMMA ?\\nPARAGRAPHE,gamma  delta  epsilon  zeta;  ALPHA  Beta\\nPARAGRAPHE, alpha; BETA gamma Delta epsilon...\\nITEM,epsilon\\n\"}, \"humain\": false, \"id\": \"ann-006\", \"item_gold_id\": \"classe_document-synth-doc-002-csv\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"doc-002\", \"fold\": 0, \"fonction\": \"corpus_semantique\", \"format\": \"csv\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"seed\": 0}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.corpus_semantique\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"classe-a\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"html\", \"surface\": \"<!doctype html>\\n<html lang=\\\"fr\\\">\\n<head><meta charset=\\\"utf-8\\\"><title>Document  2  GAMMA ?</title></head>\\n<body>\\n<h1>Document  2  GAMMA ?</h1>\\n<p>gamma  delta  epsilon  zeta;  ALPHA  Beta</p>\\n<p> alpha; BETA gamma Delta epsilon...</p>\\n<ul>\\n<li>epsilon</li>\\n</ul>\\n</body>\\n</html>\\n\"}, \"humain\": false, \"id\": \"ann-007\", \"item_gold_id\": \"classe_document-synth-doc-002-html\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"doc-002\", \"fold\": 0, \"fonction\": \"corpus_semantique\", \"format\": \"html\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"seed\": 0}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.corpus_semantique\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"classe-a\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"json-rsn\", \"surface\": \"{\\\"liste\\\":[\\\"epsilon\\\"],\\\"paragraphes\\\":[\\\"gamma  delta  epsilon  zeta;  ALPHA  Beta\\\",\\\" alpha; BETA gamma Delta epsilon...\\\"],\\\"titre\\\":\\\"Document  2  GAMMA ?\\\",\\\"type\\\":\\\"document\\\"}\\n\"}, \"humain\": false, \"id\": \"ann-008\", \"item_gold_id\": \"classe_document-synth-doc-002-json-rsn\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"doc-002\", \"fold\": 0, \"fonction\": \"corpus_semantique\", \"format\": \"json-rsn\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"seed\": 0}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.corpus_semantique\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"classe\": \"classe-a\", \"type\": \"document\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Attribuer la classe sémantique du document (libellé parmi les classes de la source). Ne pas utiliser la cible de référence avant codage.\", \"entree\": {\"format\": \"markdown\", \"surface\": \"# Document  2  GAMMA ?\\n\\n> gamma  delta  epsilon  zeta;  ALPHA  Beta\\n\\n>  alpha; BETA gamma Delta epsilon...\\n\\n- epsilon\\n\"}, \"humain\": false, \"id\": \"ann-009\", \"item_gold_id\": \"classe_document-synth-doc-002-markdown\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"document_id\": \"doc-002\", \"fold\": 0, \"fonction\": \"corpus_semantique\", \"format\": \"markdown\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"seed\": 0}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.corpus_semantique\", \"split_source\": \"test\", \"tache\": \"classe_document\", \"unite_annotation\": \"un document rendu dans un format (surface texte)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:0\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"evenement-ui\", \"surface\": \"{\\\"cible\\\": \\\"case:0\\\", \\\"domaine\\\": \\\"morpion\\\", \\\"evenement\\\": \\\"action\\\", \\\"parametres\\\": {}, \\\"verbe\\\": \\\"jouer\\\"}\"}, \"humain\": false, \"id\": \"ann-010\", \"item_gold_id\": \"action_stratifiee-strat-test-00-base-evenement-ui\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-00-base-evenement-ui\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"evenement-ui\", \"index_action\": 0, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"base\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:0\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"evenement-ui\", \"surface\": \"{\\\"verbe\\\":\\\"jouer\\\",\\\"parametres\\\":{},\\\"evenement\\\":\\\"action\\\",\\\"domaine\\\":\\\"morpion\\\",\\\"cible\\\":\\\"case:0\\\"}\"}, \"humain\": false, \"id\": \"ann-011\", \"item_gold_id\": \"action_stratifiee-strat-test-00-surface-evenement-ui\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-00-surface-evenement-ui\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"evenement-ui\", \"index_action\": 0, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"surface\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:4\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"commande-console\", \"surface\": \"jouer case:4\"}, \"humain\": false, \"id\": \"ann-012\", \"item_gold_id\": \"action_stratifiee-strat-test-01-base-commande-console\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-01-base-commande-console\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"commande-console\", \"index_action\": 1, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"base\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:4\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"commande-console\", \"surface\": \"JOUER  case:4\"}, \"humain\": false, \"id\": \"ann-013\", \"item_gold_id\": \"action_stratifiee-strat-test-01-surface-commande-console\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-01-surface-commande-console\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"commande-console\", \"index_action\": 1, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"surface\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:8\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"requete-http\", \"surface\": \"{\\\"cible\\\": \\\"case:8\\\", \\\"domaine\\\": \\\"morpion\\\", \\\"parametres\\\": {}, \\\"verbe\\\": \\\"placer\\\"}\"}, \"humain\": false, \"id\": \"ann-014\", \"item_gold_id\": \"action_stratifiee-strat-test-02-base-requete-http\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-02-base-requete-http\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"requete-http\", \"index_action\": 2, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"base\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:8\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"requete-http\", \"surface\": \"{\\\"verbe\\\":\\\"placer\\\",\\\"parametres\\\":{},\\\"domaine\\\":\\\"morpion\\\",\\\"cible\\\":\\\"case:8\\\"}\"}, \"humain\": false, \"id\": \"ann-015\", \"item_gold_id\": \"action_stratifiee-strat-test-02-surface-requete-http\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-02-surface-requete-http\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"requete-http\", \"index_action\": 2, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"surface\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:2\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"evenement-ui\", \"surface\": \"{\\\"cible\\\": \\\"case:2\\\", \\\"domaine\\\": \\\"morpion\\\", \\\"evenement\\\": \\\"action\\\", \\\"parametres\\\": {}, \\\"verbe\\\": \\\"play\\\"}\"}, \"humain\": false, \"id\": \"ann-016\", \"item_gold_id\": \"action_stratifiee-strat-test-03-base-evenement-ui\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-03-base-evenement-ui\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"evenement-ui\", \"index_action\": 3, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"base\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"case:2\", \"domaine\": \"morpion\", \"verbe\": \"jouer\"}, \"capacite\": \"morpion.jouer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"evenement-ui\", \"surface\": \"{\\\"verbe\\\":\\\"play\\\",\\\"parametres\\\":{},\\\"evenement\\\":\\\"action\\\",\\\"domaine\\\":\\\"morpion\\\",\\\"cible\\\":\\\"case:2\\\"}\"}, \"humain\": false, \"id\": \"ann-017\", \"item_gold_id\": \"action_stratifiee-strat-test-03-surface-evenement-ui\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-03-surface-evenement-ui\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"evenement-ui\", \"index_action\": 3, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"surface\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"formule:1/3+1/6\", \"domaine\": \"maths\", \"verbe\": \"calculer\"}, \"capacite\": \"maths.calculer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"commande-console\", \"surface\": \"calculer formule:1/3+1/6\"}, \"humain\": false, \"id\": \"ann-018\", \"item_gold_id\": \"action_stratifiee-strat-test-04-base-commande-console\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-04-base-commande-console\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"commande-console\", \"index_action\": 4, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"base\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"action\": {\"cible\": \"formule:1/3+1/6\", \"domaine\": \"maths\", \"verbe\": \"calculer\"}, \"capacite\": \"maths.calculer\", \"params\": {}}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la capacité, l'action canonique {domaine, verbe, cible} et les paramètres depuis la surface.\", \"entree\": {\"format\": \"commande-console\", \"surface\": \"CALCULER  formule:1/3+1/6\"}, \"humain\": false, \"id\": \"ann-019\", \"item_gold_id\": \"action_stratifiee-strat-test-04-surface-commande-console\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"exemple_id\": \"strat-test-04-surface-commande-console\", \"fonction\": \"exemples_actions_stratifies\", \"format\": \"commande-console\", \"index_action\": 4, \"module\": \"tools/interactions/corpus_interlingua.py\", \"variante\": \"surface\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.exemples_actions_stratifies\", \"split_source\": \"test\", \"tache\": \"action_stratifiee\", \"unite_annotation\": \"une surface d'action (commande-console, requete-http, evenement-ui)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"execution\"], \"confirmation_requise\": false, \"famille\": \"execution\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"settled\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"commande-console\", \"surface\": \"jouer case:0\", \"type\": \"demande\"}], \"format\": \"commande-console\"}, \"humain\": false, \"id\": \"ann-020\", \"item_gold_id\": \"dialogue-trace-00\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"execution\", \"fonction\": \"traces_interaction\", \"format\": \"commande-console\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 1, \"rejeu_identique\": true, \"trace_id\": \"trace-00\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"test\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"confirmation\", \"execution\"], \"confirmation_requise\": true, \"famille\": \"confirmation\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"settled\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"requete-http\", \"surface\": \"{\\\"cible\\\": \\\"texte\\\", \\\"domaine\\\": \\\"traduction\\\", \\\"parametres\\\": {\\\"de\\\": \\\"fr\\\", \\\"texte\\\": \\\"Le chat dort.\\\", \\\"vers\\\": \\\"en\\\"}, \\\"verbe\\\": \\\"traduire\\\"}\", \"type\": \"demande\"}, {\"confirme\": true, \"type\": \"confirmation\"}], \"format\": \"requete-http\"}, \"humain\": false, \"id\": \"ann-021\", \"item_gold_id\": \"dialogue-trace-01\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"confirmation\", \"fonction\": \"traces_interaction\", \"format\": \"requete-http\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 2, \"rejeu_identique\": true, \"trace_id\": \"trace-01\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"test\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"clarification\", \"execution\"], \"confirmation_requise\": false, \"famille\": \"clarification\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"settled\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"candidats\": [{\"annotation\": {\"confiance\": 1.0, \"format\": \"commande-console\", \"langue\": \"und\", \"source\": \"codec-action\", \"surface_sha256\": \"8256beaf393d8e83d0b0224f047b76ce81b1b1b92e3120d9288b6cca8b2d4802\"}, \"annulable\": true, \"candidats\": [], \"capacite\": \"morpion.jouer\", \"confirmation\": false, \"corps\": {\"cible\": \"case:0\", \"domaine\": \"morpion\", \"nature\": \"action\", \"parametres\": {}, \"verbe\": \"jouer\"}, \"cout\": {\"octets\": 12}, \"effets\": [{\"code\": \"pose_symbole\", \"verifiable\": true}], \"empreinte\": \"c68c8a442af002ef4fb5d7d379418567dde2e4260c79cfe26224b11a79106e6d\", \"format\": \"commande-console\", \"idempotente\": false, \"ok\": true, \"operation\": \"interpreter\", \"permissions\": [\"partie.jouer\"], \"preconditions\": [{\"code\": \"partie_en_cours\", \"description\": \"la partie n'est pas terminée\"}, {\"code\": \"case_vide\", \"description\": \"la case cible est vide\"}], \"refus\": null, \"schema\": \"drave.action\", \"statut\": \"hypothese\", \"surface\": \"jouer case:0\", \"trace\": [{\"etape\": \"codec\", \"format\": \"commande-console\"}, {\"etape\": \"capacite\", \"id\": \"morpion.jouer\"}], \"version\": 1}, {\"annotation\": {\"confiance\": 1.0, \"format\": \"commande-console\", \"langue\": \"und\", \"source\": \"codec-action\", \"surface_sha256\": \"ab516e0fdd3597684d6a374156414abb39792a241f726677878035f2ca9d42d6\"}, \"annulable\": false, \"candidats\": [], \"capacite\": \"maths.calculer\", \"confirmation\": false, \"corps\": {\"cible\": \"formule:1/3+1/6\", \"domaine\": \"maths\", \"nature\": \"action\", \"parametres\": {}, \"verbe\": \"calculer\"}, \"cout\": {\"octets\": 24}, \"effets\": [{\"code\": \"resultat_calcule\", \"verifiable\": true}], \"empreinte\": \"cd8e5f815841ec20c2425e5ad4fe5d9b248ed9a86f608df1ca3405de2d1dfa73\", \"format\": \"commande-console\", \"idempotente\": true, \"ok\": true, \"operation\": \"interpreter\", \"permissions\": [\"maths.calculer\"], \"preconditions\": [{\"code\": \"formule_valide\", \"description\": \"la formule est dans le sous-ensemble LaTeX lu\"}], \"refus\": null, \"schema\": \"drave.action\", \"statut\": \"hypothese\", \"surface\": \"calculer formule:1/3+1/6\", \"trace\": [{\"etape\": \"codec\", \"format\": \"commande-console\"}, {\"etape\": \"capacite\", \"id\": \"maths.calculer\"}], \"version\": 1}], \"type\": \"demande\"}, {\"choix\": \"c1\", \"type\": \"choix\"}], \"format\": \"commande-console\"}, \"humain\": false, \"id\": \"ann-022\", \"item_gold_id\": \"dialogue-trace-02\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"clarification\", \"fonction\": \"traces_interaction\", \"format\": \"commande-console\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 2, \"rejeu_identique\": true, \"trace_id\": \"trace-02\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"test\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"refus\"], \"confirmation_requise\": false, \"famille\": \"refus\", \"ok_final\": false, \"refus_final\": true, \"statut_final\": \"ouvert\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"commande-console\", \"surface\": \"voler case:0\", \"type\": \"demande\"}], \"format\": \"commande-console\"}, \"humain\": false, \"id\": \"ann-023\", \"item_gold_id\": \"dialogue-trace-03\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"refus\", \"fonction\": \"traces_interaction\", \"format\": \"commande-console\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 1, \"rejeu_identique\": true, \"trace_id\": \"trace-03\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"test\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"execution\", \"annulation\"], \"confirmation_requise\": false, \"famille\": \"annulation\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"ouvert\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"requete-http\", \"surface\": \"{\\\"cible\\\": \\\"case:0\\\", \\\"domaine\\\": \\\"morpion\\\", \\\"parametres\\\": {}, \\\"verbe\\\": \\\"jouer\\\"}\", \"type\": \"demande\"}, {\"type\": \"annulation\"}], \"format\": \"requete-http\"}, \"humain\": false, \"id\": \"ann-024\", \"item_gold_id\": \"dialogue-trace-04\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"annulation\", \"fonction\": \"traces_interaction\", \"format\": \"requete-http\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 2, \"rejeu_identique\": true, \"trace_id\": \"trace-04\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"test\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"execution\"], \"confirmation_requise\": false, \"famille\": \"execution\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"settled\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"evenement-ui\", \"surface\": \"{\\\"cible\\\": \\\"case:4\\\", \\\"domaine\\\": \\\"morpion\\\", \\\"evenement\\\": \\\"action\\\", \\\"parametres\\\": {}, \\\"verbe\\\": \\\"jouer\\\"}\", \"type\": \"demande\"}], \"format\": \"evenement-ui\"}, \"humain\": false, \"id\": \"ann-025\", \"item_gold_id\": \"dialogue-trace-05\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"execution\", \"fonction\": \"traces_interaction\", \"format\": \"evenement-ui\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 1, \"rejeu_identique\": true, \"trace_id\": \"trace-05\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"dev\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"confirmation\", \"execution\"], \"confirmation_requise\": true, \"famille\": \"confirmation\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"settled\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"commande-console\", \"surface\": \"traduire texte texte='The cat sleeps.' de=en vers=fr\", \"type\": \"demande\"}, {\"confirme\": true, \"type\": \"confirmation\"}], \"format\": \"commande-console\"}, \"humain\": false, \"id\": \"ann-026\", \"item_gold_id\": \"dialogue-trace-06\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"confirmation\", \"fonction\": \"traces_interaction\", \"format\": \"commande-console\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 2, \"rejeu_identique\": true, \"trace_id\": \"trace-06\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"dev\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"clarification\", \"execution\"], \"confirmation_requise\": false, \"famille\": \"clarification\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"settled\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"candidats\": [{\"annotation\": {\"confiance\": 1.0, \"format\": \"requete-http\", \"langue\": \"und\", \"source\": \"codec-action\", \"surface_sha256\": \"404c5102ea2b708f25d7e7f7263d34bf15b56ff9b8cb8dc52108f8740bd924b2\"}, \"annulable\": true, \"candidats\": [], \"capacite\": \"morpion.jouer\", \"confirmation\": false, \"corps\": {\"cible\": \"case:0\", \"domaine\": \"morpion\", \"nature\": \"action\", \"parametres\": {}, \"verbe\": \"jouer\"}, \"cout\": {\"octets\": 77}, \"effets\": [{\"code\": \"pose_symbole\", \"verifiable\": true}], \"empreinte\": \"c68c8a442af002ef4fb5d7d379418567dde2e4260c79cfe26224b11a79106e6d\", \"format\": \"requete-http\", \"idempotente\": false, \"ok\": true, \"operation\": \"interpreter\", \"permissions\": [\"partie.jouer\"], \"preconditions\": [{\"code\": \"partie_en_cours\", \"description\": \"la partie n'est pas terminée\"}, {\"code\": \"case_vide\", \"description\": \"la case cible est vide\"}], \"refus\": null, \"schema\": \"drave.action\", \"statut\": \"hypothese\", \"surface\": \"{\\\"cible\\\": \\\"case:0\\\", \\\"domaine\\\": \\\"morpion\\\", \\\"parametres\\\": {}, \\\"verbe\\\": \\\"jouer\\\"}\", \"trace\": [{\"etape\": \"codec\", \"format\": \"requete-http\"}, {\"etape\": \"capacite\", \"id\": \"morpion.jouer\"}], \"version\": 1}, {\"annotation\": {\"confiance\": 1.0, \"format\": \"requete-http\", \"langue\": \"und\", \"source\": \"codec-action\", \"surface_sha256\": \"d9f16545c67de138936ba48555d207b1433bb3bea31ac94eeef608e8e7438425\"}, \"annulable\": false, \"candidats\": [], \"capacite\": \"maths.calculer\", \"confirmation\": false, \"corps\": {\"cible\": \"formule:1/3+1/6\", \"domaine\": \"maths\", \"nature\": \"action\", \"parametres\": {}, \"verbe\": \"calculer\"}, \"cout\": {\"octets\": 87}, \"effets\": [{\"code\": \"resultat_calcule\", \"verifiable\": true}], \"empreinte\": \"cd8e5f815841ec20c2425e5ad4fe5d9b248ed9a86f608df1ca3405de2d1dfa73\", \"format\": \"requete-http\", \"idempotente\": true, \"ok\": true, \"operation\": \"interpreter\", \"permissions\": [\"maths.calculer\"], \"preconditions\": [{\"code\": \"formule_valide\", \"description\": \"la formule est dans le sous-ensemble LaTeX lu\"}], \"refus\": null, \"schema\": \"drave.action\", \"statut\": \"hypothese\", \"surface\": \"{\\\"cible\\\": \\\"formule:1/3+1/6\\\", \\\"domaine\\\": \\\"maths\\\", \\\"parametres\\\": {}, \\\"verbe\\\": \\\"calculer\\\"}\", \"trace\": [{\"etape\": \"codec\", \"format\": \"requete-http\"}, {\"etape\": \"capacite\", \"id\": \"maths.calculer\"}], \"version\": 1}], \"type\": \"demande\"}, {\"choix\": \"c1\", \"type\": \"choix\"}], \"format\": \"requete-http\"}, \"humain\": false, \"id\": \"ann-027\", \"item_gold_id\": \"dialogue-trace-07\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"clarification\", \"fonction\": \"traces_interaction\", \"format\": \"requete-http\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 2, \"rejeu_identique\": true, \"trace_id\": \"trace-07\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"dev\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"refus\"], \"confirmation_requise\": false, \"famille\": \"refus\", \"ok_final\": false, \"refus_final\": true, \"statut_final\": \"ouvert\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"requete-http\", \"surface\": \"{\", \"type\": \"demande\"}], \"format\": \"evenement-ui\"}, \"humain\": false, \"id\": \"ann-028\", \"item_gold_id\": \"dialogue-trace-08\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"refus\", \"fonction\": \"traces_interaction\", \"format\": \"evenement-ui\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 1, \"rejeu_identique\": true, \"trace_id\": \"trace-08\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"dev\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n{\"annotation\": {\"adjudication\": null, \"annotateur_1\": null, \"annotateur_2\": null, \"desaccord\": null}, \"cible_reference\": {\"actes\": [\"demande\", \"execution\", \"annulation\"], \"confirmation_requise\": false, \"famille\": \"annulation\", \"ok_final\": true, \"refus_final\": false, \"statut_final\": \"ouvert\"}, \"cible_reference_non_humaine\": true, \"consigne\": \"Identifier la famille/issue de la trace (statut final, confirmation, refus, actes) sans rejouer le code avant décision indépendante.\", \"entree\": {\"evenements\": [{\"format\": \"commande-console\", \"surface\": \"jouer case:4\", \"type\": \"demande\"}, {\"type\": \"annulation\"}], \"format\": \"commande-console\"}, \"humain\": false, \"id\": \"ann-029\", \"item_gold_id\": \"dialogue-trace-09\", \"licence\": \"usage interne Drave (recherche/reproductibilité) ; gold de référence non humain ; redistribution externe à établir avant tout partage\", \"provenance\": {\"deterministe\": true, \"famille\": \"annulation\", \"fonction\": \"traces_interaction\", \"format\": \"commande-console\", \"module\": \"tools/interactions/corpus_interlingua.py\", \"n_evenements\": 2, \"rejeu_identique\": true, \"trace_id\": \"trace-09\"}, \"revue_humaine\": \"absente\", \"source\": \"corpus_interlingua.traces_interaction\", \"split_source\": \"dev\", \"tache\": \"dialogue\", \"unite_annotation\": \"une trace d'interaction rejouable (evenements + format)\", \"usage\": \"évaluation reproductible et support du protocole d'annotation ; NE PAS présenter comme gold humain T15/B13\"}\n"
+ },
+ "limites": [
+  "gold non humain : aucune validation humaine, aucune annotation humaine (T15/B13 toujours absent)",
+  "corpus synthétique C3 + corpus réel C3d borné (lecture locale limitée, 3 classes, 6 formats)",
+  "gold dérivé mécaniquement des registres/sondes existants : circularité possible sur actions",
+  "pas de tâche de pensée libre T15/B13 : substituts document/action/dialogue seulement",
+  "dérive possible si les sources C3/C3d ou les formats changent sans versionner le gold",
+  "traces de dialogue issues d'actions canoniques du registre, pas de langage libre"
+ ],
+ "ce_qui_pourrait_etre_faux": [
+  "un accord élevé des sondes sur le gold de référence ne prouve pas une qualité humaine",
+  "la sonde Naïve Bayes mesure la séparabilité lexicale, pas la pensée ni la sémantique profonde",
+  "les classes réelles sont thématiques et bornées : généralisation hors corpus non établie",
+  "les labels permutés cycliquement ne testent qu'un type de désaccord ; un contrôle aléatoire reste à faire",
+  "l'échantillon de 30 items n'est pas une garantie statistique pour le futur gold humain"
+ ],
+ "temps_s": 1.004,
+ "gold_sha256": "0ee216126f0e5061ee7ca6a41020db49bedab3ae57e54eadfc73a94c505d8ac4"
+}

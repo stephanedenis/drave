@@ -2,13 +2,13 @@
 
 **Date** : session e860c41f — branche `s/v7`
 **Dispositif** : `bash tools/porte-interlingua.sh` (exécutable, `set -euo pipefail`)
-**Verdict mesuré** : ✅ porte interlingua verte — **6 chantiers, 115 tests, 3,15 s** (code 0)
+**Verdict mesuré** : ✅ porte interlingua verte — **6 chantiers, 124 tests, 3,15 s** (code 0)
 
 ## Ce que la porte verrouille
 
 1. **Tests** des six modules : `test_interlingua`, `test_corpus_interlingua`,
    `test_contrats_modules`, `test_panini_hub`, `test_boucle_verification`,
-   `test_modele_interlingua` (115 tests, tous verts).
+   `test_modele_interlingua` (124 tests, tous verts).
 2. **Vérifications de fond** : les modules Interlingua sont importables ; le registre
    fermé contient **6 formats** (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`,
    `csv`) ; **12 actions / 3 capacités** ; **1 interaction** et conformité des contrats

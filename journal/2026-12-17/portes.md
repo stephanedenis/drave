@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (10)
+## Commits du jour (11)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -18,10 +18,11 @@
 | 17:44 | `0a5553889` | Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte | `en-cours.md`, `interlingua-6-chantiers.md`, `README.md` (+24) |
 | 18:37 | `7d3d9bff3` | Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état | `I13-interlingua-semantique.md`, `index.md`, `en-cours.md` (+21) |
 | 18:54 | `3fdb75b1c` | Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00 | `en-cours.md`, `programme-i.md`, `README.md` (+6) |
+| 21:28 | `8ae82e967` | Interlingua vague 8 post-torch — T-1 PyTorch C4 CUDA, T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (0/180 vs symbolique 180/180), T-4 signature Ed25519+rotation ; porte 115 tests (41,97 s) | `I13-interlingua-semantique.md`, `en-cours.md`, `interlingua-6-chantiers.md` (+45) |
 
 ## Chiffres du jour
 
-`3,18 s` · `1,15 s` · `0,13 s` · `0,17 s` · `300 s`
+`41,97 s` · `3,18 s` · `1,15 s` · `0,13 s` · `0,17 s` · `300 s`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -42,7 +43,7 @@
 - `2e9f70b3-5774-4da8-9754-938ae01904f1` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:53, 0.2 h) → [rapport](../sessions/2e9f70b3-5774-4da8-9754-938ae01904f1/rapport.md) · [digest](../sessions/2e9f70b3-5774-4da8-9754-938ae01904f1/digest.md)
 - `2f94ef9f-89ca-49ef-b024-652c9af775d7` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:49, 0.2 h) → [rapport](../sessions/2f94ef9f-89ca-49ef-b024-652c9af775d7/rapport.md) · [digest](../sessions/2f94ef9f-89ca-49ef-b024-652c9af775d7/digest.md)
 - `3a35368a-cb11-4bf1-b092-440551ac295a` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 15:25, 0.2 h) → [rapport](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/rapport.md) · [digest](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/digest.md)
-- `46e5043e-a4e5-42ce-a961-914f4c106313` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 21:29, 0.0 h) → [rapport](../sessions/46e5043e-a4e5-42ce-a961-914f4c106313/rapport.md) · [digest](../sessions/46e5043e-a4e5-42ce-a961-914f4c106313/digest.md)
+- `46e5043e-a4e5-42ce-a961-914f4c106313` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 21:29, 0.2 h) → [rapport](../sessions/46e5043e-a4e5-42ce-a961-914f4c106313/rapport.md) · [digest](../sessions/46e5043e-a4e5-42ce-a961-914f4c106313/digest.md)
 - `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.2 h) → [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md)
 - `4928f2bf-6f51-41ee-b8c1-ba56b9ca5453` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:49, 0.2 h) → [rapport](../sessions/4928f2bf-6f51-41ee-b8c1-ba56b9ca5453/rapport.md) · [digest](../sessions/4928f2bf-6f51-41ee-b8c1-ba56b9ca5453/digest.md)
 - `4b4881ed-d8b8-49cb-8ef2-2c793b054f41` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 18:04, 0.3 h) → [rapport](../sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/rapport.md) · [digest](../sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/digest.md)
@@ -79,7 +80,7 @@
 - `e00180d0-7a7e-4760-bc6a-d7679efb196e` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:23, 0.2 h) → [rapport](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md) · [digest](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md)
 - `e415f9c2-41f4-47d1-a058-ef506b84ea4d` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:53, 0.1 h) → [rapport](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/rapport.md) · [digest](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/digest.md)
 - `e5c70c44-de6b-4436-95af-2f42441f632b` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:42, 0.2 h) → [rapport](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md) · [digest](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/digest.md)
-- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 37.8 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 38.0 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
 - `ece498cf-8e90-4e30-945c-a81260470467` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.4 h) → [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md)
 - `f9da5381-2164-4f3c-82c4-801d36869b5a` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 21:04, 0.2 h) → [rapport](../sessions/f9da5381-2164-4f3c-82c4-801d36869b5a/rapport.md) · [digest](../sessions/f9da5381-2164-4f3c-82c4-801d36869b5a/digest.md)
 
@@ -91,10 +92,14 @@
 - [reports/rapport-i12-verrou-sessions.md](../../reports/rapport-i12-verrou-sessions.md)
 - [reports/rapport-interlingua-audit.md](../../reports/rapport-interlingua-audit.md)
 - [reports/rapport-interlingua-contrats.md](../../reports/rapport-interlingua-contrats.md)
+- [reports/rapport-interlingua-decodeur-appris.md](../../reports/rapport-interlingua-decodeur-appris.md)
+- [reports/rapport-interlingua-drvm-torch.md](../../reports/rapport-interlingua-drvm-torch.md)
 - [reports/rapport-interlingua-modele-natif.md](../../reports/rapport-interlingua-modele-natif.md)
 - [reports/rapport-interlingua-panini-hub.md](../../reports/rapport-interlingua-panini-hub.md)
 - [reports/rapport-interlingua-porte.md](../../reports/rapport-interlingua-porte.md)
 - [reports/rapport-interlingua-synthese.md](../../reports/rapport-interlingua-synthese.md)
+- [reports/rapport-interlingua-torch.md](../../reports/rapport-interlingua-torch.md)
+- [reports/rapport-interlingua-verification.md](../../reports/rapport-interlingua-verification.md)
 - [reports/rapport-journee-17-12-autonomie.md](../../reports/rapport-journee-17-12-autonomie.md)
 - [reports/rapport-n1-neural-naturel-10x.md](../../reports/rapport-n1-neural-naturel-10x.md)
 

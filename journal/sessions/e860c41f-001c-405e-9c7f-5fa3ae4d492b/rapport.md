@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 37.8 h |
+| Durée | 38.0 h |
 | Tours | 19 |
-| Messages | 1318 |
-| Appels d'outils | 1439 |
+| Messages | 1334 |
+| Appels d'outils | 1456 |
 | Fichiers touchés | 108 |
-| Commandes | 965 |
+| Commandes | 979 |
 | Sous-agents | 117 |
-| Commits | 102 |
+| Commits | 103 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -845,7 +845,7 @@ cpu_matmul_ok (64, 64)
 
 ### Tour 19 — continue avec ce qui était bloqué et débloque au besoin les derniers obstacles
 
-*44 appels d'outils.* Actions notables :
+*61 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect state, torch, DRVM assets and crypto tools
@@ -861,11 +861,11 @@ cpu_matmul_ok (64, 64)
 - bash — Wait and check wave-8 progress
 - bash — Wait and check wave-8 files
 - bash — Wait and check wave-8 output files
-- … et 20 autres
+- … et 31 autres
 
 **Synthèse produite :**
 
-⏵ Collecte passe large post-torch et commit vague 8
+⏵ Collecte passe large 701 tests et commit vague 9, puis push et clôture
 
 ## 3. Travail accompli
 
@@ -1144,7 +1144,7 @@ cpu_matmul_ok (64, 64)
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 925 autres
+- … et 939 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1394,4 +1394,5 @@ cpu_matmul_ok (64, 64)
 - Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche
 - Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00" 2>&1 | tail -5
 - Interlingua vague 8 post-torch — T-1 PyTorch C4 CUDA, T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (0/180 vs symbolique 180/180), T-4 s
+- Interlingua vague 9 — T-5 gold de référence non humain (1014 items, humain=false, protocole T15/B13, 9 tests), I13 mesurée, porte 124 tests (40,17 s), 701 tests
 

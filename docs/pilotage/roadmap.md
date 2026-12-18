@@ -70,7 +70,7 @@ dans [`reports/README.md`](../../reports/README.md).
 L'ordre est **la valeur / le coût**, pas la date. L'**état courant** est dans [`en-cours.md`](en-cours.md) ;
 la file « jamais en attente » est plus bas.
 
-- **I — les interactions (17/12)** : **I01–I12 sont clos ou mesurés** — I09 **clos 17/12** par le
+- **I — les interactions (17/12)** : **I01–I13 sont mesurés** — I13 **mesurée 17/12** (6 chantiers, 701 tests, porte 124, limites humaines/ACME/HSM nommées) ; I09 **clos 17/12** par le
   négatif (`drave-n0` MLP numpy entraîné, N1/N2 égalité, N3 0,17 vs minimax 1,0 ; `torch` absent
   pour une tête DRVM ; N5 gelé) ; I12 **clos 17/12** (FUSE noyau, OntoWave-vue, comptes, mTLS/CRL,
   file durable, verrou sessions, adaptateurs fichiers). Charte : [`programme-i.md`](programme-i.md).
@@ -384,7 +384,7 @@ poids ; confondre coût d'exécution et coût de stockage.
 
 Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :
 
-- **non bloqué, à faire** : **A6.2** (routage appris avec le flux ; flux experts/frontières/HC mesurés) ; **Interlingua sémantique** (6 chantiers, vagues 1–2 livrées : C1 typé, C2 contrats, C3 corpus/gold, C4 baseline native, C5 Panini hub, C6 boucle vérification ; [plan](interlingua-6-chantiers.md) · [synthèse](../../reports/rapport-interlingua-synthese.md)) ; **N** (le palier 1, la porte propre) ;
+- **non bloqué, à faire** : **A6.2** (routage appris avec le flux ; flux experts/frontières/HC mesurés) ; **N** (le palier 1, la porte propre) ;
   **N4** (consigne courte) ; **A8.3b** (mode de lot) ; **S** (les référents, la rétro-traduction) ;
   **L** (la pragmatique, r353) ;
 - **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;
