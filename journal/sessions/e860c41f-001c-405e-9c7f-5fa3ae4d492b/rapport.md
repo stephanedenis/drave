@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 49.2 h |
-| Tours | 21 |
-| Messages | 1380 |
-| Appels d'outils | 1504 |
+| Durée | 49.4 h |
+| Tours | 22 |
+| Messages | 1389 |
+| Appels d'outils | 1514 |
 | Fichiers touchés | 108 |
-| Commandes | 1014 |
+| Commandes | 1021 |
 | Sous-agents | 120 |
-| Commits | 104 |
+| Commits | 105 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -52,6 +52,8 @@
 - **complete** — Continuer en autonomie après l'installation de torch 2.16.0+cu132 : débloquer les derniers obstacles du système Interlingua/Drave — (a) baseline PyTorch GPU pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces, décodeur/générateur sémantique appris) avec A/B honnête, cont
 … [762 caractères tronqués]
 - **create** — Faire avancer en autonomie trois chantiers en parallèle via des sous-agents (rounds généreux) : (1) A6.2 routage appris avec le flux — mesurer une politique de routage apprise vs baseline/flux sur les données/modèles locaux, avec code/tests/rapport/JSON et limites nommées ; (2) décodeur sémantique a
+… [577 caractères tronqués]
+- **complete** — Faire avancer en autonomie trois chantiers en parallèle via des sous-agents (rounds généreux) : (1) A6.2 routage appris avec le flux — mesurer une politique de routage apprise vs baseline/flux sur les données/modèles locaux, avec code/tests/rapport/JSON et limites nommées ; (2) décodeur sémantique a
 … [577 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -97,6 +99,8 @@
 **Tour 20** — ensuite?
 
 **Tour 21** — met un subagent sur A6.2, un sur décodeur et un autre sur DVRM natif
+
+**Tour 22** — peut-on clore cette session
 
 ## 2. Déroulé, étape par étape
 
@@ -933,7 +937,7 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 
 ### Tour 21 — met un subagent sur A6.2, un sur décodeur et un autre sur DVRM natif
 
-*45 appels d'outils.* Actions notables :
+*48 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect state and existing A6.2 routing assets
@@ -949,11 +953,44 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - bash — Check temporary artifacts from wave-10 agents
 - bash — Wait and check wave-10 edits
 - bash — Wait and check wave-10 after nudge
-- … et 16 autres
+- … et 19 autres
 
 **Synthèse produite :**
 
-⏵ Collecte passe large (705+A6.2) et commit vague 10, puis push et clôture
+⏵ Les 3 sous-agents ont livré : A6.2 ÷2, décodeur hybride 180/180, DRVM 0,6296 ; 713 tests, poussé
+
+\## 1. A6.2 — routage appris avec le flux (`8aa382a3e`)
+
+- **Dispositif** : `work/n2h/base-propre.drvm` (47,3 Mo, 6 blocs, 8 experts, top-2) + `data/corpus_en_val.txt`, fenêtres 128 o, splits disjoints train 2048 / dev 512 / test 1024 (fuite=0) ; features **état du routeur 224 + position** (225 dims) et surface octet+position (257) ; politique softmax **linéaire par bloc** distillée du routeur, budgets k=1/2.
+- **A/B** : fidélité **top-1 0,993 / recouvrement top-2 0,996** ; au budget **k=1**, flux experts **4 658 688 o/jeton = ÷2 vs top-2** (9 317 376) et **÷8 vs dense** (37 269 504) ; **PPL test 32,30** vs oracle top-2 **35,99**, oracle top-1 32,39, dense 51,09 ; surface seule 0,381 → état nécessaire.
+- **Honnêteté** : la porte « qualité égale, coût ÷10 » **n’est pas atteinte** (÷2), et **aucun run 30B n’a été relancé** (30B seulement dérivé des fiches). Contrôles : permuté 0,1815 vs 0,993, random 0,117, majorité 0,226, fixe 0,183, OOD état 0,9896, budgets, déterminisme 0,0, refus nommés.
+- **Fichiers** : `tools/a62_routage_appris.py`, `tools/tests/test_a62_routage_appris.py` (**8 tests, 8,9 s**), `reports/rapport-a6.2-routage-appris.md`, `reports/a6.2-routage-appris.json` ; fiche A6.2 et roadmap mises à jour.
+
+\## 2. Décodeur sémantique hybride v2
+
+- **Approche** : MLP sur 7 traits de structure du neutre apprend le **gabarit** (marqueurs littéraux + opérations COPY, 3 gabarits/format) et le **codec** (choisi sur train) ; le contenu est recopié par **pointeur COPY** depuis l’objet neutre. `full_neural=false` : hybride neuro-symbolique assumé.
+- **Résultats test (180 paires, 6 formats)** : **exact 180/180 = 1,0000** (30/30 chaque format, char 1,0) vs **GRU libre T-3 0/180** (char 0,1094) et vs **symbolique `formats.rendre` 180/180 en 0,0094 s**.
+- **Ablation sans copie** : exact **0,0** (char 0,1080) → la copie est indispensable ; cibles permutées/aléatoires exact 0,0 ; fuite=0, vocabulaire train seul, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`/`FORMAT_INCONNU`.
+- **Coût** : 8 466 params (1 411/format), entraînement 6,35 s CUDA, mesure totale 32,0 s.
+- **Limites** : hybride pas full neural ; 3 structures seulement (1 para, 2 paras, 2 paras+1 item) présentes dans chaque split ; structure inédite non inventable ; corpus court 150 docs/900 ex ; troncature 512 (27/900) ; pas de B13/T15/DRVM.
+- **Fichiers** : `tools/interactions/decodeur_appris_torch.py`, `test_decod
+… [2321 caractères tronqués]
+
+### Tour 22 — peut-on clore cette session
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Inspect git, session status and closure procedures
+- bash — Read session closure conventions and session plans
+- bash — Inspect session plan fields, closure examples and en-cours section
+- bash — Check closure handling in tools and clean status
+- bash — Read example clôture.md format
+- bash — Write session closure, update state/plan, verify and commit
+- job_output
+
+**Synthèse produite :**
+
+⏵ Collecte du commit de clôture et push final
 
 ## 3. Travail accompli
 
@@ -1235,7 +1272,7 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 974 autres
+- … et 981 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1487,4 +1524,5 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - Interlingua vague 8 post-torch — T-1 PyTorch C4 CUDA, T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (0/180 vs symbolique 180/180), T-4 s
 - Interlingua vague 9 — T-5 gold de référence non humain (1014 items, humain=false, protocole T15/B13, 9 tests), I13 mesurée, porte 124 tests (40,17 s), 701 tests
 - Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 
+- Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e" 2>&1 | tail -5
 

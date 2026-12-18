@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-18, 08 h 55 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 143 f. / 1 620 JSON**)**
+**Mis à jour : 2026-12-18, 09 h 10 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 143 f. / 1 620 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -8,21 +8,21 @@
 
 ## Sessions en cours
 
-### Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(active)*
+### Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(clôturée 18/12)*
 
 - **Id** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — [`plan.md`](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md).
 - **Rôle** : **N6.6f + natif non-FPGA** — blocs RSN, N1 neural, N2/N4, D.
 - **Plan** : N6.6f (preuve Python+Rust fait) ; journée 17/12 : N1 naturel 10×, N4, N2, surface/adapter/décodage, N6.7, D.
 - **Ambition** : que le moteur exécute le contrat RSN et que le natif soit mesuré sans illusion.
-- **Objectif final** : cibles du 17/12 mesurées, écrites, committées avant 17 h.
+- **Objectif final** : cibles du 17/12 mesurées, écrites, committées.
 - **Stratégie** : sous-agents 2–4 par vague, mesures, fiches, portes.
 - **Ce qu'elle fait** : N1 neural naturel 10× (13/61, F1 0,474) ; N4.9 analogues 9/20 ; N2 re-pin 2,6835 + v4 ; N6.6f preuve Python+Rust 42/42 ; surface neutre, adaptateur, décodage ; N6.7 OCR FR ; N2 plongement + sonde ; D ; budgets docs.
-- **Ce que font les autres** : Programme I clôturée 17/12 ; Coût en pause (Windows).
-- **Prochaine action** : N1 neural naturel (corpus encore plus grand, objectif contrastif/décodage rôles) ; intégration avec repli seulement si seuil tenu.
+- **Ce que font les autres** : Programme I clôturée 18/12 ; Coût en pause (Windows).
+- **Prochaine action** : clôturée 18/12 — aucune ; limites et suite dans la [clôture](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md).
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/).
 
-### Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(active — reprise 17/12 après-midi)*
+### Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 18/12)*
 
 - **Id** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — [`plan.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md).
 - **Rôle** : **Programme I** — formats, actions, interactions, socle sémantique neutre (Panini-FS).
@@ -30,10 +30,10 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I12 clos ; A301b–A312 ; A6.2 HC ; Interlingua 6 chantiers (vagues 1–10, 128 tests, A6.2/décodeur/DRVM ; [synthèse](../../reports/rapport-interlingua-synthese.md)) ; [plan](interlingua-6-chantiers.md) · [journée 17/12](../../reports/rapport-journee-17-12.md).
+- **Ce qu'elle fait** : I01–I12 clos ; A301b–A312 ; A6.2 HC/routage ÷2 ; Interlingua 6 chantiers, vagues 1–10 (A6.2/décodeur/DRVM ; [synthèse](../../reports/rapport-interlingua-synthese.md)) ; clôture [`cloture.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md).
 - **Ce que font les autres** : `5bfd42e1` poursuit N/natif.
-- **Prochaine action** : push `s/v7` ; optionnel : routage A6.2, tête DRVM (`torch`/B13-T15), ACME.
-- **Bloquants** : B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12.
+- **Prochaine action** : clôturée 18/12 ; limites : gold humain T15/B13, A6.2 ÷10/30B, ACME/HSM.
+- **Bloquants** : gold humain T15/B13 ; ACME/HSM ; A6.2 ÷10/30B.
 - **Journal** : [la session](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/).
 
 ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)*

@@ -28816,3 +28816,172 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 
 Seuil N1 50 % exact / F1 0,5 ; N2 < 2,5 (manque 0,1835) ; palier 1 v4 (A refusé, B échoue) ; N6.6f `v14` ; N4.10 0/20 ; N6.7 texte brut OCR ; Dracula FR ; décisions humaines J4/B13/Panini/R4.4/Windows. Le dépôt `../Panini` reste à valider/commiter par son propriétaire.
 
+
+## Tour 11
+
+### 👤 Utilisateur
+
+est-on prêt à clore cette session?
+
+### 🤖 Assistant
+
+⏵ Vérification de l’état de clôture de la session
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7)\"; git status --short | head -20; echo \"--- sessions ---\"; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé|en pa … [411 caractères tronqués]`
+
+  ```
+2026-12-18 09:06:36 EST
+HEAD=8aa382a3e remote=8aa382a3e
+--- sessions ---
+  ⏰ 5bfd42e1-b6cf-4c12 · actif    · 983 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+    a9775987-49a7-4c03 · en pause · 34572 min · tools/cout_api.py, reports/rapport-cout-deux-usages.md, reports/cout-api.json, docs/pilotage/plans-tarif.md, AGENTS.md` (règle 12), docs/methode/ressources.md, docs/pilotage/en-cours.md`.
+  ⚠ mandat périmé (983 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+  ⚠ mandat périmé (983 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+--- docs/etat ---
+  en-cours · 1869 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3994 mots (budget 4 000)
+  état · dernier fait 8aa382a3e · dernier état 8aa382a3e
+  ✅ aucun fait commité après le dernier état
+  journal · 76 jour(s
+… [99 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des conventions de clôture (plan, rapport de session, `sessions.py`)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== fichiers session ===\"; ls -l journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/; echo \"=== plan head/tail ===\"; head -18 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; tail -12 journal/sessions/5bfd42e … [409 caractères tronqués]`
+
+  ```
+=== fichiers session ===
+total 9528
+-rw-r--r--. 1 stephane stephane 1731304 18 déc 08:51 digest.md
+-rw-r--r--. 1 stephane stephane   17929 17 déc 16:44 plan.md
+-rw-r--r--. 1 stephane stephane   66637 18 déc 08:53 rapport.md
+-rw-------. 1 stephane stephane 7932290 17 déc 16:59 session.v4.jsonl.zstd
+=== plan head/tail ===
+# Plan de session — travaux non-FPGA (N6.6f, puis la nuit N2/N4)
+
+> **Mandat demandé par l'humain le 2026-12-14** : « avance sur les travaux ne nécessitant pas de FPGA ».
+> On prend la file non bloquée hors matériel : **N6.6f** (le moteur DRVM exécute les blocs
+> `identite`/`flou`), puis on prépare la nuit (N2/N4) sans toucher A5.4.
+
+- **Session** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741`
+- **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
+- **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
+- **Fichiers réservés** : les mêmes ; aucun autre écrivain.
+- **Heartbeat** : 2026-12-17 16:
+… [5036 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des règles de passage en `terminé` et de l’état de clôture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"termin\\|État\\|heartbeat\\|mandat périmé\\|actif\" tools/sessions.py | head -50; echo \"=== en-cours sessions ===\"; sed -n '20,85p' docs/pilotage/en-cours.md; echo \"=== rapport tail ===\"; tail -5 journal/sessions/5bfd42e1 … [117 caractères tronqués]`
+
+  ```
+5:périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+8:et les heartbeats périmés (le `--check` seul les signale). Les **fichiers
+15:Une session arrêtée (reboot, panne) passe à `État : en pause` : elle reste dans
+16:l'état, son heartbeat n'est plus exigé, et la reprise la remet `actif`.
+17:Un **mandat long** (run GPU, OCR) est couvert par un **claim actif** dans
+18:`work/ressources.json` : le heartbeat n'est pas exigé ; le registre distingue le
+34:CHAMPS = ("session", "rôle", "périmètre", "fichiers réservés", "heartbeat",
+36:ACTIFS = {"actif", "active", "en cours", "bloqué", "bloquee", "bloqué(e)"}
+39:ETATS_CONNUS = ACTIFS | PAUSE | {"terminé", "termine", "libre", "libre."} | A_CONFIRMER
+71:    hb = champs.get("heartbeat", "")
+72:    heartbeat = None
+77:            heartbeat = datetime.fromisoformat(brut)
+79:            heartbeat = datetime.strptime(brut, "%Y-%m-%d %H:%M")
+80:        age = (datetime.now() - heartbeat).total_seconds() / 60.0
+84:            "fichiers": fic, "heartbeat": heartbeat, "age": age,
+113:    heartbeat = f"{m.group(1)} {int(m.group(2)):02d}:{m.group(3)} HAE" if m else ""
+124:                    "heartbeat": heartbeat})
+136:        hear
+… [10907 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la clôture formelle : plan, état, rapport de session et vérifications
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== e860 cloture ===\"; ls journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/ | grep -i cloture; head -25 journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md 2>/dev/null; echo \"=== notre bloc en-cours ===\"; se … [195 caractères tronqués]`
+
+  ```
+=== e860 cloture ===
+cloture.md
+# Session `e860c41f` — fermée le 2026-12-18 à 09 h 10
+
+> **Id DSH** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+> **Rôle** : **Programme I** (formats, actions, interactions, socle sémantique neutre Panini-FS),
+> puis **I13 Interlingua** (6 chantiers, vagues 1–10) et déblocage post-torch (A6.2, décodeur,
+> DRVM natif).
+> **Clôture** : demande humaine « peut-on clore cette session » du 2026-12-18 ; arbre propre,
+> branche `s/v7` synchronisée avec `origin/s/v7` à `8aa382a3e`.
+
+## Ce qui a été fait
+
+- **Programme I (I01–I12)** : 6 formats, 12 actions/3 capacités, 3 surfaces, 34 commandes,
+  socle I06/I08, adaptateurs I12 (comptes persistants/admin, verrou sessions, fichiers/OntoWave,
+  **FUSE noyau réel**, file d'exécution durable + bail worker, mTLS/CRL, parcours intégral) ;
+  I09 clos par le négatif (`drave-n0` MLP numpy, N1/N2 égalité 1,0, N3 0,1667 vs minimax 1,0).
+- **A6.2 HC** : flux hyper-connexions V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe de 128,
+  borne haute 3,36 Go, dérivé sans trace moteur ; 7 tests).
+- **Interlingua — 6 chantiers, vagues 1–10** : interlingua typé C1, contrats C2 + exécutables,
+  corpus/gold C3 + stratifié/bruité/60 tr
+… [2371 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture formelle de la session `5bfd42e1` : plan, `cloture.md`, état, validations
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,12p' docs/pilotage/en-cours.md; grep -n \"fichiers / JSON\\|portes |\" docs/pilotage/en-cours.md | head -4; echo \"--- plan header ---\"; sed -n '8,16p' journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; date '+%F … [86 caractères tronqués]`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-18, 09 h 10 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 143 f. / 1 620 JSON**)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+> **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire.
+
+## Sessions en cours
+
+### Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(active)*
+
+85:| portes | **113** | `tools/porte-*.sh` |
+87:| fichiers / JSON de résultats | **1143** / **1620** | `reports/*.md` / `reports/*.json` |
+--- plan header ---
+- **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
+- **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `r
+… [925 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passage en `terminé`, création de `cloture.md` et mise à jour de l’état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\nimport datetime\nsid='5bfd42e1-b6cf-4c12-bd4c-3945f824f741'\nbase=Path('journal/sessions')/sid\n# 1) cloture.md\n(base/'cloture.md').write_text(\"\"\"# Session `5bfd42e1` — fermée le 202 … [6335 caractères tronqués]`
+
+  ```
+✅ plans cohérents
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  en-cours · 1851 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1143 fiche(s) · 1620 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3976 mots (budget 4 000)
+1851 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation complète et commit/push de la clôture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; bash tools/porte-tableaux.sh >/dev/null 2>&1; echo \"tableaux=$?\"; bash tools/porte-document.sh >/dev/null 2>&1; echo \"document=$?\"; python3 tools/verifie_journal.py 2>&1 | tail -1; python3 tools/verifer_schemas.py 2>&1 | tail -1; p … [840 caractères tronqués]`

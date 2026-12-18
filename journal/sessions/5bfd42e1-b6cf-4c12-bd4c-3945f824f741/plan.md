@@ -9,8 +9,8 @@
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
 - **Heartbeat** : 2026-12-17 16:44 EST
-- **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
-- **État** : actif
+- **Prochaine action** : clôturée le 2026-12-18 — aucune ; limites et suite dans [`cloture.md`](cloture.md).
+- **État** : terminé
 
 - **Fait — N6.6f** (`4b6242b09`) : le moteur exécute les blocs `identite`/`flou` ; document RSN valide, identique au codec (`4cfe5c19…`), **11/11** contrôles, `RSN_BLOC`/`RSN_HASH` (code 3), porte `porte-rsn` **8 cas**.
 - **Fait — critère palier 1 v2** (`ae2998116`, robustesse `a644bc0ca`) : pré-enregistré (`3dd10e161`) ; q28 142 M **refusé d'une règle** (boucle 8 o) à la graine 1 234 ; **2/3 graines** en robustesse ; 73 M de deux (**1/3** graines) ; 34 M de trois ; contrôles refusés.
@@ -129,3 +129,9 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 ## Dernier résultat 17/12 — variante 32k
 
 - **q28_nat10_continue_mix_32000** (24k → 32k, lr 2e-5, 8k pas) : réel 61 **11/61 exact (18,03 %), F1 0,5046** ; littérature 300 **32/300 (10,67 %), F1 0,3796** ; externe 500 **33/500 (6,6 %), F1 0,3544** ; gabarits 99,0/96,5 % (F1 0,9973/0,9790). **Le F1 réel franchit 0,5** mais l'exact réel baisse (13→11/61) et reste loin du seuil 50 % : **critère global non atteint**, N1 classique reste défaut ; 24k garde le meilleur exact réel. Fiche/JSON `rapport-n1-neural-naturel-10x.md` mises à jour ; 1 126 fiches / 1 603 JSON ; T0 3 999.
+
+## Clôture de la session — 2026-12-18 09 h 15 HAE
+
+- **Demande humaine** : « est-on prêt à clore cette session ? » ; arbre propre, `s/v7` synchronisée avec `origin/s/v7` avant le commit de clôture.
+- **Bilan** : voir [`cloture.md`](cloture.md) et [`reports/rapport-journee-17-12-autonomie.md`](../../../reports/rapport-journee-17-12-autonomie.md) ; commits `aed66be91`, `19fd1278c`, `6e5eb9c90`, `5c76a7fe0` (32k dans `20f7a66e3`).
+- **Vérifications** : état, revue, sessions, tableaux, document, journal, schémas, T0 4 000 verts ; sous-ensemble final `rsn n2 n3` 24/24.

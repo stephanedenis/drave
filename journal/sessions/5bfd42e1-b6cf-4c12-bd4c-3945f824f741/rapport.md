@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 71.5 h |
-| Tours | 10 |
-| Messages | 1150 |
-| Appels d'outils | 1261 |
+| Durée | 87.7 h |
+| Tours | 11 |
+| Messages | 1158 |
+| Appels d'outils | 1268 |
 | Fichiers touchés | 21 |
-| Commandes | 1026 |
+| Commandes | 1033 |
 | Sous-agents | 20 |
-| Commits | 48 |
+| Commits | 49 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -55,6 +55,8 @@
 **Tour 9** — que reste-t-il a faire
 
 **Tour 10** — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sans t'arrêter et donne toi suffisament de rounds pour atteindre toutes les cibles
+
+**Tour 11** — est-on prêt à clore cette session?
 
 ## 2. Déroulé, étape par étape
 
@@ -485,6 +487,22 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - **N4.9 / N4.10** — analogue
 … [4879 caractères tronqués]
 
+### Tour 11 — est-on prêt à clore cette session?
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Check session closure readiness
+- bash — Inspect session closure conventions and tools
+- bash — Inspect session termination rules and current state block
+- bash — Inspect closure file format and session block
+- bash — Read en-cours header/counts and plan header before closure
+- bash — Close session formally and validate
+- bash — Validate and commit session closure
+
+**Synthèse produite :**
+
+⏵ Validation complète et commit/push de la clôture
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -578,7 +596,7 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 986 autres
+- … et 993 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -774,4 +792,5 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets vert
 - 17/12 — N1 naturel 10× : variante 32k réel 11/61 F1 0,505, littérature 32/300 10,67 % F1 0,380, externe 33/500 6,6 % F1 0,354 ; F1 seul franchi, critère 50 % no
 - 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan" > /tmp/commit_final.log 2>&1; echo "commit=$?"; tail 
+- Clôture session 5bfd42e1 (non-FPGA/N6.6f) — bilan 17/12, cloture.md, état clôturé 18/12 ; T0 3976, revue/sessions/état verts" > /tmp/commit_cloture.log 2>&1; ec
 

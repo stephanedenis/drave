@@ -10,8 +10,8 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-17 16:45 EST
-- **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
+- **Heartbeat** : 2026-12-18 09:10 EST
+- **Prochaine action** : clôturée le 18/12 ; voir [`cloture.md`](cloture.md) ; limites restantes : gold humain T15/B13, A6.2 ÷10/30B, ACME/HSM.
 - **État** : terminé
 
 ## Mandat et bornes
@@ -365,3 +365,8 @@ Torch installé (`2.16.0+cu132`, CUDA 2 GPU) ; goal `goal-5119513d-adbd-46e0-80c
 ## 18/12 08 h 20 — mandat 3 sous-agents
 
 Goal `goal-7fc04c27-1ac2-49cc-9ba9-974e0c56b0d9` : A6.2 routage appris avec flux, décodeur copie/hybride, DRVM natif renforcé. Voir [`plan-interlingua-6-chantiers.md`](plan-interlingua-6-chantiers.md).
+
+
+## Clôture (2026-12-18 09 h 10)
+
+Session fermée à la demande humaine ; bilan dans [`cloture.md`](cloture.md). Dernier commit/push : `8aa382a3e` ; 713 tests verts, porte 128 tests, budgets verts.

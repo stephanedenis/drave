@@ -35818,3 +35818,268 @@ started background job bash-2452
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 128/44.12\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nd['mesure']['tests']=128; d['mesure']['temps_total_s']=44.12; d['mesure']['temps_limite_s']=60\nd['mesure']['lig … [11713 caractères tronqués]`
+
+  ```
+counts 1143 1620
+1869 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3994 mots (budget 4 000)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-18, le dernier commit date du 2026-12-17
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2453]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte passe large (705+A6.2) et commit vague 10, puis push et clôture
+
+- **job_output** `{"job_id": "bash-2452", "wait": true, "timeout_ms": 240000}`
+
+  ```
+broad_final14 code=0 Ran 713 tests in 177.977s OK 
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-2453", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 journal/sessions/9d9740ac-b27e-4574-bb37-813b2e6f1ac8/digest.md
+ create mode 100644 journal/sessions/9d9740ac-b27e-4574-bb37-813b2e6f1ac8/rapport.md
+ create mode 100644 reports/a6.2-routage-appris.json
+ create mode 100644 reports/rapport-a6.2-routage-appris.md
+ create mode 100644 tools/a62_routage_appris.py
+ create mode 100644 tools/tests/test_a62_routage_appris.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push final vague 10 et vérification avant clôture
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -6; git log -2 --oneline; git push origin s/v7 2>&1 | tail -5; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/taille_fin9.log 2>&1; echo  … [234 caractères tronqués]`
+
+  ```
+2026-12-18 08:54 EST
+## s/v7...origin/s/v7 [ahead 1]
+8aa382a3e Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 0,80 ; porte 128 tests
+76a1f3abd Interlingua vague 9 — T-5 gold de référence non humain (1014 items, humain=false, protocole T15/B13, 9 tests), I13 mesurée, porte 124 tests (40,17 s), 701 tests interaction
+To github.com:stephanedenis/drave.git
+   76a1f3abd..8aa382a3e  s/v7 -> s/v7
+push_exit=0
+8aa382a3e07af45e3a0683ee4a1a0d4a14655917
+8aa382a3e07af45e3a0683ee4a1a0d4a14655917
+  revue de documentation · 1143 fiche(s) · 1620 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+taille exit=0   T0 max : 3994 mots (budget 4 000)
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 128 tests, 45.13 s)
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-7fc04c27-1ac2-49cc-9ba9-974e0c56b0d9","revision":1,"objective":"Faire avancer en autonomie trois chantiers en parallèle via des sous-agents (rounds généreux) : (1) A6.2 routage appris avec le flux — mesurer une politique de routage apprise vs baseline/flux sur les données/modèles locaux, avec code/tests/rapport/JSON et limites nommées ; (2) décodeur sémantique appris — améliorer le décodeur PyTorch (copie/pointeur ou hybride neuro-symbolique) pour dépasser 0/180 exact vs symbolique si possible, A/B honnête, contrôles négatifs, tests/rapport/JSON ; (3) DRVM natif — tête DRVM PyTorch renforcée/fine-tunée (features séquentielles/logits, dernière couche/tête, parité, A/B vs NB/top-5) avec négatif ou gain écrit, contrôles, tests/rapport/JSON. Intégrer les trois résultats (docs/synthèse/état/roadmap/I13/A6.2), passer tests/porte/budgets, commiter et pousser ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal vague 10 : A6.2, décodeur hybride, DRVM natif livrés et poussés
+
+- **update_goal** `{"goal_id": "goal-7fc04c27-1ac2-49cc-9ba9-974e0c56b0d9", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Faire avancer en autonomie trois chantiers en parallèle via des sous-agents (rounds généreux) : (1) A6.2 routage appris avec le flux — mesurer une politique de routage apprise vs baseline/flux sur les données/modèles locaux, avec code/tests/rapport/JSON et limites nommées ; (2) décodeur sémantique appris — améliorer le décodeur PyTorch (copie/pointeur ou hybride neuro-symbolique) pour dépasser 0/180 exact vs symbolique si possible, A/B honnête, contrôles négatifs, tests/rapport/JSON ; (3) DRVM natif — tête DRVM PyTorch renforcée/fine-tunée (features séquentielles/logits, dernière couche/tête, parité, A/B vs NB/top-5) avec négatif ou gain écrit, contrôles, tests/rapport/JSON. Intégrer les trois résultats (docs/synthèse/état/roadmap/I13/A6.2), passer tests/porte/budgets, commiter et pousser ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué.
+
+
+  ```
+{"goal":{"id":"goal-7fc04c27-1ac2-49cc-9ba9-974e0c56b0d9","revision":2,"objective":"Faire avancer en autonomie trois chantiers en parallèle via des sous-agents (rounds généreux) : (1) A6.2 routage appris avec le flux — mesurer une politique de routage apprise vs baseline/flux sur les données/modèles locaux, avec code/tests/rapport/JSON et limites nommées ; (2) décodeur sémantique appris — améliorer le décodeur PyTorch (copie/pointeur ou hybride neuro-symbolique) pour dépasser 0/180 exact vs symbolique si possible, A/B honnête, contrôles négatifs, tests/rapport/JSON ; (3) DRVM natif — tête DRVM PyTorch renforcée/fine-tunée (features séquentielles/logits, dernière couche/tête, parité, A/B vs NB/top-5) avec négatif ou gain écrit, contrôles, tests/rapport/JSON. Intégrer les trois résultats (docs/synthèse/état/roadmap/I13/A6.2), passer tests/porte/budgets, commiter et pousser ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 3 sous-agents ont livré : A6.2 ÷2, décodeur hybride 180/180, DRVM 0,6296 ; 713 tests, poussé
+
+## 1. A6.2 — routage appris avec le flux (`8aa382a3e`)
+
+- **Dispositif** : `work/n2h/base-propre.drvm` (47,3 Mo, 6 blocs, 8 experts, top-2) + `data/corpus_en_val.txt`, fenêtres 128 o, splits disjoints train 2048 / dev 512 / test 1024 (fuite=0) ; features **état du routeur 224 + position** (225 dims) et surface octet+position (257) ; politique softmax **linéaire par bloc** distillée du routeur, budgets k=1/2.
+- **A/B** : fidélité **top-1 0,993 / recouvrement top-2 0,996** ; au budget **k=1**, flux experts **4 658 688 o/jeton = ÷2 vs top-2** (9 317 376) et **÷8 vs dense** (37 269 504) ; **PPL test 32,30** vs oracle top-2 **35,99**, oracle top-1 32,39, dense 51,09 ; surface seule 0,381 → état nécessaire.
+- **Honnêteté** : la porte « qualité égale, coût ÷10 » **n’est pas atteinte** (÷2), et **aucun run 30B n’a été relancé** (30B seulement dérivé des fiches). Contrôles : permuté 0,1815 vs 0,993, random 0,117, majorité 0,226, fixe 0,183, OOD état 0,9896, budgets, déterminisme 0,0, refus nommés.
+- **Fichiers** : `tools/a62_routage_appris.py`, `tools/tests/test_a62_routage_appris.py` (**8 tests, 8,9 s**), `reports/rapport-a6.2-routage-appris.md`, `reports/a6.2-routage-appris.json` ; fiche A6.2 et roadmap mises à jour.
+
+## 2. Décodeur sémantique hybride v2
+
+- **Approche** : MLP sur 7 traits de structure du neutre apprend le **gabarit** (marqueurs littéraux + opérations COPY, 3 gabarits/format) et le **codec** (choisi sur train) ; le contenu est recopié par **pointeur COPY** depuis l’objet neutre. `full_neural=false` : hybride neuro-symbolique assumé.
+- **Résultats test (180 paires, 6 formats)** : **exact 180/180 = 1,0000** (30/30 chaque format, char 1,0) vs **GRU libre T-3 0/180** (char 0,1094) et vs **symbolique `formats.rendre` 180/180 en 0,0094 s**.
+- **Ablation sans copie** : exact **0,0** (char 0,1080) → la copie est indispensable ; cibles permutées/aléatoires exact 0,0 ; fuite=0, vocabulaire train seul, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`/`FORMAT_INCONNU`.
+- **Coût** : 8 466 params (1 411/format), entraînement 6,35 s CUDA, mesure totale 32,0 s.
+- **Limites** : hybride pas full neural ; 3 structures seulement (1 para, 2 paras, 2 paras+1 item) présentes dans chaque split ; structure inédite non inventable ; corpus court 150 docs/900 ex ; troncature 512 (27/900) ; pas de B13/T15/DRVM.
+- **Fichiers** : `tools/interactions/decodeur_appris_torch.py`, `test_decodeur_appris_torch.py` (**7 tests, 7,6 s**), `reports/rapport-interlingua-decodeur-appris.md` + JSON.
+
+## 3. DRVM natif renforcé
+
+- **Variantes testées** : features poolées 672/928 dims, stats logits/têtes précoces, probas précoces, **fine-tuning dernière couche pensée + tête jointe** (101 475 params, blocs/pont/head_byte gelés, AdamW, early stop dev), hybride octets ; parité torch/numpy conservée (**1,72e-05**).
+- **A/B C3d réel (3 folds × 3 seeds)** : **NB 0,8000 > hybride 0,6407 > moyen MLP 0,6296** (+0,0444 vs 0,5852, +0,300 vs top-5 0,3296, **−0,1704 vs NB**) > linéaire/profond 0,5852 > fine-tuning 0,5778 > early heads 0,5481 > logits stats 0,4889 → **négatif écrit, le classique reste**.
+- **Coût** : 14,24 s CUDA (24 s mesure) ; contrôles : fuite 0/0, permutées 0,2630, features permutées 0,2926, bruit σ=4 0,4667, features aléatoires 0,3185, refus levés.
+- **Fichiers** : `tools/interactions/tete_drvm_torch.py`, `test_tete_drvm_torch.py` (**9 tests, 5,3 s**), `reports/rapport-interlingua-drvm-torch.md` + JSON.
+
+## Vérification et intégration
+
+- **Suite complète : 713 tests verts** (705 tests interaction + 8 tests A6.2, 178,0 s).
+- **Porte Interlingua** : **128 tests verts**, 44–45 s ; 12 modules de tests ; 15 JSON stricts.
+- Revue documentaire, backlog, schémas, tableaux, journal et état verts ; budgets **T0 3994/4000** ; compteurs **1 143 fiches / 1 620 JSON / 158 docs / 113 portes**.
+- Synthèse et plan mis à jour (`rapport-interlingua-synthese.md`, `interlingua-6-chantiers.md`, fiche A6.2, fiche I13, roadmap, état).
+- **Commit** : `8aa382a3e` ; **push effectué** `76a1f3abd..8aa382a3e` sur `origin/s/v7`, HEAD synchronisé. Aucun fichier de `5bfd42e1` touché.
+
+## Limites restantes / suite
+
+- **A6.2** : ÷2 vs top-2, **÷10 non atteint** ; aucun run 30B relancé ; le flux est **dérivé du manifeste**, pas compté par un compteur moteur de lectures.
+- **Décodeur** : hybride gabarit+COPY (pas full neural) ; généralisation à des structures inédites non démontrée ; symbolique reste 100 % fidèle et ~27× plus rapide à l’inférence.
+- **DRVM** : toujours négatif vs NB ; tête en aval, pas dans le binaire Rust ; corpus 90 docs, troncature 256 o.
+- **Gold humain T15/B13**, ACME, HSM/CRL restent les décisions humaines/INFRA suivantes ; le kit d’annotation 30 items est prêt dans `gold_reference.py`.
+
+
+## Tour 22
+
+### 👤 Utilisateur
+
+peut-on clore cette session
+
+### 🤖 Assistant
+
+⏵ Vérification de l’état Git, de la session et des procédures de clôture
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -20; git log -3 --oneline; git rev-parse HEAD origin/s/v7; echo '--- sessions ---'; python3 tools/sessions.py --help 2>&1 | head -40; python3 tools/sessions.py --status 2>&1 | grep -E \"e860|5bfd|actif|périmé\" | head -8; echo '--- e860 f … [224 caractères tronqués]`
+
+  ```
+2026-12-18 09:06 EST
+## s/v7...origin/s/v7
+8aa382a3e Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 0,80 ; porte 128 tests
+76a1f3abd Interlingua vague 9 — T-5 gold de référence non humain (1014 items, humain=false, protocole T15/B13, 9 tests), I13 mesurée, porte 124 tests (40,17 s), 701 tests interaction
+8ae82e967 Interlingua vague 8 post-torch — T-1 PyTorch C4 CUDA, T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (0/180 vs symbolique 180/180), T-4 signature Ed25519+rotation ; porte 115 tests (41,97 s)
+8aa382a3e07af45e3a0683ee4a1a0d4a14655917
+8aa382a3e07af45e3a0683ee4a1a0d4a14655917
+--- sessions ---
+usage: sessions.py [-h] [--racine RACINE] [--status] [--check] [--strict]
+                   [--modele] [--autotest] [--depuis-en-cours]
+
+sessions.py — plans de session : qui fait quoi, avant d'écrire `en-cours`.
+Chaque session active expose son mandat dans `journal/sessions/<id>/plan.md` :
+périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+sessions consultent `--status` avant de claim, et `--check --strict` refuse
+les mandats in
+… [4032 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -RIn \"clore\\|clôtur\\|terminer\\|--terminer\\|--clore\\|État : terminé\\|état.*termin\" tools/sessions.py docs/methode/continuite.md journal/sessions/README.md 2>/dev/null | head -60; echo '--- plan head ---'; sed -n 1,120p journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/pl … [210 caractères tronqués]`
+
+  ```
+tools/sessions.py:316:> et passe `État : en pause` (arrêt) ou `État : terminé` (retrait) quand elle s'arrête.
+docs/methode/continuite.md:92:| **cadence** | chaque cycle, avant chaque commit de clôture |
+journal/sessions/README.md:11:- **`<id>/cloture.md`** — la **clôture écrite à la main** quand le rapport automatique ne dit pas
+--- plan head ---
+# Plan de session — programme I (formats, actions, interactions, socle sémantique)
+
+> **Mandat demandé par l'humain le 2026-12-16** : « fais-en notre nouveau plan de travail à grande
+> échelle et commence la planification détaillée pendant que l'autre session dsh continue. »
+> La session 5bfd42e1 poursuit ses chantiers N/A/B/R ; cette session ouvre le **programme I** et
+> en écrit la charte, le plan détaillé et les fiches de backlog.
+
+- **Session** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b`
+- **Rôle** : **Programme I — les interactions** : formats, actions, protocole d'interaction, socle sémantique neutre (Panini-FS).
+- **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances
+… [12019 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des conventions de clôture puis clôture formelle de la session e860c41f
+
+- **bash** `{"command": "grep -n \"^- \\*\\*Heartbeat\\|^- \\*\\*Prochaine action\\|^- \\*\\*État\\|^# Plan de session\" journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md | head -20; find journal/sessions -name \"cloture.md\" | head -5; sed -n 1,80p journal/sessions/README.md; grep -n \"e860c41f\" - … [160 caractères tronqués]`
+
+  ```
+1:# Plan de session — programme I (formats, actions, interactions, socle sémantique)
+13:- **Heartbeat** : 2026-12-17 16:45 EST
+14:- **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
+15:- **État** : terminé
+36:- **Prochaine action** : I01 `BlocFormat` + I02 `RSN-action` (contrats, schémas, portes).
+journal/sessions/c3d0f0bd-e344-4600-a023-0ed50d25b48b/cloture.md
+journal/sessions/f0969e87-af0c-43b1-93cf-f278d9c90846/cloture.md
+journal/sessions/fe3c05f0-834b-44f2-8739-501865d652c1/cloture.md
+journal/sessions/b6a672ec-3349-4a4c-9e23-4478aa823170/cloture.md
+journal/sessions/0733c5bb-f90b-4f58-9241-3364fa32e46c/cloture.md
+# Sessions — plans vivants et archives
+
+Deux choses différentes vivent ici :
+
+- **`<id>/plan.md`** — le **mandat vivant** d'une session active : périmètre, fichiers réservés,
+  heartbeat, prochaine action, état. Il s'écrit **avant** de modifier `docs/pilotage/en-cours.md`
+  et se consulte avec `python3 tools/sessions.py --status`.
+- **`<id>/rapport.md`** et **`<id>/digest.md`** — l'**archive** d'une session terminée, générée
+  par 
+… [3252 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -RIn \"cloture.md\\|clôture\" tools/session_report.py tools/verifie_journal.py 2>/dev/null | head -30; git status --short; git status -sb | head -3; git log -1 --oneline; date '+%Y-%m-%d %H:%M %Z'", "description": "Check closure handling in tools and clean status"}`
+
+  ```
+## s/v7...origin/s/v7
+8aa382a3e Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 0,80 ; porte 128 tests
+2026-12-18 09:06 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la clôture écrite et mise à jour finale de l’état de session
+
+- **bash** `{"command": "sed -n 1,120p journal/sessions/c3d0f0bd-e344-4600-a023-0ed50d25b48b/cloture.md | head -80", "description": "Read example clôture.md format"}`
+
+  ```
+# Session `c3d0f0bd` — fermée le 2026-10-29 à 18 h 35
+
+> **Id DSH** : `c3d0f0bd-e344-4600-a023-0ed50d25b48b`.
+> **Rôle** : session **pair** (état écrit sur accord de l'humain) — les trois blocs structurels
+> de R4, le miroir entrée/sortie, deux chantiers A/B mesurés, le graphe du backlog.
+> **Clôture** : cycle autonome de plus de trois heures demandé par l'humain.
+
+## Ce qui a été fait
+
+- **R4.1 — le bloc tableaux** : 35 tableaux, **996 cellules**, **802** exactes à leur tranche de
+  source, `filtre`/`jointure`/`agrégat`, texte plat **0/3**. Fiche
+  [`rapport-r41-bloc-tableaux.md`](../../../reports/rapport-r41-bloc-tableaux.md), commit `7fb1c8a6`.
+- **R4.2 — le bloc code** : **294/294** fichiers de `tools/` (453 038 nœuds), **24/24** extraits
+  exécutés, **7/7** refus nommés, texte seul **0/3**. Fiche
+  [`rapport-r42-bloc-code.md`](../../../reports/rapport-r42-bloc-code.md), commit `4ccf641f`.
+- **R4.3 — le bloc maths** : **32/32** formules exactes et confirmées par **sympy**, **10/10**
+  dérivées, **6/6** équations, surface **0/3**. Fiche
+  [`rapport-r43-bloc-maths.md`](../../../reports/rapport-r43-bloc-maths.md), commit `6415d58b`.
+- **Le miroir entrée/sortie** (règle 6) : **34/3
+… [1860 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture formelle : cloture.md, plan et en-cours, vérification, commit et push
+
+- **bash** `{"command": "cat > journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md <<'EOF'\n# Session `e860c41f` — fermée le 2026-12-18 à 09 h 10\n\n> **Id DSH** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.\n> **Rôle** : **Programme I** (formats, actions, interactions, socle sémantique neutre Panini-F … [6504 caractères tronqués]`
+
+  ```
+1860 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3985 mots (budget 4 000)
+  revue de documentation · 1143 fiche(s) · 1620 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ⚠ mandat périmé (983 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2460]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit de clôture et push final
+
+- **job_output** `{"job_id": "bash-2460", "wait": true, "timeout_ms": 180000}`
