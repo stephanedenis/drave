@@ -11500,3 +11500,640 @@ tab:0
 ⏵ Commit de la vague 5 (N4.15, pont brut, diagnostic OCR, correctif A6.2)
 
 - **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160 fiches / 1 638 JSON\" | tail -6; … [142 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2868]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit de la vague 5
+
+- **job_output** `{"job_id": "bash-2868", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 tools/mesurer_pont_ocr_campagne_brut.py
+ create mode 100644 tools/n4_multiseed.py
+ create mode 100644 tools/ocr_brut_diagnostic.py
+ create mode 100644 tools/tests/test_n4_multiseed.py
+ create mode 100644 tools/tests/test_ocr_brut_diagnostic.py
+ create mode 100644 tools/tests/test_pont_ocr_campagne_brut.py
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'un second corpus anglais pour la robustesse A6.2
+
+- **bash** `{"command": "date; ls -lh data/*.txt data/udhr/*.txt 2>/dev/null | head -30; echo '---'; git status --short | head -10", "description": "Find candidate English corpora for A6.2 robustness", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:27:18 EST
+-rw-r--r--. 1 stephane stephane  96M  8 oct 09:42 data/corpus_en.txt
+-rw-r--r--. 1 stephane stephane 2,0M  8 oct 09:42 data/corpus_en_val.txt
+-rw-r--r--. 1 stephane stephane  17M 17 oct 18:26 data/corpus_fr_litterature.txt
+-rw-r--r--. 1 stephane stephane 4,2M 28 oct 12:45 data/corpus_fr_train.txt
+-rw-r--r--. 1 stephane stephane 4,5M 17 oct 15:01 data/corpus_fr.txt
+-rw-r--r--. 1 stephane stephane 227K 28 oct 12:45 data/corpus_fr_val.txt
+-rw-r--r--. 1 stephane stephane 600K 31 oct 22:24 data/corpus_mixte_dev.txt
+-rw-r--r--. 1 stephane stephane  15M 17 oct 18:27 data/corpus_mixte_litt2.txt
+-rw-r--r--. 1 stephane stephane  12M 17 oct 16:31 data/corpus_mixte_litt.txt
+-rw-r--r--. 1 stephane stephane 5,9M 31 oct 22:24 data/corpus_mixte_propre.txt
+-rw-r--r--. 1 stephane stephane  11M 17 oct 15:01 data/corpus_mixte.txt
+-rw-r--r--. 1 stephane stephane 111M 28 oct 13:18 data/corpus_multi_train.txt
+-rw-r--r--. 1 stephane stephane 116M 28 oct 13:18 data/corpus_multi.txt
+-rw-r--r--. 1 stephane stephane 5,8M 28 oct 13:18 data/corpus_multi_val.txt
+-rw-r--r--. 1 stephane stephane 6,1M  1 nov 07:11 data/corpus_repo.txt
+-rw-r--r--. 1 stephane stephane 8,1K 17 oct 23:49 da
+… [927 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la vague 6 : N1 sous-chaînes et A6.2 second corpus anglais
+
+- **subagent** `{"description": "N1 décodage sous-chaînes entrée", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`). GPU 1 uniqu … [2229 caractères tronqués]`
+- **subagent** `{"description": "A6.2 int4 second corpus anglais", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 30 min. **CONTEXTE STRICT** : ne lis aucun fichier > 70 lignes d'un coup ; pas de gros JSON avec read. CPU uniquement, pas de GPU. Règle anti-débordement : écris pa … [2030 caractères tronqués]`
+
+  ```
+started subagent f761b095-8305-4f46-92a6-3a3a8dd27b2f
+  ```
+
+
+  ```
+started subagent cccb0923-cac0-4717-9f4c-3e76b60b3c0a
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la vague 6 (N1 sous-chaînes, A6.2 second corpus)
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; echo '---'; ls -lt work/n1-souschaines work/a6.2-int4-robustesse-en2 2>/dev/null | head -25; git status --short | head -10", "description": "Wa … [91 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:27:55 EST
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de la vague 6
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; echo '---'; ls -lt work/n1-souschaines work/a6.2-int4-robustesse-en2 2>/dev/null | head -25", "description": "Wait and check wave6 progress", " … [60 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:28:32 EST
+-rw-------. 1 stephane stephane 2618 2026-12-18 12:28 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+work/a6.2-int4-robustesse-en2:
+total 0
+-rw-r--r--. 1 stephane stephane 0 18 déc 12:28 mesure_wikitext2.log
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats N1 sous-chaînes et A6.2 wikitext2
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; echo '---'; ls -lt work/n1-souschaines work/a6.2-int4-robustesse-en2 2>/dev/null | head -25; cat work/a6.2-int4-robustesse-en2/mesure_wikitext2 … [138 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:29:06 EST
+-rw-------. 1 stephane stephane 2618 2026-12-18 12:28 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+work/a6.2-int4-robustesse-en2:
+total 36
+-rw-r--r--. 1 stephane stephane  2458 18 déc 12:28 mesure_wikitext2.log
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:28 mesure_wikitext2.json
+  int2_g32_appris_top1             int2_g32    1      436752   21.33   85.33   30.0141    5.03   non      non       non
+  poids_aleatoires_appris_top1     f32         1     4658688    2.00    8.00   65.4139  128.91   non      non       non
+
+  verdict : ÷10 vs top-2 f32 = False · ÷10 vs top-2 f32 NON ATTEINTE ; meilleur candidat qualité (int6_g64_appris_top1) : PPL 28.7686 <= 28.862467 mais flux 946320 > 931737.6 (÷9.8459 vs top-2) ; candidat sous le seuil de flux (int4_g32_appris_top1) : flux 727920 <= 931737.6 (÷12.8 vs top-2) mais PPL 29.0286 > 28.862467.
+  contrôles : fuite=0 · int2 chute=True (PPL 30.0141) · aléatoire chute=True (PPL 65.4139) · déterminisme=True · référence f32=False · original intact=True
+  refus : bits_invalide_5=BITS_INVALIDE, bits_invalide_0=BITS_INVALIDE, bits_invalide_3=BITS_INVALIDE, groupe_0=GROUPE_INVALIDE, groupe_24=GROUPE_INVALIDE, groupe_n
+… [385 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports N1 sous-chaînes et A6.2 wikitext2
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; echo '---'; ls -lt work/n1-souschaines 2>/dev/null | head -15; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | h … [118 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:29:33 EST
+-rw-------. 1 stephane stephane 3716 2026-12-18 12:29 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict A6.2 wikitext2
+
+- **bash** `{"command": "sed -n '1,18p' reports/rapport-a6.2-int4-robustesse-en2.md", "description": "Read A6.2 wikitext2 robustness verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# A6.2 — robustesse int4 groupé G=32 : second corpus anglais (`wikitext2_test.txt`)
+
+## 1. Pré-enregistrement (écrit avant exécution ; critères conservés tels quels)
+
+- **Date de pré-enregistrement** : 2026-12-18 (avant le lancement de la mesure).
+- **Question** : la porte A6.2 `int4 groupé G=32` (déjà atteinte sur
+  `data/corpus_en_val.txt`, graine 20261218 : PPL 32,4768 / flux 727 920 o/jeton,
+  ÷12,8 vs top-2 ; échec qualité sur `data/corpus_fr_val.txt` à +1,64 %) tient-elle
+  sur un **second corpus anglais** `data/wikitext2_test.txt` ?
+- **Préalable corpus vérifié avant ce pré-enregistrement** :
+  `data/wikitext2_test.txt` existe (359 041 octets, 358 464 caractères, 1 995 lignes),
+  UTF-8 valide, et les tranches 0..2048 / 10 000..10 512 / 20 000..21 024 tiennent
+  (max 21 024 ≤ 359 041 octets). Sinon le refus nommé aurait été
+  `PREALABLE_CORPUS_SLICES`, `PREALABLE_CORPUS_ABSENT` ou `PREALABLE_CORPUS_NON_UTF8`.
+- **Dispositif** : CLI existant `tools/a62_flux_int6.py --mesure`, modèle
+  `work/n2h/base-propre.drvm` (11,8 M), tranches 0..2048 / 10000..10512 /
+  20000..21024, seq 128, device cpu, graine par défaut 20261218, corpus
+  `data/wikitext2_test.txt`. Aucun algorithme nouve
+… [20 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports finaux N1 sous-chaînes et A6.2 wikitext2
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; echo '---'; ls -lt work/n1-souschaines work/a6.2-int4-robustesse-en2 2>/dev/null | head -20", "description": "Wait and check wave6 reports", "w … [59 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:30:03 EST
+-rw-------. 1 stephane stephane 3716 2026-12-18 12:29 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+work/a6.2-int4-robustesse-en2:
+total 72
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:29 mesure_corpus_en.json
+-rw-r--r--. 1 stephane stephane  2453 18 déc 12:29 mesure_corpus_en.log
+-rw-r--r--. 1 stephane stephane  2458 18 déc 12:28 mesure_wikitext2.log
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:28 mesure_wikitext2.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la finalisation des deux sous-agents
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; echo '---'; ls -lt work/n1-souschaines 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | h … [117 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:30:28 EST
+-rw-------. 1 stephane stephane 3716 2026-12-18 12:29 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N1 sous-chaînes et A6.2 second corpus
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; ls -lt tools/n1_decodage_souschaines.py work/n1-souschaines 2>/dev/null | head -10; echo '---'; ls -lt work/a6.2-int4-robustesse-en2 | head -10 … [112 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:30:52 EST
+-rw-------. 1 stephane stephane 3716 2026-12-18 12:29 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+total 72
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:29 mesure_corpus_en.json
+-rw-r--r--. 1 stephane stephane  2453 18 déc 12:29 mesure_corpus_en.log
+-rw-r--r--. 1 stephane stephane  2458 18 déc 12:28 mesure_wikitext2.log
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:28 mesure_wikitext2.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de la vague 6
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; ls -lt work/n1-souschaines 2>/dev/null | head -10; echo '---'; ls -lt work/a6.2-int4-robustesse-en2 | head -6", "description": "Wait and check  … [78 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:31:30 EST
+-rw-------. 1 stephane stephane 3716 2026-12-18 12:29 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+total 72
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:29 mesure_corpus_en.json
+-rw-r--r--. 1 stephane stephane  2453 18 déc 12:29 mesure_corpus_en.log
+-rw-r--r--. 1 stephane stephane  2458 18 déc 12:28 mesure_wikitext2.log
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:28 mesure_wikitext2.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la place dans reports/README avant les dernières entrées
+
+- **bash** `{"command": "wc -w reports/README.md; date; git status --short | head -20", "description": "Check reports README size and status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2792 reports/README.md
+ven 18 déc 2026 12:31:41 EST
+?? reports/rapport-a6.2-int4-robustesse-en2.md
+?? tools/a62_int4_robustesse_en2.py
+?? tools/n1_decodage_souschaines.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des mesures N1 sous-chaînes et A6.2 wikitext2
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; ls -lt work/n1-souschaines work/a6.2-int4-robustesse-en2 2>/dev/null | head -20; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines'  … [136 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:32:17 EST
+-rw-------. 1 stephane stephane 3716 2026-12-18 12:29 reports/rapport-a6.2-int4-robustesse-en2.md
+work/a6.2-int4-robustesse-en2:
+total 76
+-rw-------. 1 stephane stephane  2983 18 déc 12:31 test_leger.py
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:29 mesure_corpus_en.json
+-rw-r--r--. 1 stephane stephane  2453 18 déc 12:29 mesure_corpus_en.log
+-rw-r--r--. 1 stephane stephane  2458 18 déc 12:28 mesure_wikitext2.log
+-rw-r--r--. 1 stephane stephane 32517 18 déc 12:28 mesure_wikitext2.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de la vague 6
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/rapport-a6.2-int4-robustesse-en2.md 2>/dev/null; echo '---'; ls -lt work/n1-souschaines 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | h … [117 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:32:43 EST
+-rw-------. 1 stephane stephane 6302 2026-12-18 12:32 reports/rapport-a6.2-int4-robustesse-en2.md
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict A6.2 wikitext2
+
+- **bash** `{"command": "sed -n '1,16p' reports/rapport-a6.2-int4-robustesse-en2.md", "description": "Read A6.2 second English corpus verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# A6.2 — robustesse int4 groupé G=32 : NÉGATIF qualité sur `wikitext2_test.txt` et `corpus_en.txt`
+- **Chiffre** : `wikitext2_test.txt` `int4_g32` PPL **29,0286** (réf f32 **28,5767**, +1,58 %, **> seuil 28,862467**), flux **727 920 o/jeton** (≤ 931 737,6, ÷12,8 vs top-2) → qualité NON, flux OUI → **PORTE_NON_ATTEINTE_QUALITE** ; repli `corpus_en.txt` PPL **24,3462** (réf **23,9284**, +1,75 %, **> seuil 24,167684**), flux **727 920** → **PORTE_NON_ATTEINTE_QUALITE**. Verdict global **ROBUSTESSE_NEGATIVE (0/2)** : la porte ne tient sur aucun des deux nouveaux corpus anglais.
+- **Mesure** : CLI existant `tools/a62_flux_int6.py --mesure --json ... --corpus <corpus>` ; W 15,089 s (17,768 s process), repli E 14,877 s (17,337 s process), CPU ; seuil relatif désormais correct dans le CLI (`seuil_qualite_ppl_mesure` = 28,862467 / 24,167684, booléens cohérents) ; JSON agrégé strict sans NaN/Inf ; test léger `TEST_LEGER_OK`.
+- **Dispositif** : `work/n2h/base-propre.drvm` (11,8 M, 6 blocs, 8 experts, top-2), tranches 0..2048 / 10000..10512 / 20000..21024, seq 128, graine par défaut 20261218, politique apprise top-1, PTQ int4 groupé G=32 (routeur et biais f32), 1 024 jetons de test par corpus.
+… [1813 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du négatif de robustesse A6.2 sur wikitext2/corpus_en
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/backlog/A6.2-moe-local.md',[\n(\"**porte non tenue hors  … [4415 caractères tronqués]`
+
+  ```
+en-cours · 1873 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A6.2 — flux, routage et quantification (17–18/12).** Flux 
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Raccourcissement de la puce A6.2 (limite 80 mots)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"- **A6.2 — flux, routage et quantification (17–18/12).** Flux 16,6 Mo = 3,12 %, experts 1,097 Go/jeton ; routage appris ÷2 top-2 ; **int4 groupé G=32 : PPL 32,4768 ≤ 32,6182, flux 727 9 … [1320 caractères tronqués]`
+
+  ```
+en-cours · 1865 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N1 sous-chaînes et clôture des agents
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md 2>/dev/null; ls -lt work/n1-souschaines 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -5; echo '---'; git status --short | head -20", "description": … [98 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:33:23 EST
+total 0
+-rw-r--r--. 1 stephane stephane 0 18 déc 12:33 run.log
+1964610       00:03  2.9 bash -c mkdir -p work/n1-souschaines reports && CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines > work/n1-souschaines/run.log 2>&1; echo "exit=$?"; tail -20 work/n1-souschaines/run.log
+1964618       00:03  189 /home/stephane/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines
+---
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap.md
+?? reports/a6.2-int4-robustesse-en2.json
+?? reports/rapport-a6.2-int4-robustesse-en2.md
+?? tools/a62_int4_robustesse_en2.py
+?? tools/n1_decodage_souschaines.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du résultat N1 sous-chaînes
+
+- **bash** `{"command": "sleep 20; date; cat work/n1-souschaines/run.log 2>/dev/null | tail -15; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/n1-decodage-souschaines.json 2>/dev/null", "description": "Wait and check N1 substring result", "workdir": "/home/stephane/Data13TB/step … [21 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:33:48 EST
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+Agent cccb0923-cac0-4717-9f4c-3e76b60b3c0a sent a message: 
+A6.2 robustesse int4 G=32 — second corpus anglais : verdict ROBUSTESSE_NEGATIVE (0/2).
+- Prérequis vérifiés : data/wikitext2_test.txt existe (359041 o, UTF-8 valide, tranches 0..2048/10000..10512/20000..21024 tiennent) ; pré-enregistrement écrit avant exécution dans reports/rapport-a6.2-int4-robustesse-en2.md.
+- Mesure W (commande pré-enregistrée) : `~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json work/a6.2-int4-robustesse-en2/mesure_wikitext2.json --corpus data/wikitext2_test.txt` → réf f32 PPL 28,5767, seuil 28,862467 ; int4 G=32 PPL 29,0286 (+1,58 %, > seuil → qualité NON), flux 727920 o/jeton (≤931737.6, ÷12,8 vs top-2 → flux OUI) → PORTE_NON_ATTEINTE_QUALITE ; ΔNLL +0,01569, IC95 [-0,00348;+0,03589]. CLI corrigé cohérent (seuil relatif 28,862467, booléens qualité=False, porte=False, int2=True).
+- Repli corpus_en.txt (déclenché par échec W, pré-enregistré avant exécution) : réf PPL 23,9284, seuil 24,167684 ; int4 PPL 24,3462 (+1,75 %, > seuil → qualité NON), flux 727920 (flux OUI) → PORTE_NON_ATTEINTE_QUALITE ; ΔNLL +0,01731, IC95 [-0,00760;+0,03958]. Prérequis : 100276153 o, UTF-8, tranches OK.
+- Contrôle négatif int2 : W PPL 30,0141 (>28,862467, chute confirmée) ; E PPL 26,7908 (>24,167684, chute confirmée) ; poids aléatoires 65,4139 / 59,9421 ; déterminisme vrai, original intact, fuite 0, 13 refus nommés, JSON strict OK. Int6_g64 passe qualité mais flux 946320 > 931737.6 (÷9,85).
+- Agrégation : `~/gpu-env/bin/python tools/a62_int4_robustesse_en2.py --reutiliser` → reports/a6.2-int4-robustesse-en2.json (strict, verdict_global ROBUSTESSE_NEGATIVE, negatifs W/E PORTE_NON_ATTEINTE_QUALITE). Test léger : `~/gpu-env/bin/python work/a6.2-int4-robustesse-en2/test_leger.py` → TEST_LEGER_OK.
+- Fichiers créés : tools/a62_int4_robustesse_en2.py, reports/rapport-a6.2-int4-robustesse-en2.md, reports/a6.2-int4-robustesse-en2.json, work/a6.2-int4-robustesse-en2/{mesure_wikitext2.json,mesure_wikitext2.log,mesure_corpus_en.json,mesure_corpus_en.log,test_leger.py}. Aucun fichier existant modifié par moi, CLI intact, aucun commit/git add. (5 docs modifiés dans git status proviennent d'un autre agent.) Cache .pyc généré supprimé.
+- Ligne en-cours (≤60 mots) : A6.2 int4 G=32 robustesse EN2 : négatif qualité sur wikitext2_test (PPL 29,0286 > seuil 28,862467, +1,58 %) et repli corpus_en (24,3462 > 24,167684, +1,75 %) ; flux 727920 OK (÷12,8) ; int2 chute confirmée ; verdict ROBUSTESSE_NEGATIVE ; prochaine action calibration/QAT puis 30B.
+- Blocage : aucun.
+
+### 🤖 Assistant
+
+⏵ Attente du résultat N1 sous-chaînes
+
+- **bash** `{"command": "sleep 20; date; cat work/n1-souschaines/run.log 2>/dev/null | tail -20; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/n1-decodage-souschaines.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -5", "desc … [117 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:34:13 EST
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.6, "violations_masque": null, "sorties_champs_hors_entree": 2}
+1964610       00:52  0.2 bash -c mkdir -p work/n1-souschaines reports && CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines > work/n1-souschaines/run.log 2>&1; echo "exit=$?"; tail -20 work/n1-souschaines/run.log
+1964618       00:52  108 /home/stephane/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines
+  ```
+
+### 👤 Utilisateur
+
+Background subagent cccb0923-cac0-4717-9f4c-3e76b60b3c0a finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final A6.2 robustesse int4 EN2
+1. **Fait — chiffre** : NÉGATIF qualité sur les deux corpus anglais testés (0/2). `wikitext2_test.txt` : PPL int4 29,0286 vs réf f32 28,5767 (+1,58 %, > seuil 28,862467), flux 727 920 o/jeton (≤ 931 737,6, ÷12,8) → qualité NON, flux OUI, `PORTE_NON_ATTEINTE_QUALITE`. Repli `corpus_en.txt` : PPL 24,3462 vs réf 23,9284 (+1,75 %, > seuil 24,167684), flux 727 920 → `PORTE_NON_ATTEINTE_QUALITE`. Verdict global `ROBUSTESSE_NEGATIVE`.
+2. **Fichiers** : `reports/rapport-a6.2-int4-robustesse-en2.md`, `reports/a6.2-int4-robustesse-en2.json`, `tools/a62_int4_robustesse_en2.py`, `work/a6.2-int4-robustesse-en2/` (`mesure_wikitext2.json`, `mesure_corpus_en.json`, logs, `test_leger.py`) ; aucun fichier existant modifié, CLI intact.
+3. **Mesure** : prérequis corpus vérifiés (UTF-8, 359 041 o / 100 276 153 o, tranches présentes) ; pré-enregistrement écrit avant exécution ; `~/gpu-env/bin/python tools/a62_flux_int6.py --mesure --json work/a6.2-int4-robustesse-en2/mesure_wikitext2.json --corpus data/wikitext2_test.txt` (15,089 s), puis même CLI sur `data/corpus_en.txt` (14,877 s) ; agrégation `~/gpu-env/bin/python tools/a62_int4_robustesse_en2.py --reutiliser` → JSON strict `ROBUSTESSE_NEGATIVE` ; `test_leger.py` → `TEST_LEGER_OK` ; booléens CLI cohérents avec le seuil relatif corrigé.
+4. **Contrôle négatif** : `int2_g32` PPL 30,0141 > 28,862467 sur wikitext2 (+5,03 %) et 26,7908 > 24,167684 sur corpus_en (+11,96 %) → chute confirmée ; poids aléatoires 65,4139 / 59,9421 ; déterminisme vrai, original intact, 13 refus nommés, fuite 0.
+5. **Ce qui pourrait le rendre faux** : marges de dépassement modestes (+0,58 % / +0,74 % au-delà du seuil 1,01×) ; IC95 du ΔNLL int4 inclut 0 dans les deux cas ([−0,00348 ; +0,03589] et [−0,00760 ; +0,03958]) ; 1 024 jetons de test ; graine de politique déterministe ; flux théorique en octets.
+6. **Limites — non testé** : petit modèle 11,8 M (pas 30B), PTQ naïf sans calibration/QAT, un seul modèle/architecture, 1 024 jetons de test, corpus anglais seulement, un seul corpus historique positif contre deux nouveaux en échec, pas de latence ni mesure matérielle.
+7. **Prochaine action** : qualifier la qualité int4 (calibration/QAT, marge au seuil 1 %, corpus plus variés), puis transposer à l'échelle 30B avant conclusion de robustesse.
+8. **Diff d'état — en-cours (≤ 60 mots)** : A6.2 int4 G=32 robustesse EN2 : négatif qualité sur wikitext2_test (29,0286 > 28,862467) et repli corpus_en (24,3462 > 24,167684) ; flux 727920 OK ; int2 chute confirmée ; verdict ROBUSTESSE_NEGATIVE ; prochaine action calibration/QAT puis 30B.
+9. **Commit** : aucun (ni `git add`).
+10. **Blocage** : aucun.
+
+### 🤖 Assistant
+
+⏵ Allègement de reports/README pour les fiches de la vague 6
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('| [`rapport-livres-traductions-restantes.md`]'):\n        lines[i]='| [`rapport-livres-traductions-restantes.md`](rapport-livres-tr … [590 caractères tronqués]`
+
+  ```
+2784 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du verdict N1 sous-chaînes
+
+- **bash** `{"command": "sleep 25; date; cat work/n1-souschaines/run.log 2>/dev/null | tail -12; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/n1-decodage-souschaines.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -5", "desc … [107 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:34:45 EST
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.6, "violations_masque": null, "sorties_champs_hors_entree": 2}
+{"mode": "souschaines", "n": 61, "exact": 8, "exact_taux": 0.1311, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.3718, "duree_s": 35.7, "violations_masque": 0, "sorties_champs_hors_entree": 0}
+1964610       01:24  0.1 bash -c mkdir -p work/n1-souschaines reports && CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines > work/n1-souschaines/run.log 2>&1; echo "exit=$?"; tail -20 work/n1-souschaines/run.log
+1964618       01:24  105 /home/stephane/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la finalisation N1 sous-chaînes
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/n1-decodage-souschaines.json 2>/dev/null; sed -n '1,14p' reports/rapport-n1-decodage-souschaines.md 2>/dev/null", "description": "Wait and read N1 substring report", "workdir": "/home/stephane … [35 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:35:09 EST
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N1 sous-chaînes
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/n1-decodage-souschaines.json 2>/dev/null; tail -4 work/n1-souschaines/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -4", "description … [107 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:35:27 EST
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.6, "violations_masque": null, "sorties_champs_hors_entree": 2}
+{"mode": "souschaines", "n": 61, "exact": 8, "exact_taux": 0.1311, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.3718, "duree_s": 35.7, "violations_masque": 0, "sorties_champs_hors_entree": 0}
+{"mode": "souschaines_roles", "n": 61, "exact": 8, "exact_taux": 0.1311, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.3718, "duree_s": 35.7, "violations_masque": 0, "sorties_champs_hors_entree": 0}
+1964610       02:07  0.0 bash -c mkdir -p work/n1-souschaines reports && CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines > work/n1-souschaines/run.log 2>&1; echo "exit=$?"; tail -20 work/n1-souschaines/run.log
+1964618       02:06  103 /home/stephane/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_160
+… [136 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la clôture du sous-agent N1 sous-chaînes
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/n1-decodage-souschaines.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -4", "description": "Wait for N1 substring report/test completion" … [63 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:35:46 EST
+1964610       02:26  0.0 bash -c mkdir -p work/n1-souschaines reports && CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines > work/n1-souschaines/run.log 2>&1; echo "exit=$?"; tail -20 work/n1-souschaines/run.log
+1964618       02:25  103 /home/stephane/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la robustesse EN2 à reports/README.md
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nold=\"[`rapport-a6.2-int4-robustesse.md`](rapport-a6.2-int4-robustesse.md) (FR : qualité +1,64 %, échec) ;\"\nnew=\"[`rapport-a6.2-int4-robustesse.md`](rapport-a6.2-int4-robustesse.md) (FR +1,64 %) · … [321 caractères tronqués]`
+
+  ```
+2785 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la fin de l'évaluation N1 sous-chaînes
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md reports/n1-decodage-souschaines.json 2>/dev/null; tail -6 work/n1-souschaines/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -4", "description … [106 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:36:10 EST
+-rw-r--r--. 1 stephane stephane 14334 2026-12-18 12:35 reports/n1-decodage-souschaines.json
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.6, "violations_masque": null, "sorties_champs_hors_entree": 2}
+{"mode": "souschaines", "n": 61, "exact": 8, "exact_taux": 0.1311, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.3718, "duree_s": 35.7, "violations_masque": 0, "sorties_champs_hors_entree": 0}
+{"mode": "souschaines_roles", "n": 61, "exact": 8, "exact_taux": 0.1311, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.3718, "duree_s": 35.7, "violations_masque": 0, "sorties_champs_hors_entree": 0}
+{"mode": "souschaines_brut", "n": 61, "exact": 0, "exact_taux": 0.0, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.1981, "duree_s": 35.1, "violations_masque": 0, "sorties_champs_hors_entree": 0}
+{"modele_sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "controles_tout_ok": true}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N1 sous-chaînes et de ses tests
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -4; ls -lt tools/tests/test_n1_decodage_souschaines.py 2>/dev/null", "description": "Wait for N1 substr … [80 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:36:31 EST
+-rw-------. 1 stephane stephane 4999 18 déc 12:33 tools/tests/test_n1_decodage_souschaines.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la rédaction du rapport N1 sous-chaînes
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage|souschaines' | grep -v grep | head -4", "description": "Wait for N1 substring final report", "workdir": "/home/stephane/Data13TB/stephane/ … [16 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:36:50 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la création du rapport N1 sous-chaînes
+
+- **bash** `{"command": "sleep 12; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-souschaines.md 2>/dev/null; head -3 reports/rapport-n1-decodage-souschaines.md 2>/dev/null", "description": "Check N1 substring report file", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:37:08 EST
+-rw-------. 1 stephane stephane 7379 2026-12-18 12:37 reports/rapport-n1-decodage-souschaines.md
+# N1 neural — décodage contraint par les sous-chaînes exactes de l'entrée : négatif nommé
+**Ligne N** · **Chiffre** : le greedy standard retrouve **9/61 exact** (14,75 %), parse 61/61, **F1 0,4308** ; la contrainte par sous-chaînes exactes de l'entrée normalisée tombe à **8/61 exact** (13,11 %), parse 61/61, **F1 0,3718** (rôle libre) ; rôle connu = identique (61/61 sorties), variante brute sensible à la casse = **0/61 exact**, F1 0,1981.
+**Mesure** : comparaison greedy sans réentraînement sur le même checkpoint `work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt` (sha256 `6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252`) et les 61 phrases de `work/n1-neural/test_reel_64.jsonl`, `max_octets=320`, GPU 1 ; le baseline standard reproduit exactement 9/61 et F1 0,4308.
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du verdict N1 sous-chaînes (négatif) dans les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"(61 réelles, 0/61 sortie chang … [2281 caractères tronqués]`
+
+  ```
+en-cours · 1868 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2788 reports/README.md
+  ```
+
+### 👤 Utilisateur
+
+Agent f761b095-8305-4f46-92a6-3a3a8dd27b2f sent a message: 
+N1 sous-chaînes — verdict NÉGATIF NOMMÉ. Même checkpoint q28_nat_grand_continue_mix_16000.pt (sha256 6db2a2a5…3252), 61 phrases test_reel_64.jsonl, GPU 1, sans réentraînement/beam. Baseline standard reproduite exactement : 9/61 exact (14,75 %), parse 61/61, F1 0,4308, 39,6 s. Contrainte trie des sous-chaînes exactes de l'entrée normalisée (NFC + str.lower(), ponctuation/espaces conservés, frontières de caractères Unicode), rôle libre : 8/61 exact (13,11 %), parse 61/61, F1 0,3718, 35,7 s ; rôle connu (25) : identique 8/61, F1 0,3718, 61/61 sorties identiques ; variante texte brut sensible à la casse : 0/61, F1 0,1981. Contrôle négatif : champs absents/non contigus/concaténés refusés par le masque, 0 violation sur 61 sorties contraintes (standard : 2 sorties / 4 champs hors entrée), multi-octets/frontières UTF-8 gérés, 8 malformées refusées, JSON strict OK, contrôles tout_ok. Tests : `python3 tools/tests/test_n1_decodage_souschaines.py` exit 0. Fichiers créés seulement : tools/n1_decodage_souschaines.py, tools/tests/test_n1_decodage_souschaines.py, reports/rapport-n1-decodage-souschaines.md, reports/n1-decodage-souschaines.json, work/n1-souschaines/ (4 predictions + run.log). Aucun fichier existant modifié, aucun commit, pas de git add. Limites : 1 checkpoint, 61 phrases, greedy, une seule convention de normalisation ; 344/344 champs d'or sont sous-chaînes en normalisé (268/344 en brut). Prochaine action : ne pas retenir ce masque par défaut ; explorer beam contraint/reclassement/perte structurée.
+
+### 🤖 Assistant
+
+⏵ Mise à jour des compteurs et validation avant commit de la vague 6
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -5; echo '---'; set +e\npython3 tools/tests/test_n1_decodage_souschaines.py 2>&1 | tail -3; echo \"n1sous:$?\"\n~/gpu-env/bin/python work/a6.2-int4-robustesse-en2/test_leger.py 2>&1 | tail -2 … [145 caractères tronqués]`
+
+  ```
+1159 fiches → reports/INDEX.md
+  revue de documentation · 1162 fiche(s) · 1640 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1160 fichiers, le disque en a 1162
+     · compteurs : en-cours.md dit 1638 JSON, le disque en a 1640
+---
+décodage sous-chaînes : trie, masque, refus hors entrée, multi-octets, rôles, JSON strict OK
+n1sous:0
+TEST_LEGER_OK
+en2:0
+  ```
+
+### 👤 Utilisateur
+
+Background subagent f761b095-8305-4f46-92a6-3a3a8dd27b2f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — négatif nommé : contrainte `forme`/`cible` en sous-chaînes exactes de l'entrée normalisée = 8/61 exact, F1 0,3718, parse 61/61, vs baseline standard 9/61 exact, F1 0,4308, parse 61/61 ; rôle libre = rôle connu (61/61 sorties identiques) ; brut 0/61, F1 0,1981.
+2. fichiers — `tools/n1_decodage_souschaines.py` ; `tools/tests/test_n1_decodage_souschaines.py` ; `reports/rapport-n1-decodage-souschaines.md` ; `reports/n1-decodage-souschaines.json` ; `work/n1-souschaines/`.
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_souschaines.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --json reports/n1-decodage-souschaines.json --sorties-dir work/n1-souschaines` → standard 9/61 F1 0,4308 (39,6 s) ; souschaines 8/61 F1 0,3718 (35,7 s) ; souschaines_roles 8/61 F1 0,3718 ; brut 0/61 F1 0,1981 ; tests `python3 tools/tests/test_n1_decodage_souschaines.py` exit 0.
+4. contrôle négatif — `le chien`, `mange`, `le chat dort`, `chatdort`, casse hors convention, `caf\xc3>` refusés par le masque ; 8 chaînes malformées refusées ; 0 violation du masque sur 61 sorties contraintes ; JSON strict OK, contrôles tout_ok.
+5. ce qui pourrait le rendre faux — une seule convention NFC + minuscules (344/344 champs d'or sous-chaînes en normalisé, 268/344 en brut) ; le trie accepte les sous-chaînes intra-mot ; `lire_compact` normalise après coup ; un seul checkpoint, 61 phrases, greedy déterministe.
+6. limites — non testé : beam/reranking/réentraînement, autre checkpoint ou corpus, suppression de ponctuation, 22 rôles normalisés, jugement sémantique.
+7. prochaine action — écarter ce masque par défaut ; essayer beam contraint, reclassement par score ou perte structurée.
+8. diff d'état — en-cours : N1 neural — sous-chaînes exactes : négatif nommé (8/61 vs 9/61 standard, F1 0,3718 vs 0,4308 ; rôle libre = rôle connu ; brut 0/61) ; masque non retenu par défaut ; suite beam contraint/reclassement/perte structurée.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Commit de la vague 6 et mise à jour finale de l'état
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-18, [^*]+\\*\\*', '**Mis à jour : 2026-12-18, 12 h 40 HNE (**A6.2** int4 G=32 atteint sur le seul corpus de référence ; robustesse négative FR/wikitex … [1916 caractères tronqués]`
+
+  ```
+en-cours · 1914 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1162 fiche(s) · 1640 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2459 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6754 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 64 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+
+  ❌ 1 violation(s) :
+     · T0 : 4039 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  journal · 76 jour(s) · 464 session(s) · 4807 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Réduction de l'état courant pour repasser sous le budget T0
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\nt=pathlib.Path('docs/pilotage/en-cours.md').read_text()\nfor i,l in enumerate(t.splitlines(),1):\n print(f'{i:3d} {len(l.split()):3d} {l[:160]}')\nPY", "description": "Inspect en-cours lines and word counts", "workdir": "/home/stephane/Data13TB/stephane … [17 caractères tronqués]`
+
+  ```
+1   4 # En ce moment
+  2   0 
+  3 192 **Mis à jour : 2026-12-18, 12 h 40 HNE (**A6.2** int4 G=32 atteint sur le seul corpus de référence ; robustesse négative FR/wikitext2/corpus_en ; **N4.13–15** 7
+  4   0 
+  5  19 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+  6  18 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+  7  16 > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire.
+  8   0 
+  9   4 ## Sessions en cours
+ 10   0 
+ 11   9 ### Session `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Pilotage documentaire et relance *(active)*
+ 12   0 
+ 13   6 - **Id** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — [`plan.md`](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md).
+ 14  20 - **Rôle** : pilotage documentaire, simplification / découpage de la roadmap, puis file « jamais en attente » en sous-agents.
+ 15  23 - **Plan** : mettre à jour et découper les documents de pilotage, vérifier la cohérence, puis enchaîner des sous-agents légers jusqu'à 17 h.
+ 16  16 - **Ambition** : un état court, fiable
+… [7777 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la ligne d'en-tête de l'état (source de dépassement T0)
+
+- **bash** `{"command": "sed -n '3p' docs/pilotage/en-cours.md", "description": "Print en-cours header line", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+**Mis à jour : 2026-12-18, 12 h 40 HNE (**A6.2** int4 G=32 atteint sur le seul corpus de référence ; robustesse négative FR/wikitext2/corpus_en ; **N4.13–15** 78/80 et 5 seeds 75,00 ± 2,55 ; **v14** pièces 1–4 ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **N1** rôles et sous-chaînes négatifs ; **1 162 f. / 1 640 JSON**)**A6.2** int4 G=32 porte ÷10 EN, FR échoue ; **N4.13–15** 78/80 et 5 seeds 75,00 ± 2,55 ; **v14** pièces 1–4, sous lexique ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **1 160 f. / 1 638 JSON**)**A6.2** porte ÷10 atteinte EN par int4 G=32, FR échoue ; **N4.13** 78/80 et **N4.14** seed 2 73/80 ; **v14** pièces 1–4 mesurées, sous lexique ; **OCR brut** campagne 75/76 ; **1 157 f. / 1 635 JSON**)**I13 Interlingua vagues 1–10** 713 tests / porte 128 ; **A6.2** routage appris ÷2 vs top-2 ; **N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N2** porte 2,6835, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; **backlog** 50 fiches / 68 arêtes / frontière 3 ; **roadmap découpée** en pages A/B/N/R)**
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage de l'en-tête concaténé de l'état et retour sous budget T0
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('**Mis à jour : '):\n        lines[i]='**Mis à jour : 2026-12-18, 12 h 40 HNE (**A6.2** int4 G=32 atteint sur le seul corpus … [498 caractères tronqués]`
+
+  ```
+en-cours · 1771 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1162 fiche(s) · 1640 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la vague 6 (N1 sous-chaînes négatif, A6.2 robustesse EN2 négative)
+
+- **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 6 — N1 sous-chaînes négatif (8/61), A6.2 int4 robustesse EN2 négative (0/2), état 1 771 mots, 1 162 fiches / 1 640 JSON\" | tail -6; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit  … [77 caractères tronqués]`

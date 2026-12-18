@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 3.0 h |
+| Durée | 3.3 h |
 | Tours | 2 |
-| Messages | 416 |
-| Appels d'outils | 493 |
+| Messages | 458 |
+| Appels d'outils | 532 |
 | Fichiers touchés | 9 |
-| Commandes | 400 |
-| Sous-agents | 21 |
-| Commits | 4 |
+| Commandes | 436 |
+| Sous-agents | 23 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -77,7 +77,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*441 appels d'outils.* Actions notables :
+*480 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +93,11 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 371 autres
+- … et 402 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit de la vague 5
+⏵ Attente de la fin du commit de la vague 6
 
 ## 3. Travail accompli
 
@@ -138,6 +138,8 @@
 - tour 2 — N4.15 multi-seed 3-5 seeds
 - tour 2 — N6.7c diagnostic OCR_VIDE
 - tour 2 — N6.7 pont sur OCR brut campagne
+- tour 2 — N1 décodage sous-chaînes entrée
+- tour 2 — A6.2 int4 second corpus anglais
 
 ### Commandes exécutées (échantillon)
 
@@ -181,7 +183,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 360 autres
+- … et 396 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -309,7 +311,7 @@
 
 ## 5. Erreurs rencontrées
 
-12 sorties en erreur ou divergentes. Les premières :
+15 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -323,6 +325,9 @@
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : ven 18 déc 2026 12:11:16 EST --- [exit code: 2]
 - **T2** : ven 18 déc 2026 12:17:19 EST work/n4-multiseed: total 8 -rw-r--r--. 1 stephane stephane  334 18 déc 12:17 run-tout.log drwxr-xr-x. 1 stephane stephane   18 18 déc 12:16 seed3 -rw-r--r--. 1 stephane st
+- **T2** : en-cours · 1873 mots · 7 sections · 2 session(s) · 10 puces · 5 questions   ❌ 1 anomalie(s) :      · puce > 80 mots : **A6.2 — flux, routage et quantification (17–18/12).** Flux  [exit code: 1]
+- **T2** : ven 18 déc 2026 12:33:48 EST [exit code: 2]
+- **T2** : ven 18 déc 2026 12:35:09 EST [exit code: 2]
 
 ## 6. Commits
 
@@ -330,4 +335,5 @@
 - ps -eo pid,etime,cmd | grep -E 'git commit|pre-commit|revue|porte|python' | grep -v grep | head -20; echo '---'; git status -sb | head -10
 - Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fi
 - Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160
+- Vague 6 — N1 sous-chaînes négatif (8/61), A6.2 int4 robustesse EN2 négative (0/2), état 1 771 mots, 1 162 fiches / 1 640 JSON" | tail -6; echo "RC:${PIPESTATUS[
 

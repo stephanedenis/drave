@@ -13,7 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
-| **2026-12-18** | [2026-12-18/README.md](2026-12-18/README.md) | [docs](2026-12-18/docs.md) · [modele](2026-12-18/modele.md) · [portes](2026-12-18/portes.md) |
+| **2026-12-18** | [2026-12-18/README.md](2026-12-18/README.md) | [distribue](2026-12-18/distribue.md) · [docs](2026-12-18/docs.md) · [modele](2026-12-18/modele.md) · [portes](2026-12-18/portes.md) |
 | **2026-12-17** | [2026-12-17/README.md](2026-12-17/README.md) | [attention](2026-12-17/attention.md) · [distribue](2026-12-17/distribue.md) · [docs](2026-12-17/docs.md) · [memoire](2026-12-17/memoire.md) · [mesures](2026-12-17/mesures.md) · [modele](2026-12-17/modele.md) · [moteur](2026-12-17/moteur.md) · [portes](2026-12-17/portes.md) |
 | **2026-12-16** | [2026-12-16/README.md](2026-12-16/README.md) | [distribue](2026-12-16/distribue.md) · [docs](2026-12-16/docs.md) · [memoire](2026-12-16/memoire.md) · [mesures](2026-12-16/mesures.md) · [modele](2026-12-16/modele.md) · [moteur](2026-12-16/moteur.md) · [portes](2026-12-16/portes.md) |
 | **2026-12-15** | [2026-12-15/README.md](2026-12-15/README.md) | [distribue](2026-12-15/distribue.md) · [docs](2026-12-15/docs.md) · [memoire](2026-12-15/memoire.md) · [mesures](2026-12-15/mesures.md) · [modele](2026-12-15/modele.md) · [portes](2026-12-15/portes.md) |
@@ -208,7 +208,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
-| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 3.0 h | 2 | 493 | 9 | 4 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
+| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 3.3 h | 2 | 532 | 9 | 5 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
 | `412fbc00` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | 1 | 11 | 0 | 0 | [rapport](sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
 | `4236535e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | 1 | 25 | 0 | 0 | [rapport](sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) |
@@ -424,6 +424,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `caaf3018` | Reprise du hub et passe de portes | 2026-11-02 16:16 | 26.5 h | 34 | 624 | 6 | 36 | [rapport](sessions/caaf3018-e3e2-4416-8446-11f0335910aa/rapport.md) |
 | `cbf7ca71` | Tu travailles dans /home/stephane/Data13 | 2026-11-18 10:17 | 1.0 h | 1 | 124 | 5 | 0 | [rapport](sessions/cbf7ca71-5b38-428e-9f19-298be1720918/rapport.md) |
 | `cc104d78` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:07 | 0.1 h | 1 | 17 | 1 | 0 | [rapport](sessions/cc104d78-594c-4c62-adb1-369b18435551/rapport.md) |
+| `cccb0923` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:27 | 0.1 h | 1 | 40 | 3 | 0 | [rapport](sessions/cccb0923-cac0-4717-9f4c-3e76b60b3c0a/rapport.md) |
 | `cdc16e57` | Tu travailles dans /home/stephane/Data13 | 2026-11-06 21:13 | 1.5 h | 1 | 111 | 2 | 0 | [rapport](sessions/cdc16e57-4a69-4890-8b3c-270539c64ff2/rapport.md) |
 | `cf0456ab` | Mécanisme de mise à jour pair douteux | 2026-10-29 15:51 | 21.6 h | 8 | 343 | 27 | 11 | [rapport](sessions/cf0456ab-e3f0-4f81-a4f5-bec4b3455f9f/rapport.md) |
 | `cf85b524` | Licence Altera avec Host ID | 2026-12-07 14:51 | 18.4 h | 7 | 113 | 0 | 0 | [rapport](sessions/cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb/rapport.md) |
@@ -476,6 +477,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `f2f82297` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 106 | 2 | 0 | [rapport](sessions/f2f82297-793b-4538-952f-cb8da809229c/rapport.md) |
 | `f3ca67c4` | MISSION STRICTEMENT EN LECTURE SEULE. | 2026-10-08 09:19 | 0.0 h | 1 | 46 | 0 | 0 | [rapport](sessions/f3ca67c4-b171-4eee-9e14-29f9dd1c8c23/rapport.md) |
 | `f55ccb7b` | Tu travailles dans le dépôt | 2026-11-05 13:11 | 1.0 h | 1 | 111 | 2 | 0 | [rapport](sessions/f55ccb7b-481e-4ab6-b5b4-331dc6ff2238/rapport.md) |
+| `f761b095` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:27 | 0.2 h | 1 | 45 | 3 | 0 | [rapport](sessions/f761b095-8305-4f46-92a6-3a3a8dd27b2f/rapport.md) |
 | `f766fbc5` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | 1 | 72 | 10 | 0 | [rapport](sessions/f766fbc5-dd13-464f-b3ef-9f06723d8344/rapport.md) |
 | `f782eaac` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 24.2 h | 15 | 923 | 25 | 98 | [rapport](sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) |
 | `f8c8c452` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:08 | 0.1 h | 1 | 5 | 0 | 0 | [rapport](sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/rapport.md) |

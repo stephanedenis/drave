@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**6 commits** · **27 session(s)** · **4 thème(s)**
+**7 commits** · **29 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,6 +13,7 @@
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
+| mesures | 1 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -28,7 +29,7 @@
 | `29c6617f-51ff-48d6-88d5-bd48e15cad17` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:12 | 0.2 h | [rapport](../sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/rapport.md) · [digest](../sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/digest.md) |
 | `2f085528-fc64-48ed-9622-da9ee605dfad` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:52 | 0.1 h | [rapport](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/rapport.md) · [digest](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/digest.md) |
 | `3c7676a7-7e44-4f6e-a8e1-d1b667700b6d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:28 | 0.2 h | [rapport](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/rapport.md) · [digest](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 3.0 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 3.3 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `412fbc00-0c63-45a4-80a8-224bc199174a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | [rapport](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) · [digest](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/digest.md) |
 | `425aee4a-285a-40d5-b8f4-5cf6bdc334a7` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:24 | 0.2 h | [rapport](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/rapport.md) · [digest](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/digest.md) |
 | `4d47d0b0-17d9-41f5-a045-508e97833420` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:40 | 0.2 h | [rapport](../sessions/4d47d0b0-17d9-41f5-a045-508e97833420/rapport.md) · [digest](../sessions/4d47d0b0-17d9-41f5-a045-508e97833420/digest.md) |
@@ -44,9 +45,11 @@
 | `a619f656-2491-44a5-ac0a-d1fb07c00e6a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:39 | 0.2 h | [rapport](../sessions/a619f656-2491-44a5-ac0a-d1fb07c00e6a/rapport.md) · [digest](../sessions/a619f656-2491-44a5-ac0a-d1fb07c00e6a/digest.md) |
 | `aed44b73-d356-401f-9360-1e682d58433f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:45 | 0.3 h | [rapport](../sessions/aed44b73-d356-401f-9360-1e682d58433f/rapport.md) · [digest](../sessions/aed44b73-d356-401f-9360-1e682d58433f/digest.md) |
 | `c0ba5e11-7a78-494e-8a6d-53c85a3414f0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:25 | 0.2 h | [rapport](../sessions/c0ba5e11-7a78-494e-8a6d-53c85a3414f0/rapport.md) · [digest](../sessions/c0ba5e11-7a78-494e-8a6d-53c85a3414f0/digest.md) |
+| `cccb0923-cac0-4717-9f4c-3e76b60b3c0a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:27 | 0.1 h | [rapport](../sessions/cccb0923-cac0-4717-9f4c-3e76b60b3c0a/rapport.md) · [digest](../sessions/cccb0923-cac0-4717-9f4c-3e76b60b3c0a/digest.md) |
 | `e17851a3-aa3e-4b2d-ba57-a61aa8c506ac` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:20 | 0.1 h | [rapport](../sessions/e17851a3-aa3e-4b2d-ba57-a61aa8c506ac/rapport.md) · [digest](../sessions/e17851a3-aa3e-4b2d-ba57-a61aa8c506ac/digest.md) |
 | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 49.5 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:11 | 0.1 h | [rapport](../sessions/f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69/rapport.md) · [digest](../sessions/f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69/digest.md) |
+| `f761b095-8305-4f46-92a6-3a3a8dd27b2f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:27 | 0.2 h | [rapport](../sessions/f761b095-8305-4f46-92a6-3a3a8dd27b2f/rapport.md) · [digest](../sessions/f761b095-8305-4f46-92a6-3a3a8dd27b2f/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -58,6 +61,7 @@
 | 09:17 | `ce89e8c64` | 18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre |
 | 11:06 | `db5a68d4f` | Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour |
 | 12:07 | `418eeb944` | Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fiches / 1 635 JSON |
+| 12:23 | `a358b1d37` | Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160 fiches / 1 638 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

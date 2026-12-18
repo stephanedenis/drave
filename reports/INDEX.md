@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1157 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1159 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -41,6 +41,7 @@
 | [rapport-a6.2-flux-int6.md](rapport-a6.2-flux-int6.md) | A6.2 — flux d'experts quantifié par groupes (int6/int4) : porte ÷10 vs top-2 **ATTEINTE** par int4 G=32 |
 | [rapport-a6.2-flux-quant.md](rapport-a6.2-flux-quant.md) | A6.2 — flux d'experts quantifié (f16/int8/int2) : ÷8 vs top-2 (non ÷10), ÷32 vs dense (÷10 atteint) |
 | [rapport-a6.2-hc.md](rapport-a6.2-hc.md) | A6.2 — le flux HC de DeepSeek-V4.1 : **1 638 400 valeurs par jeton**, 800 Mio par passe de 128 (dérivé, sans trace moteur) |
+| [rapport-a6.2-int4-robustesse-en2.md](rapport-a6.2-int4-robustesse-en2.md) | A6.2 — robustesse int4 groupé G=32 : NÉGATIF qualité sur `wikitext2_test.txt` et `corpus_en.txt` |
 | [rapport-a6.2-int4-robustesse.md](rapport-a6.2-int4-robustesse.md) | A6.2 — robustesse de int4 groupé G=32 : porte tenue sur A (graine 7), négatif nommé sur B (corpus FR) |
 | [rapport-a6.2-residence.md](rapport-a6.2-residence.md) | A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures |
 | [rapport-a6.2-routage-appris.md](rapport-a6.2-routage-appris.md) | A6.2 — routage appris avec le coût de flux : ÷2 d'experts routés au mieux sur le petit MoE local, pas de run 30B |
@@ -497,6 +498,7 @@
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
 | [rapport-n1-decodage-roles.md](rapport-n1-decodage-roles.md) | N1 neural — restreindre le décodage aux rôles connus ne gagne pas |
+| [rapport-n1-decodage-souschaines.md](rapport-n1-decodage-souschaines.md) | N1 neural — décodage contraint par les sous-chaînes exactes de l'entrée : négatif nommé |
 | [rapport-n1-neural-adapter.md](rapport-n1-neural-adapter.md) | N1 neural — adaptateur `N1Neural` avec repli classique, défaut inchangé |
 | [rapport-n1-neural-decode.md](rapport-n1-neural-decode.md) | N1 neural — décodage structuré RSN1 : la grammaire sécurise, ne gagne pas |
 | [rapport-n1-neural-naturel-10x.md](rapport-n1-neural-naturel-10x.md) | N1 neural sur texte naturel 10× — corpus multi-sources, mélange synthétique et 13/61 réelles |

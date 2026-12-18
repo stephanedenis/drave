@@ -1,0 +1,270 @@
+{
+  "schema": "drave.a6.2-int4-robustesse-en2",
+  "version": 1,
+  "date": "2026-12-18",
+  "ligne": "A6.2",
+  "titre": "A6.2 — robustesse int4 groupé G=32 sur second corpus anglais (wikitext2_test.txt, repli corpus_en.txt si échec)",
+  "dispositif": {
+    "modele": "work/n2h/base-propre.drvm (11,8 M, 6 blocs, 8 experts, top-2)",
+    "tranches_octets": {
+      "train": [
+        0,
+        2048
+      ],
+      "dev": [
+        10000,
+        10512
+      ],
+      "test": [
+        20000,
+        21024
+      ]
+    },
+    "seq": 128,
+    "device": "cpu",
+    "graine_politique_defaut": 20261218,
+    "quantification": "PTQ int4 groupé G=32 (int2 groupé G=32 en négatif)"
+  },
+  "pre_enregistrement": {
+    "fichier": "reports/rapport-a6.2-int4-robustesse-en2.md",
+    "critere_qualite": "PPL_int4 <= 1,01 * PPL(f32 appris top-1 du même run)",
+    "critere_flux": "octets_experts_par_jeton <= 931737.6 (= top-2 f32 / 10)",
+    "critere_porte": "qualité ET flux",
+    "critere_controle_negatif_int2": "PPL_int2 > 1,01 * PPL(f32 appris top-1 du même run)",
+    "second_choix": "data/corpus_en.txt seulement si wikitext2_test.txt échoue ou est trop court"
+  },
+  "commandes_pre_enregistrees": [
+    {
+      "id": "W",
+      "commande": [
+        "/home/stephane/gpu-env/bin/python",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/a62_flux_int6.py",
+        "--mesure",
+        "--json",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/a6.2-int4-robustesse-en2/mesure_wikitext2.json",
+        "--corpus",
+        "data/wikitext2_test.txt"
+      ]
+    },
+    {
+      "id": "E",
+      "commande": [
+        "/home/stephane/gpu-env/bin/python",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/a62_flux_int6.py",
+        "--mesure",
+        "--json",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/a6.2-int4-robustesse-en2/mesure_corpus_en.json",
+        "--corpus",
+        "data/corpus_en.txt"
+      ]
+    }
+  ],
+  "second_choix_execute": true,
+  "second_choix_raison": "echec_porte_qualite_ou_flux_sur_principal",
+  "resultats": [
+    {
+      "id": "W",
+      "role": "principal",
+      "description": "second corpus anglais wikitext2_test.txt",
+      "statut": "MESURE",
+      "corpus": "data/wikitext2_test.txt",
+      "commande": [
+        "/home/stephane/gpu-env/bin/python",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/a62_flux_int6.py",
+        "--mesure",
+        "--json",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/a6.2-int4-robustesse-en2/mesure_wikitext2.json",
+        "--corpus",
+        "data/wikitext2_test.txt"
+      ],
+      "json_reutilise": true,
+      "json_mesure": "work/a6.2-int4-robustesse-en2/mesure_wikitext2.json",
+      "duree_mesure_s": 15.089,
+      "reference_f32": {
+        "perplexite_test": 28.5767,
+        "seuil_qualite_1_01_ref": 28.862467,
+        "formule": "PPL_test <= 1,01 * PPL(f32 appris top-1 du même run)",
+        "corpus_sha256_test": "b6a3403f013dc90aff5337ed1e12228e3b370d0ab38720162c23ff2fab0224e4"
+      },
+      "int4_g32": {
+        "perplexite_test": 29.0286,
+        "ecart_ppl_vs_ref_pct": 1.5814,
+        "ecart_relatif_ppl_vs_ref": 0.015814,
+        "delta_nll_vs_ref": {
+          "delta_moyen": 0.01569,
+          "ic95_bas": -0.00348,
+          "ic95_haut": 0.03589
+        },
+        "flux_octets_par_jeton": 727920,
+        "reference_top2_f32_par_jeton": 9317376,
+        "ratio_flux_div_top2": 12.8,
+        "ratio_flux_div_dense": 51.2,
+        "seuil_flux_allegement": 931737.6,
+        "qualite_ok": false,
+        "flux_ok": true,
+        "porte_atteinte": false
+      },
+      "controle_int2": {
+        "perplexite_test": 30.0141,
+        "ecart_ppl_vs_ref_pct": 5.03,
+        "chute_confirmee": true,
+        "critere": "PPL_int2 > 28.862467"
+      },
+      "poids_aleatoires": {
+        "perplexite_test": 65.4139,
+        "ecart_ppl_vs_ref_pct": 128.9064,
+        "chute_confirmee": true,
+        "critere": "PPL_poids_aleatoires > 28.862467"
+      },
+      "cli": {
+        "seuil_qualite_mesure": 28.862467,
+        "seuil_relatif_coherent": true,
+        "booleen_qualite": false,
+        "booleen_porte": false,
+        "booleen_int2_chute": true,
+        "coherent_qualite": true,
+        "coherent_porte": true,
+        "coherent_int2": true,
+        "note_reference_f32_constante": "f32_reference_reproduite=false attendu : le CLI compare la PPL f32 aux constantes du corpus de référence historique, pas au seuil relatif",
+        "f32_reference_reproduite_constante": false
+      },
+      "controles_cli": {
+        "determinisme": true,
+        "modele_original_intact": true,
+        "refus_tous_nommes": true,
+        "json_strict_serialisation": true,
+        "split_fuite_octets": 0
+      },
+      "verdict_nomme": "PORTE_NON_ATTEINTE_QUALITE",
+      "negatifs_nommes": [
+        "PORTE_NON_ATTEINTE_QUALITE"
+      ]
+    },
+    {
+      "id": "E",
+      "role": "second_choix",
+      "description": "repli corpus_en.txt (si le principal échoue ou est trop court)",
+      "statut": "MESURE",
+      "corpus": "data/corpus_en.txt",
+      "commande": [
+        "/home/stephane/gpu-env/bin/python",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/a62_flux_int6.py",
+        "--mesure",
+        "--json",
+        "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/a6.2-int4-robustesse-en2/mesure_corpus_en.json",
+        "--corpus",
+        "data/corpus_en.txt"
+      ],
+      "json_reutilise": true,
+      "json_mesure": "work/a6.2-int4-robustesse-en2/mesure_corpus_en.json",
+      "duree_mesure_s": 14.877,
+      "reference_f32": {
+        "perplexite_test": 23.9284,
+        "seuil_qualite_1_01_ref": 24.167684,
+        "formule": "PPL_test <= 1,01 * PPL(f32 appris top-1 du même run)",
+        "corpus_sha256_test": "1b58ffbd67e050d7a3a50935bd895e9eeb2807c66366b58827fcc9280e61bce6"
+      },
+      "int4_g32": {
+        "perplexite_test": 24.3462,
+        "ecart_ppl_vs_ref_pct": 1.746,
+        "ecart_relatif_ppl_vs_ref": 0.01746,
+        "delta_nll_vs_ref": {
+          "delta_moyen": 0.01731,
+          "ic95_bas": -0.0076,
+          "ic95_haut": 0.03958
+        },
+        "flux_octets_par_jeton": 727920,
+        "reference_top2_f32_par_jeton": 9317376,
+        "ratio_flux_div_top2": 12.8,
+        "ratio_flux_div_dense": 51.2,
+        "seuil_flux_allegement": 931737.6,
+        "qualite_ok": false,
+        "flux_ok": true,
+        "porte_atteinte": false
+      },
+      "controle_int2": {
+        "perplexite_test": 26.7908,
+        "ecart_ppl_vs_ref_pct": 11.9624,
+        "chute_confirmee": true,
+        "critere": "PPL_int2 > 24.167684"
+      },
+      "poids_aleatoires": {
+        "perplexite_test": 59.9421,
+        "ecart_ppl_vs_ref_pct": 150.5061,
+        "chute_confirmee": true,
+        "critere": "PPL_poids_aleatoires > 24.167684"
+      },
+      "cli": {
+        "seuil_qualite_mesure": 24.167684,
+        "seuil_relatif_coherent": true,
+        "booleen_qualite": false,
+        "booleen_porte": false,
+        "booleen_int2_chute": true,
+        "coherent_qualite": true,
+        "coherent_porte": true,
+        "coherent_int2": true,
+        "note_reference_f32_constante": "f32_reference_reproduite=false attendu : le CLI compare la PPL f32 aux constantes du corpus de référence historique, pas au seuil relatif",
+        "f32_reference_reproduite_constante": false
+      },
+      "controles_cli": {
+        "determinisme": true,
+        "modele_original_intact": true,
+        "refus_tous_nommes": true,
+        "json_strict_serialisation": true,
+        "split_fuite_octets": 0
+      },
+      "verdict_nomme": "PORTE_NON_ATTEINTE_QUALITE",
+      "negatifs_nommes": [
+        "PORTE_NON_ATTEINTE_QUALITE"
+      ]
+    }
+  ],
+  "synthese": [
+    {
+      "id": "W",
+      "corpus": "data/wikitext2_test.txt",
+      "ref_f32_ppl": 28.5767,
+      "seuil_1_01_ref": 28.862467,
+      "int4_ppl": 29.0286,
+      "int4_ecart_pct": 1.5814,
+      "flux_octets_par_jeton": 727920,
+      "ratio_flux_div_top2": 12.8,
+      "qualite_ok": false,
+      "flux_ok": true,
+      "porte_atteinte": false,
+      "int2_ppl": 30.0141,
+      "int2_chute_confirmee": true,
+      "verdict_nomme": "PORTE_NON_ATTEINTE_QUALITE"
+    },
+    {
+      "id": "E",
+      "corpus": "data/corpus_en.txt",
+      "ref_f32_ppl": 23.9284,
+      "seuil_1_01_ref": 24.167684,
+      "int4_ppl": 24.3462,
+      "int4_ecart_pct": 1.746,
+      "flux_octets_par_jeton": 727920,
+      "ratio_flux_div_top2": 12.8,
+      "qualite_ok": false,
+      "flux_ok": true,
+      "porte_atteinte": false,
+      "int2_ppl": 26.7908,
+      "int2_chute_confirmee": true,
+      "verdict_nomme": "PORTE_NON_ATTEINTE_QUALITE"
+    }
+  ],
+  "verdict_global": "ROBUSTESSE_NEGATIVE",
+  "negatifs_globaux": [
+    "W:PORTE_NON_ATTEINTE_QUALITE",
+    "E:PORTE_NON_ATTEINTE_QUALITE"
+  ],
+  "limites": [
+    "petit modèle 11,8 M (pas 30B)",
+    "PTQ naïf sans calibration ni QAT",
+    "1 024 jetons de test par configuration",
+    "un seul modèle et une seule architecture",
+    "graine par défaut déterministe : variabilité de graine non testée ici",
+    "flux = compte d'octets, pas mesure matérielle ni latence"
+  ],
+  "prochaine_action": "qualifier la qualité int4 (calibration/QAT, marge de seuil) et transposer à l'échelle 30B avant de conclure"
+}
