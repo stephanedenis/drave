@@ -1,10 +1,10 @@
 # Références de non-régression
 
 > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
-> passe complète : **17/12 — 112 portes, 109 vertes, 3 rouges** (`indice` et `melange` tolérées ;
-> `sessions` rouge de circonstance corrigée et rejouée verte). Le disque porte **113 portes**
-> depuis l'ajout de `porte-interlingua` (128 tests, verte isolément le 18/12) ; la passe complète
-> du 18/12 est la prochaine étape. **Charger** dès qu'une porte est rouge ; l'état courant est dans
+> passe complète : **18/12 (13 h 59 → 16 h 00) — 113 portes, 110 vertes, 3 rouges** : `indice`
+> (863 s) et `melange` (109 s) tolérées ; `lecteur`, rouge de circonstance (gold du banc pilote
+> déplacé par le découpage de la roadmap), **corrigée** et **rejouée verte**. Le disque porte
+> **113 portes**. **Charger** dès qu'une porte est rouge ; l'état courant est dans
 > [`en-cours.md`](en-cours.md).
 
 ## 1. Ce qui se vérifie en une commande
@@ -63,8 +63,12 @@ de ce tableau est une régression : on la corrige avant de continuer.
   **174 verts**. Journal `work/portes/jour-1217/registre.txt`.
 - **16/12 (nuit)** : **99 portes, 96 vertes, 3 rouges** — `indice`, `melange` tolérées ;
   `porte-tableaux` rouge de circonstance corrigée ; `cargo test` 167 verts.
-- **Passe complète du 18/12** : `porte-interlingua` (113ᵉ porte) **verte isolément** (128 tests,
-  44,12 s) ; la passe complète de la ligne 113 est à jouer avant de clore le cycle, et son registre
-  sera écrit dans `work/portes/<nom>/registre.txt`.
+- **Passe complète du 18/12 (13 h 59 → 16 h 00)** : **113 portes, 110 vertes, 3 rouges** —
+  `indice` (863 s) et `melange` (109 s) tolérées ; `lecteur` rouge de circonstance (gold du banc
+  pilote déplacé par le découpage de la roadmap) **corrigée** (banc `bench-pilote.json` pointé sur
+  `roadmap-n-natif.md` et `roadmap-r-lecteur.md`) et **rejouée verte** ; `porte-interlingua` verte
+  dans la passe (128 tests, 43,98 s) ; `porte-vision` verte (579 s) ; `porte-codec-listes` corrigée
+  avant la passe (torch utilisateur bloqué dans le test d'import) et verte. Journal
+  `work/portes/18-12-autonomie/registre.txt`.
 - **Antérieur au 17/12** : [`reports/historique-passes-portes.md`](../../reports/historique-passes-portes.md)
   (passes du 24/11 au 13/12) et [`journal/`](../../journal/README.md).

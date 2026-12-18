@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-18, 13 h 15 HNE (**A6.2** int4 G=32 atteint sur le corpus de référence, graine 3/3 ; robustesse négative FR/EN2 ; **N4.13–15** 78/80 et 5 seeds 75,00 ± 2,55 ; **N4.16** 76/80 négatif ; **v14** pièces 1–4 ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **1 165 f. / 1 643 JSON**)**A6.2** int4 G=32 atteint sur le seul corpus de référence, robustesse négative FR/EN2 ; **N4.13–15** 78/80, 5 seeds 75,00 ± 2,55 ; **v14** pièces 1–4 ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **1 163 f. / 1 641 JSON**)**
+**Mis à jour : 2026-12-18, 16 h 05 HNE (**passe 113 portes : 110 vertes / 3 rouges**, `indice` et `melange` tolérées, `lecteur` corrigée/rejouée verte ; **N6.7 clos**, N4.11–16, A6.2 graine 3/3, v14 pièces 1–4 ; **1 165 f. / 1 643 JSON**)**A6.2** int4 G=32 atteint sur le corpus de référence, graine 3/3 ; robustesse négative FR/EN2 ; **N4.13–15** 78/80 et 5 seeds 75,00 ± 2,55 ; **N4.16** 76/80 négatif ; **v14** pièces 1–4 ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **1 165 f. / 1 643 JSON**)**A6.2** int4 G=32 atteint sur le seul corpus de référence, robustesse négative FR/EN2 ; **N4.13–15** 78/80, 5 seeds 75,00 ± 2,55 ; **v14** pièces 1–4 ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **1 163 f. / 1 641 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -16,9 +16,9 @@
 - **Ambition** : un état court et fiable ; des tâches mesurées livrées sans attendre.
 - **Stratégie** : découpage des docs, portes ciblées puis passe complète, sous-agents 2–4 par vague, intégration/commit par le principal.
 - **Objectif final** : docs cohérents committés, passe complète des 113 portes, résultats écrits et commités.
-- **Ce qu'elle fait** : docs remis à plat (roadmap A/B/N/R, backlog 50/68/3) ; vagues 1–9 livrées (N4.11–16, A6.2, N1, v14, OCR/N6.7 clos, audit docs) ; passe complète à lancer.
+- **Ce qu'elle fait** : docs remis à plat (roadmap A/B/N/R, backlog 50/68/3) ; vagues 1–9 livrées (N4.11–16, A6.2, N1, v14, OCR/N6.7 clos, audit docs) ; **passe complète 113 portes : 110 vertes, 3 rouges dont `indice`/`melange` tolérées et `lecteur` corrigée/rejouée verte**.
 - **Ce que font les autres** : session Coût en pause (Windows).
-- **Prochaine action** : lancer la passe complète des 113 portes, puis clôturer la journée à 17 h.
+- **Prochaine action** : clôturer (validateurs, commit final, push `s/v7`) et rendre le bilan.
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
 
@@ -47,7 +47,7 @@
 - **N4.11–N4.15 — consignes courtes (18/12).** 8 règles couvertes, mots tenus exclus : **N4.11 73/80 (91,25 %)** ; **N4.12 robuste** (34 M 66/80 ; 1 200 pas 70/80) ; **N4.13 diacritiques 78/80 (97,5 %)** ; **N4.14 seed 2 73/80** ; **N4.15 5 seeds : 75,00/80 ± 2,55** ; **N4.16 (î) 76/80 négatif vs N4.13** ; contrôles 0/80, fuite 0 ; limite : zéro-shot **0/98** ([N4.11](../../reports/rapport-n4-11-couverture-regles.md) · [N4.12](../../reports/rapport-n4-12-robustesse.md) · [N4.13](../../reports/rapport-n4-13-diacritiques.md) · [N4.14](../../reports/rapport-n4-14-seed2.md) · [N4.15](../../reports/rapport-n4-15-multiseed.md) · [N4.16](../../reports/rapport-n4-16-diacritiques-ile.md)).
 - **N6.6f v14 — pièces 1–4 (18/12).** Checkpoint MLP torch rejoué (MRR 0,0209 vs lexique 0,0262 ; rechargement 1,5e-7) ; adaptateur fins-de-mots (150 vs 146 tokens, 4 en trop, 1,351 %, 18 tests) ; calibration (couverture 0,8053, inconnu 0,1947, 33/9/0) ; **proxy** 3 articles/53 paires (corr. centrée 0,0745, MRR 0,1262) ; **chef sous le lexique, non intégré** ([checkpoint](../../reports/rapport-chef-v14-checkpoint.md) · [adaptateur](../../reports/rapport-adaptateur-v14-mots.md) · [calibration](../../reports/rapport-calibration-v14.md) · [proxy](../../reports/rapport-proxy-v14-chef.md)).
 - **R / D / décisions (17/12).** J4 41/46 désaccords, Panini 26 signatures/21 langues, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossier-decisions-2026-12-17.md)) ; **D** : 3/3 traductions DE intégrées dans Panini (non committé là-bas), Dracula FR bloquée ; R0.1–R0.3, R0.6, R0.7 (398 langues 0,9687) et R4.1–R4.3 mesurés ([D](../../reports/rapport-integration-traductions-de.md)).
-- **Pilotage (18/12).** Roadmap découpée en pages A/B/N/R ; backlog 50 fiches / 68 arêtes / frontière 3 (A6.2, N2, N4) ; I13/vague 10 et JTAG 3/4 corrigés ; manques et références remis à jour.
+- **Pilotage (18/12).** Roadmap découpée en pages A/B/N/R ; backlog 50 fiches / 68 arêtes / frontière 3 ; I13/vague 10 et JTAG 3/4 corrigés ; manques et références à jour ; **passe 113 portes : 110 vertes / 3 rouges (2 tolérées, `lecteur` corrigée/rejouée verte)**.
 
 ## Les chiffres de l'état
 
@@ -58,8 +58,8 @@
 | fichiers / JSON de résultats | **1165** / **1643** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **162** (hors archive, README et cartes) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
-| dernière passe complète | **17/12 13 h 36** : 112 portes, 109 vertes, 3 rouges — `indice` (859 s) et `melange` (105 s) tolérées ; `sessions` corrigée/rejouée verte | `work/portes/jour-1217/registre.txt` (local) |
-| 113ᵉ porte | `porte-interlingua` **verte isolément** le 18/12 : 128 tests, 44,12 s | passe complète du 18/12 à jouer |
+| dernière passe complète | **18/12 16 h 00** : **113 portes, 110 vertes, 3 rouges** — `indice` (863 s) et `melange` (109 s) tolérées ; `lecteur` corrigée/rejouée verte ; `interlingua` verte (44 s) | `work/portes/18-12-autonomie/registre.txt` (local) |
+| `porte-interlingua` | **verte dans la passe** (128 tests, 44 s) | `portes/18-12-autonomie` |
 
 ## Les chantiers et leurs bloquants
 

@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 4.5 h |
+| Durée | 6.7 h |
 | Tours | 2 |
-| Messages | 613 |
-| Appels d'outils | 676 |
+| Messages | 671 |
+| Appels d'outils | 731 |
 | Fichiers touchés | 10 |
-| Commandes | 565 |
+| Commandes | 619 |
 | Sous-agents | 27 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -77,7 +77,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*624 appels d'outils.* Actions notables :
+*679 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +93,11 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 507 autres
+- … et 554 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit du correctif porte
+⏵ Attente du commit final de clôture
 
 ## 3. Travail accompli
 
@@ -188,7 +188,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 525 autres
+- … et 579 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -316,7 +316,7 @@
 
 ## 5. Erreurs rencontrées
 
-32 sorties en erreur ou divergentes. Les premières :
+34 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -346,4 +346,5 @@
 - Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
 - Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12)" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165
 

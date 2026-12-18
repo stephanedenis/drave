@@ -55,7 +55,7 @@
       ]
     },
     {
-      "chemin": "docs/pilotage/roadmap.md",
+      "chemin": "docs/pilotage/roadmap-n-natif.md",
       "type": "tableau",
       "questions": [
         {
@@ -72,7 +72,13 @@
           "question": "Quelle ligne d'échelle est suspendue ?",
           "indice": "N5 est gelé",
           "valeur": "N5"
-        },
+        }
+      ]
+    },
+    {
+      "chemin": "docs/pilotage/roadmap-r-lecteur.md",
+      "type": "tableau",
+      "questions": [
         {
           "question": "Combien de pages R0.1 a-t-il découpées ?",
           "indice": "51 pages",
