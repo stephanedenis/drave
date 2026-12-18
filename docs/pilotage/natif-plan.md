@@ -215,8 +215,8 @@ Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel
   [Rust](../../reports/rapport-rsn-preuve-rust.md)) : `preuve` exécuté en Python et Rust ; parité
   **42/42** verdict+code+preuve+trace, **36/36** altérées rejetées, **6/6** refus typés, **3/3**
   articles DUDH document identique octet pour octet, RSN lié par sha256, 22/22 contrôles,
-  `porte-rsn` **12 cas**, `cargo test --release` **174** ; `v14` : audit seulement (chef sous le
-  lexique, checkpoint/adaptateur/calibration manquants).
+  `porte-rsn` **12 cas**, `cargo test --release` **174** ; `v14` : pièces 1–4 mesurées
+  (checkpoint, adaptateur, calibration, proxy), chef sous le lexique, non intégré.
 - **N1 surface neutre / adaptateur / décodage** : projection neutre **0** fuite langue/span/surface
   (2 438 → 0), 171/171 prédications conservées, miroir sémantique 28/64 inchangé, annotation
   assistée 64/64 non sémantique ([fiche](../../reports/rapport-n1-surface-v2.md)) ; `N1Neural`
@@ -226,7 +226,8 @@ Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel
 - **N6.7 OCR FR** ([fiche](../../reports/rapport-n6-7-ocr-fr.md)) : 186 docs `fra` (76 contenus
   uniques, 3 798 pages), **11 690 observables**, taux **0,4770** vs nul 0,1529 (p 0,0001) ;
   contenus uniques 3 894 obs, 0,4848 vs 0,1512 (p 0,0001) ; OCR bruts 374 obs, 0,5481 vs 0,1649
-  (p 0,0001) ; anglais 0,511 ; blocage nommé : texte brut de la campagne non conservé.
+  (p 0,0001) ; anglais 0,511 ; texte brut : campagne **75/76** stockée, refus `OCR_VIDE` diagnostiqué PDF
+  vectoriel sans texte, pont sur 75 textes bruts **0,4753 vs 0,1520** (**N6.7 clos**).
 - **N2 plongement** ([cosinus](../../reports/rapport-n2-plongement.md) ·
   [sonde](../../reports/rapport-n2-plongement-probe.md)) : signal natif faible mais réel ;
   sonde ridge texte→RSN reel61 **0,738/0,825** (contre TF-IDF 0,984/0,992), naturel300
@@ -236,5 +237,4 @@ Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel
   métadonnées, sha256 ; Panini non committé ; Dracula FR bloquée,
   [fiche](../../reports/rapport-integration-traductions-de.md)) ; dossier décisions
   ([J4/B13/Panini/R4.4/D/Windows](../../reports/dossier-decisions-2026-12-17.md)) ; budgets docs
-  réduits (reports/README 2 775, docs/README 956, carte 1 060, ressources 946, continuité 947,
-  contexte 934), T0 encore à réduire par `en-cours`.
+  tenus (`taille_documents.py` : T0 ~3 900/4 000, reports/README ~2 800/2 800).

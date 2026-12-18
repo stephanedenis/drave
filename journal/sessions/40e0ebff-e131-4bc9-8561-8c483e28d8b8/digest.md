@@ -12971,3 +12971,620 @@ en-cours · 1779 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
 ⏵ Commit de la vague 7 (audit final, A6.2 graine réelle 3/3)
 
 - **bash** `{"command": "git add docs reports tools AGENTS.md && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 7 — audit final docs (AGENTS/backlog/README), A6.2 int4 graine réelle 3/3 ; 1 163 fiches / 1 641 JSON\" | tail -5; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit wave7 re … [85 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3095]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 71aa6ae0-afc6-463b-9861-b2c5d8c73521 sent a message: 
+⏵ 1. fait — 15 édits ciblés sur 8 fichiers + INDEX régénéré (9 fichiers) ; ~19 écarts relevés, corrigés ici ou listés ligne 6 ; toutes les commandes demandées RC=0 au dernier contrôle.
+2. fichiers — AGENTS.md, reports/README.md, reports/INDEX.md (via index_reports.py), docs/pilotage/backlog/{A6.2-moe-local,N4-usage-sft,R21-memoire-travail-gist,R44-encodeur-visuel,dependances,index}.md ; aucun autre fichier édité par moi (en-cours, manques, roadmap-a, roadmap et A6.2 l.26 modifiés en parallèle par une autre session).
+3. mesure — revue_documentation.py RC=0 (1163 fiche(s)/1641 JSON/162 doc(s)/113 porte(s)/8 chapitre(s) ; « ✅ tout passe ») ; taille_documents.py RC=0 (« ✅ tous les documents chargeables sont dans leur budget », reports/README 2 799/2 800 mots, T0 3 907/4 000) ; porte-tableaux.sh RC=0 (2 461 fichiers, 6 756 liens, page du 2026-12-18) ; verifier_schemas.py RC=0 (503 docs, 70 SVG, 2 sources) ; index_reports.py --verifier RC=0 (aucune sortie).
+4. contrôle négatif — script maison : 506 fichiers, 5 730 liens, 70 ancres, 0 cassé ; verifie_backlog.py 50 fiches/68 arêtes/frontière 3, verifie_en_cours.py 1 771 mots, verifie_journal.py 76 j/466 sessions, tous RC=0 ; aucun fichier hors périmètre édité par moi, aucun nouveau document, aucun git add/commit ; INDEX régénéré par l'outil après ajout concurrent ; compteurs disque réels : 1 163 reports/*.md, 1 641 reports/*.json, 162 docs vivants (503 md hors archive − README − 336 cartes glossaire), 113 portes.
+5. ce qui pourrait le rendre faux — arbre partagé modifié pendant l'audit (en-cours, manques, roadmap-a, roadmap, A6.2 l.26, reports/README l.113 + 4 fichiers non suivis a6.2-graine) : compteurs/diff peuvent encore bouger ; INDEX inclut la fiche non suivie rapport-a6.2-int4-graine-reelle.md ; « 162 docs » dépend de l'exclusion des 336 cartes ; int4 ÷10 seulement sur corpus de référence (robustesse FR/EN2 négative) ; 43,8 s vs 44,12 s ; cascade B13 issue de 2 fiches ; pas de passe complète des portes.
+6. limites — écarts non corrigés (hors périmètre/datés) : en-cours.md l.19 « 1 868 mots »→1 771, l.47 « N4.11–N4.14 »→N4.11–15, l.48 « v14 pièces 1–3 »→1–4, l.62 43,8 s→44,12 s, l.78 A6.2 « ÷10 reste ouvert » périmé (int4 réf. atteint), l.59 « 162 (hors archive et README) » omet les cartes ; references-non-regression l.67 43,8 s ; roadmap-a l.5 résumé « ÷10 non atteinte » ; roadmap-b l.30 cascade 0,6130/0,7574 vs 0,9415/0,7539 ; roadmap-n résumé N4.9/N4.10 omet N4.11–15 et N6.3b3 confond MLP/token (b4) ; roadmap l.38 critère palier 1 v1 obsolète et « R31 ou multi-seed » ; manques l.46 « 7/7 accentués » (N4.13 78/80, reste 2), l.47 pièces 1–2/1–3+proxy→1–4 ; natif-plan §10 daté 17/12 (v14 audit seul, texte brut non conservé, budgets 2 775/956) et rapport-n6-7-ocr-brut daté « campagne non lancée » non réécrits ; backlog : N4 l.20/l.33 redondant, index l.11 « lignes ouvertes A/B/N » (10/17 mesurées), R21 §Documents encore au futur.
+7. prochaine action — intégrer/committer le résultat concurrent graine réelle (fiche/JSON/outils + INDEX), appliquer les corrections listées dans les fichiers hors périmètre, puis relancer les 5 outils et la passe complète des 113 portes avant clôture.
+8. diff d'état — Audit doc 18/12 : liens/ancres 0 cassé, budgets T1 OK (README 2 799/2 800, T0 3 907/4 000), INDEX régénéré, 9 fichiers corrigés ; reste renvois en-cours (1 868→1 771 mots ; N4.11–15 ; v14 1–4 ; 43,8→44,12 s ; A6.2 ÷10).
+9. commit — aucun (pas de git add, aucun nouveau document ; modifications laissées dans l'arbre de travail).
+10. blocage — aucun ; rouge transitoire réglé par la session concurrente (compteurs en-cours passés à 1 163/1 641, revue RC=0 à cet instant).
+
+### 👤 Utilisateur
+
+Background subagent 71aa6ae0-afc6-463b-9861-b2c5d8c73521 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — 15 édits ciblés sur 8 fichiers + INDEX régénéré (9 fichiers) ; ~19 écarts relevés, corrigés ici ou listés ligne 6 ; toutes les commandes demandées RC=0 au dernier contrôle.
+2. fichiers — AGENTS.md, reports/README.md, reports/INDEX.md (via index_reports.py), docs/pilotage/backlog/{A6.2-moe-local,N4-usage-sft,R21-memoire-travail-gist,R44-encodeur-visuel,dependances,index}.md ; aucun autre fichier édité par moi (en-cours, manques, roadmap-a, roadmap et A6.2 l.26 modifiés en parallèle par une autre session).
+3. mesure — revue_documentation.py RC=0 (1163 fiche(s)/1641 JSON/162 doc(s)/113 porte(s)/8 chapitre(s) ; « ✅ tout passe ») ; taille_documents.py RC=0 (« ✅ tous les documents chargeables sont dans leur budget », reports/README 2 799/2 800 mots, T0 3 907/4 000) ; porte-tableaux.sh RC=0 (2 461 fichiers, 6 756 liens, page du 2026-12-18) ; verifier_schemas.py RC=0 (503 docs, 70 SVG, 2 sources) ; index_reports.py --verifier RC=0 (aucune sortie).
+4. contrôle négatif — script maison : 506 fichiers, 5 730 liens, 70 ancres, 0 cassé ; verifie_backlog.py 50 fiches/68 arêtes/frontière 3, verifie_en_cours.py 1 771 mots, verifie_journal.py 76 j/466 sessions, tous RC=0 ; aucun fichier hors périmètre édité par moi, aucun nouveau document, aucun git add/commit ; INDEX régénéré par l'outil après ajout concurrent ; compteurs disque réels : 1 163 reports/*.md, 1 641 reports/*.json, 162 docs vivants (503 md hors archive − README − 336 cartes glossaire), 113 portes.
+5. ce qui pourrait le rendre faux — arbre partagé modifié pendant l'audit (en-cours, manques, roadmap-a, roadmap, A6.2 l.26, reports/README l.113 + 4 fichiers non suivis a6.2-graine) : compteurs/diff peuvent encore bouger ; INDEX inclut la fiche non suivie rapport-a6.2-int4-graine-reelle.md ; « 162 docs » dépend de l'exclusion des 336 cartes ; int4 ÷10 seulement sur corpus de référence (robustesse FR/EN2 négative) ; 43,8 s vs 44,12 s ; cascade B13 issue de 2 fiches ; pas de passe complète des portes.
+6. limites — écarts non corrigés (hors périmètre/datés) : en-cours.md l.19 « 1 868 mots »→1 771, l.47 « N4.11–N4.14 »→N4.11–15, l.48 « v14 pièces 1–3 »→1–4, l.62 43,8 s→44,12 s, l.78 A6.2 « ÷10 reste ouvert » périmé (int4 réf. atteint), l.59 « 162 (hors archive et README) » omet les cartes ; references-non-regression l.67 43,8 s ; roadmap-a l.5 résumé « ÷10 non atteinte » ; roadmap-b l.30 cascade 0,6130/0,7574 vs 0,9415/0,7539 ; roadmap-n résumé N4.9/N4.10 omet N4.11–15 et N6.3b3 confond MLP/token (b4) ; roadmap l.38 critère palier 1 v1 obsolète et « R31 ou multi-seed » ; manques l.46 « 7/7 accentués » (N4.13 78/80, reste 2), l.47 pièces 1–2/1–3+proxy→1–4 ; natif-plan §10 daté 17/12 (v14 audit seul, texte brut non conservé, budgets 2 775/956) et rapport-n6-7-ocr-brut daté « campagne non lancée » non réécrits ; backlog : N4 l.20/l.33 redondant, index l.11 « lignes ouvertes A/B/N » (10/17 mesurées), R21 §Documents encore au futur.
+7. prochaine action — intégrer/committer le résultat concurrent graine réelle (fiche/JSON/outils + INDEX), appliquer les corrections listées dans les fichiers hors périmètre, puis relancer les 5 outils et la passe complète des 113 portes avant clôture.
+8. diff d'état — Audit doc 18/12 : liens/ancres 0 cassé, budgets T1 OK (README 2 799/2 800, T0 3 907/4 000), INDEX régénéré, 9 fichiers corrigés ; reste renvois en-cours (1 868→1 771 mots ; N4.11–15 ; v14 1–4 ; 43,8→44,12 s ; A6.2 ÷10).
+9. commit — aucun (pas de git add, aucun nouveau document ; modifications laissées dans l'arbre de travail).
+10. blocage — aucun ; rouge transitoire réglé par la session concurrente (compteurs en-cours passés à 1 163/1 641, revue RC=0 à cet instant).
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit vague 7 avant corrections résiduelles
+
+- **job_output** `{"job_id": "bash-3095", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 journal/sessions/f84d95c3-8a95-4ed3-937c-39e556768a38/rapport.md
+ create mode 100644 reports/a6.2-int4-graine-reelle.json
+ create mode 100644 reports/rapport-a6.2-int4-graine-reelle.md
+ create mode 100644 tools/a62_flux_int6_graine.py
+ create mode 100644 tools/tests/test_a62_flux_int6_graine.py
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application des corrections résiduelles signalées par l'audit
+
+- **bash** `{"command": "date; echo '--- en-cours lines ---'; sed -n '15,90p' docs/pilotage/en-cours.md | grep -nE '1 868|1 771|N4\\.11|v14|43,8|44,12|÷10|documents de|A6\\.2|R31|multi-seed' | head -30; echo '--- references ---'; grep -n \"43,8\" docs/pilotage/references-non-regression.md; echo '--- roadmap-a s … [344 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:58:53 EST
+--- en-cours lines ---
+1:- **Plan** : mettre à jour et découper les documents de pilotage, vérifier la cohérence, puis enchaîner des sous-agents légers jusqu'à 17 h.
+5:- **Ce qu'elle fait** : docs remis à plat (roadmap découpée A/B/N/R, état 1 868 mots, backlog 50/68/3) ; vagues 1–7 livrées : N4.11–15, A6.2 int4 + robustesse FR/EN2 + graine réelle 3/3, N1 rôles/sous-chaînes, v14 pièces 1–4, OCR brut 75/76 + pont 0,4753 + diagnostic PDF vectoriel (N6.7 clos), audit final docs ; passe complète des 113 portes à lancer.
+27:- **I — interactions (17–18/12).** I01–I12 clos/mesurés ; **I13 Interlingua** mesuré : 6 chantiers, vagues 1–10, **713 tests**, `porte-interlingua` **128 tests**, gold de référence non humain 1 014 items. Limites nommées : gold humain T15/B13, ACME/HSM, décodeur hybride non full neural, tête DRVM hors binaire Rust, A6.2 ÷10/30B. [Synthèse](../../reports/rapport-interlingua-synthese.md).
+28:- **A6.2 — flux, routage, quantification (17–18/12).** Flux 16,6 Mo = 3,12 % ; routage ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 vs top-2 atteinte sur le corpus de référence** ; **graine réelle 3/3** 
+… [12188 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- natif-plan ---'; sed -n '1,25p' docs/pilotage/natif-plan.md; grep -n \"v14\\|texte brut\\|audit\\|2 775\\|956\\|budget\" docs/pilotage/natif-plan.md | head -20; echo '--- rapport-n6-7-ocr-brut ---'; sed -n '1,14p' reports/rapport-n6-7-ocr-brut.md; echo '--- R21 fiche tail ---' … [359 caractères tronqués]`
+
+  ```
+--- natif-plan ---
+# Le plan du natif — de 34 M (collages) à un modèle qui écrit
+
+> **Ce que ce document est.** Le **plan de travail** du modèle natif : les paliers, leur coût, leur
+> critère de sortie, l'ordre des chantiers. Il part du diagnostic du 16/11
+> ([`rapport-natif-exploitable.md`](../../reports/rapport-natif-exploitable.md)) : le 34 M
+> **modélise** (PPL 2,40) mais **ne compose pas** (le banc de génération). Il ne promet pas de
+> dates : il nomme les **critères** et les **dépendances**.
+
+## 1. Le diagnostic, en une ligne
+
+**La plomberie est faite** (entraînement, génération, service HTTP/Rust, DRVM, distillation, SFT) ;
+**la qualité manque** — et elle se paie en **échelle + données + alignement**, pas en jours.
+
+## 2. Les paliers
+
+| palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
+|---|---|---|---|---|---|
+| **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
+| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **critère v3** (§ 6 ter) : 5 prompts × 3 graines, top-40/T=0,5, 200 o, UTF-8 strict, V14 ≥ 0,50, aucune boucle (12/
+… [9326 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des valeurs B13 et des lignes résiduelles avant corrections
+
+- **bash** `{"command": "sed -n '20,36p' docs/pilotage/roadmap-b-intelligence.md; echo '---'; grep -rn \"0,6130\\|0,7574\\|0,9415\\|0,7539\" reports/rapport-pensee*.md reports/README.md docs/pilotage/roadmap-b-intelligence.md docs/implantation/moteur-de-pensee.md 2>/dev/null | head -20; echo '---'; grep -n \"b3 … [205 caractères tronqués]`
+
+  ```
+| **B3** | le plan et la dynamique | ✅ **close** | aucune — le plan résiste (0,43), la ligne est close |
+| **B4** | les opérateurs abstraits : négation, composition, [LoRA](../theorie/glossaire/entrees/lora.md) | ✅ **close** | aucune — six mesures, le LoRA **inverse** la lecture |
+| **B5** | la sémantique des jeux : contrat [RSN-jeu](../theorie/glossaire/entrees/rsn-jeu.md), cinq niveaux, bruit | ✅ | aucune — 112 items, **100 %** au niveau 4 |
+| **B6** | la logique dans la pensée : règles, recherche, cartes, invariance | ✅ | aucune — perft, **3/3** mats, dames **20/20**, cartes **79,7 %** |
+| **B7** | les langues : 71 langues, 1 433 couples, 449 surfaces | ✅ | aucune — **449/449**, **11/11** paires invariantes |
+| **B8** | les maîtres : 17 principes, 9 sources, livre, parties | ✅ | aucune — livre **10/10**, go 9×9 **10/10** contre 3/10, cartes **44,7 %** |
+| **B9** | le banc externe et l'[élève](../theorie/glossaire/entrees/eleve.md) natif : DeepSeek, 610/910 prompts | ✅ | resserrer la transition **9,23–9,96 M** ; porter le masque dans le trainer |
+| **B10** | le protocole sémantique : encodeur `z`, décodeur, raisonnement | ✅ / ❌ / ⏳ | **B10.3 bloqué** ; 5 leviers : l'**objectif mo
+… [6048 caractères tronqués]
+  ```
+
+
+  ```
+1   4 # En ce moment
+  2   0 
+  3 192 **Mis à jour : 2026-12-18, 12 h 40 HNE (**A6.2** int4 G=32 atteint sur le seul corpus de référence ; robustesse négative FR/wikitext2/corpus_en ; **N4.13–15** 7
+  4   0 
+  5  19 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+  6  18 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+  7  16 > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire.
+  8   0 
+  9   4 ## Sessions en cours
+ 10   0 
+ 11   9 ### Session `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Pilotage documentaire et relance *(active)*
+ 12   0 
+ 13   6 - **Id** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — [`plan.md`](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md).
+ 14  20 - **Rôle** : pilotage documentaire, simplification / découpage de la roadmap, puis file « jamais en attente » en sous-agents.
+ 15  23 - **Plan** : mettre à jour et découper les documents de pilotage, vérifier la cohérence, puis enchaîner des sous-agents légers jusqu'à 17 h.
+ 16  16 - **Ambition** : un état court, fiable
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+diff --git a/AGENTS.md b/AGENTS.md
+index 94d4a6c47..3a5ee16b7 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -23,13 +23,13 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
+    `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+ 2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+    rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+-   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
++   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+    résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+ 3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+    tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+ven 18 déc 2026 12:58:53 EST
+--- en-cours lines ---
+1:- **Plan** : mettre à jour et découper les documents de pilotage, vérifier la cohérence, puis enchaîner des sous-agents légers jusqu'à 17 h.
+5:- **Ce qu'elle fait** : docs remis à plat (roadmap découpée A/B/N/R, état 1 868 mots, backlog 50/68/3) ; vagues 1–7 livrées : N4.11–15, A6.2 int4 + robustesse FR/EN2 + graine réelle 3/3, N1 rôles/sous-chaînes, v14 pièces 1–4, OCR brut 75/76 + pont 0,4753 + diagnostic PDF vectoriel (N6.7 clos), audit final docs ; passe complète des 113 portes à lancer.
+27:- **I — interactions (17–18/12).** I01–I12 clos/mesurés ; **I13 Interlingua** mesuré : 6 chantiers, vagues 1–10, **713 tests**, `porte-interlingua` **128 tests**, gold de référence non humain 1 014 items. Limites nommées : gold humain T15/B13, ACME/HSM, décodeur hybride non full neural, tête DRVM hors binaire Rust, A6.2 ÷10/30B. [Synthèse](../../reports/rapport-interlingua-synthese.md).
+28:- **A6.2 — flux, routage, quantification (17–18/12).** Flux 16,6 Mo = 3,12 % ; routage ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 vs top-2 atteinte sur le corpus de référence** ; **graine réelle 3/3** 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- natif-plan ---
+# Le plan du natif — de 34 M (collages) à un modèle qui écrit
+
+> **Ce que ce document est.** Le **plan de travail** du modèle natif : les paliers, leur coût, leur
+> critère de sortie, l'ordre des chantiers. Il part du diagnostic du 16/11
+> ([`rapport-natif-exploitable.md`](../../reports/rapport-natif-exploitable.md)) : le 34 M
+> **modélise** (PPL 2,40) mais **ne compose pas** (le banc de génération). Il ne promet pas de
+> dates : il nomme les **critères** et les **dépendances**.
+
+## 1. Le diagnostic, en une ligne
+
+**La plomberie est faite** (entraînement, génération, service HTTP/Rust, DRVM, distillation, SFT) ;
+**la qualité manque** — et elle se paie en **échelle + données + alignement**, pas en jours.
+
+## 2. Les paliers
+
+| palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
+|---|---|---|---|---|---|
+| **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
+| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **critère v3** (§ 6 ter) : 5 prompts × 3 graines, top-40/T=0,5, 200 o, UTF-8 strict, V14 ≥ 0,50, aucune boucle (12/
+… [3957 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des lignes exactes à corriger (natif-plan, R21, manques, roadmap)
+
+- **bash** `{"command": "echo '=== natif-plan 210-245 ==='; sed -n '210,245p' docs/pilotage/natif-plan.md; echo '=== manques 38-56 ==='; sed -n '38,56p' docs/pilotage/manques.md; echo '=== roadmap 35-42 ==='; sed -n '35,42p' docs/pilotage/roadmap.md; echo '=== roadmap-n top 1-12 ==='; sed -n '1,12p' docs/pilota … [319 caractères tronqués]`
+
+  ```
+=== natif-plan 210-245 ===
+  archive 2,7856 conservée ; v4 **A refusé pour tous** (q28 R1 24/25 + trigrammes 4 ; 142m R2/R3 ;
+  73 M/34 M refusés ; contrôles refusés), **B échoue** → palier 1 **non validé** ; note : 34 M est
+  un checkpoint RoPE rechargé avec `charge_rope` en confirmation : refusé R2 (0,0920), verdict
+  inchangé.
+- **N6.6f preuve** ([Python](../../reports/rapport-rsn-preuve.md) ·
+  [Rust](../../reports/rapport-rsn-preuve-rust.md)) : `preuve` exécuté en Python et Rust ; parité
+  **42/42** verdict+code+preuve+trace, **36/36** altérées rejetées, **6/6** refus typés, **3/3**
+  articles DUDH document identique octet pour octet, RSN lié par sha256, 22/22 contrôles,
+  `porte-rsn` **12 cas**, `cargo test --release` **174** ; `v14` : audit seulement (chef sous le
+  lexique, checkpoint/adaptateur/calibration manquants).
+- **N1 surface neutre / adaptateur / décodage** : projection neutre **0** fuite langue/span/surface
+  (2 438 → 0), 171/171 prédications conservées, miroir sémantique 28/64 inchangé, annotation
+  assistée 64/64 non sémantique ([fiche](../../reports/rapport-n1-surface-v2.md)) ; `N1Neural`
+  avec repli **8/8**, défaut inchangé, 9/61 réel, 2/28 replis
+  ([fiche](
+… [6457 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,70p' docs/pilotage/backlog/R21-memoire-travail-gist.md", "description": "Read R21 fiche full for future-tense cleanup", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# R21 — Mémoire de travail et gist
+
+> **Statut** : partiel · **Priorité** : P1 · **Programme** : R · **Dépend de** : R01, R11 · **Contraint par** : la mémoire à 8 pas est négative (mesuré)
+> **Ligne de roadmap** : R2.1 · **Fiche de résultat** : [`rapport-r21-gist.md`](../../../reports/rapport-r21-gist.md) (mesuré 04/12 : gist extractif ; restent gist appris, table d'entités, 32 sections)
+> **Résumé** : Tenir un état de résumé, une table d'entités et de faits, et un tampon en entrée.
+> **Glossaire** : [gist](../../theorie/glossaire/entrees/gist.md) · [closed-book](../../theorie/glossaire/entrees/closed-book.md) · [span](../../theorie/glossaire/entrees/span.md).
+
+## Le besoin
+
+Sans gist, le modèle ne comprend pas un document en plusieurs sections. N5 est négatif : le réseau ne retient pas le signal à 8 pas, mais le tampon gelé lit +0,879. Il faut donc commencer par le tampon, pas par un entraînement de mémoire.
+
+## Le contrat
+
+| élément | contenu |
+|---|---|
+| **entrée** | les sections lues (R01), les états de section (R11) et une question éventuelle |
+| **sortie** | un gist : résumé, entités, faits, dates, citations ; état borné |
+| **coût** | coût linéaire en sections ; le gist ne 
+… [1278 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des extraits exacts pour les dernières corrections documentaires
+
+- **bash** `{"command": "sed -n '1,8p' docs/pilotage/roadmap-a-moteur.md; echo '---'; sed -n '232,242p' docs/pilotage/natif-plan.md; echo '---'; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/backlog/N4-usage-sft.md')\nfor l in p.read_text().splitlines():\n if l.startswith('**N4.11 (18/12)**'): … [189 caractères tronqués]`
+
+  ```
+# Roadmap — programme A, le moteur (la drave, les flux)
+
+> **Résumé.** Le moteur est **mature** : A1–A8 ont leurs mesures. Les lignes ouvertes sont **A3.4**
+> (Colab bloqué), **A5.4** (ring matériel, 3/4 JTAG, carrier 0, DAC/CDR) et **A6.2** (flux et
+> routage appris mesurés jusqu'à ÷2 ; porte ÷10 non atteinte, 30B non relancé). **A8.3e** est fait
+> mais la règle reste opt-in. **Charger** pour une tâche A ; l'état courant est dans
+> [`en-cours.md`](en-cours.md), l'index du plan dans [`roadmap.md`](roadmap.md).
+
+---
+  sonde ridge texte→RSN reel61 **0,738/0,825** (contre TF-IDF 0,984/0,992), naturel300
+  **0,590/0,659** (contre 1,0) ; question→fait **0,571/0,724** (gold) et 0,500/0,632 (holdout)
+  au-dessus de TF-IDF, en domaine synthétique ; contrôles au hasard ; pas d'intégration.
+- **D / décisions / docs** : 3 traductions DE intégrées dans Panini (sauvegardes Qtrinet,
+  métadonnées, sha256 ; Panini non committé ; Dracula FR bloquée,
+  [fiche](../../reports/rapport-integration-traductions-de.md)) ; dossier décisions
+  ([J4/B13/Panini/R4.4/D/Windows](../../reports/dossier-decisions-2026-12-17.md)) ; budgets docs
+  réduits (reports/README 2 775, docs/README 956, carte 1 060, ressourc
+… [4139 caractères tronqués]
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial user request (French): “vérifie l'état du projet vs vision et roadmap”.
+- Evolving request (verbatim): “met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au contexte avec un maximum d'efficacité. Asure-toi que tout est cohérent et à jour, puis enchaine avec des tâches en subagent (contextes légers) jusqu'à 17h en autonomie totale”.
+- Created active goal: id `goal-cda1d1b7-1594-4e80-9a50-ef74b4e9d37c`, revision 1, max_goal_rounds 1000. Objective: update/simplify/split Drave pilotage docs, run full validation, then pursue measured tasks from the “jamais en attente” queue via light-context subagents until 17:00.
+- Session identity: DSH session `40e0ebff-e131-4bc9-8561-8c483e28d8b8`; plan at `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md`; registered active in `en-cours`; paused session `a9775987-49a7-4c03-82b1-375e8f0c5e03` (Coût/Windows) kept.
+- Current time at checkpoint: 2026-12-18 ~11:50 EST. Deadline: 17:00 EST.
+
+## Key Technical Concepts
+- Drave repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7` synced with `origin/s/v7`.
+- AGENTS.md rules: `docs/` = method/pilotage/theory/implementation; `reports/` = measured results/JSON; `journal/` = dated narrative; `docs/pilotage/roadmap.md` + `en-cours.md` are single plan/state sources; one writer for `en-cours`; `git add` explicit, never `-A`/`commit -a`; each result needs number, measure, negative control, limits, fiche, journal, state; gates via `bash tools/toutes-les-portes.sh`, registry parsing `awk '$1 ~ /^porte-/ && $2'`; doc review `python3 tools/revue_documentation.py`, budgets `python3 tools/taille_documents.py`, tables `bash tools/porte-tableaux.sh`, schemas `python3 tools/verifier_schemas.py`, state `python3 tools/verifie_en_cours.py`, backlog `python3 tools/verifie_backlog.py`.
+- Subagents 2–4 per wave, light context, no commits, cannot touch `en-cours`, `roadmap`, `AGENTS`, `journal`; principal integrates/commits. Subagent context limits are tight; use ultra-light prompts and incremental file writes (≤80 lines/tool call), no reading large JSON/NPZ via read.
+- Context budgets: `AGENTS.md`+`en-cours`+one task doc ≤4000 words; `en-cours` ≤2000; roadmap split pages budgets added to `tools/taille_documents.py`.
+- Time-window rule 12: discounted window 11:30–19:30 EST.
+- GPU: 2× Quadro RTX 5000 16GB; GPU1 used for N4 runs, GPU0 for A6.2; CPU 40 cores. Python GPU env `~/gpu-env/bin/python`; torch CPU env `work/venv-torch/bin/python`.
+- Every assistant response must begin with exactly one standalone status line `⏵ ...` (≤20 words).
+
+## Files and Code
+- Committed docs overhaul: commit `db5a68d4f` (“Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour”). Previous HEAD `ce89e8c64`.
+- New roadmap split pages (living docs):
+  - `docs/pilotage/roadmap-a-moteur.md` (728 words initially), `roadmap-b-intelligence.md` (684), `roadmap-n-natif.md` (956), `roadmap-r-lecteur.md` (1937).
+  - `docs/pilotage/roadmap.md` reduced 8348→~2155 words (index + summary + order + queue/blockers/questions).
+  - `docs/archive/roadmap-gantt-2026-11-25.md` archived Gantt; master keeps pointer.
+- Updated docs: `docs/pilotage/en-cours.md` (~1736 words, 10 bullets max, 2 sessions), `docs/pilotage/programme-i.md` (I01–I13, 10 waves, 713 tests, gate 128), `docs/pilotage/programme-r.md` (state 18/12, R2.1 gist), `docs/pilotage/backlog/index.md` (50 fiches: 20 R/17 ABN/13 I), `docs/pilotage/backlog/dependances.md` rewritten concise (50/68/3, frontier A6.2/N2/N4; tables via `--tables`), `docs/pilotage/backlog/I13-interlingua-semantique.md` (vague 10), `docs/pilotage/manques.md` rewritten dated 18/12 (~734 words), `docs/pilotage/references-non-regression.md` rewritten (~675 words), `docs/README.md`, `docs/pilotage/README.md`, `docs/schemas/README.md`, `docs/methode/illustrations.md`, `reports/rap
+… [12974 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial user request (French): “vérifie l'état du projet vs vision et roadmap”.
+- Evolving request (verbatim): “met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au contexte avec un maximum d'efficacité. Asure-toi que tout est cohérent et à jour, puis enchaine avec des tâches en subagent (contextes légers) jusqu'à 17h en autonomie totale”.
+- Created active goal: id `goal-cda1d1b7-1594-4e80-9a50-ef74b4e9d37c`, revision 1, max_goal_rounds 1000. Objective: update/simplify/split Drave pilotage docs, run full validation, then pursue measured tasks from the “jamais en attente” queue via light-context subagents until 17:00.
+- Session identity: DSH session `40e0ebff-e131-4bc9-8561-8c483e28d8b8`; plan at `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md`; registered active in `en-cours`; paused session `a9775987-49a7-4c03-82b1-375e8f0c5e03` (Coût/Windows) kept.
+- Current time at checkpoint: 2026-12-18 ~11:50 EST. Deadline: 17:00 EST.
+
+## Key Technical Concepts
+- Drave repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7` synced with `origin/s/v7`.
+- AGENTS.md rules: `docs/` = method/pilotage/theory/implementation; `reports/` = measured results/JSON; `journal/` = dated narrative; `docs/pilotage/roadmap.md` + `en-cours.md` are single plan/state sources; one writer for `en-cours`; `git add` explicit, never `-A`/`commit -a`; each result needs number, measure, negative control, limits, fiche, journal, state; gates via `bash tools/toutes-les-portes.sh`, registry parsing `awk '$1 ~ /^porte-/ && $2'`; doc review `python3 tools/revue_documentation.py`, budgets `python3 tools/taille_documents.py`, tables `bash tools/porte-tableaux.sh`, schemas `python3 tools/verifier_schemas.py`, state `python3 tools/verifie_en_cours.py`, backlog `python3 tools/verifie_backlog.py`.
+- Subagents 2–4 per wave, light context, no commits, cannot touch `en-cours`, `roadmap`, `AGENTS`, `journal`; principal integrates/commits. Subagent context limits are tight; use ultra-light prompts and incremental file writes (≤80 lines/tool call), no reading large JSON/NPZ via read.
+- Context budgets: `AGENTS.md`+`en-cours`+one task doc ≤4000 words; `en-cours` ≤2000; roadmap split pages budgets added to `tools/taille_documents.py`.
+- Time-window rule 12: discounted window 11:30–19:30 EST.
+- GPU: 2× Quadro RTX 5000 16GB; GPU1 used for N4 runs, GPU0 for A6.2; CPU 40 cores. Python GPU env `~/gpu-env/bin/python`; torch CPU env `work/venv-torch/bin/python`.
+- Every assistant response must begin with exactly one standalone status line `⏵ ...` (≤20 words).
+
+## Files and Code
+- Committed docs overhaul: commit `db5a68d4f` (“Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour”). Previous HEAD `ce89e8c64`.
+- New roadmap split pages (living docs):
+  - `docs/pilotage/roadmap-a-moteur.md` (728 words initially), `roadmap-b-intelligence.md` (684), `roadmap-n-natif.md` (956), `roadmap-r-lecteur.md` (1937).
+  - `docs/pilotage/roadmap.md` reduced 8348→~2155 words (index + summary + order + queue/blockers/questions).
+  - `docs/archive/roadmap-gantt-2026-11-25.md` archived Gantt; master keeps pointer.
+- Updated docs: `docs/pilotage/en-cours.md` (~1736 words, 10 bullets max, 2 sessions), `docs/pilotage/programme-i.md` (I01–I13, 10 waves, 713 tests, gate 128), `docs/pilotage/programme-r.md` (state 18/12, R2.1 gist), `docs/pilotage/backlog/index.md` (50 fiches: 20 R/17 ABN/13 I), `docs/pilotage/backlog/dependances.md` rewritten concise (50/68/3, frontier A6.2/N2/N4; tables via `--tables`), `docs/pilotage/backlog/I13-interlingua-semantique.md` (vague 10), `docs/pilotage/manques.md` rewritten dated 18/12 (~734 words), `docs/pilotage/references-non-regression.md` rewritten (~675 words), `docs/README.md`, `docs/pilotage/README.md`, `docs/schemas/README.md`, `docs/methode/illustrations.md`, `reports/rapport-interlingua-synthese.md` title v1–10.
+- `tools/taille_documents.py` budgets changed: roadmap 3200, roadmap-* 2500, programme-* 4000, backlog index 2000, dependances 1500.
+- Regenerated SVGs: `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`.
+- Backlog 38 files links retargeted from `../roadmap.md#...` to `../roadmap-a-moteur.md`, `roadmap-b-intelligence.md`, `roadmap-n-natif.md`, `roadmap-r-lecteur.md`.
+- Doc audit (subagent `29c6617f`, finished): 31 corrections in 15 living docs + `reports/INDEX.md` regenerated (1123→1141 entries), including `docs/implantation/plan-4-fpga-40g.md` (JTAG 3/4), `docs/methode/{continuite,mission,organisation-du-depot}.md`, `docs/pilotage/{README,interlingua-6-chantiers,natif-plan,plan-interactions}.md`, `docs/produit/interactions.md`, `docs/theorie/{glossaire,interactions-modules,lecture-rapide,modele-natif,parcours,trois-mondes}.md`.
+- Main fixes after audit: `docs/README.md` utilisation date 27/10→29/11; line counts vision 147, format-flux 187, resultats 54; backlog index includes I/S/L/D; fixed historical anchors in `reports/rapport-a2.6-branchement.md` and `reports/rapport-r0.7-decision.md`; N4/N6 table cells fixed; manques phrase lowercase “ne pas charger par défaut”; references label fixed.
+- `reports/README.md`: added “Les fiches du 18/12” section, trimmed old rows to stay under 2800 words (currently ~2768 words; room only ~32 words).
+- New result/tool files from completed tasks:
+  - N4.11: `tools/generer_consignes_couverture.py`, `tools/tests/test_consignes_couverture.py` (8 OK), `reports/rapport-n4-11-couverture-regles.md`, `reports/resultats-n4-11-couverture.json`, `work/n4-couverture/`.
+  - N4.12: `tools/n4_robustesse.py`, `tools/tests/test_n4_robustesse.py` (pytest 9 passed), `reports/rapport-n4-12-robustesse.md`, `reports/resultats-n4-12-robustesse.json`, `work/n4-robustesse/`.
+  - N4.13: `tools/n4_diacritiques.py`, `tools/tests/test_n4_diacritiques.py` (7 passed), `reports/rapport-n4-13-diacritiques.md`, `reports/resultats-n4-13-diacritiques.json`, `work/n4-diacritiques/`.
+  - N1 roles: `tools/n1_decodage_roles.py`, `tools/tests/test_n1_decodage_roles.py` (OK), `reports/rapport-n1-decodage-roles.md`, `reports/n1-decodage-roles.json`, `work/n1-roles/`.
+  - A6.2 quant: `tools/a62_flux_quant.py`, `tools/tests/test_a62_flux_quant.py` (11 OK), `reports/rapport-a6.2-flux-quant.md`, `reports/a6.2-flux-quant.json`, `work/a62-flux-quant/`.
+  - A6.2 int6/int4: `tools/a62_flux_int6.py`, `tools/tests/test_a62_flux_int6.py` (10 OK), `reports/rapport-a6.2-flux-int6.md`, `reports/a6.2-flux-int6.json`, `work/a62-flux-int6/`.
+  - v14 checkpoint: `tools/chef_v14_serialiser.py`, `tools/tests/test_chef_v14_serialiser.py` (pytest 10 passed), `reports/chef-v14-mlp-torch.npz` (509,505 bytes, sha256 `330c22d7...`), `reports/chef-v14-mlp-torch.meta.json`, `reports/rapport-chef-v14-checkpoint.md`, `reports/chef-v14-checkpoint.json`, `work/chef-v14/predictions-entrainement.npz`.
+  - v14 adapter: `tools/adaptateur_v14_mots.py`, `tools/tests/test_adaptateur_v14_mots.py` (18 OK), `reports/rapport-adaptateur-v14-mots.md`, `reports/adaptateur-v14-mots.json`, `work/adaptateur-v14/`.
+  - v14 calibration: `tools/calibration_v14.py`, `tools/tests/test_calibration_v14.py` (11 OK), `reports/rapport-calibration-v14.md`, `reports/calibration-v14.json`, `work/calibration-v14/`.
+  - OCR sample: `tools/ocr_brut.py`, `tools/tests/test_ocr_brut.py` (8 OK), `reports/rapport-n6-7-ocr-brut.md`, `reports/n6-7-ocr-brut.json`, `work/n6-7-ocr-brut/`.
+- Pending/active task files:
+  - Proxy v14 agent `4d47d0b0-17d9-41f5-a045-508e97833420`: created `tools/proxy_v14.py`, `tools/tests/test_proxy_v14.py`, `work/proxy-v14/mesure-copie.json`, `predictions-chef-dudh.npz`; report/JSON pending.
+  - OCR campaign agent `aed44b73-d356-401f-9360-1e682d58433f`: created `tools/ocr_brut_campagne.py`; campaign of 76 unique French docs not yet visible complete; report/JSON pending.
+- Prepared scripts:
+  - `work/lancer_passe_18_12.sh`: runs all gates with `JOURNAUX=work/portes/18-12-autonomie`, refreshes heartbeat via `/tmp/refresh_hb_40e0ebff.py` every 300s, writes `work/portes/18-12-autonomie.log/.done`.
+  - `/tmp/refresh_hb_40e0ebff.py`: updates plan heartbeat line.
+- Session plan heartbeat last set 2026-12-18 11:10 EST; threshold 45 min; needs refresh before/at full pass.
+
+## Errors and Fixes
+- Write/edit observation policy: had to use `read` tool before overwriting `dependances.md`/others; switched to read-then-write/read-before-edit.
+- roadmap-n-natif N4 row produced 5 cells after adding N4.11; fixed by merging R31 text into same action cell and trailing pipe. Also docs/README new row briefly 3 cells; fixed.
+- `docs/pilotage/manques.md` violated “ne pas charger par défaut” because line break split phrase; fixed same-line lowercase.
+- `references-non-regression.md` label mismatch (`journal/AAAA-MM-JJ.md` pointing `../../journal/`); changed label to `journal/`.
+- Subagent context/output exhaustion failures:
+  - first A6.2 quant agent `0eeb6148` failed while creating tool (no files); retried with ultra-light/grep/sed prompt -> succeeded.
+  - first v14 checkpoint agent `412fbc00` failed before files; retried with strict no-large-reads/incremental prompt -> succeeded.
+  - first int6 agent `7dde7bc7` failed while writing tool; retried with “≤80 lines per tool call, write/execute early” -> succeeded.
+  - A6.2 retry agent `e17851a3` succeeded.
+- `cout_api.py` timed out at 30s; not updated; current cost line remains 149.03$/0.148$ (1005×).
+- J4/doc audit found broken historical anchors; fixed by main.
+- `reports/README.md` is near budget 2800 (2768 words); trim before adding proxy/OCR campaign entries.
+- Int6 doc replacement for one roadmap-a next-action string missed (row has merged 4th cell which already contains int6 result; no functional issue).
+
+## Pending Jobs
+- Finish proxy v14 subagent (`4d47d0b0-17d9-41f5-a045-508e97833420`) and integrate its report/JSON into docs (`roadmap-n`, `manques`, `en-cours` v14 bullet, `reports/README`) without exceeding 10 en-cours bullets/80 words each.
+- Finish OCR campaign subagent (`aed44b73-d356-401f-9360-1e682d58433f`) of 76 unique FR docs (8 workers max); integrate exact count/refusals/durations into `roadmap-n` N6.7, `manques`, `en-cours` N4/N6 bullet, `reports/README`.
+- Update `en-cours.md` counters from disk via `python3 tools/revue_documentation.py`: docs likely 162, gates 113, chapters 8, reports/JSON expected ~1153/1630 (+ proxy/campaign additions; verify exact).
+- Regenerate `reports/INDEX.md` via `python3 tools/index_reports.py` after all new reports.
+- Run dynamic validators: `python3 tools/revue_documentation.py`, `python3 tools/taille_documents.py`, `bash tools/porte-tableaux.sh`, `python3 tools/verifier_schemas.py`, `python3 tools/verifie_en_cours.py`, `python3 tools/verifie_journal.py`, `python3 tools/verifie_backlog.py`, `python3 tools/sessions.py --check`, `python3 tools/verifie_etat_a_jour.py`.
+- Run all new tests: `python3 tools/tests/test_consignes_couverture.py`, `python3 -m pytest tools/tests/test_chef_v14_serialiser.py`, `python3 -m pytest tools/tests/test_n4_robustesse.py`, `python3 tools/tests/test_adaptateur_v14_mots.py`, `python3 tools/tests/test_calibration_v14.py`, `python3 tools/tests/test_n1_decodage_roles.py`, `python3 tools/tests/test_ocr_brut.py`, `~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_quant tools.tests.test_a62_flux_int6` (verified individually already for most).
+- Commit all pending results/docs with explicit `git add` and state updated; then run full pass `bash work/lancer_passe_18_12.sh` (takes ~2h; historical 17/12 112 gates sum 7243s=120.7 min); afterwards update `references-non-regression.md` and `en-cours` counts/last-pass row, commit final state, push `s/v7`.
+- Continue autonomous task waves until 17:00 if time remains after integration/full pass; schedule freeze/full pass so final state/commit/push completes before 17:00.
+
+## Current Work
+- Just received completion of int6/int4 agent (`778e3881`); its results were already integrated into `en-cours`, `roadmap-a-moteur`, `roadmap.md`, `manques`, `A6.2 fiche`, `reports/README`.
+- Also integrated N4.13, N4.12, N4.11, N1 roles, A6.2 quant, v14 checkpoint/adapter/calibration, OCR sample into docs.
+- Active subagents remaining: proxy v14 (`4d47d0b0`) and OCR campaign (`aed44b73`). Both running; proxy had files but no report yet; OCR campaign script created but campaign report/files not yet observed.
+- Working tree is dirty with all doc audit changes + new reports/tools/tests + pending doc integrations; uncommitted. Journal auto dirs for subagents created untracked; commit hook (`tools/archive_sessions.py`, `session_report.py`, `journal_auto.py`, `git add journal`) will handle journal.
+- Current docs state: `en-cours` 1736 words, 10 bullets, 5 questions, 2 sessions, passes `verifie_en_cours`; `taille_documents` green; last `porte-tableaux` green before latest N4/int6/OCR patches (re-run before commit); `revue_documentation` currently fails only counters until updated.
+
+## Next Step
+- Wait for proxy v14 and OCR campaign subagents to finish (check `list_agents`, avoid duplicate work), integrate their results/counts into docs, update `en-cours` counters via revue, regenerate `reports/INDEX.md`, run full validation/tests, update plan heartbeat, commit with explicit `git add` (include `en-cours` + new files + journal), then launch `bash work/lancer_passe_18_12.sh` and continue toward 17:00.
+
+## Critical Context
+- Key measured results integrated:
+  - N4.11: 8 rules covered, 10 held-out words, 784 train pairs: **73/80 exact (91.25%)**, E160 138/160, controls base 0/80, random 0/80, sans_règle 0/70 non-identity (10/80 repete), permute 0/80, casse inversion 0/20; zero-shot new rule still 0/98.
+  - N4.12 robustness: arm A 34M 800 steps **66/80 (82.50%)**, arm B 142M 1200 steps **70/80 (87.50%)**, both ≥80%; base q28/34M 0/80; prereg timestamp 16:30:44 UTC.
+  - N4.13 diacritics: 30 accented words added (no leak): **78/80 exact (97.50%)**, E160 153/160; remaining 2 fails on `île` (`î` absent); prereg sha256 `770caf7f...`; tests 7.
+  - N1 roles negative: standard 9/61 exact F1 0.4308 vs known roles 8/61 F1 0.3730; roles+input bytes same 8/61; checkpoint `work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt`; 25 roles; do not impose mask.
+  - A6.2 quant: f32 reference PPL 32.2952, top2 PPL 35.987, flux top2 9,317,376, dense 37,269,504; int8/tenseur k=1 PPL 32.0441, flux 1,164,792 = ÷7.9992 top2 / ÷31.9967 dense; f16 32.2533 flux 2,329,344 ÷4/÷16; ÷10 vs top2 not.
+  - A6.2 int6/int4: **int4 G=32 k=1 PPL 32.4768 ≤ 32.618152 (1.01×32.2952), flux 727,920 o/token = ÷12.8 top2 / ÷51.2 dense → gate ÷10 vs top2 ATTEINTE locally**; int6 G=16 flux 1,164,672 ÷8; G=32 1,019,088 ÷9.14; G=64 32.4714 flux 946,320 ÷9.8459 misses 931,737.6 (6.5002 bits/param); int2 G32 PPL 35.4535; random 62.6681; 13 named refusals; tests 10.
+  - v14 checkpoint: `reports/chef-v14-mlp-torch.npz` 509,505 o, 127,750 weights + 3,840 scalers, sha256 `330c22d7...`; MLP MRR 0.0209/corr +0.0878 vs lexique 0.0262/+0.1617, ridge 0.0183, null 0.0168; reload max 1.509e-7; tests 10; **sous lexique, non intégré**.
+  - v14 adapter: 3 DUDH FR articles: 150 adapter words vs 146 decomp tokens, 146 matched, 0 missing, 4 extra, symmetric mismatch 1.351%, letters 97.77%, chars 79.19%; SEPARATEURS 148 tokens, 146 matched, 2 extra 0.680%; 18 tests; non-integrated.
+  - v14 calibration: 3 DUDH FR: coverage mean 0.8053 (0.9412/0.6415/0.8333), inconnu mean 0.1947, inconnu_declare 3/3, confidence mean 0.2193 (pooled 0.1887, median 0.2384), statut_l3 33 vrai/9 inconnu/0 faux at τ=0.01; 11 tests; non-integrated.
+  - OCR sample: 3 FR docs ≤5p, 9 pages, 13,010 chars/13,458 bytes, 87.865s (1.214/11.099/75.550), replay sha same; `tools/ocr_brut.py`; 8 tests; campaign 76 unique via `--campagne` now delegated.
+- Docs audit results: 31 corrections, reports/INDEX regenerated; doc audit noted remaining ambiguities (some historical values intentionally kept); main fixed docs/README date, line counts, anchors, backlog I mention.
+- Full pass history: last complete 17/12 112 gates /109 green/3 red (`indice` 859s + `melange` 105s tolerated; `sessions` circumstantial corrected/replayed green); 113th gauge `porte-interlingua` green standalone 18/12 with 128 tests 43.8s. Full pass now 113 gates; need refresh heartbeat due 45-min peremption.
+- `toutes-les-portes.sh` writes registry at `$JOURNAUX/registre.txt`; never verdict via markers/tube; `work/lancer_passe_18_12.sh` prepared.
+- Keep `en-cours` ≤2000 words and ≤10 bullets ≤80 words each; currently exactly 10 bullets; merge new results into existing bullets rather than adding 11th.
+- User prefers simplification/decoupage for context efficiency; roadmap now master index ~2k words + per-program pages 700–2k; `reports/README` near budget.
+- No final answer yet; continue autonomous work; push branch after final commit.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `bash tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Application groupée des dernières corrections documentaires
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n# en-cours\nrep('docs/pilotage/en-cours.md',[\n(\"docs remis à plat (roa … [7017 caractères tronqués]`
+
+  ```
+MISS docs/pilotage/references-non-regression.md 128 tests, 43,8 s
+  en-cours · 1787 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+2799 reports/README.md
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Correction de la dernière référence temporelle et de la fiche R21
+
+- **bash** `{"command": "grep -n \"43,8\\|44,12\\|porte-interlingua\" docs/pilotage/references-non-regression.md | head -10; echo '---'; grep -n \"Documents à écrire\\|Ce qui est mesuré\\|Étapes\\|Portes\" docs/pilotage/backlog/R21-memoire-travail-gist.md", "description": "Locate reference duration and R21 sect … [68 caractères tronqués]`
+
+  ```
+6:> depuis l'ajout de `porte-interlingua` (128 tests, verte isolément le 18/12) ; la passe complète
+66:- **Passe complète du 18/12** : `porte-interlingua` (113ᵉ porte) **verte isolément** (128 tests,
+67:  43,8 s) ; la passe complète de la ligne 113 est à jouer avant de clore le cycle, et son registre
+---
+21:## Ce qui est mesuré
+27:## Portes
+44:## Étapes
+50:## Documents à écrire
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation des corrections résiduelles (références, R21)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/references-non-regression.md'); t=p.read_text(); t=t.replace('43,8 s','44,12 s'); p.write_text(t)\np=pathlib.Path('docs/pilotage/backlog/R21-memoire-travail-gist.md'); t=p.read_text()\nt=t.replace('## Documents à écrire\\n\ … [845 caractères tronqués]`
+
+  ```
+revue de documentation · 1163 fiche(s) · 1641 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2461 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6759 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 64 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  frontière (3) : A6.2, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  en-cours · 1787 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  journal · 76 jour(s) · 468 session(s) · 4835 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de N4.16 : sélection diacritique incluant « î »
+
+- **subagent** `{"description": "N4.16 diacritiques inclure î", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 35 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`). GPU 1 uniqueme … [2267 caractères tronqués]`
+
+  ```
+started subagent 43dfce04-2a40-42f9-a4d6-febe5840ee03
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des corrections résiduelles d'audit avant N4.16
+
+- **bash** `{"command": "git status --short | head -20; git add docs && git commit -m \"Audit docs 18/12 — corrections résiduelles (renvois en-cours, roadmap A/B/N, manques, natif-plan, R21, références)\" | tail -5; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit residual documentation corrections", "work … [56 caractères tronqués]`

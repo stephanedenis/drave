@@ -9,7 +9,7 @@
 > **La roadmap** est [`../roadmap.md`](../roadmap.md) ; l'**analyse** qui a ouvert le programme R est
 > [`../../theorie/lecture-rapide.md`](../../theorie/lecture-rapide.md) ; l'**état courant** est
 > [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **50 fiches** : 20 pour R, 17 pour les lignes
-> ouvertes A/B/N, 13 pour le **programme I** ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
+> A/B/N, 13 pour le **programme I** ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
 
 ## Comment utiliser une fiche
 

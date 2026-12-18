@@ -1,8 +1,7 @@
 # Roadmap — programme A, le moteur (la drave, les flux)
 
 > **Résumé.** Le moteur est **mature** : A1–A8 ont leurs mesures. Les lignes ouvertes sont **A3.4**
-> (Colab bloqué), **A5.4** (ring matériel, 3/4 JTAG, carrier 0, DAC/CDR) et **A6.2** (flux et
-> routage appris mesurés jusqu'à ÷2 ; porte ÷10 non atteinte, 30B non relancé). **A8.3e** est fait
+> (Colab bloqué), **A5.4** (ring matériel, 3/4 JTAG, carrier 0, DAC/CDR) et **A6.2** (int4 groupé G=32 atteint la porte ÷10 vs top-2 sur le corpus de référence, graine 3/3 ; robustesse négative hors corpus FR/EN2 ; 30B non relancé). **A8.3e** est fait
 > mais la règle reste opt-in. **Charger** pour une tâche A ; l'état courant est dans
 > [`en-cours.md`](en-cours.md), l'index du plan dans [`roadmap.md`](roadmap.md).
 

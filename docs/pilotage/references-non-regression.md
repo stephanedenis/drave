@@ -64,7 +64,7 @@ de ce tableau est une régression : on la corrige avant de continuer.
 - **16/12 (nuit)** : **99 portes, 96 vertes, 3 rouges** — `indice`, `melange` tolérées ;
   `porte-tableaux` rouge de circonstance corrigée ; `cargo test` 167 verts.
 - **Passe complète du 18/12** : `porte-interlingua` (113ᵉ porte) **verte isolément** (128 tests,
-  43,8 s) ; la passe complète de la ligne 113 est à jouer avant de clore le cycle, et son registre
+  44,12 s) ; la passe complète de la ligne 113 est à jouer avant de clore le cycle, et son registre
   sera écrit dans `work/portes/<nom>/registre.txt`.
 - **Antérieur au 17/12** : [`reports/historique-passes-portes.md`](../../reports/historique-passes-portes.md)
   (passes du 24/11 au 13/12) et [`journal/`](../../journal/README.md).

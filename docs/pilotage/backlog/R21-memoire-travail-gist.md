@@ -47,10 +47,10 @@ Sans gist, le modèle ne comprend pas un document en plusieurs sections. N5 est 
 2. implémenter le tampon en entrée et le résumé par section
 3. mesurer multi-sections et citation ; écrire la fiche
 
-## Documents à écrire
+## Documents
 
-- `memoire-gist.md` (champs, taille, tampon, porte, dans `docs/implantation/`)
-- mettre à jour R2.1
+- [`rapport-r21-gist.md`](../../../reports/rapport-r21-gist.md) — mesuré le 04/12 : gist extractif ; restent gist appris, table d'entités, 32 sections.
+- reste à écrire : `memoire-gist.md` (champs, taille, tampon, porte, dans `docs/implantation/`).
 
 ## Voir aussi
 
