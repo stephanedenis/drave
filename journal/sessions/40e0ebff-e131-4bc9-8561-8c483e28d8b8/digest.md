@@ -12137,3 +12137,837 @@ en-cours · 1771 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
 ⏵ Commit de la vague 6 (N1 sous-chaînes négatif, A6.2 robustesse EN2 négative)
 
 - **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 6 — N1 sous-chaînes négatif (8/61), A6.2 int4 robustesse EN2 négative (0/2), état 1 771 mots, 1 162 fiches / 1 640 JSON\" | tail -6; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit  … [77 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2960]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit de la vague 6
+
+- **job_output** `{"job_id": "bash-2960", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 reports/n1-decodage-souschaines.json
+ create mode 100644 reports/rapport-a6.2-int4-robustesse-en2.md
+ create mode 100644 reports/rapport-n1-decodage-souschaines.md
+ create mode 100644 tools/a62_int4_robustesse_en2.py
+ create mode 100644 tools/n1_decodage_souschaines.py
+ create mode 100644 tools/tests/test_n1_decodage_souschaines.py
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la vague 7 : audit final des documents et A6.2 vraie graine
+
+- **subagent** `{"description": "Audit final documentation et contexte", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min, contexte léger. **RÈGLE ANTI-DÉBORDEMENT** : ne lis aucun fichier > 100 lignes d'un coup ; utilise `grep`, `sed`, python.\n\nOBJECTIF : audit final de … [2592 caractères tronqués]`
+- **subagent** `{"description": "A6.2 vraie graine initialisation", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`). CPU unique … [2366 caractères tronqués]`
+
+  ```
+started subagent 71aa6ae0-afc6-463b-9861-b2c5d8c73521
+  ```
+
+
+  ```
+started subagent f84d95c3-8a95-4ed3-937c-39e556768a38
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état Git après la vague 6
+
+- **bash** `{"command": "git log --oneline -4; echo '---'; git status --short | head -20; date", "description": "Check latest commit and working tree", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+af628944c Vague 6 — N1 sous-chaînes négatif (8/61), A6.2 int4 robustesse EN2 négative (0/2), état 1 771 mots, 1 162 fiches / 1 640 JSON
+a358b1d37 Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160 fiches / 1 638 JSON
+418eeb944 Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fiches / 1 635 JSON
+db5a68d4f Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour
+---
+ven 18 déc 2026 12:42:11 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la vague 7 (audit final et A6.2 vraie graine)
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; ls -lt work/a62-graine-reelle 2>/dev/null | head -15; echo '---'; git status --short | head -15", "description": "Wait and check wave7 progress", "workdir": "/home/stephane/Data13TB/steph … [20 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:42:41 EST
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de la vague 7
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; ls -lt work/a62-graine-reelle 2>/dev/null | head -15; ps -eo pid,etime,pcpu,cmd | grep -E 'graine|a62_flux|python3 -' | grep -v grep | head -8", "description": "Wait and check A6.2 true-s … [76 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:43:19 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur l'audit final et A6.2 graine réelle
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; ls -lt work/a62-graine-reelle 2>/dev/null | head -15; echo '---'; git status --short | head -20", "description": "Wait and check wave7 files", "workdir": "/home/stephane/Data13TB/stephane … [17 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:43:53 EST
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'avancement de la vague 7
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; ls -lt work/a62-graine-reelle 2>/dev/null | head -15; git status --short | head -25; ps -eo pid,etime,pcpu,cmd | grep -E 'a62_|graine|python3' | grep -vE 'grep|docwatch|fail2ban|ebook|cal … [129 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:44:28 EST
+   2277  8-13:33:38  0.0 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   3352  8-13:33:31  0.1 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du budget T0 après nettoyage
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | grep -E 'T0 max|en-cours|roadmap|violation' | head -10", "description": "Check T0 budget and top documents", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2344    153   T1   3200  docs/pilotage/roadmap.md
+  T0 max : 3896 mots (budget 4 000)
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la vague 7 (audit doc, A6.2 graine réelle)
+
+- **bash** `{"command": "sleep 30; date; git status --short | head -30; echo '---'; ls -lt work/a62-graine-reelle tools/n1_decodage_souschaines.py 2>/dev/null | head -10; ls -l reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null", "description": "Wait and check wave7 progress", "workdir": "/home/stephane/Dat … [31 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:45:12 EST
+---
+-rw-------. 1 stephane stephane 22793 18 déc 12:33 tools/n1_decodage_souschaines.py
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des premiers artefacts de la vague 7
+
+- **bash** `{"command": "sleep 30; date; git status --short | head -30; ls -lt work/a62-graine-reelle 2>/dev/null | head -10; ls -l tools/a62_flux_int6_graine.py reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null", "description": "Wait and check wave7 outputs", "workdir": "/home/stephane/Data13TB/stephane/G … [15 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:45:48 EST
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des retours de la vague 7
+
+- **bash** `{"command": "sleep 30; date; git status --short | head -30; ls -lt work/a62-graine-reelle 2>/dev/null | head -10; ls -l tools/a62_flux_int6_graine.py reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'a62_|graine|python3 ' | grep -vE 'grep|docwatch|fail2ban| … [136 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:46:24 EST
+?? tools/a62_flux_int6_graine.py
+-rw-------. 1 stephane stephane 5342 18 déc 12:46 tools/a62_flux_int6_graine.py
+   3352  8-13:35:27  0.1 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats A6.2 graine réelle et audit final
+
+- **bash** `{"command": "sleep 20; date; ls -lt work/a62-graine-reelle 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'a62_flux_int6_graine' | grep -v grep | head -5; git status --short | head -20", "description": "Wait and check wave7 progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/ … [9 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:46:50 EST
+?? tools/a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la vague 7
+
+- **bash** `{"command": "sleep 20; date; ps -eo pid,etime,pcpu,cmd | grep -E 'a62_flux_int6_graine|revue_documentation|taille_documents|porte-tableaux' | grep -v grep | head -8; ls -lt work/a62-graine-reelle 2>/dev/null | head -10; git status --short | head -20", "description": "Wait and check active processes  … [73 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:47:15 EST
+?? tools/a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des exécutions de la vague 7
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/a62-graine-reelle 2>/dev/null | head -12; ls -l reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; git status --short | head -25", "description": "Wait and check wave7 progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:47:53 EST
+?? tools/a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'exécution A6.2 graine réelle
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/a62-graine-reelle 2>/dev/null | head -12; ls -l reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'graine|a62_flux' | grep -v grep | head -5; git status --short | head -20", "description": "Wait and check A6.2 true-se … [76 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:48:29 EST
+?? tools/a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A6.2 graine réelle et audit final
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/a62-graine-reelle 2>/dev/null | head -12; ls -l reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; git status --short | head -20; ps -eo pid,etime,pcpu,cmd | grep -E 'graine|a62_flux' | grep -v grep | head -5", "description": "Wait and check A6.2 true-se … [76 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:49:11 EST
+total 4
+-rw-r--r--. 1 stephane stephane 798 18 déc 12:48 pre_enregistrement.json
+?? tools/a62_flux_int6_graine.py
+1976757       00:31  0.2 bash -c time ~/gpu-env/bin/python tools/a62_flux_int6_graine.py --mesure --json reports/a6.2-int4-graine-reelle.json
+1976764       00:31  109 /home/stephane/gpu-env/bin/python tools/a62_flux_int6_graine.py --mesure --json reports/a6.2-int4-graine-reelle.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la mesure A6.2 graine réelle
+
+- **bash** `{"command": "sleep 30; date; ps -eo pid,etime,pcpu,cmd | grep -E 'a62_flux_int6_graine' | grep -v grep | head -4; ls -lt work/a62-graine-reelle | head -12; ls -l reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null", "description": "Wait and check A6.2 true-seed run", "workdir": "/home/stephane/Da … [32 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:49:45 EST
+total 8
+-rw-r--r--. 1 stephane stephane 1138 18 déc 12:49 resume.txt
+-rw-r--r--. 1 stephane stephane  798 18 déc 12:48 pre_enregistrement.json
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du résumé A6.2 graine réelle
+
+- **bash** `{"command": "cat work/a62-graine-reelle/resume.txt", "description": "Read A6.2 real-seed summary", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+A6.2 int4 G=32 graine réelle — POSITIF_GRAINE_3_SUR_3 (3/3)
+  modèle /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm · corpus /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_en_val.txt · seq 128
+  politique etat top-1 init aléatoire 0.01 · seeds [0, 1, 2] · epochs 250 · lr 0.05
+  flux int4_g32 = 727920 o/jeton (seuil 931737.6)
+  seed      L2  fid_t1   PPL f32  PPL int4   écart%  PPL int2  porte
+     0   1e-04  0.9930   32.2777   32.3338   +0.174   35.3948    OUI
+     1   1e-04  0.9928   32.3484   32.3643   +0.049   35.5061    OUI
+     2   1e-04  0.9774   31.8656   31.9996   +0.421   35.3325    OUI
+  stabilité PPL f32 [31.8656 ; 32.3484] étendue 0.4828 · PPL int4 [31.9996 ; 32.3643] étendue 0.3647
+  fidélité top-1 [0.9774 ; 0.993] · poids distincts 3/3 · L2 {'0': 0.0001, '1': 0.0001, '2': 0.0001}
+  déterminisme (seed 0) : True (écart poids 0.0, écart PPL 0.0)
+  contrôle int2 toutes graines chute=True · étiquettes permutées : PPL f32 34.4075 (fid 0.1896), échec confirmé=True
+  original intact=True · refus nommés=True · JSON strict=True · durée 29.614 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport A6.2 graine réelle et de l'audit final
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-a6.2-int4-graine-reelle.md reports/a6.2-int4-graine-reelle.json 2>/dev/null; ls -lt tools/tests/test_a62_flux_int6_graine.py 2>/dev/null; echo '---'; git status --short | head -20", "description": "Wait and check A6.2 true-seed … [71 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:50:18 EST
+-rw-r--r--. 1 stephane stephane 12614 2026-12-18 12:49 reports/a6.2-int4-graine-reelle.json
+-rw-------. 1 stephane stephane 8162 18 déc 12:50 tools/tests/test_a62_flux_int6_graine.py
+---
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+?? reports/a6.2-int4-graine-reelle.json
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des modifications inattendues de l'audit dans deux fiches backlog
+
+- **bash** `{"command": "git diff -- docs/pilotage/backlog/R21-memoire-travail-gist.md docs/pilotage/backlog/R44-encodeur-visuel.md | head -120", "description": "Review backlog edits made during audit", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+diff --git a/docs/pilotage/backlog/R21-memoire-travail-gist.md b/docs/pilotage/backlog/R21-memoire-travail-gist.md
+index 8d0e3d462..058ae8051 100644
+--- a/docs/pilotage/backlog/R21-memoire-travail-gist.md
++++ b/docs/pilotage/backlog/R21-memoire-travail-gist.md
+@@ -1,7 +1,7 @@
+ # R21 — Mémoire de travail et gist
+ 
+-> **Statut** : spécifiée · **Priorité** : P1 · **Programme** : R · **Dépend de** : R01, R11 · **Contraint par** : la mémoire à 8 pas est négative (mesuré)
+-> **Ligne de roadmap** : R2.1 · **Fiche de résultat attendue** : rapport-r21-memoire-gist.md (à créer dans `reports/`)
++> **Statut** : partiel · **Priorité** : P1 · **Programme** : R · **Dépend de** : R01, R11 · **Contraint par** : la mémoire à 8 pas est négative (mesuré)
++> **Ligne de roadmap** : R2.1 · **Fiche de résultat** : [`rapport-r21-gist.md`](../../../reports/rapport-r21-gist.md) (mesuré 04/12 : gist extractif ; restent gist appris, table d'entités, 32 sections)
+ > **Résumé** : Tenir un état de résumé, une table d'entités et de faits, et un tampon en entrée.
+ > **Glossaire** : [gist](../../theorie/glossaire/entrees/gist.md) · [closed-book](../../theorie/glossaire/entrees/closed-book.md) · [span](../../theorie/
+… [1193 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports A6.2 graine réelle et audit final
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; git status --short | head -30; echo '---'; ls -lt work/a62-graine-reelle | head -8", "description": "Wait and check wave7 reports", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtr … [6 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:50:56 EST
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+---
+total 8
+-rw-r--r--. 1 stephane stephane 1138 18 déc 12:49 resume.txt
+-rw-r--r--. 1 stephane stephane  798 18 déc 12:48 pre_enregistrement.json
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `bash tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Revue des modifications de l'audit final (AGENTS, backlog, index, README)
+
+- **bash** `{"command": "git diff -- AGENTS.md docs/pilotage/backlog/index.md docs/pilotage/backlog/A6.2-moe-local.md docs/pilotage/backlog/N4-usage-sft.md docs/pilotage/backlog/dependances.md reports/README.md | head -260", "description": "Inspect audit modifications across allowed/excluded files", "workdir":  … [50 caractères tronqués]`
+
+  ```
+diff --git a/AGENTS.md b/AGENTS.md
+index 94d4a6c47..3a5ee16b7 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -23,13 +23,13 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
+    `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+ 2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+    rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+-   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
++   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+    résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+ 3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+    tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   
+… [18285 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la correction « 400 hasards » dans reports/README
+
+- **bash** `{"command": "grep -rn \"bats\\? .*hasards\\|400\\|500\" reports/rapport-sonde-atomes-3b.md reports/rapport-sonde-atomes.md 2>/dev/null | head -20", "description": "Verify hasards count in sonde atomes report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+reports/rapport-sonde-atomes-3b.md:6:> **Contrôle de la table** : la table 14 → 7 bat 400 regroupements aléatoires de même taille à partir de la couche 12 (p 0,0025–0,055), pas à la couche 0 (p 0,26–0,32) — la structure est **construite par la profondeur**, pas un effet de fréquence (§ 4 bis).
+reports/rapport-sonde-atomes-3b.md:64:La cible 7 est une **projection linéaire** de la cible 14 : un regroupement en 7 dimensions peut être plus lisible simplement parce qu'il débruite, sans que la table a priori soit la bonne. Contrôle : **400 regroupements aléatoires** des 14 atomes en 7 groupes de **même taille** (2, 1, 1, 3, 2, 4, 1), même sonde, même couche (`tools/table_14_7_controle.py`, [JSON](sonde-atomes-3b-table.json)).
+reports/rapport-sonde-atomes-3b.md:78:**Réserves.** 14 tests non corrigés (7 couches × 2 sondes) : au seuil de Bonferroni 0,0036, seul le point L36/B (0,0025) passe ; l'argument est la **tendance**, pas un point. Les regroupements gardent les tailles de la table ; une table de tailles différentes n'est pas testée, et 400 tirages ne résolvent pas un p en dessous de 0,0025. (Un premier passage à 500 tirages avait donné les mêmes conclusions ; c'est 400 que le JSON et 
+… [251 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports finaux de la vague 7
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-a6.2-int4-graine-reelle.md 2>/dev/null; git status --short | head -30; echo '---'; git diff --stat | tail -10", "description": "Wait and check final wave7 files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:51:38 EST
+-rw-------. 1 stephane stephane 7861 2026-12-18 12:51 reports/rapport-a6.2-int4-graine-reelle.md
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? reports/rapport-a6.2-int4-graine-reelle.md
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+---
+ AGENTS.md                                         | 4 ++--
+ docs/pilotage/backlog/A6.2-moe-local.md           | 4 ++--
+ docs/pilotage/backlog/N4-usage-sft.md             | 2 +-
+ docs/pilotage/backlog/R21-memoire-travail-gist.md | 4 ++--
+ docs/pilotage/backlog/R44-encodeur-visuel.md      | 2 +-
+ docs/pilotage/backlog/dependances.md              | 4 ++--
+ docs/pilotage/backlog/index.md                    | 2 +-
+ reports/README.md                                 | 6 +++---
+ 8 files changed, 14 insertions(+), 14 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict A6.2 graine réelle
+
+- **bash** `{"command": "sed -n '1,20p' reports/rapport-a6.2-int4-graine-reelle.md", "description": "Read A6.2 true-seed verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# A6.2 — int4 groupé G=32 à la graine réelle (politique à init aléatoire, seeds 0/1/2) : porte **ATTEINTE 3/3**
+- **Chiffre** : pour les 3 graines (0, 1, 2), la qualité int4 G=32 reste **≤ 1,01 × la PPL f32 du même seed** et le flux vaut **727 920 o/jeton ≤ 931 737,6** → **verdict pré-enregistré POSITIF_GRAINE_3_SUR_3** ; aucun négatif nommé.
+- **Chiffre par seed** : seed 0 PPL f32 **32,2777** / int4 **32,3338** (écart **+0,174 %**, seuil 32,600477) ; seed 1 **32,3484** / **32,3643** (+0,049 %, seuil 32,671884) ; seed 2 **31,8656** / **31,9996** (+0,421 %, seuil 32,184256).
+- **Mesure** : `~/gpu-env/bin/python tools/a62_flux_int6_graine.py --mesure --json reports/a6.2-int4-graine-reelle.json` → **29,614 s** (CPU, 1 thread), JSON strict sans NaN/Inf ; tests **5 verts** en **7,251 s** (`~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6_graine -v`).
+- **Dispositif** : `work/n2h/base-propre.drvm` (11,8 M, 6 blocs, 8 experts), corpus `data/corpus_en_val.txt`, splits disjoints 0..2048 / 10000..10512 / 20000..21024 (fuite 0), seq 128, politique linéaire `etat` top-1, **init aléatoire `0.01 * torch.randn(..., generator=g)`**, 250 époques, lr 0,05, L2 choisie sur dev (1e-4 pou
+… [2216 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du verdict A6.2 graine réelle (3/3) dans les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/backlog/A6.2-moe-local.md',[\n(\"seuil relatif du CLI co … [4916 caractères tronqués]`
+
+  ```
+en-cours · 1782 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A6.2 — flux, routage, quantification (17–18/12).** Flux 16
+2799 reports/README.md
+  ```
+
+### 👤 Utilisateur
+
+Agent f84d95c3-8a95-4ed3-937c-39e556768a38 sent a message: 
+A6.2 int4 G=32 graine réelle terminé : POSITIF_GRAINE_3_SUR_3 (critère pré-enregistré).
+- Politique linéaire `etat` top-1 réentraînée avec init aléatoire W,b = 0.01*randn(generator=g), torch.manual_seed(seed), seeds 0/1/2, mêmes hyperparamètres (250 époques, lr 0.05, L2 choix dev 1e-4 pour les 3, splits 0/2048, 10000/512, 20000/1024, seq 128, corpus data/corpus_en_val.txt, modèle work/n2h/base-propre.drvm, CPU 1 thread).
+- Résultats par seed (PPL f32 / PPL int4 G=32 / écart / seuil 1,01×f32 / fidélité top-1) : seed 0 32,2777 / 32,3338 / +0,174 % / 32,600477 / 0,9930 ; seed 1 32,3484 / 32,3643 / +0,049 % / 32,671884 / 0,9928 ; seed 2 31,8656 / 31,9996 / +0,421 % / 32,184256 / 0,9774. Flux int4 G=32 = 727 920 o/jeton (÷12,8 vs top-2 9 317 376, ÷51,2 vs dense 37 269 504) ≤ 931 737,6, indépendant de la graine. Stabilité : étendues PPL f32 0,4828 et int4 0,3647 ; poids distincts 3/3 (écart max W 0,058–0,073).
+- Contrôles négatifs : int2 G=32 PPL 35,3948 / 35,5061 / 35,3325 (chute confirmée 3/3) ; étiquettes permutées (seed 0, L2 1e-4) fidélité top-1 0,1896, PPL f32 34,4075 (+6,598 % vs seuil 32,600477), échec confirmé. Déterminisme seed 0 : écart max poids 0,0, empreinte identique, PPL 32,2777 deux fois, fidélité identique. Modèle original intact (SHA+empreinte), 8 refus nommés, JSON strict OK.
+- Commande : ~/gpu-env/bin/python tools/a62_flux_int6_graine.py --mesure --json reports/a6.2-int4-graine-reelle.json → 29,614 s. Tests : ~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6_graine -v → 5 tests OK en 7,251 s.
+- Fichiers créés (aucun existant modifié, aucun commit) : tools/a62_flux_int6_graine.py, tools/tests/test_a62_flux_int6_graine.py, reports/rapport-a6.2-int4-graine-reelle.md, reports/a6.2-int4-graine-reelle.json, work/a62-graine-reelle/pre_enregistrement.json et resume.txt.
+- Limites : petit modèle 11,8 M, un corpus anglais, 1 024 jetons test, 3 graines, init faible 0,01, PTQ sans calibration, flux en octets ; aucune généralisation au 30B, pas de FR/wikitext2.
+- Ligne pour en-cours (≤60 mots) : A6.2 int4 G=32 : graine réelle testée (init aléatoire 0,01, seeds 0/1/2) — porte tenue 3/3 (PPL int4 31,9996–32,3643 vs f32 31,8656–32,3484, écart ≤0,42 %, flux 727 920 ≤ 931 737,6) ; contrôles int2/étiquettes permutées et déterminisme OK ; JSON+rapport créés, aucun commit.
+
+### 🤖 Assistant
+
+⏵ Raccourcissement de la puce A6.2 après ajout graine réelle
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"- **A6.2 — flux, routage, quantification (17–18/12).** Flux 16,6 Mo = 3,12 %, experts 1,097 Go/jeton ; routage ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12 … [1343 caractères tronqués]`
+
+  ```
+en-cours · 1776 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 👤 Utilisateur
+
+Background subagent f84d95c3-8a95-4ed3-937c-39e556768a38 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — POSITIF_GRAINE_3_SUR_3 : int4 G=32 tient sur les 3 seeds (0,1,2) avec politique à init aléatoire 0,01 ; PPL f32/int4 : 32,2777/32,3338 (+0,174 %), 32,3484/32,3643 (+0,049 %), 31,8656/31,9996 (+0,421 %) ; flux 727 920 ≤ 931 737,6 o/jeton.
+2. fichiers — tools/a62_flux_int6_graine.py ; tools/tests/test_a62_flux_int6_graine.py ; reports/rapport-a6.2-int4-graine-reelle.md ; reports/a6.2-int4-graine-reelle.json ; work/a62-graine-reelle/ (pre_enregistrement.json, resume.txt).
+3. mesure — ~/gpu-env/bin/python tools/a62_flux_int6_graine.py --mesure --json reports/a6.2-int4-graine-reelle.json → 29,614 s, JSON strict OK ; tests : ~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6_graine -v → 5 tests OK en 7,251 s.
+4. contrôle négatif — int2 G=32 : PPL 35,3948/35,5061/35,3325 (chute confirmée 3/3) ; étiquettes permutées : fidélité 0,1896, PPL f32 34,4075 (+6,598 % vs seuil 32,600477), échec confirmé ; déterminisme seed 0 : écart poids 0,0, PPL 32,2777 deux fois.
+5. ce qui pourrait le rendre faux — 3 seeds seulement, init faible 0,01 (politiques proches), un corpus anglais, 1 024 jetons test, PTQ sans calibration, flux compté en octets.
+6. limites — petit modèle local 11,8 M uniquement, pas de FR/wikitext2 ni 30B, pas de latence matérielle.
+7. prochaine action — tester la robustesse de graine sur wikitext2/FR, avec calibration/QAT, puis transposer au 30B.
+8. diff d'état — ligne pour en-cours (≤ 60 mots) : A6.2 int4 G=32 : graine réelle testée (init aléatoire 0,01, seeds 0/1/2) — porte tenue 3/3 (PPL int4 31,9996–32,3643 vs f32 31,8656–32,3484, écart ≤0,42 %, flux 727 920 ≤ 931 737,6) ; contrôles int2/étiquettes permutées et déterminisme OK ; JSON+rapport créés, aucun commit.
+9. commit — aucun (aucun git add, aucun fichier existant modifié).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Point sur l'audit final et préparation du commit vague 7
+
+- **bash** `{"command": "date; git status --short | head -30; echo '---'; git diff --stat | tail -15; python3 tools/revue_documentation.py 2>&1 | tail -5; python3 tools/sessions.py --check | tail -2; python3 tools/taille_documents.py 2>&1 | tail -3", "description": "Check audit changes and validators", "workdir … [53 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:52:19 EST
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? reports/rapport-a6.2-int4-graine-reelle.md
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+---
+ AGENTS.md                                         | 4 ++--
+ docs/pilotage/backlog/A6.2-moe-local.md           | 6 +++---
+ docs/pilotage/backlog/N4-usage-sft.md             | 2 +-
+ docs/pilotage/backlog/R21-memoire-travail-gist.md | 4 ++--
+ docs/pilotage/backlog/R44-encodeur-visuel.md      | 2 +-
+ docs/pilotage/backlog/dependances.md              | 4 ++--
+ docs/pilotage/backlog/index.md                    | 2 +-
+ docs/pilotage/en-cours.md                         | 2 +-
+ docs/pilotage/manques.md                          | 3 ++-
+ docs/pilotage/roadmap-a-moteur.md                 | 2 +
+… [799 caractères tronqués]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [inactive] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [inactive] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [inactive] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [inactive] — A6.2 flux int6/int4 groupés
+1675720e-7cd5-4e00-be86-ecf52ac8c8cf [inactive] — N6.7 OCR brut échantillon
+778e3881-ad18-4228-9a49-dc9ad5c4a5c9 [inactive] — A6.2 flux int6/int4 (incrémental)
+a619f656-2491-44a5-ac0a-d1fb07c00e6a [inactive] — N4.13 diacritiques augmentation
+4d47d0b0-17d9-41f5-a045-508e97833420 [inactive] — N6.6f proxy v14 complet
+a
+… [808 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la clôture de l'audit final
+
+- **bash** `{"command": "sleep 15; date; git status --short | head -25; ls -l tools/tests/test_a62_flux_int6_graine.py 2>/dev/null", "description": "Wait for audit final report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:52:46 EST
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? reports/rapport-a6.2-int4-graine-reelle.md
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+-rw-------. 1 stephane stephane 8162 18 déc 12:50 tools/tests/test_a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport de l'audit final
+
+- **bash** `{"command": "sleep 15; date; git status --short | head -20", "description": "Wait for audit completion", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:53:08 EST
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? reports/rapport-a6.2-int4-graine-reelle.md
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation du test A6.2 graine réelle et mise à jour des compteurs
+
+- **bash** `{"command": "set +e\ntimeout 120 ~/gpu-env/bin/python -m unittest tools.tests.test_a62_flux_int6_graine 2>&1 | tail -5; echo \"graine:$?\"\npython3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"| fichiers / JSON de résultats | **1162** / **1 … [974 caractères tronqués]`
+
+  ```
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 7.155s
+
+OK
+graine:0
+  en-cours · 1779 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1163 fiche(s) · 1641 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur l'audit final et préparation du commit vague 7
+
+- **bash** `{"command": "sleep 15; date; git status --short | head -25; echo '---'; ls -l reports/INDEX.md reports/README.md", "description": "Wait and check audit completion status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:53:54 EST
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? reports/rapport-a6.2-int4-graine-reelle.md
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+---
+-rw-r--r--. 1 stephane stephane 164061 18 déc 12:52 reports/INDEX.md
+-rw-r--r--. 1 stephane stephane  24362 18 déc 12:52 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport final de l'audit
+
+- **bash** `{"command": "sleep 15; date; git status --short | head -20; ls -lt /tmp/dsh-* 2>/dev/null | head -5", "description": "Wait for audit final report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:54:15 EST
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? reports/rapport-a6.2-int4-graine-reelle.md
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+-rw-r--r--. 1 stephane stephane 44068 14 déc 17:20 /tmp/dsh-pkgs.txt
+-rw-r--r--. 1 stephane stephane    13 14 déc 17:09 /tmp/dsh-web-open.log
+-rw-r--r--. 1 stephane stephane  1706 11 déc 09:36 /tmp/dsh-boot-panini.log
+
+/tmp/dsh-subprocess-launch-DFcj5h:
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la conclusion de l'audit final
+
+- **bash** `{"command": "sleep 20; date; git status --short | head -20", "description": "Wait for audit completion", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 12:54:41 EST
+ M AGENTS.md
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/R44-encodeur-visuel.md
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/README.md
+?? reports/a6.2-int4-graine-reelle.json
+?? reports/rapport-a6.2-int4-graine-reelle.md
+?? tools/a62_flux_int6_graine.py
+?? tools/tests/test_a62_flux_int6_graine.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des processus de l'audit final
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E 'revue_documentation|taille_documents|porte-tableaux|verifier_schemas|index_reports|python3' | grep -vE 'grep|docwatch|fail2ban|ebook|calibre' | head -12; date", "description": "Check running processes for audit agent", "workdir": "/home/stephane/Data … [30 caractères tronqués]`
+
+  ```
+2277  8-13:44:01  0.0 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   3352  8-13:43:54  0.1 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+ven 18 déc 2026 12:54:51 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Demande de clôture à l'audit final et validations globales
+
+- **send_message** `{"agent_id": "71aa6ae0-afc6-463b-9861-b2c5d8c73521", "message": "Merci de conclure maintenant avec ton rapport de 10 lignes ; ne modifie plus aucun fichier. Les validateurs passent de notre côté."}`
+
+  ```
+message delivered to agent 71aa6ae0-afc6-463b-9861-b2c5d8c73521
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py && python3 tools/revue_documentation.py 2>&1 | tail -3 && bash tools/porte-tableaux.sh 2>&1 | tail -3 && python3 tools/taille_documents.py 2>&1 | tail -3 && python3 tools/verifie_journal.py | tail -2 && python3 tools/verifier_schemas.py 2>&1 | tail -2 & … [259 caractères tronqués]`
+
+  ```
+en-cours · 1779 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1163 fiche(s) · 1641 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2461 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6756 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 64 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  journal · 76 jour(s) · 466 session(s) · 4822 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sourc
+… [379 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la vague 7 (audit final, A6.2 graine réelle 3/3)
+
+- **bash** `{"command": "git add docs reports tools AGENTS.md && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 7 — audit final docs (AGENTS/backlog/README), A6.2 int4 graine réelle 3/3 ; 1 163 fiches / 1 641 JSON\" | tail -5; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit wave7 re … [85 caractères tronqués]`

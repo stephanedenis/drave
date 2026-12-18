@@ -58,7 +58,7 @@ long est `R01 → R02 → R03 → R31 → R32 → R51`.
 | R11 | [Contexte hiérarchique et état de section](R11-contexte-hierarchique.md) | spécifiée | P1 | R01, N1, N2 | R1.1 |
 | R12 | [Curriculum de contexte long](R12-curriculum-contexte.md) | spécifiée | P1 | R11 | R1.2 |
 | R13 | [Tokenisation : octets ou BPE](R13-tokenisation-bpe.md) | mesurée | P2 | — | R1.3 |
-| R21 | [Mémoire de travail et gist](R21-memoire-travail-gist.md) | spécifiée | P1 | R01, R11 | R2.1 |
+| R21 | [Mémoire de travail et gist](R21-memoire-travail-gist.md) | partiel | P1 | R01, R11 | R2.1 |
 | R22 | [Mémoire épisodique et relecture](R22-memoire-episodique.md) | spécifiée | P2 | R01, R21 | R2.2 |
 | R31 | [Restitution : SFT de lecture](R31-restitution-sft.md) | spécifiée | P1 | R01, R03, R21 | R3.1 |
 | R32 | [Citations et provenance](R32-citations-provenance.md) | spécifiée | P2 | R31, R01, R21 | R3.2 |

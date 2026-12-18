@@ -1,7 +1,7 @@
 # N4 — Usage : SFT, service, sûreté
 
 > **Statut** : partiel · **Priorité** : P1 · **Programme** : N · **Dépend de** : — · **Plafonné par** : N2 (la qualité du student)
-> **Ligne de roadmap** : N4 · **Fiche de résultat attendue** : rapport-n4-usage.md (à créer dans `reports/`)
+> **Ligne de roadmap** : N4 · **Fiches de résultat** : [`N4.9`](../../../reports/rapport-n4-9-regles-analogues.md) · [`N4.10`](../../../reports/rapport-n4-10-split-regles.md) · [`N4.11`](../../../reports/rapport-n4-11-couverture-regles.md) · [`N4.12`](../../../reports/rapport-n4-12-robustesse.md) · [`N4.13`](../../../reports/rapport-n4-13-diacritiques.md) · [`N4.14`](../../../reports/rapport-n4-14-seed2.md) · [`N4.15`](../../../reports/rapport-n4-15-multiseed.md)
 > **Résumé** : Rendre le natif utilisable : répondre, s'arrêter, suivre une consigne, servir sur une API.
 > **Glossaire** : [SFT](../../theorie/glossaire/entrees/sft.md) · [perplexité](../../theorie/glossaire/entrees/perplexite.md) · [jeton](../../theorie/glossaire/entrees/jeton.md).
 

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-18, 12 h 40 HNE (**A6.2** int4 G=32 atteint sur le seul corpus de référence, robustesse négative FR/EN2 ; **N4.13–15** 78/80, 5 seeds 75,00 ± 2,55 ; **v14** pièces 1–4 ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **1 162 f. / 1 640 JSON**)**
+**Mis à jour : 2026-12-18, 12 h 40 HNE (**A6.2** int4 G=32 atteint sur le seul corpus de référence, robustesse négative FR/EN2 ; **N4.13–15** 78/80, 5 seeds 75,00 ± 2,55 ; **v14** pièces 1–4 ; **N6.7 clos** 75/76 bruts, pont 0,4753 ; **1 163 f. / 1 641 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -16,7 +16,7 @@
 - **Ambition** : un état court, fiable et reprenable ; des tâches mesurées livrées sans attendre.
 - **Stratégie** : réécriture et découpage des docs, portes ciblées puis passe complète, sous-agents 2–4 par vague, intégration et commit par le principal.
 - **Objectif final** : docs cohérents committés, passe complète des 113 portes, résultats mesurés/écrits/committés jusqu'à 17 h.
-- **Ce qu'elle fait** : docs remis à plat (roadmap découpée A/B/N/R, état 1 868 mots, backlog 50/68/3) ; vagues 1–6 livrées : N4.11–15, A6.2 int4 + robustesse FR/EN2, N1 rôles/sous-chaînes, v14 pièces 1–4, OCR brut 75/76 + pont 0,4753 + diagnostic PDF vectoriel (N6.7 clos), audit docs 15 fichiers ; passe complète des 113 portes à lancer.
+- **Ce qu'elle fait** : docs remis à plat (roadmap découpée A/B/N/R, état 1 868 mots, backlog 50/68/3) ; vagues 1–7 livrées : N4.11–15, A6.2 int4 + robustesse FR/EN2 + graine réelle 3/3, N1 rôles/sous-chaînes, v14 pièces 1–4, OCR brut 75/76 + pont 0,4753 + diagnostic PDF vectoriel (N6.7 clos), audit final docs ; passe complète des 113 portes à lancer.
 - **Ce que font les autres** : session Coût en pause (Windows).
 - **Prochaine action** : lancer la passe complète des 113 portes, puis clôturer la journée à 17 h.
 - **Bloquants** : aucun.
@@ -39,7 +39,7 @@
 ## Ce qui est en cours
 
 - **I — interactions (17–18/12).** I01–I12 clos/mesurés ; **I13 Interlingua** mesuré : 6 chantiers, vagues 1–10, **713 tests**, `porte-interlingua` **128 tests**, gold de référence non humain 1 014 items. Limites nommées : gold humain T15/B13, ACME/HSM, décodeur hybride non full neural, tête DRVM hors binaire Rust, A6.2 ÷10/30B. [Synthèse](../../reports/rapport-interlingua-synthese.md).
-- **A6.2 — flux, routage, quantification (17–18/12).** Flux 16,6 Mo = 3,12 %, experts 1,097 Go/jeton ; routage appris ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 / ÷51,2 dense → porte ÷10 vs top-2 atteinte sur le seul corpus de référence** ; **robustesse négative** : FR +1,64 %, wikitext2 +1,58 %, corpus_en +1,75 % ; **30B non relancé** ([routage](../../reports/rapport-a6.2-routage-appris.md) · [int6](../../reports/rapport-a6.2-flux-int6.md) · [robustesse](../../reports/rapport-a6.2-int4-robustesse.md) · [EN2](../../reports/rapport-a6.2-int4-robustesse-en2.md)).
+- **A6.2 — flux, routage, quantification (17–18/12).** Flux 16,6 Mo = 3,12 % ; routage ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 vs top-2 atteinte sur le corpus de référence** ; **graine réelle 3/3** (init aléatoire 0/1/2, écart ≤ 0,42 %) ; **robustesse hors corpus négative** : FR +1,64 %, wikitext2 +1,58 %, corpus_en +1,75 % ; 30B non relancé ([routage](../../reports/rapport-a6.2-routage-appris.md) · [int6](../../reports/rapport-a6.2-flux-int6.md) · [graine](../../reports/rapport-a6.2-int4-graine-reelle.md) · [EN2](../../reports/rapport-a6.2-int4-robustesse-en2.md)).
 - **N1 neural — naturel 10× (17/12).** 45 000 paires, 1 000 val/test, 500 externes ; **24k : 13/61 (21,31 %), F1 0,474** ; 32k : 11/61, **F1 0,505**, littérature 10,67 %, externe 6,6 % ; gabarits 96–99 % ; **critère 50 %/F1 0,5 non atteint**, **N1 classique reste défaut** ([fiche](../../reports/rapport-n1-neural-naturel-10x.md)).
 - **N1 surface, adaptateur, décodages (17–18/12).** Projection neutre : fuite **2 438 → 0**, 171/171 prédications, miroir 28/64 ; `N1Neural` + repli 8/8 ; décodage contraint/beam 8/61 vs 9/61 ; **rôles connus 8/61 F1 0,3730** et **sous-chaînes exactes 8/61 F1 0,3718** vs standard 9/61 F1 0,4308 (négatifs) ([surface](../../reports/rapport-n1-surface-v2.md) · [adaptateur](../../reports/rapport-n1-neural-adapter.md) · [décodage](../../reports/rapport-n1-neural-decode.md) · [rôles](../../reports/rapport-n1-decodage-roles.md) · [sous-chaînes](../../reports/rapport-n1-decodage-souschaines.md)).
 - **N2 — porte re-pinnée, palier 1 v4 (17/12).** Porte sur `142m_rope_8k.pt` : val **2,6835**, test 2,7368, manque **0,1835** ; critère v4 : aucun candidat ne passe A, B échoue → **palier 1 non validé** ; **34 M RoPE** rechargé et évalué en confirmation : refusé R2 (0,0920), verdict inchangé ([re-pin](../../reports/rapport-porte-n2-repin.md) · [v4](../../reports/palier1-critere-v4.md) · [confirmation](../../reports/rapport-palier1-critere-v4-confirmation.md)).
@@ -55,7 +55,7 @@
 |---|---|---|
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1162** / **1640** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1163** / **1641** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **162** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | dernière passe complète | **17/12 13 h 36** : 112 portes, 109 vertes, 3 rouges — `indice` (859 s) et `melange` (105 s) tolérées ; `sessions` corrigée/rejouée verte | `work/portes/jour-1217/registre.txt` (local) |

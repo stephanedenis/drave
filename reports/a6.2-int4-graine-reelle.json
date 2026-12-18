@@ -1,0 +1,442 @@
+{
+ "schema": "drave.a6.2-int4-graine-reelle",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne": "A6.2",
+ "titre": "A6.2 — robustesse int4 groupé G=32 à la graine réelle (politique à init aléatoire, graines 0/1/2)",
+ "dispositif": {
+  "modele": {
+   "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm",
+   "octets_fichier": 47278428,
+   "sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+   "n_blocks": 6,
+   "n_experts": 8,
+   "top_k_oracle": 2,
+   "d_model": 224,
+   "expert_hidden": 288,
+   "tenseurs_experts_quantifies": [
+    "ffn.gate.weight",
+    "ffn.gate.bias",
+    "ffn.up.weight",
+    "ffn.up.bias",
+    "ffn.down.weight"
+   ],
+   "tenseurs_partages_non_quantifies": [
+    "router.weight",
+    "router.bias",
+    "down.bias"
+   ]
+  },
+  "corpus": {
+   "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_en_val.txt",
+   "octets_fichier": 2032162,
+   "seq": 128,
+   "n_train_jetons": 2048,
+   "n_dev_jetons": 512,
+   "n_test_jetons": 1024,
+   "offsets_octets": {
+    "train": [
+     0,
+     2048
+    ],
+    "dev": [
+     10000,
+     10512
+    ],
+    "test": [
+     20000,
+     21024
+    ]
+   },
+   "tailles_octets": {
+    "train": 2048,
+    "dev": 512,
+    "test": 1024
+   },
+   "fuite_octets": 0,
+   "sha256": {
+    "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+    "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+    "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+   }
+  },
+  "politique": {
+   "type_features": "etat",
+   "k_experts_par_jeton_par_bloc": 1,
+   "initialisation": "0.01 * torch.randn(..., generator=g) ; torch.manual_seed(seed)",
+   "init_echelle": 0.01,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "epochs": 250,
+   "lr": 0.05,
+   "l2_candidats": [
+    0.0001,
+    0.01
+   ],
+   "l2_choix": "dev (exactitude top-1 sur oracle dev)",
+   "formule_graine_bloc_l2": "seed + 101*bloc + round(log10(l2)*100)",
+   "device": "cpu",
+   "threads_torch": 1
+  },
+  "quantification": {
+   "int4_g32": "int4 par groupes de 32 poids, échelle f32/groupe, PTQ sans calibration",
+   "int2_g32": "contrôle négatif int2 par groupes de 32 poids",
+   "evaluation": "PPL test en boucle fermée sur copie quantifiée avec la politique apprise du même seed"
+  },
+  "flux": {
+   "unite": "octets d'experts routés par jeton",
+   "int4_g32": 727920,
+   "seuil_div10_vs_top2_f32": 931737.6,
+   "reference_top2_f32": 9317376,
+   "reference_dense_f32": 37269504
+  }
+ },
+ "pre_enregistrement": {
+  "critere_qualite": "PPL test int4_g32 <= 1,01 x PPL test f32 de la politique du même seed",
+  "critere_flux": "flux int4_g32 k=1 <= 931737.6 o/jeton (÷10 vs top-2 f32 9 317 376)",
+  "seuil_relatif_qualite": 0.01,
+  "seuil_flux_octets_par_jeton": 931737.6,
+  "positif_si": "3/3 graines passent qualité ET flux",
+  "sinon": "négatif nommé (NEGATIF_..._n_SUR_N) et liste des graines perdantes",
+  "graines_prevues": [
+   0,
+   1,
+   2
+  ],
+  "initialisation_politique": "0.01 * torch.randn(..., generator=g), torch.manual_seed(seed)",
+  "controles_negatifs_prevus": [
+   "int2_g32 par graine",
+   "étiquettes permutées"
+  ],
+  "determinisme": "même seed réentraînée => mêmes poids et même PPL",
+  "portee": "petit modèle local 11,8 M, corpus anglais de référence ; aucune généralisation au 30B"
+ },
+ "resultats_par_graine": [
+  {
+   "seed": 0,
+   "l2_selectionnee": 0.0001,
+   "score_dev": 0.9954,
+   "score_dev_par_l2": {
+    "0.0001": 0.9954,
+    "0.01": 0.8678
+   },
+   "init_echelle": 0.01,
+   "norme_poids_finale_carree": 15.820535,
+   "empreinte_politique_sha256": "b0f4775e4483d83a2700ac73860cf3da4a1e212b085c5f7571a97739bed4158d",
+   "fidelite_test_top1": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   },
+   "ppl_test_f32": 32.2777,
+   "ppl_test_int4_g32": 32.3338,
+   "ppl_test_int2_g32": 35.3948,
+   "nll_moyen_test_f32": 3.47438,
+   "nll_moyen_test_int4_g32": 3.47611,
+   "tokens_test": 1016,
+   "seuil_qualite_1_01_f32_meme_seed": 32.600477,
+   "ecart_relatif_int4_vs_f32": 0.001738,
+   "ecart_pourcent_int4_vs_f32": 0.174,
+   "delta_nll_moyen_int4_vs_f32": 0.00173,
+   "qualite_int4_ok_vs_f32_meme_seed": true,
+   "flux_int4_g32_par_jeton": 727920,
+   "porte_flux_div10_vs_top2_f32": true,
+   "porte_atteinte_qualite_et_flux": true,
+   "controle_negatif_int2_chute_confirmee": true
+  },
+  {
+   "seed": 1,
+   "l2_selectionnee": 0.0001,
+   "score_dev": 0.9961,
+   "score_dev_par_l2": {
+    "0.0001": 0.9961,
+    "0.01": 0.861
+   },
+   "init_echelle": 0.01,
+   "norme_poids_finale_carree": 16.521159,
+   "empreinte_politique_sha256": "46ae0d7cca57e1e3fbdd5219555ed526a2016ccfa4abafdc0a459749094dd2cf",
+   "fidelite_test_top1": {
+    "exactitude_top1": 0.9928,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   },
+   "ppl_test_f32": 32.3484,
+   "ppl_test_int4_g32": 32.3643,
+   "ppl_test_int2_g32": 35.5061,
+   "nll_moyen_test_f32": 3.47657,
+   "nll_moyen_test_int4_g32": 3.47706,
+   "tokens_test": 1016,
+   "seuil_qualite_1_01_f32_meme_seed": 32.671884,
+   "ecart_relatif_int4_vs_f32": 0.000492,
+   "ecart_pourcent_int4_vs_f32": 0.049,
+   "delta_nll_moyen_int4_vs_f32": 0.00049,
+   "qualite_int4_ok_vs_f32_meme_seed": true,
+   "flux_int4_g32_par_jeton": 727920,
+   "porte_flux_div10_vs_top2_f32": true,
+   "porte_atteinte_qualite_et_flux": true,
+   "controle_negatif_int2_chute_confirmee": true
+  },
+  {
+   "seed": 2,
+   "l2_selectionnee": 0.0001,
+   "score_dev": 0.9821,
+   "score_dev_par_l2": {
+    "0.0001": 0.9821,
+    "0.01": 0.8714
+   },
+   "init_echelle": 0.01,
+   "norme_poids_finale_carree": 16.367313,
+   "empreinte_politique_sha256": "0f1139d97d8d4078c82cd0d949a5f8acdc84d64aaaa472f4469716b7cb6a27e4",
+   "fidelite_test_top1": {
+    "exactitude_top1": 0.9774,
+    "recouvrement_top2": 0.4992,
+    "exactitude_ensemble_top2": null
+   },
+   "ppl_test_f32": 31.8656,
+   "ppl_test_int4_g32": 31.9996,
+   "ppl_test_int2_g32": 35.3325,
+   "nll_moyen_test_f32": 3.46153,
+   "nll_moyen_test_int4_g32": 3.46572,
+   "tokens_test": 1016,
+   "seuil_qualite_1_01_f32_meme_seed": 32.184256,
+   "ecart_relatif_int4_vs_f32": 0.004205,
+   "ecart_pourcent_int4_vs_f32": 0.421,
+   "delta_nll_moyen_int4_vs_f32": 0.00419,
+   "qualite_int4_ok_vs_f32_meme_seed": true,
+   "flux_int4_g32_par_jeton": 727920,
+   "porte_flux_div10_vs_top2_f32": true,
+   "porte_atteinte_qualite_et_flux": true,
+   "controle_negatif_int2_chute_confirmee": true
+  }
+ ],
+ "synthese": {
+  "verdict_nomme": "POSITIF_GRAINE_3_SUR_3",
+  "porte_atteinte_globalement": true,
+  "graines_porte_atteinte": [
+   0,
+   1,
+   2
+  ],
+  "graines_qualite_ok": [
+   0,
+   1,
+   2
+  ],
+  "taux_reussite": "3/3",
+  "stabilite": {
+   "ppl_f32_min": 31.8656,
+   "ppl_f32_max": 32.3484,
+   "ppl_f32_etendue": 0.4828,
+   "ppl_int4_min": 31.9996,
+   "ppl_int4_max": 32.3643,
+   "ppl_int4_etendue": 0.3647,
+   "ecart_relatif_min": 0.000492,
+   "ecart_relatif_max": 0.004205,
+   "ecart_relatif_etendue": 0.003713,
+   "fidelite_top1_min": 0.9774,
+   "fidelite_top1_max": 0.993,
+   "fidelite_top1_etendue": 0.0156,
+   "graines_qualite_ok": [
+    0,
+    1,
+    2
+   ],
+   "graines_porte_atteinte": [
+    0,
+    1,
+    2
+   ],
+   "taux_reussite": "3/3"
+  },
+  "variabilite_graine": {
+   "graines_poids_distincts": 3,
+   "nombre_graines": 3,
+   "init_aleatoire_non_nulle": true,
+   "ecarts_max_poids_entre_graines": {
+    "0-1": {
+     "ecart_max_W": 0.06014597,
+     "ecart_max_b": 0.04564679
+    },
+    "0-2": {
+     "ecart_max_W": 0.05768291,
+     "ecart_max_b": 0.0417629
+    },
+    "1-2": {
+     "ecart_max_W": 0.07267649,
+     "ecart_max_b": 0.0661283
+    }
+   },
+   "l2_par_graine": {
+    "0": 0.0001,
+    "1": 0.0001,
+    "2": 0.0001
+   },
+   "fidelite_top1_par_graine": {
+    "0": 0.993,
+    "1": 0.9928,
+    "2": 0.9774
+   }
+  },
+  "negatifs_nommes": []
+ },
+ "controles": {
+  "determinisme": {
+   "graine_testee": 0,
+   "l2_identique": true,
+   "empreinte_identique": true,
+   "ecart_max_poids": 0.0,
+   "ppl_f32_premiere": 32.2777,
+   "ppl_f32_seconde": 32.2777,
+   "ecart_ppl_f32": 0.0,
+   "fidelite_identique": true,
+   "deterministe": true
+  },
+  "controle_negatif_int2_g32": {
+   "description": "quantification int2 groupée G=32 (3 niveaux -1/0/+1), politique apprise de chaque graine",
+   "ppl_int2_par_graine": {
+    "0": 35.3948,
+    "1": 35.5061,
+    "2": 35.3325
+   },
+   "chute_confirmee_par_graine": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "chute_confirmee_toutes_graines": true,
+   "flux_int2_g32_par_jeton": 436752
+  },
+  "controle_negatif_etiquettes_permutees": {
+   "description": "mêmes features, même init aléatoire, cibles d'entraînement permutées",
+   "graine": 0,
+   "l2": 0.0001,
+   "permutation_seed": 99991,
+   "fidelite_test_top1": {
+    "exactitude_top1": 0.1896,
+    "recouvrement_top2": 0.1737,
+    "exactitude_ensemble_top2": null
+   },
+   "ppl_test_f32": 34.4075,
+   "ppl_test_int4_g32": 33.7226,
+   "seuil_qualite_ref_f32_graine_0": 32.600477,
+   "ecart_pourcent_vs_ref_f32_graine_0": 6.598,
+   "echec_qualite_absolue_vs_ref_f32_graine_0": true,
+   "echec_confirme": true
+  },
+  "flux_int4_g32": {
+   "schema": "int4_g32",
+   "bits": 4,
+   "G": 32,
+   "k": 1,
+   "octets_experts_par_jeton": 727920,
+   "octets_experts_par_jeton_attendu": 727920,
+   "flux_conforme_attendu": true,
+   "seuil_div10_vs_top2_f32": 931737.6,
+   "porte_flux_par_graine": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "flux_independant_de_la_graine": true,
+   "reduction_flux_vs_top2_f32": 12.8,
+   "reduction_flux_vs_dense_f32": 51.2,
+   "reference_f32_top1_par_jeton": 4658688,
+   "reference_f32_top2_par_jeton": 9317376,
+   "reference_f32_dense_par_jeton": 37269504,
+   "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))"
+  },
+  "split": {
+   "fuite_octets": 0,
+   "offsets_octets": {
+    "train": [
+     0,
+     2048
+    ],
+    "dev": [
+     10000,
+     10512
+    ],
+    "test": [
+     20000,
+     21024
+    ]
+   }
+  },
+  "modele_original_intact": true,
+  "modele_original_sha256_avant": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "modele_original_sha256_apres": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "modele_original_empreinte_avant": "dffbc5665b075fedb21f31af31222c9ac04b94ec0747cf9a0b84e267053a6238",
+  "modele_original_empreinte_apres": "dffbc5665b075fedb21f31af31222c9ac04b94ec0747cf9a0b84e267053a6238",
+  "refus": {
+   "tous_nommes": true,
+   "refus": {
+    "seeds_vides": {
+     "statut": "REFUS_NORME",
+     "code": "SEEDS_VIDES",
+     "message": "aucune graine fournie"
+    },
+    "seeds_dupliques": {
+     "statut": "REFUS_NORME",
+     "code": "SEEDS_DUPLIQUES",
+     "message": "[0, 0]"
+    },
+    "seed_negative": {
+     "statut": "REFUS_NORME",
+     "code": "SEED_INVALIDE",
+     "message": "-1"
+    },
+    "seed_non_entier": {
+     "statut": "REFUS_NORME",
+     "code": "SEED_INVALIDE",
+     "message": "1.5"
+    },
+    "init_invalide": {
+     "statut": "REFUS_NORME",
+     "code": "INIT_INVALIDE",
+     "message": "-0.01"
+    },
+    "taille_non_multiple_seq": {
+     "statut": "REFUS_NORME",
+     "code": "TAILLE_NON_MULTIPLE_SEQ",
+     "message": "127/64/64 seq=64"
+    },
+    "taille_invalide": {
+     "statut": "REFUS_NORME",
+     "code": "TAILLE_INVALIDE",
+     "message": "128/64/64/1"
+    },
+    "hyperparam_invalide": {
+     "statut": "REFUS_NORME",
+     "code": "HYPERPARAM_INVALIDE",
+     "message": "epochs=0"
+    }
+   }
+  },
+  "json_strict": {
+   "nan_rejete": true,
+   "inf_rejete": true,
+   "serialisation_stricte": true
+  },
+  "mesure_sur_taille_reduite": false
+ },
+ "limites": [
+  "petit modèle local 11,8 M (6 blocs, 8 experts), un seul corpus anglais, 1 024 jetons de test",
+  "PTQ sans calibration ni réentraînement ; routeur et down.bias restent f32",
+  "3 graines seulement, init aléatoire faible (0,01) autour de zéro",
+  "le flux est un compte d'octets (données + échelles), pas une mesure matérielle",
+  "aucune généralisation au modèle 30B ni aux corpus FR/wikitext2",
+  "contrôle étiquettes permutées évalué sur la graine 0 et sa L2"
+ ],
+ "prochaine_action": "Tester la robustesse de graine sur d'autres corpus (wikitext2, FR) et avec calibration/QAT, mesurer latence/coût réel, puis transposer au 30B.",
+ "duree_mesure_s": 29.614,
+ "fichiers": {
+  "outil": "tools/a62_flux_int6_graine.py",
+  "tests": "tools/tests/test_a62_flux_int6_graine.py",
+  "rapport": "reports/rapport-a6.2-int4-graine-reelle.md",
+  "json": "reports/a6.2-int4-graine-reelle.json",
+  "travail": "work/a62-graine-reelle/"
+ }
+}

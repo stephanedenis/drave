@@ -1,7 +1,7 @@
 # R44 — Encodeur visuel / OCR (scans, figures, layout)
 
 > **Statut** : partiel · **Priorité** : P3 · **Programme** : R · **Dépend de** : R41, R42, R43 · **Bloqué par** : — (l'OCR est installé ; restent les scans réels, le layout et les exposants)
-> **Ligne de roadmap** : R4.4 · **Fiche de résultat attendue** : rapport-r44-encodeur-visuel.md (à créer dans `reports/`)
+> **Ligne de roadmap** : R4.4 · **Fiches de résultat** : [`rapport-r44-ocr-pilote`](../../../reports/rapport-r44-ocr-pilote.md), [`rapport-r44-scans`](../../../reports/rapport-r44-scans.md), [`rapport-ocr-campagne`](../../../reports/rapport-ocr-campagne.md)
 > **Résumé** : Lire les pages scannées, les figures et le layout, et retrouver la réponse du texte natif.
 > **Glossaire** : [OCR](../../theorie/glossaire/entrees/ocr.md) · [layout](../../theorie/glossaire/entrees/layout.md) · [WER](../../theorie/glossaire/entrees/wer.md).
 

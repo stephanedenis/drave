@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1159 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1160 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -41,6 +41,7 @@
 | [rapport-a6.2-flux-int6.md](rapport-a6.2-flux-int6.md) | A6.2 — flux d'experts quantifié par groupes (int6/int4) : porte ÷10 vs top-2 **ATTEINTE** par int4 G=32 |
 | [rapport-a6.2-flux-quant.md](rapport-a6.2-flux-quant.md) | A6.2 — flux d'experts quantifié (f16/int8/int2) : ÷8 vs top-2 (non ÷10), ÷32 vs dense (÷10 atteint) |
 | [rapport-a6.2-hc.md](rapport-a6.2-hc.md) | A6.2 — le flux HC de DeepSeek-V4.1 : **1 638 400 valeurs par jeton**, 800 Mio par passe de 128 (dérivé, sans trace moteur) |
+| [rapport-a6.2-int4-graine-reelle.md](rapport-a6.2-int4-graine-reelle.md) | A6.2 — int4 groupé G=32 à la graine réelle (politique à init aléatoire, seeds 0/1/2) : porte **ATTEINTE 3/3** |
 | [rapport-a6.2-int4-robustesse-en2.md](rapport-a6.2-int4-robustesse-en2.md) | A6.2 — robustesse int4 groupé G=32 : NÉGATIF qualité sur `wikitext2_test.txt` et `corpus_en.txt` |
 | [rapport-a6.2-int4-robustesse.md](rapport-a6.2-int4-robustesse.md) | A6.2 — robustesse de int4 groupé G=32 : porte tenue sur A (graine 7), négatif nommé sur B (corpus FR) |
 | [rapport-a6.2-residence.md](rapport-a6.2-residence.md) | A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures |

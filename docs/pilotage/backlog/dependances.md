@@ -48,9 +48,9 @@ les génère depuis les fiches et l'index (une copie manuelle diverge au premier
 
 | item | état | pourquoi c'est libre | la prochaine action |
 |---|---|---|---|
-| **A6.2** | partiel | A6 est le programme, pas une arête ; aucun blocage | porter la porte **qualité égale ÷10** (÷2 atteint) ; décider le run 30B |
+| **A6.2** | partiel | A6 est le programme, pas une arête ; aucun blocage | int4 G=32 atteint **÷10 vs top-2** sur le seul corpus de référence (robustesse négative FR/EN2) ; décider le run 30B |
 | **N2** | en cours | N1 acquis ; la fenêtre 1 024 (2,4759 / 2,4373) est la recette | porte propre **2,6835** (reste 0,1835) ; palier 1 v4 non validé ; 34 M RoPE évalué (refusé R2) |
-| **N4** | partiel | aucune arête dure ; N2 est un plafond | la **consigne courte** tenue à l'écart ; N4.9 9/20, N4.10 0/20 |
+| **N4** | partiel | aucune arête dure ; N2 est un plafond | **N4.11–15 mesurés** (73/80 à 78/80 ; 5 seeds 75,00 ± 2,55 ; zéro-shot 0/98) ; prochaine : **R31** |
 
 **Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `B1.5` sont bloqués par une ressource
 externe nommée ; `B10.3` attend un encodeur qui porte ; `R44` attend la vérité humaine des scans

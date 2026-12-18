@@ -23,7 +23,8 @@
   ÷51,2 vs dense → porte ÷10 vs top-2 atteinte localement sur l'anglais** (marge qualité 0,43 %, IC95 ΔNLL
   inclut 0 ; int6 G=64 946 320 manque la cible de 6,50 bits/param). **Négatifs robustesse** : le
   corpus français (+1,64 %), `wikitext2_test.txt` (+1,58 %) et `corpus_en.txt` (+1,75 %) échouent
-  la qualité ; seed 7 identique (graine inopérante). Restent : calibration/QAT, latence, seuil relatif du CLI corrigé le 18/12 et
+  la qualité ; seed 7 identique (graine inopérante) ; **vraie graine** (init aléatoire 0/1/2) :
+  **3/3 sur le corpus de référence**. Restent : calibration/QAT, latence, seuil relatif du CLI corrigé le 18/12 et
   transposition au 30B. Mesures :
   [`routage`](../../reports/rapport-a6.2-routage-appris.md) · [`quant`](../../reports/rapport-a6.2-flux-quant.md) · [`int6/int4`](../../reports/rapport-a6.2-flux-int6.md).
 - **A3.4 — Colab bloqué** par l'absence de compte/runtime ; **A8.3** reste opt-in (défaut non

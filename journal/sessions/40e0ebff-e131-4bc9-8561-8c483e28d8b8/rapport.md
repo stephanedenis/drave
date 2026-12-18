@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 3.3 h |
+| Durée | 3.5 h |
 | Tours | 2 |
-| Messages | 458 |
-| Appels d'outils | 532 |
+| Messages | 500 |
+| Appels d'outils | 572 |
 | Fichiers touchés | 9 |
-| Commandes | 436 |
-| Sous-agents | 23 |
-| Commits | 5 |
+| Commandes | 471 |
+| Sous-agents | 25 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -77,7 +77,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*480 appels d'outils.* Actions notables :
+*520 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +93,11 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 402 autres
+- … et 432 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit de la vague 6
+⏵ Attente de la fin du commit vague 7 avant corrections résiduelles
 
 ## 3. Travail accompli
 
@@ -140,6 +140,8 @@
 - tour 2 — N6.7 pont sur OCR brut campagne
 - tour 2 — N1 décodage sous-chaînes entrée
 - tour 2 — A6.2 int4 second corpus anglais
+- tour 2 — Audit final documentation et contexte
+- tour 2 — A6.2 vraie graine initialisation
 
 ### Commandes exécutées (échantillon)
 
@@ -183,7 +185,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 396 autres
+- … et 431 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -311,7 +313,7 @@
 
 ## 5. Erreurs rencontrées
 
-15 sorties en erreur ou divergentes. Les premières :
+18 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -336,4 +338,5 @@
 - Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fi
 - Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160
 - Vague 6 — N1 sous-chaînes négatif (8/61), A6.2 int4 robustesse EN2 négative (0/2), état 1 771 mots, 1 162 fiches / 1 640 JSON" | tail -6; echo "RC:${PIPESTATUS[
+- Vague 7 — audit final docs (AGENTS/backlog/README), A6.2 int4 graine réelle 3/3 ; 1 163 fiches / 1 641 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
 
