@@ -36083,3 +36083,58 @@ The command keeps running in the background. You will be notified when it finish
 ⏵ Collecte du commit de clôture et push final
 
 - **job_output** `{"job_id": "bash-2460", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 519d48f6e] Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e
+ 14 files changed, 695 insertions(+), 37 deletions(-)
+ create mode 100644 journal/2026-12-18/portes.md
+ create mode 100644 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md
+ create mode 100644 journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 2; git status -sb | head -8; git log -2 --oneline", "description": "Check closure commit status"}`
+
+  ```
+## s/v7...origin/s/v7 [ahead 1]
+519d48f6e Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e
+8aa382a3e Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 0,80 ; porte 128 tests
+  ```
+
+### 🤖 Assistant
+
+⏵ Push de la clôture et vérification finale (session, arbre, portes)
+
+- **bash** `{"command": "git push origin s/v7 2>&1 | tail -5; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; git status -sb | head -5; python3 tools/sessions.py --status 2>&1 | grep -E \"e860|5bfd|périmé\" | head -6; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py  … [258 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   8aa382a3e..519d48f6e  s/v7 -> s/v7
+push_exit=0
+519d48f6ee0852640350f9e49e95191d51c67a17
+519d48f6ee0852640350f9e49e95191d51c67a17
+## s/v7...origin/s/v7
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+    5bfd42e1-b6cf-4c12 · terminé  · 987 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+    e860c41f-001c-405e · terminé  ·   1 min · docs/theorie/interactions-modules.md, docs/pilotage/programme-i.md, docs/pilotage/plan-interactions.md, docs/pilotage/backlog/I*.md, docs/pilotage/backlog/index.md, docs/pilotage/backlog/dependances.md, tools/verifie_backlog.py, tools/carte_decisions.py, docs/schemas/backlog-dependances.svg, docs/schemas/chantiers-decision.svg, docs/README.md, docs/pilotage/README.md, docs/theorie/carte.md, docs/schemas/README.md, tools/session_report.py`.
+  revue de documentation · 1143 fiche(s) · 1620 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur,
+… [172 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du dernier rapport de session généré par le hook et push final propre
+
+- **bash** `{"command": "git add journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md; git commit -m \"Clôture session e860c41f — rapport de session final (archive)\" 2>&1 | tail -5", "description": "Commit final session report update"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-2463]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit final et push de clôture
+
+- **job_output** `{"job_id": "bash-2463", "wait": true, "timeout_ms": 180000}`

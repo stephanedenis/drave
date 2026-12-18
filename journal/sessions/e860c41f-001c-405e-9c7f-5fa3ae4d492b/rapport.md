@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 49.4 h |
+| Durée | 49.5 h |
 | Tours | 22 |
-| Messages | 1389 |
-| Appels d'outils | 1514 |
+| Messages | 1392 |
+| Appels d'outils | 1518 |
 | Fichiers touchés | 108 |
-| Commandes | 1021 |
+| Commandes | 1024 |
 | Sous-agents | 120 |
-| Commits | 105 |
+| Commits | 106 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -978,7 +978,7 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 
 ### Tour 22 — peut-on clore cette session
 
-*7 appels d'outils.* Actions notables :
+*11 appels d'outils.* Actions notables :
 
 - bash — Inspect git, session status and closure procedures
 - bash — Read session closure conventions and session plans
@@ -987,10 +987,13 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - bash — Read example clôture.md format
 - bash — Write session closure, update state/plan, verify and commit
 - job_output
+- bash — Check closure commit status
+- bash — Push closure and verify final session state
+- bash — Commit final session report update
 
 **Synthèse produite :**
 
-⏵ Collecte du commit de clôture et push final
+⏵ Collecte du commit final et push de clôture
 
 ## 3. Travail accompli
 
@@ -1272,7 +1275,7 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 981 autres
+- … et 984 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1525,4 +1528,5 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - Interlingua vague 9 — T-5 gold de référence non humain (1014 items, humain=false, protocole T15/B13, 9 tests), I13 mesurée, porte 124 tests (40,17 s), 701 tests
 - Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 
 - Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e" 2>&1 | tail -5
+- Clôture session e860c41f — rapport de session final (archive)" 2>&1 | tail -5
 

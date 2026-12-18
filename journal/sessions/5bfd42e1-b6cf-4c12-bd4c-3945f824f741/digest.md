@@ -28985,3 +28985,84 @@ PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check s
 ⏵ Validation complète et commit/push de la clôture
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; bash tools/porte-tableaux.sh >/dev/null 2>&1; echo \"tableaux=$?\"; bash tools/porte-document.sh >/dev/null 2>&1; echo \"document=$?\"; python3 tools/verifie_journal.py 2>&1 | tail -1; python3 tools/verifer_schemas.py 2>&1 | tail -1; p … [840 caractères tronqués]`
+
+  ```
+tableaux=0
+document=0
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+python3: can't open file '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifer_schemas.py': [Errno 2] No such file or directory
+     sources et images relatives.
+  état · dernier fait 8aa382a3e · dernier état 8aa382a3e
+  ✅ aucun fait commité après le dernier état
+MM docs/pilotage/en-cours.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+A  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+?? journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md
+--- commit ---
+commit=128
+  ✅ index : aucun fait stagé sans état
+fatal: cannot lock ref 'HEAD': is at 519d48f6ee0852640350f9e49e95191d51c67a17 but expected 8aa382a3e07af45e3a0683ee4a1a0d4a14655917
+Everything up-to-date
+push=0
+519d48f6e Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6
+… [103 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Conflit de clôture concurrent avec `e860c41f` — vérification de ce qui a été commité
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== HEAD ===\"; git log --oneline -3; echo \"=== fichiers 5bfd dans 519d48f6e ===\"; git show --name-only --pretty=format: 519d48f6e | grep -E \"5bfd|en-cours|cloture\" | head -20; echo \"=== status ===\"; git status --short; ec … [476 caractères tronqués]`
+
+  ```
+=== HEAD ===
+519d48f6e Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e
+8aa382a3e Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 0,80 ; porte 128 tests
+76a1f3abd Interlingua vague 9 — T-5 gold de référence non humain (1014 items, humain=false, protocole T15/B13, 9 tests), I13 mesurée, porte 124 tests (40,17 s), 701 tests interaction
+=== fichiers 5bfd dans 519d48f6e ===
+docs/pilotage/en-cours.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md
+=== status ===
+M  journal/2026-12-18/README.md
+A  journal/2026-12-18/modele.md
+M  journal/2026-12-18/portes.md
+M  journal/README.md
+M  journal/THEMES.md
+M  journal/sessions/MANIFEST.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f
+… [1154 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale de clôture et synchronisation des journaux automatiques
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé|en pause|terminé\" | head -8; python3 tools/sessions.py --check 2>&1 | tail -2; bash tools/porte-sessions.sh >/dev/null 2>&1; echo \"sessions_gate=$?\"; python3 tools/ver … [546 caractères tronqués]`
+
+  ```
+0733c5bb-f90b-4f58 · terminé  · 61851 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+    0b0a6a0d-05f5-4308 · terminé  · 67718 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+    0b69f616-5c75-4c34 · terminé  · 69792 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+    1e7ef596-93e6-45f1 · terminé  · 62358 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+    1fb7c4cb-e22a-4e83 · terminé  · 6423 min · le codec Huffman des listes (adressage des poids), son banc, la porte `porte-codec-listes, le rapport/JSON, quant: "liste-h"` dans DRVM, pas les autres lignes.
+    22e518ee-81b8-4081 · terminé  · 68963 min · archives de sessions, journal, en-cours, roadmap, backlog, outillage d'archivage
+    29ad180d-38a5-4481 · terminé  · 37943 min · S (structures) — S-analyseur rôles/subordonnées · S-banque · S-export au corpus.
+    536cd5d6-94ac-4057 · terminé  · 64531 min · 
+… [939 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push du journal de clôture auto et contrôle final d’arbre propre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git commit -m \"18/12 — journal de clôture session 5bfd42e1 (digests, rapports, thèmes) ; état et sessions verts\" > /tmp/commit_journal.log 2>&1; echo \"commit=$?\"; tail -4 /tmp/commit_journal.log; git push origin s/v7 2>&1 | tail -2 … [366 caractères tronqués]`

@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 87.7 h |
+| Durée | 87.8 h |
 | Tours | 11 |
-| Messages | 1158 |
-| Appels d'outils | 1268 |
+| Messages | 1161 |
+| Appels d'outils | 1271 |
 | Fichiers touchés | 21 |
-| Commandes | 1033 |
+| Commandes | 1036 |
 | Sous-agents | 20 |
-| Commits | 49 |
+| Commits | 50 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -489,7 +489,7 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 
 ### Tour 11 — est-on prêt à clore cette session?
 
-*7 appels d'outils.* Actions notables :
+*10 appels d'outils.* Actions notables :
 
 - bash — Check session closure readiness
 - bash — Inspect session closure conventions and tools
@@ -498,10 +498,13 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - bash — Read en-cours header/counts and plan header before closure
 - bash — Close session formally and validate
 - bash — Validate and commit session closure
+- bash — Inspect concurrent closure commit and remaining changes
+- bash — Final closure validation checks
+- bash — Commit closure journal and verify clean state
 
 **Synthèse produite :**
 
-⏵ Validation complète et commit/push de la clôture
+⏵ Commit/push du journal de clôture auto et contrôle final d’arbre propre
 
 ## 3. Travail accompli
 
@@ -596,7 +599,7 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 993 autres
+- … et 996 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -793,4 +796,5 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - 17/12 — N1 naturel 10× : variante 32k réel 11/61 F1 0,505, littérature 32/300 10,67 % F1 0,380, externe 33/500 6,6 % F1 0,354 ; F1 seul franchi, critère 50 % no
 - 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan" > /tmp/commit_final.log 2>&1; echo "commit=$?"; tail 
 - Clôture session 5bfd42e1 (non-FPGA/N6.6f) — bilan 17/12, cloture.md, état clôturé 18/12 ; T0 3976, revue/sessions/état verts" > /tmp/commit_cloture.log 2>&1; ec
+- 18/12 — journal de clôture session 5bfd42e1 (digests, rapports, thèmes) ; état et sessions verts" > /tmp/commit_journal.log 2>&1; echo "commit=$?"; tail -4 /tmp
 
