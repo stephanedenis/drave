@@ -1,0 +1,275 @@
+{
+ "schema": "drave.n1-decodage-beam",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne": "N — N1 neural, décodage par beam search RSN1",
+ "modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt",
+ "modele_sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252",
+ "data": "work/n1-neural/test_reel_64.jsonl",
+ "data_sha256": "f62843561d7cdf4d2cf1dcf950613762b7eac06c22722c63912242c071b895e7",
+ "dispositif": "beam search RSN1 largeur 4, score log-prob cumulé (log_softmax 256 octets, masque grammaire RSN1 de tools/n1_neural_decode.py) vs greedy standard (baseline) ; 61 phrases réelles ; sans réentraînement",
+ "pre_enregistrement": {
+  "schema": "drave.n1-decodage-beam.preregistrement",
+  "horodatage_utc": "2026-12-18T18:20:56Z",
+  "baseline_reference": {
+   "n": 61,
+   "exact": 9,
+   "parse": 61,
+   "f1_faits": 0.4308
+  },
+  "decodeur": "beam search RSN1 largeur 4, score log-prob cumulé (log_softmax 256 octets, masque grammaire RSN1), max_octets=320, sans réentraînement",
+  "critere_positif": "exact > 9/61 OU f1_faits > 0.4308, avec parse = 61/61, baseline reproduite (9/61, F1 0,4308, parse 61/61) et aucun contrôle négatif cassé ; sinon NÉGATIF",
+  "sinon": "NÉGATIF nommé honnête",
+  "limites": [
+   "1 checkpoint (q28_nat_grand_continue_mix_16000.pt)",
+   "61 phrases réelles (test_reel_64.jsonl)",
+   "une largeur de beam (4)",
+   "sans réentraînement"
+  ]
+ },
+ "pre_enregistrement_sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692",
+ "resultats": {
+  "standard": {
+   "mode": "standard",
+   "n": 61,
+   "exact": 9,
+   "exact_taux": 0.1475,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4308,
+   "tp": 70,
+   "fp": 83,
+   "fn": 102,
+   "duree_s": 39.3,
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|possession=de la voisine>chat;qualite=qui dort sur le toit se réveille>la",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=j'ai>vu;moyen=avec le télescope>vu;patient=l'homme>vu;predicat=avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>couru;but=pour attraper le bus>couru;patient=le bus>couru",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie>parlé;theme=de son projet>parlé",
+     "parse": true
+    },
+    {
+     "id": "reel-05",
+     "texte": "Elle a dit qu'elle viendrait hier.",
+     "attendu": "RSN1|agent=elle>dit;complément=qu'elle viendrait hier>dit;contenu=qu'elle viendrait>dit;temps=hier>dit",
+     "obtenu": "RSN1|agent=elle>dit;complément=qu'elle viendrait hier>dit;contenu=qu'elle viendrait hier>dit",
+     "parse": true
+    },
+    {
+     "id": "reel-06",
+     "texte": "Le canard est prêt à manger.",
+     "attendu": "RSN1|agent=le canard>prêt;but=à manger>prêt;predicat=est prêt>canard",
+     "obtenu": "RSN1|agent=le canard>est;lieu=à manger>est;predicat=est>canard",
+     "parse": true
+    },
+    {
+     "id": "reel-07",
+     "texte": "Le livre que j'ai lu est passionnant.",
+     "attendu": "RSN1|agent=le livre>passionnant;predicat=est passionnant>livre;qualite=que j'ai lu>livre;qualité=que j'ai lu est passionnant>livre",
+     "obtenu": "RSN1|qualite=que j'ai lu est passionnant>livre;qualite=que j'ai lu est passionnant>livre;qualité=que j'ai lu est passionnant>livre",
+     "parse": true
+    },
+    {
+     "id": "reel-08",
+     "texte": "Je pense que le chat dort.",
+     "attendu": "RSN1|agent=je>pense;contenu=que le chat dort>pense",
+     "obtenu": "RSN1|agent=je>pense;complément=que le chat dort>pense;predicat=pense>pense",
+     "parse": true
+    }
+   ]
+  },
+  "beam_l4": {
+   "mode": "beam_l4",
+   "largeur": 4,
+   "n": 61,
+   "exact": 8,
+   "exact_taux": 0.1311,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3733,
+   "tp": 56,
+   "fp": 72,
+   "fn": 116,
+   "finis": 61,
+   "grammaire_valide": 61,
+   "duree_s": 837.9,
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|possession=de la voisine>chat;possession=de la voisine>chat;qualite=qui dort se réveille>la",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|instrument=avec le télescope>vu;moyen=avec le télescope>vu;patient=l'homme avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>a;lieu=dans le parc>a;patient=l'homme>femme;predicat=a>femme;predicat=a>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;theme=de son projet>parlé",
+     "parse": true
+    },
+    {
+     "id": "reel-05",
+     "texte": "Elle a dit qu'elle viendrait hier.",
+     "attendu": "RSN1|agent=elle>dit;complément=qu'elle viendrait hier>dit;contenu=qu'elle viendrait>dit;temps=hier>dit",
+     "obtenu": "RSN1|agent=elle>dit;contenu=qu'elle viendrait hier>dit",
+     "parse": true
+    },
+    {
+     "id": "reel-06",
+     "texte": "Le canard est prêt à manger.",
+     "attendu": "RSN1|agent=le canard>prêt;but=à manger>prêt;predicat=est prêt>canard",
+     "obtenu": "RSN1|agent=le canard>est;lieu=à manger>est;predicat=est>canard",
+     "parse": true
+    },
+    {
+     "id": "reel-07",
+     "texte": "Le livre que j'ai lu est passionnant.",
+     "attendu": "RSN1|agent=le livre>passionnant;predicat=est passionnant>livre;qualite=que j'ai lu>livre;qualité=que j'ai lu est passionnant>livre",
+     "obtenu": "RSN1|qualite=que j'ai lu est passionnant>livre;qualite=que j'ai lu est passionnant>livre",
+     "parse": true
+    },
+    {
+     "id": "reel-08",
+     "texte": "Je pense que le chat dort.",
+     "attendu": "RSN1|agent=je>pense;contenu=que le chat dort>pense",
+     "obtenu": "RSN1|agent=je>pense;contenu=que le chat dort>pense;qualité=que le chat dort>pense",
+     "parse": true
+    }
+   ]
+  }
+ },
+ "comparaison": {
+  "baseline_standard": {
+   "n": 61,
+   "exact": 9,
+   "exact_taux": 0.1475,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4308,
+   "duree_s": 39.3
+  },
+  "beam": {
+   "n": 61,
+   "exact": 8,
+   "exact_taux": 0.1311,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3733,
+   "finis": 61,
+   "grammaire_valide": 61,
+   "duree_s": 837.9
+  },
+  "delta_exact": -1,
+  "delta_f1_faits": -0.0575,
+  "duree_ratio_beam_sur_baseline": 21.32,
+  "seuils_pre_enregistres": {
+   "exact": 9,
+   "f1_faits": 0.4308,
+   "parse_requis": 61
+  }
+ },
+ "controles_negatifs": {
+  "grammaire": {
+   "malformes_n": 10,
+   "malformes_refusees": true,
+   "valides_n": 3,
+   "valides_acceptees": true,
+   "prefixe_force_R": true,
+   "malformes_bloquees_par_masque": true,
+   "json_nan_refuse": true,
+   "json_infinity_refuse": true,
+   "json_ecriture_nan_refusee": true,
+   "json_strict_ok": true,
+   "tout_ok": true
+  },
+  "piege_beam": {
+   "sortie_attendue": "RSN1|agent=chat>dort",
+   "sortie_obtenue": "RSN1|agent=chat>dort",
+   "valide": true,
+   "fini": true,
+   "score": -0.05,
+   "optimal_attendu": true,
+   "deterministe_unitaire": true,
+   "candidat_malforme_refuse": true,
+   "chemin_greedy_piege_valide": true,
+   "tout_ok": true
+  },
+  "determinisme_reel": {
+   "n": 3,
+   "identiques": 3,
+   "tout_ok": true,
+   "details": [
+    {
+     "id": "reel-00",
+     "identiques": true
+    },
+    {
+     "id": "reel-01",
+     "identiques": true
+    },
+    {
+     "id": "reel-02",
+     "identiques": true
+    }
+   ]
+  },
+  "sorties_beam_valides_et_parsables": {
+   "n": 61,
+   "grammaire_valide": 61,
+   "parse": 61,
+   "tout_ok": true
+  },
+  "tout_ok": true
+ },
+ "verdict": {
+  "baseline_reproduite": true,
+  "critere_chiffre_atteint": false,
+  "parse_61": true,
+  "controles_tout_ok": true,
+  "positif": false,
+  "verdict": "NÉGATIF — beam RSN1 largeur 4 : exact 8/61, F1 0.3733, parse 61/61 vs baseline 9/61, F1 0,4308 ; critère pré-enregistré non atteint (ni exact > 9/61 ni F1 > 0,4308)."
+ },
+ "limites": [
+  "1 checkpoint (q28_nat_grand_continue_mix_16000.pt)",
+  "61 phrases réelles (test_reel_64.jsonl)",
+  "une largeur de beam (4)",
+  "sans réentraînement"
+ ]
+}

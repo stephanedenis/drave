@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1161 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1162 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -498,6 +498,7 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-decodage-beam.md](rapport-n1-decodage-beam.md) | Rapport — N1 neural : décodage par beam search RSN1 (largeur 4) |
 | [rapport-n1-decodage-roles.md](rapport-n1-decodage-roles.md) | N1 neural — restreindre le décodage aux rôles connus ne gagne pas |
 | [rapport-n1-decodage-souschaines.md](rapport-n1-decodage-souschaines.md) | N1 neural — décodage contraint par les sous-chaînes exactes de l'entrée : négatif nommé |
 | [rapport-n1-neural-adapter.md](rapport-n1-neural-adapter.md) | N1 neural — adaptateur `N1Neural` avec repli classique, défaut inchangé |

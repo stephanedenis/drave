@@ -4,11 +4,12 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 12:23 | `a358b1d37` | Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160 fiches / 1 638 JSON | `A6.2-moe-local.md`, `N4-usage-sft.md`, `en-cours.md` (+36) |
+| 13:10 | `eace85a99` | Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON | `N4-usage-sft.md`, `en-cours.md`, `manques.md` (+22) |
 
 ## Chiffres du jour
 
@@ -24,9 +25,10 @@
 - `21c78ae0-fc27-47ac-90e8-72987dbdc92f` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:12, 0.2 h) → [rapport](../sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/rapport.md) · [digest](../sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/digest.md)
 - `28a700c4-7d6d-447d-8127-67fa45404823` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:19, 0.1 h) → [rapport](../sessions/28a700c4-7d6d-447d-8127-67fa45404823/rapport.md) · [digest](../sessions/28a700c4-7d6d-447d-8127-67fa45404823/digest.md)
 - `29c6617f-51ff-48d6-88d5-bd48e15cad17` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:12, 0.2 h) → [rapport](../sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/rapport.md) · [digest](../sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/digest.md)
+- `2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 13:14, 0.4 h) → [rapport](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/rapport.md) · [digest](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/digest.md)
 - `2f085528-fc64-48ed-9622-da9ee605dfad` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:52, 0.1 h) → [rapport](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/rapport.md) · [digest](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/digest.md)
 - `3c7676a7-7e44-4f6e-a8e1-d1b667700b6d` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:28, 0.2 h) → [rapport](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/rapport.md) · [digest](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/digest.md)
-- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 3.8 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 4.3 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `412fbc00-0c63-45a4-80a8-224bc199174a` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:13, 0.1 h) → [rapport](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) · [digest](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/digest.md)
 - `425aee4a-285a-40d5-b8f4-5cf6bdc334a7` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:24, 0.2 h) → [rapport](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/rapport.md) · [digest](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/digest.md)
 - `43dfce04-2a40-42f9-a4d6-febe5840ee03` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 13:01, 0.1 h) → [rapport](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md) · [digest](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/digest.md)
@@ -57,6 +59,8 @@
 - [reports/README.md](../../reports/README.md)
 - [reports/rapport-a6.2-int4-robustesse.md](../../reports/rapport-a6.2-int4-robustesse.md)
 - [reports/rapport-n4-15-multiseed.md](../../reports/rapport-n4-15-multiseed.md)
+- [reports/rapport-n4-16-diacritiques-ile.md](../../reports/rapport-n4-16-diacritiques-ile.md)
+- [reports/rapport-n6-7-ocr-brut.md](../../reports/rapport-n6-7-ocr-brut.md)
 - [reports/rapport-n6-7-ocr-vide-diagnostic.md](../../reports/rapport-n6-7-ocr-vide-diagnostic.md)
 - [reports/rapport-n6-7-pont-campagne-brut.md](../../reports/rapport-n6-7-pont-campagne-brut.md)
 

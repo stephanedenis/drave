@@ -14043,3 +14043,775 @@ en-cours · 1838 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
 ⏵ Commit de la vague 8 (N4.16 + état à 1 164 fiches)
 
 - **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON\" | tail -5; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit wave8  … [71 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3160]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit vague 8
+
+- **job_output** `{"job_id": "bash-3160", "wait": true, "timeout_ms": 180000}`
+
+  ```
+25 files changed, 3456 insertions(+), 50 deletions(-)
+ create mode 100644 reports/rapport-n4-16-diacritiques-ile.md
+ create mode 100644 reports/resultats-n4-16-diacritiques-ile.json
+ create mode 100644 tools/n4_diacritiques2.py
+ create mode 100644 tools/tests/test_n4_diacritiques2.py
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de N1.17 : décodage beam contraint (dernière tâche avant la passe complète)
+
+- **subagent** `{"description": "N1 décodage beam contraint", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min maximum**. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`). GPU  … [2143 caractères tronqués]`
+
+  ```
+started subagent 2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de N1 beam contraint
+
+- **bash** `{"command": "sleep 20; date; git status --short | head -15; ls -l tools/n1_decodage_beam.py reports/rapport-n1-decodage-beam.md 2>/dev/null; ls -lt work/n1-beam 2>/dev/null | head -10", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:15:05 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des premiers artefacts N1 beam
+
+- **bash** `{"command": "sleep 30; date; ls -l tools/n1_decodage_beam.py 2>/dev/null; ls -lt work/n1-beam 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHu … [11 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:15:41 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'implémentation N1 beam
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso tools/n1_decodage_beam.py reports/rapport-n1-decodage-beam.md 2>/dev/null; ls -lt work/n1-beam 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4", "description": "Wait and check N1 beam pro … [69 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:16:16 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N1 beam contraint
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso tools/n1_decodage_beam.py reports/rapport-n1-decodage-beam.md 2>/dev/null; ls -lt work/n1-beam 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4", "description": "Wait and check N1 beam pro … [69 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:16:51 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de N1 beam contraint
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso tools/n1_decodage_beam.py reports/rapport-n1-decodage-beam.md 2>/dev/null; ls -lt work/n1-beam 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam|python3 tools/n1' | grep -v grep | head -4", "description": "Wait and  … [101 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:17:35 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N1 beam contraint
+
+- **bash** `{"command": "sleep 30; date; ls -l --time-style=long-iso tools/n1_decodage_beam.py reports/rapport-n1-decodage-beam.md 2>/dev/null; ls -lt work/n1-beam 2>/dev/null | head -10", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:18:10 EST
+-rw-------. 1 stephane stephane 4821 2026-12-18 13:18 tools/n1_decodage_beam.py
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'exécution du décodage beam N1
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n1-beam 2>/dev/null | head -10; cat work/n1-beam/run.log 2>/dev/null | tail -6; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4", "description": "Wait and check N1 beam run", "workdir": "/home/stephane/Data13TB/stephane/GitHub/ … [9 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:18:46 EST
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du lancement beam N1
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n1-beam 2>/dev/null | head -10; cat work/n1-beam/run.log 2>/dev/null | tail -6; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4", "description": "Wait and check N1 beam run", "workdir": "/home/stephane/Data13TB/stephane/GitHub/ … [9 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:19:21 EST
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du sous-agent N1 beam
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n1-beam 2>/dev/null | head -10; cat work/n1-beam/run.log 2>/dev/null | tail -8; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4; ls -l tools/tests/test_n1_decodage_beam.py 2>/dev/null", "description": "Wait and check N1 beam ex … [71 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:19:55 EST
+total 0
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N1 beam
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n1-beam 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam|python3 tools' | grep -v grep | head -5; git status --short | head -10", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHu … [11 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:20:29 EST
+total 0
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/
+?? tools/n1_decodage_beam.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'exécution N1 beam
+
+- **bash** `{"command": "sleep 20; date; ls -lt work/n1-beam 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4", "description": "Wait and check N1 beam run", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:20:55 EST
+total 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de N1 beam
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n1-beam 2>/dev/null | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam|python3 tools/n1' | grep -v grep | head -5; ls -l reports/rapport-n1-decodage-beam.md 2>/dev/null", "description": "Wait and check N1 beam execution", "workdir": "/home/step … [39 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:21:29 EST
+total 8
+-rw-r--r--. 1 stephane stephane 426 18 déc 13:21 run.log
+-rw-r--r--. 1 stephane stephane 737 18 déc 13:20 preregistrement.json
+2006858       00:33  0.3 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       00:33  114 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du décodage beam N1
+
+- **bash** `{"command": "sleep 40; date; tail -8 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4; ls -l reports/rapport-n1-decodage-beam.md 2>/dev/null", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stepha … [19 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:22:12 EST
+{"preregistrement": "work/n1-beam/preregistrement.json", "sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692", "horodatage_utc": "2026-12-18T18:20:56Z"}
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       01:16  0.1 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       01:16  106 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-oct
+… [100 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du résultat beam N1
+
+- **bash** `{"command": "sleep 60; date; tail -8 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4; ls -l reports/rapport-n1-decodage-beam.md 2>/dev/null", "description": "Wait and check N1 beam result", "workdir": "/home/stephane/Data13TB/stephane … [17 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-3188]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du contrôle beam N1
+
+- **job_output** `{"job_id": "bash-3188", "wait": true, "timeout_ms": 30000}`
+
+  ```
+ven 18 déc 2026 13:23:15 EST
+{"preregistrement": "work/n1-beam/preregistrement.json", "sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692", "horodatage_utc": "2026-12-18T18:20:56Z"}
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       02:19  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       02:19  103 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-oct
+… [119 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3188 (bash: sleep 60; date; tail -8 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -4; ls -l reports/rapport-n1-decodage-beam.md 2>/dev/null) finished [status: completed, exit code: 2]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du beam N1 (largeur 4)
+
+- **bash** `{"command": "sleep 40; date; tail -5 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3", "description": "Wait and check N1 beam completion", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:24:03 EST
+{"preregistrement": "work/n1-beam/preregistrement.json", "sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692", "horodatage_utc": "2026-12-18T18:20:56Z"}
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       03:07  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       03:07  102 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-oct
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du décodage beam N1
+
+- **bash** `{"command": "sleep 40; date; tail -4 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:24:47 EST
+{"preregistrement": "work/n1-beam/preregistrement.json", "sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692", "horodatage_utc": "2026-12-18T18:20:56Z"}
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       03:52  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       03:51  102 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-oct
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du résultat beam N1
+
+- **bash** `{"command": "sleep 40; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:25:31 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       04:35  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       04:35  101 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du beam N1 (largeur 4)
+
+- **bash** `{"command": "sleep 40; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:26:13 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       05:17  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       05:17  101 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du beam N1
+
+- **bash** `{"command": "sleep 40; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3", "description": "Wait and check N1 beam completion", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:26:57 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       06:01  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       06:01  101 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du résultat beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -4 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3", "description": "Wait and check N1 beam status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:27:45 EST
+{"preregistrement": "work/n1-beam/preregistrement.json", "sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692", "horodatage_utc": "2026-12-18T18:20:56Z"}
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       06:49  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       06:49  101 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-oct
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -4 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3", "description": "Wait and check N1 beam status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:28:33 EST
+{"preregistrement": "work/n1-beam/preregistrement.json", "sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692", "horodatage_utc": "2026-12-18T18:20:56Z"}
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       07:38  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       07:37  101 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-oct
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des tolérances de la passe complète pendant le beam N1
+
+- **bash** `{"command": "sed -n '1,90p' docs/pilotage/references-non-regression.md", "description": "Review tolerated failures for full pass", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Références de non-régression
+
+> **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
+> passe complète : **17/12 — 112 portes, 109 vertes, 3 rouges** (`indice` et `melange` tolérées ;
+> `sessions` rouge de circonstance corrigée et rejouée verte). Le disque porte **113 portes**
+> depuis l'ajout de `porte-interlingua` (128 tests, verte isolément le 18/12) ; la passe complète
+> du 18/12 est la prochaine étape. **Charger** dès qu'une porte est rouge ; l'état courant est dans
+> [`en-cours.md`](en-cours.md).
+
+## 1. Ce qui se vérifie en une commande
+
+| quoi | commande | attendu |
+|---|---|---|
+| tests unitaires | `cargo test --release` (dans `drave-core/`) | zéro échec ; le compte est dans la sortie |
+| toutes les portes | `bash tools/toutes-les-portes.sh` | le nombre de portes est celui du disque (`ls tools/porte-*.sh`) ; voir la dernière passe ci-dessus |
+| une porte | `bash tools/porte-<nom>.sh` | sa dernière ligne dit ce qu'elle verrouille |
+
+**Ne jamais lire un verdict à travers un tube** : le registre est la source
+(`awk '$1 ~ /^porte-/ && $2' "$JOURNAUX/registre.txt"`), pas les marqueurs `✅`/`❌` du source.
+
+## 2. Les rouges tolérées
+
+| por
+… [3217 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'avancement du beam N1
+
+- **bash** `{"command": "date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -3; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader 2>/dev/null | head -2", "description": "Check N1 beam progress and GPU state",  … [61 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:28:42 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       07:46  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       07:46  101 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+0, 1039 MiB, 6 %
+1, 2743 MiB, 96 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du beam N1 (GPU occupé)
+
+- **bash** `{"command": "sleep 45; date; tail -4 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:29:30 EST
+{"preregistrement": "work/n1-beam/preregistrement.json", "sha256": "c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692", "horodatage_utc": "2026-12-18T18:20:56Z"}
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       08:34  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       08:34  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-oct
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2; ls -l reports/rapport-n1-decodage-beam.md 2>/dev/null", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stepha … [19 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:30:18 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       09:22  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       09:22  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2", "description": "Wait and check N1 beam completion", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:31:10 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       10:14  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       10:14  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2", "description": "Wait and check N1 beam completion", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:31:58 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       11:02  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       11:02  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:32:48 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       11:52  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       11:52  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:33:36 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       12:40  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       12:40  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du résultat beam N1
+
+- **bash** `{"command": "sleep 45; date; tail -3 work/n1-beam/run.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2", "description": "Wait and check N1 beam progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:34:24 EST
+{"controles_grammaire_ok": true, "controle_piege_ok": true}
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+2006858       13:28  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       13:28  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+### 🤖 Assistant
+
+⏵ Analyse du script beam N1 pour estimer sa durée
+
+- **bash** `{"command": "sed -n '1,140p' tools/n1_decodage_beam.py", "description": "Inspect beam decoder implementation for runtime estimate", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""n1_decodage_beam.py — décodage beam search RSN1 du N1 neural (sans réentraînement).
+
+Suite N1 rôles/sous-chaînes (tous négatifs). Teste, sans modifier le checkpoint ni les
+outils existants, un décodage par beam search de largeur 4 avec :
+  - la grammaire RSN1 de `tools/n1_neural_decode.py` (même automate que le décodeur
+    greedy contraint : préfixe `RSN1|`, items `role=forme>cible`, `;` ou `\\n` final) ;
+  - un score de log-probabilité cumulé : somme des log-softmax (256 octets) des octets
+    générés, le masque de grammaire ne servant qu'à l'éligibilité des candidats ;
+  - réutilisation par import de `tools/n1_neural_decode.py` et
+    `tools/n1_decodage_roles.py` (métriques, JSON strict, évaluation des sorties).
+
+Baseline de référence : greedy standard (`generer_standard`), 9/61 exact, F1 0,4308.
+Critère pré-enregistré : positif seulement si exact > 9/61 ou F1 > 0,4308, avec parse
+61/61, baseline reproduite et aucun contrôle négatif cassé ; sinon négatif nommé honnête.
+
+CLI (GPU 1 uniquement) :
+  CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py \\
+      --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt \\
+      --data
+… [4040 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la boucle de génération du beam N1
+
+- **bash** `{"command": "sed -n '140,260p' tools/n1_decodage_beam.py", "description": "Read beam decoder generation loop", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+`actifs` : liste de (score, octets_generes, etat) ; `finis` : idem mais état final.
+    Les faisceaux finis sont conservés à part pour ne jamais perdre une sortie valide.
+    """
+    if len(logprobs) != len(actifs):
+        raise ValueError("logprobs et faisceaux actifs de tailles différentes")
+    nouveaux_actifs = []
+    nouveaux_finis = list(finis)
+    for (score, gen, etat), row in zip(actifs, logprobs):
+        for b in top_octets(row, etat, largeur):
+            ne = transition(etat, b)
+            if ne is None:
+                continue
+            cand = (score + float(row[b]), gen + bytes([b]), ne)
+            if ne == ("fin", None):
+                nouveaux_finis.append(cand)
+            else:
+                nouveaux_actifs.append(cand)
+    nouveaux_actifs.sort(key=lambda t: (-t[0], t[1]))
+    nouveaux_finis.sort(key=lambda t: (-t[0], t[1]))
+    vus = set()
+    finis_dedup = []
+    for c in nouveaux_finis:
+        if c[1] not in vus:
+            vus.add(c[1])
+            finis_dedup.append(c)
+    return nouveaux_actifs[:largeur], finis_dedup
+
+
+def beam_avec_logprobs(fonction_logprobs, prompt: bytes, largeur: int = LARGEUR_DEFAUT,
+                       max_octets: int = 
+… [3978 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du beam N1 (script lent par construction)
+
+- **bash** `{"command": "sleep 45; date; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | wc -l; tail -2 work/n1-beam/run.log", "description": "Check whether N1 beam process is still running", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:35:28 EST
+2
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la marge T0 avant la clôture
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | grep -E 'T0 max|T1|en-cours' | head -10", "description": "Check current T0 context budget margin", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    3592    354   T1   4000  docs/pilotage/programme-r.md
+    3498    334   T1   3500  README.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2798    162   T1   2800  reports/README.md
+    2500    219   T1   2500  docs/pilotage/utilisation.md
+    2499    260   T1   2500  docs/implantation/format-rsn.md
+    2355    153   T1   3200  docs/pilotage/roadmap.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du budget T0 exact
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -12", "description": "Show T0 max and warnings", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2500    219   T1   2500  docs/pilotage/utilisation.md
+    2499    260   T1   2500  docs/implantation/format-rsn.md
+    2355    153   T1   3200  docs/pilotage/roadmap.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+  T0 max : 3966 mots (budget 4 000)
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage de l'état courant pour élargir la marge de contexte
+
+- **bash** `{"command": "sed -n '11,24p' docs/pilotage/en-cours.md; echo '---'; sed -n '40,50p' docs/pilotage/en-cours.md; echo '---'; sed -n '52,82p' docs/pilotage/en-cours.md", "description": "Read en-cours sections to compact", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+### Session `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Pilotage documentaire et relance *(active)*
+
+- **Id** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — [`plan.md`](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md).
+- **Rôle** : pilotage documentaire, simplification / découpage de la roadmap, puis file « jamais en attente » en sous-agents.
+- **Plan** : mettre à jour et découper les documents de pilotage, vérifier la cohérence, puis enchaîner des sous-agents légers jusqu'à 17 h.
+- **Ambition** : un état court, fiable et reprenable ; des tâches mesurées livrées sans attendre.
+- **Stratégie** : réécriture et découpage des docs, portes ciblées puis passe complète, sous-agents 2–4 par vague, intégration et commit par le principal.
+- **Objectif final** : docs cohérents committés, passe complète des 113 portes, résultats mesurés/écrits/committés jusqu'à 17 h.
+- **Ce qu'elle fait** : docs remis à plat (roadmap découpée A/B/N/R, backlog 50/68/3) ; vagues 1–8 livrées : N4.11–16, A6.2 int4 + robustesse FR/EN2 + graine réelle 3/3, N1 rôles/sous-chaînes, v14 pièces 1–4, OCR brut 75/76 + pont 0,4753 + diagnostic PDF vectoriel (N6.7 clos), audit final docs ; passe complète des 113
+… [8707 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage ciblé de l'état (marge T0 élargie)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nreps=[\n(\"- **Rôle** : pilotage documentaire, simplification / découpage de la roadmap, puis file « jamais en attente » en sous-agents.\",\n \"- **Rôle** : pilotage documentaire, puis file « … [7525 caractères tronqués]`
+
+  ```
+en-cours · 1754 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 3882 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur le beam N1 après compactage de l'état
+
+- **bash** `{"command": "date; tail -3 work/n1-beam/run.log; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2; ls -l reports/rapport-n1-decodage-beam.md 2>/dev/null", "description": "Check N1 beam completion and report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet" … [1 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:35:59 EST
+{"modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252", "device": "cuda", "n": 61, "largeur": 4}
+{"mode": "standard", "n": 61, "exact": 9, "exact_taux": 0.1475, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.4308, "duree_s": 39.3}
+{"mode": "beam_l4", "largeur": 4, "n": 61, "exact": 8, "exact_taux": 0.1311, "parse": 61, "parse_taux": 1.0, "f1_faits": 0.3733, "finis": 61, "grammaire_valide": 61, "duree_s": 837.9}
+2006858       15:04  0.0 bash -c CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam 2>&1 | tee work/n1-beam/run.log; echo EXIT=${PIPESTATUS[0]}
+2006865       15:03  100 /home/stephane/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam
+… [47 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la finalisation du rapport beam N1
+
+- **bash** `{"command": "sleep 20; date; ls -l reports/rapport-n1-decodage-beam.md reports/n1-decodage-beam.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_decodage_beam' | grep -v grep | head -2", "description": "Wait for N1 beam report and JSON", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Q … [8 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:36:22 EST
+-rw-r--r--. 1 stephane stephane 9572 18 déc 13:36 reports/n1-decodage-beam.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N1 beam
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-beam.md 2>/dev/null; head -4 reports/rapport-n1-decodage-beam.md 2>/dev/null", "description": "Wait for N1 beam markdown report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:36:41 EST
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport beam N1
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-beam.md 2>/dev/null; ls -lt tools/tests/test_n1_decodage_beam.py 2>/dev/null", "description": "Wait for N1 beam final files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:37:06 EST
+-rw-------. 1 stephane stephane 4881 18 déc 13:20 tools/tests/test_n1_decodage_beam.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la rédaction du rapport beam N1
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n1-decodage-beam.md 2>/dev/null; git status --short | grep -E 'beam|journal' | head -10", "description": "Wait for N1 beam report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:37:25 EST
+-rw-------. 1 stephane stephane 4589 2026-12-18 13:37 reports/rapport-n1-decodage-beam.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/
+?? reports/n1-decodage-beam.json
+?? reports/rapport-n1-decodage-beam.md
+?? tools/n1_decodage_beam.py
+?? tools/tests/test_n1_decodage_beam.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict N1 beam
+
+- **bash** `{"command": "sed -n '1,16p' reports/rapport-n1-decodage-beam.md", "description": "Read N1 beam verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Rapport — N1 neural : décodage par beam search RSN1 (largeur 4)
+
+- **Verdict** : NÉGATIF — critère pré-enregistré non atteint ; ligne N (N1 neural, décodage structuré).
+- **Chiffre** : beam RSN1 largeur 4 : exact **8/61** (13,11 %), F1 faits **0,3733**, parse **61/61** ; baseline greedy standard reproduite : **9/61**, F1 **0,4308**, parse **61/61** (Δ exact −1, Δ F1 −0,0575).
+- **Mesure** : `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam` → baseline 39,3 s, beam 837,9 s (×21,3), sortie JSON stricte vérifiée.
+- **Dispositif** : 1 checkpoint (`q28_nat_grand_continue_mix_16000.pt`, sha256 `6db2a2a5…`), 61 phrases réelles (`test_reel_64.jsonl`), 0 réentraînement ; beam search RSN1 largeur 4, score log-prob cumulé (log-softmax 256 octets, masque de l'automate RSN1 de `tools/n1_neural_decode.py`), faisceaux finis conservés, vs greedy standard (`generer_standard`) ; imports de `tools/n1_neural_decode.py` et `tools/n1_decodage_roles.py` sans le
+… [1862 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du négatif N1 beam dans les documents et compteurs
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n# tests quick later\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"([sous … [3123 caractères tronqués]`
+
+  ```
+en-cours · 1760 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2794 reports/README.md
+  1162 fiches → reports/INDEX.md
+  revue de documentation · 1165 fiche(s) · 1643 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 👤 Utilisateur
+
+Agent 2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f sent a message: 
+Résultat N1 beam RSN1 (négatif) :
+- Verdict : NÉGATIF — beam RSN1 largeur 4 : exact 8/61 (13,11 %), F1 0,3733, parse 61/61, 61/61 finis et valides grammaire ; baseline greedy standard reproduite 9/61, F1 0,4308, parse 61/61. Δ exact -1, Δ F1 -0,0575. Durée beam 837,9 s vs baseline 39,3 s (x21,3).
+- Pré-enregistrement écrit avant chargement du modèle : work/n1-beam/preregistrement.json (2026-12-18T18:20:56Z, sha256 c0cbff4ffcf5c87bef2e0d3d0651329bf55b3fdd8a24ee487fb767172fc80692), critère positif exact>9/61 ou F1>0,4308 avec parse 61/61, baseline reproduite et aucun contrôle cassé.
+- Contrôles tous verts (tout_ok=true) : 10 malformées refusées + bloquées par masque, 3 valides acceptées, préfixe R forcé ; LM-piège synthétique (octets malformés à +10 logp masqués) → sortie valide RSN1|agent=chat>dort\n score -0,05, largeur 1 piégée ; déterminisme unitaire + réel 3/3 octets identiques ; 61/61 sorties valides/parsables/finies ; JSON strict (NaN/Infinity refusés).
+- Différences exact : perd reel-02, reel-16, reel-27, reel-32 ; gagne reel-03, reel-22, reel-57. Sorties beam souvent plus courtes (score cumulé brut sans normalisation de longueur).
+- Fichiers créés uniquement : tools/n1_decodage_beam.py, tools/tests/test_n1_decodage_beam.py (test vert python3), reports/rapport-n1-decodage-beam.md, reports/n1-decodage-beam.json (JSON strict), work/n1-beam/ (preregistrement.json, predictions_standard.jsonl, predictions_beam_l4.jsonl, run.log). Aucun fichier existant modifié, aucun git add, aucun commit.
+- Limites : 1 checkpoint, 61 phrases, largeur 4 seulement, sans réentraînement ; largeur 8 / normalisation longueur / autres checkpoints non testés.
+- Commande : CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 --max-octets 320 --device cuda --json reports/n1-decodage-beam.json --sorties-dir work/n1-beam
+- Blocage : aucun. Temps ~24 min depuis 18:16 UTC.
+
+### 🤖 Assistant
+
+⏵ Validation et commit de la vague 9 (N1 beam) avant la passe complète
+
+- **bash** `{"command": "set +e\npython3 tools/tests/test_n1_decodage_beam.py 2>&1 | tail -3; echo \"beam:$?\"\npython3 tools/verifie_en_cours.py && python3 tools/revue_documentation.py 2>&1 | tail -2 && bash tools/porte-tableaux.sh 2>&1 | tail -2 && python3 tools/taille_documents.py 2>&1 | tail -2 && python3 t … [703 caractères tronqués]`
