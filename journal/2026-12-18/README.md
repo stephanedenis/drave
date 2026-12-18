@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**11 commits** · **33 session(s)** · **5 thème(s)**
+**12 commits** · **33 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 2 | [distribue.md](distribue.md) |
-| docs | 3 | [docs.md](docs.md) |
+| docs | 4 | [docs.md](docs.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
@@ -30,7 +30,7 @@
 | `2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:14 | 0.4 h | [rapport](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/rapport.md) · [digest](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/digest.md) |
 | `2f085528-fc64-48ed-9622-da9ee605dfad` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:52 | 0.1 h | [rapport](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/rapport.md) · [digest](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/digest.md) |
 | `3c7676a7-7e44-4f6e-a8e1-d1b667700b6d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:28 | 0.2 h | [rapport](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/rapport.md) · [digest](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 4.3 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 4.5 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `412fbc00-0c63-45a4-80a8-224bc199174a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | [rapport](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) · [digest](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/digest.md) |
 | `425aee4a-285a-40d5-b8f4-5cf6bdc334a7` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:24 | 0.2 h | [rapport](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/rapport.md) · [digest](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/digest.md) |
 | `43dfce04-2a40-42f9-a4d6-febe5840ee03` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:01 | 0.1 h | [rapport](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md) · [digest](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/digest.md) |
@@ -70,6 +70,7 @@
 | 12:55 | `d8bd4c802` | Vague 7 — audit final docs (AGENTS/backlog/README), A6.2 int4 graine réelle 3/3 ; 1 163 fiches / 1 641 JSON |
 | 13:01 | `59ec5f966` | Audit docs 18/12 — corrections résiduelles (renvois en-cours, roadmap A/B/N, manques, natif-plan, R21, références) |
 | 13:10 | `eace85a99` | Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON |
+| 13:38 | `e003cfdb4` | Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

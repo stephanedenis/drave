@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 4.3 h |
+| Durée | 4.5 h |
 | Tours | 2 |
-| Messages | 591 |
-| Appels d'outils | 654 |
-| Fichiers touchés | 9 |
-| Commandes | 547 |
+| Messages | 613 |
+| Appels d'outils | 676 |
+| Fichiers touchés | 10 |
+| Commandes | 565 |
 | Sous-agents | 27 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -77,7 +77,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*602 appels d'outils.* Actions notables :
+*624 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +93,11 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 487 autres
+- … et 507 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit vague 9
+⏵ Attente du commit du correctif porte
 
 ## 3. Travail accompli
 
@@ -114,6 +114,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 
 ### Sous-agents lancés
 
@@ -187,7 +188,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 507 autres
+- … et 525 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -315,7 +316,7 @@
 
 ## 5. Erreurs rencontrées
 
-31 sorties en erreur ou divergentes. Les premières :
+32 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -344,4 +345,5 @@
 - Audit docs 18/12 — corrections résiduelles (renvois en-cours, roadmap A/B/N, manques, natif-plan, R21, références)" | tail -5; echo "RC:${PIPESTATUS[0]}"
 - Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
 - Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12)" | tail -4; echo "RC:${PIPESTATUS[0]}"
 

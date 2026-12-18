@@ -14815,3 +14815,456 @@ Résultat N1 beam RSN1 (négatif) :
 ⏵ Validation et commit de la vague 9 (N1 beam) avant la passe complète
 
 - **bash** `{"command": "set +e\npython3 tools/tests/test_n1_decodage_beam.py 2>&1 | tail -3; echo \"beam:$?\"\npython3 tools/verifie_en_cours.py && python3 tools/revue_documentation.py 2>&1 | tail -2 && bash tools/porte-tableaux.sh 2>&1 | tail -2 && python3 tools/taille_documents.py 2>&1 | tail -2 && python3 t … [703 caractères tronqués]`
+
+  ```
+beam RSN1 : malformés refusés, piège greedy écarté, déterminisme, verdict pré-enregistré et JSON strict OK
+beam:0
+  en-cours · 1760 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1165 fiche(s) · 1643 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6763 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 64 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+     sources et images relatives.
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ plans cohérents
+  ✅ aucun fait commité après le dernier état
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3223]
+The command keeps running in the background. You will be notified when it finishes; read newer outp
+… [42 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — NÉGATIF : beam RSN1 largeur 4 = 8/61 exact, F1 0,3733, parse 61/61 vs baseline 9/61, F1 0,4308.
+2. fichiers — tools/n1_decodage_beam.py ; tools/tests/test_n1_decodage_beam.py ; reports/rapport-n1-decodage-beam.md ; reports/n1-decodage-beam.json ; work/n1-beam/.
+3. mesure — CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_decodage_beam.py --limite 61 --largeur 4 → baseline 9/61 F1 0,4308 (39,3 s), beam 8/61 F1 0,3733 parse 61/61 (837,9 s, ×21,3), JSON strict.
+4. contrôle négatif — 10 malformées + octets pièges refusés par le masque, déterminisme 3/3 identique, 61/61 valides/parsables, JSON strict OK ; aucun contrôle cassé.
+5. ce qui pourrait le rendre faux — score cumulé brut sans normalisation de longueur (sorties plus courtes), largeur 4 seule, déterminisme sur 3 phrases, 1 checkpoint/61 phrases, contrôles syntaxiques non sémantiques.
+6. limites — largeur 8, normalisation/reclassement, autres checkpoints/corpus et beam avec rôles/sous-chaînes non testés.
+7. prochaine action — arrêter ce bras tel quel ; si relance, tester largeur 8 avec normalisation de longueur ou reclassement N meilleurs, puis élargir.
+8. diff d'état — N1 neural : beam RSN1 largeur 4 négatif (8/61, F1 0,3733, parse 61/61 vs 9/61, F1 0,4308 ; 837,9 s) ; outils/JSON/rapport créés ; prochaine : largeur 8/normalisation ou abandon du bras beam.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit vague 9
+
+- **job_output** `{"job_id": "bash-3223", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 reports/n1-decodage-beam.json
+ create mode 100644 reports/rapport-n1-decodage-beam.md
+ create mode 100644 tools/n1_decodage_beam.py
+ create mode 100644 tools/tests/test_n1_decodage_beam.py
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la passe complète des 113 portes
+
+- **bash** `{"command": "date; git status --short | head -10; git log --oneline -1; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader 2>/dev/null | head -2", "description": "Verify clean tree and GPU before full pass", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:41:43 EST
+e003cfdb4 Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON
+0, 1101 MiB, 5 %
+1, 2 MiB, 0 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Démarrage de la passe complète (script avec heartbeat)
+
+- **bash** `{"command": "bash work/lancer_passe_18_12.sh", "description": "Launch full 113-gate validation pass", "run_in_background": true, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+started background job bash-3225
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi initial de la passe complète
+
+- **bash** `{"command": "sleep 45; date; ls -l work/portes/18-12-autonomie.log work/portes/18-12-autonomie.done 2>/dev/null; tail -15 work/portes/18-12-autonomie.log 2>/dev/null; echo '---'; if [ -f work/portes/18-12-autonomie/registre.txt ]; then awk '$1 ~ /^porte-/ && $2' work/portes/18-12-autonomie/registre. … [132 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:42:52 EST
+-rw-r--r--. 1 stephane stephane 338 18 déc 13:41 work/portes/18-12-autonomie.log
+=== PASSE COMPLÈTE DES PORTES (113 portes, borne 1800 s) ===
+    journaux : work/portes/18-12-autonomie
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-action           ✅                           0 s  ✅ porte action verte
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du bilan pendant la passe (commits et fichiers livrés)
+
+- **bash** `{"command": "git log --oneline db5a68d4f..HEAD; echo '---'; git diff --stat db5a68d4f..HEAD | tail -5; echo '---'; git diff --name-status db5a68d4f..HEAD | awk '{print $1}' | sort | uniq -c; echo '---'; ls reports/rapport-*.md | wc -l; ls tools/tests/test_*.py | wc -l", "description": "Summarize bra … [95 caractères tronqués]`
+
+  ```
+e003cfdb4 Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON
+eace85a99 Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON
+59ec5f966 Audit docs 18/12 — corrections résiduelles (renvois en-cours, roadmap A/B/N, manques, natif-plan, R21, références)
+d8bd4c802 Vague 7 — audit final docs (AGENTS/backlog/README), A6.2 int4 graine réelle 3/3 ; 1 163 fiches / 1 641 JSON
+af628944c Vague 6 — N1 sous-chaînes négatif (8/61), A6.2 int4 robustesse EN2 négative (0/2), état 1 771 mots, 1 162 fiches / 1 640 JSON
+a358b1d37 Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160 fiches / 1 638 JSON
+418eeb944 Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fiches / 1 635 JSON
+---
+ tools/tests/test_ocr_brut_campagne.py              |   200 +
+ tools/tests/test_ocr_brut_diagnostic.py            |   145 +
+ tools/tests/test_pont_ocr_campagne_brut.py         |   140 +
+ tools/tests/tes
+… [139 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point de progression de la passe complète
+
+- **bash** `{"command": "sleep 50; date; if [ -f work/portes/18-12-autonomie/registre.txt ]; then awk '$1 ~ /^porte-/ && $2' work/portes/18-12-autonomie/registre.txt | wc -l; awk '$1 ~ /^porte-/ && $2 && $2 ~ /rouge|fail|echec|ko/i' work/portes/18-12-autonomie/registre.txt | tail -5; fi; tail -4 work/portes/18- … [128 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:43:53 EST
+0
+    journaux : work/portes/18-12-autonomie
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-action           ✅                           0 s  ✅ porte action verte
+  porte-adaptateur-sortie ✅                          75 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification indépendante des JSON livrés pendant la passe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,glob,os,pathlib,re\nbad=[]; n=0\nfor f in glob.glob('reports/*.json'):\n    n+=1\n    try:\n        json.loads(pathlib.Path(f).read_text(), parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))\n    except Exception as e:\n        bad.append((f,str … [333 caractères tronqués]`
+
+  ```
+JSON 1643 bad [('reports/atomes-prediction-mesures.json', 'NaN'), ('reports/atomes-prediction.json', 'NaN'), ('reports/ecart-natif-nipada.json', 'NaN')]
+---
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-action           ✅                           0 s  ✅ porte action verte
+  porte-adaptateur-sortie ✅                          75 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+ven 18 déc 2026 13:44:06 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la passe complète (premières portes)
+
+- **bash** `{"command": "sleep 50; date; tail -5 work/portes/18-12-autonomie.log; echo '---'; grep -c '✅' work/portes/18-12-autonomie.log; grep -c '❌' work/portes/18-12-autonomie.log", "description": "Check full pass progress and failures", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:45:09 EST
+=== PASSE COMPLÈTE DES PORTES (113 portes, borne 1800 s) ===
+    journaux : work/portes/18-12-autonomie
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-action           ✅                           0 s  ✅ porte action verte
+  porte-adaptateur-sortie ✅                          75 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+---
+3
+0
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification de la porte en cours
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E 'porte-|cargo|toutes-les-portes' | grep -v grep | head -8; wc -l work/portes/18-12-autonomie.log", "description": "Check which gate is currently running", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2018268       03:27  0.0 bash tools/toutes-les-portes.sh
+2031435       02:12  0.0 timeout 1800 bash tools/porte-audit-drapeaux.sh
+2031436       02:12  0.0 bash tools/porte-audit-drapeaux.sh
+2031510       02:08  0.0 timeout 1800 /home/stephane/gpu-env/bin/python -u tools/audit_drapeaux_harnais.py --pas 200 --sortie /tmp/porte-audit-drapeaux
+2031512       02:08  4.0 /home/stephane/gpu-env/bin/python -u tools/audit_drapeaux_harnais.py --pas 200 --sortie /tmp/porte-audit-drapeaux
+2032736       00:14  148 /home/stephane/gpu-env/bin/python -u tools/entrainer_moteur.py --famille route --dim 192 --couches 4 --tetes 4 --cache 768 --experts 8 --k 2 --seq 128 --lot 32 --lr 3e-4 --graine 1 --pas 200 --eval-tous 200 --sortie /tmp/porte-audit-drapeaux/ratio50 --ratio-signes 0.5
+5 work/portes/18-12-autonomie.log
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la progression de la passe complète
+
+- **bash** `{"command": "sleep 240; date; tail -6 work/portes/18-12-autonomie.log; echo '---'; grep -c '✅' work/portes/18-12-autonomie.log; grep -c '❌' work/portes/18-12-autonomie.log || true", "description": "Wait 4 minutes and check full-pass progress", "timeoutMs": 260000, "workdir": "/home/stephane/Data13TB … [26 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:49:19 EST
+  porte-bloc-code        ✅                          22 s  ✅ porte bloc code verte
+  porte-bloc-linguistique ✅                          20 s  ✅ porte bloc linguistique verte
+  porte-bloc-maths       ✅                           1 s  ✅ porte bloc maths verte
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          46 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-bus              ✅                          83 s    ✅ le canal diffusé par fichier change la région du milieu
+---
+13
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe complète (13/113 portes vertes, 0 rouge)
+
+- **bash** `{"command": "sleep 280; date; tail -4 work/portes/18-12-autonomie.log; echo '---'; grep -c '✅' work/portes/18-12-autonomie.log; grep -c '❌' work/portes/18-12-autonomie.log || true", "description": "Wait ~5 minutes and check full-pass progress", "timeoutMs": 300000, "workdir": "/home/stephane/Data13T … [27 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:54:05 EST
+  porte-coalescence      ✅                           1 s  ✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+  porte-codec-listes     ❌ code 1                    1 s    ❌ le codec dépend d'autre chose que numpy
+  porte-consolidation    ✅                          75 s    ✅ porte tenue (fusion exacte : nulle ⇒ identique, réelle ⇒ visible, lecteur ⇒ hors fichier)
+  porte-corpus-interactions ✅                           0 s  ✅ porte corpus interactions verte
+---
+21
+1
+  ```
+
+### 🤖 Assistant
+
+⏵ Investigation de la porte rouge codec-listes
+
+- **bash** `{"command": "grep -n -A4 -B2 'porte-codec-listes' work/portes/18-12-autonomie.log | head -20; echo '---'; sed -n '1,160p' tools/porte-codec-listes.sh", "description": "Inspect codec-listes gate failure output and script", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+20-  porte-cic              ✅                          10 s  ✅ porte CIC verte : 42/42 verdicts, empreintes, de Bruijn, sha256 2e implémentation,
+21-  porte-coalescence      ✅                           1 s  ✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+22:  porte-codec-listes     ❌ code 1                    1 s    ❌ le codec dépend d'autre chose que numpy
+23-  porte-consolidation    ✅                          75 s    ✅ porte tenue (fusion exacte : nulle ⇒ identique, réelle ⇒ visible, lecteur ⇒ hors fichier)
+24-  porte-corpus-interactions ✅                           0 s  ✅ porte corpus interactions verte
+---
+#!/bin/bash
+# porte-codec-listes.sh — l'adressage des listes ne peut pas mentir en silence.
+#
+# POURQUOI CETTE PORTE EXISTE. Le dépôt a déjà retiré un gain de ×2,17 parce que
+# le code proposé violait l'inégalité de Kraft (Σ2^−l ≈ 1,99) : le modèle de coût
+# oubliait ce qu'il fallait transmettre pour décoder. Toute mesure d'adressage
+# Huffman doit donc prouver, à chaque passe, quatre choses :
+#   1. le code est DÉCODABLE (Kraft ≤ 1, et l'aller-retour rend les symboles) ;
+#   2. il ne dépend que de la marginale — permuter l'alphabet ne chang
+… [3345 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Reproduction du contrôle d'import sans torch
+
+- **bash** `{"command": "which python3; python3 -c 'import importlib.util,sys; print(sys.executable); print(importlib.util.find_spec(\"torch\"))'; echo '---'; env | grep -E '^(PATH|PYTHONPATH|VIRTUAL_ENV|CONDA)'", "description": "Check python3 environment and torch presence", "workdir": "/home/stephane/Data13TB … [26 caractères tronqués]`
+
+  ```
+/usr/bin/python3
+/usr/bin/python3
+ModuleSpec(name='torch', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7f1ca9147450>, origin='/home/stephane/.local/lib/python3.13/site-packages/torch/__init__.py', submodule_search_locations=['/home/stephane/.local/lib/python3.13/site-packages/torch'])
+---
+PATH=/home/stephane/IA/outils:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/IA/outils:/home/stephane/.local/share/../bin:/home/stephane/.cargo/bin:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/.local/bin:/usr/local/bin:/usr/bin:/bin:/home/stephane/.dotnet/tools:/home/stephane/.lmstudio/bin:/home/stephane/.lmstudio/bin:/home/stephane/.lmstudio/bin
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'ancienneté de torch dans ~/.local et de la porte
+
+- **bash** `{"command": "ls -ld --time-style=long-iso /home/stephane/.local/lib/python3.13/site-packages/torch /home/stephane/.local/lib/python3.13/site-packages/torch-* 2>/dev/null | head; echo '---'; git log --oneline -3 -- tools/porte-codec-listes.sh; echo '---'; grep -n \"codec-listes\" work/portes/jour-121 … [258 caractères tronqués]`
+
+  ```
+drwxr-xr-x. 1 stephane stephane 2420 2026-12-17 20:59 /home/stephane/.local/lib/python3.13/site-packages/torch
+drwxr-xr-x. 1 stephane stephane  148 2026-12-17 20:59 /home/stephane/.local/lib/python3.13/site-packages/torch-2.16.0.dist-info
+---
+15fc7526f LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE
+---
+20:porte-codec-listes 0 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de l'environnement Python (~/.local) et de la porte codec-listes
+
+- **bash** `{"command": "ls /home/stephane/.local/lib/python3.13/site-packages | head -60; echo '---'; python3 -c 'import numpy, pytest; print(numpy.__file__, pytest.__file__)' 2>&1; echo '---'; python3 -c 'import sys; print([p for p in sys.path if \"local\" in p])'", "description": "Inspect user-site packages  … [81 caractères tronqués]`
+
+  ```
+cocotb
+cocotb-2.0.1.dist-info
+cocotb_tools
+cuda
+cuda_bindings-13.5.1.dist-info
+cuda_pathfinder-1.10.0.dist-info
+cuda_toolkit-13.2.2.dist-info
+filelock
+filelock-4.6.2.dist-info
+find_libpython
+find_libpython-0.5.1.dist-info
+fsspec
+fsspec-2026.9.0.dist-info
+functorch
+iniconfig
+iniconfig-2.3.0.dist-info
+networkx
+networkx-3.7.dist-info
+nvidia
+nvidia_cublas-13.4.3.11.dist-info
+nvidia_cuda_cccl-13.3.5.0.6.dist-info
+nvidia_cuda_cupti-13.2.86.dist-info
+nvidia_cuda_nvrtc-13.2.86.dist-info
+nvidia_cuda_runtime-13.2.86.dist-info
+nvidia_cudnn_cu13-9.28.1.4.dist-info
+nvidia_cufft-12.2.0.57.dist-info
+nvidia_cufile-1.17.1.22.dist-info
+nvidia_cusolver-12.2.0.11.dist-info
+nvidia_cusparse-12.7.10.12.dist-info
+nvidia_cusparselt_cu13-0.8.1.post1.dist-info
+nvidia_nccl_cu13-2.32.3.dist-info
+nvidia_nvjitlink-13.5.79.dist-info
+nvidia_nvshmem_cu13-3.8.0.dist-info
+nvidia_nvtx-13.2.86.dist-info
+pluggy
+pluggy-1.6.0.dist-info
+__pycache__
+pygpi
+py.py
+_pytest
+pytest
+pytest-9.1.1.dist-info
+torch
+torch-2.16.0.dist-info
+torchgen
+triton
+triton-3.9.0.dist-info
+---
+/usr/lib64/python3.13/site-packages/numpy/__init__.py /home/stephane/.local/lib/python3.13/site-packages/pytest/__init__.py
+---
+['/home/stephane/.local/lib/p
+… [25 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'autres portes sensibles à torch installé dans ~/.local
+
+- **bash** `{"command": "grep -rn \"find_spec(\\\"torch\\\")\\|find_spec('torch')\\|torch est installé\\|sans torch\" tools/porte-*.sh tools/*.py | head -20", "description": "Find gates checking torch absence", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+tools/porte-codec-listes.sh:26:echo "=== 2. le codec s'importe sans torch (un format n'est pas un entraînement) ==="
+tools/porte-codec-listes.sh:29:assert importlib.util.find_spec("torch") is None, "torch est installé dans cet interpréteur : test non concluant"
+tools/porte-codec-listes.sh:32:print("  codec importé sans torch")
+tools/banc_palier1_critere_v4.py:193:    # import paresseux : le module reste importable sans torch pour les tests CPU purs
+tools/chef_v14_serialiser.py:8:métriques par fold), puis recharge le tout sans torch et vérifie que l'inférence
+tools/chef_v14_serialiser.py:839:        "métriques par fold). Le rechargement sans torch reproduit les prédictions d'entraînement "
+tools/couche_distante.py:254:# Mesures (numpy seul : testables sans torch)
+tools/drave.py:1232:    """Le natif : torch (.pt) ou numpy (le DRVM, sans torch) ; torch absent → 4."""
+tools/drave.py:1644:                         help="le moteur : torch (.pt) ou numpy (le DRVM, sans torch)")
+tools/drvm_infere.py:2:"""drvm_infere.py — l'inférence numpy du modèle natif, sans torch.
+tools/drvm_infere.py:4:POURQUOI. Le modèle natif vit dans un DRVM (un conteneur lisible sans torch), mais
+tools/n2_plongement
+… [273 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Arrêt de la passe pour corriger la porte codec-listes (torch utilisateur)
+
+- **job_kill** `{"job_id": "bash-3225", "reason": "Arrêt pour corriger porte-codec-listes (torch installé dans ~/.local depuis le 17/12) puis relancer la passe propre"}`
+
+  ```
+requested cancellation of job bash-3225
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'arrêt des processus de la passe
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E 'toutes-les-portes|porte-|lancer_passe|refresh_hb' | grep -v grep | head -20", "description": "Check remaining full-pass processes after kill", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du test « sans torch » de la porte codec-listes
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh", "limit": 60}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh</path>
+<type>file</type>
+<content>
+1: #!/bin/bash
+2: # porte-codec-listes.sh — l'adressage des listes ne peut pas mentir en silence.
+3: #
+4: # POURQUOI CETTE PORTE EXISTE. Le dépôt a déjà retiré un gain de ×2,17 parce que
+5: # le code proposé violait l'inégalité de Kraft (Σ2^−l ≈ 1,99) : le modèle de coût
+6: # oubliait ce qu'il fallait transmettre pour décoder. Toute mesure d'adressage
+7: # Huffman doit donc prouver, à chaque passe, quatre choses :
+8: #   1. le code est DÉCODABLE (Kraft ≤ 1, et l'aller-retour rend les symboles) ;
+9: #   2. il ne dépend que de la marginale — permuter l'alphabet ne change pas un bit,
+10: #      et c'est la définition même de ce qu'un Huffman d'adresses peut ou ne peut
+11: #      pas voir ;
+12: #   3. il est DOMINÉ à basse densité (le fait négatif, qui décide de la conclusion) ;
+13: #   4. le préfixe partagé ne s'invente pas de hubs quand il n'y en a pas (contrôle
+14: #      négatif du contrôle).
+15: # Puis la porte relit le JSON de la fiche : s'il contient un hub « gagnant » sans
+16: # hubs détectés, ou un Huffman « gagnant » sur du uniforme, la fiche est fausse.
+17: #
+
+… [2073 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Blocage explicite de torch dans le test d'import codec-listes
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh", "old_string": "python3 - <<'PY' || { echo \"  ❌ le codec dépend d'autre chose que numpy\"; exit 1; }\nimport importlib.util, sys\nassert importlib.util.find_spec(\"torch\") is None, \"torch est installé dans … [672 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Test de la porte corrigée puis commit
+
+- **bash** `{"command": "bash tools/porte-codec-listes.sh; echo \"RC:$?\"", "description": "Test corrected codec-listes gate", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== 1. les invariants du codec (Kraft, aller-retour, invariance, domination) ===
+  autotest : OK
+    kraft                                      1.0000
+    bits_moyens                                6.0682
+    entropie                                   6.0499
+    invariance_huffman                         0.0000
+    ecart_permutation_ecarts                   0.0016
+    uniforme_huffman_sur_plancher              1.5614
+    uniforme_ecarts_sur_plancher               1.0088
+    uniforme_huffman_sur_ecarts                1.5478
+    hubs_detectes                            128.0000
+    hubs_hub_entropie_sur_ecarts               0.4914
+    hubs_hub_entropie_sur_plancher_hubs        1.0220
+    hubs_huffman_sur_ecarts                    2.0171
+    sans_hub_gain                              0.0000
+    kraft_1_1_1                                1.5000
+    plancher_10_3                              6.9069
+=== 2. le codec s'importe sans torch (un format n'est pas un entraînement) ===
+  codec importé sans torch (torch bloqué)
+=== 3. les chiffres publiés sont cohérents entre eux ===
+  JSON : reports/listes-huffman.json
+  45 course(s) cohérentes : hubs, hubs_zipf, libre, taille, uniforme
+=== 4. l'
+… [107 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du correctif porte-codec-listes
+
+- **bash** `{"command": "git add tools/porte-codec-listes.sh && git commit -m \"Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12)\" | tail -4; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit codec-listes gate fix", "workdir": "/home/steph … [38 caractères tronqués]`

@@ -25,11 +25,13 @@ python3 tools/codec_listes.py --autotest || { echo "  ❌ le codec ne tient pas 
 
 echo "=== 2. le codec s'importe sans torch (un format n'est pas un entraînement) ==="
 python3 - <<'PY' || { echo "  ❌ le codec dépend d'autre chose que numpy"; exit 1; }
-import importlib.util, sys
-assert importlib.util.find_spec("torch") is None, "torch est installé dans cet interpréteur : test non concluant"
+import sys
+# torch est installé dans ~/.local (depuis le 17/12 20 h 59) : on le bloque explicitement
+# pour vérifier que le codec ne l'importe pas, au lieu d'exiger son absence de l'interpréteur.
+sys.modules["torch"] = None
 import tools.codec_listes as c
 assert hasattr(c, "resume") and hasattr(c, "verifier_kraft")
-print("  codec importé sans torch")
+print("  codec importé sans torch (torch bloqué)")
 PY
 
 echo "=== 3. les chiffres publiés sont cohérents entre eux ==="
