@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-18, 21 h 35 HNE (nuit : R21 gist appris négatif 2/30 vs 28/30 ; N2 seed3, SFT R31 et files GPU en cours ; **1 179 f. / 1 656 JSON**)**1 179 f. / 1 655 JSON**)**1 178 f. / 1 653 JSON**)**1 176 f. / 1 651 JSON**)**1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
+**Mis à jour : 2026-12-18, 22 h 15 HNE (nuit : A6.2 alpha fixe négatif trade-off ; R21 table/concurrents/gist appris ; SFT R31 et N2 large en cours ; **1 180 f. / 1 657 JSON**)**1 179 f. / 1 656 JSON**)**1 179 f. / 1 655 JSON**)**1 178 f. / 1 653 JSON**)**1 176 f. / 1 651 JSON**)**1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -39,7 +39,7 @@
 ## Ce qui est en cours
 
 - **I — interactions (17–18/12).** I01–I12 clos ; **I13 Interlingua** : 6 chantiers, vagues 1–10, **713 tests**, `porte-interlingua` **128 tests**, gold non humain 1 014 items ; limites : gold humain T15/B13, ACME/HSM, décodeur hybride, tête DRVM hors Rust, A6.2 ÷10/30B ([synthèse](../../reports/rapport-interlingua-synthese.md)).
-- **A6.2 — flux, routage, quantification, latence (17–19/12).** Routage ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 atteinte sur le corpus de référence** ; **graine réelle 3/3** ; **robustesse hors corpus négative** (FR, wikitext2, corpus_en) ; **latence** flux ×51,2 → temps ×1,045 (n=5) ; **calibration** EN 31,82 / FR 4,04 → aucun sur les deux ; 30B non relancé ([int6](../../reports/rapport-a6.2-flux-int6.md) · [graine](../../reports/rapport-a6.2-int4-graine-reelle.md) · [latence](../../reports/rapport-a6.2-latence.md) · [calibration](../../reports/rapport-a6.2-int4-calibration.md)).
+- **A6.2 — flux, routage, quantification, calibration (17–19/12).** **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 atteinte sur le corpus de référence** ; **robustesse négative** (FR, wikitext2, corpus_en) ; **latence** flux ×51,2 → temps ×1,045 ; **calibration** : clipping MSE EN 31,82 / FR 4,04 ; aucun α 0,80–1,00 ne gagne les deux ; 30B non relancé ([int6](../../reports/rapport-a6.2-flux-int6.md) · [graine](../../reports/rapport-a6.2-int4-graine-reelle.md) · [latence](../../reports/rapport-a6.2-latence.md) · [calibration](../../reports/rapport-a6.2-int4-calibration.md) · [alpha](../../reports/rapport-a6.2-int4-alpha.md)).
 - **N1 neural — naturel 10×, 40k/48k (17–18/12).** 45 000 paires ; **40k : 14/61 exact (22,95 %), F1 0,4909, littérature 42/300, externe 32/500** ; **48k : 11/61, littérature 45/300** ; gabarits 96–100 % ; **positif pré-enregistré** (exact réel + littérature), F1 0,5 et externe non atteints ; une graine ([10×](../../reports/rapport-n1-neural-naturel-10x.md) · [40k/48k](../../reports/rapport-n1-40k-48k.md)).
 - **N1 surface, adaptateur, décodages (17–18/12).** Projection neutre : fuite **2 438 → 0**, 171/171 prédications ; `N1Neural` + repli 8/8 ; **rôles 8/61 F1 0,3730**, **sous-chaînes 8/61 F1 0,3718** et **beam l4 8/61 F1 0,3733** vs standard 9/61 F1 0,4308 (négatifs) ([surface](../../reports/rapport-n1-surface-v2.md) · [adaptateur](../../reports/rapport-n1-neural-adapter.md) · [rôles](../../reports/rapport-n1-decodage-roles.md) · [sous-chaînes](../../reports/rapport-n1-decodage-souschaines.md) · [beam](../../reports/rapport-n1-decodage-beam.md)).
 - **N2 — porte re-pinnée, palier 1 v4 (17/12).** Porte sur `142m_rope_8k.pt` : val **2,6835**, test 2,7368, manque **0,1835** ; critère v4 : aucun candidat ne passe A, B échoue → **palier 1 non validé** ; **34 M RoPE** rechargé et évalué en confirmation : refusé R2 (0,0920), verdict inchangé ; **corpus propre large** construit (29,06 Mo, 297 715 passages, contamination 0 val/test, canal) ([re-pin](../../reports/rapport-porte-n2-repin.md) · [v4](../../reports/palier1-critere-v4.md) · [large](../../reports/rapport-corpus-propre-large.md)).
@@ -55,7 +55,7 @@
 |---|---|---|
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1179** / **1656** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1180** / **1657** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **162** (hors archive, README et cartes) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | dernière passe complète | **18/12 16 h 00** : **113 portes, 110 vertes, 3 rouges** — `indice` (863 s) et `melange` (109 s) tolérées ; `lecteur` corrigée/rejouée verte ; `interlingua` verte (44 s) | `work/portes/18-12-autonomie/registre.txt` (local) |

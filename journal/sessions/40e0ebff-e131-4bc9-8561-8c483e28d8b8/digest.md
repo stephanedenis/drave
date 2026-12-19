@@ -20583,3 +20583,823 @@ en-cours · 1813 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
 ⏵ Je raccourcis R/README et committe R21 gist appris
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **R / D / décisions (17–19/12).**'); e=t.index('\\n',s)\nnew=\"- **R / D / décisions (17–19/12).** J4 41/46, Panini 26/21, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossie … [1497 caractères tronqués]`
+
+  ```
+en-cours · 1782 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2800 reports/README.md
+  1176 fiches → reports/INDEX.md
+  revue de documentation · 1179 fiche(s) · 1656 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3921]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'avancement du SFT R31 et N2 seed3
+
+- **bash** `{"command": "date; tail -8 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'r31_sft' | grep -v grep | cut -c1-120; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; echo '--- git'; git log --onelin … [122 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:33:56 EST
+évaluation du checkpoint initial (base non entraînée)...
+2767473       53:33  0.0 bash work/nuit-1218/lancer_r31_sft_apres_r21.sh
+2791583       12:12  100 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-jeux-difficiles/train.jsonl
+--- N2
+pas   5900 · perte 0.9494 · PPL val 3.266 · 3990 s
+--- git
+440d727d7 Nuit 18/12 — correction budgets vague 7 (puce A6.2 ≤80 mots, reports/README ≤2 800 mots)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'avancement SFT R31 et de N2 seed3
+
+- **bash** `{"command": "sleep 300; date; echo '--- SFT'; tail -10 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; ls -l work/nuit-1218/n2/seed3.done 2>/dev/null; echo '--- git'; git log --onelin … [144 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:39:09 EST
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+--- N2
+pas   6350 · perte 0.9495 · PPL val 3.324 · 4295 s
+--- git
+f0fbb0b85 Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3921 (bash: python3 - <<'PY'
+import pathlib
+p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()
+s=t.index('- **R / D / décisions (17–19/12).**'); e=t.index('\n',s)
+new="- **R / D / décisions (17–19/12).** J4 41/46, Panini 26/21, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossier-decisions-2026-12-17.md)) ; **R31** jeux, difficile 6/24, SFT en cours ([difficile](../../reports/rapport-r31-jeux-difficiles.md) · [SFT](../../reports/rapport-r31-sft.md)) ; **R21** table 30/30/226,7 j vs gist 93,3 %/587 j ; concurrents adj. 53,3 %→10–23 % ; **gist appris 2/30 vs 28/30** ([table](../../reports/rapport-r21-table-entites.md) · [concurrents](../../reports/rapport-r21-concurrents.md) · [gist appris](../../reports/rapport-r21-gist-appris.md)) ; **D** 3/3 DE, Dracula bloquée ; R0.1–R0.7/R4.1–R4.3 ([D](../../reports/rapport-integration-traductions-de.md))."
+t=t[:s]+new+t[e:]; p.write_text(t)
+p=pathlib.Path('reports/README.md'); t=p.read_text()
+t=t.replace(" (2/30 vs 28/30, tronqué 64 j)"," (2/30)",1).replace("(0/2)","",1)
+p.write_text(t)
+PY
+python3 tools/verifie_en_cours.py; wc -w reports/README.md; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2
+python3 /tmp/refresh_hb_40e0ebff.py
+git add docs/pilotage/en-cours.md reports/README.md reports/INDEX.md reports/rapport-r21-gist-appris.md reports/r21-gist-appris.json
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ J'inspecte la boucle d'évaluation qui bloque le SFT R31 depuis 18 min
+
+- **bash** `{"command": "sed -n '180,260p' tools/r31_sft.py; echo '--- arg maxlen tests'; sed -n '300,350p' tools/r31_sft.py; echo '--- process'; ps -eo pid,etime,pcpu,cmd | grep r31_sft | grep -v grep | cut -c1-120; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -2", "des … [118 caractères tronqués]`
+
+  ```
+torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
+        opt.step()
+        if step % pas_log == 0 or step == pas:
+            pertes.append({"pas": step, "perte": round(float(perte.detach()), 6),
+                           "s": round(time.time() - t0, 3)})
+            print(f"pas {step}/{pas} · perte {float(perte.detach()):.4f} · {time.time() - t0:.1f}s", flush=True)
+    m.eval()
+    return {"pertes": pertes, "duree_s": round(time.time() - t0, 3), "log_tous": pas_log}
+
+
+# --------------------------------------------------------------------------- génération / évaluation
+
+
+def generer_greedy_lot(m, prompts: list[bytes], max_octets: int = 96,
+                       lot: int = 16) -> list[dict]:
+    """Génération greedy batchée ; arrêt sur `\\n` (octet 10 exclu de la réponse)."""
+    dev = next(m.parameters()).device
+    max_pos = int(m.cfg.max_pos)
+    res: list[dict] = []
+    for debut_lot in range(0, len(prompts), lot):
+        batch = [p[:max_pos] if len(p) > max_pos else p for p in prompts[debut_lot:debut_lot + lot]]
+        seqs = [list(p) or [32] for p in batch]
+        debuts = [len(s) for s in seqs]
+        finis = [False] * len(seqs)
+        arrets = [False] * len(seqs)
+
+… [4727 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de la fin de l'évaluation de base du SFT R31
+
+- **bash** `{"command": "sleep 120; date; tail -12 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep r31_sft | grep -v grep | cut -c1-100; tail -1 work/nuit-1218/n2/142m_seed3.log", "description": "Wait 2 min and check R3 … [109 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:41:20 EST
+évaluation du checkpoint initial (base non entraînée)...
+2767473    01:00:57  0.0 bash work/nuit-1218/lancer_r31_sft_apres_r21.sh
+2791583       19:37  100 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-jeux-di
+pas   6550 · perte 1.0460 · PPL val 3.322 · 4430 s
+  ```
+
+
+  ```
+### Session `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Pilotage documentaire et relance *(active)*
+
+- **Id** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — [`plan.md`](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md).
+- **Rôle** : pilotage documentaire, simplification / découpage de la roadmap, puis file « jamais en attente » en sous-agents.
+- **Plan** : mettre à jour et découper les documents de pilotage, vérifier la cohérence, puis enchaîner des sous-agents légers jusqu'à 17 h.
+- **Ambition** : un état court, fiable et reprenable ; des tâches mesurées livrées sans attendre.
+- **Stratégie** : réécriture et découpage des docs, portes ciblées puis passe complète, sous-agents 2–4 par vague, intégration et commit par le principal.
+- **Objectif final** : docs cohérents committés, passe complète des 113 portes, résultats mesurés/écrits/committés jusqu'à 17 h.
+- **Ce qu'elle fait** : docs remis à plat (roadmap découpée A/B/N/R, backlog 50/68/3) ; vagues 1–8 livrées : N4.11–16, A6.2 int4 + robustesse FR/EN2 + graine réelle 3/3, N1 rôles/sous-chaînes, v14 pièces 1–4, OCR brut 75/76 + pont 0,4753 + diagnostic PDF vectoriel (N6.7 clos), audit final docs ; passe complète des 113
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+48:BANC = RACINE / "tools/tests/documents/bench-pilote.json"
+reports/banc-612-30k.json
+reports/banc-612-34m.json
+reports/banc-612.json
+reports/banc-612-palier1-3k.json
+reports/banc-612-palier1.json
+reports/banc-agent-local.json
+reports/banc-generation-100m-30k.json
+reports/banc-generation-100m.json
+reports/banc-generation-11m.json
+reports/banc-generation-21m.json
+reports/banc-generation-34m-64o.json
+reports/banc-generation-alea-64o.json
+reports/banc-generation-aleatoire-12m.json
+reports/banc-generation-aleatoire.json
+reports/banc-generation-cl1.json
+reports/banc-generation-cl2.json
+reports/banc-generation-cl3.json
+reports/banc-generation-g21.json
+reports/banc-generation-g22.json
+reports/banc-generation-g23.json
+reports/banc-generation-g31.json
+reports/banc-generation-g32.json
+reports/banc-generation-g33.json
+reports/banc-generation-hubs-12m.json
+reports/banc-generation-hubs-6k.json
+reports/banc-generation.json
+reports/banc-generation-libre-12m.json
+reports/banc-generation-libre-6k.json
+reports/banc-generation-nb10.json
+reports/banc-generation-nb11.json
+reports/banc-generation-nb1.json
+reports/banc-generation-nb2.json
+reports/banc-generation-nb3.json
+reports/banc-generation-nb4.json
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+dict_keys(['date', 'ligne', 'graine', 'critere', 'questions', 'types', 'agregats', 'details'])
+{'document': 'docs/implantation/format-flux.md', 'type': 'technique', 'question': "Combien d'octets porte l'en-tête « DRVF » ?", 'or': '4 octets', 'integrale': {'recupere': True, 'f1': 1.0, 'valeur': True, 'cout': 10706, 'reponse': 'en-tête   "DRVF"                    4 octets'}, 'controlee_0.10': {'recupere': True, 'f1': 1.0, 'valeur': True, 'cout': 903, 'reponse': 'en-tête   "DRVF"                    4 octets'}, 'controlee_0.30': {'recupere': True, 'f1': 1.0, 'valeur': True, 'cout': 2709, 'reponse': 'en-tête   "DRVF"                    4 octets'}, 'controlee_0.50': {'recupere': True, 'f1': 1.0, 'valeur': True, 'cout': 2959, 'reponse': 'en-tête   "DRVF"                    4 octets'}, 'aleatoire_0.30': {'recupere': True, 'f1': 1.0, 'valeur': True, 'cout': 3203, 'reponse': 'en-tête   "DRVF"                    4 octets'}, 'melangee_0.30': {'recupere': True, 'f1': 1.0, 'valeur': True, 'cout': 2709, 'reponse': 'en-tête   "DRVF"                    4 octets'}, 'sans_but': {'recupere': True, 'f1': 0.0, 'valeur': False, 'cout': 2295, 'reponse': None}, 'closed_book': {'recupere': False, 'f1': 0.0,
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+2477469       05:50  0.0 timeout 1800 bash tools/porte-profondeur-routee.sh
+2477470       05:50  0.0 bash tools/porte-profondeur-routee.sh
+2479857       05:27  977 ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl /tmp/porte-profondeur-routee/corpus.ids --limit 8192 --ctx 8192 --threads 8 --couches 0:16 --tete-partielle --etat-sortie /tmp/porte-profondeur-routee/e16/etat --etat-pos 4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,2
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+Found 250 of 633 matches
+
+journal/sessions/8156fdcb-5033-4ba4-a5f3-f8a078e6e57e/digest.md
+Line 96: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 174: 15: - **Le carpe diem** : pas d'échéance. Un chantier est **fait** quand il est **mesuré**, **écrit** (fiche + docs) et
+Line 3236: 35: ## L'ordre du jour (carpe diem)
+Line 4492: - **Le carpe diem** : pas d'échéanc
+Line 8684: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 9586: 15: - **Le carpe diem** : pas d'échéance. Un chantier est **fait** quand il est **mesuré**, **écrit** (fiche + docs) et
+Line 10036: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 10645: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 10805: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+
+journal/sessions/d093c795-b4c9-4270-bea8-e2673f86057b/digest.md
+Line 111: | planifier une campagne, le matériel, carpe diem | [`docs/
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/plans-tarif.md</path>
+<type>file</type>
+<content>
+1: # Les plans de travail par fenêtre tarifaire — quatre usages, et le local
+2: 
+3: > **Le principe.** DeepSeek applique un **tarif réduit** pendant la fenêtre **UTC 16:30 → 00:30**
+4: > (la Chine 00:30 → 08:30), et un tarif plein le reste du temps. Pour le Canada (EST, UTC−5),
+5: > la fenêtre remisée tombe **11:30 → 19:30** — c'est-à-dire **l'après-midi de travail** ; la
+6: > fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
+7: >
+8: > **Quatre usages, quatre coûts.** L'**agent local** (`llama.cpp` sur un GPU dédié) ne paie pas de
+9: > tokens : il consomme le GPU et le kWh — c'est le mode de la nuit. L'**agent DSH**
+10: > (`deepseek-flash`) et le **professeur** (`tools/llm/` : tagger, distillation, juges) paient
+11: > l'API ; **Copilot** (BYOK) est le troisième usage DeepSeek. Ils se mesurent séparément (`tools/cout_api.py`) et s'optimisent séparément : l'agent
+12: > par la **durée de session** et la **fenêtre**, le professeur par le **lot** et le **cache**.
+13: > Les fiches [`rapport-cout-deux-usages`](../../reports/rapport-cout-deux-usages.md), [`rapp
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+# Reprise — démarrer une session de travail
+
+> **Check-list, pas un état.** L'état vit dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; le plan
+> dans [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; l'ancien index par module est archivé
+> ([`docs/archive/etat-modules-2026-10-10.md`](docs/archive/etat-modules-2026-10-10.md)). Ce fichier ne dit que : quoi lire, quoi vérifier,
+> quels pièges éviter, et où écrire. Le détail mesuré est dans [`reports/`](reports/) — **une fiche
+> par expérience**. Version longue d'avant le 2026-10-10 :
+> [`journal/2026-10-10/reprise-historique.md`](journal/2026-10-10/reprise-historique.md).
+
+**Vous arrivez ?** Ce fichier est la **check-list d'une session**, pas une introduction. Le parcours
+est [`docs/theorie/parcours.md`](docs/theorie/parcours.md) (profil 6) ; le produit
+[`docs/produit/demarrage.md`](docs/produit/demarrage.md) ; le vocabulaire
+[`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) § « Lire les identifiants ».
+
+## 1. Les cinq premières minutes
+
+```bash
+date                                   # le fuseau réel (HNE en hiver, HAE en été) : on LIT l'horloge
+git log --oneline -5                   # ce qui vient d'être f
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — le plan unique
+
+> **Résumé.** Un seul plan : **A** (moteur), **B** (intelligence), **N** (natif), **R** (lecteur),
+> **I** (interactions) et les lignes **S** (structures), **L** (langue), **D** (données). L'ordre
+> se décide par la **valeur** et les **dépendances**, jamais par une date. Ce document est
+> l'**index** : les chiffres et le détail vivent dans les fiches `reports/` et les pages de
+> programme ; l'**état courant** est [`en-cours.md`](en-cours.md). **Charger** une section ou une
+> page de programme, jamais tout le plan.
+
+> **Détail par programme** : [A — moteur](roadmap-a-moteur.md) · [B — intelligence](roadmap-b-intelligence.md) ·
+> [N — natif](roadmap-n-natif.md) · [R — lecteur](roadmap-r-lecteur.md) · [I — interactions](programme-i.md).
+> **Backlog** : [`backlog/index.md`](backlog/index.md) · [graphe](backlog/dependances.md) ·
+> **carte** : [`chantiers-decision.svg`](../schemas/chantiers-decision.svg).
+> **Histoire** : [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md) ·
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md) ·
+> [`roadmap-chronique-2026-11-16.md
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+nuit du 2026-12-17    4.332 $  · plein  4.332 $ ·   870 messages
+    nuit du 2026-12-16    2.252 $  · plein  2.252 $ ·   390 messages
+    nuit du 2026-12-15    1.354 $  · plein  1.354 $ ·   245 messages
+    nuit du 2026-12-14    1.037 $  · plein  0.911 $ ·   353 messages
+    nuit du 2026-12-13    0.634 $  · plein  0.000 $ ·   190 messages
+    nuit du 2026-12-12    0.622 $  · plein  0.448 $ ·   180 messages
+    nuit du 2026-12-11    0.876 $  · plein  0.876 $ ·   179 messages
+    nuit du 2026-12-08    0.045 $  · plein  0.045 $ ·    16 messages
+    nuit du 2026-12-07    0.396 $  · plein  0.396 $ ·    99 messages
+    nuit du 2026-12-06    0.009 $  · plein  0.000 $ ·     3 messages
+    nuit du 2026-12-05    0.325 $  · plein  0.000 $ ·   223 messages
+
+  par heure locale (coût, messages) :
+    00h    8.522 $ ·  3012  ████████████████████████████████████████
+    01h    6.352 $ ·  2429  ████████████████████████████████████████
+    02h    5.868 $ ·  1989  ████████████████████████████████████████
+    03h    3.918 $ ·  1675  ███████████████████████████████████████
+    04h    3.314 $ ·  1500  █████████████████████████████████
+    05h    3.146 $ ·  1363  ███████████████████████████████
+    06h  
+… [3954 caractères tronqués]
+  ```
+
+
+  ```
+=== A6.2 fiche ===
+# A6.2 — Routage MoE appris (MoE local)
+
+> **Statut** : partiel · **Priorité** : P0 · **Programme** : A · **Dépend de** : — (A6 est le programme, pas une arête) · **Bloqué par** : aucun
+> **Ligne de roadmap** : A6.2 · **Fiches de résultat** : [`rapport-a6.2-residence`](../../../reports/rapport-a6.2-residence.md), [`rapport-flux-a6.2`](../../../reports/rapport-flux-a6.2.md), [`rapport-a6.2-hc`](../../../reports/rapport-a6.2-hc.md), [`rapport-a6.2-routage-appris`](../../../reports/rapport-a6.2-routage-appris.md), [`rapport-a6.2-flux-quant`](../../../reports/rapport-a6.2-flux-quant.md), [`rapport-a6.2-flux-int6`](../../../reports/rapport-a6.2-flux-int6.md), [`rapport-a6.2-int4-robustesse`](../../../reports/rapport-a6.2-int4-robustesse.md), [`rapport-a6.2-int4-robustesse-en2`](../../../reports/rapport-a6.2-int4-robustesse-en2.md), [`rapport-a6.2-int4-graine-reelle`](../../../reports/rapport-a6.2-int4-graine-reelle.md) (mesurés)
+> **Résumé** : Faire choisir les experts par les logs, avec une qualité égale et un coût de routage divisé.
+> **Glossaire** : [MoE](../../theorie/glossaire/entrees/moe.md) · [expert](../../theorie/glossaire/entrees/expert.md) · [routeur](../..
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== N1 naturel rapport ===
+# N1 neural sur texte naturel 10× — corpus multi-sources, mélange synthétique et 13/61 réelles
+
+**Ligne N** · **Verdict** : ⚠️ **critère 50 % exact / F1 0,5 toujours non atteint** — mais le
+32 000 pas (`lr 2e-5`) **franchit le seuil F1 sur les 61 réelles (0,5046)** et porte la littérature
+à **32/300 (10,67 %, F1 0,380)** et l'externe à **33/500 (6,6 %, F1 0,354)**, au prix de
+l'exact réel (11/61 = 18,03 % contre 13/61 = 21,31 % à 24k). Les gabarits restent à **96–99 %**.
+Le seuil 50 % exact est loin ; le N1 classique reste le défaut. **Décision : pas d'intégration
+par défaut**, garder les checkpoints comme candidats et adapter le repli.
+
+## Dispositif
+
+- **Corpus** [`../tools/n1_neural_naturel.py`](../tools/n1_neural_naturel.py) (`corpus-naturel`) :
+  **45 000 train** (littérature propre 41 736 + littérature 246 + Wikipédia FR 3 018), **1 000 val**,
+  **1 000 test** (littérature), **500 test_externe** (presse 47, ONU 5, UDHR 10, `corpus_fr_val` 60,
+  Wikipédia **378** de 135 documents tenus à l'écart par hash de titre). Exclusions : 64 clés
+  normalisées des 61 phrases réelles (0 dans les splits) ; refus 1 603, trop long 45 141,
+  rejets texte 75 271, dou
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== modèle 30B / gros fichiers locaux ===
+/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf
+/home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+/home/stephane/IA/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-01.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-03.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-02.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-07.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-04.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-00.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-06.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/commun.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-05.gguf
+/home/stephane/IA/artefacts/modeles-optimises/v4flash-topk2/DeepSeek-V4-Flash-UD-IQ1_M-00001-of-00003.gguf
+/home/stephane/IA/artefacts/modeles-optimise
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== R21 ===
+# R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait
+
+> **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
+> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
+> **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
+> **98,3 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **10,0 %**). La distance au
+> fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+> **118 jetons** (60 documents), contre **10,0 %** pour le document entier (4 823). Le gist oracle
+> (93,3 %, citation 90,0 %) fait un peu mieux ; le filtre, lui, ne sait pas où est le fait.
+> Closed-book **0 %** (100 % de refus) ; wrong-gist **0 %**.
+> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
+> sur des paragraphes réels de `dat
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== N2 rapport 142m ===
+# N2 — la porte propre : **2,6835** au 142 M q28, le prior pré-entraîné porte le gain (aléatoire 2,9612, lr 2e-4 2,8170) ; le seuil 2,5 manque de **0,1835**
+
+> **Ligne de roadmap** : **N2** (la porte propre < 2,5) · **Date** : 2026-12-14 (pose) · **15/12** (contrôles)
+> **Verdict** : ✅ **le meilleur point de la porte propre est 2,6835** en validation (test **2,7368**)
+> — **−0,1021** sous la référence 2,7856, **36 %** de l'écart au seuil 2,5 comblé ; il reste
+> **0,1835**. Les **contrôles du 15/12** disent d'où vient le gain : à architecture égale (142 M),
+> le **142 M aléatoire** fait **2,9612** (+0,2777 par rapport au q28) et le **142 M lr 2e-4** fait
+> **2,8170** (+0,1335) ; le **34 M lr 1e-4** fait **2,7551** (+0,0716), le **73 M aléatoire**
+> **2,8533**, le **73 M init palier 1** **2,9303**. **Le gain vient du prior q28 + lr 1e-4**, pas de
+> la taille seule ; la capacité aléatoire (73 M ou 142 M) ne bat pas le 34 M à lr 1e-4. Tous les
+> bras sont **déterministes** (`val == val_bis`), la **permutation** est sensible (725–3 328 > 100),
+> le test est au-dessus du val ; `porte-n2.sh --mode mesure` ne pose aucun seuil (code 0).
+> **Dispositif** : `work/n2ac/
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== N1 chain listing / ckpt ===
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 11:14 q28_nat_continue_lr5e5_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 12:19 q28_nat_grand_continue_24000.pt
+-rw-r--r--. 1 stephane stephane  15K 16 déc 12:19 q28_nat_grand_continue_24000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 14:08 q28_nat_grand_continue_mix_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 14:08 q28_nat_grand_continue_mix_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 12:20 q28_nat_grand_mix_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 12:20 q28_nat_grand_mix_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 14:16 q28_nat_grand_mix_lr1e4_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 14:16 q28_nat_grand_mix_lr1e4_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 11:04 q28_nat_mix_lr5e5_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 11:04 q28_nat_mix_lr5e5_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 15 déc 19:55 q28_qa_grand_l1_8000.pt
+-rw-r--r--. 1 stephane stephane 4,9K 15 déc 19:55 q28_qa_grand_l1_8000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 15 déc 19:43 q28_qa_l1_4000.pt
+-rw-r--r--. 1 stephane st
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/pilotage/programme-r.md:7:> décisions humaines 17/12 (J4 41/46, Panini 26 signatures/21 langues, R4.4 30 pages/10 prêtes).
+docs/pilotage/programme-r.md:296:le 17/12 (J4 41 désaccords à arbitrer, Panini 26 signatures/21 langues, R4.4 10 pages scannées à
+docs/pilotage/semaine-autonome.md:181:convention), `s065` (hors échantillon), le **split réel** du tagger, la **signature V14 des 21
+docs/pilotage/semaine-autonome.md:203:| **J3** | après-midi : généalogie à deux faces | ✅ fait | **154/154** paires hors script au hasard ; **5/21 / 15/21 / 21/21** ; R² **0,256 / 0,230** | `c2e629b3` | signature V14 des 21 langues, matrice 9 dhātus, distance continue, corpus équilibré |
+docs/pilotage/semaine-autonome.md:210:| **J7** | retrieval par famille | ✅ fait | **532 textes (445 langues)** ; sœurs **0,619** contre **0,0445** (13,9×) | `d31e8788` | signature V14, réplication neuronale |
+docs/pilotage/semaine-autonome.md:225:**preuve** de la théorie des atomes (la table est une hypothèse, V14 couvre 3/21 langues), la
+docs/pilotage/semaine-autonome.md:258:`g017` (convention), le split réel du tagger, la signature V14 des 21 langues, la porte N2
+docs/pilotage/roadmap-n-natif.md:23:| **N6** | **l
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+Trois conséquences pour la théorie :
+
+1. **Les 14 atomes ne sont pas 14 dimensions.** Sur les signatures de Panini, l'ACP donne **un petit nombre**
+   de dimensions effectives — quelques-unes sur la corrélation des parts, une seule sur la covariance ;
+   les atomes sont plus colinéaires que des colonnes indépendantes. Le nombre **9** des dhātus est **architectural**, pas
+   mesuré : sans matrice publiée dhātu → V14, il n'est pas identifiable. La théorie doit dire **ce que
+   les dhātus ajoutent** (des contraintes, des dépendances non adjacentes), pas les compter comme des
+   primitives.
+2. **La face atomes n'est pas disponible sur le corpus commun.** Panini n'a décomposé qu'une minorité
+   des 21 langues. Tant que la signature V14 n'est pas multilingue, la confrontation atomes ↔ généalogie
+   **sur le même corpus** reste à faire : c'est la mesure qui manque, pas un résultat négatif.
+3. **La face langue est script-gated.** Le retrieval de surface ne traverse pas les écritures ; la famille
+   est un résidu **intra-écriture**, faible et fragile. Une généalogie de langues doit donc être mesurée
+   avec l'écriture contrôlée, sur un corpus **équilibré** (plusieurs familles par écriture, 
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+return f"{rng.choice('KLMNPRSTVXZ')}{rng.choice('ABCDEFGH')}-{rng.randint(100, 999)}"
+
+
+def inserer_au_milieu(paragraphe: str, phrase: str) -> str:
+    phrases = paragraphe.split(". ")
+    milieu = max(1, len(phrases) // 2)
+    phrases.insert(milieu, phrase.rstrip("."))
+    p = ". ".join(phrases)
+    return p if p.endswith(".") else p + "."
+
+
+def construire_document(paras: list[str], i: int, rng: random.Random,
+                        n_sections: int = 12) -> dict:
+    """`n_sections` sections de 3 paragraphes ; le fait est au milieu de la section 2."""
+    besoin = 3 * n_sections
+    debut = (i * besoin) % max(1, len(paras) - besoin)
+    blocs = paras[debut:debut + besoin]
+    while len(blocs) < besoin:
+        blocs.append(paras[0])
+    fait = code(rng)
+    phrase_fait = f"Le sceau de la maison porte le code {fait}."
+    blocs[4] = inserer_au_milieu(blocs[4], phrase_fait)
+    # cinq distracteurs : trois loin, deux quasi-appariements (l'entité est presque la bonne)
+    lointains = [code(rng) for _ in range(3)]
+    voisin = code(rng)
+    ancien = code(rng)
+    for section, d in zip((0, 6, 9), lointains):
+        blocs[section] = blocs[section].rstrip() + f" Le registre porte le cod
+… [3954 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie si l'outil gist appris permet un résumé plus long (prochaine action R21)
+
+- **bash** `{"command": "grep -n \"add_argument\\|jetons_resume\\|resume\" tools/r21_gist_appris.py | head -50; echo '--- R31 sft tests'; grep -n \"maxlen\\|limite\" tools/r31_sft.py | head -20", "description": "Inspect R21 gist appris CLI options for longer summaries", "workdir": "/home/stephane/Data13TB/steph … [20 caractères tronqués]`
+
+  ```
+82:def prompt_resume_section(texte: str, numero: int) -> str:
+87:def resume_stub(doc: dict) -> str:
+93:def resume_derniere_stub(doc: dict) -> str:
+98:def prompt_gist_appris(doc: dict, resume_s2: str) -> str:
+100:    return ("Texte :\n\nSection 2. " + resume_s2 + f"\n\nSection {n}. "
+104:def prompt_gist_appris_plus_derniere(doc: dict, resume_s2: str,
+105:                                     resume_derniere: str) -> str:
+107:    return ("Texte :\n\nSection 2. " + resume_s2 + f"\n\nSection {n}. "
+108:            + resume_derniere + f"\n\nQuestion : {QUESTION}")
+111:def prompt_wrong_gist_appris(doc: dict, resume_autre_s2: str) -> str:
+113:    return ("Texte :\n\nSection 2. " + resume_autre_s2 + f"\n\nSection {n}. "
+118:                    resume_s2: str | None = None,
+119:                    resume_s2_autre: str | None = None,
+120:                    resume_derniere: str | None = None) -> dict:
+122:    r2 = resume_stub(doc) if resume_s2 is None else resume_s2
+123:    r2_autre = resume_stub(autre) if resume_s2_autre is None else resume_s2_autre
+124:    rd = resume_derniere_stub(doc) if resume_derniere is None else resume_derniere
+148:def fidele(resume: str, doc: dict) -> bool:
+150:    r
+… [3376 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare la variante gist appris à résumés plus longs (160 jetons) pour après N2 seed4
+
+- **bash** `{"command": "grep -n \"add_argument\" tools/r21_gist_appris.py | tail -20; echo '---'; grep -n \"jetons_resume\\|jetons-resume\\|jetons_sortie\" tools/r21_gist_appris.py | tail -20", "description": "Check exact CLI options for longer summaries", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qt … [7 caractères tronqués]`
+
+  ```
+467:    mode.add_argument("--unite", action="store_true",
+469:    mode.add_argument("--mesure", action="store_true",
+471:    ap.add_argument("--modele", default=MODELE_DEFAUT)
+472:    ap.add_argument("--corpus", default=str(RACINE / "data/corpus_fr_litterature.txt"))
+473:    ap.add_argument("--documents", type=int, default=30)
+474:    ap.add_argument("--sections", type=int, default=12)
+475:    ap.add_argument("--conditions", default=BRAS_DEFAUT)
+476:    ap.add_argument("--jetons", type=int, default=64)
+477:    ap.add_argument("--jetons-resume", type=int, default=64)
+478:    ap.add_argument("--max-entree", type=int, default=6144)
+479:    ap.add_argument("--graine", type=int, default=20261203)
+480:    ap.add_argument("--json", default=None,
+---
+313:                                       a.jetons_resume)
+320:                    a.jetons_resume)
+429:            "sections": a.sections, "conditions": noms, "jetons_sortie": a.jetons,
+430:            "jetons_resume": a.jetons_resume, "max_entree": a.max_entree,
+477:    ap.add_argument("--jetons-resume", type=int, default=64)
+  ```
+
+### 🤖 Assistant
+
+⏵ Pré-enregistrement et file GPU pour gist appris à 160 jetons
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-gist-appris-long.md", "content": "# Pré-enregistrement — R21 gist appris avec résumés 160 jetons\n\n- **Horodatage** : 2026-12-18 21:43 EST (écrit avant lancement).\n- **Question** : dans `reports/rapport-r21-gi … [937 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-gist-appris-long.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_gist_appris_long.sh", "content": "#!/bin/bash\n# Attend N2 seed4 (GPU1) puis lance R21 gist appris à résumés 160 jetons.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nD=work/nuit-1218/r2 … [358 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_gist_appris_long.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la file gist appris 160 jetons (après N2 seed4)
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_r21_gist_appris_long.sh; bash -n work/nuit-1218/lancer_r21_gist_appris_long.sh && echo OK", "description": "Validate gist appris 160 wrapper", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+OK
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_r21_gist_appris_long.sh", "description": "Queue R21 gist appris 160 after N2 seed4", "run_in_background": true}`
+
+  ```
+started background job bash-3929
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'avancement SFT R31, N2 seed3 et des files GPU
+
+- **bash** `{"command": "sleep 300; date; echo '--- SFT'; tail -10 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; ls -l work/nuit-1218/n2/seed3.done 2>/dev/null; echo '--- files'; ls -l work/nui … [295 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:47:00 EST
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 2048, device cuda
+pas 100/800 · perte 0.1079 · 133.5s
+--- N2
+pas   7050 · perte 0.9459 · PPL val 3.346 · 4768 s
+--- files
+--- gpu
+0, 7777 MiB, 100 %
+1, 10571 MiB, 100 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N2 seed3 et du SFT R31
+
+- **bash** `{"command": "sleep 300; date; echo '--- N2 seed3'; tail -5 work/nuit-1218/n2/mesure-142m_seed3.log 2>/dev/null; tail -3 work/nuit-1218/n2/courbe-142m_seed3.log 2>/dev/null; ls -l work/nuit-1218/n2/seed3.done 2>/dev/null; echo '--- N2 large'; tail -2 work/nuit-1218/n2-large/142m_large.log 2>/dev/null … [287 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:52:18 EST
+--- N2 seed3
+--- N2 large
+--- SFT
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 2048, device cuda
+pas 100/800 · perte 0.1079 · 133.5s
+pas 200/800 · perte 0.0666 · 266.9s
+pas 300/800 · perte 0.1323 · 400.6s
+--- 32s
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état exact de N2 seed3
+
+- **bash** `{"command": "date; tail -3 work/nuit-1218/n2/142m_seed3.log; ls -l work/nuit-1218/n2/mesure-142m_seed3* work/nuit-1218/n2/courbe-142m_seed3* 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'entrainer_rope|eval_longueurs|porte_n2' | grep -v grep | cut -c1-120", "description": "Check N2 seed3 trainin … [80 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:52:22 EST
+pas   7450 · perte 0.8834 · PPL val 3.398 · 5039 s
+pas   7500 · perte 0.9184 · PPL val 3.382 · 5073 s
+pas   7550 · perte 0.9070 · PPL val 3.379 · 5106 s
+2761326    01:25:14  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre/train
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 8 : balayage de calibration int4 à alpha fixe EN/FR (CPU)
+
+- **subagent** `{"description": "A6.2 calibration alpha fixe", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **35 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. **CPU uniq … [2215 caractères tronqués]`
+
+  ```
+started subagent c0ced085-db23-4b22-882b-07eb761af2e5
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de N2 seed3, N2 large, SFT R31 et calibration alpha
+
+- **bash** `{"command": "sleep 420; date; echo '--- N2 seed3'; tail -6 work/nuit-1218/n2/mesure-142m_seed3.log 2>/dev/null; ls -l work/nuit-1218/n2/seed3.done 2>/dev/null; echo '--- N2 large'; tail -2 work/nuit-1218/n2-large/142m_large.log 2>/dev/null; echo '--- SFT'; tail -6 work/nuit-1218/r31-sft.log 2>/dev/n … [227 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:59:40 EST
+--- N2 seed3
+  perm. 1 024 : 2020,6601   (12.9 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 2,6840 ; aucun seuil appliqué
+  json         : work/nuit-1218/n2/mesure-142m_seed3.json
+=== mesure seed 3 finie code 0 2026-12-18 21:58:23 ===
+--- N2 large
+pas      1 · perte 7.1877 · PPL val 21.595 · 1 s
+pas     50 · perte 2.3197 · PPL val 8.844 · 35 s
+--- SFT
+pas 200/800 · perte 0.0666 · 266.9s
+pas 300/800 · perte 0.1323 · 400.6s
+pas 400/800 · perte 0.0083 · 534.4s
+pas 500/800 · perte 0.0055 · 667.9s
+pas 600/800 · perte 0.0027 · 801.3s
+pas 700/800 · perte 0.0054 · 935.0s
+--- calib alpha
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3326 (bash: bash work/nuit-1218/lancer_n2_seeds23.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du SFT R31 et de la calibration alpha
+
+- **bash** `{"command": "sleep 300; date; echo '--- SFT'; tail -18 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; echo '--- alpha'; ls -l reports/rapport-a6.2-int4-alpha.md reports/a … [321 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:05:23 EST
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 2048, device cuda
+pas 100/800 · perte 0.1079 · 133.5s
+pas 200/800 · perte 0.0666 · 266.9s
+pas 300/800 · perte 0.1323 · 400.6s
+pas 400/800 · perte 0.0083 · 534.4s
+pas 500/800 · perte 0.0055 · 667.9s
+pas 600/800 · perte 0.0027 · 801.3s
+pas 700/800 · perte 0.0054 · 935.0s
+pas 800/800 · perte 0.0008 · 1068.6s
+checkpoint sauvé: work/r31-sft/q28-r31.pt
+évaluation finale...
+--- N2 large
+pas    550 · perte 1.5731 · PPL val 3.588 · 375 s
+--- alpha
+-rw-r--r--. 1 stephane stephane 44825 18 déc 21:59 reports/a6.2-int4-alpha.json
+-rw-------. 1 stephane stephane  7381 18 déc 22:02 reports/rapport-a6.2-int4-alpha.md
+--- 32s
+--- N1 seed2
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+Agent c0ced085-db23-4b22-882b-07eb761af2e5 sent a message: 
+A6.2 alpha fixe de clipping int4 G=32 — TERMINÉ, verdict négatif nommé NEGATIF_TRADE_OFF_ALPHA.
+
+Résultats (PPL test, politique apprise top-1 k=1, 1024 jetons/corpus, CPU 1 thread, 37,085 s) :
+- EN : f32 32,2952 ; naïf 32,4768 ; α=0,80 31,3174 (-3,57 % vs naïf) ; α=0,85 31,5781 ; α=0,90 31,8625 ; α=0,95 32,0500 ; α=1,00 32,4768 (contrôle).
+- FR : f32 3,9254 ; naïf 3,9899 ; α=0,80 4,2039 (+5,36 % dégradé) ; α=0,85 4,1296 ; α=0,90 4,0341 ; α=0,95 4,0151 ; α=1,00 3,9899 (contrôle).
+- Aucun α candidat ∈ {0,80,0,85,0,90,0,95} ne tient EN ≤ 32,4768 ET FR ≤ 3,9899 : tous gagnent en EN et dégradent FR de façon monotone. tableau complet dans la fiche et le JSON.
+- Convention : échelle f32 par groupe de 32 = α*max_abs/7, q=clamp(round(x/scale),-7,7), déq=q*scale, sans zéro-point, groupes contigus par tranche d'expert/tenseur, dernier groupe partiel ; α=1,00 délègue à a62_flux_int6 (identique bit-à-bit). Pré-enregistrement écrit avant mesure, SHA intact.
+
+Contrôles : α=1,00 reproduit naïf bit-à-bit et PPL 32,4768 / 3,9899 (écart 0,0 ≤ 1e-4) ; poids aléatoires PPL 62,6681 (+94,05 %) / 26,0807 (+564,41 %) chute confirmée ; déterminisme 2 passes vrai (écart quant 0,0, PPL 0,0) ; flux 727 920 constant ; fuite splits 0 ; original intact SHA 4577eb03…ffe880 ; scripts flux/calibration et pré-enregistrement intacts ; 15 refus nommés ; JSON strict NaN/Inf rejetés. Test léger : `~/gpu-env/bin/python -m unittest tools.tests.test_a62_int4_alpha -v` → 7 tests OK en 10,286 s.
+
+Fichiers créés uniquement (aucun existant modifié, aucun git add, aucun commit) :
+- tools/a62_int4_alpha.py
+- tools/tests/test_a62_int4_alpha.py
+- reports/a6.2-int4-alpha.json (strict, 44,8 Ko)
+- reports/rapport-a6.2-int4-alpha.md (10 premières lignes : chiffre, mesure, dispositif, contrôle négatif, ce qui pourrait le rendre faux)
+- work/a62-alpha/{preregistrement.md,mesure.log,resume.txt,test.log}
+
+Rapport 10 lignes :
+⏵ Résultat A6.2 alpha fixe : négatif trade-off EN/FR
+1. fait — aucun α ne gagne EN et FR ; meilleur compromis α=0,95 : EN 32,0500 (-1,31 % vs naïf), FR 4,0151 (+0,63 % dégradé) ; α=0,80 EN 31,3174 mais FR 4,2039 ; verdict NEGATIF_TRADE_OFF_ALPHA.
+2. fichiers — tools/a62_int4_alpha.py ; tools/tests/test_a62_int4_alpha.py ; reports/rapport-a6.2-int4-alpha.md ; reports/a6.2-int4-alpha.json ; work/a62-alpha/{preregistrement.md,mesure.log,resume.txt,test.log}.
+3. mesure — `~/gpu-env/bin/python tools/a62_int4_alpha.py --mesure --json reports/a6.2-int4-alpha.json` → 37,085 s, 44,8 Ko JSON strict ; test `python -m unittest tools.tests.test_a62_int4_alpha -v` → 7 tests OK (10,286 s).
+4. contrôle négatif — poids aléatoires : EN 62,6681 / FR 26,0807 (chute confirmée) ; α=1,00 = naïf bit-à-bit 32,4768/3,9899 (écart 0) ; déterminisme 2 passes, flux 727 920, fuite 0, SHA intact.
+5. ce qui pourrait le rendre faux — 1024 jetons/corpus, petit modèle 11,8 M, une graine, politique apprise sur f32 non réentraînée, α global unique, saturation (1-α)·max_abs.
+6. limites — non testé : 30B, QAT, réentraînement politique quantifiée, IC bootstrap, autres corpus/graines, latence matérielle.
+7. prochaine action — tester calibration conjointe EN+FR par groupe/tenseur ou politique réentraînée sur modèle quantifié.
+8. diff d'état — ligne en-cours (≤60 mots) : « A6.2 : alpha fixe de clipping int4 G=32 testé (0,80–1,00) ; aucun α n'améliore EN et FR à la fois (α=0,95 : EN 32,0500, FR 4,0151 vs naïf 32,4768/3,9899) ; verdict négatif nommé NEGATIF_TRADE_OFF_ALPHA, flux 727 920 constant. Prochaine action : calibration conjointe EN+FR. »
+9. commit — aucun.
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Background subagent c0ced085-db23-4b22-882b-07eb761af2e5 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résultat A6.2 alpha fixe : négatif trade-off EN/FR
+
+1. fait — aucun α ne gagne EN et FR ; meilleur compromis α=0,95 : EN 32,0500 (−1,31 % vs naïf), FR 4,0151 (+0,63 % dégradé) ; α=0,80 EN 31,3174 mais FR 4,2039 ; verdict NEGATIF_TRADE_OFF_ALPHA.
+2. fichiers — `tools/a62_int4_alpha.py` ; `tools/tests/test_a62_int4_alpha.py` ; `reports/rapport-a6.2-int4-alpha.md` ; `reports/a6.2-int4-alpha.json` ; `work/a62-alpha/{preregistrement.md,mesure.log,resume.txt,test.log}`.
+3. mesure — `~/gpu-env/bin/python tools/a62_int4_alpha.py --mesure --json reports/a6.2-int4-alpha.json` → 37,085 s, JSON strict 44,8 Ko ; test `python -m unittest tools.tests.test_a62_int4_alpha -v` → 7 tests OK (10,286 s).
+4. contrôle négatif — poids aléatoires : EN 62,6681 / FR 26,0807 (chute confirmée) ; α=1,00 = naïf bit-à-bit 32,4768/3,9899 (écart 0) ; déterminisme 2 passes, flux 727 920, fuite 0, SHA intact.
+5. ce qui pourrait le rendre faux — 1 024 jetons/corpus, petit modèle 11,8 M, une graine, politique apprise sur f32 non réentraînée, α global unique, saturation (1−α)·max_abs.
+6. limites — non testé : 30B, QAT, réentraînement politique quantifiée, IC bootstrap, autres corpus/graines, latence matérielle.
+7. prochaine action — tester une calibration conjointe EN+FR par groupe/tenseur ou une politique réentraînée sur modèle quantifié.
+8. diff d'état — ligne en-cours (≤ 60 mots) : « A6.2 : alpha fixe de clipping int4 G=32 testé (0,80–1,00) ; aucun α n'améliore EN et FR à la fois (α=0,95 : EN 32,0500, FR 4,0151 vs naïf 32,4768/3,9899) ; verdict négatif nommé NEGATIF_TRADE_OFF_ALPHA, flux 727 920 constant. Prochaine action : calibration conjointe EN+FR. »
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Attente de l'évaluation finale du SFT R31 et de N2 large
+
+- **bash** `{"command": "sleep 300; date; echo '--- SFT'; tail -12 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; echo '--- queues'; ls -l work/nuit-1218/r21/gist-32sections-8k.log w … [226 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:11:31 EST
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 2048, device cuda
+pas 100/800 · perte 0.1079 · 133.5s
+pas 200/800 · perte 0.0666 · 266.9s
+pas 300/800 · perte 0.1323 · 400.6s
+pas 400/800 · perte 0.0083 · 534.4s
+pas 500/800 · perte 0.0055 · 667.9s
+pas 600/800 · perte 0.0027 · 801.3s
+pas 700/800 · perte 0.0054 · 935.0s
+pas 800/800 · perte 0.0008 · 1068.6s
+checkpoint sauvé: work/r31-sft/q28-r31.pt
+évaluation finale...
+--- N2 large
+pas   1100 · perte 1.4975 · PPL val 3.261 · 746 s
+--- queues
+--- git
+f0fbb0b85 Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre A6.2 alpha fixe (négatif trade-off) et committe
+
+- **bash** `{"command": "set +e\n~/gpu-env/bin/python -m unittest tools.tests.test_a62_int4_alpha 2>&1 | tail -3; echo \"alpha:$?\"\npython3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4", "description": "Test alpha calibration and get counts", "workdir": "/home/step … [39 caractères tronqués]`
+
+  ```
+Ran 7 tests in 9.709s
+
+OK
+alpha:0
+  1177 fiches → reports/INDEX.md
+  revue de documentation · 1180 fiche(s) · 1657 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1179 fichiers, le disque en a 1180
+     · compteurs : en-cours.md dit 1656 JSON, le disque en a 1657
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des documents et commit de A6.2 alpha fixe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [3157 caractères tronqués]`
+
+  ```
+en-cours · 1793 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A6.2 — flux, routage, quantification, calibration (17–19/1
+2796 reports/README.md
+  1177 fiches → reports/INDEX.md
+  revue de documentation · 1180 fiche(s) · 1657 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je raccourcis la puce A6.2 et committe la calibration alpha
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **A6.2 — flux, routage, quantification, calibration'); e=t.index('\\n',s)\nnew=\"- **A6.2 — flux, routage, quantification, calibration (17–19/12).** **int4 G=32 : PPL 32,4768 ≤ 3 … [1451 caractères tronqués]`

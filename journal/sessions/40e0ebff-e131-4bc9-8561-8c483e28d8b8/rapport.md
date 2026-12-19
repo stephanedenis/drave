@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 12.2 h |
+| Durée | 12.8 h |
 | Tours | 3 |
-| Messages | 852 |
-| Appels d'outils | 923 |
-| Fichiers touchés | 34 |
-| Commandes | 752 |
-| Sous-agents | 45 |
-| Commits | 20 |
+| Messages | 874 |
+| Appels d'outils | 943 |
+| Fichiers touchés | 36 |
+| Commandes | 769 |
+| Sous-agents | 46 |
+| Commits | 21 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*187 appels d'outils.* Actions notables :
+*207 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 164 autres
+- … et 184 autres
 
 **Synthèse produite :**
 
-⏵ Attente de l'avancement SFT R31 et de N2 seed3
+⏵ Attente de la fin de l'évaluation finale du SFT R31
 
 ## 3. Travail accompli
 
@@ -193,6 +193,8 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed4.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed5.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-gist-appris-long.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_gist_appris_long.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -241,6 +243,7 @@ Les décisions restantes (run 30B
 - tour 3 — A6.2 calibration int4 G32
 - tour 3 — Rapport R21 concurrents
 - tour 3 — Rapport R21 gist appris
+- tour 3 — A6.2 calibration alpha fixe
 
 ### Commandes exécutées (échantillon)
 
@@ -284,7 +287,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 712 autres
+- … et 729 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -412,7 +415,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-44 sorties en erreur ou divergentes. Les premières :
+47 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -452,4 +455,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 7 — A6.2 calibration croisée (EN 31,82 / FR 4,04), R21 concurrents (adj. 53,3 % → 10–23 %) ; 1 179 fiches / 1 655 JSON" | tail -4; echo "RC:${P
 - Nuit 18/12 — correction budgets vague 7 (puce A6.2 ≤80 mots, reports/README ≤2 800 mots)" | tail -3; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Nuit 18/12 vague 9 — A6.2 alpha fixe négatif trade-off (0,80–1,00 : aucun α sur EN+FR) ; 1 180 fiches / 1 657 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 

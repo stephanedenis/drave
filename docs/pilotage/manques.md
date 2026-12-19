@@ -26,7 +26,7 @@
   la qualité ; seed 7 identique (graine inopérante) ; **vraie graine** (init aléatoire 0/1/2) :
   **3/3 sur le corpus de référence** ; **latence** : flux ×51,2 mais temps ×1,045 seulement en CPU (flux
   non corrélé au temps) ; **calibration** : clipping MSE gagne EN (31,82) mais dégrade FR, asymétrique
-  gagne FR mais perd EN → aucun sur les deux. Restent : calibration/QAT, seuil relatif du CLI corrigé le 18/12 et
+  gagne FR mais perd EN ; **alpha fixe** 0,80–1,00 : aucun ne gagne les deux (α=0,95 EN 32,05/FR 4,015). Restent : calibration/QAT, seuil relatif du CLI corrigé le 18/12 et
   transposition au 30B. Mesures :
   [`routage`](../../reports/rapport-a6.2-routage-appris.md) · [`quant`](../../reports/rapport-a6.2-flux-quant.md) · [`int6/int4`](../../reports/rapport-a6.2-flux-int6.md).
 - **A3.4 — Colab bloqué** par l'absence de compte/runtime ; **A8.3** reste opt-in (défaut non
