@@ -7,12 +7,12 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 11 |
-| Appels d'outils | 22 |
+| Messages | 17 |
+| Appels d'outils | 36 |
 | Fichiers touchés | 0 |
-| Commandes | 15 |
+| Commandes | 29 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — on reprends les chantiers fpga. les cartes ont été rapprochées du cpu et ul y a un nouveau hub usb et 4 fils neufs pour  … [17 caractères tronqués]
 
-*22 appels d'outils.* Actions notables :
+*36 appels d'outils.* Actions notables :
 
 - read
 - glob
@@ -41,11 +41,11 @@
 - bash — Ping and verbose SSH to the rig
 - bash — Show USB topology tree and recent kernel logs
 - bash — Check rig SSH key and hardware docs
-- … et 3 autres
+- … et 17 autres
 
 **Synthèse produite :**
 
-⏵ Vérification des 4 FT232H et de l'énumération PCIe sur le rig
+⏵ Attente de la fin de programmation des 4 cartes
 
 ## 3. Travail accompli
 
@@ -71,6 +71,20 @@
 - **T1** Inspect USB topology and PCIe devices on rig
 - **T1** Check rig kernel logs and work files
 - **T1** Locate SVF files and OpenOCD on rig
+- **T1** Extract programming and status commands from digest
+- **T1** Find local SVF bitstreams
+- **T1** Check rig uptime, tmp files, sudo
+- **T1** Extract read3.cfg VJTAG script from digest
+- **T1** Check SVF hash and read config references
+- **T1** Read exact JTAG programming commands
+- **T1** Check ftdi_sio module state on rig
+- **T1** Check NIC link status on Hauru
+- **T1** Read VJTAG status of all four FPGA cards
+- **T1** Copy ring_top SVF to rig and verify hash
+- **T1** Extract full programming loop command from session log
+- **T1** Program all four FPGA cards via JTAG
+- **T1** Measure NIC optical power before programming
+- **T1** Check programming progress on rig
 
 ## 4. Mesures et résultats marquants
 
@@ -93,4 +107,6 @@
 - **T1** `| Fréquence | 2,8 GHz max, 800 MHz min |`
 - **T1** `| Cache | L1 2×32 Kio data + 2×32 Kio instruction, L2 2×256 Kio, L3 2 Mio |`
 - **T1** `[    9.490956] RAPL PMU: API unit is 2^-32 Joules, 4 fixed counters, 655360 ms ovfl timer`
+- **T1** `6516:reports/rapport-i2c-qsfp.md:21:- **Carte** : 1-3.1, programmée par le SVF (`ring_top.svf`, 53,9 Mo — la taille du device).`
+- **T1** `6517:reports/rapport-ring-40g-phy.md:31:| Bitstream / SVF | **25,1 Mo** / **53,9 Mo** | `ring_top_time_limited.sof`, `ring_top.svf` |`
 

@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 26.8 h |
+| Durée | 26.9 h |
 | Tours | 6 |
-| Messages | 1202 |
-| Appels d'outils | 1246 |
+| Messages | 1204 |
+| Appels d'outils | 1249 |
 | Fichiers touchés | 64 |
-| Commandes | 977 |
+| Commandes | 979 |
 | Sous-agents | 71 |
-| Commits | 41 |
+| Commits | 42 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -243,7 +243,7 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 
 ### Tour 6 — fais les trois suites concrètes — (a) une fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) un protocole « … [189 caractères tronqués]
 
-*31 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check repo state, docs structure and Lean/network availability
@@ -259,11 +259,11 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 - bash — Inspect QSD audit intermediate results and Lean build log
 - bash — Wait 5 min and check subagent deliverables
 - bash — Inspect CPU load, top processes and subagent progress
-- … et 17 autres
+- … et 20 autres
 
 **Synthèse produite :**
 
-⏵ Je committe et pousse les trois suites après vérification de la porte document
+⏵ Je committe le digest de session restant pour laisser l'arbre propre
 
 ## 3. Travail accompli
 
@@ -452,7 +452,7 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 937 autres
+- … et 939 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -641,4 +641,5 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 - Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON" | tail -5 && git push orig
 - Matin 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice 841 s/melange 104 s), réplications R31/R21/R22 intégrées ; 1 201 fiches / 
 - VEILLE SOPHONTIC, PORTE-PERTURBATION R31/R21, INSPECTION QSD — 102 paires flip/hold (raccourci 18/18 et 30/30), QSD 16 tests, 55 obligations, Lean 8 jobs 0 sorr
+- Journal — digest de session des suites Sophontic" | tail -4; echo RC:${PIPESTATUS[0]}; git status -sb | head -5; git push origin s/v7 2>&1 | tail -2
 

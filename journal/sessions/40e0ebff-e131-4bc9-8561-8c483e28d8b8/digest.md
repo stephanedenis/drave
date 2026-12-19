@@ -28384,3 +28384,71 @@ porte-perturbation : code 0 ; controles={'i_invariants_100': True, 'ii_toujours_
 ⏵ Je committe et pousse les trois suites après vérification de la porte document
 
 - **bash** `{"command": "date; ls tools/porte-document.sh 2>/dev/null && bash tools/porte-document.sh 2>&1 | tail -2; echo '--- status'; git status --short | head -30; git add docs/pilotage/en-cours.md docs/theorie/carte.md reports/README.md reports/INDEX.md reports/rapport-veille-sophontic.md reports/veille-so … [772 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 12:13:29 EST
+tools/porte-document.sh
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+--- status
+ M docs/pilotage/en-cours.md
+ M docs/theorie/carte.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+ M reports/INDEX.md
+ M reports/README.md
+?? reports/inspection-qsd.json
+?? reports/porte-perturbation.json
+?? reports/rapport-inspection-qsd.md
+?? reports/rapport-porte-perturbation.md
+?? reports/rapport-veille-sophontic.md
+?? reports/veille-sophontic.json
+?? tools/porte_perturbation.py
+?? tools/tests/test_porte_perturbation.py
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 reports/rapport-inspection-qsd.md
+ create mode 100644 reports/rapport-porte-perturbation.md
+ create mode 100644 reports/rapport-veille-sophontic.md
+ create mode 100644 reports/veille-sophontic.json
+ create mode 100644 tools/porte_perturbation.py
+ create mode 100644 tools/tests/test_porte_perturbation.py
+RC:0
+To github.com:stephanedenis/drave.git
+   ff2f258c9..8132a8cc7  s/v7 -> s/v7
+PUSH:0
+8132a8cc7 VEILLE SOPHONTIC, PORTE-PERTURBATION R31/R21, INSPECTION QSD — 102 paires flip/hold (raccourci 18/18 et 30/30), QSD 16 te
+… [297 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'arbre propre et clôture le goal des trois suites
+
+- **bash** `{"command": "git status -sb | head -5; git log --oneline -1; date; echo '--- files'; ls -l reports/rapport-veille-sophontic.md reports/veille-sophontic.json reports/rapport-porte-perturbation.md reports/porte-perturbation.json reports/rapport-inspection-qsd.md reports/inspection-qsd.json tools/porte … [201 caractères tronqués]`
+
+  ```
+## s/v7...origin/s/v7
+?? journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+8132a8cc7 VEILLE SOPHONTIC, PORTE-PERTURBATION R31/R21, INSPECTION QSD — 102 paires flip/hold (raccourci 18/18 et 30/30), QSD 16 tests, 55 obligations, Lean 8 jobs 0 sorry ; 1 204 fiches / 1 681 JSON
+sam 19 déc 2026 12:17:23 EST
+--- files
+-rw-r--r--. 1 stephane stephane 22235 19 déc 12:06 reports/inspection-qsd.json
+-rw-r--r--. 1 stephane stephane 24495 19 déc 12:11 reports/porte-perturbation.json
+-rw-------. 1 stephane stephane 16236 19 déc 12:09 reports/rapport-inspection-qsd.md
+-rw-r--r--. 1 stephane stephane  5861 19 déc 12:11 reports/rapport-porte-perturbation.md
+-rw-------. 1 stephane stephane 16321 19 déc 12:10 reports/rapport-veille-sophontic.md
+-rw-------. 1 stephane stephane  7393 19 déc 12:12 reports/veille-sophontic.json
+-rw-------. 1 stephane stephane 44978 19 déc 12:10 tools/porte_perturbation.py
+-rw-------. 1 stephane stephane 11456 19 déc 12:09 tools/tests/test_porte_perturbation.py
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-2768bd41-fba7-480c-8310-dd973420b498","revision":1,"objective":"Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisabilité ; intégrer état/docs, valider et committer.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe le digest de session restant pour laisser l'arbre propre
+
+- **bash** `{"command": "ls -l journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md; head -5 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md; git add journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md && git commit -m \"Journal — digest de session des suites Sophontic\" | … [240 caractères tronqués]`
