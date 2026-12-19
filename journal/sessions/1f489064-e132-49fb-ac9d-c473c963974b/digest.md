@@ -884,3 +884,372 @@ ModuleNotFoundError: No module named 'regex'
 … [99 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Prototypage des tailles (chars/jetons) des entrées bornées candidates
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport sys, json, statistics, re, math\nsys.path.insert(0,'tools')\nimport r31_jeux as r31\nres = r31.generer(documents=36, val=6, test=6, date=None) if False else r31.generer()\ndocs=res['documents']; ex=res['exemples']\nprint('gen ok', len(docs), len(ex))\n# verify  … [1469 caractères tronqués]`
+
+  ```
+gen ok 36 144
+ids identiques: True True
+full chars moy/max 14686 24383 proxy/4 moy/max 3672 6096 mots moy 3184
+gist chars moy/max 339 834
+entree bornée chars moy/max 1949 5425
+proxy/4 moy/max 488 1357
+mots moy/max 427 1143
+  ```
+
+### 🤖 Assistant
+
+⏵ Calibrage de l'estimateur de jetons sur le document entier et les entrées bornées
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport sys, json, statistics, re\nsys.path.insert(0,'tools')\nimport r31_jeux as r31\nres=r31.generer(); ex=res['exemples']; docs=res['documents']\ndef jeton(t):\n    m=re.findall(r\"\\w+|[^\\w\\s]\", t)\n    return sum(max(1,(len(x)+3)//4) if x[0].isalnum() else 1 fo … [1043 caractères tronqués]`
+
+  ```
+full jeton moy/max 4534 7390
+gist+section_entiere chars moy/max 963 4605 jetons moy/max 298.2 1379
+gist+1er_par chars moy/max 963 4605 jetons moy/max 298.2 1379
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototypage de l'entrée bornée dynamique (gist + région tronquée ≤ 900 jetons)
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport sys, re, statistics\nsys.path.insert(0,'tools')\nimport r31_jeux as r31\nres=r31.generer(); docs=res['documents']; ex=res['exemples']\ndef jeton(t):\n    m=re.findall(r\"\\w+|[^\\w\\s]\", t)\n    return sum(max(1,(len(x)+3)//4) if x[0].isalnum() else 1 for x in … [1614 caractères tronqués]`
+
+  ```
+ex jetons bornes: mean 569.2 min 332 max 877
+full: mean 4533.8 max 7390 reduction 0.874
+repondre 563.8 865
+resumer 575.8 877
+extraire 573.8 875
+refuser 563.8 865
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification que le gist contient bien la phrase du fait et le code
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'tools')\nimport r31_jeux as r31\nres=r31.generer(); docs=res['documents']\nbad=[d['id'] for d in docs if d['phrase_fait'] not in r31.gist_extractif(d)]\nbadn=[d['id'] for d in docs if d['nom_absent'].lower() in r31.gist_extractif(d).lowe … [285 caractères tronqués]`
+
+  ```
+phrase_fait absente du gist: 0 [] | nom_absent dans gist: 0
+exemple sortie extraire vs phrase: False
+  ```
+
+- **bash** `{"command": "date +%F; git status --porcelain | head -10; wc -l reports/rapport-r31-jeux.md tools/r31_jeux.py", "description": "Check date and working tree state"}`
+
+  ```
+2026-12-18
+M  docs/pilotage/backlog/A6.2-moe-local.md
+M  docs/pilotage/backlog/N4-usage-sft.md
+M  docs/pilotage/backlog/R31-restitution-sft.md
+M  docs/pilotage/backlog/index.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/manques.md
+M  docs/pilotage/roadmap-a-moteur.md
+M  docs/pilotage/roadmap-n-natif.md
+M  docs/pilotage/roadmap.md
+ M journal/README.md
+   31 reports/rapport-r31-jeux.md
+  519 tools/r31_jeux.py
+  550 total
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de tools/r31_jeux_bornes.py avec critères pré-enregistrés
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py", "content": "#!/usr/bin/env python3\n\"\"\"r31_jeux_bornes.py — R3.1 étape 1b : variante bornée des jeux de restitution SFT.\n\nMêmes documents et splits que `tools/r31_jeux.py` (régénérés à l'identique par impo … [23883 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Compilation puis exécution de la génération bornée (critères gelés)
+
+- **bash** `{"command": "python3 -m py_compile tools/r31_jeux_bornes.py && echo compile_ok && python3 tools/r31_jeux_bornes.py --documents 36 --val 6 --test 6 --date 2026-12-18; echo EXIT=$?", "description": "Compile and run bounded R31 generation"}`
+
+  ```
+compile_ok
+R31 bornés : 36 documents {'train': 24, 'val': 6, 'test': 6} ; 144 exemples {'train': 96, 'val': 24, 'test': 24} ; 72 contrôles négatifs
+jetons exemples max=906 moyen=591.8 réduction=0.8695 (document R31 moyen=4533.8)
+doublons={'lignes_identiques': 0, 'couples_doc_tache': 0, 'codes_fait': 0} fuite={'documents_partages': 0, 'source_hash_partages': 0, 'paragraphes_sources_partages': 0, 'gists_partages': 0, 'codes_test_dans_train': 0, 'codes_val_dans_train': 0, 'codes_test_dans_val': 0, 'codes_fait_test_dans_train': 0, 'codes_fait_test_dans_train_fichier': 0}
+critères pré-enregistrés : 21/24 tous_ok=False sha256=0b1a00472dadddc4
+EXIT=1
+[stderr]
+ÉCHEC des critères : ['budget_jetons_max', 'refuser', 'citation']
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de bugs (question dupliquée, mesures citation/refus) sans changer les seuils
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py", "old_string": "        if e[\"citation\"]:\n            citation_presente += 1\n        if e[\"tache\"] == \"refuser\":\n            if e[\"citation\"] == \"aucune\":\n                citation_coherente += 1\n  … [538 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py", "old_string": "    ref = [e for e in exemples if e[\"tache\"] == \"refuser\"]\n    nom_absent_entree = sum(\n        1 for e in ref\n        if doc_par_id[e[\"doc_id\"]][\"nom_absent\"].lower() in e[\"entree\"] … [455 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py", "old_string": "        nb[\"entree\"] = (\n            contexte_borne(d, question, budget_jetons, gist=g)\n            + f\"\\n\\nQuestion : {question}\"\n        )", "new_string": "        nb[\"entree\"] = con … [49 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py", "old_string": "            nb[\"entree\"] = (\n                contexte_borne(autre, n[\"question\"], budget_jetons, gist=g)\n                + f\"\\n\\nQuestion : {n['question']}\"\n            )", "new_string … [96 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_bornes.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de la génération après correction des bugs d'implémentation
+
+- **bash** `{"command": "python3 tools/r31_jeux_bornes.py --documents 36 --val 6 --test 6 --date 2026-12-18; echo EXIT=$?", "description": "Rerun bounded R31 generation"}`
+
+  ```
+R31 bornés : 36 documents {'train': 24, 'val': 6, 'test': 6} ; 144 exemples {'train': 96, 'val': 24, 'test': 24} ; 72 contrôles négatifs
+jetons exemples max=877 moyen=569.2 réduction=0.8744 (document R31 moyen=4533.8)
+doublons={'lignes_identiques': 0, 'couples_doc_tache': 0, 'codes_fait': 0} fuite={'documents_partages': 0, 'source_hash_partages': 0, 'paragraphes_sources_partages': 0, 'gists_partages': 0, 'codes_test_dans_train': 0, 'codes_val_dans_train': 0, 'codes_test_dans_val': 0, 'codes_fait_test_dans_train': 0, 'codes_fait_test_dans_train_fichier': 0}
+critères pré-enregistrés : 24/24 tous_ok=True sha256=0b1a00472dadddc4
+EXIT=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des statistiques bornées pour la fiche et validation du JSON
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nr=json.load(open('reports/r31-jeux-bornes.json'))\nst=r['stats']; b=st['bornes']\nprint('schema',r['schema'],'date',r['date'])\nprint('jetons ex', {k:b['jetons']['exemples'][k] for k in ('n','min','max','moyen','median')})\nprint('par tache', {k:v['max']  … [1077 caractères tronqués]`
+
+  ```
+schema drave.r31-jeux-bornes date 2026-12-18
+jetons ex {'n': 144, 'min': 332, 'max': 877, 'moyen': 569.2, 'median': 535.0}
+par tache {'tache:extraire': 875, 'tache:refuser': 865, 'tache:repondre': 865, 'tache:resumer': 877}
+par split {'split:test': (612.7, 789), 'split:train': (549.6, 861), 'split:val': (604.3, 877)}
+neg {'n': 72, 'min': 17, 'max': 865, 'moyen': 290.4, 'median': 174.5, 'par_cle': {'closed_book': {'n': 36, 'min': 17, 'max': 17, 'moyen': 17.0}, 'wrong_gist': {'n': 36, 'min': 332, 'max': 865, 'moyen': 563.8}}}
+doc {'n': 144, 'min': 2709, 'max': 7390, 'moyen': 4533.8, 'median': 4524.5}
+autres {'partage_entrees_bornes': 0, 'codes_test_dans_train_entrees': 0, 'gist_present': 144, 'phrase_fait_presente': 144, 'citation_presente': 144, 'citation_coherente_section_fait': 108, 'refuser_nom_absent_dans_entree': 0, 'entree_plus_courte_que_document': 144, 'memes_documents_et_splits_que_r31': True, 'memes_champs_hors_entree': 144, 'instructions_identiques': 144, 'sorties_identiques': 144, 'controles_negatifs_jetons_max': 865}
+criteres 24 24 True True
+fichiers {'train.jsonl': (96, '5dd825ef79f4'), 'val.jsonl': (24, '174e8d846fc3'), 'test.jsonl': (24, '6f682cd772a7'), 'controles_n
+… [469 caractères tronqués]
+  ```
+
+- **bash** `{"command": "wc -l work/r31-jeux-bornes/*.jsonl; python3 - <<'EOF'\nimport json\nfor f in ['train','val','test']:\n    e=json.loads(open(f'work/r31-jeux-bornes/{f}.jsonl').readline())\n    print(f, e['id'], e['tache'], 'chars',len(e['entree']), 'citation',e['citation'])\nEOF", "description": "Check  … [32 caractères tronqués]`
+
+  ```
+72 work/r31-jeux-bornes/controles_negatifs.jsonl
+    24 work/r31-jeux-bornes/test.jsonl
+    96 work/r31-jeux-bornes/train.jsonl
+    24 work/r31-jeux-bornes/val.jsonl
+   216 total
+train doc003-repondre repondre chars 1516 citation (section 7)
+val doc004-repondre repondre chars 1115 citation (section 6)
+test doc000-repondre repondre chars 2265 citation (section 1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture des tests légers tools/tests/test_r31_jeux_bornes.py
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_bornes.py", "content": "\"\"\"Tests rapides (<10 s) de R31 étape 1b — jeux de restitution SFT bornés.\n\nCouvre : même documents/splits et mêmes champs que R31, entrées bornées (gist + région\n≤ budget), présenc … [11575 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_bornes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction d'une assertion de test puis exécution de la suite
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_bornes.py", "old_string": "            self.assertIn(e[\"question\"] if e[\"tache\"] != \"resumer\" else\n                          e[\"entree\"].split(\"\\n\\nQuestion : \", 1)[1],\n                          e[ … [214 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_bornes.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r31_jeux_bornes -v 2>&1 | tail -25", "description": "Run bounded R31 test suite"}`
+
+  ```
+======================================================================
+FAIL: test_cli_determinisme_et_json_strict (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_cli_determinisme_et_json_strict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_bornes.py", line 163, in test_cli_determinisme_et_json_strict
+    self.assertEqual(p.returncode, 0, p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : ÉCHEC des critères : ['reduction_moyenne_vs_document_min']
+
+
+======================================================================
+FAIL: test_structure_budget_jetons_et_criteres (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_structure_budget_jetons_et_criteres)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_bornes.py", line 70, in test_structure_budget_jetons_et_criteres
+    self.assertTrue(st["criteres"]["tous_ok"],
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     
+… [333 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du corpus factice des tests à la structure de production (8–12 sections × 3)
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib, tempfile, sys\nsys.path.insert(0,'tools')\nimport r31_jeux_bornes as rb\nwith tempfile.TemporaryDirectory() as td:\n    p=pathlib.Path(td)\n    paras=[f\"Paragraphe {i} du récit témoin : la lumière tombe sur les toits de la vieille ville et les voyageu … [806 caractères tronqués]`
+
+  ```
+tokens max/moy 415 398.4 doc 2970.3 reduction 0.8659
+crit ok True []
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des paramètres du corpus factice dans le test et relance
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path('tools/tests/test_r31_jeux_bornes.py')\nt=p.read_text(encoding='utf-8')\nt=t.replace('def corpus_factice(dossier: pathlib.Path, n: int = 140)', 'def corpus_factice(dossier: pathlib.Path, n: int = 330)')\nt=t.replace('sec_min=5, sec_max=6 … [605 caractères tronqués]`
+
+  ```
+test_budget_borne_respecte (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_budget_borne_respecte) ... ok
+test_cli_determinisme_et_json_strict (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_cli_determinisme_et_json_strict) ... ok
+test_controles_negatifs_et_refus (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_controles_negatifs_et_refus) ... ok
+test_livrables_si_presents (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_livrables_si_presents) ... ok
+test_memes_documents_champs_et_instructions_que_r31 (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_memes_documents_champs_et_instructions_que_r31) ... ok
+test_structure_budget_jetons_et_criteres (tools.tests.test_r31_jeux_bornes.TestR31JeuxBornes.test_structure_budget_jetons_et_criteres) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.215s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des tests R31 existants et récupération de l'empreinte des critères
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r31_jeux -v 2>&1 | tail -12", "description": "Run existing R31 tests for non-regression"}`
+
+  ```
+test_controles_negatifs (tools.tests.test_r31_jeux.TestR31Jeux.test_controles_negatifs) ... ok
+test_determinisme (tools.tests.test_r31_jeux.TestR31Jeux.test_determinisme) ... ok
+test_ecriture_json_strict_et_cli (tools.tests.test_r31_jeux.TestR31Jeux.test_ecriture_json_strict_et_cli) ... ok
+test_livrables_si_presents (tools.tests.test_r31_jeux.TestR31Jeux.test_livrables_si_presents) ... ok
+test_structure_partage_cles_et_sorties (tools.tests.test_r31_jeux.TestR31Jeux.test_structure_partage_cles_et_sorties) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.113s
+
+OK
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nr=json.load(open('reports/r31-jeux-bornes.json'))\nprint('sha', r['stats']['criteres']['sha256'])\nprint('crit keys', list(r['stats']['criteres']['ok'].keys()))\nprint('meta', {k:r['meta'][k] for k in ('documents_demandes','val','test','graine','budget_je … [258 caractères tronqués]`
+
+  ```
+sha 0b1a00472dadddc495915874ac0edccb55170d590cecbea99f7cce0d1eecc43b
+crit keys ['documents_total', 'splits_val_test', 'exemples_total', 'exemples_par_tache', 'budget_jetons_max', 'moyenne_jetons_exemples_max', 'reduction_moyenne_vs_document_min', 'partage_documents_nul', 'partage_source_hash_nul', 'partage_paragraphes_nul', 'partage_gists_nul', 'partage_entrees_bornes_nul', 'fuite_codes_test_train_nulle', 'doublons_nuls', 'closed_book', 'wrong_gist', 'refuser', 'citation', 'gist_dans_entree', 'entree_plus_courte_que_document', 'memes_documents_et_splits_que_r31', 'memes_champs_hors_entree_que_r31', 'instructions_identiques_a_r31', 'cles_et_controles_r31_conformes']
+meta {'documents_demandes': 36, 'val': 6, 'test': 6, 'graine': 20261218, 'budget_jetons_max': 900, 'criteres_pre_enregistres_sha256': '0b1a00472dadddc495915874ac0edccb55170d590cecbea99f7cce0d1eecc43b'}
+ratio 7.97
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche reports/rapport-r31-jeux-bornes.md
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-jeux-bornes.md", "content": "# R31 — Jeux de restitution SFT bornés (étape 1b)\n\n- **Chiffre** : 36 documents (24 train / 6 val / 6 test), 144 exemples bornés (4 tâches × 36), 72 contrôles négatifs (36 closed-book +  … [6336 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-jeux-bornes.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : livrables, JSON strict, tests et état git
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json, hashlib, pathlib\nr=json.load(open('reports/r31-jeux-bornes.json'))\njson.dumps(r, ensure_ascii=False, allow_nan=False)\nprint('json_strict_ok schema=',r['schema'],'version=',r['version'],'date=',r['date'])\nprint('tous_ok=',r['stats']['criteres']['tous_o … [630 caractères tronqués]`
+
+  ```
+json_strict_ok schema= drave.r31-jeux-bornes version= 1 date= 2026-12-18
+tous_ok= True nb= 24 / 24
+memes_champs= 144 instr= 144 sorties= 144
+train.jsonl 96 sha_ok
+val.jsonl 24 sha_ok
+test.jsonl 24 sha_ok
+controles_negatifs.jsonl 72 sha_ok
+# R31 — Jeux de restitution SFT bornés (étape 1b)
+
+- **Chiffre** : 36 documents (24 train / 6 val / 6 test), 144 exemples bornés (4 tâches × 36), 
+- **Mesure** : `python3 tools/r31_jeux_bornes.py --documents 36 --val 6 --test 6 --date 2026-12
+- **Dispositif** : mêmes 36 documents et splits que R31, régénérés à l'identique par import de 
+- **Contrôle négatif** : closed-book 36/36 « inconnu », code cible absent 36/36, 0 code dans l'
+- **Ce qui pourrait le rendre faux** : le décompte de jetons est un proxy déterministe (mots/po
+- **Limites** : aucun entraînement ni évaluation de modèle (étape 1b seulement) ; pas de tokeni
+- **Prochaine action** : entraîner le SFT sur `work/r31-jeux-bornes/train.jsonl`, sélectionner
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r31_jeux_bornes tools.tests.test_r31_jeux 2>&1 | tail -4; git status --porcelain | grep -E \"r31_jeux_bornes|r31-jeux-bornes\" | head; ls -la tools/r31_jeux_bornes.py tools/tests/test_r31_jeux_bornes.py reports/rapport-r31-jeux-bornes.md reports/r31- … [117 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 11 tests in 1.297s
+
+OK
+?? reports/r31-jeux-bornes.json
+?? reports/rapport-r31-jeux-bornes.md
+?? tools/r31_jeux_bornes.py
+?? tools/tests/test_r31_jeux_bornes.py
+-rw-r--r--. 1 stephane stephane 10175 18 déc 19:25 reports/r31-jeux-bornes.json
+-rw-------. 1 stephane stephane  6627 18 déc 19:27 reports/rapport-r31-jeux-bornes.md
+-rw-------. 1 stephane stephane 22717 18 déc 19:25 tools/r31_jeux_bornes.py
+-rw-------. 1 stephane stephane 11083 18 déc 19:26 tools/tests/test_r31_jeux_bornes.py
+
+work/r31-jeux-bornes/:
+total 544
+drwxr-xr-x. 1 stephane stephane    108 18 déc 19:24 .
+drwxr-xr-x. 1 stephane stephane   8866 18 déc 19:24 ..
+-rw-r--r--. 1 stephane stephane 136187 18 déc 19:25 controles_negatifs.jsonl
+-rw-r--r--. 1 stephane stephane  72669 18 déc 19:25 test.jsonl
+-rw-r--r--. 1 stephane stephane 268815 18 déc 19:25 train.jsonl
+-rw-r--r--. 1 stephane stephane  70704 18 déc 19:25 val.jsonl
+  ```
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "R31 étape 1b (variante bornée) terminée. Fichiers créés uniquement : tools/r31_jeux_bornes.py, tools/tests/test_r31_jeux_bornes.py, reports/rapport-r31-jeux-bornes.md, reports/r31-jeux-bornes.json, work/r31-jeux-bornes/{train,val,test, … [2539 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+⏵ 1. fait — 36 docs (24/6/6), 144 exemples bornés, 72 négatifs, 0 fuite/partage/doublon ; entrées max 877 jetons estimés (moy. 569,2 ; méd. 535) vs document entier moy. 4 533,8 → −87,44 % (×7,97) ; critères pré-enregistrés 24/24.
+2. fichiers — tools/r31_jeux_bornes.py ; tools/tests/test_r31_jeux_bornes.py ; reports/rapport-r31-jeux-bornes.md ; reports/r31-jeux-bornes.json ; work/r31-jeux-bornes/{train,val,test,controles_negatifs}.jsonl.
+3. mesure — `python3 tools/r31_jeux_bornes.py --documents 36 --val 6 --test 6 --date 2026-12-18` → exit 0, 24/24, JSON strict ; `python3 -m unittest tools.tests.test_r31_jeux_bornes -v` → 6/6 OK (1,215 s) ; test R31 existant 5/5 OK.
+4. contrôle négatif — closed-book 36/36 « inconnu », 0 code/cible dans l'entrée (17 jetons) ; wrong-gist 36/36 « inconnu », cible absente 36/36, autre code présent 36/36 (max 865) ; refuser 36/36 « inconnu », nom absent du contexte.
+5. ce qui pourrait le rendre faux — jetons comptés par proxy déterministe (~1,2× sous le tokenizer Qwen de R21 : 877 estimés pourraient dépasser 900 réels) ; docs synthétiques, gist/région par positions connues, appariement de surface, n=6 test.
+6. limites — non testé : entraînement/évaluation modèle, tokenizer réel (transformers/tiktoken absents), format chat, GPU ; 1er lancement outil 21/24 sur bugs corrigés sans changer les seuils.
+7. prochaine action — entraîner le SFT sur work/r31-jeux-bornes/train.jsonl, sélectionner sur val, évaluer test + contrôles, comparer à R31 non borné à budget comparable.
+8. diff d'état — R31 : variante bornée (gist+région ≤900 jetons estimés ; 36 docs, 144 exemples, 72 négatifs, 0 fuite, critères 24/24) prête dans work/r31-jeux-bornes/ et reports/r31-jeux-bornes.json ; prochaine action : SFT puis évaluation.
+9. commit — aucun (pas de git add/commit ; en-cours/roadmap/AGENTS/journal intacts).
+10. blocage — aucun.
+

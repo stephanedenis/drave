@@ -858,3 +858,400 @@ sys	0m0,015s
 20971091
   ```
 
+### 🤖 Assistant
+
+⏵ Sampling spread wiki slice and testing contamination + canal classes
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path('data/wiki_fr/propre/train.txt')\nsize=p.stat().st_size\nn=12; chunk=2*1024*1024\n# 12 evenly spaced 2 MiB blocks cut at line boundaries\nimport math\noffs=[(i*(size-chunk))//(n-1) for i in range(n)]\nw=pathlib.Path('work/corpus-propre-l … [530 caractères tronqués]`
+
+  ```
+work/corpus-propre-large/wiki_spread_24m.txt 25154584
+-rw-r--r--. 1 stephane stephane 25154584 18 déc 19:20 work/corpus-propre-large/wiki_spread_24m.txt
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib, collections\nb=pathlib.Path('data/corpus_propre/train.canal').read_bytes()\nprint('taille', len(b), 'hist', collections.Counter(b))\nt=pathlib.Path('data/corpus_propre/train.txt').read_bytes()\nprint('txt len', len(t))\nfor i in range(10):\n    print(i … [106 caractères tronqués]`
+
+  ```
+taille 3244858 hist Counter({0: 1839854, 1: 607803, 2: 557770, 3: 124772, 4: 114659})
+txt len 3244858
+0 b"L'architecture du cerveau \xe2\x80\x94 et ce qui " 01010101010101010101010101010201010200000000000000020000000201010201010201010102
+1 b"'architecture du cerveau \xe2\x80\x94 et ce qui m" 01010101010101010101010101020101020000000000000002000000020101020101020101010200
+2 b'architecture du cerveau \xe2\x80\x94 et ce qui ma' 01010101010101010101010102010102000000000000000200000002010102010102010101020000
+3 b'rchitecture du cerveau \xe2\x80\x94 et ce qui man' 01010101010101010101010201010200000000000000020000000201010201010201010102000000
+4 b'chitecture du cerveau \xe2\x80\x94 et ce qui manq' 01010101010101010101020101020000000000000002000000020101020101020101010200000000
+5 b'hitecture du cerveau \xe2\x80\x94 et ce qui manqu' 01010101010101010102010102000000000000000200000002010102010102010101020000000000
+6 b'itecture du cerveau \xe2\x80\x94 et ce qui manque' 01010101010101010201010200000000000000020000000201010201010201010102000000000000
+7 b'tecture du cerveau \xe2\x80\x94 et ce qui manque ' 01010101010101020101020000000000000002000000020101020101020101010200000000000002
+8 b'ecture
+… [270 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib, time, sys\nsys.path.insert(0,'tools')\nimport canal_structure\nb=pathlib.Path('data/wiki_fr/propre/train.txt').read_bytes()[:1024*1024]\nt=b[:b.rfind(b'\\n')+1].decode('utf-8','surrogateescape')\nt0=time.perf_counter()\nc=canal_structure.canal(t)\nt1=t … [285 caractères tronqués]`
+
+  ```
+1013813 1047971 canal 0.94 s front 0.09 s
+hist Counter({0: 626796, 1: 211591, 2: 161517, 3: 27861, 4: 12447, 5: 7759})
+  ```
+
+- **bash** `{"command": "grep -rn \"frontieres\\|canal_structure\" reports/*.json reports/*.md tools/*.sh 2>/dev/null | head -20; echo ---; grep -rn \"train.canal\\|val.canal\\|test.canal\" reports/corpus-propre.json reports/n2-porte-propre-142m.json 2>/dev/null | head -20", "description": "Find how corpus_prop … [26 caractères tronqués]`
+
+  ```
+reports/passe-honnetete.json:108:   "fichier": "reports/rapport-frontieres-integrees.md",
+reports/passe-honnetete.json:379:     "fichier": "reports/rapport-frontieres-phrase.md",
+reports/pensee-fiabilite-produit.json:160:   "frontieres_phrase": {
+reports/pensee-frontieres-integrees.json:7:  "frontieres_fausses": "32/40",
+reports/pensee-frontieres-integrees.json:17:  "frontieres_fausses": "0/40",
+reports/pensee-frontieres-phrase.json:2: "schema": "pensee-frontieres-phrase/v1",
+reports/pensee-frontieres-phrase.json:20:  "frontieres": "40/40 textes exacts après patch (2/40 avant), 32/40 frontières fausses avant, 0 après",
+reports/pensee-frontieres-phrase.json:4880:  "a_frontieres": {
+reports/INDEX.md:313:| [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |
+reports/INDEX.md:314:| [rapport-frontieres-phrase.md](rapport-frontieres-phrase.md) | Frontières de phrase — P0-4 du bloc linguistique |
+reports/rapport-coordination-n2.md:392:  (`tools/canal_structure.py`) et le fournir, ou passer par un mètre dédié.
+reports/rapport-frontieres-integrees.md:15:> `_phrases`), fiche A28 [`rapport-fronti
+… [1062 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Verifying contamination of the spread wiki sample
+
+- **bash** `{"command": "time python3 tools/verifie_contamination.py --train work/corpus-propre-large/wiki_spread_24m.txt --eval data/corpus_propre/val.txt --eval data/corpus_propre/test.txt --fenetre 128 --pas 64 --echantillon 0 2>&1 | tail -40", "description": "Check wiki sample contamination vs corpus_propre … [11 caractères tronqués]`
+
+  ```
+{
+ "train": "work/corpus-propre-large/wiki_spread_24m.txt",
+ "doublons_entre_splits": {
+  "train_troncons": 18060,
+  "par_split": {}
+ },
+ "recouvrement_eval": [
+  {
+   "fichier": "val.txt",
+   "fenetre": 128,
+   "fenetres": 2814,
+   "trouvees": 0,
+   "taux": 0.0
+  },
+  {
+   "fichier": "test.txt",
+   "fenetre": 128,
+   "fenetres": 2814,
+   "trouvees": 0,
+   "taux": 0.0
+  }
+ ]
+}
+[stderr]
+
+real	0m35,208s
+user	0m35,192s
+sys	0m0,016s
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib,re\nb=pathlib.Path('work/corpus-propre-large/wiki_spread_24m.txt').read_bytes()\nprint('bytes',len(b),'lines',b.count(b'\\n'),'vides',b.count(b'\\n\\n'))\nfor pat in [b'[[', b']]', b'{{', b'}}', b'==', b'<ref', b\"'''\", b'{|']:\n    print(pat, b.count( … [334 caractères tronqués]`
+
+  ```
+bytes 25154584 lines 59549 vides 26362
+b'[[' 12
+b']]' 11
+b'{{' 51
+b'}}' 44
+b'==' 8
+b'<ref' 29
+b"'''" 19
+b'{|' 8
+lignes>=64 18061 uniques 18061 dup 0 top [(b"Antoine Meillet, n\xc3\xa9 le  \xc3\xa0 Moulins (Allier) et mort le  \xc3\xa0 Ch\xc3\xa2teaumeillant (Cher), est un philologue fran\xc3\xa7ais, le principal linguiste fran\xc3\xa7ais des premi\xc3\xa8res d\xc3\xa9cennies du . Biographie Enfance et formation Paul Jules Antoine Meillet est d'origine bourbonnaiseSa famille paternelle est une famille de notables de Saint-D\xc3\xa9sir\xc3\xa9, commune de l'Allier limitrophe du Cher ; la famille de sa m\xc3\xa8re, Louise Poirier, qu'il perd \xc3\xa0 l'\xc3\xa2ge de 11 ans, est de Moulins., fils d'un notaire de Ch\xc3\xa2teaumeillant (Cher). Il na\xc3\xaet \xc3\xa0 Moulins le Son acte de naissance pr\xc3\xa9cise qu'il est \xc2\xab n\xc3\xa9 le 11 novembre courant [1866] \xc3\xa0 quatre heures et demie du matin, au domicile de Monsieur Poirier ayeul maternel situ\xc3\xa9 en cette ville rue de Bourgogne \xc2\xbb. Acte de naissance.Encyclop\xc3\xa6dia Britannica.N\xc3\xa9crologie par Alfred Merlin dans les Comptes rendus des s\xc3\xa9ances de l'Acad\xc3\xa9mie des Inscriptions et Belles-
+… [1460 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,80p' tools/tests/test_adaptateur_v14_mots.py 2>/dev/null || ls tools/tests | tail -30", "description": "Look at an existing light test style"}`
+
+  ```
+#!/usr/bin/env python3
+"""test_adaptateur_v14_mots.py — tests de l'adaptateur fins-de-mots natif → 14 degrés.
+
+Couvre : spans en octets (UTF-8 multi-octets), texte vide/mélangé, règle SEPARATEURS,
+alignement/désalignement, refus nommé DECOMPOSEUR_ABSENT (fonction + CLI), états natifs
+aux fins de mots, déterminisme, projection lexicale V14 et JSON strict.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.adaptateur_v14_mots import (  # noqa: E402
+    ATOMES, MARQUEURS, SEPARATEURS, RefusAdaptateur, aligner_tokens, charger_articles_dudh,
+    charger_decomposeur, charger_lexique, charger_natif, etats_fins_de_mots,
+    mesurer_article, metriques_alignement, spans_mots, tokens_separateurs,
+)
+
+DRVM = RACINE / "work/n2ac/mix1024-60k.drvm"
+META = RACINE / "reports/lexique-v14-30k.meta.json"
+DECOMPOSEUR_OK = (
+    (RACINE.parent / "Panini-Research" / "src").exists()
+    or (RACINE.parent / "Panini" / "research" / "src").exists()
+)
+
+
+class TestTokenisation(unittes
+… [2135 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking how eval_n2_propre uses literature as a probe
+
+- **bash** `{"command": "sed -n '100,190p' tools/eval_n2_propre.py", "description": "Read eval_n2_propre OOD probe definitions"}`
+
+  ```
+res[f"apres_{m.cfg.early_blocks[i] + 1}_blocs"] = round(math.exp(float(
+                F.cross_entropy(e.reshape(-1, 256), y.reshape(-1)))), 4)
+    ancien = m.cfg.thought_steps
+    m.cfg.thought_steps = 0
+    res["sans_pensee"] = round(ppl_sur_fenetres(m, x), 4)
+    m.cfg.thought_steps = ancien
+    return res
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("point")
+    ap.add_argument("--chunk", type=int, default=8192)
+    ap.add_argument("--corpus-dir", default="data/corpus_propre",
+                    help="répertoire du corpus propre (train/val/test)")
+    ap.add_argument("--longueurs", action="store_true")
+    ap.add_argument("--decomposition", action="store_true")
+    ap.add_argument("--sortie", default=None)
+    ap.add_argument("--device", default="cuda")
+    a = ap.parse_args()
+
+    corpus = RACINE / a.corpus_dir
+    val = charger_bytes(corpus / "val.txt")
+    test = charger_bytes(corpus / "test.txt")
+    lit = charger_bytes(RACINE / "data/corpus_fr_litterature.txt")
+    litt_propre = charger_bytes(RACINE / "data/corpus_litt_propre/val.txt")
+    ang = charger_bytes(RACINE / "data/corpus_en.txt")
+    wt = charger_bytes(RACINE / "data/wikitext2_te
+… [1608 caractères tronqués]
+  ```
+
+- **bash** `{"command": "head -n 60 reports/rapport-n2-diversite.md", "description": "Read diversity report for corpus choice context"}`
+
+  ```
+# N2.h2 — La diversité française : un modèle de français plutôt qu'un modèle du dépôt
+
+> **Ligne de roadmap** : N2 · **Date** : 2026-11-01 · **Verdict** : entraîné **moitié dépôt,
+> moitié littérature**, le même élève passe de **16,70** à **3,85** sur de la littérature
+> jamais vue (**÷ 4,33**) et de **57,58** à **25,68** en anglais (**÷ 2,24**),
+> pour **+0,17** de PPL en domaine (**3,0904 → 3,2625**).
+
+## La question
+
+Sur le mètre propre, l'élève de N2 vaut **3,0904** en domaine mais **16,70** sur de la
+littérature française jamais vue — un **spécialiste du dépôt**. La question : la **diversité
+française** répare-t-elle cela, et à quel prix en domaine ? C'est la question que la ligne R
+(« le lecteur ») posera de toute façon : un lecteur qui ne sait lire que le dépôt n'est pas un
+lecteur.
+
+## Le dispositif
+
+Même recette que [`n2-propre`](rapport-n2-propre.md), même budget (20 000 pas × 16 × 128 = 41 Mo
+vus, lr 1e-4 puis 3e-5, trois graines), à un seul changement près : le corpus d'entraînement est
+**moitié dépôt, moitié littérature**, entrelacé chunk par chunk (6,14 Mo, 50/50 exact).
+
+- dépôt : `data/corpus_propre/train.txt` (3,24 Mo, dédupliqué, 0 % de fuite) ;
+- littérature : `d
+… [2091 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Benchmarking bounded contamination exclusion and checking wiki provenance
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib, time\nref = pathlib.Path('data/corpus_propre/val.txt').read_bytes()\nsrc = pathlib.Path('work/corpus-propre-large/wiki_spread_24m.txt').read_bytes()[:2*1024*1024]\nW=128\nt0=time.perf_counter()\nh=set()\n# hash all 128-byte windows of ref\nfor i in ran … [383 caractères tronqués]`
+
+  ```
+ref windows 180097 build 0.1 s scan 2MiB 1.11 s hits 0
+  ```
+
+- **bash** `{"command": "cat reports/corpus-epingle-wikifr.json | head -60; echo ---; sed -n '1,70p' tools/corpus_wikipedia_texte.py; echo ---; grep -rn \"wiki_fr/propre\\|wiki_fr_texte\\|wiki_big\" reports/rapport-*.md | head -20", "description": "Inspect wiki_fr propre provenance"}`
+
+  ```
+{
+ "schema": "drave.corpus-epingle",
+ "version": 1,
+ "date": "2026-11-19T12:17:19",
+ "corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/wiki_fr/propre",
+ "note": "sha256 du train, du val et des canaux ; --verifie recalcule et compare l'empreinte de chaque fichier et l'empreinte du manifeste",
+ "fichiers": {
+  "dev.txt": {
+   "sha256": "69f4285427dd576e96759cb8a66c610b078d9a9fffd0c204b55eb64d822ab1a9",
+   "octets": 18604032,
+   "lignes": 44316,
+   "mtime": "2026-11-01T18:30:08"
+  },
+  "test.txt": {
+   "sha256": "9423104631e4f318c222b26f93e216ea943d88b2c01410ac130f1a6210e69b1a",
+   "octets": 10330245,
+   "lignes": 24349,
+   "mtime": "2026-11-01T11:54:17"
+  },
+  "train.txt": {
+   "sha256": "29d1e432960bc6d477d0dd824e7d507f7565f85badc8e45612a4d2cdcfbbceb7",
+   "octets": 186089472,
+   "lignes": 440708,
+   "mtime": "2026-11-01T11:54:17"
+  },
+  "val.txt": {
+   "sha256": "fbddef918166f1d659b6647a8d45aa8e88528ee7808d388990a88bce52b22ef5",
+   "octets": 10330112,
+   "lignes": 24498,
+   "mtime": "2026-11-01T11:54:17"
+  },
+  "test.canal": {
+   "sha256": "a0b6aa9ba6469684212faaf3727c8ffa47b02bacc14925178701fa3d295f1808",
+   "octets": 10330245,
+   "lignes": 0,
+   "mtime": "2026-11-01
+… [6038 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date; echo ---; python3 - <<'EOF'\nimport pathlib, collections\npaths=['data/corpus_propre/train.txt','data/corpus_litt_propre/train.txt','work/corpus-propre-large/wiki_spread_24m.txt']\nseen={}\ndups=0\nfor p in paths:\n    b=pathlib.Path(p).read_bytes()\n    for l in set(x for x in b. … [432 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:22:46 EST
+---
+lignes uniques total 218477 collisions inter-sources 0
+data/corpus_propre/train.txt lignes non vides 35753 blocs 8192 397
+data/corpus_litt_propre/train.txt lignes non vides 249513 blocs 8192 1872
+work/corpus-propre-large/wiki_spread_24m.txt lignes non vides 32858 blocs 8192 3071
+  ```
+
+- **bash** `{"command": "git status --short | head -30; echo ---; ls -la reports/corpus-propre-large.json reports/rapport-corpus-propre-large.md tools/corpus_propre_large.py 2>&1", "description": "Verify no accidental changes and target files absent"}`
+
+  ```
+?? tools/n4_diacritiques3.py
+---
+ls: cannot access 'reports/corpus-propre-large.json': No such file or directory
+ls: cannot access 'reports/rapport-corpus-propre-large.md': No such file or directory
+ls: cannot access 'tools/corpus_propre_large.py': No such file or directory
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Verifying canal tool reproduces existing corpus_propre/train.canal
+
+- **bash** `{"command": "python3 tools/canal_structure.py --entree data/corpus_propre/train.txt --sortie work/corpus-propre-large/test_canal_propre.canal >/dev/null && sha256sum data/corpus_propre/train.canal work/corpus-propre-large/test_canal_propre.canal; cmp data/corpus_propre/train.canal work/corpus-propre … [124 caractères tronqués]`
+
+  ```
+a7ecc8437af66ee904903df7d96c26ab137c17907affa449928f9b94bf241430  data/corpus_propre/train.canal
+a7ecc8437af66ee904903df7d96c26ab137c17907affa449928f9b94bf241430  work/corpus-propre-large/test_canal_propre.canal
+IDENTIQUE
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\nfor p in ['data/corpus_propre/train.txt','data/corpus_litt_propre/train.txt','data/wiki_fr/propre/train.txt']:\n    b=pathlib.Path(p).read_bytes()\n    print(p, len(b), 'fin', repr(b[-20:]))\nEOF", "description": "Check source file endings"}`
+
+  ```
+data/corpus_propre/train.txt 3244858 fin b' pair, 300 jetons th'
+data/corpus_litt_propre/train.txt 15332926 fin b't ses enfants.\n\n\nFIN'
+data/wiki_fr/propre/train.txt 186089472 fin b"lorsqu'il gagne la m"
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing bounded corpus builder script
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "content": "#!/usr/bin/env python3\n\"\"\"corpus_propre_large.py — assembler un corpus propre élargi, sans fuite dans la référence.\n\nPOURQUOI. `reports/rapport-n2-porte-propre-142m.md` § 5 nomme le levier … [19152 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing light tests for the builder and negative control
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py", "content": "#!/usr/bin/env python3\n\"\"\"test_corpus_propre_large.py — tests légers de l'assemblage sans fuite.\n\nCouvre : filtre en flux (fenêtre à cheval sur un saut de ligne, lignes propres  … [6238 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Running unit tests
+
+- **bash** `{"command": "python3 -m pytest -q tools/tests/test_corpus_propre_large.py 2>&1 | tail -30", "description": "Run new unit tests with pytest"}`
+
+  ```
+E           b'ligne 0029 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0176 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0113 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0165 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0086 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0181 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0136 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0049 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0127 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0155 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0087 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0050 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0025 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0168 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0072 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0035 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0019 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0014 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0040 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 0043 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n'
+E           b'ligne 
+… [555 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fixing the sampling test assertion
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py", "old_string": "            self.assertTrue(all(x.endswith(b\"\\n\") for x in l1))\n            self.assertEqual(set(l1), set(lignes))  # lignes entières seulement", "new_string": "            sel … [192 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-running unit tests
+
+- **bash** `{"command": "python3 -m pytest -q tools/tests/test_corpus_propre_large.py 2>&1 | tail -15; echo ---; python3 -m py_compile tools/corpus_propre_large.py tools/tests/test_corpus_propre_large.py && echo compile-ok", "description": "Run tests and compile check"}`
+
+  ```
+.....                                                                    [100%]
+5 passed in 0.24s
+---
+compile-ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Building the enlarged clean corpus, canal, and manifest
+
+- **bash** `{"command": "time python3 tools/corpus_propre_large.py --source data/corpus_propre/train.txt --source data/corpus_litt_propre/train.txt --source data/wiki_fr/propre/train.txt:10485760 --sortie data/corpus_propre_large/train.txt --canal --manifeste reports/corpus-propre-large.json --verification-json … [156 caractères tronqués]`

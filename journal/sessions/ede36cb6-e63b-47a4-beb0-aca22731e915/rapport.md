@@ -7,12 +7,12 @@
 | Identifiant | `ede36cb6-e63b-47a4-beb0-aca22731e915` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 19:17 |
-| Durée | 0.1 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 13 |
-| Appels d'outils | 32 |
-| Fichiers touchés | 0 |
-| Commandes | 32 |
+| Messages | 28 |
+| Appels d'outils | 62 |
+| Fichiers touchés | 2 |
+| Commandes | 49 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **45 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80  … [3024 caractères tronqués]
 
-*32 appels d'outils.* Actions notables :
+*62 appels d'outils.* Actions notables :
 
 - bash — List relevant tools and data files
 - bash — Grep function and argument definitions in corpus tools
@@ -41,11 +41,11 @@
 - bash — Find reports and tools referencing corpus_litt_propre
 - bash — Read dedup_blocs header docstring
 - bash — Read dedup_blocs execute start
-- … et 18 autres
+- … et 48 autres
 
 **Synthèse produite :**
 
-⏵ Checking how eval_n2_propre uses literature as a probe
+⏵ Rebuilding corpus with strict zero on both tool metrics
 
 ## 3. Travail accompli
 
@@ -53,6 +53,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py` | 1 | 9 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py` | 1 | 2 |
 
 ### Commandes exécutées (échantillon)
 
@@ -88,6 +90,15 @@
 - **T1** Look at an existing light test style
 - **T1** Read eval_n2_propre OOD probe definitions
 - **T1** Read diversity report for corpus choice context
+- **T1** Benchmark hash-based contamination scan
+- **T1** Inspect wiki_fr propre provenance
+- **T1** Measure cross-source duplicate lines and passage counts
+- **T1** Verify no accidental changes and target files absent
+- **T1** Compare regenerated canal with existing reference canal
+- **T1** Check source file endings
+- **T1** Run new unit tests with pytest
+- **T1** Run tests and compile check
+- … et 9 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -148,4 +159,20 @@
 - **T1** `- dépôt : `data/corpus_propre/train.txt` (3,24 Mo, dédupliqué, 0 % de fuite) ;`
 - **T1** `- littérature : `data/corpus_litt_propre/train.txt` — 15,33 Mo de textes du domaine public`
 - **T1** `(Verne, Carroll, etc.), dédupliqués eux aussi (0,07 % retiré), avec leur propre split ; on en`
+- **T1** `reports/rapport-corpus-v2.md:24:- **Est** : les 7,50 Go de `data/corpus_wiki_fr_texte/` **moins** les 8,042 % d'octets dupliqués`
+- **T1** `reports/rapport-dedup-blocs.md:99:| entrée | `work/dedup/slice-200Mo.txt`, 200 000 000 o | `data/corpus_wiki_fr_texte/train.txt`, **7 504 078 589 o** |`
+- **T1** `reports/rapport-dedup-lignes.md:102:| entrée | `work/dedup/slice-200Mo.txt`, 200 000 000 o | `data/corpus_wiki_fr_texte/train.txt`, **7 504 078 589 o** |`
+- **T1** `.....                                                                    [100%]`
+- **T1** `73 ['data/corpus_propre/train.txt'] b'ae85043 DRVF v3 : \xe2\x88\x9266 % de trace au total, pour +0,074 % de perplexit\xc3\xa9'`
+- **T1** `75 ['data/corpus_propre/train.txt'] b'bit pr\xc3\xa8s, et le relais qui circule entre deux n\xc5\x93uds fait 142 ko par saut.'`
+- **T1** `84 ['data/corpus_propre/train.txt'] b'\xe2\x9a\xa0\xef\xb8\x8f Le noyau fusionn\xc3\xa9 perd au-del\xc3\xa0 de 131 072 cl\xc3\xa9s (1,58 contre 1,35 ms) : ses'`
+- **T1** `87 ['data/corpus_propre/train.txt'] b'44:10 %. Le chiffre se lit dans le rapport \xc3\xa0 pleine densit\xc3\xa9 : le pull traite 4,7 fois'`
+- **T1** `"il ne couvre pas les 186 Mo de wiki_fr/propre",`
+- **T1** `......                                                                   [100%]`
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : ?? tools/n4_diacritiques3.py --- ls: cannot access 'reports/corpus-propre-large.json': No such file or directory ls: cannot access 'reports/rapport-corpus-propre-large.md': No such file or directory l
 

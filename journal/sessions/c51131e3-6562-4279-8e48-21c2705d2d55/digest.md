@@ -798,3 +798,288 @@ EVAL_E80 = RACINE / "work" / "n4-couverture" / "
 … [1669 caractères tronqués]
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn 'Écris en capitales\\|Écris en bas de casse' tools/*.py tools/**/*.py 2>/dev/null | head -10; grep -n 'REGLES' -A 15 tools/n4_analogie.py 2>/dev/null | head -30; ls tools/n4*", "description": "Check N4 analogy rules for extr … [20 caractères tronqués]`
+
+  ```
+tools/n4_16_multiseed.py
+tools/n4_dessin_b.py
+tools/n4_diacritiques2.py
+tools/n4_diacritiques.py
+tools/n4_multiseed.py
+tools/n4_robustesse.py
+tools/n4_seed2.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nm=json.load(open('work/n4-diacritiques2/manifeste.json'))\nprint([x['mot'] for x in m['selection']['mots_selectionnes']])\nPY\nnvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --for … [75 caractères tronqués]`
+
+  ```
+['où', 'règle', 'vérifié', 'entraînement', 'vérifie', 'découpage', 'delà', 'vérification', 'caractères', 'première', 'tronqués', 'chaîne', 'réel', 'réponse', 'critère', 'densité', 'corrigé', 'débit', 'sémantique', 'contrôle', 'linéaire', 'réservoir', 'qualité', 'étendre', 'hypothèse', 'entraîné', 'témoin', 'tâche', 'leçon', 'arrête']
+0, 7774 MiB, 16384 MiB, 100 %
+1, 4309 MiB, 16384 MiB, 99 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du script variante 1354 paires (pré-enregistrement gelé)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/n4-diacritiques3 && cat > tools/n4_diacritiques3.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"n4_diacritiques3.py — N4.18 : variante 1354 paires (+3 paires par mot).\n\nMêmes 30 mots accentués N4.16 (sélection gelée réutili … [2460 caractères tronqués]`
+
+  ```
+76 tools/n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/n4_diacritiques3.py <<'PY'\n\n\ndef selection_et_verification() -> dict:\n    sel = n16.selection_et_verification()\n    mots = [m[\"mot\"] for m in sel[\"mots_selectionnes\"]]\n    if len(mots) != N_MOTS or not sel[\"ve … [2884 caractères tronqués]`
+
+  ```
+145 tools/n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/n4_diacritiques3.py <<'PY'\n\n\ndef rediger_preregistrement(sel: dict, gen: dict, controles: dict,\n                            chemin_corpus: pathlib.Path,\n                            chemin_ajoute: pathlib.Path,\n     … [5576 caractères tronqués]`
+
+  ```
+233 tools/n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/n4_diacritiques3.py <<'PY'\n\n\ndef preparer(sortie_dir: pathlib.Path) -> dict:\n    sortie_dir = sortie_dir.resolve()\n    sortie_dir.mkdir(parents=True, exist_ok=True)\n    prereg = sortie_dir / \"preregistrement.md\"\ … [4334 caractères tronqués]`
+
+  ```
+310 tools/n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/n4_diacritiques3.py <<'PY'\n\n\ndef entrainer(sortie_dir: pathlib.Path, pas: int = N_PAS,\n              gpu: str = \"1\") -> dict:\n    sortie_dir = sortie_dir.resolve()\n    prereg = sortie_dir / \"preregistrement.md\" … [2684 caractères tronqués]`
+
+  ```
+371 tools/n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/n4_diacritiques3.py <<'PY'\n\n\ndef decider_verdict(e80: dict, base: dict, fuite_occ: int,\n                    selection_conforme: bool = True) -> dict:\n    exact_n, n = e80[\"exact_n\"], e80[\"n\"]\n    base_exact_n,  … [5112 caractères tronqués]`
+
+  ```
+475 tools/n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/n4_diacritiques3.py <<'PY'\n\n\ndef generer_rapport_json(sortie_dir: pathlib.Path,\n                         tests_resultat: str = \"non renseigné\") -> dict:\n    sortie_dir = sortie_dir.resolve()\n    manifeste = json. … [5895 caractères tronqués]`
+
+  ```
+587 tools/n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/n4_diacritiques3.py <<'PY'\n\n\ndef main() -> None:\n    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])\n    ap.add_argument(\"--etape\", choices=[\"preparer\", \"entrainer\", \"evaluer\", \"rapport\", … [1875 caractères tronqués]`
+
+  ```
+{"prepare_utc": "2026-12-19 00:22:31 UTC", "prereg_sha256": "66e8e7d5d908a72f86c3d8182dbd3b5ca47700755ce8f4ef22847a9535cb580b", "mots": ["où", "règle", "vérifié", "entraînement", "vérifie", "découpage", "delà", "vérification", "caractères", "première", "tronqués", "chaîne", "réel", "réponse", "critère", "densité", "corrigé", "débit", "sémantique", "contrôle", "linéaire", "réservoir", "qualité", "étendre", "hypothèse", "entraîné", "témoin", "tâche", "leçon", "arrête"], "corpus": {"n_total": 1354, "n_ajoute": 570, "fuite": false}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Pré-enregistrement écrit (sha256 gelé), lancement de l'entraînement GPU1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sha256sum work/n4-diacritiques3/preregistrement.md && wc -l work/n4-diacritiques3/corpus_train_augmente.jsonl work/n4-diacritiques3/corpus_train_accentue_ajoute.jsonl && python3 tools/n4_diacritiques3.py --etape entrainer --gpu 1", " … [88 caractères tronqués]`
+
+  ```
+started background job bash-3528
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,50p' work/n4-diacritiques3/preregistrement.md", "description": "Inspect frozen preregistration"}`
+
+  ```
+# N4.18 — Pré-enregistrement : variante 1354 paires (+3 paires par mot)
+
+**Horodatage d'écriture (UTC)** : 2026-12-19 00:22:31 UTC — rédigé avant tout entraînement.
+
+## Question
+La variante 1354 paires de N4.16 (mêmes 30 mots accentués dont `î`, mêmes 8 règles × 30 × 2 casses = 480 paires, plus 3 paires supplémentaires par mot = 90 paires) atteint-elle exact(E80) >= 78/80 (>= N4.13, 78/80) ? Comparaisons : N4.16 = 76/80, N4.11 = 73/80.
+
+## Définition gelée des 90 paires (+3 formes par mot)
+- Pour chacun des 30 mots N4.16, forme à capitale initiale `Mot` (ex. `Chaîne`, `Où`), sous 3 règles : `Répète : Mot` -> `Mot`, `Mets en majuscules : Mot` -> `MOT`, `Mets en minuscules : Mot` -> `mot`.
+- Les 480 paires des 8 règles × 30 mots × 2 casses (minuscule, MAJUSCULE) sont inchangées ; l'ensemble 480 + 90 = 570 paires est mélangé avec `random.Random(0)` puis concaténé à la base N4.11 (784 paires, ordre conservé).
+
+## Sélection (gelée, identique N4.16)
+- Règle : mots alphabétiques uniques du corpus data/corpus_fr_train.txt, accentués, hors 49 vus N4.11 + 30 mots N4.13 + 10 tenus, hors sous-chaînes des tenus et des mots N4.13 (dans les deux sens) ; quotas déterministes : un mot le plus fréqu
+… [3670 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/tests/test_n4_diacritiques3.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"Tests de N4.18 : `tools/n4_diacritiques3.py` (variante 1354 paires).\"\"\"\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nimport pa … [3628 caractères tronqués]`
+
+  ```
+83 tools/tests/test_n4_diacritiques3.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/tests/test_n4_diacritiques3.py <<'PY'\n\n\ndef test_verdict_pre_enregistre_strict():\n    base = {\"exact_n\": 0, \"n\": 80}\n\n    def e80(k):\n        return {\"exact_n\": k, \"n\": 80, \"exact_pct\": round(100.0 * k / … [2664 caractères tronqués]`
+
+  ```
+tools/tests/test_n4_diacritiques3.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED tools/tests/test_n4_diacritiques3.py::test_corpus_1354_controles_fuite_et_determinisme
+1 failed, 4 passed in 4.58s
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de l'échec test (ligne 70) et vérification du run GPU
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nl -ba tools/tests/test_n4_diacritiques3.py | sed -n '58,76p'; python3 -m pytest tools/tests/test_n4_diacritiques3.py::test_corpus_1354_controles_fuite_et_determinisme -q 2>&1 | grep -A5 'assert' | head -20", "description": "Locate f … [33 caractères tronqués]`
+
+  ```
+58	    base = n.lire_jsonl(CORPUS_N411)
+    59	    sel = n.selection_et_verification()
+    60	    mots = [x["mot"] for x in sel["mots_selectionnes"]]
+    61	    tenus = g.mots_uniques(n.n13.DATA_VAL)
+    62	    gen = n.generer_corpus_augmente(base, mots, tenus, 0)
+    63	    assert (gen["n_base"], gen["n_ajoute"], gen["n_ajoute_8_regles"],
+    64	            gen["n_ajoute_3_formes"], gen["n_total"]) == (784, 570, 480, 90, 1354)
+    65	    assert gen["augmente"][:784] == base
+    66	    assert len({e["q"] for e in gen["augmente"]}) == 1354
+    67	    for r, attendu in (("repete", 90), ("maj", 90), ("min", 90),
+    68	                       ("deux", 60), ("parentheses", 60), ("guillemets", 60),
+    69	                       ("crochets", 60), ("trois_fois", 60)):
+    70	        assert gen["par_regle"][r] == attendu
+    71	    assert gen["fuite"]["fuite"] is False
+    72	    assert gen["fuite"]["occurrences_train"] == 0
+    73	    e80, e160 = n.lire_jsonl(n.EVAL_E80), n.lire_jsonl(n.EVAL_E160)
+    74	    cf = n.controles_fuite(mots, tenus, base, e80, e160, gen["augmente"])
+    75	    assert cf["fuite"] is False
+    76	    assert cf["tenus_train_augmente"]["occurrences_train"] == 0
+    
+… [809 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-3528"}`
+
+  ```
+66e8e7d5d908a72f86c3d8182dbd3b5ca47700755ce8f4ef22847a9535cb580b  work/n4-diacritiques3/preregistrement.md
+  1354 work/n4-diacritiques3/corpus_train_augmente.jsonl
+   570 work/n4-diacritiques3/corpus_train_accentue_ajoute.jsonl
+  1924 total
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_n4_diacritiques3.py')\ns=p.read_text()\ns=s.replace('''    for r, attendu in ((\"repete\", 90), (\"maj\", 90), (\"min\", 90),\n                       (\"deux\", 60),  … [558 caractères tronqués]`
+
+  ```
+.....                                                                    [100%]
+5 passed in 4.62s
+pas 100 · perte 0.1593
+pas 200 · perte 0.0200
+pas 300 · perte 0.0031
+  ```
+
+### 🤖 Assistant
+
+⏵ Entraînement en cours (pas 300/800), tests verts 5/5
+
+- **job_output** `{"job_id": "bash-3528", "wait": true, "timeout_ms": 120000}`
+
+  ```
+{"entrainement": {"debut_utc": "2026-12-19 00:22:40 UTC", "fin_utc": "2026-12-19 00:24:26 UTC", "prereg_sha256": "66e8e7d5d908a72f86c3d8182dbd3b5ca47700755ce8f4ef22847a9535cb580b", "commande": ["/home/stephane/gpu-env/bin/python", "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sft_natif.py", "--init", "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/q28.pt", "--data", "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques3/corpus_train_augmente.jsonl", "--pas", "800", "--lot", "4", "--lr", "0.0001", "--device", "cuda", "--terminateur", "--sortie", "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques3/q28-diacritiques-1354.pt"], "cuda_visible_devices": "1", "torch_manual_seed": 1, "random_seed": 0, "sortie": "work/n4-diacritiques3/q28-diacritiques-1354.pt", "sortie_sha256": "791aea78c74eead6d576a8f4ac7dc238bbcde89710c385c1e60f51b3d8628f68", "log": "work/n4-diacritiques3/train.log"}}
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Entraînement terminé (GPU1, 106 s), évaluation E80/E160 et base q28
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/n4_diacritiques3.py --etape evaluer --gpu 1 2>&1 | tail -5", "description": "Evaluate base and trained model on E80 and E160", "timeoutMs": 300000}`
+
+  ```
+{"e80_exact": "72/80", "e160_exact": "152/160", "verdict": "NEGATIF_N4_18_BAISSE : exact(E80) = 72/80 (90.00 %) < N4.13 78/80 (N4.16 76/80)"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des résultats : 72/80 E80, 152/160 E160, verdict négatif nommé
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\ns=json.load(open('work/n4-diacritiques3/synthese.json'))\nfor k in ('base_q28_e80','e80','e160'):\n    x=s[k]\n    print(k, x['exact'], x['prefixe'], x['exact_pct'], x['prefixe_pct'])\nprint('base', s[' … [797 caractères tronqués]`
+
+  ```
+base_q28_e80 0/80 0/80 0.0 0.0
+e80 72/80 72/80 90.0 90.0
+e160 152/160 152/160 95.0 95.0
+base 0 80
+e80 par_regle {'repete': (10, 10), 'maj': (9, 10), 'min': (9, 10), 'deux': (9, 10), 'parentheses': (9, 10), 'guillemets': (9, 10), 'crochets': (9, 10), 'trois_fois': (8, 10)}
+   Mets en majuscules : île -> 'ÊLE' attendu 'ÎLE'
+   Mets en minuscules : ÎLE -> 'ÎLE' attendu 'île'
+   Écris deux fois : île -> 'Île Île' attendu 'île île'
+   Mets entre parenthèses : île -> '(Île)' attendu '(île)'
+   Mets entre guillemets : île -> '« Île »' attendu '« île »'
+   Mets entre crochets : île -> '[Île]' attendu '[île]'
+   Écris trois fois : tour -> 'tour tour' attendu 'tour tour tour'
+   Écris trois fois : île -> 'île Île Île' attendu 'île île île'
+e160 par_regle {'repete': (20, 20), 'maj': (19, 20), 'min': (19, 20), 'deux': (19, 20), 'parentheses': (19, 20), 'guillemets': (19, 20), 'crochets': (19, 20), 'trois_fois': (18, 20)}
+   Mets en majuscules : île -> 'ÊLE' attendu 'ÎLE'
+   Mets en minuscules : ÎLE -> 'ÎLE' attendu 'île'
+   Écris deux fois : île -> 'Île Île' attendu 'île île'
+   Mets entre parenthèses : île -> '(Île)' attendu '(île)'
+   Mets entre guillemets : île -> '« Île »' attendu '« île »
+… [874 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du JSON strict et validation des tests sur le rapport
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m pytest tools/tests/test_n4_diacritiques3.py -q > work/n4-diacritiques3/tests.log 2>&1; tail -2 work/n4-diacritiques3/tests.log; python3 tools/n4_diacritiques3.py --etape rapport --tests-resultat \"5 passed (pytest, work/n4 … [806 caractères tronqués]`
+
+  ```
+.....                                                                    [100%]
+5 passed in 4.49s
+{"rapport": "reports/resultats-n4-18-variante-1354.json", "verdict": "NEGATIF_N4_18_BAISSE : exact(E80) = 72/80 (90.00 %) < N4.13 78/80 (N4.16 76/80)"}
+.....                                                                    [100%]
+5 passed in 4.57s
+json strict ok; verdict= NEGATIF_N4_18_BAISSE e80= 72/80 e160= 152/160
+prereg_sha= 66e8e7d5d908a72f verifie= True
+base= 0/80 fuite= 0
+?? reports/r31-jeux-bornes.json
+?? reports/resultats-n4-18-variante-1354.json
+?? tools/n4_diacritiques3.py
+?? tools/r31_jeux_bornes.py
+?? tools/tests/test_n4_diacritiques3.py
+?? tools/tests/test_r31_jeux_bornes.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche verdict N4.18 (10 premières lignes) et vérifications finales
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nr=json.load(open('reports/resultats-n4-18-variante-1354.json'))\nprint('pre', r['pre_enregistrement'])\nprint('corpus', {k:r['corpus'][k] for k in ('n_base','n_ajoute','n_ajoute_8_regles','n_ajoute_3_fo … [358 caractères tronqués]`
+
+  ```
+pre {'fichier': 'work/n4-diacritiques3/preregistrement.md', 'sha256': '66e8e7d5d908a72f86c3d8182dbd3b5ca47700755ce8f4ef22847a9535cb580b', 'gele_avant_entrainement': True, 'horodatage_section_utc': '2026-12-19 00:22:31 UTC', 'debut_entrainement_utc': '2026-12-19 00:22:40 UTC', 'fin_entrainement_utc': '2026-12-19 00:24:26 UTC', 'seuils_inchanges': True, 'critere': 'POSITIF_N4_18 si exact(E80) >= 78/80 (>= N4.13), base q28 0/80, fuite 0, selection conforme ; NEGATIF_N4_18_BAISSE si 64..77 ; NEGATIF_N4_18_PORTE si < 64 ; sinon INVALIDE_*', 'prereg_sha256_verifie_avant_train': True}
+corpus {'n_base': 784, 'n_ajoute': 570, 'n_ajoute_8_regles': 480, 'n_ajoute_3_formes': 90, 'n_total': 1354, 'corpus_augmente_sha256': 'a3c0cb446bbc7dd54bda8965640939604dcfa5436f1036bc73f2bde3b25f1f46', 'ajout_seul_sha256': '491955f339fbceebcda1104ad98706cd05879970e16e1ef1529ec141bab4d44a'}
+delta {'n4_11_e80_exact_n': 73, 'n4_16_e80_exact_n': 76, 'n4_13_e80_exact_n': 78, 'delta_n4_18_vs_n4_16': -4, 'delta_n4_18_vs_n4_13': -6, 'delta_e160_vs_n4_16': -2}
+sha modele 791aea78c74eead6d576a8f4ac7dc238bbcde89710c385c1e60f51b3d8628f68
+e80 par regle {'repete': '10/10', 'maj': '9/10', 'min': '9/10', 'deux': '9/10', 'pa
+… [96 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-n4-18-variante-1354.md <<'MD'\n# N4.18 — Variante 1354 paires (+3 formes par mot) : 72/80 exact E80, négatif nommé\n> **Chiffre** : 72/80 exact (90,00 %) et préfixe 72/80 sur E80 ; E160 152/160 exact (95,00 %) p … [7128 caractères tronqués]`
+
+  ```
+74 reports/rapport-n4-18-variante-1354.md
+10
+5 passed in 4.72s
+?? reports/rapport-n4-18-variante-1354.md
+?? reports/resultats-n4-18-variante-1354.json
+?? tools/n4_diacritiques3.py
+?? tools/tests/test_n4_diacritiques3.py
+  ```
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "N4.18 terminé — variante 1354 paires exécutée. Résultat E80 = 72/80 exact/préfixe (90,00 %), E160 = 152/160 (95,00 %) ; verdict pré-enregistré NEGATIF_N4_18_BAISSE (−4 vs N4.16 76/80, −6 vs N4.13 78/80). Contrôles : base q28 0/80, fuit … [1253 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+1. fait — N4.18 variante 1354 paires exécutée : 72/80 exact/préfixe E80 (90,00 %), 152/160 E160 (95,00 %), verdict NEGATIF_N4_18_BAISSE (−4 vs N4.16 76/80, −6 vs N4.13 78/80).
+2. fichiers — tools/n4_diacritiques3.py ; tools/tests/test_n4_diacritiques3.py ; reports/rapport-n4-18-variante-1354.md ; reports/resultats-n4-18-variante-1354.json ; work/n4-diacritiques3/ (prereg sha256 66e8e7d5…, corpus sha256 a3c0cb44…).
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-diacritiques3/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-diacritiques3/q28-diacritiques-1354.pt` puis `eval_split.py` E80/E160 → 72/80 et 152/160 ; 5 tests pytest verts ; JSON strict validé.
+4. contrôle négatif — base q28 non entraînée 0/80 exact (0/80 préfixe) ; fuite 0 (tenus train/base = 0 ; mots sélectionnés base/E80/E160 = 0/0/0) ; 1354 = 784 + 480 + 90 (+3 par mot gelés : `Mot` sous repète/maj/min) ; échecs E80 (8) sur `île` (`Île`, `ÊLE`) et `tour tour`.
+5. ce qui pourrait le rendre faux — un seul seed/run, E80 = 80 paires (±1,25 pt), interprétation gelée unique des « 3 formes », 72/80 dans la variance N4.17 (60–77/80, moyenne 72,20), volume +90 non isolé de l'effet casse.
+6. limites — non testé : autres seeds, autres définitions de « 3 formes », autres hyperparamètres/corpus, généralisation zéro-shot ; E160 indicatif.
+7. prochaine action — ne pas requalifier ; si poursuite, multi-seed même corpus ou pré-enregistrer une définition alternative des 3 formes.
+8. diff d'état — N4.18 variante 1354 exécutée : 72/80 E80, 152/160 E160, NEGATIF_N4_18_BAISSE (−4 vs N4.16, −6 vs N4.13) ; base 0/80, fuite 0 ; fiche reports/rapport-n4-18-variante-1354.md ; prochaine action : multi-seed même corpus ou autre définition gelée.
+9. commit — aucun (aucun git add, aucun fichier existant modifié).
+10. blocage — aucun.
+

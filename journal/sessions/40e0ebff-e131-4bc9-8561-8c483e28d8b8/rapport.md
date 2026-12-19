@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 9.9 h |
+| Durée | 10.1 h |
 | Tours | 3 |
-| Messages | 722 |
-| Appels d'outils | 809 |
+| Messages | 740 |
+| Appels d'outils | 823 |
 | Fichiers touchés | 20 |
-| Commandes | 670 |
-| Sous-agents | 33 |
-| Commits | 13 |
+| Commandes | 681 |
+| Sous-agents | 35 |
+| Commits | 14 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*73 appels d'outils.* Actions notables :
+*87 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 55 autres
+- … et 68 autres
 
 **Synthèse produite :**
 
-⏵ J'attends la fin de N1 40k et du commit de vague 1
+⏵ Attente de la fin du commit vague 2 et de la vague 3
 
 ## 3. Travail accompli
 
@@ -215,6 +215,8 @@ Les décisions restantes (run 30B
 - tour 3 — N4.18 variante 1354 paires
 - tour 3 — R31 jeux bornés gist
 - tour 3 — N2 corpus propre large
+- tour 3 — R31 baseline classique borné
+- tour 3 — R21 table d'entités outil
 
 ### Commandes exécutées (échantillon)
 
@@ -258,7 +260,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 630 autres
+- … et 641 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -386,7 +388,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-35 sorties en erreur ou divergentes. Les premières :
+39 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -419,4 +421,5 @@ Les décisions restantes (run 30B
 - Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165
 - Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON" | 
+- Nuit 18/12 vague 2 — N4.18 variante 1354 négative (72/80), R31 bornés (≤877 jetons, −87,4 %) ; 1 170 fiches / 1 648 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 

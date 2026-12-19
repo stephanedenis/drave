@@ -1,0 +1,382 @@
+{
+  "schema": "drave.r31-jeux-bornes",
+  "version": 1,
+  "date": "2026-12-18",
+  "meta": {
+    "corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_litterature.txt",
+    "hash_corpus": "392f6c6274daaedfcb2957aa92b489cd28de6fcd7e92c7ae9eb4d8f14e9ed2df",
+    "documents_demandes": 36,
+    "val": 6,
+    "test": 6,
+    "sections_min": 8,
+    "sections_max": 12,
+    "paragraphes_par_section": 3,
+    "graine": 20261218,
+    "source_outil": "tools/r31_jeux.py",
+    "variante": "bornee",
+    "budget_jetons_max": 900,
+    "estimateur_jetons": "proxy déterministe sans dépendance : mots et ponctuation (regex \\w+|[^\\w\\s]), mot alphanumérique découpé en blocs de 4 caractères ; le document entier R31 donne ~4 534 jetons estimés (l'ordre de grandeur Qwen de R31, ~5 500, est ~1,2x ce proxy)",
+    "criteres_pre_enregistres_sha256": "0b1a00472dadddc495915874ac0edccb55170d590cecbea99f7cce0d1eecc43b"
+  },
+  "stats": {
+    "documents": {
+      "total": 36,
+      "par_split": {
+        "train": 24,
+        "val": 6,
+        "test": 6
+      },
+      "doc_ids_par_split": {
+        "train": [
+          "doc003",
+          "doc005",
+          "doc006",
+          "doc010",
+          "doc011",
+          "doc012",
+          "doc013",
+          "doc014",
+          "doc015",
+          "doc016",
+          "doc017",
+          "doc019",
+          "doc020",
+          "doc021",
+          "doc022",
+          "doc023",
+          "doc024",
+          "doc026",
+          "doc027",
+          "doc028",
+          "doc029",
+          "doc031",
+          "doc032",
+          "doc033"
+        ],
+        "val": [
+          "doc004",
+          "doc007",
+          "doc008",
+          "doc018",
+          "doc025",
+          "doc030"
+        ],
+        "test": [
+          "doc000",
+          "doc001",
+          "doc002",
+          "doc009",
+          "doc034",
+          "doc035"
+        ]
+      }
+    },
+    "exemples": {
+      "total": 144,
+      "par_split": {
+        "train": 96,
+        "val": 24,
+        "test": 24
+      },
+      "par_tache": {
+        "repondre": 36,
+        "resumer": 36,
+        "extraire": 36,
+        "refuser": 36
+      },
+      "par_split_tache": {
+        "train": {
+          "repondre": 24,
+          "resumer": 24,
+          "extraire": 24,
+          "refuser": 24
+        },
+        "val": {
+          "repondre": 6,
+          "resumer": 6,
+          "extraire": 6,
+          "refuser": 6
+        },
+        "test": {
+          "repondre": 6,
+          "resumer": 6,
+          "extraire": 6,
+          "refuser": 6
+        }
+      }
+    },
+    "doublons": {
+      "lignes_identiques": 0,
+      "couples_doc_tache": 0,
+      "codes_fait": 0
+    },
+    "fuite": {
+      "documents_partages": 0,
+      "source_hash_partages": 0,
+      "paragraphes_sources_partages": 0,
+      "gists_partages": 0,
+      "codes_test_dans_train": 0,
+      "codes_val_dans_train": 0,
+      "codes_test_dans_val": 0,
+      "codes_fait_test_dans_train": 0,
+      "codes_fait_test_dans_train_fichier": 0
+    },
+    "controle_negatif": {
+      "closed_book": {
+        "n": 36,
+        "par_split": {
+          "train": 24,
+          "val": 6,
+          "test": 6
+        },
+        "sortie_inconnu": 36,
+        "code_cible_dans_entree": 0,
+        "codes_entree": 0
+      },
+      "wrong_gist": {
+        "n": 36,
+        "par_split": {
+          "train": 24,
+          "val": 6,
+          "test": 6
+        },
+        "sortie_inconnu": 36,
+        "code_cible_dans_entree": 0,
+        "codes_entree": 51,
+        "entree_contient_un_autre_code": 36
+      }
+    },
+    "refuser": {
+      "n": 36,
+      "sortie_inconnu": 36,
+      "citation_aucune": 36,
+      "nom_absent_dans_document": 0
+    },
+    "cles": {
+      "attendues": [
+        "id",
+        "tache",
+        "instruction",
+        "entree",
+        "sortie",
+        "citation",
+        "source_hash",
+        "split",
+        "doc_id",
+        "question",
+        "gist",
+        "section_fait",
+        "code_attendu",
+        "controle_negatif"
+      ],
+      "observees": [
+        "citation",
+        "code_attendu",
+        "controle_negatif",
+        "doc_id",
+        "entree",
+        "gist",
+        "id",
+        "instruction",
+        "question",
+        "section_fait",
+        "sortie",
+        "source_hash",
+        "split",
+        "tache"
+      ],
+      "conformes": true
+    },
+    "controles_ok": {
+      "partage_par_document": true,
+      "zero_code_test_dans_train": true,
+      "zero_doublon": true,
+      "negatifs_marques_et_impossibles": true,
+      "refus_explicite": true,
+      "cles_conformes": true
+    },
+    "bornes": {
+      "estimateur_jetons": "proxy déterministe sans dépendance : mots et ponctuation (regex \\w+|[^\\w\\s]), mot alphanumérique découpé en blocs de 4 caractères ; le document entier R31 donne ~4 534 jetons estimés (l'ordre de grandeur Qwen de R31, ~5 500, est ~1,2x ce proxy)",
+      "budget_jetons_max": 900,
+      "jetons": {
+        "exemples": {
+          "n": 144,
+          "min": 332,
+          "max": 877,
+          "moyen": 569.2,
+          "median": 535.0,
+          "par_cle": {
+            "split:test": {
+              "n": 24,
+              "min": 414,
+              "max": 789,
+              "moyen": 612.7
+            },
+            "split:train": {
+              "n": 96,
+              "min": 332,
+              "max": 861,
+              "moyen": 549.6
+            },
+            "split:val": {
+              "n": 24,
+              "min": 359,
+              "max": 877,
+              "moyen": 604.3
+            },
+            "tache:extraire": {
+              "n": 36,
+              "min": 342,
+              "max": 875,
+              "moyen": 573.8
+            },
+            "tache:refuser": {
+              "n": 36,
+              "min": 332,
+              "max": 865,
+              "moyen": 563.8
+            },
+            "tache:repondre": {
+              "n": 36,
+              "min": 332,
+              "max": 865,
+              "moyen": 563.8
+            },
+            "tache:resumer": {
+              "n": 36,
+              "min": 344,
+              "max": 877,
+              "moyen": 575.8
+            }
+          }
+        },
+        "controles_negatifs": {
+          "n": 72,
+          "min": 17,
+          "max": 865,
+          "moyen": 290.4,
+          "median": 174.5,
+          "par_cle": {
+            "closed_book": {
+              "n": 36,
+              "min": 17,
+              "max": 17,
+              "moyen": 17.0
+            },
+            "wrong_gist": {
+              "n": 36,
+              "min": 332,
+              "max": 865,
+              "moyen": 563.8
+            }
+          }
+        },
+        "document_entier_r31": {
+          "n": 144,
+          "min": 2709,
+          "max": 7390,
+          "moyen": 4533.8,
+          "median": 4524.5
+        },
+        "reduction_moyenne_vs_document": 0.8744
+      },
+      "partage_entrees_bornes": 0,
+      "codes_test_dans_train_entrees": 0,
+      "gist_present": 144,
+      "phrase_fait_presente": 144,
+      "citation_presente": 144,
+      "citation_coherente_section_fait": 108,
+      "refuser_nom_absent_dans_entree": 0,
+      "entree_plus_courte_que_document": 144,
+      "memes_documents_et_splits_que_r31": true,
+      "memes_champs_hors_entree": 144,
+      "instructions_identiques": 144,
+      "sorties_identiques": 144,
+      "controles_negatifs_jetons_max": 865
+    },
+    "criteres": {
+      "pre_enregistres": {
+        "version": 1,
+        "definis_avant_execution": true,
+        "budget_jetons_max": 900,
+        "moyenne_jetons_exemples_max": 650,
+        "reduction_moyenne_vs_document_min": 0.8,
+        "documents": 36,
+        "val": 6,
+        "test": 6,
+        "exemples_total": 144,
+        "exemples_par_tache": 36,
+        "controles_negatifs": {
+          "closed_book": 36,
+          "wrong_gist": 36
+        },
+        "refuser": {
+          "n": 36,
+          "sortie_inconnu": 36,
+          "nom_absent_dans_entree": 0
+        },
+        "citation": {
+          "presente_pour_tous": 144,
+          "coherente_section_fait": 108
+        },
+        "gist_dans_entree": {
+          "exemples": 144
+        },
+        "entree_plus_courte_que_document": 144,
+        "memes_documents_et_splits_que_r31": true,
+        "memes_champs_hors_entree_que_r31": 144,
+        "instructions_identiques_a_r31": 144
+      },
+      "sha256": "0b1a00472dadddc495915874ac0edccb55170d590cecbea99f7cce0d1eecc43b",
+      "pre_enregistres_utilises": true,
+      "ok": {
+        "documents_total": true,
+        "splits_val_test": true,
+        "exemples_total": true,
+        "exemples_par_tache": true,
+        "budget_jetons_max": true,
+        "moyenne_jetons_exemples_max": true,
+        "reduction_moyenne_vs_document_min": true,
+        "partage_documents_nul": true,
+        "partage_source_hash_nul": true,
+        "partage_paragraphes_nul": true,
+        "partage_gists_nul": true,
+        "partage_entrees_bornes_nul": true,
+        "fuite_codes_test_train_nulle": true,
+        "doublons_nuls": true,
+        "closed_book": true,
+        "wrong_gist": true,
+        "refuser": true,
+        "citation": true,
+        "gist_dans_entree": true,
+        "entree_plus_courte_que_document": true,
+        "memes_documents_et_splits_que_r31": true,
+        "memes_champs_hors_entree_que_r31": true,
+        "instructions_identiques_a_r31": true,
+        "cles_et_controles_r31_conformes": true
+      },
+      "nb_ok": 24,
+      "nb_criteres": 24,
+      "tous_ok": true
+    }
+  },
+  "fichiers": {
+    "train.jsonl": {
+      "lignes": 96,
+      "sha256": "5dd825ef79f461b44552ece131c83e6618acd226b9f97aed254cbd9827215060"
+    },
+    "val.jsonl": {
+      "lignes": 24,
+      "sha256": "174e8d846fc32e3bc436852f48d7987dc28abf279050105387cf0036967e160d"
+    },
+    "test.jsonl": {
+      "lignes": 24,
+      "sha256": "6f682cd772a7f672b6322ac63ecdd92f037c66758b67701975e28ab41951e3cb"
+    },
+    "controles_negatifs.jsonl": {
+      "lignes": 72,
+      "sha256": "304b58c80f0256de2145e4bb31e7cc34f2133c36bc167184ebd401b46c172967"
+    }
+  },
+  "sortie": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux-bornes"
+}

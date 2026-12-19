@@ -18192,3 +18192,252 @@ started subagent ede36cb6-e63b-47a4-beb0-aca22731e915
 ⏵ Je committe la vague 1 et je surveille la fin de N1 40k
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text().replace('(36 docs, 144 ex., 0 fuite)','(36 docs/144 ex.)'); p.write_text(t)\nPY\nwc -w reports/README.md; date; tail -2 work/nuit-1218/n1/sft_40000.log; tail -4 work/nuit-1218/n1/status.log; test -f w … [1119 caractères tronqués]`
+
+  ```
+2798 reports/README.md
+ven 18 déc 2026 19:19:13 EST
+pas 6500 · perte 0.0538 · 1378s
+pas 6600 · perte 0.0601 · 1394s
+[2026-12-18 18:55:44] N1 40k : début
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3498]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de N1 40k et du commit de vague 1
+
+- **bash** `{"command": "sleep 240; date; tail -3 work/nuit-1218/n1/status.log; tail -2 work/nuit-1218/n1/sft_40000.log; ls -l work/nuit-1218/n1/*.json 2>/dev/null | tail -8; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed2.log", "description": "Wait and check N1 40k completion/eval start", "timeoutMs": 2600 … [65 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:24:34 EST
+[2026-12-18 18:55:44] N1 40k : début
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+pas 8000 · perte 0.0523 · 1606s
+{"sortie": "work/nuit-1218/n1/q28_nat10_continue_mix_40000.pt", "pas": 8000, "lr": 1e-05, "duree_s": 1606.7}
+-rw-r--r--. 1 stephane stephane 4093 18 déc 19:24 work/nuit-1218/n1/q28_nat10_40k_reel64.json
+-rw-r--r--. 1 stephane stephane 5035 18 déc 19:22 work/nuit-1218/n1/q28_nat10_continue_mix_40000.pt.json
+--- N2
+pas   2550 · perte 1.1743 · PPL val 3.293 · 1715 s
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3498 (bash: python3 - <<'PY'
+import pathlib
+p=pathlib.Path('reports/README.md'); t=p.read_text().replace('(36 docs, 144 ex., 0 fuite)','(36 docs/144 ex.)'); p.write_text(t)
+PY
+wc -w reports/README.md; date; tail -2 work/nuit-1218/n1/sft_40000.log; tail -4 work/nuit-1218/n1/status.log; test -f work/nuit-1218/n1/.done && echo N1_DONE || true
+git add docs/pilotage/backlog/A6.2-moe-local.md docs/pilotage/backlog/N4-usage-sft.md docs/pilotage/backlog/R31-restitution-sft.md docs/pilotage/backlog/index.md docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap-a-moteur.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap.md reports/INDEX.md reports/README.md reports/rapport-a6.2-latence.md reports/a62-latence.json reports/rapport-n4-17-multiseed.md reports/resultats-n4-17-multiseed.json reports/rapport-r31-jeux.md reports/r31-jeux.json tools/a62_latence.py tools/tests/test_a62_latence.py tools/n4_16_multiseed.py tools/tests/test_n4_16_multiseed.py tools/r31_jeux.py tools/tests/test_r31_jeux.py
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Je vérifie le résultat N1 40k, le commit vague 1 et la mémoire GPU1 pour R21
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_reel64.json')\nif p.exists():\n d=json.loads(p.read_text()); print('N1 40k reel64', {k:d.get(k) for k in ('n','exact','exact_taux','parse','f1_faits')})\nPY\ngit log --oneline -2; echo '--- N1 status' … [364 caractères tronqués]`
+
+  ```
+N1 40k reel64 {'n': 61, 'exact': 14, 'exact_taux': 0.2295, 'parse': 61, 'f1_faits': 0.4909}
+37e2bb853 Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON
+d9cf573f8 Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés
+--- N1 status
+[2026-12-18 18:55:44] N1 40k : début
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+--- gpu
+0, 7775 MiB, 100 %
+1, 13135 MiB, 100 %
+2723429       00:34  112 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin des évaluations N1 40k et du démarrage N1 48k
+
+- **bash** `{"command": "sleep 180; date; tail -8 work/nuit-1218/n1/status.log; echo '--- N1 48k train'; tail -2 work/nuit-1218/n1/sft_48000.log 2>/dev/null; echo '--- gpu'; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -2; echo '--- wave2 files'; ls -l tools/n4_diacritiq … [361 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:28:05 EST
+[2026-12-18 18:55:44] N1 40k : début
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+--- N1 48k train
+--- gpu
+0, 7776 MiB, 100 %
+1, 3401 MiB, 99 %
+--- wave2 files
+-rw-r--r--. 1 stephane stephane 29882 18 déc 19:22 tools/n4_diacritiques3.py
+-rw-------. 1 stephane stephane 22717 18 déc 19:25 tools/r31_jeux_bornes.py
+-rw-r--r--. 1 stephane stephane 7148 18 déc 19:27 reports/rapport-n4-18-variante-1354.md
+-rw-------. 1 stephane stephane 6627 18 déc 19:27 reports/rapport-r31-jeux-bornes.md
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+Agent c51131e3-6562-4279-8e48-21c2705d2d55 sent a message: 
+N4.18 terminé — variante 1354 paires exécutée. Résultat E80 = 72/80 exact/préfixe (90,00 %), E160 = 152/160 (95,00 %) ; verdict pré-enregistré NEGATIF_N4_18_BAISSE (−4 vs N4.16 76/80, −6 vs N4.13 78/80). Contrôles : base q28 0/80, fuite 0 (tenus train/base/E80/E160 et mots sélectionnés base/E80/E160), corpus 1354 = 784 + 480 + 90 paires (+3 par mot : forme capitalisée `Mot` sous repete/maj/min, définition gelée avant run), sha256 corpus a3c0cb44… ; pré-enregistrement work/n4-diacritiques3/preregistrement.md sha256 66e8e7d5… vérifié avant train ; entraînement GPU1 00:22:40→00:24:26 UTC, 800 pas, lot 4, lr 1e-4, terminateur, seed torch1/random0. Échecs E80 (8) : île sort souvent `Île`/`ÊLE` en maj/min/deux/parentheses/guillemets/crochets/trois_fois + `tour tour` en trois_fois. JSON strict généré (allow_nan=False), 5 tests pytest verts (test_n4_diacritiques3.py). Fichiers créés uniquement : tools/n4_diacritiques3.py, tools/tests/test_n4_diacritiques3.py, reports/rapport-n4-18-variante-1354.md (10 premières lignes = fiche verdict), reports/resultats-n4-18-variante-1354.json, work/n4-diacritiques3/ ; aucun fichier existant modifié, aucun commit. Limites : un seul seed/run, 72/80 dans la variance N4.17 (60–77/80, moyenne 72,20), définition des « 3 formes » gelée par interprétation explicite (une seule forme capitalisée sous 3 règles). Prochaine action : ne pas requalifier ; si test, multi-seed sur même corpus ou pré-enregistrer une définition alternative des 3 formes.
+
+### 👤 Utilisateur
+
+Background subagent c51131e3-6562-4279-8e48-21c2705d2d55 finished and will do no further work unless you send it more.
+Its closing message:
+1. fait — N4.18 variante 1354 paires exécutée : 72/80 exact/préfixe E80 (90,00 %), 152/160 E160 (95,00 %), verdict NEGATIF_N4_18_BAISSE (−4 vs N4.16 76/80, −6 vs N4.13 78/80).
+2. fichiers — tools/n4_diacritiques3.py ; tools/tests/test_n4_diacritiques3.py ; reports/rapport-n4-18-variante-1354.md ; reports/resultats-n4-18-variante-1354.json ; work/n4-diacritiques3/ (prereg sha256 66e8e7d5…, corpus sha256 a3c0cb44…).
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-diacritiques3/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-diacritiques3/q28-diacritiques-1354.pt` puis `eval_split.py` E80/E160 → 72/80 et 152/160 ; 5 tests pytest verts ; JSON strict validé.
+4. contrôle négatif — base q28 non entraînée 0/80 exact (0/80 préfixe) ; fuite 0 (tenus train/base = 0 ; mots sélectionnés base/E80/E160 = 0/0/0) ; 1354 = 784 + 480 + 90 (+3 par mot gelés : `Mot` sous repète/maj/min) ; échecs E80 (8) sur `île` (`Île`, `ÊLE`) et `tour tour`.
+5. ce qui pourrait le rendre faux — un seul seed/run, E80 = 80 paires (±1,25 pt), interprétation gelée unique des « 3 formes », 72/80 dans la variance N4.17 (60–77/80, moyenne 72,20), volume +90 non isolé de l'effet casse.
+6. limites — non testé : autres seeds, autres définitions de « 3 formes », autres hyperparamètres/corpus, généralisation zéro-shot ; E160 indicatif.
+7. prochaine action — ne pas requalifier ; si poursuite, multi-seed même corpus ou pré-enregistrer une définition alternative des 3 formes.
+8. diff d'état — N4.18 variante 1354 exécutée : 72/80 E80, 152/160 E160, NEGATIF_N4_18_BAISSE (−4 vs N4.16, −6 vs N4.13) ; base 0/80, fuite 0 ; fiche reports/rapport-n4-18-variante-1354.md ; prochaine action : multi-seed même corpus ou autre définition gelée.
+9. commit — aucun (aucun git add, aucun fichier existant modifié).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état exact de la chaîne N1 et je prépare le lancement de R21
+
+- **bash** `{"command": "date; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_neural_rsn|n4_diacritiques3|r21_gist' | grep -v grep | cut -c1-140; echo '--- N1 files'; ls -l --time-style=long-iso work/nuit-1218/n1/*.json work/nuit-1218/n1/*.log 2>/dev/null | tail -12; echo '--- status'; cat work/nuit-1218/n1/status.log … [196 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:28:13 EST
+2723429       03:53  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_continue_mix_400
+--- N1 files
+-rw-r--r--. 1 stephane stephane    0 2026-12-18 19:24 work/nuit-1218/n1/q28_nat10_40k_naturel.log
+-rw-r--r--. 1 stephane stephane 4093 2026-12-18 19:24 work/nuit-1218/n1/q28_nat10_40k_reel64.json
+-rw-r--r--. 1 stephane stephane  215 2026-12-18 19:24 work/nuit-1218/n1/q28_nat10_40k_reel64.log
+-rw-r--r--. 1 stephane stephane 5035 2026-12-18 19:22 work/nuit-1218/n1/q28_nat10_continue_mix_40000.pt.json
+-rw-r--r--. 1 stephane stephane 3145 2026-12-18 19:22 work/nuit-1218/n1/sft_40000.log
+-rw-r--r--. 1 stephane stephane  128 2026-12-18 19:24 work/nuit-1218/n1/status.log
+--- status
+[2026-12-18 18:55:44] N1 40k : début
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+--- 48k log
+[exit code: 1]
+  ```
+
+### 👤 Utilisateur
+
+Agent 1f489064-e132-49fb-ac9d-c473c963974b sent a message: 
+R31 étape 1b (variante bornée) terminée. Fichiers créés uniquement : tools/r31_jeux_bornes.py, tools/tests/test_r31_jeux_bornes.py, reports/rapport-r31-jeux-bornes.md, reports/r31-jeux-bornes.json, work/r31-jeux-bornes/{train,val,test,controles_negatifs}.jsonl. Réutilisation par import de tools/r31_jeux.py sans modification ; aucun git add/commit ; en-cours/roadmap/AGENTS/journal non touchés.
+
+Chiffre : 36 documents (24/6/6) et splits identiques à R31 (régénérés graine 20261218, doc_id/source_hash/split vérifiés égaux à work/r31-jeux/), 144 exemples bornés (4 tâches × 36), 72 contrôles négatifs (36 closed-book + 36 wrong-gist), 0 fuite, 0 partage, 0 doublon. Entrée = gist extractif section du fait ±1 phrase + région compagnonne (dernière section, ou section 1 si fait dans la dernière) tronquée à frontière de phrase pour ≤900 jetons estimés (proxy déterministe mots/ponctuation blocs de 4 car.), question d'origine, citation conservée. Jetons estimés exemples : max 877, moyenne 569,2, médiane 535, min 332 (par tâche max : repondre 865, resumer 877, extraire 875, refuser 865) contre document entier R31 moyenne 4 533,8 / max 7 390 → réduction moyenne 87,44 % (×7,97). Négatifs : closed-book 17 jetons max ; wrong-gist max 865, moyenne 563,8. Champs hors entree, instructions et sorties identiques à R31 144/144 ; citation présente 144, cohérente 108/108 ; gist et phrase du fait présents 144/144.
+
+Critères pré-enregistrés dans CRITERES_PRE_ENREGISTRES (seuils gelés avant exécution, SHA-256 0b1a00472dadddc495915874ac0edccb55170d590cecbea99f7cce0d1eecc43b) : 24/24 OK. Contrôles négatifs : closed-book 36/36 « inconnu », code cible et tout code absents de l'entrée ; wrong-gist 36/36 « inconnu », code cible absent 36/36, un autre code présent 36/36 ; refuser 36/36 « inconnu », nom absent du contexte 0/36 ; codes de test dans entrées train 0.
+
+Mesures : `python3 tools/r31_jeux_bornes.py --documents 36 --val 6 --test 6 --date 2026-12-18` → exit 0, 24/24, JSON strict relu ; `python3 -m unittest tools.tests.test_r31_jeux_bornes -v` → 6/6 OK (1,215 s) ; `python3 -m unittest tools.tests.test_r31_jeux -v` → 5/5 OK (0,113 s, non-régression). Note d'honnêteté (dans la fiche) : un premier lancement outil a échoué 21/24 sur deux bugs d'implémentation (question dupliquée, comptage citation/refus), corrigés sans changer aucun seuil ; le critère « nom absent » du refus porte sur le contexte hors question (la question nomme l'absente par construction). Limite : jetons = proxy déterministe (pas de transformers/tiktoken disponibles), calibré ~1,2× sous le tokenizer Qwen de R21 (~5 500 vs 4 534), donc les entrées max 877 estimées pourraient dépasser 900 réels ; pas d'entraînement ni évaluation modèle, pas de format chat, pas de GPU. Blocage : aucun.
+
+### 🤖 Assistant
+
+⏵ Je vérifie le démarrage de N1 48k puis je lance R21 32 sections sur GPU1
+
+- **bash** `{"command": "date; tail -3 work/nuit-1218/n1/status.log; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_neural_rsn' | grep -v grep | cut -c1-120; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -2; tail -2 work/nuit-1218/n1/sft_48000.log 2>/dev/null", "description": "C … [97 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:28:38 EST
+[2026-12-18 18:55:44] N1 40k : début
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+2723429       04:19  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_na
+0, 7776 MiB, 100 %
+1, 5261 MiB, 99 %
+[exit code: 1]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 1f489064-e132-49fb-ac9d-c473c963974b finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — 36 docs (24/6/6), 144 exemples bornés, 72 négatifs, 0 fuite/partage/doublon ; entrées max 877 jetons estimés (moy. 569,2 ; méd. 535) vs document entier moy. 4 533,8 → −87,44 % (×7,97) ; critères pré-enregistrés 24/24.
+2. fichiers — tools/r31_jeux_bornes.py ; tools/tests/test_r31_jeux_bornes.py ; reports/rapport-r31-jeux-bornes.md ; reports/r31-jeux-bornes.json ; work/r31-jeux-bornes/{train,val,test,controles_negatifs}.jsonl.
+3. mesure — `python3 tools/r31_jeux_bornes.py --documents 36 --val 6 --test 6 --date 2026-12-18` → exit 0, 24/24, JSON strict ; `python3 -m unittest tools.tests.test_r31_jeux_bornes -v` → 6/6 OK (1,215 s) ; test R31 existant 5/5 OK.
+4. contrôle négatif — closed-book 36/36 « inconnu », 0 code/cible dans l'entrée (17 jetons) ; wrong-gist 36/36 « inconnu », cible absente 36/36, autre code présent 36/36 (max 865) ; refuser 36/36 « inconnu », nom absent du contexte.
+5. ce qui pourrait le rendre faux — jetons comptés par proxy déterministe (~1,2× sous le tokenizer Qwen de R21 : 877 estimés pourraient dépasser 900 réels) ; docs synthétiques, gist/région par positions connues, appariement de surface, n=6 test.
+6. limites — non testé : entraînement/évaluation modèle, tokenizer réel (transformers/tiktoken absents), format chat, GPU ; 1er lancement outil 21/24 sur bugs corrigés sans changer les seuils.
+7. prochaine action — entraîner le SFT sur work/r31-jeux-bornes/train.jsonl, sélectionner sur val, évaluer test + contrôles, comparer à R31 non borné à budget comparable.
+8. diff d'état — R31 : variante bornée (gist+région ≤900 jetons estimés ; 36 docs, 144 exemples, 72 négatifs, 0 fuite, critères 24/24) prête dans work/r31-jeux-bornes/ et reports/r31-jeux-bornes.json ; prochaine action : SFT puis évaluation.
+9. commit — aucun (pas de git add/commit ; en-cours/roadmap/AGENTS/journal intacts).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Vague 3 : baseline classique sur les jeux R31 bornés (CPU)
+
+- **subagent** `{"description": "R31 baseline classique borné", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **35 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. CPU uniqu … [2008 caractères tronqués]`
+
+  ```
+started subagent 654ac23f-03a9-4f74-b189-87291a43cea2
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie et j'intègre N4.18 et R31 bornés
+
+- **bash** `{"command": "set +e\npython3 -m pytest -q tools/tests/test_n4_diacritiques3.py 2>&1 | tail -3; echo \"n418:${PIPESTATUS[0]}\"\npython3 -m unittest tools.tests.test_r31_jeux_bornes 2>&1 | tail -3; echo \"r31b:${PIPESTATUS[0]}\"\necho '--- N4.18'; sed -n '1,12p' reports/rapport-n4-18-variante-1354.md\ … [200 caractères tronqués]`
+
+  ```
+.....                                                                    [100%]
+5 passed in 4.52s
+n418:0
+Ran 6 tests in 1.199s
+
+OK
+r31b:0
+--- N4.18
+# N4.18 — Variante 1354 paires (+3 formes par mot) : 72/80 exact E80, négatif nommé
+> **Chiffre** : 72/80 exact (90,00 %) et préfixe 72/80 sur E80 ; E160 152/160 exact (95,00 %) préfixe 152/160 ; **−4 items vs N4.16 (76/80)** et **−6 items vs N4.13 (78/80)** ; E160 −2 vs N4.16 (154/160), −1 vs N4.13 (153/160).
+> **Mesure** : `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-diacritiques3/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-diacritiques3/q28-diacritiques-1354.pt` puis `work/n4-sft-142m/eval_split.py --device cuda` (greedy 32 octets, arrêt sur `\n`) sur E80 et E160.
+> **Dispositif** : mêmes 30 mots accentués N4.16 (dont 3 avec `î`), mêmes exclusions/fuite 0 ; base N4.11 784 paires + 8 règles × 30 × 2 casses = 480 paires + **90 paires +3 formes par mot** (forme capitalisée `Mot` sous `Répète`, `Mets en majuscules`, `Mets en minuscules`, définition gelée avant run) = **1354 paires** (sha256 `a3c0cb44…`), mélange `rando
+… [4805 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de N4.18 et R31 bornés dans l'état et les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n# en-cours\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text() … [6704 caractères tronqués]`
+
+  ```
+1167 fiches → reports/INDEX.md
+  revue de documentation · 1170 fiche(s) · 1648 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1747 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2800 reports/README.md
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'avancement N1 et de la vague 2/3
+
+- **bash** `{"command": "date; cat work/nuit-1218/n1/status.log; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_neural_rsn' | grep -v grep | cut -c1-140; echo '--- N1 json'; ls -l --time-style=long-iso work/nuit-1218/n1/*.json | tail -8; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed2.log; echo '--- subagents'; ls … [258 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:30:23 EST
+[2026-12-18 18:55:44] N1 40k : début
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+2723429       06:03  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_continue_mix_400
+--- N1 json
+-rw-r--r--. 1 stephane stephane 4093 2026-12-18 19:24 work/nuit-1218/n1/q28_nat10_40k_reel64.json
+-rw-r--r--. 1 stephane stephane 5035 2026-12-18 19:22 work/nuit-1218/n1/q28_nat10_continue_mix_40000.pt.json
+--- N2
+pas   3050 · perte 1.0728 · PPL val 3.293 · 2052 s
+--- subagents
+-rw-------. 1 stephane stephane 18543 18 déc 19:29 tools/corpus_propre_large.py
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe les résultats de la vague 2 déjà rendus (N4.18, R31 bornés)
+
+- **bash** `{"command": "python3 /tmp/refresh_hb_40e0ebff.py; git add docs/pilotage/en-cours.md docs/pilotage/backlog/N4-usage-sft.md docs/pilotage/backlog/R31-restitution-sft.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap.md reports/INDEX.md reports/README.md reports/rapport … [593 caractères tronqués]`

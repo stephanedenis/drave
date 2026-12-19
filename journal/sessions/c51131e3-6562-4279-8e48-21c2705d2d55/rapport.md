@@ -7,12 +7,12 @@
 | Identifiant | `c51131e3-6562-4279-8e48-21c2705d2d55` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 19:17 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 22 |
-| Appels d'outils | 30 |
+| Messages | 37 |
+| Appels d'outils | 46 |
 | Fichiers touchés | 0 |
-| Commandes | 25 |
+| Commandes | 38 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80  … [2656 caractères tronqués]
 
-*30 appels d'outils.* Actions notables :
+*46 appels d'outils.* Actions notables :
 
 - bash — List N4 diacritics files and inspect script structure
 - bash — Check working dirs, file sizes, base checkpoint
@@ -41,11 +41,20 @@
 - bash — Inspect JSON variant field and existing test file
 - bash — Read variant prose in N4.16 JSON
 - bash — Read report generation and main CLI of N4.16
-- … et 12 autres
+- … et 27 autres
 
 **Synthèse produite :**
 
-⏵ Création du script variante 1354 paires (pré-enregistrement gelé)
+1. fait — N4.18 variante 1354 paires exécutée : 72/80 exact/préfixe E80 (90,00 %), 152/160 E160 (95,00 %), verdict NEGATIF_N4_18_BAISSE (−4 vs N4.16 76/80, −6 vs N4.13 78/80).
+2. fichiers — tools/n4_diacritiques3.py ; tools/tests/test_n4_diacritiques3.py ; reports/rapport-n4-18-variante-1354.md ; reports/resultats-n4-18-variante-1354.json ; work/n4-diacritiques3/ (prereg sha256 66e8e7d5…, corpus sha256 a3c0cb44…).
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-diacritiques3/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-diacritiques3/q28-diacritiques-1354.pt` puis `eval_split.py` E80/E160 → 72/80 et 152/160 ; 5 tests pytest verts ; JSON strict validé.
+4. contrôle négatif — base q28 non entraînée 0/80 exact (0/80 préfixe) ; fuite 0 (tenus train/base = 0 ; mots sélectionnés base/E80/E160 = 0/0/0) ; 1354 = 784 + 480 + 90 (+3 par mot gelés : `Mot` sous repète/maj/min) ; échecs E80 (8) sur `île` (`Île`, `ÊLE`) et `tour tour`.
+5. ce qui pourrait le rendre faux — un seul seed/run, E80 = 80 paires (±1,25 pt), interprétation gelée unique des « 3 formes », 72/80 dans la variance N4.17 (60–77/80, moyenne 72,20), volume +90 non isolé de l'effet casse.
+6. limites — non testé : autres seeds, autres définitions de « 3 formes », autres hyperparamètres/corpus, généralisation zéro-shot ; E160 indicatif.
+7. prochaine action — ne pas requalifier ; si poursuite, multi-seed même corpus ou pré-enregistrer une définition alternative des 3 formes.
+8. diff d'état — N4.18 variante 1354 exécutée : 72/80 E80, 152/160 E160, NEGATIF_N4_18_BAISSE (−4 vs N4.16, −6 vs N4.13) ; base 0/80, fuite 0 ; fiche reports/rapport-n4-18-variante-1354.md ; prochaine action : multi-seed même corpus ou autre définition gelée.
+9. commit — aucun (aucun git add, aucun fichier existant modifié).
+10. blocage — aucun.
 
 ## 3. Travail accompli
 
@@ -81,6 +90,19 @@
 - **T1** Append preparer stage
 - **T1** Append training and eval launcher
 - **T1** Append verdict and evaluation stage
+- **T1** Append strict JSON report generator
+- **T1** Finish script and run pre-registration prep
+- **T1** Verify prereg hash and train variant on GPU1
+- **T1** Inspect frozen preregistration
+- **T1** Write first half of tests
+- **T1** Append verdict/report tests and run pytest
+- **T1** Locate failing assertion in corpus test
+- **T1** Fix per-rule counts in test and rerun
+- **T1** Evaluate base and trained model on E80 and E160
+- **T1** Extract results, failures, controls from synthesis
+- **T1** Generate strict JSON report and rerun tests
+- **T1** Collect hashes and timings for the fiche
+- **T1** Write verdict fiche and final test check
 
 ## 4. Mesures et résultats marquants
 
@@ -119,4 +141,11 @@
 - **T1** `SEUIL_EXACT_N = 64  # porte N4 existante (>= 64/80, 80 %), pas un nouveau seuil`
 - **T1** `0, 7774 MiB, 16384 MiB, 100 %`
 - **T1** `1, 4309 MiB, 16384 MiB, 99 %`
+- **T1** `La variante 1354 paires de N4.16 (mêmes 30 mots accentués dont `î`, mêmes 8 règles × 30 × 2 casses = 480 paires, plus 3 paires supplémentaires par mot = 90 paires) atteint-elle exact(E80) >= 78/80 (>=`
+- **T1** `- Les 480 paires des 8 règles × 30 mots × 2 casses (minuscule, MAJUSCULE) sont inchangées ; l'ensemble 480 + 90 = 570 paires est mélangé avec `random.Random(0)` puis concaténé à la base N4.11 (784 pai`
+- **T1** `- Ajout : 570 paires  (480 paires 8 règles × 30 × 2 casses + 90 paires +3 formes par mot), mélangées avec `random.Random(0)`, puis concaténées à la base.`
+- **T1** `- **Positif** `POSITIF_N4_18` si et seulement si `exact(E80) >= 78/80` (>= N4.13 78/80, donc porte >= 80 % atteinte) et contrôles valides.`
+- **T1** `.....                                                                    [100%]`
+- **T1** `{"e80_exact": "72/80", "e160_exact": "152/160", "verdict": "NEGATIF_N4_18_BAISSE : exact(E80) = 72/80 (90.00 %) < N4.13 78/80 (N4.16 76/80)"}`
+- **T1** `{"rapport": "reports/resultats-n4-18-variante-1354.json", "verdict": "NEGATIF_N4_18_BAISSE : exact(E80) = 72/80 (90.00 %) < N4.13 78/80 (N4.16 76/80)"}`
 

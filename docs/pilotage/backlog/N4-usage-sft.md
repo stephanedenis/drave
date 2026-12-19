@@ -30,7 +30,7 @@ Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/2
 
 ## Prochaine action
 
-Prochaine action : **R31** (restitution) ou autre corpus ; N4.11–15 ont mesuré la couverture par donnée (**73/80**), la robustesse (34 M 66/80, 1 200 pas 70/80, 5 seeds 75,00 ± 2,55) et les diacritiques (**78/80**, `î` en échec) ; **N4.16** (30 mots accentués incluant `î`) : **76/80** (E160 154/160), **négatif nommé** vs 78/80 (baisse de 2, pré-enregistré) ; **N4.17 multi-seed N4.16** : 5 seeds 76 / 60 / 73 / 75 / 77 → moyenne **72,20/80 ± 6,98** (min 60), **négatif nommé** (seed 2 < 64/80), E160 148,00 ± 11,94, base 0/80, fuite 0 ([fiche](../../../reports/rapport-n4-17-multiseed.md)) ; ne pas lire comme un transfert de règle inédite (zéro-shot 0/98).
+Prochaine action : **R31** (restitution) ou autre corpus ; N4.11–15 ont mesuré la couverture par donnée (**73/80**), la robustesse (34 M 66/80, 1 200 pas 70/80, 5 seeds 75,00 ± 2,55) et les diacritiques (**78/80**, `î` en échec) ; **N4.16** (30 mots accentués incluant `î`) : **76/80** (E160 154/160), **négatif nommé** vs 78/80 (baisse de 2, pré-enregistré) ; **N4.17 multi-seed N4.16** : 5 seeds 76 / 60 / 73 / 75 / 77 → moyenne **72,20/80 ± 6,98** (min 60), **négatif nommé** (seed 2 < 64/80), E160 148,00 ± 11,94, base 0/80, fuite 0 ([fiche](../../../reports/rapport-n4-17-multiseed.md)) ; **N4.18 variante 1354 paires** (+3 formes/mot) : **72/80** E80, 152/160 E160, **négatif nommé** vs N4.16 (76/80) et N4.13 (78/80), base 0/80, fuite 0 ([fiche](../../../reports/rapport-n4-18-variante-1354.md)) ; ne pas lire comme un transfert de règle inédite (zéro-shot 0/98).
 
 ## Voir aussi
 
