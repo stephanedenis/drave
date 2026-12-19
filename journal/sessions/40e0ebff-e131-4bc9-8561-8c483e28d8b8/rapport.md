@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 14.1 h |
+| Durée | 14.4 h |
 | Tours | 3 |
-| Messages | 917 |
-| Appels d'outils | 979 |
-| Fichiers touchés | 40 |
-| Commandes | 798 |
-| Sous-agents | 49 |
-| Commits | 24 |
+| Messages | 932 |
+| Appels d'outils | 997 |
+| Fichiers touchés | 45 |
+| Commandes | 807 |
+| Sous-agents | 53 |
+| Commits | 25 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*243 appels d'outils.* Actions notables :
+*261 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 218 autres
+- … et 236 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin de N2 large et du lancement N2 seed5
+⏵ Attente des outils R21 bruité/R22 et du diagnostic N2 large
 
 ## 3. Travail accompli
 
@@ -199,6 +199,11 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_16sections_apres_gist160.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r31-sft-court.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-48k-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_48k.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_48k_apres_sftcourt.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-filtre-16sections.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_filtre_16sections_apres_gist16.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -251,6 +256,10 @@ Les décisions restantes (run 30B
 - tour 3 — Rapport SFT R31 résultat
 - tour 3 — R31 jeux courts gist seul
 - tour 3 — Rapport N1 40k seed2
+- tour 3 — Rapport N2 corpus large
+- tour 3 — R21 table entités bruitée outil
+- tour 3 — N2 large diagnostic split
+- tour 3 — R22 magasin épisodique outil
 
 ### Commandes exécutées (échantillon)
 
@@ -294,7 +303,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 758 autres
+- … et 767 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -466,4 +475,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 9 — SFT R31 négatif (1/24 vs baseline 6/24, contrôles 5/72 inconnu) ; 1 180 fiches / 1 658 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 10 — N1 40k seed2 réplique (13/61, litt. 44/300, ext. 36/500) ; 1 182 fiches / 1 660 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Nuit 18/12 vague 11 — N2 corpus large négatif (val 3,0255 / test 3,0011 vs 2,6835/2,7368) ; 1 183 fiches / 1 661 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 

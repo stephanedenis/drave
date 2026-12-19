@@ -1,0 +1,135 @@
+{
+  "schema": "n2-large/v1",
+  "ligne_roadmap": "N2",
+  "date_utc": "2026-12-19T04:31:08+00:00",
+  "verdict": "negatif_nomme",
+  "question": "Le levier nomme \"corpus propre plus large\" (29,06 Mo, 8,95x) abaisse-t-il la porte propre N2 a budget de 8 000 pas egal ?",
+  "reponse": "non : val 3,0255 vs reference 2,6835 (+0,3420) ; test 3,0011 vs 2,7368 (+0,2643)",
+  "prereg": "work/nuit-1218/prereg-n2-large.md",
+  "corpus_report": "reports/rapport-corpus-propre-large.md",
+  "dispositif": {
+    "modele": "drave-n0-rope",
+    "parametres": 141935400,
+    "dim": 896,
+    "expert_hidden": 896,
+    "positions": "rope",
+    "window": 512,
+    "seq": 512,
+    "lot": 8,
+    "pas": 8000,
+    "lr": 0.0001,
+    "graine": 1,
+    "init": "work/nuit-26-11/q28.pt",
+    "corpus_train": "data/corpus_propre_large/train.txt",
+    "corpus_train_octets": 29057860,
+    "corpus_train_passages": 297715,
+    "corpus_train_ratio_vs_reference": 8.95,
+    "corpus_canal": "data/corpus_propre_large/train.canal",
+    "contamination_val": "0/2814",
+    "contamination_test": "0/2814",
+    "mélange_domaines": {
+      "depot": 0.112,
+      "litterature": 0.528,
+      "wiki": 0.361
+    },
+    "duree_entrainement_s": 5469.303415775299,
+    "perte_finale": 1.1247968673706055,
+    "ppl_val_sidecar": 2.820850171621987,
+    "jetons_val_sidecar": 32768,
+    "evaluation": "data/corpus_propre/{val,test}.txt inchanges (sha256 conformes), work/n2ac/eval_longueurs.py --rope, 8 lots x 16 fenetres, canal fourni",
+    "commande_mesure": "tools/porte-n2.sh work/nuit-1218/n2-large/142m_large_8k.pt --mode mesure --json work/nuit-1218/n2-large/mesure-large.json"
+  },
+  "checkpoint": {
+    "chemin": "work/nuit-1218/n2-large/142m_large_8k.pt",
+    "octets": 567785311,
+    "sha256": "8267523073212f98af056e85b82e14b5f43cea70f7ec6c6e71333df44df9937a",
+    "reference": false,
+    "sha256_attendu_reference": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f"
+  },
+  "reference_active": {
+    "nom": "active",
+    "pt": "work/n2-clean-nuit/142m_rope_8k.pt",
+    "corpus": "data/corpus_propre/train.txt",
+    "corpus_octets": 3244858,
+    "pas": 8000,
+    "epoques_vues_estimees": 10.1,
+    "val_1024": 2.6835,
+    "test_1024": 2.7368,
+    "seuil_chantier": 2.5
+  },
+  "mesures": {
+    "val_1024": 3.0255,
+    "val_1024_bis": 3.0255,
+    "test_1024": 3.0011,
+    "permutation_1024": 257.6271,
+    "permutation_seuil": 100.0,
+    "courbe": {
+      "L128": 3.3908,
+      "L256": 3.1792,
+      "L512": 3.0976,
+      "L1024": 3.0255
+    }
+  },
+  "ecarts_vs_reference": {
+    "val": 0.342,
+    "test": 0.2643,
+    "val_relatif_pct": 12.75,
+    "test_relatif_pct": 9.66,
+    "epoques_vues_large_estimees": 1.13,
+    "epoques_vues_reference_estimees": 10.1
+  },
+  "controles": {
+    "permutation": {
+      "ppl": 257.6271,
+      "seuil": 100.0,
+      "sensible": true,
+      "graine": 0
+    },
+    "determinisme": {
+      "identique": true,
+      "val": 3.0255,
+      "val_bis": 3.0255
+    },
+    "test_superieur_val": false,
+    "alerte_split": "test (3,0011) <= val (3,0255) : verifier le split",
+    "contamination_zero_val_test": true,
+    "contamination_exacte_seulement": true,
+    "corpus_reference_intact": true,
+    "val_sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+    "test_sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+    "seuils_appliques": false,
+    "anomalies": [],
+    "avertissements": [
+      "test (3,0011) <= val (3,0255) : verifier le split"
+    ]
+  },
+  "ce_qui_pourrait_le_rendre_faux": [
+    "Confusion volume/epoques : la reference voit ~10,1 epoques, le large ~1,13 ; un sous-entrainement du large expliquerait +0,3420 sans condamner le volume.",
+    "Confusion volume/domaines : melange 52,8 % litterature / 36,1 % wiki / 11,2 % depot alors que val/test restent data/corpus_propre.",
+    "Split anormal : test <= val peut signaler un val/test non independants ou un tirage particulier.",
+    "Controle de contamination exact seulement (paraphrases et fragments < 128 o hors ligne >= 64 o non couverts).",
+    "Un seul seed, un seul lr : pas de barre d'erreur."
+  ],
+  "limites": [
+    "Nombre d'epoques non egalise (1,13 vs 10,1) ; pas de preuve isolant volume vs pas.",
+    "Melange de domaines non isole.",
+    "Un seul seed (graine 1), un seul lr (1e-4).",
+    "data/corpus_litt_propre/val.txt non reverifie sur ce point.",
+    "PPL n'est pas lecture (regle du miroir) ; metre CUDA-only.",
+    "Aucune comparaison aux autres probes OOD (anglais, wikitext2)."
+  ],
+  "prochaine_action": "Verifier le split val/test, puis tester le volume a epoques egales ou sur un sous-echantillon apparie du large (mélange controle), evaluer sur data/corpus_litt_propre/val.txt et repliquer avec un 2e seed.",
+  "sources": [
+    "work/nuit-1218/n2-large/mesure-large.json",
+    "work/nuit-1218/n2-large/courbe-large.json",
+    "work/nuit-1218/n2-large/142m_large.log",
+    "work/nuit-1218/n2-large/mesure-large.log",
+    "work/nuit-1218/n2-large/courbe-large.log",
+    "work/nuit-1218/prereg-n2-large.md",
+    "reports/rapport-corpus-propre-large.md"
+  ],
+  "fichiers": [
+    "reports/rapport-n2-large.md",
+    "reports/n2-large.json"
+  ]
+}

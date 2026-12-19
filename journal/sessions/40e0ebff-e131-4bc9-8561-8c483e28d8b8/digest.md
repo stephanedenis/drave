@@ -22151,3 +22151,321 @@ Fichiers créés uniquement : reports/rapport-n1-40k-seed2.md (72 lignes, 10 pre
 ⏵ Je compacte README et committe N1 seed 2
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace(\"(13/61, ext 36/500)\",\"(13/61)\").replace(\"(40k 14/61, lit. 45/300)\",\"(14/61)\")\np.write_text(t)\nPY\nwc -w reports/README.md; python3 tools/verifie_en_cours.py; python3 tools/inde … [681 caractères tronqués]`
+
+  ```
+2798 reports/README.md
+  en-cours · 1811 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1179 fiches → reports/INDEX.md
+  revue de documentation · 1182 fiche(s) · 1660 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-4073]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 4baedfe1-da99-4ced-9b6c-f60b505f580c finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche N1 40k seed 2 livrée — verdict positif
+1. fait — réplication N1 nat10 40k seed 2 : réel 13/61 exact (21,31 %, F1 0,4834), littérature 44/300 (F1 0,4157), externe 36/500 (7,20 %, F1 0,3738, meilleur des trois), gabarits 199/200 et 194/200, parse 61/61 ; verdict pré-enregistré positif.
+2. fichiers — `reports/rapport-n1-40k-seed2.md` (72 lignes) et `reports/n1-40k-seed2.json` ; seuls créés, aucun existant modifié par moi.
+3. mesure — `PYTHONPATH=. python3 tools/n1_neural_rsn.py eval ... --device cpu` sur les 61 réels : identique au JSON seed2 (13/61, F1 0,4834, parse 61/61) ; JSON strict validé sans NaN/Infinity.
+4. contrôle négatif — échoue : gain de F1 réel (0,4834 < 0,5046 du 32k et < 0,4909 de seed 1) et exact réel inférieur d'un item à seed 1 (13 vs 14/61) ; fuite 0/61 phrase entière dans `train_mix10.jsonl`.
+5. ce qui pourrait le rendre faux — effectifs faibles (1/61, 1–4/200–500), deux graines, exact réel à l'égalité du seuil, F1 réel et F1 littérature en recul vs seed 1, externe bas en absolu (7,20 %).
+6. limites — non testé : déterminisme de l'entraînement, autres graines, balayage lr/mélange, gold humain, réévaluation 32k et contrôles négatifs de référence.
+7. prochaine action — reporter la variabilité inter-seed (écarts 1–4 items) et nommer le gain externe de seed 2 (36/500) sans conclure à un gain F1 réel.
+8. diff d'état — `en-cours` : « N1 nat10 40k seed 2 : réplication positive (13/61 exact réel, 44/300 littérature, 36/500 externe ; gabarits 99,5/97,0 %, parse 61/61 ; F1 réel 0,4834 sous 32k et seed 1) ; rapport reports/rapport-n1-40k-seed2.md et JSON strict écrits. »
+9. commit — aucun (pas de git add ; `reports/INDEX.md` déjà modifié hors de mon périmètre, non touché).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Je vérifie la fin de N2 large et le démarrage de N2 seed5
+
+- **bash** `{"command": "date; echo '--- N2 large'; tail -4 work/nuit-1218/n2-large/mesure-large.log 2>/dev/null; tail -4 work/nuit-1218/n2-large/courbe-large.log 2>/dev/null; ls -l work/nuit-1218/n2-large/.done work/nuit-1218/n2-large/mesure-large.json 2>/dev/null; echo '--- N2 seed5'; tail -2 work/nuit-1218/n … [268 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:29:57 EST
+--- N2 large
+--- N2 seed5
+--- N2 seed4
+pas   1650 · perte 1.2972 · PPL val 3.497 · 935 s
+--- git
+ef8236ac3 Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Je regarde l'état exact de N2 large
+
+- **bash** `{"command": "date; tail -4 work/nuit-1218/n2-large/142m_large.log; ps -eo pid,etime,pcpu,cmd | grep -E 'entrainer_rope|porte_n2|eval_longueurs' | grep -v grep | cut -c1-120; ls -l work/nuit-1218/n2-large/ | tail -10", "description": "Check N2 large training/measure status", "workdir": "/home/stephan … [36 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:30:01 EST
+pas   7800 · perte 1.1962 · PPL val 2.931 · 5323 s
+pas   7850 · perte 1.1667 · PPL val 2.902 · 5357 s
+pas   7900 · perte 1.0873 · PPL val 2.923 · 5391 s
+pas   7950 · perte 1.1538 · PPL val 2.895 · 5427 s
+2816467    01:31:10  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large
+2858712       15:49  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre/train
+total 12
+-rw-r--r--. 1 stephane stephane 9032 18 déc 23:29 142m_large.log
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N2 large et du lancement N2 seed5
+
+- **bash** `{"command": "sleep 240; date; echo '--- N2 large'; tail -12 work/nuit-1218/n2-large/mesure-large.log 2>/dev/null; tail -6 work/nuit-1218/n2-large/courbe-large.log 2>/dev/null; ls -l work/nuit-1218/n2-large/.done work/nuit-1218/n2-large/mesure-large.json 2>/dev/null; echo '--- N2 seed5'; tail -2 work … [230 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:34:08 EST
+--- N2 large
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 3,0255   (14.9 s)
+  val   1 024 : 3,0255   (14.2 s, exécution 2)
+  test  1 024 : 3,0011   (14.2 s)
+  perm. 1 024 : 257,6271   (13.9 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test SOUS le val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ⚠️  test (3,0011) ≤ val (3,0255) : vérifier le split
+  ✅ porte-n2 : mesure établie : PPL 3,0255 ; aucun seuil appliqué
+  json         : work/nuit-1218/n2-large/mesure-large.json
+=== mesure large finie code 0 2026-12-18 23:31:08 ===
+  L128 : 3.3908
+  L256 : 3.1792
+  L512 : 3.0976
+  L1024 : 3.0255
+{"fichier": "142m_large_8k.pt", "val": "data/corpus_propre", "positions": "rope", "L128": 3.3908, "L256": 3.1792, "L512": 3.0976, "L1024": 3.0255}
+=== courbe large finie code 0 2026-12-18 23:31:29 ===
+-rw-r--r--. 1 stephane stephane    0 18 déc 23:31 work/nuit-1218/n2-large/.done
+-rw-r--r--. 1 stephane stephane 4238 18 déc 23:31 work/nuit-1218/n2-large/mesure-large
+… [243 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3751 (bash: bash work/nuit-1218/lancer_n2_large_apres_seeds.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+background job bash-4073 (bash: python3 - <<'PY'
+import pathlib
+p=pathlib.Path('reports/README.md'); t=p.read_text()
+t=t.replace("(13/61, ext 36/500)","(13/61)").replace("(40k 14/61, lit. 45/300)","(14/61)")
+p.write_text(t)
+PY
+wc -w reports/README.md; python3 tools/verifie_en_cours.py; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2
+python3 /tmp/refresh_hb_40e0ebff.py
+git add docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md reports/INDEX.md reports/README.md reports/rapport-n1-40k-seed2.md reports/n1-40k-seed2.json
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 10 — N1 40k seed2 réplique (13/61, litt. 44/300, ext. 36/500) ; 1 182 fiches / 1 660 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vague 10 : rapport N2 corpus large (négatif, 3,0255 vs 2,6835)
+
+- **subagent** `{"description": "Rapport N2 corpus large", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis les JSON par script python ciblé. CPU uniquement.\n\nOBJ … [2013 caractères tronqués]`
+
+  ```
+started subagent c7f37175-3875-4864-9682-996603ae8985
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare la suite GPU (N1 48k seed2, R21 filtre 16 sections) et ses files
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-48k-seed2.md", "content": "# Pré-enregistrement — N1 nat10 48k, graine 2 (réplication)\n\n- **Horodatage** : 2026-12-18 23:38 EST (écrit avant lancement).\n- **Question** : la continuation 48k (init 40k seed 1, 8 … [830 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-48k-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_48k.sh", "content": "#!/bin/bash\n# Nuit 18→19/12 — réplication N1 nat10 48k seed 2 (GPU0). Pré-reg : prereg-n1-48k-seed2.md\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYT … [1356 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_48k.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_48k_apres_sftcourt.sh", "content": "#!/bin/bash\n# Attend le SFT R31 court (GPU0) puis lance N1 48k seed2.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f work/nuit-1218/ … [87 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_48k_apres_sftcourt.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-filtre-16sections.md", "content": "# Pré-enregistrement — R21 filtre classique, fenêtre 16 sections bornée à 6 144 jetons\n\n- **Horodatage** : 2026-12-18 23:38 EST (écrit avant lancement).\n- **Question** : le  … [886 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-filtre-16sections.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_filtre_16sections_apres_gist16.sh", "content": "#!/bin/bash\n# Attend gist 16 sections (GPU1) puis lance le filtre classique 16 sections borné à 6144.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet  … [486 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_filtre_16sections_apres_gist16.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des files N1 48k seed2 et R21 filtre 16 sections
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_n1_seed2_48k.sh work/nuit-1218/lancer_n1_seed2_48k_apres_sftcourt.sh work/nuit-1218/lancer_r21_filtre_16sections_apres_gist16.sh; bash -n work/nuit-1218/lancer_n1_seed2_48k.sh && bash -n work/nuit-1218/lancer_n1_seed2_48k_apres_sftcourt.sh && bash -n work/ … [181 caractères tronqués]`
+
+  ```
+OK
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n1_seed2_48k_apres_sftcourt.sh", "description": "Queue N1 48k seed2 after R31 SFT court", "run_in_background": true}`
+
+  ```
+started background job bash-4082
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_r21_filtre_16sections_apres_gist16.sh", "description": "Queue R21 filter 16sections after gist16", "run_in_background": true}`
+
+  ```
+started background job bash-4083
+  ```
+
+- **bash** `{"command": "date; echo '--- N2 seed4'; tail -2 work/nuit-1218/n2/142m_seed4.log 2>/dev/null; echo '--- N2 seed5'; tail -1 work/nuit-1218/n2/142m_seed5.log 2>/dev/null; echo '--- N2 large report'; ls -l reports/rapport-n2-large.md reports/n2-large.json 2>/dev/null; echo '--- R21 gist160'; ls -l work … [203 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:35:03 EST
+--- N2 seed4
+pas   2100 · perte 1.0773 · PPL val 3.375 · 1190 s
+pas   2150 · perte 1.1317 · PPL val 3.360 · 1218 s
+--- N2 seed5
+pas    250 · perte 1.6789 · PPL val 4.584 · 173 s
+--- N2 large report
+--- R21 gist160
+--- git
+8118f0fce Nuit 18/12 vague 10 — N1 40k seed2 réplique (13/61, litt. 44/300, ext. 36/500) ; 1 182 fiches / 1 660 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 10 (CPU) : outil table d'entités bruitée R21, prêt pour run GPU ultérieur
+
+- **subagent** `{"description": "R21 table entités bruitée outil", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **35 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. **CPU  … [2337 caractères tronqués]`
+
+  ```
+started subagent 3eff10a6-0572-417c-8241-66bdf0d72f33
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports N2 large/table bruitée et de N2 seed4
+
+- **bash** `{"command": "sleep 420; date; echo '--- rapports'; ls -l reports/rapport-n2-large.md reports/n2-large.json reports/rapport-r21-entites-bruitees.md 2>/dev/null; echo '--- N2 seed4'; tail -1 work/nuit-1218/n2/142m_seed4.log; echo '--- N2 seed5'; tail -1 work/nuit-1218/n2/142m_seed5.log; echo '--- git' … [166 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:42:54 EST
+--- rapports
+-rw-r--r--. 1 stephane stephane 5200 18 déc 23:36 reports/n2-large.json
+-rw-------. 1 stephane stephane 7748 18 déc 23:35 reports/rapport-n2-large.md
+--- N2 seed4
+pas   3000 · perte 1.0724 · PPL val 3.267 · 1699 s
+--- N2 seed5
+pas    950 · perte 1.3606 · PPL val 3.667 · 646 s
+--- git
+8118f0fce Nuit 18/12 vague 10 — N1 40k seed2 réplique (13/61, litt. 44/300, ext. 36/500) ; 1 182 fiches / 1 660 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent c7f37175-3875-4864-9682-996603ae8985 sent a message: 
+Fiche N2 142 M sur corpus propre élargi terminée (périmètre respecté : seuls reports/rapport-n2-large.md et reports/n2-large.json créés, aucun fichier existant modifié, pas de git add/commit, en-cours/roadmap/AGENTS/journal intacts).
+
+Faits : val 1024 = 3,0255, test = 3,0011 vs référence 2,6835/2,7368 (+0,3420 val, +0,2643 test); permutation 257,6271 (seuil 100, sensible); déterminisme identique (3,0255=3,0255); test ≤ val (alerte split nommée); contamination 0/2814 val et test (exacte); courbe L128 3,3908, L256 3,1792, L512 3,0976, L1024 3,0255; dispositif 142 M q28 RoPE 512, 8000 pas, lr 1e-4, graine 1, init q28, corpus large 29 057 860 o / 297 715 passages (~1,13 époque vs ~10,1 référence). Verdict : négatif nommé (pas de baisse), seuils non appliqués (mode mesure). JSON strict validé (allow_nan=False, parse_constant rejette, faits vérifiés contre mesure-large.json/courbe-large.json). Prochaine action : vérifier le split val/test, contrôler volume à époques égales ou sous-échantillon apparié, évaluer sur corpus_litt_propre/val.txt, répliquer 2e seed.
+
+Livrables : reports/rapport-n2-large.md (fiche 10 premières lignes conforme, 103 lignes), reports/n2-large.json (5200 o, schema n2-large/v1).
+
+### 👤 Utilisateur
+
+Background subagent c7f37175-3875-4864-9682-996603ae8985 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final N2 large
+
+1. fait — val 1 024 **3,0255**, test **3,0011** ; vs référence 2,6835 / 2,7368 : **+0,3420** / +0,2643 ; verdict **négatif nommé** (seuils non appliqués, mode mesure).
+2. fichiers — créés : `reports/rapport-n2-large.md`, `reports/n2-large.json` (JSON strict, 5 200 o, schéma `n2-large/v1`).
+3. mesure — `tools/porte-n2.sh work/nuit-1218/n2-large/142m_large_8k.pt --mode mesure --json work/nuit-1218/n2-large/mesure-large.json` ; courbe `eval_longueurs.py --rope` → L128 3,3908, L256 3,1792, L512 3,0976, L1024 3,0255.
+4. contrôle négatif — permutation 257,6271 (> 100) sensible, déterminisme identique (3,0255 = 3,0255), contamination 0/2 814 val/test ; échoue : **test ≤ val** (alerte split à vérifier).
+5. ce qui pourrait le rendre faux — split anormal test < val ; confusion volume / époques (~1,13 vs ~10,1) et volume / domaines (52,8 % litt., 36,1 % wiki, 11,2 % dépôt) ; un seul seed ; contamination exacte seulement.
+6. limites — corpus_litt_propre non revérifié, un seed, un lr, PPL ≠ lecture, mètre CUDA-only, pas de preuve volume vs pas, autres probes OOD non testées.
+7. prochaine action — vérifier le split val/test, tester le volume à époques égales ou sur sous-échantillon apparié, évaluer sur `corpus_litt_propre/val.txt`, répliquer avec un 2e seed.
+8. diff d'état — « N2 large 142 M (29,06 Mo, 8 000 pas) : val 3,0255, test 3,0011 vs 2,6835/2,7368 → négatif nommé (+0,3420) ; alerte test ≤ val ; 1,13 époque et domaines mêlés confondus ; prochaine : époques égales + split. »
+9. commit — aucun (aucun `git add`, fichiers laissés non suivis).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Vague 10 (CPU) : diagnostic N2 large (split val/test) + sous-corpus apparié 3,24 Mo
+
+- **subagent** `{"description": "N2 large diagnostic split", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. CPU/IO uniqu … [2411 caractères tronqués]`
+
+  ```
+started subagent ad4243ca-52a5-41fc-824b-a55e519353e0
+  ```
+
+### 🤖 Assistant
+
+⏵ Je valide et j'intègre N2 large (négatif, test≤val) dans l'état
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 - <<'PY'\nimport pathlib\nfor l in pathlib.Path('docs/pilotage/en-cours.md').read_text().splitlines():\n if l.startswith('- **N2 —'): print(len(l.split()), l)\nPY", "description": … [97 caractères tronqués]`
+
+  ```
+1180 fiches → reports/INDEX.md
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1182 fichiers, le disque en a 1183
+     · compteurs : en-cours.md dit 1660 JSON, le disque en a 1661
+69 - **N2 — porte re-pinnée, palier 1 v4 (17/12).** Porte sur `142m_rope_8k.pt` : val **2,6835**, test 2,7368, manque **0,1835** ; critère v4 : aucun candidat ne passe A, B échoue → **palier 1 non validé** ; **34 M RoPE** rechargé et évalué en confirmation : refusé R2 (0,0920), verdict inchangé ; **corpus propre large** construit (29,06 Mo, 297 715 passages, contamination 0 val/test, canal) ([re-pin](../../reports/rapport-porte-n2-repin.md) · [v4](../../reports/palier1-critere-v4.md) · [large](../../reports/rapport-corpus-propre-large.md)).
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des documents pour N2 large et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [3755 caractères tronqués]`
+
+  ```
+en-cours · 1802 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2794 reports/README.md
+  1180 fiches → reports/INDEX.md
+  revue de documentation · 1183 fiche(s) · 1661 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de N2 large (négatif, test≤val)
+
+- **bash** `{"command": "python3 /tmp/refresh_hb_40e0ebff.py; git add docs/pilotage/en-cours.md docs/pilotage/backlog/N2-distillation.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md reports/INDEX.md reports/README.md reports/rapport-n2-large.md reports/n2-large.json\npython3 tools/verifie_etat_a_jo … [297 caractères tronqués]`

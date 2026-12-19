@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1179 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1180 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -539,6 +539,7 @@
 | [rapport-n2-fenetre-r1.md](rapport-n2-fenetre-r1.md) | N2 → R1 — Ce que la nuit dit à la ligne « fenêtre » |
 | [rapport-n2-fenetre.md](rapport-n2-fenetre.md) | N2/R1 — La fenêtre entraînée, de 128 à 1 024 : elle gagne où elle sert, et elle bat 200 000 pas |
 | [rapport-n2-hierarchie.md](rapport-n2-hierarchie.md) | N2 — l'état de section ne paie pas : le contrôle étranger fait aussi bien |
+| [rapport-n2-large.md](rapport-n2-large.md) | N2 142 M sur corpus propre élargi — verdict négatif nommé |
 | [rapport-n2-longueur-reelle.md](rapport-n2-longueur-reelle.md) | N2.j2 — Positions aléatoires sur 186 Mo : le verrou de longueur tombe encore (÷2,4 à 512) |
 | [rapport-n2-longueur.md](rapport-n2-longueur.md) | N2.h3 — Le verrou de longueur : les positions absolues, pas le contexte |
 | [rapport-n2-melange.md](rapport-n2-melange.md) | N2.ac — Le mélange des deux corpus : la largeur sans perdre le français |
