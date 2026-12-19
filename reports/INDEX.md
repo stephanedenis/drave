@@ -999,7 +999,7 @@
 | [rapport-r13.3-anglais.md](rapport-r13.3-anglais.md) | R13.3 — anglais 100 Mo : le BPE perd encore à octets égaux |
 | [rapport-r13.4-graines.md](rapport-r13.4-graines.md) | R13.4 — deux graines : le BPE 512 est dans le bruit, le 1024 perd |
 | [rapport-r21-concurrents.md](rapport-r21-concurrents.md) | R2.1 suite n° 3 — concurrents séparés à longueur constante : résultat mesuré |
-| [rapport-r21-gist-appris.md](rapport-r21-gist-appris.md) | R2.1 suite n° 1 — le gist appris (préparation, non mesuré) |
+| [rapport-r21-gist-appris.md](rapport-r21-gist-appris.md) | R2.1 suite n° 1 — le gist appris (mesuré) |
 | [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait |
 | [rapport-r21-table-entites.md](rapport-r21-table-entites.md) | R2.1 suite n° 2 — table d'entités et de faits (résultat mesuré) |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |

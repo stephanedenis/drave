@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 12.1 h |
+| Durée | 12.2 h |
 | Tours | 3 |
-| Messages | 843 |
-| Appels d'outils | 917 |
+| Messages | 852 |
+| Appels d'outils | 923 |
 | Fichiers touchés | 34 |
-| Commandes | 746 |
+| Commandes | 752 |
 | Sous-agents | 45 |
-| Commits | 19 |
+| Commits | 20 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*181 appels d'outils.* Actions notables :
+*187 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 158 autres
+- … et 164 autres
 
 **Synthèse produite :**
 
-⏵ Attente de SFT R31 et de R21 gist appris (rapport)
+⏵ Attente de l'avancement SFT R31 et de N2 seed3
 
 ## 3. Travail accompli
 
@@ -284,7 +284,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 706 autres
+- … et 712 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -412,7 +412,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-43 sorties en erreur ou divergentes. Les premières :
+44 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -451,4 +451,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON" | tail -4; echo "RC:
 - Nuit 18/12 vague 7 — A6.2 calibration croisée (EN 31,82 / FR 4,04), R21 concurrents (adj. 53,3 % → 10–23 %) ; 1 179 fiches / 1 655 JSON" | tail -4; echo "RC:${P
 - Nuit 18/12 — correction budgets vague 7 (puce A6.2 ≤80 mots, reports/README ≤2 800 mots)" | tail -3; echo "RC:${PIPESTATUS[0]}"
+- Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 

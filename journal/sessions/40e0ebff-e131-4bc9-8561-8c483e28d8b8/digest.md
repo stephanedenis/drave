@@ -20303,3 +20303,283 @@ pas   5050 · perte 0.9851 · PPL val 3.269 · 3415 s
 ⏵ Je corrige les deux budgets (puce A6.2, README) après le commit vague 7
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n if l.startswith('- **A6.2 — flux, routage, quantification, latence'):\n  print('before',len(l.split())); lines[i]='- **A6.2 — flux, routage, … [1353 caractères tronqués]`
+
+  ```
+before 85
+after 78
+  en-cours · 1795 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2800 reports/README.md
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1655 JSON, le disque en a 1656
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3894]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 7 : fiche de résultat R21 gist appris et vérification SFT R31
+
+- **subagent** `{"description": "Rapport R21 gist appris", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 60 lignes d'un coup ; lis `reports/r21-gist-appris.json` par script python ciblé ( … [1711 caractères tronqués]`
+
+  ```
+started subagent e5dc6daf-8e13-412b-9ecf-aaded8099586
+  ```
+
+- **bash** `{"command": "date; echo '--- r21 gist appris summary'; python3 - <<'PY'\nimport json\nd=json.load(open('reports/r21-gist-appris.json'))\nprint(json.dumps(d.get('resume',{}),ensure_ascii=False)[:1500])\nPY\necho '--- SFT status'; tail -15 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r … [358 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:25:45 EST
+--- r21 gist appris summary
+{"gist_extractif": {"n": 30, "correct": 0.9333, "citation_juste": 0.9, "code_invente": 0.0, "refus": 0.0333, "entree_jetons_moyen": 587.0, "sortie_jetons_moyen": 19.4, "cout_resume_jetons_moyen": 0.0, "cout_total_jetons_moyen": 587.0}, "gist_appris": {"n": 30, "correct": 0.0667, "citation_juste": 0.2667, "code_invente": 0.0, "refus": 0.9333, "entree_jetons_moyen": 545.6, "sortie_jetons_moyen": 10.6, "cout_resume_jetons_moyen": 476.1, "cout_total_jetons_moyen": 1021.7}, "gist_appris_plus_derniere": {"n": 30, "correct": 0.0667, "citation_juste": 0.3333, "code_invente": 0.0, "refus": 0.9333, "entree_jetons_moyen": 239.9, "sortie_jetons_moyen": 9.6, "cout_resume_jetons_moyen": 943.9, "cout_total_jetons_moyen": 1183.8}, "full2": {"n": 30, "correct": 0.1333, "citation_juste": 0.1, "code_invente": 0.8667, "refus": 0.0, "entree_jetons_moyen": 4823.4, "sortie_jetons_moyen": 12.6, "cout_resume_jetons_moyen": 0.0, "cout_total_jetons_moyen": 4823.4}, "closed_book": {"n": 30, "correct": 0.0, "citation_juste": 0.0, "code_invente": 0.0, "refus": 1.0, "entree_jetons_moyen": 100.0, "sortie_jetons_moyen": 10.0, "cout_resume_jetons_moyen": 0.0,
+… [340 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare l'extension N2 seeds 4–5 (n=5) et ses files GPU après les jobs en cours
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds45.md", "content": "# Pré-enregistrement — N2 142 M, graines 4 et 5 (étendue n=5)\n\n- **Horodatage** : 2026-12-18 21:27 EST (écrit avant lancement).\n- **Question** : compléter la variabilité inter-graines  … [890 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds45.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed.sh", "content": "#!/bin/bash\n# Nuit 18→19/12 — N2 142 M, une graine (GPU en $1, seed en $2).\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nGPU=${1:?gpu}; S=${2:?seed}\nexport PYTHON … [1318 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed4.sh", "content": "#!/bin/bash\n# Attend N1 40k seed2 (GPU1) puis lance N2 seed4 sur GPU1.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f work/nuit-1218/n1/.done-seed2 ];  … [64 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed4.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed5.sh", "content": "#!/bin/bash\n# Attend N2 large (GPU0) puis lance N2 seed5 sur GPU0.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f work/nuit-1218/n2-large/.done ]; do s … [60 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seed5.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance les files N2 seeds 4–5 et vérifie les jobs en cours
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_n2_seed.sh work/nuit-1218/lancer_n2_seed4.sh work/nuit-1218/lancer_n2_seed5.sh; bash -n work/nuit-1218/lancer_n2_seed.sh && bash -n work/nuit-1218/lancer_n2_seed4.sh && bash -n work/nuit-1218/lancer_n2_seed5.sh && echo OK", "description": "Validate N2 seed … [75 caractères tronqués]`
+
+  ```
+OK
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n2_seed4.sh", "description": "Queue N2 seed4 after N1 seed2", "run_in_background": true}`
+
+  ```
+started background job bash-3902
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n2_seed5.sh", "description": "Queue N2 seed5 after N2 large", "run_in_background": true}`
+
+  ```
+started background job bash-3903
+  ```
+
+- **bash** `{"command": "date; git log --oneline -2; echo '--- SFT'; tail -8 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; echo '--- R21 suite'; ls -l work/nuit-1218/r21/suite.done 2>/dev/null" … [116 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:26:31 EST
+2d4845572 Nuit 18/12 vague 7 — A6.2 calibration croisée (EN 31,82 / FR 4,04), R21 concurrents (adj. 53,3 % → 10–23 %) ; 1 179 fiches / 1 655 JSON
+e55a9cbd0 Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+--- N2
+pas   5250 · perte 0.9649 · PPL val 3.279 · 3551 s
+--- R21 suite
+-rw-r--r--. 1 stephane stephane 0 18 déc 21:21 work/nuit-1218/r21/suite.done
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie si le SFT R31 tourne sur CPU ou GPU
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E 'r31_sft|r21_gist|n2ac' | grep -v grep | cut -c1-130; echo '---'; grep -n \"device\\|add_argument\" tools/r31_sft.py | head -40; echo '--- mem'; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -2; date", "descript … [116 caractères tronqués]`
+
+  ```
+2761326       59:38  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre/train.txt --can
+2767473       46:22  0.0 bash work/nuit-1218/lancer_r31_sft_apres_r21.sh
+2791583       05:01  101 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-jeux-difficiles/train.jsonl --val wor
+---
+131:def lot_tensors(exemples: list[dict], maxlen: int, device: str):
+136:    x = torch.zeros((lot, L), dtype=torch.long, device=device)
+137:    y = torch.full((lot, L), -100, dtype=torch.long, device=device)
+139:        x[i, :len(ids)] = torch.tensor(ids, dtype=torch.long, device=device)
+141:            y[i, n_q - 1:len(ids) - 1] = torch.tensor(ids[n_q:], dtype=torch.long, device=device)
+148:def charger_modele(chemin: str | pathlib.Path, device: str = "cpu"):
+156:    m.to(device)
+162:              device: str, seed: int = 1, log_tous: int = 0) -> dict:
+174:        x, y, _ = lot_tensors(exemples, maxlen=maxlen, device=device)
+196:    dev = next(m.parameters()).device
+209:            x = torch.zeros((len(seqs), L), dtype=torch.long, device=dev)
+212:                x[i, :len(tr)] = torch.tensor(tr, dtype=torch.long, device=dev)
+388:    ap.add_argument(
+… [1628 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de SFT R31 et de R21 gist appris (rapport)
+
+- **bash** `{"command": "sleep 300; date; echo '--- commits'; git log --oneline -3; echo '--- SFT'; tail -8 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; echo '--- gist appris rapport'; ls -l r … [262 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:32:02 EST
+--- commits
+440d727d7 Nuit 18/12 — correction budgets vague 7 (puce A6.2 ≤80 mots, reports/README ≤2 800 mots)
+2d4845572 Nuit 18/12 vague 7 — A6.2 calibration croisée (EN 31,82 / FR 4,04), R21 concurrents (adj. 53,3 % → 10–23 %) ; 1 179 fiches / 1 655 JSON
+e55a9cbd0 Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+--- N2
+pas   5750 · perte 0.9578 · PPL val 3.311 · 3888 s
+--- gist appris rapport
+-rw-------. 1 stephane stephane 14092 18 déc 21:31 reports/rapport-r21-gist-appris.md
+--- 32s sections
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3894 (bash: python3 - <<'PY'
+import pathlib,re
+p=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitlines()
+for i,l in enumerate(lines):
+ if l.startswith('- **A6.2 — flux, routage, quantification, latence'):
+  print('before',len(l.split())); lines[i]='- **A6.2 — flux, routage, quantification, latence (17–19/12).** Routage ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 atteinte sur le corpus de référence** ; **graine réelle 3/3** ; **robustesse hors corpus négative** (FR, wikitext2, corpus_en) ; **latence** flux ×51,2 → temps ×1,045 (n=5) ; **calibration** EN 31,82 / FR 4,04 → aucun sur les deux ; 30B non relancé ([int6](../../reports/rapport-a6.2-flux-int6.md) · [graine](../../reports/rapport-a6.2-int4-graine-reelle.md) · [latence](../../reports/rapport-a6.2-latence.md) · [calibration](../../reports/rapport-a6.2-int4-calibration.md)).'; print('after',len(lines[i].split()))
+p.write_text('\n'.join(lines)+'\n')
+p=pathlib.Path('reports/README.md'); t=p.read_text()
+t=t.replace("(0,4753)","").replace(" (clos)","")
+p.write_text(t)
+PY
+python3 tools/verifie_en_cours.py; wc -w reports/README.md; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2
+python3 /tmp/refresh_hb_40e0ebff.py
+git add docs/pilotage/en-cours.md reports/README.md && git commit -m "Nuit 18/12 — correction budgets vague 7 (puce A6.2 ≤80 mots, reports/README ≤2 800 mots)" | tail -3; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+Agent e5dc6daf-8e13-412b-9ecf-aaded8099586 sent a message: 
+Rapport R2.1 gist appris complété (seul fichier modifié : reports/rapport-r21-gist-appris.md ; JSON reports/r21-gist-appris.json préexistant non modifié, aucun git add/commit, en-cours/roadmap/AGENTS/journal intacts).
+
+Chiffres mesurés lus dans reports/r21-gist-appris.json (schéma drave.r21-gist-appris v1, 2026-12-18, 30 docs, 12 sections, 6 bras, Qwen2.5-3B-Instruct, bf16 greedy, 64 jetons, graine 20261203) :
+- gist_extractif : correct 28/30 (93,3 %), citation juste 27/30 (90,0 %), code inventé 0/30, refus 1/30, coût total 587,0 jetons.
+- gist_appris : correct 2/30 (6,7 %), citation juste 8/30 (26,7 %), code inventé 0/30, refus 28/30 (93,3 %), entrée 545,6 + résumé 476,1 = total 1 021,7 jetons ; fidélité S2 au code 13/30 (43,3 %).
+- gist_appris_plus_derniere : correct 2/30, citation juste 10/30, refus 28/30, total 1 183,8.
+- full2 : correct 4/30 (13,3 %), citation juste 3/30, code inventé 26/30 (86,7 %), refus 0, total 4 823,4 ; 3 entrées à la borne 6144.
+- perte gist_appris sur extractif : exactitude 0,8666 (86,66 pts), citation juste 0,6333 (63,33 pts). Coût total +434,7 jetons (+74,1 %) malgré -41,4 jetons d'entrée.
+- closed_book : 0/30 exact, 30/30 refus, 0 code inventé. wrong_gist : 0/30 exact, 28/30 refus, 2/30 codes inventés (ND-881 doc04, PF-650 doc16 = codes cibles de doc05/doc17). Contrôles négatifs valides, mais mode d'échec attendu (surtout codes inventés) non reproduit (surtout refus).
+- Fait clé : 13/30 résumés S2 contiennent le code cible, mais seuls 2/30 (doc05, doc17) contiennent aussi « sceau » et « maison » et ce sont les 2 seuls succès de gist_appris ; 27/30 résumés S2 et 27/30 résumés dernière sont tronqués à 64 jetons (moyennes 63,3 et 63,2). Fidélité au code ≠ fidélité à la relation. doc27 : gist extractif tronqué à 900 car., seul refus de gist_extractif.
+- Commande mesurée (pré-enregistrée) : CUDA_VISIBLE_DEVICES=1 python3 tools/r21_gist_appris.py --mesure --documents 30 --sections 12 --json reports/r21-gist-appris.json. Aucun nouveau run GPU lancé par moi, simple lecture CPU du JSON.
+- Limites : un modèle/corpus/langue/question, graine unique, greedy, pas de test de signification, pas de fidélité relationnelle pré-enregistrée, troncature non isolée, cause du full2 bas non analysée.
+- Prochaine action : relancer la passe résumé >64 jetons (ou enregistrer la raison d'arrêt), mesurer la fidélité relationnelle, tirer au clair full2, puis conclure sur gist d'entités si la perte persiste.
+- Ligne en-cours proposée (≤60 mots, à insérer par le principal) : « R2.1 gist appris mesuré (30 docs, JSON) : exactitude 2/30 (6,7 %) contre 28/30 (93,3 %) pour le gist extractif, perte 86,66 pts ; fidélité S2 au code 43,3 % mais relation « sceau de la maison » dans 2/30 résumés seulement ; 27/30 résumés tronqués à 64 jetons ; contrôles négatifs 0/30 ; fiche complétée. »
+- Commit : aucun. Blocage : aucun.
+
+### 🤖 Assistant
+
+⏵ Je diagnostique la lenteur de l'évaluation initiale du SFT R31
+
+- **bash** `{"command": "date; ps -eo pid,etime,pcpu,cmd | grep -E 'r31_sft' | grep -v grep | cut -c1-140; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -2; ls -l work/nuit-1218/r31-sft.log; tail -3 work/nuit-1218/r31-sft.log; grep -n \"def evaluer\\|def generer\\|max-oct … [179 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:32:21 EST
+2767473       51:57  0.0 bash work/nuit-1218/lancer_r31_sft_apres_r21.sh
+2791583       10:37  100 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-jeux-difficiles/train.jsonl --val work/r31-jeux
+0, 7774 MiB, 100 %
+1, 7317 MiB, 100 %
+-rw-r--r--. 1 stephane stephane 60 18 déc 21:21 work/nuit-1218/r31-sft.log
+évaluation du checkpoint initial (base non entraînée)...
+20:`--max-octets` 96 par défaut ; exactitude stricte, contenu (code/entité),
+61:    "reference_baseline_classique": {"exactitude_ok": 6, "n": 24, "taux": 0.25},
+64:    "base_non_entraine": "q28 non entraine proche de 0 (attendu 0/24 test, 0/72 inconnu)",
+193:def generer_greedy_lot(m, prompts: list[bytes], max_octets: int = 96,
+312:def evaluer_split(m, exemples: list[dict], maxlen: int = 2048, max_octets: int = 96,
+313:                  lot_eval: int = 16, est_controles: bool = False) -> dict:
+315:    gens = generer_greedy_lot(m, prompts, max_octets=max_octets, lot=lot_eval)
+401:    ap.add_argument("--max-octets", type=int, default=96)
+407:    ap.add_argument("--sans-base", action="store_true",
+415:    if a.pas < 0 or a.lot < 1 or a.maxlen < 2 or a.max_octets < 1 or a.lot_eval 
+… [1068 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent e5dc6daf-8e13-412b-9ecf-aaded8099586 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R2.1 complétée et transmise au parent
+1. **Fait — chiffre** : `gist_appris` 2/30 exact (6,7 %) contre `gist_extractif` 28/30 (93,3 %) ; perte 86,66 pts d'exactitude et 63,33 pts de citation juste ; coût total 1 021,7 contre 587,0 jetons ; fidélité S2 au code 13/30 (43,3 %), relation « sceau de la maison » dans 2/30 résumés seulement ; 27/30 résumés tronqués à 64 jetons.
+2. **Fichiers** : modifié `reports/rapport-r21-gist-appris.md` uniquement ; lu `reports/r21-gist-appris.json` préexistant non modifié ; pré-enregistrement référencé.
+3. **Mesure** : `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_gist_appris.py --mesure --documents 30 --sections 12 --json reports/r21-gist-appris.json` → JSON `drave.r21-gist-appris` v1 du 2026-12-18, 30 docs, 6 bras, tous agrégats vérifiés par script CPU (aucun nouveau run GPU).
+4. **Contrôle négatif** : `closed_book` 0/30 exact, 30/30 refus, 0 code inventé ; `wrong_gist` 0/30 exact, 28/30 refus, 2/30 codes inventés (codes cibles de l'autre document) ; contrôles valides, mais mode d'échec attendu (surtout codes inventés) non reproduit.
+5. **Ce qui pourrait le rendre faux** : documents synthétiques à question unique, consigne « garde les codes exacts » guidant le résumé, auto-résumé par le même 3B, fidélité mesurée sans la relation, troncature à 64 jetons de 27/30 résumés S2 et 27/30 résumés dernière, gist extractif tronqué à 900 car. (doc27), `full2` à 4/30 exact, n = 30, un modèle, une graine, greedy, citation juste par motif comptant des refus.
+6. **Limites — non testé** : aucun autre modèle/corpus/langue/question, pas de budget de résumé > 64 jetons, pas de fidélité relationnelle pré-enregistrée, pas de test de signification, cause du `full2` bas non isolée, ni préfill/R3 ni juge humain.
+7. **Prochaine action** : relancer la passe résumé avec une limite > 64 jetons et mesurer la fidélité relationnelle (« sceau de la maison » + code), élucider `full2`, puis passer au gist d'entités si la perte persiste hors troncature.
+8. **Diff d'état — ligne pour `en-cours`** : « R2.1 gist appris mesuré (30 docs, JSON) : exactitude 2/30 (6,7 %) contre 28/30 (93,3 %) pour le gist extractif, perte 86,66 pts ; fidélité S2 au code 43,3 % mais relation « sceau de la maison » dans 2/30 résumés seulement ; 27/30 résumés tronqués à 64 jetons ; contrôles négatifs 0/30 ; fiche complétée. »
+9. **Commit** : aucun (pas de `git add`, aucun autre fichier touché).
+10. **Blocage** : aucun.
+
+### 🤖 Assistant
+
+⏵ Je valide et j'intègre R21 gist appris (2/30 vs 28/30)
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4", "description": "Regenerate index and get current counts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+1176 fiches → reports/INDEX.md
+  revue de documentation · 1179 fiche(s) · 1656 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1655 JSON, le disque en a 1656
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état et commit de R21 gist appris
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-18, [^*]+\\*\\*', '**Mis à jour : 2026-12-18, 21 h 35 HNE (nuit : R21 gist appris négatif 2/30 vs 28/30 ; N2 seed3, SFT R31 et files GPU en cours ; ** … [2178 caractères tronqués]`
+
+  ```
+en-cours · 1813 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **R / D / décisions (17–19/12).** J4 41/46, Panini 26/21, R4
+2806 reports/README.md
+  1176 fiches → reports/INDEX.md
+  revue de documentation · 1179 fiche(s) · 1656 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 violation(s) :
+     · reports/README.md : 2806 mots > budget 2800 (T1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je raccourcis R/README et committe R21 gist appris
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **R / D / décisions (17–19/12).**'); e=t.index('\\n',s)\nnew=\"- **R / D / décisions (17–19/12).** J4 41/46, Panini 26/21, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossie … [1497 caractères tronqués]`
