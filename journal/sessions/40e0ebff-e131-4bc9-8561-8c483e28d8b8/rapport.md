@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 14.8 h |
+| Durée | 16.1 h |
 | Tours | 3 |
-| Messages | 960 |
-| Appels d'outils | 1018 |
-| Fichiers touchés | 48 |
-| Commandes | 824 |
-| Sous-agents | 53 |
-| Commits | 29 |
+| Messages | 999 |
+| Appels d'outils | 1050 |
+| Fichiers touchés | 54 |
+| Commandes | 845 |
+| Sous-agents | 58 |
+| Commits | 30 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*282 appels d'outils.* Actions notables :
+*314 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 257 autres
+- … et 288 autres
 
 **Synthèse produite :**
 
-⏵ Je committe la vague 12 au premier plan (timeout étendu)
+⏵ Je compacte la puce R et committe la vague 13
 
 ## 3. Travail accompli
 
@@ -207,6 +207,12 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_apres_bruitees.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r22_store_apres_48k_seed2.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-seed3.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_40k.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_40k_apres_r22.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-48k-seed3.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_48k.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_48k_apres_3mo.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -263,6 +269,11 @@ Les décisions restantes (run 30B
 - tour 3 — R21 table entités bruitée outil
 - tour 3 — N2 large diagnostic split
 - tour 3 — R22 magasin épisodique outil
+- tour 3 — Rapport R21 gist appris 160
+- tour 3 — Rapport N2 seeds n=5
+- tour 3 — Rapport R21 16 sections
+- tour 3 — Rapport R21 filtre 16 sections
+- tour 3 — Rapport R21 table bruitée
 
 ### Commandes exécutées (échantillon)
 
@@ -306,7 +317,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 784 autres
+- … et 805 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -434,7 +445,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-49 sorties en erreur ou divergentes. Les premières :
+57 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -483,4 +494,5 @@ Les décisions restantes (run 30B
 - date; git log --oneline -3; git status --short | head -30; ps -eo pid,etime,pcpu,cmd | grep -E 'git commit|archive_sessions|journal_auto' | grep -v grep | cut -
 - Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON"
 - Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON" | tail -6; echo RC:${
+- Nuit 19/12 vague 13 — N2 n=5 (2,6864 ± 0,0039), R21 16 s/filtre/bruitée/gist160 ; 1 190 fiches / 1 667 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
 

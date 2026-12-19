@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1183 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1187 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -559,6 +559,7 @@
 | [rapport-n2-propre.md](rapport-n2-propre.md) | N2.h1 — Le corpus propre : la validation n'était pas tenue à l'écart, et la porte honnête vaut 3,09 |
 | [rapport-n2-r11.md](rapport-n2-r11.md) | R1.1/R1.2 — Les positions relatives ôtent l'explosion, la fenêtre entraînée donne la lecture |
 | [rapport-n2-r12-2048.md](rapport-n2-r12-2048.md) | R1.2 — La fenêtre 2 048 et le point d'équilibre : à octets constants, 1 024 gagne ; à pas constants, plus de données gagnent |
+| [rapport-n2-seeds-n5.md](rapport-n2-seeds-n5.md) | N2 142 M, graines 1–5 (n=5) : val **2,6864 ± 0,0039**, test **2,7346 ± 0,0092** — seuil < 2,5 non atteint (manque 0,1864 en val) |
 | [rapport-n3-court.md](rapport-n3-court.md) | N3.10 — `court` : le premier profil qui change le coût |
 | [rapport-n3-inventaire.md](rapport-n3-inventaire.md) | N3 — l'inventaire exécutable : 17 portes vertes, la fiche de backlog était périmée |
 | [rapport-n3-moteurs.md](rapport-n3-moteurs.md) | N3.9 — les deux moteurs rendent le même corps |
@@ -1003,7 +1004,10 @@
 | [rapport-r13.3-anglais.md](rapport-r13.3-anglais.md) | R13.3 — anglais 100 Mo : le BPE perd encore à octets égaux |
 | [rapport-r13.4-graines.md](rapport-r13.4-graines.md) | R13.4 — deux graines : le BPE 512 est dans le bruit, le 1024 perd |
 | [rapport-r21-concurrents.md](rapport-r21-concurrents.md) | R2.1 suite n° 3 — concurrents séparés à longueur constante : résultat mesuré |
-| [rapport-r21-entites-bruitees.md](rapport-r21-entites-bruitees.md) | R2.1 — robustesse de la table d'entités sous dégradations (fiche de préparation) |
+| [rapport-r21-entites-bruitees.md](rapport-r21-entites-bruitees.md) | R2.1 suite n° 3 — robustesse de la table d'entités sous dégradations (résultat mesuré) |
+| [rapport-r21-filtre-16sections.md](rapport-r21-filtre-16sections.md) | R2.1 — R21 filtre classique, fenêtre 16 sections bornée à 6 144 jetons : filtre 93,3 %, bm25_top3 100 %, full 16,7 % et 20/30 entrées tronquées |
+| [rapport-r21-gist-16sections.md](rapport-r21-gist-16sections.md) | R2.1 — R21 fenêtre 16 sections, entrée bornée à 6 144 jetons : gist extractif stable, plein bas, 32 sections non mesuré (OOM CUDA) |
+| [rapport-r21-gist-appris-160.md](rapport-r21-gist-appris-160.md) | R2.1 suite n° 2 — le gist appris à résumés 160 jetons (mesuré) |
 | [rapport-r21-gist-appris.md](rapport-r21-gist-appris.md) | R2.1 suite n° 1 — le gist appris (mesuré) |
 | [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait |
 | [rapport-r21-table-entites.md](rapport-r21-table-entites.md) | R2.1 suite n° 2 — table d'entités et de faits (résultat mesuré) |

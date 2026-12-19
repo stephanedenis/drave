@@ -1,0 +1,553 @@
+{
+  "schema": "drave.n2-seeds-n5",
+  "version": 1,
+  "date": "2026-12-19",
+  "ligne": "N2 — la porte propre < 2,5",
+  "question": "Le meilleur point N2 142 M (seed 1 : val 2,6835 / test 2,7368) tient-il sur d'autres graines, et quelle est la variabilité inter-graines sur n=5 (val, test, courbe L128–L1024) ?",
+  "preregistrations": [
+    {
+      "graines": [
+        2,
+        3
+      ],
+      "chemin": "work/nuit-1218/prereg-n2-seeds.md",
+      "horodatage": "2026-12-18 18:55 EST",
+      "note": "nommé prereg-n2-seeds23.md dans la commande ; fichier réel : prereg-n2-seeds.md"
+    },
+    {
+      "graines": [
+        4,
+        5
+      ],
+      "chemin": "work/nuit-1218/prereg-n2-seeds45.md",
+      "horodatage": "2026-12-18 21:27 EST"
+    }
+  ],
+  "sources": {
+    "reference_seed1": {
+      "fiche": "reports/rapport-n2-porte-propre-142m.md",
+      "json": "reports/n2-porte-propre-142m.json",
+      "mesure": "work/n2-clean-nuit/mesure-142m.json",
+      "courbe": "work/n2-clean-nuit/courbe-142m.json",
+      "val": 2.6835,
+      "test": 2.7368,
+      "permute": 2113.0265,
+      "courbe_valeurs": {
+        "L128": 2.861,
+        "L256": 2.7666,
+        "L512": 2.7323,
+        "L1024": 2.6835
+      }
+    },
+    "mesures_seeds_2_5": [
+      "work/nuit-1218/n2/mesure-142m_seed2.json",
+      "work/nuit-1218/n2/mesure-142m_seed3.json",
+      "work/nuit-1218/n2/mesure-142m_seed4.json",
+      "work/nuit-1218/n2/mesure-142m_seed5.json"
+    ],
+    "courbes_seeds_2_5": [
+      "work/nuit-1218/n2/courbe-142m_seed2.json",
+      "work/nuit-1218/n2/courbe-142m_seed3.json",
+      "work/nuit-1218/n2/courbe-142m_seed4.json",
+      "work/nuit-1218/n2/courbe-142m_seed5.json"
+    ],
+    "corpus_manifeste": "reports/corpus-propre.json"
+  },
+  "dispositif": {
+    "modele": "drave-n0-rope",
+    "parametres": 141935400,
+    "init": "work/nuit-26-11/q28.pt",
+    "positions": "rope",
+    "seq": 512,
+    "window": 512,
+    "lot": 8,
+    "lr": 0.0001,
+    "pas": 8000,
+    "vus_mo": 33,
+    "corpus": "data/corpus_propre/train.txt",
+    "corpus_octets": 3244858,
+    "val_octets": 180224,
+    "test_octets": 180224,
+    "graines": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "entrainement": "work/nuit-1218/lancer_n2_seeds23.sh (graines 2-3, GPU0) puis work/nuit-1218/lancer_n2_seed.sh <gpu> <seed> (graines 4-5 : GPU1/GPU0) ; seule la graine change par rapport à la seed 1",
+    "metre": "tools/porte-n2.sh <pt> --mode mesure --json ... (work/n2ac/eval_longueurs.py --rope, 8 lots x 16 fenêtres, canal fourni, L 1024)",
+    "courbe": "work/n2ac/eval_longueurs.py <pt> --longueurs 128,256,512,1024 --rope --val data/corpus_propre",
+    "note_versions": "seed 1 mesurée avec porte-n2 v1 (2026-12-15) ; seeds 2-5 avec v2 (2026-12-18/19) ; mêmes paramètres de mètre dans les JSON (script eval_longueurs.py --rope, L 1024, 8 lots x 16 fenêtres, canal fourni) ; v2 re-pinne la référence active 2,6835/2,7368 et ajoute --archive (diff tools/porte-n2.sh : commentaires seulement)"
+  },
+  "mesures": [
+    {
+      "graine": 1,
+      "date_mesure_utc": "2026-12-15T00:28:45+00:00",
+      "version_porte": 1,
+      "source_mesure": "work/n2-clean-nuit/mesure-142m.json",
+      "source_courbe": "work/n2-clean-nuit/courbe-142m.json",
+      "commande_mesure": "tools/porte-n2.sh work/n2-clean-nuit/142m_rope_8k.pt --mode mesure --json work/n2-clean-nuit/mesure-142m.json",
+      "checkpoint": {
+        "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+        "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+        "octets": 567785178,
+        "sidecar": {
+          "parametres": 141935400,
+          "pas": 8000,
+          "seq": 512,
+          "window": 512,
+          "lot": 8,
+          "lr": 0.0001,
+          "graine": 1,
+          "init": "work/nuit-26-11/q28.pt",
+          "positions": "rope",
+          "corpus": "data/corpus_propre/train.txt",
+          "perte_finale": 0.9032784104347229,
+          "ppl_val_sidecar": 3.1779070517474564,
+          "duree_entrainement_s": 5476.48
+        }
+      },
+      "val": 2.6835,
+      "val_bis": 2.6835,
+      "test": 2.7368,
+      "test_moins_val": 0.0533,
+      "permute": 2113.0265,
+      "courbe": {
+        "L128": 2.861,
+        "L256": 2.7666,
+        "L512": 2.7323,
+        "L1024": 2.6835
+      },
+      "duree_mesure_s": 57.2,
+      "controles": {
+        "determinisme": true,
+        "permutation_sensible": true,
+        "permutation_seuil": 100.0,
+        "test_superieur_val": true,
+        "corpus_val_conforme": true,
+        "corpus_test_conforme": true,
+        "contamination_val": 0.0
+      },
+      "verdict_porte": {
+        "code": 0,
+        "seuils_appliques": false,
+        "anomalies": [],
+        "avertissements": []
+      }
+    },
+    {
+      "graine": 2,
+      "date_mesure_utc": "2026-12-19T01:26:46+00:00",
+      "version_porte": 2,
+      "source_mesure": "work/nuit-1218/n2/mesure-142m_seed2.json",
+      "source_courbe": "work/nuit-1218/n2/courbe-142m_seed2.json",
+      "commande_mesure": "tools/porte-n2.sh work/nuit-1218/n2/142m_seed2_rope_8k.pt --mode mesure --json work/nuit-1218/n2/mesure-142m_seed2.json",
+      "checkpoint": {
+        "chemin": "work/nuit-1218/n2/142m_seed2_rope_8k.pt",
+        "sha256": "0238917f8df2cfa86fd63fc017242854115b06bbde59f94e82dc7f63fbea8667",
+        "octets": 567786040,
+        "sidecar": {
+          "parametres": 141935400,
+          "pas": 8000,
+          "seq": 512,
+          "window": 512,
+          "lot": 8,
+          "lr": 0.0001,
+          "graine": 2,
+          "init": "work/nuit-26-11/q28.pt",
+          "positions": "rope",
+          "corpus": "data/corpus_propre/train.txt",
+          "perte_finale": 0.8997658491134644,
+          "ppl_val_sidecar": 3.191599946624389,
+          "duree_entrainement_s": 5400.2
+        }
+      },
+      "val": 2.692,
+      "val_bis": 2.692,
+      "test": 2.7443,
+      "test_moins_val": 0.0523,
+      "permute": 2115.0793,
+      "courbe": {
+        "L128": 2.8906,
+        "L256": 2.7854,
+        "L512": 2.7471,
+        "L1024": 2.692
+      },
+      "duree_mesure_s": 55.9,
+      "controles": {
+        "determinisme": true,
+        "permutation_sensible": true,
+        "permutation_seuil": 100.0,
+        "test_superieur_val": true,
+        "corpus_val_conforme": true,
+        "corpus_test_conforme": true,
+        "contamination_val": 0.0
+      },
+      "verdict_porte": {
+        "code": 0,
+        "seuils_appliques": false,
+        "anomalies": [],
+        "avertissements": []
+      }
+    },
+    {
+      "graine": 3,
+      "date_mesure_utc": "2026-12-19T02:58:23+00:00",
+      "version_porte": 2,
+      "source_mesure": "work/nuit-1218/n2/mesure-142m_seed3.json",
+      "source_courbe": "work/nuit-1218/n2/courbe-142m_seed3.json",
+      "commande_mesure": "tools/porte-n2.sh work/nuit-1218/n2/142m_seed3_rope_8k.pt --mode mesure --json work/nuit-1218/n2/mesure-142m_seed3.json",
+      "checkpoint": {
+        "chemin": "work/nuit-1218/n2/142m_seed3_rope_8k.pt",
+        "sha256": "86e07521b34b9af14920f30ab548411f8dd0d2497ecc6a8f3533cc7a05e04287",
+        "octets": 567786040,
+        "sidecar": {
+          "parametres": 141935400,
+          "pas": 8000,
+          "seq": 512,
+          "window": 512,
+          "lot": 8,
+          "lr": 0.0001,
+          "graine": 3,
+          "init": "work/nuit-26-11/q28.pt",
+          "positions": "rope",
+          "corpus": "data/corpus_propre/train.txt",
+          "perte_finale": 0.9115417003631592,
+          "ppl_val_sidecar": 3.1791025042535668,
+          "duree_entrainement_s": 5416.33
+        }
+      },
+      "val": 2.684,
+      "val_bis": 2.684,
+      "test": 2.7198,
+      "test_moins_val": 0.0358,
+      "permute": 2020.6601,
+      "courbe": {
+        "L128": 2.8523,
+        "L256": 2.7644,
+        "L512": 2.7408,
+        "L1024": 2.684
+      },
+      "duree_mesure_s": 54.1,
+      "controles": {
+        "determinisme": true,
+        "permutation_sensible": true,
+        "permutation_seuil": 100.0,
+        "test_superieur_val": true,
+        "corpus_val_conforme": true,
+        "corpus_test_conforme": true,
+        "contamination_val": 0.0
+      },
+      "verdict_porte": {
+        "code": 0,
+        "seuils_appliques": false,
+        "anomalies": [],
+        "avertissements": []
+      }
+    },
+    {
+      "graine": 4,
+      "date_mesure_utc": "2026-12-19T05:30:46+00:00",
+      "version_porte": 2,
+      "source_mesure": "work/nuit-1218/n2/mesure-142m_seed4.json",
+      "source_courbe": "work/nuit-1218/n2/courbe-142m_seed4.json",
+      "commande_mesure": "tools/porte-n2.sh work/nuit-1218/n2/142m_seed4_rope_8k.pt --mode mesure --json work/nuit-1218/n2/mesure-142m_seed4.json",
+      "checkpoint": {
+        "chemin": "work/nuit-1218/n2/142m_seed4_rope_8k.pt",
+        "sha256": "57b7e471088e836cb7873e0d2b4851dc670b9e36af92fbe9679de656c1f4f9d7",
+        "octets": 567786040,
+        "sidecar": {
+          "parametres": 141935400,
+          "pas": 8000,
+          "seq": 512,
+          "window": 512,
+          "lot": 8,
+          "lr": 0.0001,
+          "graine": 4,
+          "init": "work/nuit-26-11/q28.pt",
+          "positions": "rope",
+          "corpus": "data/corpus_propre/train.txt",
+          "perte_finale": 0.8996967077255249,
+          "ppl_val_sidecar": 3.212316144509005,
+          "duree_entrainement_s": 4536.27
+        }
+      },
+      "val": 2.6834,
+      "val_bis": 2.6834,
+      "test": 2.739,
+      "test_moins_val": 0.0556,
+      "permute": 1931.9756,
+      "courbe": {
+        "L128": 2.8989,
+        "L256": 2.7748,
+        "L512": 2.7408,
+        "L1024": 2.6834
+      },
+      "duree_mesure_s": 51.1,
+      "controles": {
+        "determinisme": true,
+        "permutation_sensible": true,
+        "permutation_seuil": 100.0,
+        "test_superieur_val": true,
+        "corpus_val_conforme": true,
+        "corpus_test_conforme": true,
+        "contamination_val": 0.0
+      },
+      "verdict_porte": {
+        "code": 0,
+        "seuils_appliques": false,
+        "anomalies": [],
+        "avertissements": []
+      }
+    },
+    {
+      "graine": 5,
+      "date_mesure_utc": "2026-12-19T06:03:16+00:00",
+      "version_porte": 2,
+      "source_mesure": "work/nuit-1218/n2/mesure-142m_seed5.json",
+      "source_courbe": "work/nuit-1218/n2/courbe-142m_seed5.json",
+      "commande_mesure": "tools/porte-n2.sh work/nuit-1218/n2/142m_seed5_rope_8k.pt --mode mesure --json work/nuit-1218/n2/mesure-142m_seed5.json",
+      "checkpoint": {
+        "chemin": "work/nuit-1218/n2/142m_seed5_rope_8k.pt",
+        "sha256": "b4f47db5320cc1d2cc723f14767b83b91aa8fd1c611966e9d1c4bf457d80a2f7",
+        "octets": 567786040,
+        "sidecar": {
+          "parametres": 141935400,
+          "pas": 8000,
+          "seq": 512,
+          "window": 512,
+          "lot": 8,
+          "lr": 0.0001,
+          "graine": 5,
+          "init": "work/nuit-26-11/q28.pt",
+          "positions": "rope",
+          "corpus": "data/corpus_propre/train.txt",
+          "perte_finale": 0.9052694439888,
+          "ppl_val_sidecar": 3.1925332292690776,
+          "duree_entrainement_s": 5443.9
+        }
+      },
+      "val": 2.6889,
+      "val_bis": 2.6889,
+      "test": 2.7331,
+      "test_moins_val": 0.0442,
+      "permute": 2011.7918,
+      "courbe": {
+        "L128": 2.8764,
+        "L256": 2.7751,
+        "L512": 2.7469,
+        "L1024": 2.6889
+      },
+      "duree_mesure_s": 54.7,
+      "controles": {
+        "determinisme": true,
+        "permutation_sensible": true,
+        "permutation_seuil": 100.0,
+        "test_superieur_val": true,
+        "corpus_val_conforme": true,
+        "corpus_test_conforme": true,
+        "contamination_val": 0.0
+      },
+      "verdict_porte": {
+        "code": 0,
+        "seuils_appliques": false,
+        "anomalies": [],
+        "avertissements": []
+      }
+    }
+  ],
+  "statistiques": {
+    "n": 5,
+    "ddof": 1,
+    "formule_ecart_type": "ecart-type d'échantillon (n-1)",
+    "val": {
+      "moyenne": 2.68636,
+      "ecart_type_echantillon": 0.003898,
+      "min": 2.6834,
+      "max": 2.692,
+      "etendue": 0.0086,
+      "manque_moyen_au_seuil_2_5": 0.18636,
+      "manque_min_au_seuil_2_5": 0.1834
+    },
+    "test": {
+      "moyenne": 2.7346,
+      "ecart_type_echantillon": 0.009214,
+      "min": 2.7198,
+      "max": 2.7443,
+      "etendue": 0.0245,
+      "manque_moyen_au_seuil_2_5": 0.2346,
+      "manque_min_au_seuil_2_5": 0.2198
+    },
+    "courbe": {
+      "L128": {
+        "moyenne": 2.87584,
+        "ecart_type_echantillon": 0.019521,
+        "min": 2.8523,
+        "max": 2.8989,
+        "etendue": 0.0466
+      },
+      "L256": {
+        "moyenne": 2.77326,
+        "ecart_type_echantillon": 0.008307,
+        "min": 2.7644,
+        "max": 2.7854,
+        "etendue": 0.021
+      },
+      "L512": {
+        "moyenne": 2.74158,
+        "ecart_type_echantillon": 0.006044,
+        "min": 2.7323,
+        "max": 2.7471,
+        "etendue": 0.0148
+      },
+      "L1024": {
+        "moyenne": 2.68636,
+        "ecart_type_echantillon": 0.003898,
+        "min": 2.6834,
+        "max": 2.692,
+        "etendue": 0.0086,
+        "egale_val": true
+      }
+    },
+    "extremes": {
+      "val": {
+        "min_graine": 4,
+        "max_graine": 4
+      },
+      "test": {
+        "min_graine": 3,
+        "max_graine": 3
+      }
+    }
+  },
+  "controles": {
+    "determinisme": {
+      "val_egal_val_bis_pour_les_5": true,
+      "graines": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "permutation": {
+      "graine_permutation": 0,
+      "seuil": 100.0,
+      "toutes_sensibles": true,
+      "min": 1931.9756,
+      "max": 2115.0793,
+      "moyenne": 2038.50666,
+      "ecart_type_echantillon": 77.132396,
+      "valeurs": {
+        "1": 2113.0265,
+        "2": 2115.0793,
+        "3": 2020.6601,
+        "4": 1931.9756,
+        "5": 2011.7918
+      }
+    },
+    "test_superieur_val": {
+      "toutes_graines": true,
+      "min_ecart": 0.0358,
+      "max_ecart": 0.0556,
+      "moyenne_ecart": 0.04824,
+      "ecarts_par_graine": {
+        "1": 0.0533,
+        "2": 0.0523,
+        "3": 0.0358,
+        "4": 0.0556,
+        "5": 0.0442
+      }
+    },
+    "corpus": {
+      "repertoire": "data/corpus_propre",
+      "train_octets": 3244858,
+      "val_octets": 180224,
+      "test_octets": 180224,
+      "sha256_train": "8a1856022ed5eb58e773652fb2fcba827cb9d30958a39c3f2cf05c69efb73a71",
+      "sha256_val": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "sha256_test": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "val_conforme_dans_les_5_json": true,
+      "test_conforme_dans_les_5_json": true,
+      "contamination_val": 0.0,
+      "sha256_val_test_reverifie_localement": true
+    },
+    "verdict_porte": {
+      "codes": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "seuils_appliques": {
+        "1": false,
+        "2": false,
+        "3": false,
+        "4": false,
+        "5": false
+      },
+      "anomalies": [],
+      "avertissements": []
+    },
+    "controle_negatif": "Seuil scientifique < 2,5 non atteint par aucune des 5 graines : val min 2,6834 (manque 0,1834), test min 2,7198 (manque 0,2198) ; moyenne val 2,6864 (manque 0,1864), moyenne test 2,7346 (manque 0,2346). Les controles de porte passent (determinisme, permutation, test > val, corpus intact) ; aucune graine negative dediee."
+  },
+  "seuil_scientifique": {
+    "seuil": 2.5,
+    "atteint": false,
+    "graines_sous_seuil": [],
+    "tous_points_courbe_superieurs_2_5": true,
+    "manque_moyen_val": 0.18636,
+    "manque_min_val": 0.1834,
+    "manque_moyen_test": 0.2346,
+    "manque_min_test": 0.2198
+  },
+  "verdict_descriptif": "Seuil < 2,5 non atteint (0/5 graines) ; val moyenne 2,6864 (ecart-type echantillon 0,0039, min 2,6834, max 2,6920), test moyenne 2,7346 (ecart-type 0,0092, min 2,7198, max 2,7443). La variabilite inter-graines est faible (~24-48x plus petite que le manque au seuil) et ne comble pas l'ecart de 0,1834 (meilleur val) / 0,2198 (meilleur test).",
+  "limites": [
+    "n=5 graines seulement ; statistiques descriptives, pas d'intervalle de confiance ni de test inferentiel.",
+    "Un seul corpus : data/corpus_propre, train 3 244 858 o (3,24 Mo), 8 000 pas = 33 Mo vus (~10 epoques), val/test 180 224 o chacun.",
+    "Une seule recette : un lr (1e-4), une architecture (142 M q28 RoPE 512, lot 8, dim 896, expert-hidden 896), 8 000 pas ; pas de balayage lr/archi/budget.",
+    "Entraînements CUDA (seed 1 CUDA_VISIBLE_DEVICES=0 ; seeds 2-3 GPU0 séquentiels ; seeds 4-5 GPU1/GPU0 lancées en parallèle) : noyaux CUDA possiblement variables, pas de rejeu bit-à-bit ; durées d'entraînement 4 536-5 476 s.",
+    "Pas de graine négative dédiée (aucune graine dégradée volontairement) ; les contrôles négatifs sont la permutation (graine 0) et, en amont, les bras aléatoire / lr 2e-4 / palier 1.",
+    "Une seule évaluation par checkpoint (val deux fois, test une fois, courbe une fois) ; pas d'incertitude du mètre sur les 180 224 o de val/test.",
+    "Mètre CUDA-only (work/n2ac/eval_longueurs.py --rope) : non rejoué ici en CPU ; seuls les JSON de mesure et de courbe sont agrégés.",
+    "PPL n'est pas lecture (règle du miroir) ; aucune généralisation 30B ; la porte < 2,5 reste ouverte.",
+    "Checkpoints (568 Mo chacun) et mètre vivent dans work/ non suivi : non rejouables sur un clone neuf ; la config est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config).",
+    "Seed 1 mesurée le 15/12 avec porte-n2 v1, seeds 2-5 les 18-19/12 avec v2 ; même mètre en paramètres (diff du script = commentaires), mais versions de JSON différentes.",
+    "Le pré-enregistrement graines 2-3 est work/nuit-1218/prereg-n2-seeds.md (et non prereg-n2-seeds23.md, nom cité dans la commande)."
+  ],
+  "ce_qui_pourrait_le_rendre_faux": [
+    "Un changement de mètre, de corpus (sha256 val/test épinglés) ou de recette rendrait la comparaison invalide.",
+    "n=5 : l'écart-type échantillon peut sous-estimer la variabilité réelle ; une graine rare sous 2,5 ne peut être exclue par cette seule description (mais l'écart observé 0,0086 en val est ~20x plus petit que le manque 0,1834).",
+    "La config est lue dans le sidecar non épinglé par le sha256 des poids ; une sidecar erroné passerait inaperçu si le mètre reste conforme.",
+    "Les entraînements CUDA ne sont pas rejoués bit-à-bit ; une différence de noyaux/GPU peut déplacer légèrement les chiffres (d'où l'étendue rapportée).",
+    "L'incertitude du mètre sur 180 224 o (16 fenêtres x 8 lots) n'est pas quantifiée ; le seuil manque de 0,1834.",
+    "Une fuite val/test ou un corpus modifié après mesure invaliderait le chiffre ; contrôles JSON et sha256 locaux conformes, mais work/ n'est pas suivi.",
+    "PPL n'est pas lecture : même sous 2,5, le chiffre ne prouverait pas la restitution (règle du miroir)."
+  ],
+  "prochaine_action": "Ne pas empiler les graines sur le même corpus (variabilité inter-graines ~0,004 en val contre 0,1834 de manque) ; suivre le levier nommé en amont : corpus propre plus large (3,24 Mo ≈ 10 époques).",
+  "fichiers": {
+    "fiche": "reports/rapport-n2-seeds-n5.md",
+    "json": "reports/n2-seeds-n5.json",
+    "sources_lues": [
+      "work/nuit-1218/n2/mesure-142m_seed2.json",
+      "work/nuit-1218/n2/mesure-142m_seed3.json",
+      "work/nuit-1218/n2/mesure-142m_seed4.json",
+      "work/nuit-1218/n2/mesure-142m_seed5.json",
+      "work/nuit-1218/n2/courbe-142m_seed2.json",
+      "work/nuit-1218/n2/courbe-142m_seed3.json",
+      "work/nuit-1218/n2/courbe-142m_seed4.json",
+      "work/nuit-1218/n2/courbe-142m_seed5.json",
+      "work/n2-clean-nuit/mesure-142m.json",
+      "work/n2-clean-nuit/courbe-142m.json",
+      "reports/rapport-n2-porte-propre-142m.md",
+      "reports/n2-porte-propre-142m.json",
+      "work/nuit-1218/prereg-n2-seeds.md",
+      "work/nuit-1218/prereg-n2-seeds45.md"
+    ],
+    "aucun_fichier_existant_modifie": true,
+    "commit": null
+  }
+}

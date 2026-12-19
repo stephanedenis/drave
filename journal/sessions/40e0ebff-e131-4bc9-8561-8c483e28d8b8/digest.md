@@ -23233,3 +23233,724 @@ git add docs/README.md docs/methode/illustrations.md docs/pilotage/README.md doc
 ⏵ Je committe la vague 12 au premier plan (timeout étendu)
 
 - **bash** `{"command": "git commit -m \"Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON\" | tail -6; echo RC:${PIPESTATUS[0]}; git log --oneline -1", "description": "Commit wave12 with extended timeout", "timeoutMs": 3000 … [65 caractères tronqués]`
+
+  ```
+create mode 100644 tools/n2_large_diagnostic.py
+ create mode 100644 tools/r21_entites_bruitees.py
+ create mode 100644 tools/r22_store.py
+ create mode 100644 tools/tests/test_n2_large_diagnostic.py
+ create mode 100644 tools/tests/test_r21_entites_bruitees.py
+ create mode 100644 tools/tests/test_r22_store.py
+RC:0
+822e39cc9 Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N2 seed4 et du démarrage gist appris 160
+
+- **bash** `{"command": "sleep 420; date; echo '--- N2 seed4'; tail -3 work/nuit-1218/n2/142m_seed4.log; ls -l work/nuit-1218/n2/seed4.done 2>/dev/null; echo '--- N2 seed5'; tail -1 work/nuit-1218/n2/142m_seed5.log; echo '--- gist160'; ls -l work/nuit-1218/r21/gist-appris-160.log work/nuit-1218/r21/gist-appris- … [265 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:22:53 EST
+--- N2 seed4
+pas   7150 · perte 0.9224 · PPL val 3.357 · 4049 s
+pas   7200 · perte 0.8815 · PPL val 3.392 · 4078 s
+pas   7250 · perte 0.8985 · PPL val 3.346 · 4106 s
+--- N2 seed5
+pas   4500 · perte 0.9533 · PPL val 3.268 · 3073 s
+--- gist160
+--- git
+822e39cc9 Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Je teste la faisabilité de R21 à 60 documents (réplication)
+
+- **bash** `{"command": "timeout 30 python3 tools/r21_gist.py --unite --documents 60 --sections 12 --conditions full2,full_last,gist,closed_book,wrong_gist 2>&1 | tail -8; echo \"rc:${PIPESTATUS[0]}\"", "description": "Test R21 gist with 60 documents in CPU unite mode", "workdir": "/home/stephane/Data13TB/steph … [20 caractères tronqués]`
+
+  ```
+usage: r21_gist.py [-h] [--modele MODELE] [--corpus CORPUS]
+                   [--documents DOCUMENTS] [--sections SECTIONS]
+                   [--conditions CONDITIONS] [--jetons JETONS]
+                   [--max-entree MAX_ENTREE] [--graine GRAINE] [--json JSON]
+r21_gist.py: error: unrecognized arguments: --unite
+rc:2
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare les réplications N1 seeds 3 (40k et 48k) pour la fin de nuit
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-seed3.md", "content": "# Pré-enregistrement — N1 nat10 40k, graine 3 (troisième graine)\n\n- **Horodatage** : 2026-12-19 00:25 EST (écrit avant lancement).\n- **Question** : les graines 1 et 2 du 40k donnent  … [669 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-seed3.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_40k.sh", "content": "#!/bin/bash\n# Nuit 18→19/12 — N1 nat10 40k seed 3 (GPU1). Pré-reg : prereg-n1-40k-seed3.md\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CU … [1276 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_40k.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_40k_apres_r22.sh", "content": "#!/bin/bash\n# Attend R22 store (GPU0) puis lance N1 40k seed3 sur GPU0.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f work/nuit-1218/r22 … [80 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_40k_apres_r22.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-48k-seed3.md", "content": "# Pré-enregistrement — N1 nat10 48k, graine 3 (troisième graine)\n\n- **Horodatage** : 2026-12-19 00:25 EST (écrit avant lancement).\n- **Question** : les 48k des graines 1 et 2 (11/61  … [565 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-48k-seed3.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_48k.sh", "content": "#!/bin/bash\n# Nuit 18→19/12 — N1 nat10 48k seed 3 (GPU1). Pré-reg : prereg-n1-48k-seed3.md\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CU … [1281 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_48k.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_48k_apres_3mo.sh", "content": "#!/bin/bash\n# Attend N2 3mo (GPU1) puis lance N1 48k seed3 sur GPU1.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f work/nuit-1218/n2-3mo … [75 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_48k_apres_3mo.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige GPU de N1 40k seed3 et vérifie les places de file
+
+- **bash** `{"command": "sed -i 's/export PYTHONPATH=. CUDA_VISIBLE_DEVICES=1/export PYTHONPATH=. CUDA_VISIBLE_DEVICES=0/' work/nuit-1218/lancer_n1_seed3_40k.sh; chmod +x work/nuit-1218/lancer_n1_seed3_40k.sh work/nuit-1218/lancer_n1_seed3_40k_apres_r22.sh work/nuit-1218/lancer_n1_seed3_48k.sh work/nuit-1218/la … [533 caractères tronqués]`
+
+  ```
+OK
+5:export PYTHONPATH=. CUDA_VISIBLE_DEVICES=0
+sam 19 déc 2026 00:23:25 EST
+pas   7300 · perte 0.9214 · PPL val 3.377 · 4134 s
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N2 seed4 pour lancer gist 160 et les files suivantes
+
+- **bash** `{"command": "sleep 420; date; echo '--- N2 seed4'; tail -4 work/nuit-1218/n2/mesure-142m_seed4.log 2>/dev/null; tail -3 work/nuit-1218/n2/courbe-142m_seed4.log 2>/dev/null; ls -l work/nuit-1218/n2/seed4.done 2>/dev/null; echo '--- gist160'; ls -l work/nuit-1218/r21/gist-appris-160.log 2>/dev/null; t … [269 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:30:29 EST
+--- N2 seed4
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,6834   (13.7 s)
+  val   1 024 : 2,6834   (11.8 s, exécution 2)
+--- gist160
+--- N2 seed5
+pas   5150 · perte 0.9843 · PPL val 3.237 · 3513 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de seed4 et du démarrage gist160
+
+- **bash** `{"command": "sleep 120; date; tail -8 work/nuit-1218/n2/mesure-142m_seed4.log; tail -5 work/nuit-1218/n2/courbe-142m_seed4.log 2>/dev/null; ls -l work/nuit-1218/n2/seed4.done 2>/dev/null; echo '--- gist160'; ls -l work/nuit-1218/r21/gist-appris-160.log 2>/dev/null; tail -3 work/nuit-1218/r21/gist-ap … [156 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:32:33 EST
+  val   1 024 : 2,6834   (11.8 s, exécution 2)
+  test  1 024 : 2,7390   (11.9 s)
+  perm. 1 024 : 1931,9756   (12.1 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 2,6834 ; aucun seuil appliqué
+  json         : work/nuit-1218/n2/mesure-142m_seed4.json
+=== mesure seed 4 finie code 0 2026-12-19 00:30:46 ===
+  L256 : 2.7748
+  L512 : 2.7408
+  L1024 : 2.6834
+{"fichier": "142m_seed4_rope_8k.pt", "val": "data/corpus_propre", "positions": "rope", "L128": 2.8989, "L256": 2.7748, "L512": 2.7408, "L1024": 2.6834}
+=== courbe seed 4 finie code 0 2026-12-19 00:31:04 ===
+-rw-r--r--. 1 stephane stephane 29 19 déc 00:31 work/nuit-1218/n2/seed4.done
+--- gist160
+-rw-r--r--. 1 stephane stephane 1265 19 déc 00:31 work/nuit-1218/r21/gist-appris-160.log
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   6%|▋         | 28/434 [00:00<00:01, 257.85it/s]Loading weights:  15%|█▍        | 63/434 [00:00<00:01, 307.88it/s]Loading weights:  23%|██▎       | 99/434 [00:00<00:01, 316.42it/s
+… [852 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3902 (bash: bash work/nuit-1218/lancer_n2_seed4.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lancement N1 40k seed3 (après R22 store) et attente de gist160
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n1_seed3_40k_apres_r22.sh", "description": "Queue N1 40k seed3 after R22 store", "run_in_background": true}`
+
+  ```
+started background job bash-4195
+  ```
+
+- **bash** `{"command": "sleep 300; date; echo '--- gist160'; tail -5 work/nuit-1218/r21/gist-appris-160.log 2>/dev/null; ls -l work/nuit-1218/r21/gist-appris-160.done reports/r21-gist-appris-160.json 2>/dev/null; echo '--- N2 seed5'; tail -1 work/nuit-1218/n2/142m_seed5.log; echo '--- files'; ls -l work/nuit-1 … [286 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:37:40 EST
+--- gist160
+passe 1/2 : résumés
+  résumés 5/30
+  résumés 10/30
+  résumés 15/30
+  résumés 20/30
+--- N2 seed5
+pas   5800 · perte 0.9270 · PPL val 3.280 · 3951 s
+--- files
+--- gpu
+0, 7766 MiB, 100 %
+1, 6189 MiB, 39 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de gist appris 160 et de N2 seed5
+
+- **bash** `{"command": "sleep 300; date; echo '--- gist160'; tail -8 work/nuit-1218/r21/gist-appris-160.log 2>/dev/null; ls -l work/nuit-1218/r21/gist-appris-160.done reports/r21-gist-appris-160.json 2>/dev/null; echo '--- N2 seed5'; tail -2 work/nuit-1218/n2/142m_seed5.log; ls -l work/nuit-1218/n2/seed5.done  … [297 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:42:51 EST
+--- gist160
+  résumés 15/30
+  résumés 20/30
+  résumés 25/30
+  résumés 30/30
+passe 2/2 : réponses
+  réponses 5/30
+  réponses 10/30
+  réponses 15/30
+--- N2 seed5
+pas   6200 · perte 0.8921 · PPL val 3.339 · 4221 s
+pas   6250 · perte 0.9634 · PPL val 3.309 · 4255 s
+--- 16s
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de gist160 et du lancement R21 16 sections
+
+- **bash** `{"command": "sleep 300; date; echo '--- gist160'; tail -12 work/nuit-1218/r21/gist-appris-160.log 2>/dev/null; ls -l work/nuit-1218/r21/gist-appris-160.done reports/r21-gist-appris-160.json 2>/dev/null; echo '--- 16s'; ls -l work/nuit-1218/r21/gist-16sections.log 2>/dev/null; tail -3 work/nuit-1218/ … [300 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:47:55 EST
+--- gist160
+|---|---:|---:|---:|---:|---:|---:|---:|
+| gist_extractif | 0.933 | 0.900 | 0.000 | 0.033 | 587 | 0 | 587 |
+| gist_appris | 0.467 | 0.600 | 0.000 | 0.433 | 608 | 539 | 1147 |
+| gist_appris_plus_derniere | 0.500 | 0.633 | 0.000 | 0.433 | 354 | 1060 | 1414 |
+| full2 | 0.133 | 0.100 | 0.867 | 0.000 | 4823 | 0 | 4823 |
+| closed_book | 0.000 | 0.000 | 0.000 | 1.000 | 100 | 0 | 100 |
+| wrong_gist | 0.000 | 0.000 | 0.400 | 0.433 | 608 | 539 | 1147 |
+
+fidélité du résumé S2 au code du fait : 0.867
+perte gist_appris vs gist_extractif (exactitude) : 0.467
+
+JSON : reports/r21-gist-appris-160.json
+-rw-r--r--. 1 stephane stephane 87417 19 déc 00:46 reports/r21-gist-appris-160.json
+-rw-r--r--. 1 stephane stephane    29 19 déc 00:46 work/nuit-1218/r21/gist-appris-160.done
+--- 16s
+-rw-r--r--. 1 stephane stephane 1286 19 déc 00:46 work/nuit-1218/r21/gist-16sections.log
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   5%|▍         | 21/434 [00:00<00:01, 208.14it/s]Loading weights:  12%|█▏        | 53/434 [00:00<00:01, 260.85it/s]Loading weights:  20%|██        | 88/434 [00:00<00:01, 282.93it/s]Loading weights:  29%|██▊       | 12
+… [900 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3929 (bash: bash work/nuit-1218/lancer_r21_gist_appris_long.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lancement N1 48k seed3 en file et rapport R21 gist appris 160
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n1_seed3_48k_apres_3mo.sh", "description": "Queue N1 48k seed3 after N2 3mo", "run_in_background": true}`
+
+  ```
+started background job bash-4196
+  ```
+
+- **subagent** `{"description": "Rapport R21 gist appris 160", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 60 lignes d'un coup ; lis `reports/r21-gist-appris-160.json` par script python … [1989 caractères tronqués]`
+
+  ```
+started subagent 62a94fc5-79cc-4706-8e2c-f3f26ca0c46d
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de R21 16 sections et de N2 seed5
+
+- **bash** `{"command": "sleep 300; date; echo '--- 16s'; tail -8 work/nuit-1218/r21/gist-16sections.log 2>/dev/null; ls -l work/nuit-1218/r21/gist-16sections.done reports/r21-gist-16sections.json 2>/dev/null; echo '--- N2 seed5'; tail -2 work/nuit-1218/n2/mesure-142m_seed5.log 2>/dev/null; tail -1 work/nuit-12 … [300 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:53:09 EST
+--- 16s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   5%|▍         | 21/434 [00:00<00:01, 208.14it/s]Loading weights:  12%|█▏        | 53/434 [00:00<00:01, 260.85it/s]Loading weights:  20%|██        | 88/434 [00:00<00:01, 282.93it/s]Loading weights:  29%|██▊       | 124/434 [00:00<00:00, 311.03it/s]Loading weights:  37%|███▋      | 159/434 [00:00<00:00, 322.06it/s]Loading weights:  44%|████▍     | 192/434 [00:00<00:00, 323.21it/s]Loading weights:  52%|█████▏    | 225/434 [00:00<00:00, 313.25it/s]Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 313.21it/s]Loading weights:  67%|██████▋   | 291/434 [00:00<00:00, 319.01it/s]Loading weights:  75%|███████▌  | 326/434 [00:01<00:00, 325.77it/s]Loading weights:  83%|████████▎ | 359/434 [00:01<00:00, 322.99it/s]Loading weights:  90%|█████████ | 392/434 [00:01<00:00, 314.84it/s]Loading weights:  98%|█████████▊| 424/434 [00:01<00:00, 307.02it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 314.05it/s]
+modèle chargé · 30 documents · 16 sections · bras ['full2', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+  5/30 documents
+  10/30 documents
+  15/30 doc
+… [96 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de 16 sections et de N2 seed5
+
+- **bash** `{"command": "sleep 300; date; echo '--- 16s'; tail -10 work/nuit-1218/r21/gist-16sections.log 2>/dev/null; ls -l work/nuit-1218/r21/gist-16sections.done reports/r21-gist-16sections.json 2>/dev/null; echo '--- seed5'; tail -4 work/nuit-1218/n2/mesure-142m_seed5.log 2>/dev/null; ls -l work/nuit-1218/n … [332 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:58:19 EST
+--- 16s
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   5%|▍         | 21/434 [00:00<00:01, 208.14it/s]Loading weights:  12%|█▏        | 53/434 [00:00<00:01, 260.85it/s]Loading weights:  20%|██        | 88/434 [00:00<00:01, 282.93it/s]Loading weights:  29%|██▊       | 124/434 [00:00<00:00, 311.03it/s]Loading weights:  37%|███▋      | 159/434 [00:00<00:00, 322.06it/s]Loading weights:  44%|████▍     | 192/434 [00:00<00:00, 323.21it/s]Loading weights:  52%|█████▏    | 225/434 [00:00<00:00, 313.25it/s]Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 313.21it/s]Loading weights:  67%|██████▋   | 291/434 [00:00<00:00, 319.01it/s]Loading weights:  75%|███████▌  | 326/434 [00:01<00:00, 325.77it/s]Loading weights:  83%|████████▎ | 359/434 [00:01<00:00, 322.99it/s]Loading weights:  90%|█████████ | 392/434 [00:01<00:00, 314.84it/s]Loading weights:  98%|█████████▊| 424/434 [00:01<00:00, 307.02it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 314.05it/s]
+modèle chargé · 30 documents · 16 sections · bras ['full2', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+  5/30 documents
+  10/30 documents
+  15/30 doc
+… [92 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 62a94fc5-79cc-4706-8e2c-f3f26ca0c46d sent a message: 
+⏵ Livraison de la fiche R21 gist appris 160 jetons
+
+1. fait — R21 gist appris à résumés 160 j : gist_appris 14/30 (46,7 %) vs extractif 28/30 (93,3 %), perte résiduelle 46,7 pts (+40 pts vs 64 j) ; citation 60,0 % vs 90,0 % ; fidélité code 26/30 (86,7 %) ; 8/30 résumés S2 encore tronqués ; coût total 1 146,7 vs 587,0 jetons ; gist_appris_plus_derniere 15/30 (50,0 %, 1 414,5 j) ; full2 4/30 (13,3 %) ; relation lexicale sceau+maison 14/30 dont 13/30 exacts.
+2. fichiers — créé `reports/rapport-r21-gist-appris-160.md` uniquement ; source lue `reports/r21-gist-appris-160.json`, pré-enregistrement `work/nuit-1218/prereg-r21-gist-appris-long.md`, référence `reports/rapport-r21-gist-appris.md`.
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/r21_gist_appris.py --mesure --documents 30 --sections 12 --jetons-resume 160 --json reports/r21-gist-appris-160.json` ; JSON `drave.r21-gist-appris` v1, 2026-12-19, 30 docs, 6 bras, `gist_appris.correct=0.4667`, `fidelite_s2=0.8667`, perte `0.4666/0.3`.
+4. contrôle négatif — `closed_book` 0/30 exact, 30/30 refus, 0 code inventé (le JSON n'a pas de dénominateur 60) ; `wrong_gist` 0/30 exact, 12/30 (40,0 %) codes inventés, 13/30 (43,3 %) refus ; 0 code inventé dans gist_appris/extractif/plus_derniere.
+5. ce qui pourrait le rendre faux — documents synthétiques à question unique, consigne « garde les entités et codes exacts » (compresseur guidé), auto-résumé par le même 3B, relation sceau/maison mesurée par co-occurrence lexicale non pré-enregistrée, n=30, un modèle/graine/question, 8/30 résumés encore tronqués.
+6. limites — non testé : budget de résumé >160 ou sans plafond, fidélité relationnelle pré-enregistrée, temps de préfill, juge, autres modèles/corpus/graines, cause du faible full2.
+7. prochaine action — relancer la passe résumé sans plafond (ou >160) avec raison d'arrêt, ajouter une métrique relationnelle pré-enregistrée, élucider full2.
+8. diff d'état — ligne en-cours (≤60 mots) : « R2.1 gist appris 160 j : 14/30 exacts (46,7 %) vs extractif 28/30 (93,3 %), perte résiduelle 46,7 pts ; fidélité code 26/30, 8/30 résumés encore tronqués ; coût 1 146,7 vs 587,0 ; contrôle OK ; fiche reports/rapport-r21-gist-appris-160.md. »
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Background subagent 62a94fc5-79cc-4706-8e2c-f3f26ca0c46d finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R21 gist appris 160 jetons livrée
+
+1. fait — R21 gist appris à résumés 160 j : 14/30 exacts (46,7 %) contre extractif 28/30 (93,3 %), perte résiduelle 46,7 pts mais +40 pts vs 64 j ; fidélité code 26/30 (86,7 %) ; 8/30 résumés S2 encore tronqués ; coût 1 146,7 contre 587,0 jetons ; relation « sceau/maison » par co-occurrence lexicale 14/30.
+2. fichiers — créé `reports/rapport-r21-gist-appris-160.md` uniquement ; sources : `reports/r21-gist-appris-160.json`, `work/nuit-1218/prereg-r21-gist-appris-long.md`, `reports/rapport-r21-gist-appris.md`.
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/r21_gist_appris.py --mesure --documents 30 --sections 12 --jetons-resume 160 --json reports/r21-gist-appris-160.json` ; JSON v1 2026-12-19, 30 docs, 6 bras, `gist_appris.correct=0.4667`, `fidelite_s2=0.8667`, perte `0.4666/0.3`.
+4. contrôle négatif — `closed_book` 0/30 exact, 30/30 refus, 0 code inventé (pas de dénominateur 60 dans le JSON) ; `wrong_gist` 0/30 exact, 12/30 (40,0 %) codes inventés, 13/30 (43,3 %) refus.
+5. ce qui pourrait le rendre faux — documents synthétiques à question unique, consigne « garde les entités et codes exacts » (compresseur guidé), auto-résumé par le même 3B, relation mesurée par co-occurrence lexicale, n=30, un modèle/graine/question, 8/30 résumés encore tronqués.
+6. limites — non testé : budget de résumé >160 ou sans plafond, fidélité relationnelle pré-enregistrée, préfill/latence, juge humain, autres modèles/corpus/graines, cause du faible `full2`.
+7. prochaine action — relancer la passe résumé sans plafond (ou >160) avec raison d'arrêt, ajouter une métrique relationnelle pré-enregistrée, élucider `full2`.
+8. diff d'état — ligne pour en-cours : « R2.1 gist appris 160 j : 14/30 exacts (46,7 %) vs extractif 28/30 (93,3 %), perte résiduelle 46,7 pts ; fidélité code 26/30, 8/30 résumés encore tronqués ; coût 1 146,7 vs 587,0 ; contrôle OK ; fiche reports/rapport-r21-gist-appris-160.md. »
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Attente des résultats 16 sections, N2 seed5 et du lancement SFT court/filtre
+
+- **bash** `{"command": "sleep 300; date; echo '--- 16s'; tail -10 work/nuit-1218/r21/gist-16sections.log 2>/dev/null; ls -l work/nuit-1218/r21/gist-16sections.done reports/r21-gist-16sections.json 2>/dev/null; echo '--- seed5'; tail -8 work/nuit-1218/n2/mesure-142m_seed5.log 2>/dev/null; tail -3 work/nuit-1218 … [393 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 01:03:25 EST
+--- 16s
+
+| bras | correct | citation juste | code inventé | refus | jetons d'entrée |
+|---|---:|---:|---:|---:|---:|
+| full2 | 0.167 | 0.033 | 0.733 | 0.000 | 5938 |
+| full_last | 0.633 | 0.233 | 0.400 | 0.000 | 5938 |
+| gist | 0.933 | 0.800 | 0.000 | 0.000 | 649 |
+| closed_book | 0.000 | 0.000 | 0.000 | 1.000 | 100 |
+| wrong_gist | 0.000 | 0.000 | 0.900 | 0.033 | 649 |
+
+JSON : reports/r21-gist-16sections.json
+-rw-r--r--. 1 stephane stephane 44168 19 déc 01:00 reports/r21-gist-16sections.json
+-rw-r--r--. 1 stephane stephane    29 19 déc 01:00 work/nuit-1218/r21/gist-16sections.done
+--- seed5
+  val   1 024 : 2,6889   (13.1 s, exécution 2)
+  test  1 024 : 2,7331   (13.4 s)
+  perm. 1 024 : 2011,7918   (13.2 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 2,6889 ; aucun seuil appliqué
+  json         : work/nuit-1218/n2/mesure-142m_seed5.json
+=== mesure seed 5 finie code 0 2026-12-19 01:03:17 ===
+  L128 : 2.8764
+  L256 : 2.7751
+--- filt16
+modèle chargé · 30 documents · bras ['filtre', 'f
+… [123 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4021 (bash: bash work/nuit-1218/lancer_r21_16sections_apres_gist160.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de seed5 et lancement des rapports 16 sections et N2 seeds n=5
+
+- **bash** `{"command": "sleep 60; date; tail -3 work/nuit-1218/n2/courbe-142m_seed5.log 2>/dev/null; ls -l work/nuit-1218/n2/seed5.done work/nuit-1218/n2/courbe-142m_seed5.json 2>/dev/null; echo '--- filt16'; tail -2 work/nuit-1218/r21/filtre-16sections.log 2>/dev/null; echo '--- SFT court'; tail -3 work/nuit- … [176 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 01:04:31 EST
+  L1024 : 2.6889
+{"fichier": "142m_seed5_rope_8k.pt", "val": "data/corpus_propre", "positions": "rope", "L128": 2.8764, "L256": 2.7751, "L512": 2.7469, "L1024": 2.6889}
+=== courbe seed 5 finie code 0 2026-12-19 01:03:37 ===
+-rw-r--r--. 1 stephane stephane 161 19 déc 01:03 work/nuit-1218/n2/courbe-142m_seed5.json
+-rw-r--r--. 1 stephane stephane  29 19 déc 01:03 work/nuit-1218/n2/seed5.done
+--- filt16
+  5/30 documents
+  10/30 documents
+--- SFT court
+évaluation du checkpoint initial (base non entraînée)...
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3903 (bash: bash work/nuit-1218/lancer_n2_seed5.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vague 11 : rapports N2 seeds 2–5 (n=5) et R21 fenêtre 16 sections
+
+- **subagent** `{"description": "Rapport N2 seeds n=5", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis les JSON par script python ciblé. CPU uniquement.\n\nOBJECT … [1773 caractères tronqués]`
+- **subagent** `{"description": "Rapport R21 16 sections", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis `reports/r21-gist-16sections.json` par script python cib … [1886 caractères tronqués]`
+
+  ```
+started subagent cf5c637f-c9fc-40f7-87a6-1699d5df8707
+  ```
+
+
+  ```
+started subagent d2779b1b-8a52-46c1-8072-7c0d4a4f75d5
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports N2 seeds/R21 16 sections et du filtre 16 sections
+
+- **bash** `{"command": "sleep 480; date; echo '--- filt16'; tail -8 work/nuit-1218/r21/filtre-16sections.log 2>/dev/null; ls -l work/nuit-1218/r21/filtre-16sections.done reports/r21-filtre-16sections.json 2>/dev/null; echo '--- bruitees'; ls -l work/nuit-1218/r21/entites-bruitees.log 2>/dev/null; tail -2 work/ … [382 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 01:12:49 EST
+--- filt16
+| bm25 | 0.933 | 0.333 | 0.000 | 0.000 | 118 |
+| bm25_top3 | 1.000 | 0.033 | 0.000 | 0.000 | 165 |
+| full | 0.167 | 0.033 | 0.733 | 0.000 | 5938 |
+| closed_book | 0.000 | 0.000 | 0.000 | 1.000 | 100 |
+
+filtre : 30/30 bonnes phrases (précision 1.000), 30 phrases exactes
+
+JSON : reports/r21-filtre-16sections.json
+-rw-r--r--. 1 stephane stephane 49617 19 déc 01:09 reports/r21-filtre-16sections.json
+-rw-r--r--. 1 stephane stephane    29 19 déc 01:09 work/nuit-1218/r21/filtre-16sections.done
+--- bruitees
+-rw-r--r--. 1 stephane stephane 1367 19 déc 01:12 work/nuit-1218/r21/entites-bruitees.log
+  20/30 documents
+  25/30 documents
+--- SFT court
+évaluation du checkpoint initial (base non entraînée)...
+--- reports
+-rw-------. 1 stephane stephane 13217 19 déc 01:12 reports/rapport-r21-gist-16sections.md
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4083 (bash: bash work/nuit-1218/lancer_r21_filtre_16sections_apres_gist16.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de la table bruitée et lecture du filtre 16 sections
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/r21-filtre-16sections.json'))\nprint(json.dumps(d.get('resume',{}),ensure_ascii=False)[:1300])\nPY\nsleep 150; date; echo '--- bruitees'; tail -10 work/nuit-1218/r21/entites-bruitees.log 2>/dev/null; ls -l work/nuit-1218/r21/entit … [362 caractères tronqués]`
+
+  ```
+{"filtre": {"n": 30, "correct": 0.9333, "citation_2": 0.3333, "code_invente": 0.0, "refus": 0.0, "entree_jetons_moyen": 118.1}, "filtre_section": {"n": 30, "correct": 0.8333, "citation_2": 0.0, "code_invente": 0.0, "refus": 0.0, "entree_jetons_moyen": 545.3}, "bm25": {"n": 30, "correct": 0.9333, "citation_2": 0.3333, "code_invente": 0.0, "refus": 0.0, "entree_jetons_moyen": 118.1}, "bm25_top3": {"n": 30, "correct": 1.0, "citation_2": 0.0333, "code_invente": 0.0, "refus": 0.0, "entree_jetons_moyen": 165.0}, "full": {"n": 30, "correct": 0.1667, "citation_2": 0.0333, "code_invente": 0.7333, "refus": 0.0, "entree_jetons_moyen": 5937.7}, "closed_book": {"n": 30, "correct": 0.0, "citation_2": 0.0, "code_invente": 0.0, "refus": 1.0, "entree_jetons_moyen": 100.0}, "filtre_instrument": {"phrases_exactes": 30, "bonne_phrase": 30, "n": 30, "precision": 1.0}}
+sam 19 déc 2026 01:15:32 EST
+--- bruitees
+|---|---:|---:|---:|---:|---:|
+| table_exacte | 1.000 | 1.000 | 0.000 | 0.000 | 227 |
+| table_sans_fait | 0.000 | 0.000 | 1.000 | 0.000 | 208 |
+| table_code_voisin | 0.000 | 1.000 | 1.000 | 0.000 | 227 |
+| table_section_fausse | 1.000 | 0.000 | 0.000 | 0.000 | 227 |
+| table_sans_citation | 0.867 |
+… [455 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4163 (bash: bash work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+Agent d2779b1b-8a52-46c1-8072-7c0d4a4f75d5 sent a message: 
+Résultat R21 16 sections : fiche créée dans reports/rapport-r21-gist-16sections.md (seul fichier créé, aucun fichier existant modifié, aucun commit).
+
+1. fait — fiche R21 16 sections bornée 6144 écrite : gist 93,3 % (28/30), citation 80,0 % (24/30), full2 16,7 % (5/30), full_last 63,3 % (19/30), closed_book 0 %, wrong_gist 0 % (90 % codes inventés) ; 20/30 entrées pleines tronquées à 6144 ; jetons 5938 vs 649.
+2. fichiers — créé reports/rapport-r21-gist-16sections.md uniquement ; sources reports/r21-gist-16sections.json, reports/rapport-r21-gist.md, work/nuit-1218/prereg-r21-{16sections-6k,32sections,32sections-8k}.md, journaux r21/gist-{16sections,32sections,32sections-8k}.log.
+3. mesure — CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 16 --conditions full2,full_last,gist,closed_book,wrong_gist --jetons 64 --max-entree 6144 --graine 20261203 --json reports/r21-gist-16sections.json → rc=0, 30/bras, gist 28/30, full2 5/30, full_last 19/30, closed_book 0/30, wrong_gist 0/30 ; 20/30 entrées full à 6144.
+4. contrôle négatif — closed_book 0/30 exact, 30/30 refus ; wrong_gist 0/30 exact, 27/30 codes inventés ; full2 5/30.
+5. ce qui pourrait le rendre faux — 30 docs synthétiques, 1 modèle/graine, gist oracle, troncature gauche 6144 coupe la consigne de citation (0/20 full2 et 1/20 full_last tronqués citent vs 10/10 non tronqués), métriques regex/sous-chaîne, 12 vs 16 confondu par troncature.
+6. limites — 32 sections non mesuré (2 runs OOM CUDA, rc=1, aucun JSON) ; 30 docs synthétiques ; 1 modèle 3B/graine ; n=30 ; pas d'au-delà de 16 sections.
+7. prochaine action — acter l'OOM 32 sections comme négatif d'ingénierie ; si reprise, rejouer avec --max-entree 6144 (troncature déclarée) ou modèle plus léger, sans extrapoler.
+8. diff d'état — R21 16 sections plafond 6144 : fiche rapport-r21-gist-16sections.md ; gist 93,3 % stable, full2 16,7 %, full_last 63,3 %, citation 80 %, troncature 20/30 ; 32 sections non mesuré (OOM CUDA).
+9. commit — aucun.
+10. blocage — aucun ; limite d'ingénierie nommée : OOM CUDA 32 sections.
+
+### 👤 Utilisateur
+
+Background subagent d2779b1b-8a52-46c1-8072-7c0d4a4f75d5 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R21 16 sections écrite ; rapport final :
+
+1. fait — fiche R21 16 sections bornée 6144 : gist 93,3 % (28/30), citation 80,0 % (24/30), full2 16,7 % (5/30), full_last 63,3 % (19/30), closed_book 0 %, wrong_gist 0 % (90 % codes inventés) ; 20/30 entrées pleines tronquées à 6144 ; jetons 5938 vs 649.
+2. fichiers — créé `reports/rapport-r21-gist-16sections.md` uniquement ; sources `reports/r21-gist-16sections.json`, `reports/rapport-r21-gist.md`, `work/nuit-1218/prereg-r21-{16sections-6k,32sections,32sections-8k}.md`, journaux `work/nuit-1218/r21/gist-{16sections,32sections,32sections-8k}.log`.
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 16 --conditions full2,full_last,gist,closed_book,wrong_gist --jetons 64 --max-entree 6144 --graine 20261203 --json reports/r21-gist-16sections.json` → rc=0, 30/bras, gist 28/30, full2 5/30, full_last 19/30, closed_book 0/30, wrong_gist 0/30.
+4. contrôle négatif — closed_book 0/30 exact et 30/30 refus ; wrong_gist 0/30 exact, 27/30 codes inventés ; full2 5/30.
+5. ce qui pourrait le rendre faux — 30 docs synthétiques, 1 modèle/graine, gist oracle, troncature gauche 6144 coupe la consigne de citation (0/20 full2 et 1/20 full_last tronqués citent vs 10/10 non tronqués), métriques regex/sous-chaîne, 12 vs 16 confondu par troncature.
+6. limites — 32 sections non mesuré (2 runs OOM CUDA, rc=1, aucun JSON) ; 30 docs synthétiques ; 1 modèle 3B/graine ; n=30 ; pas d'au-delà de 16 sections.
+7. prochaine action — acter l'OOM 32 sections comme négatif d'ingénierie ; si reprise, rejouer avec `--max-entree 6144` (troncature déclarée) ou modèle plus léger, sans extrapoler.
+8. diff d'état — R21 16 sections plafond 6144 : fiche `rapport-r21-gist-16sections.md` ; gist 93,3 % stable, full2 16,7 %, full_last 63,3 %, citation 80 %, troncature 20/30 ; 32 sections non mesuré (OOM CUDA).
+9. commit — aucun.
+10. blocage — aucun ; limite d'ingénierie nommée : OOM CUDA 32 sections.
+
+### 🤖 Assistant
+
+⏵ Vague 11 : rapports R21 filtre 16 sections et table d'entités bruitée
+
+- **subagent** `{"description": "Rapport R21 filtre 16 sections", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis `reports/r21-filtre-16sections.json` par script p … [1785 caractères tronqués]`
+- **subagent** `{"description": "Rapport R21 table bruitée", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis `reports/r21-entites-bruitees.json` par script python  … [1745 caractères tronqués]`
+
+  ```
+started subagent 74d2f4c9-098e-4f99-876c-250380a7557e
+  ```
+
+
+  ```
+started subagent c0004aeb-eda4-4faf-aa41-3cebddb49b4f
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports N2 seeds/filtre16/bruitée et du SFT court
+
+- **bash** `{"command": "sleep 420; date; echo '--- SFT court'; tail -8 work/nuit-1218/r31-sft-court.log 2>/dev/null; ls -l work/nuit-1218/r31-sft-court.done reports/r31-sft-court.json 2>/dev/null; echo '--- N2 3mo'; tail -1 work/nuit-1218/n2-3mo/142m_3mo.log 2>/dev/null; echo '--- reports'; ls -l reports/rappo … [297 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 01:23:16 EST
+--- SFT court
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 1024, device cuda
+pas 100/800 · perte 0.0007 · 62.8s
+pas 200/800 · perte 0.0031 · 128.4s
+pas 300/800 · perte 0.0014 · 194.1s
+pas 400/800 · perte 0.0006 · 258.7s
+pas 500/800 · perte 0.0005 · 320.2s
+pas 600/800 · perte 0.0002 · 381.9s
+--- N2 3mo
+pas   1050 · perte 1.4834 · PPL val 3.367 · 594 s
+--- reports
+-rw-------. 1 stephane stephane 18202 19 déc 01:17 reports/rapport-n2-seeds-n5.md
+-rw-------. 1 stephane stephane 17796 19 déc 01:22 reports/rapport-r21-entites-bruitees.md
+--- git
+822e39cc9 Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent cf5c637f-c9fc-40f7-87a6-1699d5df8707 sent a message: 
+N2 142 M graines 1–5 (n=5) terminé. Fichiers créés uniquement : reports/rapport-n2-seeds-n5.md et reports/n2-seeds-n5.json (JSON strict allow_nan=False, 20051 octets). Aucun fichier existant modifié, aucun git add/commit, en-cours/roadmap/AGENTS/journal non touchés.
+Chiffres (n=5, écart-type échantillon ddof=1) : val moyenne 2,6864 ± 0,0039, min 2,6834 (g.4), max 2,6920 (g.2), étendue 0,0086 ; test moyenne 2,7346 ± 0,0092, min 2,7198 (g.3), max 2,7443 (g.2), étendue 0,0245 ; courbe L128 2,8758 ± 0,0195, L256 2,7733 ± 0,0083, L512 2,7416 ± 0,0060, L1024 = val 2,6864 ± 0,0039. Par graine val/test : g1 2,6835/2,7368 ; g2 2,6920/2,7443 ; g3 2,6840/2,7198 ; g4 2,6834/2,7390 ; g5 2,6889/2,7331. Seuil <2,5 non atteint : 0/5 graines, manque moyen val 0,1864, test 0,2346 ; meilleur val manque 0,1834. Variabilité inter-graines ~24–48× plus petite que le manque au seuil.
+Contrôles : déterminisme val==val_bis 5/5 ; permutation 1931,9756–2115,0793 > 100 (moyenne 2038,5067 ± 77,1324) ; test>val 5/5 ; corpus conforme (sha256 val/test recalculés = JSON, contamination_val 0,0) ; verdict porte code 0, aucune anomalie/avertissement, seuils non appliqués.
+Réserve documentée : le pré-enregistrement graines 2–3 réel est work/nuit-1218/prereg-n2-seeds.md (pas prereg-n2-seeds23.md, nom cité dans la commande) ; référencé sans réécriture. Seed 1 mesurée avec porte-n2 v1 (15/12), seeds 2–5 avec v2 (18–19/12), mêmes paramètres de mètre (v2 = re-pin/archive), mentionné en limite. Limites : n=5, corpus 3,24 Mo (~10 époques), un lr/archi, entraînements CUDA (seeds 4–5 parallèles GPU1/GPU0), pas de graine négative dédiée, mètre CUDA-only non rejoué, sidecar non épinglé par sha256, PPL n'est pas lecture, checkpoints work/ non suivis.
+Validation exécutée : script Python de relecture stricte + recalcul indépendant depuis les 10 JSON sources -> "VALIDATION FINALE OK: JSON strict sans NaN, 5 mesures conformes, stats ddof=1, 5/5 controles, 0/5 < 2,5", exit 0. git status cible : ?? reports/n2-seeds-n5.json ; ?? reports/rapport-n2-seeds-n5.md.
+Ligne proposée en-cours (non appliquée) : « N2 142 M graines 1–5 (n=5) : val 2,6864 ± 0,0039, test 2,7346 ± 0,0092, 0/5 < 2,5 (manque 0,1834) ; contrôles OK (déterminisme, permutation, test > val, corpus) ; variabilité faible ; prochain levier : corpus propre plus large. » Prochaine action : corpus propre plus large (pas plus de graines sur ce corpus). Commit : aucun. Blocage : aucun.
+
+### 👤 Utilisateur
+
+Background subagent cf5c637f-c9fc-40f7-87a6-1699d5df8707 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livraison de la fiche N2 graines 1–5 et du JSON strict
+1. Fait — N2 142 M graines 1–5 (n=5) : val 2,6864 ± 0,0039 (min 2,6834, max 2,6920), test 2,7346 ± 0,0092 (min 2,7198, max 2,7443) ; 0/5 graine < 2,5 (manque 0,1864 val, 0,2346 test).
+2. Fichiers — reports/rapport-n2-seeds-n5.md ; reports/n2-seeds-n5.json (créés seuls ; aucun existant modifié).
+3. Mesure — script Python de relecture stricte + recalcul des 10 JSON sources (statistics.mean/stdev ddof=1, contrôles) : « VALIDATION FINALE OK: JSON strict sans NaN, 5 mesures conformes, stats ddof=1, 5/5 controles, 0/5 < 2,5 », exit 0.
+4. Contrôle négatif — le seuil scientifique < 2,5 échoue pour les 5 graines (val min 2,6834, test min 2,7198) ; aucun contrôle de porte n'échoue (déterminisme, permutation 1932–2115 > 100, test > val, corpus intact).
+5. Ce qui pourrait le rendre faux — n=5, une seule recette (init q28, lr 1e-4, archi 142 M, corpus 3,24 Mo), entraînements CUDA non rejoués bit-à-bit, sidecar config non épinglé par sha256, incertitude du mètre sur 180 224 o non quantifiée, PPL n'est pas lecture.
+6. Limites — non testé : autre lr/architecture/budget, autre corpus, n>5, graine négative dédiée, intervalle de confiance, généralisation 30B ; mètre CUDA-only non rejoué en CPU ; checkpoints work/ non suivis ; seed 1 en porte v1 vs seeds 2–5 v2 ; prereg réel prereg-n2-seeds.md (pas prereg-n2-seeds23.md).
+7. Prochaine action — ne pas empiler les graines (effet ~0,004 vs manque 0,1834) ; suivre le levier nommé en amont : corpus propre plus large (3,24 Mo ≈ 10 époques).
+8. Diff d'état — en-cours (non écrit) : « N2 142 M graines 1–5 (n=5) : val 2,6864 ± 0,0039, test 2,7346 ± 0,0092, 0/5 < 2,5 (manque 0,1834) ; contrôles OK (déterminisme, permutation, test > val, corpus) ; variabilité faible ; prochain levier : corpus propre plus large. »
+9. Commit — aucun (pas de git add).
+10. Blocage — aucun.
+
+### 👤 Utilisateur
+
+Agent c0004aeb-eda4-4faf-aa41-3cebddb49b4f sent a message: 
+Rapport R21 entités bruitées complété : reports/rapport-r21-entites-bruitees.md (seul fichier modifié, aucun commit/git add ; preregistrement.md référencé sans modification, sha256 inchangé 04b79f8a…).
+
+Chiffres vérifiés dans reports/r21-entites-bruitees.json (drave.r21-entites-bruitees v1, 7 bras × 30 doc, 2026-12-19, resume recalculé = details) : table_exacte 30/30 correct, 30/30 citation, 0 inventé, 0 refus, 226,7 j (30/30 sorties identiques au bras table de r21-entites.json) ; table_sans_fait 0/30 correct, 0/30 citation, 30/30 code inventé (16 « sceau voisin » section 5, 14 « ancien sceau » section 7, 30/30 citent la section source), 0 refus, 207,6 j ; table_code_voisin 0/30 correct, 30/30 citation, 30/30 code inventé (30/30 = code voisin), 226,7 j ; table_section_fausse 30/30 correct, 0/30 citation (30/30 citent 3), 226,7 j ; table_sans_citation 26/30 correct (86,7 %), 0/30 citation (27 citent 1, 1 cite 4, 2 sans numéro), 2/30 code inventé (6,7 %), 2/30 malformés non classés, 200,7 j ; closed_book 0/30, 100 % refus, 100,0 j ; wrong_table 0/30, 100 % code inventé (30/30 codes voisins), 226,7 j.
+
+Contrôles : `python3 tools/r21_entites_bruitees.py --unite` vert (30 doc · 12 sections · 7 bras · contrôles tous verts) ; 8 tests CPU OK ; seules vérifications CPU rejouées (aucun GPU). Fiche : 10 premières lignes = chiffre/mesure/dispositif/contrôle négatif/ce qui pourrait le rendre faux (+ prereg, critère, outils, statut), tableau comparatif 7 bras, comparaison table exacte R21 (30/30, 226,7 j, sorties identiques), contrôles, ce qui pourrait le rendre faux, limites, commandes, prochaine action.
+
+Ligne pour en-cours (≤60 mots) : « R21 bruitée mesurée : table exacte 30/30, 226,7 j (identique R21) ; sans fait 0/30 ; code voisin 0/30 ; section fausse 30/30 mais 0 % citation ; sans citation 26/30, 0 % citation ; contrôles 0/30. Le 30/30 mesure la fidélité à la ligne, pas la résistance au bruit. Fiche reports/rapport-r21-entites-bruitees.md ; prochaine : bruits combinés, table sans oracle. »
+
+### 🤖 Assistant
+
+⏵ Attente du rapport filtre 16 sections pour intégrer la vague 13
+
+- **bash** `{"command": "sleep 180; date; ls -l reports/rapport-r21-filtre-16sections.md 2>/dev/null; tail -6 work/nuit-1218/r31-sft-court.log 2>/dev/null; ls -l work/nuit-1218/r31-sft-court.done reports/r31-sft-court.json 2>/dev/null; echo '--- N2 3mo'; tail -1 work/nuit-1218/n2-3mo/142m_3mo.log; echo '--- git … [180 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 01:26:37 EST
+-rw-------. 1 stephane stephane 20858 19 déc 01:25 reports/rapport-r21-filtre-16sections.md
+pas 500/800 · perte 0.0005 · 320.2s
+pas 600/800 · perte 0.0002 · 381.9s
+pas 700/800 · perte 0.0002 · 444.6s
+pas 800/800 · perte 0.0001 · 507.3s
+checkpoint sauvé: work/r31-sft/q28-r31-court.pt
+évaluation finale...
+--- N2 3mo
+pas   1400 · perte 1.5097 · PPL val 3.343 · 792 s
+--- git
+822e39cc9 Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON
+  ```
+
+### 👤 Utilisateur
+
+Background subagent c0004aeb-eda4-4faf-aa41-3cebddb49b4f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R21 bruitée complétée et vérifiée
+
+1. Fait — fiche `reports/rapport-r21-entites-bruitees.md` complétée avec la mesure GPU : 7 bras × 30 documents ; `table_exacte` 30/30, 30/30 citation, 0 inventé, 0 refus, 226,7 j (identique R21) ; `table_sans_fait` 0/30, 30/30 inventé, 0 refus, 207,6 j ; `table_code_voisin` 0/30, 30/30 citation, 30/30 inventé (code voisin), 226,7 j ; `table_section_fausse` 30/30, 0/30 citation, 226,7 j ; `table_sans_citation` 26/30 (86,7 %), 0/30 citation, 2/30 inventé, 2/30 malformés, 200,7 j ; `closed_book` 0/30, 100 % refus, 100,0 j ; `wrong_table` 0/30, 100 % inventé, 226,7 j.
+2. Fichiers — modifié uniquement `reports/rapport-r21-entites-bruitees.md` ; référencé sans modification `work/r21-entites-bruitees/preregistrement.md` (SHA-256 inchangé) ; JSON lu `reports/r21-entites-bruitees.json` ; comparaison `reports/rapport-r21-table-entites.md`.
+3. Mesure — `python3 tools/r21_entites_bruitees.py --unite` → 30 documents · 12 sections · 7 bras · contrôles tous verts ; `python3 -m unittest tools.tests.test_r21_entites_bruitees -v` → 8 tests CPU verts ; relecture JSON : `resume` conforme au recalcul `details`, 30/30 sorties `table_exacte` identiques à `reports/r21-entites.json` (226,7 j).
+4. Contrôle négatif — `closed_book` 0/30 correct, 100 % refus ; `wrong_table` 0/30 correct, 100 % codes inventés (30/30 codes du document voisin), 0 refus ; code cible absent 30/30 des prompts.
+5. Ce qui pourrait le rendre faux — table oracle synthétique, une seule dégradation, ligne cible toujours 2e/6, voisin déterministe, décalage +1 global, n = 30, un seul modèle/graine/question, codes courts saillants, convention de citation (0/2), 2/30 sorties malformées non classées, jetons réels ≠ estimations CPU.
+6. Limites — aucun autre modèle/taille/quantification/température/graine, aucun bruit combiné, table sans oracle ou corpus réel, autre position du fait, analyse statistique ou mesure des jetons/temps de sortie.
+7. Prochaine action — reporter le résultat dans l'état et le récit lors de la clôture par l'agent principal (hors périmètre), puis tester bruits combinés, table sans oracle et autre position du fait.
+8. Diff d'état — ligne pour `en-cours` (≤ 60 mots) : « R21 bruitée mesurée : table exacte 30/30, 226,7 j (identique R21) ; sans fait 0/30 ; code voisin 0/30 ; section fausse 30/30 mais 0 % citation ; sans citation 26/30, 0 % citation ; contrôles 0/30. Le 30/30 mesure la fidélité à la ligne, pas la résistance au bruit. Fiche reports/rapport-r21-entites-bruitees.md ; prochaine : bruits combinés, table sans oracle. »
+9. Commit — aucun (aucun `git add`, aucun autre fichier touché).
+10. Blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Je prépare l'intégration de la vague 13 (N2 n=5, R21 16s/filtre/bruitée/gist160)
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4; echo '--- README top lines'; awk '{print NR, NF}' reports/README.md | sort -k2 -nr | head -10; wc -w reports/README.md", "description": "Get counts and README line word sizes", "workdir": … [51 caractères tronqués]`
+
+  ```
+1187 fiches → reports/INDEX.md
+  revue de documentation · 1190 fiche(s) · 1667 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1186 fichiers, le disque en a 1190
+     · compteurs : en-cours.md dit 1662 JSON, le disque en a 1667
+--- README top lines
+113 152
+109 79
+79 64
+61 61
+84 53
+59 53
+62 50
+83 49
+77 49
+73 44
+2793 reports/README.md
+  ```
+
+### 👤 Utilisateur
+
+Agent 74d2f4c9-098e-4f99-876c-250380a7557e sent a message: 
+Fiche créée : `reports/rapport-r21-filtre-16sections.md` (seul fichier écrit ; aucun fichier existant modifié, pas de git add/commit, ni en-cours/roadmap/AGENTS/journal).
+
+Chiffres vérifiés directement dans `reports/r21-filtre-16sections.json` (n=30 par bras, 16 sections, graine 20261203, run rc=0 2026-12-19 01:09:14) :
+- filtre 93,3 % (28/30), citation_2 33,3 % (10/30), code inventé 0, refus 0, 118,1 jetons (118–119) ;
+- filtre_section 83,3 % (25/30), citation_2 0/30, 545,3 jetons ; 5 échecs avec sortie seule « (section 16) » sans code ;
+- bm25 93,3 % (28/30), citation_2 33,3 % (10/30), 118,1 jetons ;
+- bm25_top3 100 % (30/30), mais citation_2 = **1/30 (3,3 %)** et NON 0/30 (29 sorties citent §1, doc07 cite §2) ; 165,0 jetons ;
+- full 16,7 % (5/30), citation_2 3,3 % (1/30), code inventé 73,3 % (22/30), refus 0, 5 937,7 jetons ; **20/30 entrées à 6 144** (non tronquées 4 847–6 079) ; 4 des 5 bons full sont tronqués (doc10/15/17/21), doc03 non tronqué (4 847) ;
+- closed_book 0/30 exact, 30/30 refus (« inconnu »), citation inventée §4 sur 30/30, 100 jetons ;
+- instrument filtre : 30/30 phrases exactes, 30/30 bonne phrase, précision 1,0 ; les 2 échecs filtre (doc01 : « (Section 1) », doc25 : « (Vers 4ème phrase du texte) (section N) ») sont des échecs de génération, pas de sélection.
+- `citation_2` est un numéro deviné pour filtre/bm25/bm25_top3 (prompts sans étiquette de section) et structurellement 0 pour filtre_section (étiquette « Section 16. ») ; à interpréter avec prudence, expliqué dans la fiche.
+
+Point important : `reports/rapport-r21-filtre.md` **n'existe pas** (absent du disque et de l'historique Git). Références 12 sections prises dans `reports/rapport-r21-gist.md` §3 quinquies (deux graines : filtre 88,3 %, full 10,0 %, bm25_top3 98,3 %) et `reports/r21-filtre.json` graine 20261203 seule : filtre 93,3 %, full 13,3 %, 3/30 tronqués. Le 88,3 % = moyenne graine1 93,3 % + graine2 83,3 %. À graine appariée 12→16 sections : filtre 93,3 % = 93,3 %, sorties identiques 30/30 ; bm25 identiques 30/30 ; closed_book identiques 30/30 ; filtre_section 83,3 % = 83,3 % (jetons 492,7→545,3, refus 2/30→0/30) ; bm25_top3 100 % = 100 % (citation_2 3/30→1/30) ; full 4/30→5/30 (+1 cas), troncature 3/30→20/30.
+
+Recoupement gist 16 sections : `full` a exactement les mêmes agrégats que `full2` (5/30, 20/30 à 6 144, 22/30 codes inventés, 5 937,7 jetons) ; gist 93,3 % (28/30) à 648,9 jetons ; closed_book 0/30 refus 30/30 ; 32 sections OOM CUDA non mesuré, aucun chiffre inventé. Autres réserves : champ `date` JSON codé en dur `2026-12-04` ; troncature non marquée dans le JSON (inférée de entree_jetons==6144, tranche gauche = derniers jetons) ; lexique 14+8 modificateurs et entité fixés à la main (prereg dit « oracle d'entité ») ; n=30, une seule graine, un seul modèle 3B.
+
+Prochaine action proposée : reconstituer/acter la référence 12 sections absente ; rejouer la graine 20261204 à 16 sections ; 32 sections seulement avec budget tenant en VRAM (ex. 6144) en déclarant la troncature.
+
+Ligne pour en-cours (42 mots) : R2.1 : fiche R21 filtre classique 16 sections (`reports/rapport-r21-filtre-16sections.md`) écrite depuis le JSON ; filtre 93,3 % (28/30), bm25_top3 100 % (citation §2 1/30), full 16,7 % (20/30 tronqués), closed_book 0/100 % refus ; `rapport-r21-filtre.md` 12 sections absente ; prochaine : 2e graine à 16 sections.
+
+### 👤 Utilisateur
+
+Background subagent 74d2f4c9-098e-4f99-876c-250380a7557e finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R21 filtre 16 sections écrite, vérifiée et transmise
+1. Fait — fiche `reports/rapport-r21-filtre-16sections.md` créée : filtre 93,3 % (28/30), bm25_top3 100 % (citation §2 1/30), full 16,7 % (22/30 codes inventés, 20/30 tronqués à 6 144), closed_book 0 %/100 % refus ; instrument 30/30, précision 1,0.
+2. Fichiers — créé `reports/rapport-r21-filtre-16sections.md` uniquement ; sources `reports/r21-filtre-16sections.json`, `work/nuit-1218/prereg-r21-filtre-16sections.md`, `reports/rapport-r21-gist.md`, `reports/r21-filtre.json`, `reports/rapport-r21-gist-16sections.md` ; `reports/rapport-r21-filtre.md` absent.
+3. Mesure — lecture Python ciblée du JSON : tous les effectifs et les 10 premières lignes (chiffre/mesure/dispositif/contrôle négatif/ce qui pourrait le rendre faux) confirmés ; `git status --short` : seul le fichier autorisé créé.
+4. Contrôle négatif — `closed_book` 0/30 exact et 30/30 refus ; `full` 22/30 codes inventés ; `filtre_section` 5/30 échoue avec seul « (section 16) » sans code ; 2 échecs `filtre` sur phrase extraite correcte.
+5. Ce qui pourrait le rendre faux — troncature gauche à 6 144 non marquée dans le JSON (20/30 `full`), lexique de modificateurs et entité fixés à la main, n = 30 avec un seul modèle 3B et une seule graine, `citation_2` deviné sur les bras sans étiquette, `rapport-r21-filtre.md` absent, champ `date` JSON codé en dur à `2026-12-04`.
+6. Limites — 32 sections non mesuré (OOM CUDA côté gist, aucun chiffre inventé) ; autres modèles, graines, corpus et questions non testés ; nombre de jetons coupés par document inconnu ; 12 sections comparées sur graine appariée (`filtre` 93,3 % = 93,3 %, sorties identiques 30/30) et agrégat deux graines (88,3 %).
+7. Prochaine action — acter/reconstituer la fiche 12 sections absente, rejouer la graine 20261204 à 16 sections pour un appariement deux graines, et n'aborder 32 sections qu'avec un budget tenant en VRAM (ex. 6 144) en déclarant la troncature.
+8. Diff d'état — R2.1 : fiche R21 filtre classique 16 sections (`reports/rapport-r21-filtre-16sections.md`) écrite depuis le JSON ; filtre 93,3 % (28/30), bm25_top3 100 % (citation §2 1/30), full 16,7 % (20/30 tronqués), closed_book 0/100 % refus ; `rapport-r21-filtre.md` 12 sections absente ; prochaine : 2e graine à 16 sections.
+9. Commit — aucun (pas de `git add`).
+10. Blocage — aucun (`reports/rapport-r21-filtre.md` absent, contourné par `rapport-r21-gist.md` et les JSON à 12 sections).
+
+### 🤖 Assistant
+
+⏵ J'intègre la vague 13 (N2 n=5, R21 gist160/16s/filtre/bruitée) dans les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [6209 caractères tronqués]`
+
+  ```
+bullets [6, 15, 17, 14, 18, 16, 37, 12, 23, 4, 5, 6, 14, 14, 20, 12, 16, 11, 11, 14, 6, 5, 42, 75, 60, 51, 58, 59, 55, 64, 88, 43, 13, 33, 13, 12, 24]
+  en-cours · 1837 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **R / D / décisions (17–19/12).** **R31** difficile 6/24, co
+2789 reports/README.md
+  1187 fiches → reports/INDEX.md
+  revue de documentation · 1190 fiche(s) · 1667 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je compacte la puce R et committe la vague 13
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **R / D / décisions'); e=t.index('\\n',s)\nnew=\"- **R / D / décisions (17–19/12).** **R31** difficile 6/24, courts, SFT 1/24 ; **R21** table 30/30 ; bruitée : sans fait/voisin 0 … [1860 caractères tronqués]`
