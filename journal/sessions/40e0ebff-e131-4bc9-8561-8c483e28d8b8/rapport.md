@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 25.9 h |
-| Tours | 4 |
-| Messages | 1158 |
-| Appels d'outils | 1186 |
-| Fichiers touchés | 62 |
-| Commandes | 954 |
-| Sous-agents | 69 |
-| Commits | 40 |
+| Durée | 26.8 h |
+| Tours | 6 |
+| Messages | 1202 |
+| Appels d'outils | 1246 |
+| Fichiers touchés | 64 |
+| Commandes | 977 |
+| Sous-agents | 71 |
+| Commits | 41 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -28,6 +28,9 @@
 - **complete** — Nuit du 18 au 19/12 2026 : en mode nuit (19:30–08:00) et carpe-diem, enchaîner des tâches mesurables du roadmap à forte composante locale (GPU/CPU/OCR/entraînements/portes) via des sous-agents légers, avec préparation avant 19:30, intégration, état/journal/rapports, commits et push jusqu'au réveil à
 … [7 caractères tronqués]
 - **create** — Poursuite de la nuit du 19/12/2026 jusqu'à 12:00 HNE en mode carpe-diem : enchaîner des tâches mesurables du roadmap à forte composante locale via sous-agents légers, avec pré-enregistrements, runs GPU/CPU, fiches/JSON, état/journal/commits/push, puis passe complète et clôture avant midi.
+- **complete** — Poursuite de la nuit du 19/12/2026 jusqu'à 12:00 HNE en mode carpe-diem : enchaîner des tâches mesurables du roadmap à forte composante locale via sous-agents légers, avec pré-enregistrements, runs GPU/CPU, fiches/JSON, état/journal/commits/push, puis passe complète et clôture avant midi.
+- **create** — Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisab
+… [49 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -38,6 +41,10 @@
 **Tour 3** — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. Fais ça toute la nuit, en utilisant les tâches qui dépendfent le plus des ressources locales et le moins de rélexions profondes dsh. je serai de retour demain 8h. D'ici là soit autonome et rappelle-toi du mode carpe-diem qu'on a défini.
 
 **Tour 4** — continue jusqu'à midi
+
+**Tour 5** — Étudie les travaux de  Julian D. Michels (Sophontic AI)
+
+**Tour 6** — fais les trois suites concrètes — (a) une fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) un protocole « porte-perturbation » appliqué à nos jeux R31/R21 ; (c) une inspection locale de QSD (build Lean, 55 obligations) pour voir ce qui est réutilisable. Je peux faire l'un des trois si tu veux.
 
 ## 2. Déroulé, étape par étape
 
@@ -174,7 +181,7 @@ Les décisions restantes (run 30B
 
 ### Tour 4 — continue jusqu'à midi
 
-*41 appels d'outils.* Actions notables :
+*44 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check date, git state and session status
@@ -190,11 +197,73 @@ Les décisions restantes (run 30B
 - bash — Wait 3 min for table seed2 completion
 - sous-agent — Rapport R21 table seed2
 - bash — Wait 5 min and check store seed2/SFT seed2
-- … et 22 autres
+- … et 25 autres
 
 **Synthèse produite :**
 
-⏵ Commit/push final de la clôture du matin
+⏵ Travail poursuivi jusqu'à 11 h 25 : réplications mesurées, passe matin verte, tout poussé
+
+**Reprise 08 h 40 → 11 h 25** (consigne « continue jusqu'à midi »)
+
+**Réplications courtes pré-enregistrées**
+- **R31 SFT court graine 2** (q28, maxlen 1 024, 800 pas, 1 633,7 s) : test **8/24** (= graine 1, > baseline 6/24, seuil ≥7/24 atteint) mais contrôles **70/72** inconnu (closed_book 36/36, wrong_gist 34/36, **1 code cible émis**, 2 émis) → **négatif partiel** ; progrès vs graine 1 (62/72, 3 cibles). Fiche `reports/rapport-r31-sft-court-seed2.md`.
+- **R21 table d'entités graine 20261204** : **30/30** stable (100 % citation, **227,0 j**), table_plus_derniere 90 %, gist 93,3 %, full2 6,7 % (93,3 % inventé), closed_book 0 %/100 % refus, wrong_table 0 %/100 % inventé → répliqué. Fiche `reports/rapport-r21-table-entites-seed2.md`.
+- **R22 magasin/relecture graine 20261204** : **29/30 (96,7 %)** correct/citation, 0 inventé, **122 j** ; oracle 93,3 %, full2 6,7 %, sans_store/closed_book 0 %/100 % refus → critère pré-enregistré positif. Fiche `reports/rapport-r22-store-seed2.md`.
+
+**Passe complète du matin** (`work/portes/matin-1219/`) : **113 portes, 111 vertes, 2 rouges tolérées** (`indice` 841 s, `melange` 104 s), 09 h 17 → 11 h 17 ; `lecteur`, `vision`, `interlingua`, `codec-listes`, `rsn`, `n2`, `sessions`, `reflexe` vertes ; aucune autre rouge.
+
+**Clôture** — `en-cours` 1 771 mots, **1 201 fiches / 1 678 JSON**, `reports/README.md` 2 800 mots, `references-non-regression.md` à jour (passes nuit et matin), tous les validateurs verts. Commit **`ff2f258c9`** poussé sur `s/v7`, arbre propre, aucune réservationGPU active. Bilan complet et extension du matin dans `work/bilan-nuit-1218.md` (§ 7).
+
+### Tour 5 — Étudie les travaux de  Julian D. Michels (Sophontic AI)
+
+*26 appels d'outils.* Actions notables :
+
+- web_search
+- web_fetch
+
+**Synthèse produite :**
+
+⏵ Étude critique des travaux de Julian D. Michels et de SophonticAI
+
+**Synthèse en une phrase.** Le programme de Julian D. Michels (Sophontic Inc. / SophonticAI) est un corpus très ambitieux, public et reproductible — 14 papiers, poids, évaluation contrefactuelle et une algèbre formelle `QSD` — mais sa revendication centrale (« un raisonneur latent de 124M dépasse les modèles conventionnels par un changement de régime ») n'est pas établie : un contrôle indépendant reproduit le score 3 000/3 000 tout en montrant qu'un raccourci de surface et un fine-tuning GPT-2 ordinaire l'obtiennent aussi. Ce qui reste le plus solide et le plus intéressant n'est pas le 124M en soi, mais **la méthode d'évaluation par paires contrefactuelles** et **l'algèbre formelle QSD**.
+
+---
+
+\## 1. Qui est Julian D. Michels et quel est le corpus ?
+
+- **Auteur principal** : Julian D. Michels, présenté comme fondateur/auteur chez **Sophontic Inc.** ; les dépôts publics sont sous l'organisation GitHub **SophonticAI** et le profil PhilPeople est « Julian Michels (Sophontic Labs) » ([PhilPeople](https://philpeople.org/profiles/julian-michels), [PhilArchive](https://philarchive.org/rec/MICSGR)).
+- **Deux dépôts publics** (consultés le 19/12/2026) :
+  - [SophonticAI/Geometric-Reasoner-124M](https://github.com/SophonticAI/Geometric-Reasoner-124M) : 14 papiers, checkpoints 124M, démonstration MiniBench, outils d'évaluation et générateurs ; créé le 10/12/2026.
+  - [SophonticAI/Quantitative-Symbolic-Dynamics](https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics) : algèbre QSD, noyau Python exact, preuves Lean 4, version v0.13.0.
+- **Lignée revendiquée** : une approche cybernétique de l'intelligence, avec *The Sophontic Machine* (2012) cité comme texte fondateur dans la documentation de MiniBench ([docs/minibench.md](https://github.com/SophonticAI/Geometric-Reasoner-124M/blob/main/docs/minibench.md)).
+- **Licences** : textes, schémas et données sous CC-BY-4.0 ; code Python, générateurs et poids sous BSD-3 avec **réserve explicite de brevets** (aucune licence de brevet accordée). Le périmètre public exclut les architectures post-124M, les runbooks de training et le moteur d'entraînement géométrique ([public_disclosure_boundary.md](https://github.com/SophonticAI/Geometric-Reasoner-124M/blob/main/docs/public_disclosure_boundary.md)).
+
+Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœur de l'entraînement** : le papier 11 précise que la forme exacte du gradient géométr
+… [14698 caractères tronqués]
+
+### Tour 6 — fais les trois suites concrètes — (a) une fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) un protocole « … [189 caractères tronqués]
+
+*31 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Check repo state, docs structure and Lean/network availability
+- bash — Inspect docs navigation, R31 JSONL shapes and tools APIs
+- bash — Read repository documentation conventions for external studies
+- sous-agent — Porte-perturbation R31/R21
+- sous-agent — Inspection locale QSD
+- bash — Inspect report format and current README/en-cours for integration
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json`
+- bash — Check subagent artifacts and carte tail for veille link
+- bash — Wait 5 min and check subagent artifacts/progress
+- bash — Inspect QSD audit intermediate results and Lean build log
+- bash — Wait 5 min and check subagent deliverables
+- bash — Inspect CPU load, top processes and subagent progress
+- … et 17 autres
+
+**Synthèse produite :**
+
+⏵ Je committe et pousse les trois suites après vérification de la porte document
 
 ## 3. Travail accompli
 
@@ -264,6 +333,8 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r22-store-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_replic_12h.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -336,6 +407,8 @@ Les décisions restantes (run 30B
 - tour 4 — Rapport R21 table seed2
 - tour 4 — Rapport R22 store seed2
 - tour 4 — Rapport SFT court seed2
+- tour 6 — Porte-perturbation R31/R21
+- tour 6 — Inspection locale QSD
 
 ### Commandes exécutées (échantillon)
 
@@ -379,7 +452,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 914 autres
+- … et 937 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -507,7 +580,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-69 sorties en erreur ou divergentes. Les premières :
+70 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -567,4 +640,5 @@ Les décisions restantes (run 30B
 - Nuit 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice/melange), état et références à jour ; 17 vagues mesurées ; 1 198 fiches / 1
 - Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON" | tail -5 && git push orig
 - Matin 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice 841 s/melange 104 s), réplications R31/R21/R22 intégrées ; 1 201 fiches / 
+- VEILLE SOPHONTIC, PORTE-PERTURBATION R31/R21, INSPECTION QSD — 102 paires flip/hold (raccourci 18/18 et 30/30), QSD 16 tests, 55 obligations, Lean 8 jobs 0 sorr
 

@@ -67,6 +67,7 @@
 ## Les preuves
 
 - [les résultats](../../reports/README.md) — une fiche par expérience, les négatifs nommés ;
+- [veille externe — Sophontic (Geometric Reasoner 124M, QSD)](../../reports/rapport-veille-sophontic.md) · [porte-perturbation R31/R21](../../reports/rapport-porte-perturbation.md) · [inspection QSD](../../reports/rapport-inspection-qsd.md) ;
 - [les portes](../pilotage/references-non-regression.md) — rouges tolérées et verdict ; compte du jour dans
   [l'état](../pilotage/en-cours.md) ;
 - [le journal](../../journal/README.md) — le récit daté ;

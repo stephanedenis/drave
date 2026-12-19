@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**10 commits** · **19 session(s)** · **4 thème(s)**
+**11 commits** · **22 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 2 | [distribue.md](distribue.md) |
-| memoire | 1 | [memoire.md](memoire.md) |
+| memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 6 | [mesures.md](mesures.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 
@@ -20,14 +20,17 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
+| `0ae8bd82-4596-49b8-97a6-0acbfe4959d4` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 11:50 | 0.4 h | [rapport](../sessions/0ae8bd82-4596-49b8-97a6-0acbfe4959d4/rapport.md) · [digest](../sessions/0ae8bd82-4596-49b8-97a6-0acbfe4959d4/digest.md) |
 | `0bc13247-f398-4cf4-be8d-c661ce4a2480` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:32 | 0.1 h | [rapport](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/rapport.md) · [digest](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 25.9 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `2bd92eed-4661-42be-bb08-323586deef1c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 11:50 | 0.3 h | [rapport](../sessions/2bd92eed-4661-42be-bb08-323586deef1c/rapport.md) · [digest](../sessions/2bd92eed-4661-42be-bb08-323586deef1c/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 26.8 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `49e6f4de-1550-499a-80b3-87b764f4979c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 09:09 | 0.1 h | [rapport](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/rapport.md) · [digest](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/digest.md) |
 | `5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 04:17 | 0.1 h | [rapport](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/rapport.md) · [digest](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/digest.md) |
 | `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 00:48 | 0.1 h | [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md) |
 | `74d2f4c9-098e-4f99-876c-250380a7557e` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:15 | 0.2 h | [rapport](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/rapport.md) · [digest](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/digest.md) |
 | `970d00a0-eeb5-47e7-b147-8a89ff8f0e44` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:45 | 0.4 h | [rapport](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/rapport.md) · [digest](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/digest.md) |
 | `9dabfeb5-a2dc-435c-b9b5-bd987d8b1139` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:51 | 0.2 h | [rapport](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/rapport.md) · [digest](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/digest.md) |
+| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 0.0 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 | `a775a276-1288-4e57-9256-393065942bf8` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:36 | 0.4 h | [rapport](../sessions/a775a276-1288-4e57-9256-393065942bf8/rapport.md) · [digest](../sessions/a775a276-1288-4e57-9256-393065942bf8/digest.md) |
 | `ad4243ca-52a5-41fc-824b-a55e519353e0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:43 | 0.4 h | [rapport](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/rapport.md) · [digest](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/digest.md) |
 | `be4f5049-d0cc-4381-8b27-4a7bbca84179` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:36 | 0.1 h | [rapport](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/rapport.md) · [digest](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/digest.md) |
@@ -54,6 +57,7 @@
 | 04:30 | `9986ccc7e` | Nuit 19/12 vague 17 — N1 48k seed3 15/61 (48k 3 graines 12,67 ± 2,08 ; 40k 14,33 ± 1,53), tous runs GPU finis ; 1 198 fiches / 1 675 JSON |
 | 06:40 | `48566fde3` | Nuit 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice/melange), état et références à jour ; 17 vagues mesurées ; 1 198 fiches / 1 675 JSON |
 | 09:13 | `eb329ecd7` | Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON |
+| 11:20 | `ff2f258c9` | Matin 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice 841 s/melange 104 s), réplications R31/R21/R22 intégrées ; 1 201 fiches / 1 678 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

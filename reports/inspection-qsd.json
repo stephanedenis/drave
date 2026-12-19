@@ -1,0 +1,556 @@
+{
+  "schema": "qsd-inspection/v1",
+  "date": "2026-12-19",
+  "objective": "Inspection locale de Quantitative Symbolic Dynamics (QSD) v0.13.0 : vérifier les affirmations, évaluer la réutilisabilité pour Drave.",
+  "target": {
+    "name": "Quantitative Symbolic Dynamics (QSD)",
+    "version": "0.13.0",
+    "author": "Julian D. Michels / Sophontic Inc.",
+    "url": "https://github.com/SophonticAI/Quantitative-Symbolic-Dynamics.git",
+    "clone_path": "work/qsd",
+    "tag": "v0.13.0",
+    "remote_tags": [
+      "v0.13.0"
+    ],
+    "commit": "dd7cf3b93097a829739a71d1ccae90bcc66d1f68",
+    "commit_date": "2026-12-08T09:15:36+08:00",
+    "commit_author_date": "2026-12-08T09:15:36+08:00",
+    "commit_subject": "Prepare standalone Quantitative Symbolic Dynamics release",
+    "license_files": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "license": {
+      "provenance_file": "PROVENANCE.md",
+      "prose_schemas_lean": "CC-BY-4.0 (no patent license granted)",
+      "python_reference_kernels_tests": "BSD-3-Clause License with Explicit Patent Reservation (Clause 4: all patent rights expressly reserved by Sophontic Inc.)",
+      "patent_rights_reserved": true,
+      "note": "Licence duale; aucune licence de brevet accordée dans l'une ou l'autre partie."
+    },
+    "repo_snapshot": {
+      "tracked_files": 31,
+      "source_files_excluding_git_and_lake": 31,
+      "source_bytes_excluding_git_and_lake": 837211,
+      "git_dir_bytes": 263056,
+      "source_plus_git_bytes": 1100267,
+      "build_artifacts_bytes_lake": 11975726,
+      "total_tracked_files_loc": 18868,
+      "python_kernel_files": 8,
+      "python_kernel_loc": 10588,
+      "lean_files": 6,
+      "lean_loc": 5695,
+      "tests_files": 1,
+      "tests_loc": 1468,
+      "docs_files": 5,
+      "docs_loc": 436,
+      "examples_files": 1,
+      "examples_loc": 89,
+      "readme_lines": 273,
+      "sorts_json_lines": 172,
+      "git_status_after_inspection": "clean (fichiers suivis non modifiés; .lake ignoré par .gitignore)"
+    },
+    "tree": {
+      "top_level": [
+        "LICENSE",
+        "NOTICE",
+        "PROVENANCE.md",
+        "README.md",
+        "docs",
+        "examples",
+        "lean",
+        "pyproject.toml",
+        "qsd",
+        "tests"
+      ],
+      "docs": [
+        "docs/EXTENSION_CALCULUS.md",
+        "docs/OPERATOR_ALGEBRA.md",
+        "docs/OPERATOR_LATTICE.md",
+        "docs/TRANSDUCTION_AND_PEDAGOGY.md",
+        "docs/WEAVE_ALGEBRA.md"
+      ],
+      "qsd": [
+        "qsd/__init__.py",
+        "qsd/cells.py",
+        "qsd/epoch_i.py",
+        "qsd/extension_calculus.py",
+        "qsd/pointer_action.py",
+        "qsd/registry.py",
+        "qsd/sorts.json",
+        "qsd/transduction.py",
+        "qsd/weave.py"
+      ],
+      "lean": [
+        "lean/lean-toolchain",
+        "lean/lakefile.toml",
+        "lean/lake-manifest.json",
+        "lean/QSD.lean",
+        "lean/QSD/Carriers.lean",
+        "lean/QSD/EpochI.lean",
+        "lean/QSD/EpochII.lean",
+        "lean/QSD/ExtensionCalculus.lean",
+        "lean/QSD/Weave.lean"
+      ],
+      "tests": [
+        "tests/test_qsd_formalism.py"
+      ],
+      "examples": [
+        "examples/heuristic_null_pair.py"
+      ]
+    }
+  },
+  "claims_verification": {
+    "lean4_formalization": true,
+    "lean_zero_sorry": true,
+    "lean_zero_external_dependencies": true,
+    "python_zero_external_dependencies": true,
+    "exact_rational_python_kernel": true,
+    "operators_21": true,
+    "kernel_entries_54": true,
+    "claim_bearing_53": true,
+    "non_claim_bearing_1": true,
+    "distinct_facets_54": true,
+    "contrast_axes_33": true,
+    "obligations_55": true,
+    "all_true_kernels_pass": true,
+    "all_impostors_separated": true,
+    "every_omission_breaks": {
+      "exact_report_field_exists": false,
+      "equivalent_measured": {
+        "entries_with_passes_when_omitted_true": 55,
+        "entries_with_refuted_when_retained_true": 55,
+        "total_entries": 55
+      },
+      "note": "Le rapport expose entries[i].passes_when_omitted et entries[i].refuted_when_retained; 55/55 sont true. Champ exact 'every_omission_breaks' absent de ImpostorSeparationReport.",
+      "value": true
+    },
+    "law_forms_readme_claim_17": false,
+    "law_forms_observed": {
+      "sorts_json_enum": 25,
+      "registry_entries_distinct_law_form": 23,
+      "operator_law_forms_mapping_distinct": 22,
+      "distinct_carriers_used_in_registry": 17,
+      "interpretation": "Le '17' du README correspond aux carriers distincts utilisés dans le registre, pas aux law forms (25 dans sorts.json, 23 utilisées dans les entrées)."
+    },
+    "build_targets_claim_8": {
+      "lake_build_reported_jobs": 8,
+      "lakefile_roots_declared": 6,
+      "lean_modules": 6,
+      "olean_produced": 6,
+      "interpretation": "Lake annonce '8 jobs' en succès; le lakefile déclare 6 racines et 6 modules .lean produisent 6 .olean. L'étiquette '8/8 cibles' correspond au compteur de jobs Lake, pas à 8 modules distincts."
+    },
+    "flip_hold_transfer_vocabulary": {
+      "readme_mentions": true,
+      "python_code_tokens_FLIP_TRANSFER": 0,
+      "python_code_relation_MOVE_HOLD": true,
+      "dispositions_observed": [
+        "operative_MOVE",
+        "law_required_HOLD",
+        "coverage-only non-operativity",
+        "typed non-comparable boundary"
+      ],
+      "note": "FLIP/HOLD/TRANSFER est une grille conceptuelle du README; le code expose des axes de contraste, des grilles dérivées (derive_grid) et la relation MOVE/HOLD (SupportTransition)."
+    }
+  },
+  "python_tests": {
+    "python_version": "3.13.18",
+    "pytest_version": "9.1.1",
+    "cwd": "work/qsd",
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m pytest -q -p no:cacheprovider",
+    "exit_code": 0,
+    "passed": 16,
+    "failed": 0,
+    "duration_reported_seconds": 1.29,
+    "wall_seconds": 1.93,
+    "log": "work/qsd-inspection/pytest.log",
+    "test_function_count": 16,
+    "notes": "Exécuté hors dépôt (pas de .pytest_cache ni __pycache__ écrits dans work/qsd)."
+  },
+  "registry_audit": {
+    "script": "work/qsd-inspection/audit_qsd.py",
+    "artifact": "work/qsd-inspection/audit.json",
+    "exit_code": 0,
+    "validate_registry": {
+      "passed": true,
+      "entries": 54,
+      "claim_bearing": 53,
+      "non_claim_bearing": 1,
+      "distinct_operators": 21,
+      "distinct_carriers_used": 17,
+      "operator_counts": {
+        "Cl": 10,
+        "addr": 1,
+        "cgr": 4,
+        "comm": 2,
+        "compare": 4,
+        "cpl": 3,
+        "disj": 2,
+        "exists": 2,
+        "flux": 1,
+        "inv": 3,
+        "match": 2,
+        "neg": 1,
+        "nf": 1,
+        "pi": 2,
+        "pol": 1,
+        "quad": 1,
+        "rho": 1,
+        "saddle": 5,
+        "sat": 3,
+        "sup": 4,
+        "transduce": 1
+      },
+      "carrier_counts": {
+        "atom": 14,
+        "branch": 2,
+        "constraint_model": 3,
+        "coupling_matrix": 5,
+        "entity": 1,
+        "game_tree": 3,
+        "index": 1,
+        "label": 2,
+        "ordering": 4,
+        "path_current": 1,
+        "pointer_pair": 3,
+        "projection_key": 2,
+        "quantity": 2,
+        "resource_state": 1,
+        "scale_morphism": 4,
+        "set": 2,
+        "support_state": 4
+      },
+      "status_counts": {
+        "baseline_only": 1,
+        "integrated": 53
+      }
+    },
+    "sorts_schema": {
+      "defs": {
+        "carriers_value_type": 22,
+        "contrast_axes": null,
+        "law_forms": 25,
+        "operators": 21,
+        "support_strengths": 5
+      },
+      "top_keys": [
+        "$defs",
+        "$id",
+        "$schema",
+        "description",
+        "title"
+      ],
+      "defs_keys": [
+        "crossing_kind",
+        "factor",
+        "failure_signature",
+        "law_form",
+        "operator",
+        "support_strength",
+        "value_type"
+      ]
+    },
+    "report_fields": [
+      "operators_verified",
+      "axis_count",
+      "invariance_count",
+      "relation_count",
+      "total_obligations_verified",
+      "entries",
+      "all_true_kernels_pass",
+      "all_impostors_separated",
+      "compositional_xor_requires_product_grid"
+    ],
+    "obligations": {
+      "all_impostors_separated": true,
+      "all_true_kernels_pass": true,
+      "axis_count": 33,
+      "by_kind": {
+        "contrast_axis": 33,
+        "invariance": 21,
+        "relation": 1
+      },
+      "by_operator": {
+        "Cl": 4,
+        "addr": 2,
+        "cgr": 5,
+        "comm": 2,
+        "compare": 3,
+        "cpl": 6,
+        "disj": 2,
+        "exists": 2,
+        "flux": 2,
+        "inv": 3,
+        "match": 2,
+        "neg": 2,
+        "nf": 2,
+        "pi": 2,
+        "pol": 1,
+        "quad": 2,
+        "rho": 1,
+        "saddle": 5,
+        "sat": 4,
+        "sup": 1,
+        "transduce": 2
+      },
+      "compositional_xor_requires_product_grid": true,
+      "each_entry_fields": [
+        "impostor_name",
+        "obligation_id",
+        "obligation_kind",
+        "operator",
+        "passes_when_omitted",
+        "refuted_when_retained"
+      ],
+      "entries_len": 55,
+      "entries_with_passes_when_omitted_and_refuted_when_retained": 55,
+      "invariance_count": 21,
+      "operators_verified": [
+        "Cl",
+        "neg",
+        "inv",
+        "nf",
+        "pi",
+        "match",
+        "compare",
+        "disj",
+        "sat",
+        "addr",
+        "pol",
+        "sup",
+        "exists",
+        "rho",
+        "cpl",
+        "comm",
+        "transduce",
+        "flux",
+        "quad",
+        "saddle",
+        "cgr"
+      ],
+      "operators_verified_count": 21,
+      "relation_count": 1,
+      "total": 55
+    },
+    "dependency_scan": {
+      "python_imports_top_level": [
+        "__future__",
+        "ast",
+        "builtins",
+        "dataclasses",
+        "fractions",
+        "hashlib",
+        "importlib",
+        "itertools",
+        "json",
+        "pathlib",
+        "typing"
+      ],
+      "non_stdlib_imports": [],
+      "fraction_occurrences_in_qsd_py": 254,
+      "float_token_hits_in_qsd_py": {
+        "qsd/epoch_i.py": 4
+      },
+      "pyproject_dependencies": [],
+      "lake_manifest_packages": []
+    }
+  },
+  "negative_controls": {
+    "script": "work/qsd-inspection/negative_controls.py",
+    "artifact": "work/qsd-inspection/negative_controls.json",
+    "log": "work/qsd-inspection/negative_controls.log",
+    "original_neg_impostor": {
+      "impostor_name": "identity_polarity_noop",
+      "impostor_results": {
+        "axis:polarity": false,
+        "invariance:neg_involution_law": true
+      },
+      "passes_others": true,
+      "qsd_file": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/qsd/qsd/__init__.py",
+      "refuted_on_target": true
+    },
+    "tamper_kernel_copy": {
+      "raised": true,
+      "exc_type": "AssertionError",
+      "message": "Reference kernel for 'neg' failed its own obligation 'axis:polarity'"
+    },
+    "omission_copy": {
+      "all_impostors_separated": true,
+      "all_true_kernels_pass": true,
+      "omitted_obligation": "axis:policy_partition (pol)",
+      "operators_verified": 21,
+      "pol_checks_present": [],
+      "pol_impostors_present": [],
+      "qsd_file": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/qsd-inspection/tamper_omission/qsd/__init__.py",
+      "total": 54
+    },
+    "omitted_pol_impostor_original": {
+      "impostor_name": "closed_world_only_policy",
+      "impostor_results": {
+        "axis:policy_partition": false
+      },
+      "passes_others": true,
+      "qsd_file": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/qsd/qsd/__init__.py",
+      "refuted_on_target": true
+    },
+    "notes": [
+      "Copies modifiées uniquement sous work/qsd-inspection/tamper_kernel et work/qsd-inspection/tamper_omission; le dépôt cloné reste intact (git status clean).",
+      "La copie d'omission a aussi dû désarmer le garde d'import 'Unaccounted empty-axis operator(s)' pour simuler l'omission; ce garde constitue une défense supplémentaire.",
+      "L'omission de axis:polarity (neg) échoue en plus sur le témoin XOR interne (KeyError 'polarity'), autre garde intégré."
+    ]
+  },
+  "lean_build": {
+    "toolchain_file": "lean/lean-toolchain",
+    "toolchain_pinned": "leanprover/lean4:v4.32.2",
+    "lean_version_output": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "elan_home": "work/qsd-inspection/elan",
+    "command": "cd work/qsd/lean && ELAN_HOME=... PATH=... lake build",
+    "first_build": {
+      "exit_code": 0,
+      "wall_seconds": 33.31,
+      "user_seconds": 38.11,
+      "sys_seconds": 7.37,
+      "max_rss_kb": 845752,
+      "jobs_reported": 8,
+      "message": "Build completed successfully (8 jobs).",
+      "includes_toolchain_download": true,
+      "log": "work/qsd-inspection/lean-build.log",
+      "log_lines": [
+        "info: downloading https://releases.lean-lang.org/lean4/v4.32.2/lean-4.32.2-linux.tar.zst",
+        "info: installing /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/qsd-inspection/elan/toolchains/leanprover--lean4---v4.32.2",
+        "✔ [2/8] Built QSD.ExtensionCalculus (3.0s)",
+        "✔ [3/8] Built QSD.Carriers (3.3s)",
+        "✔ [4/8] Built QSD.EpochI (3.6s)",
+        "✔ [5/8] Built QSD.Weave (1.2s)",
+        "✔ [6/8] Built QSD.EpochII (5.1s)",
+        "✔ [7/8] Built QSD (365ms)",
+        "Build completed successfully (8 jobs).",
+        "WALL=33.31 USER=38.11 SYS=7.37 MAXRSS_KB=845752"
+      ]
+    },
+    "cached_rebuild": {
+      "exit_code": 0,
+      "wall_seconds": 0.16,
+      "message": "Build completed successfully (8 jobs).",
+      "log": "work/qsd-inspection/lean-build-cached.log"
+    },
+    "module_build_times_seconds": {
+      "QSD.ExtensionCalculus": 3.0,
+      "QSD.Carriers": 3.3,
+      "QSD.EpochI": 3.6,
+      "QSD.Weave": 1.2,
+      "QSD.EpochII": 5.1,
+      "QSD": 0.365
+    },
+    "lean_source_files": 6,
+    "lean_modules": 6,
+    "lakefile_roots": 6,
+    "olean_produced": 6,
+    "warnings": 0,
+    "token_scan_sources": {
+      "sorry": 0,
+      "sorry_including_comments": 0,
+      "admit": 0,
+      "axiom_declaration": 0,
+      "axiom_token_in_comment": 1,
+      "unsafe": 0,
+      "native_decide": 0,
+      "implemented_by": 0
+    },
+    "toolchain_dir_bytes": 2944349183,
+    "build_artifacts_gitignored": true,
+    "repo_git_status_after_build": "clean"
+  },
+  "reusability_for_drave": {
+    "reusable": [
+      {
+        "item": "Séparation imposteurs/obligations comme portes à témoins",
+        "where": "qsd/cells.py (verify_registry_necessity_and_impostor_separation, ImpostorSeparationEntry/Report)",
+        "evidence": "55 obligations (33 axes, 21 invariantes, 1 relation), 55 imposteurs nommés avec passes_when_omitted et refuted_when_retained; 21 opérateurs couverts.",
+        "use": "Modèle de portes Drave: pour chaque règle, un noyau vrai + un imposteur explicite qui passe les autres obligations et échoue la cible; pins déterministes.",
+        "caveat": "Pattern conceptuel à réécrire/attribuer; code Python sous BSD-3 + réserve de brevets Clause 4."
+      },
+      {
+        "item": "Grilles de contraste et dispositions de fibres",
+        "where": "qsd/cells.py (ContrastAxis, derive_grid, Cell, grid_ids, grid_sha256, CONTRAST_FIBER_DISPOSITION_RULES)",
+        "evidence": "33 axes de contraste enregistrés; Cell(generation, values); grid_sha256; dispositions operative_MOVE / law_required_HOLD / couverture / frontière non comparable.",
+        "use": "Inspiration pour grilles FLIP/HOLD/TRANSFER et pins SHA-256 de cellules; attention: FLIP/TRANSFER ne sont pas des constantes du code, HOLD/MOVE existent dans SupportTransition.",
+        "caveat": "Ne pas confondre vocabulaire README et API effective; réimplémentation légère possible."
+      },
+      {
+        "item": "Noyau exact-rationnel sans dépendance",
+        "where": "qsd/epoch_i.py, qsd/pointer_action.py, qsd/transduction.py, qsd/cells.py",
+        "evidence": "0 dépendance externe (pyproject [] et imports stdlib seulement), 254 occurrences de Fraction dans qsd/*.py; 16 tests Python verts.",
+        "use": "Utile comme référence de calculs rationnels exacts (transduce, guarded_or_rescue, support_transition, etc.) et pour des tests déterministes.",
+        "caveat": "Export public large (__all__ = 298); adaptation Drave Python/Rust requise; réserve de brevets."
+      },
+      {
+        "item": "Calcul d'extension et Weave",
+        "where": "qsd/extension_calculus.py, qsd/weave.py, docs/EXTENSION_CALCULUS.md, docs/WEAVE_ALGEBRA.md, lean/QSD/ExtensionCalculus.lean, lean/QSD/Weave.lean",
+        "evidence": "Posets de dépendance, presheaf de réalisations, sibling exchange, contrats de ports P1-P4, weaves cross-epoch; testés par la suite (16 tests, dont 7 obligations weave).",
+        "use": "Modèle possible de composition/ordonnancement de modules Drave à dépendances et ports typés.",
+        "caveat": "Sémantique riche et éloignée du bus d'événements neural Drave; coût d'intégration élevé, aucune preuve de gain empirique."
+      },
+      {
+        "item": "Preuves Lean 4 sans dépendance externe",
+        "where": "lean/QSD/*.lean (6 modules, 5 695 lignes), lakefile.toml, lake-manifest.json",
+        "evidence": "Build local exit 0 (8 jobs Lake, 6 .olean), 0 sorry/axiome déclaré, 0 dépendance externe, 33,31 s avec téléchargement toolchain (0,16 s à cache).",
+        "use": "Gabarits de formalisation (QRat, ensembles finis, matrices, theorems Epoch I/II, extension, weave) si Drave veut des garanties formelles.",
+        "caveat": "Licence CC-BY-4.0 sans licence de brevets; ne pas embarquer comme dépendance de build sans validation juridique/attribution."
+      }
+    ],
+    "frictions": [
+      "Réserve de brevets: CC-BY-4.0 (prose/Lean/schema) et BSD-3-Clause avec Clause 4 (Python/tests) réservent explicitement tous les droits de brevets à Sophontic Inc.; pas de licence de brevet.",
+      "Périmètre mathématique très large et hétérogène (14 opérateurs Epoch I logiques/argumentation + 7 opérateurs Epoch II cybernétique/pointeurs/coarse-graining), sans lien direct avec le modèle neural ou le raisonnement latent de Drave; le dépôt est purement mathématique.",
+      "Aucune validation empirique dans ce dépôt: 0 corpus NLP, 0 checkpoint; l'étude 124M compagne (Geometric-Reasoner-124M) n'est pas incluse et n'a pas été inspectée. Validité formelle ≠ performance empirique.",
+      "Écart documentation/code: README annonce 17 law forms (observé: 25 enum, 23 utilisées, 22 dans OPERATOR_LAW_FORMS), '8/8 cibles' (Lake 8 jobs mais 6 modules/racines, 6 .olean), et FLIP/TRANSFER seulement en prose.",
+      "Intégration Drave Python/Rust: code Python uniquement (stdlib, Fraction), pas de Rust; surface publique 298 exports et schéma v13 dense; adaptation et tests à refaire.",
+      "Taille du corpus: dépôt source petit (31 fichiers, 18 868 lignes suivies) mais dense (10 588 lignes Python noyau, 5 695 Lean, tests 1 468); aucun corpus empirique à réutiliser pour Drave."
+    ],
+    "recommendation": "Réutilisation sélective comme patron de conception et gabarit de preuve, pas comme dépendance directe: (1) adopter le schéma obligation+imposteur (porte à témoin) dans les portes Python/Rust de Drave via réimplémentation propre et attribution; (2) prototyper des grilles de contraste + pins SHA-256 pour FLIP/HOLD/TRANSFER en réutilisant derive_grid/grid_sha256 comme référence; (3) garder les preuves Lean comme référence optionnelle hors build Drave; (4) faire relire la licence/réserve de brevets avant toute copie de code; (5) ne pas présenter QSD comme validation empirique du modèle Drave.",
+    "formal_vs_empirical": "Les 55 obligations et le build Lean établissent des propriétés formelles internes sur des carriers finis/rationnels; ils ne mesurent aucune performance empirique ni ne relient le formalisme au réseau neural ou au raisonnement latent."
+  },
+  "limitations_not_tested": [
+    "Pas d'audit sémantique exhaustif des 5 695 lignes Lean ni de #print axioms sur chaque théorème; seuls le build, l'absence de tokens sorry/admit/axiome déclaré/unsafe/native_decide et la présence d'un 'axiom' en commentaire ont été vérifiés.",
+    "Pas de vérification d'une correspondance formelle entre les 55 obligations Python et les théorèmes Lean.",
+    "Pas de test des hypothèses mathématiques au-delà des 16 tests fournis (pas de fuzzing exhaustif ni de réexécution d'un échantillon aléatoire de grilles).",
+    "Pas de clone ni d'inspection du dépôt compagnon Geometric-Reasoner-124M (étude 124M, 14 papiers), hors périmètre.",
+    "Pas de mesure de performance des évaluateurs au-delà de la durée des tests (1,29 s pour 16 tests).",
+    "Le chronométrage du premier build Lean (33,31 s) inclut le téléchargement/installation de la toolchain v4.32.2; le rebuild à cache est de 0,16 s.",
+    "Oracle/imposteurs non testés contre des entrées aléatoires massives; seuls les témoins ciblés fournis et les contrôles négatifs sur copies ont été exécutés.",
+    "La date de commit du dépôt (2026-12-08) et l'absence de clones de branches/tags autres que v0.13.0 n'ont pas été confrontées à l'historique complet (clone shallow --depth 1)."
+  ],
+  "artifacts": {
+    "work_qsd": "clone public v0.13.0 (+ lean/.lake ignoré par git)",
+    "work_qsd_inspection": [
+      "clone.log",
+      "remote-tags.log",
+      "commit.log",
+      "tracked-files.txt",
+      "source-files.txt",
+      "tree-files.txt",
+      "pytest.log",
+      "audit_qsd.py",
+      "audit.json",
+      "audit.stdout",
+      "negative_controls.py",
+      "negative_controls.json",
+      "negative_controls.log",
+      "tamper_kernel/",
+      "tamper_omission/",
+      "elan-install.log",
+      "elan-init.sh",
+      "elan/",
+      "lean-build.log",
+      "lean-build-cached.log",
+      "lean-version.log",
+      "example.log",
+      "make_report_json.py"
+    ],
+    "reports": [
+      "reports/rapport-inspection-qsd.md",
+      "reports/inspection-qsd.json"
+    ]
+  },
+  "commit_created": false,
+  "existing_drave_files_modified": false
+}

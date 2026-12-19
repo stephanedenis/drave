@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1198 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1201 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -391,6 +391,7 @@
 | [rapport-indices-semantiques-27b.md](rapport-indices-semantiques-27b.md) | Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien |
 | [rapport-inference.md](rapport-inference.md) | Inférence complète en Rust — Qwen2.5-0.5B sans GPU, sans BLAS, sans dépendance |
 | [rapport-inkling-2-mini.md](rapport-inkling-2-mini.md) | Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer |
+| [rapport-inspection-qsd.md](rapport-inspection-qsd.md) | rapport inspection qsd |
 | [rapport-integration-traductions-de.md](rapport-integration-traductions-de.md) | D — intégration des 3 traductions allemandes vérifiées dans le corpus Panini |
 | [rapport-interlingua-audit.md](rapport-interlingua-audit.md) | Audit I-9 — propriétés des modules Interlingua |
 | [rapport-interlingua-contrats.md](rapport-interlingua-contrats.md) | Rapport interlingua — contrats de modules (C2) |
@@ -954,6 +955,7 @@
 | [rapport-pool-tampons.md](rapport-pool-tampons.md) | Le pool de tampons : neutre en temps — et l'hypothèse qui l'avait motivé est réfutée |
 | [rapport-porte-n2-repin.md](rapport-porte-n2-repin.md) | N2 — re-pin de la porte propre sur **2,6835** (142 M q28) : val 2,6835 / test 2,7368 reproduits, seuil 2,5 manqué de **0,1835**, archive 2,7856 conservée |
 | [rapport-porte-n2.md](rapport-porte-n2.md) | N2 — la porte propre outillée : 2,7856 reproduit, `tools/porte-n2.sh` verte en non-régression, seuil 2,5 manqué de 0,2856 |
+| [rapport-porte-perturbation.md](rapport-porte-perturbation.md) | rapport porte perturbation |
 | [rapport-porte-rsn.md](rapport-porte-rsn.md) | La porte RSN — le moteur refuse un sens invalide |
 | [rapport-portes-p0-p9.md](rapport-portes-p0-p9.md) | Les deux portes, phase par phase (P0 → P9) |
 | [rapport-portes-rouges.md](rapport-portes-rouges.md) | Les deux portes rouges — le diagnostic (structurelles, tolérées, comprises) |
@@ -1196,6 +1198,7 @@
 | [rapport-val-tiers.md](rapport-val-tiers.md) | Le val tiers tranche : v1 gagne aussi sur wikitext2 (6,87 contre 7,09) — et la cause est la propreté, pas le volume |
 | [rapport-valeur-unaire.md](rapport-valeur-unaire.md) | Drave — éliminer la valeur par répétition d'adresse ? |
 | [rapport-variance-graines.md](rapport-variance-graines.md) | La variance du run-à-run : trois graines de `wiki_big` à 30 000 pas |
+| [rapport-veille-sophontic.md](rapport-veille-sophontic.md) | Veille — Julian D. Michels / Sophontic (`Geometric Reasoner 124M`, QSD) |
 | [rapport-verification-croisee-2026-12-01.md](rapport-verification-croisee-2026-12-01.md) | Vérification croisée des six résultats du 2026-12-01 |
 | [rapport-vie-quatre-jours.md](rapport-vie-quatre-jours.md) | Quatre jours de suite — deux refusés par le protocole, un qui dégrade |
 | [rapport-vision-qwen2vl.md](rapport-vision-qwen2vl.md) | La vision n'est plus bloquée — elle est MESURÉE, et elle a tort |
