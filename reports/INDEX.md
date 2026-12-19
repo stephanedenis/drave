@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1188 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1192 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -504,6 +504,7 @@
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
 | [rapport-n1-40k-48k.md](rapport-n1-40k-48k.md) | N1 neural nat10 — continuation 40k/48k : 14/61 exact réel à 40k, 45/300 littérature à 48k |
 | [rapport-n1-40k-seed2.md](rapport-n1-40k-seed2.md) | N1 nat10 40k graine 2 — réplication : 13/61 exact réel, 44/300 littérature, 36/500 externe |
+| [rapport-n1-48k-seed2.md](rapport-n1-48k-seed2.md) | N1 nat10 48k graine 2 — réplication : 12/61 exact réel, 47/300 littérature, 29/500 externe |
 | [rapport-n1-decodage-beam.md](rapport-n1-decodage-beam.md) | Rapport — N1 neural : décodage par beam search RSN1 (largeur 4) |
 | [rapport-n1-decodage-roles.md](rapport-n1-decodage-roles.md) | N1 neural — restreindre le décodage aux rôles connus ne gagne pas |
 | [rapport-n1-decodage-souschaines.md](rapport-n1-decodage-souschaines.md) | N1 neural — décodage contraint par les sous-chaînes exactes de l'entrée : négatif nommé |
@@ -516,6 +517,7 @@
 | [rapport-n1-surface.md](rapport-n1-surface.md) | N1 — la surface réelle : encodeur 64/64 déterministe, décodeur 61/64, miroir exact **28/64** (négatif nommé) ; la fuite de surface reste |
 | [rapport-n2-200k.md](rapport-n2-200k.md) | N2.ae — 200 000 pas sur le mélange 1 Go : −0,33 en domaine, −1,06 en largeur, et la porte 2,5 à un million de pas |
 | [rapport-n2-34m-distille.md](rapport-n2-34m-distille.md) | N2.r — Le 34,3 M distillé : **3,69**, le meilleur modèle de la nuit, et la courbe plate |
+| [rapport-n2-3mo.md](rapport-n2-3mo.md) | N2 142 M sur sous-corpus apparié 3,24 Mo — négatif nommé, encore plus mauvais |
 | [rapport-n2-anglais-34m.md](rapport-n2-anglais-34m.md) | N2.w — L'anglais à 34,3 M distillé : 3,77, et 4,18 à 512 octets |
 | [rapport-n2-anglais-distille.md](rapport-n2-anglais-distille.md) | N2.n — La distillation anglaise : 4,42 → 3,94, la chaîne complète sur 204 Mo |
 | [rapport-n2-anglais.md](rapport-n2-anglais.md) | N2.m — L'anglais seul : 4,42 sur 204 Mo, et ce que le multilingue coûte (1,6 PPL) |
@@ -1006,11 +1008,13 @@
 | [rapport-r21-concurrents.md](rapport-r21-concurrents.md) | R2.1 suite n° 3 — concurrents séparés à longueur constante : résultat mesuré |
 | [rapport-r21-entites-bruitees.md](rapport-r21-entites-bruitees.md) | R2.1 suite n° 3 — robustesse de la table d'entités sous dégradations (résultat mesuré) |
 | [rapport-r21-filtre-16sections.md](rapport-r21-filtre-16sections.md) | R2.1 — R21 filtre classique, fenêtre 16 sections bornée à 6 144 jetons : filtre 93,3 %, bm25_top3 100 %, full 16,7 % et 20/30 entrées tronquées |
+| [rapport-r21-filtre.md](rapport-r21-filtre.md) | R2.1 — R21 filtre classique, 12 sections : filtre 93,3 %, bm25_top3 100 %, full 13,3 % et 3/30 entrées tronquées |
 | [rapport-r21-gist-16sections.md](rapport-r21-gist-16sections.md) | R2.1 — R21 fenêtre 16 sections, entrée bornée à 6 144 jetons : gist extractif stable, plein bas, 32 sections non mesuré (OOM CUDA) |
 | [rapport-r21-gist-appris-160.md](rapport-r21-gist-appris-160.md) | R2.1 suite n° 2 — le gist appris à résumés 160 jetons (mesuré) |
 | [rapport-r21-gist-appris.md](rapport-r21-gist-appris.md) | R2.1 suite n° 1 — le gist appris (mesuré) |
 | [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait |
 | [rapport-r21-table-entites.md](rapport-r21-table-entites.md) | R2.1 suite n° 2 — table d'entités et de faits (résultat mesuré) |
+| [rapport-r22-memoire-episodique.md](rapport-r22-memoire-episodique.md) | R2.2 — Mémoire épisodique et relecture : fiche de résultat |
 | [rapport-r22-store.md](rapport-r22-store.md) | R2.2 — mémoire épisodique bornée et relecture : préparation et pré-enregistrement |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |

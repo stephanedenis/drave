@@ -67,7 +67,7 @@ R1.2, sur un jeu **décontaminé** (N2.h1).
 | # | fonctionnalité | état | porte |
 |---|---|---|---|
 | **R2.1** | **mémoire de travail / gist** : état de résumé par section, table d'entités et de faits, tampon en entrée | 🔬 **mesuré (04/12)** : le gist retrouve le fait en section 2 à **93,3 %** (citation **90,0 %**) avec **587** jetons, contre **13,3 %** (citation 10,0 %) pour le document entier (4 823 jetons) ; concurrents **adjacents** **100 %**, **absents** **94,4 %**, **séparés** **4,4 %** ; filtre d'entités classique **88,3 %** à **118 jetons** ; closed-book **0 %**, wrong-gist **0 %** ([fiche](../../reports/rapport-r21-gist.md)) ; **la taille n'achète pas la mémoire** (3B k=2 0,663 comme 0,5B 0,618) | le **gist appris** (pas extractif), la **table d'entités**, 32 sections |
-| **R2.2** | **mémoire épisodique / relecture** : store de régions (offsets), KV avec éviction, déclencheur de relecture | ⏳ | la relecture récupère une information que le gist a perdue ; contrôle : sans le store, échec |
+| **R2.2** | **mémoire épisodique / relecture** : store de régions (offsets), KV avec éviction, déclencheur de relecture | ✅ relecture 30/30 (122 j) ; oracle 96,7 % | la relecture récupère une information que le gist a perdue ; contrôle : sans le store, échec |
 
 **Ce qui bloque** : le négatif de mémoire est établi — le réseau ne retient pas le signal à 8 pas.
 R2.1 doit donc commencer par le **tampon en entrée** (qui lit déjà **+0,879**), pas par un

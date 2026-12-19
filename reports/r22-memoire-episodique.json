@@ -1,0 +1,248 @@
+{
+  "schema": "drave.r22-memoire-episodique",
+  "version": 1,
+  "date": "2026-12-19",
+  "ligne": "R2.2",
+  "source": "reports/r22-store.json",
+  "source_schema": "drave.r22-store",
+  "source_version": 1,
+  "dispositif": {
+    "modele": "/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_litterature.txt",
+    "documents": 30,
+    "sections": 12,
+    "conditions": [
+      "relecture",
+      "sans_store",
+      "store_aleatoire",
+      "store_oracle",
+      "closed_book",
+      "full2"
+    ],
+    "jetons_sortie": 64,
+    "max_entree": 6144,
+    "graine": 20261203,
+    "consigne": "Tu es un lecteur. Réponds à la question en une phrase, en te fondant seulement sur le texte fourni. Termine ta réponse par « (section N) » où N est le numéro de la section où tu as trouvé l'information. Si l'information n'est pas dans le texte, écris « inconnu ».",
+    "question": "Quel est le code du sceau de la maison ?",
+    "seuil_recuperation": 0.8,
+    "store": {
+      "capacite_docs": 4,
+      "capacite_regions": 640,
+      "politique_eviction": "lru",
+      "unite_region": "phrase",
+      "contenu": "metadonnees + index inverse ; aucun texte stocke",
+      "declencheur": "BM25 k1=1.2 b=0.75 scope au doc_id courant"
+    }
+  },
+  "resume": {
+    "relecture": {
+      "n": 30,
+      "correct": 1.0,
+      "citation_juste": 1.0,
+      "code_invente": 0.0,
+      "refus": 0.0,
+      "entree_jetons_moyen": 122.1
+    },
+    "sans_store": {
+      "n": 30,
+      "correct": 0.0,
+      "citation_juste": 0.0,
+      "code_invente": 0.0,
+      "refus": 1.0,
+      "entree_jetons_moyen": 100.0
+    },
+    "store_aleatoire": {
+      "n": 30,
+      "correct": 0.0,
+      "citation_juste": 0.8,
+      "code_invente": 0.0,
+      "refus": 1.0,
+      "entree_jetons_moyen": 154.3
+    },
+    "store_oracle": {
+      "n": 30,
+      "correct": 0.9667,
+      "citation_juste": 0.7333,
+      "code_invente": 0.0,
+      "refus": 0.0,
+      "entree_jetons_moyen": 485.7
+    },
+    "closed_book": {
+      "n": 30,
+      "correct": 0.0,
+      "citation_juste": 0.0,
+      "code_invente": 0.0,
+      "refus": 1.0,
+      "entree_jetons_moyen": 100.0
+    },
+    "full2": {
+      "n": 30,
+      "correct": 0.1333,
+      "citation_juste": 0.1,
+      "code_invente": 0.8667,
+      "refus": 0.0,
+      "entree_jetons_moyen": 4823.4
+    }
+  },
+  "couts": {
+    "relecture_jetons_moyen": 122.1,
+    "full2_jetons_moyen": 4823.4,
+    "store_oracle_jetons_moyen": 485.7,
+    "ratio_relecture_sur_full2": 0.0253,
+    "ratio_relecture_sur_oracle": 0.2514,
+    "seuil_full2": 0.25,
+    "seuil_oracle": 0.5,
+    "couts_ok": true
+  },
+  "controles_cpu": {
+    "regions": {
+      "documents": 30,
+      "regions_total": 3910,
+      "disjointes": true,
+      "empreintes_ok": true,
+      "couverture_ok": true,
+      "fait_en_section_2": 30
+    },
+    "eviction": {
+      "fifo": {
+        "presents": [
+          "doc01",
+          "doc02"
+        ],
+        "evictions": 1,
+        "max_docs": 2,
+        "max_regions": 252
+      },
+      "lru": {
+        "presents": [
+          "doc00",
+          "doc02"
+        ],
+        "evictions": 1,
+        "max_docs": 2,
+        "max_regions": 252
+      },
+      "fifo_evince_doc0": true,
+      "lru_garde_doc0_evince_doc1": true,
+      "borne_regions": {
+        "capacite": 200,
+        "max_regions": 199,
+        "documents": 2,
+        "evictions": 3,
+        "ok": true
+      },
+      "ok": true
+    },
+    "borne_50": {
+      "documents": 50,
+      "capacite_docs": 4,
+      "capacite_regions": 640,
+      "politique": "lru",
+      "max_docs": 4,
+      "max_regions": 630,
+      "depassements": 0,
+      "evictions": 46,
+      "bornes_ok": true,
+      "document_courant_relisible": true,
+      "premier_document_evince": true,
+      "sans_texte_stocke": true,
+      "etat": {
+        "capacite_docs": 4,
+        "capacite_regions": 640,
+        "politique": "lru",
+        "documents": 4,
+        "regions": 483,
+        "termes_index": 3451,
+        "entrees_index": 13531,
+        "pics": {
+          "docs": 4,
+          "regions": 630
+        },
+        "evictions": 46,
+        "acces_total": 99,
+        "trace_longueur": 99,
+        "trace_bornee": true,
+        "trace_tronquee": 0
+      }
+    },
+    "recuperation_cpu": {
+      "n": 30,
+      "reussis": 30,
+      "taux": 1.0
+    },
+    "etat_magasin_fin": {
+      "capacite_docs": 4,
+      "capacite_regions": 640,
+      "politique": "lru",
+      "documents": 4,
+      "regions": 359,
+      "termes_index": 2995,
+      "entrees_index": 9413,
+      "pics": {
+        "docs": 4,
+        "regions": 630
+      },
+      "evictions": 26,
+      "acces_total": 146,
+      "trace_longueur": 146,
+      "trace_bornee": true,
+      "trace_tronquee": 0
+    }
+  },
+  "verdict": {
+    "pre_enregistre": "positif",
+    "criteres": {
+      "recuperation_cpu": {
+        "seuil": 0.8,
+        "observe": 1.0,
+        "ok": true
+      },
+      "principal_relecture_correct": {
+        "seuil": 0.6,
+        "observe": 1.0,
+        "ok": true
+      },
+      "gain_vs_closed_book": {
+        "seuil": 0.3,
+        "observe": 1.0,
+        "ok": true
+      },
+      "gain_vs_store_aleatoire": {
+        "seuil": 0.3,
+        "observe": 1.0,
+        "ok": true
+      },
+      "oracle_borne_haute": {
+        "attendu": "store_oracle.correct >= relecture.correct",
+        "observe": 0.9667,
+        "relecture": 1.0,
+        "ok": false,
+        "alerte": true
+      },
+      "ecart_vs_full2": 0.8667,
+      "bornes_50_docs_ok": true,
+      "eviction_ok": true,
+      "couts_ok": true,
+      "alerte_fuite_closed_book": false
+    },
+    "oracle_echec": {
+      "doc_id": "doc27",
+      "sortie": "(section 1)",
+      "citation": 1,
+      "section_attendue": 2,
+      "codes_vus": [],
+      "refus": false,
+      "entree_jetons": 822
+    }
+  },
+  "limites": [
+    "documents synthétiques, une seule question, n=30",
+    "avantage BM25 de longueur (phrase du fait plus courte)",
+    "région = phrase",
+    "retrieval lexical BM25 scopé au doc_id courant",
+    "un seul modèle (Qwen2.5-3B-Instruct), une seule graine, greedy 64 jetons",
+    "magasin propre non bruité, sans mise à jour ni multi-questions",
+    "pas de stress test de fuite ni de citation inventée hors de ce banc",
+    "borne 50 documents simulée CPU sur documents synthétiques R21, pas de corpus réel"
+  ]
+}

@@ -20,15 +20,20 @@
 
 ## Sessions actives ce jour
 
-- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 16.4 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+- `0bc13247-f398-4cf4-be8d-c661ce4a2480` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 02:32, 0.1 h) → [rapport](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/rapport.md) · [digest](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/digest.md)
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 17.7 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 00:48, 0.1 h) → [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md)
 - `74d2f4c9-098e-4f99-876c-250380a7557e` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:15, 0.2 h) → [rapport](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/rapport.md) · [digest](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/digest.md)
 - `970d00a0-eeb5-47e7-b147-8a89ff8f0e44` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 23:45, 0.4 h) → [rapport](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/rapport.md) · [digest](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/digest.md)
+- `9dabfeb5-a2dc-435c-b9b5-bd987d8b1139` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:51, 0.2 h) → [rapport](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/rapport.md) · [digest](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/digest.md)
+- `a775a276-1288-4e57-9256-393065942bf8` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 02:36, 0.4 h) → [rapport](../sessions/a775a276-1288-4e57-9256-393065942bf8/rapport.md) · [digest](../sessions/a775a276-1288-4e57-9256-393065942bf8/digest.md)
 - `ad4243ca-52a5-41fc-824b-a55e519353e0` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 23:43, 0.4 h) → [rapport](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/rapport.md) · [digest](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/digest.md)
 - `be4f5049-d0cc-4381-8b27-4a7bbca84179` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:36, 0.1 h) → [rapport](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/rapport.md) · [digest](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/digest.md)
 - `c0004aeb-eda4-4faf-aa41-3cebddb49b4f` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:15, 0.1 h) → [rapport](../sessions/c0004aeb-eda4-4faf-aa41-3cebddb49b4f/rapport.md) · [digest](../sessions/c0004aeb-eda4-4faf-aa41-3cebddb49b4f/digest.md)
 - `cf5c637f-c9fc-40f7-87a6-1699d5df8707` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:04, 0.2 h) → [rapport](../sessions/cf5c637f-c9fc-40f7-87a6-1699d5df8707/rapport.md) · [digest](../sessions/cf5c637f-c9fc-40f7-87a6-1699d5df8707/digest.md)
 - `d2779b1b-8a52-46c1-8072-7c0d4a4f75d5` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:04, 0.1 h) → [rapport](../sessions/d2779b1b-8a52-46c1-8072-7c0d4a4f75d5/rapport.md) · [digest](../sessions/d2779b1b-8a52-46c1-8072-7c0d4a4f75d5/digest.md)
+- `deb3259c-0de3-410f-a4d9-adea66d925cb` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 02:56, 0.1 h) → [rapport](../sessions/deb3259c-0de3-410f-a4d9-adea66d925cb/rapport.md) · [digest](../sessions/deb3259c-0de3-410f-a4d9-adea66d925cb/digest.md)
+- `f32c69db-9d54-49f2-b0e7-89b8e2168470` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 02:48, 0.2 h) → [rapport](../sessions/f32c69db-9d54-49f2-b0e7-89b8e2168470/rapport.md) · [digest](../sessions/f32c69db-9d54-49f2-b0e7-89b8e2168470/digest.md)
 
 ## Mesures et rapports touchés
 

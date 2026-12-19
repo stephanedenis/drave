@@ -1,0 +1,298 @@
+{
+ "schema": "n2-3mo/v1",
+ "ligne_roadmap": "N2",
+ "date_utc": "2026-12-19",
+ "verdict": "negatif nomme — encore plus mauvais que la reference et le large ; regle pre-enregistree 3 (mixte/indetermine), anomalie a investiguer",
+ "question": "Le sous-corpus apparié 3,24 Mo (meme volume/recette/graine que la reference, meme melange de domaines que le large) rapproche-t-il la val 1024 de 2,6835 (effet epoques/volume) ou de 3,0255 (effet melange/domaines) ?",
+ "reponse": "Ni l'un ni l'autre : val 1 024 = 3,5783, test = 3,5716, soit +0,8948 en val vs reference 2,6835/2,7368 et +0,5528 vs large 3,0255/3,0011. Regle pre-enregistree 3 (mixte/indetermine), negatif nomme encore plus mauvais ; alerte test <= val reproduite.",
+ "prereg": "work/n2-large-diagnostic/preregistrement.md",
+ "sources": {
+  "run": {
+   "log": "work/nuit-1218/n2-3mo/142m_3mo.log",
+   "mesure_log": "work/nuit-1218/n2-3mo/mesure-3mo.log",
+   "courbe_log": "work/nuit-1218/n2-3mo/courbe-3mo.log",
+   "mesure_json": "work/nuit-1218/n2-3mo/mesure-3mo.json",
+   "courbe_json": "work/nuit-1218/n2-3mo/courbe-3mo.json",
+   "sidecar": "work/nuit-1218/n2-3mo/142m_3mo_8k.pt.json"
+  },
+  "rapports_amont": [
+   "reports/rapport-n2-large-diagnostic.md",
+   "reports/rapport-n2-large.md",
+   "reports/rapport-n2-seeds-n5.md",
+   "reports/n2-large-diagnostic.json",
+   "reports/n2-large.json"
+  ],
+  "corpus_manifeste": "reports/n2-large-diagnostic.json",
+  "corpus": "data/corpus_propre_large_3mo/train.txt",
+  "val": "data/corpus_propre/val.txt",
+  "test": "data/corpus_propre/test.txt"
+ },
+ "dispositif": {
+  "modele": "drave-n0-rope",
+  "parametres": 141935400,
+  "dim": 896,
+  "expert_hidden": 896,
+  "positions": "rope",
+  "seq": 512,
+  "window": 512,
+  "lot": 8,
+  "pas": 8000,
+  "lr": 0.0001,
+  "graine": 1,
+  "init": "work/nuit-26-11/q28.pt",
+  "tetes": true,
+  "canal": "fourni (data/corpus_propre_large_3mo/train.canal)",
+  "octets_vus": 32768000,
+  "epoques_vues_estimees": 10.0984,
+  "epoques_reference_estimees": 10.0984,
+  "epoques_large_estimees": 1.1277,
+  "duree_s": 4533.1213755607605,
+  "perte_finale": 1.016634464263916,
+  "ppl_val_interne_sidecar": 3.922787794885866,
+  "jetons_val_interne": 32768,
+  "ppl_val_log_pas_8000": 4.21,
+  "ppl_val_log_minimum_approx": 3.251,
+  "pas_du_minimum_approx": 2050
+ },
+ "corpus_3mo": {
+  "repertoire": "data/corpus_propre_large_3mo",
+  "train_octets": 3244855,
+  "train_sha256": "d66aed6cf460cfc0c8adf1e4a9f7299497d115c9b5885da958ee69b3c85337e9",
+  "passages": 32461,
+  "cible_octets_prereg": 3244858,
+  "ecart_cible_octets": -3,
+  "domaines": {
+   "depot": {
+    "octets": 362160,
+    "part_pct": 11.1611,
+    "passages_retenus": 3912,
+    "passages_uniques_disponibles": 35142
+   },
+   "litterature": {
+    "octets": 1712209,
+    "part_pct": 52.7669,
+    "passages_retenus": 27157,
+    "passages_uniques_disponibles": 240543
+   },
+   "wiki": {
+    "octets": 1170486,
+    "part_pct": 36.0721,
+    "passages_retenus": 1392,
+    "passages_uniques_disponibles": 12436
+   }
+  },
+  "proportions_annoncees_pct": {
+   "depot": 11.16,
+   "litterature": 52.77,
+   "wiki": 36.07
+  },
+  "canal": {
+   "octets": 3244855,
+   "sha256": "6e7ac741e4979c380d864470ff98ad4b27ce249242e5cf12e76e9b53c8b6ebcb",
+   "classes": {
+    "0": 1881912,
+    "1": 689687,
+    "2": 541354,
+    "3": 94693,
+    "4": 37209
+   },
+   "frontieres": false,
+   "classes_dans_0_4": true
+  },
+  "contamination": {
+   "val_fenetres_trouvees": 0,
+   "val_fenetres_total": 2814,
+   "test_fenetres_trouvees": 0,
+   "test_fenetres_total": 2814,
+   "doublons_lignes_val": 0,
+   "doublons_lignes_val_total": 1617,
+   "doublons_lignes_test": 0,
+   "doublons_lignes_test_total": 1641,
+   "shingles_exhaustifs_128_val": 0,
+   "shingles_exhaustifs_128_test": 0,
+   "passe": true
+  }
+ },
+ "checkpoint": {
+  "chemin": "work/nuit-1218/n2-3mo/142m_3mo_8k.pt",
+  "octets": 567785045,
+  "sha256": "4ba56b56db79abad53ef768fed8d0ea2586eb9fa236ac2590ade238b73068134",
+  "reference": false,
+  "sha256_attendu_reference": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+  "mesure_conforme": true,
+  "sidecar_conforme": null
+ },
+ "mesures": {
+  "commande": "tools/porte-n2.sh work/nuit-1218/n2-3mo/142m_3mo_8k.pt --mode mesure --json work/nuit-1218/n2-3mo/mesure-3mo.json",
+  "commande_courbe": "work/n2ac/eval_longueurs.py work/nuit-1218/n2-3mo/142m_3mo_8k.pt --longueurs 128,256,512,1024 --rope --val data/corpus_propre --sortie work/nuit-1218/n2-3mo/courbe-3mo.json",
+  "val_1024": 3.5783,
+  "val_1024_bis": 3.5783,
+  "test_1024": 3.5716,
+  "permutation_1024": 1353.4991,
+  "courbe": {
+   "L128": 3.9363,
+   "L256": 3.7265,
+   "L512": 3.6321,
+   "L1024": 3.5783
+  },
+  "durees_s": {
+   "val": 12.0,
+   "val_bis": 11.8,
+   "test": 12.0,
+   "permute": 12.0,
+   "porte_totale": 49.3
+  },
+  "metre": {
+   "script": "work/n2ac/eval_longueurs.py",
+   "positions": "rope",
+   "longueur": 1024,
+   "n_lots": 8,
+   "fenetres": 16,
+   "canal": "fourni"
+  }
+ },
+ "comparaison": {
+  "reference": {
+   "nom": "reference active",
+   "corpus": "data/corpus_propre",
+   "corpus_octets": 3244858,
+   "composition": "depot seul",
+   "pas": 8000,
+   "epoques_vues_estimees": 10.0984,
+   "val_1024": 2.6835,
+   "test_1024": 2.7368,
+   "test_moins_val": 0.0533,
+   "perte_finale_sidecar": 0.9032784104347229,
+   "ppl_val_interne_sidecar": 3.1779070517474564,
+   "passages_non_vides": 35753,
+   "sources": [
+    "reports/rapport-n2-large.md",
+    "reports/n2-large.json",
+    "reports/n2-large-diagnostic.json"
+   ]
+  },
+  "large": {
+   "nom": "large",
+   "corpus": "data/corpus_propre_large",
+   "corpus_octets": 29057860,
+   "composition": "11,2 / 52,8 / 36,1 (depot/litterature/wiki, %)",
+   "pas": 8000,
+   "epoques_vues_estimees": 1.1277,
+   "val_1024": 3.0255,
+   "test_1024": 3.0011,
+   "test_moins_val": -0.0244,
+   "permutation_1024": 257.6271,
+   "perte_finale_sidecar": 1.1247968673706055,
+   "ppl_val_interne_sidecar": 2.820850171621987,
+   "passages_non_vides": 297715,
+   "sources": [
+    "reports/rapport-n2-large.md",
+    "reports/n2-large.json",
+    "work/nuit-1218/n2-large/142m_large_8k.pt.json"
+   ]
+  },
+  "sous_corpus_3mo": {
+   "val_1024": 3.5783,
+   "test_1024": 3.5716,
+   "test_moins_val": -0.0067,
+   "ecarts_vs_reference": {
+    "val": 0.8948,
+    "test": 0.8348
+   },
+   "ecarts_vs_large": {
+    "val": 0.5528,
+    "test": 0.5705
+   }
+  },
+  "regle_pre_enregistree_appliquee": {
+   "branche_1_effet_epoques": false,
+   "branche_2_effet_melange": false,
+   "branche_3_mixte_indetermine": true,
+   "detail": "val 3,5783 ni <= large - 0,10 (2,9255) ni proche de reference (|Delta| 0,8948 > 0,15) ; ni dans large +/- 0,05 (Delta 0,5528) ; verdict negatif nomme encore plus mauvais."
+  }
+ },
+ "controles": {
+  "determinisme": {
+   "val_egal_val_bis": true
+  },
+  "permutation": {
+   "graine": 0,
+   "ppl": 1353.4991,
+   "seuil": 100.0,
+   "sensible": true
+  },
+  "test_superieur_val": false,
+  "alerte_split": "test (3,5716) <= val (3,5783) : verifier le split",
+  "reproduction_alerte_test_le_val": {
+   "points_sur_3": 2,
+   "points": [
+    "large",
+    "3mo"
+   ],
+   "delta_test_moins_val": -0.0067
+  },
+  "seuils": {
+   "non_regression": 2.8,
+   "chantier": 2.5,
+   "appliques": false,
+   "manque_chantier_val": 1.0783,
+   "manque_chantier_test": 1.0716
+  },
+  "porte": {
+   "code": 0,
+   "anomalies": [],
+   "avertissements": [
+    "test (3,5716) <= val (3,5783) : verifier le split"
+   ]
+  }
+ },
+ "controle_negatif": {
+  "libelle": "les deux branches pre-enregistrees echouent ; le garde-fou test > val echoue",
+  "echecs": [
+   "val(3mo) 3,5783 n'est pas <= val(large) - 0,10 (2,9255) ni proche de la reference 2,6835 (|Delta| 0,8948 > 0,15)",
+   "val(3mo) 3,5783 n'est pas dans +/-0,05 du large 3,0255 (Delta 0,5528)",
+   "test > val echoue : 3,5716 <= 3,5783 (-0,0067)",
+   "seuil chantier < 2,5 non atteint : manque 1,0783 en val, 1,0716 en test (seuils non appliques en mode mesure)"
+  ],
+  "controles_positifs": [
+   "determinisme val = val_bis",
+   "permutation 1 353,4991 > 100 sensible",
+   "contamination 0/2 814 val et test",
+   "shingles exhaustifs 128 o = 0"
+  ]
+ },
+ "explication_factuelle": {
+  "observations": [
+   "Log d'entrainement : PPL val interne minimum ~3,251 vers le pas 2 050 puis remontee continue jusqu'a 4,210 au pas 8 000 ; perte finale 1,0166.",
+   "Sidecar : ppl_val interne 3,9228 (32 768 jetons) ; la tranche val interne (derniers 5 % = 162 242 o) tombe dans le segment wiki (concatenation depot -> litterature -> wiki).",
+   "Comparaison des PPL val internes : 3,9228 (3mo, queue wiki) vs 2,8209 (large, queue wiki) vs 3,1779 (reference, queue depot).",
+   "Sous-corpus : 11,16 % depot (362 160 o, 3 912 passages retenus sur 35 142 uniques disponibles), 52,77 % litterature et 36,07 % wiki ; eval val/test = data/corpus_propre (depot) ; 10,0984 epoques = repetition 10,1x du sous-corpus.",
+   "Le large (1,1277 epoque) a vu tout le depot (3,24 Mo, 35 732 passages non vides) ; le 3mo n'en a vu que 3 912 passages repetes ~10,1x.",
+   "Ecarts : val 3,5783 = +0,8948 vs reference 2,6835 et +0,5528 vs large 3,0255 ; test 3,5716 = +0,8348 vs reference et +0,5705 vs large."
+  ],
+  "interpretation": "Ces faits orientent vers un sur-apprentissage du sous-corpus melange repete 10,1x, avec sous-representation du domaine d'evaluation depot (11,16 %, 3 912 passages), plutot qu'un effet simple des epoques ou du melange tel que pre-enregistre.",
+  "statut": "hypothese factuelle non causale, non etablie (un seul seed, pas d'evaluation appariee litterature/wiki, canal et fenetres non ecartes)",
+  "anomalie": "La regle pre-enregistree attendait un point intermediaire entre 2,6835 et 3,0255 ; le point 3mo est plus mauvais que les deux (+0,5528 vs large, +0,8948 vs reference) : anomalie a investiguer (qualite/melange du sous-corpus, canal, fenetres)."
+ },
+ "ce_qui_pourrait_le_rendre_faux": [
+  "Un seul seed et un seul lr : pas de barre d'erreur ni de replication.",
+  "La val/test est du depot alors que le sous-corpus n'a que 11,16 % de depot (3 912 passages) repete 10,1x : l'ecart peut refleter le decalage de domaine et le sur-apprentissage, pas un effet propre du melange.",
+  "Qualite/melange du sous-corpus, canal (meme recette sans frontieres mais non compare classe a classe) et fenetres d'evaluation non ecartes.",
+  "Le split : test <= val (3,5716 <= 3,5783, -0,0067), alerte split non resolue.",
+  "Le log de PPL val (4,210 au pas 8 000) et le sidecar (3,9228, 8 lots) different ; la tranche val interne est la queue wiki, non representative du depot evalue.",
+  "Configuration lue dans le sidecar non epinglee par le sha256 des poids ; mètre CUDA-only."
+ ],
+ "limites": [
+  "Un seul seed/lr ; une seule recette d'init/architecture.",
+  "3mo ne teste pas 29 Mo a 10 epoques ni une val appariee hors depot.",
+  "Contamination exacte seulement (paraphrases et fragments < 96 o non couverts).",
+  "PPL n'est pas lecture (regle du miroir).",
+  "Metre CUDA-only, pas de rejeu bit-a-bit des gradients/etats.",
+  "Seuils non appliques en mode mesure ; la porte ne depend pas de work/ et data/ suivis."
+ ],
+ "prochaine_action": "Evaluer le checkpoint 3mo sur une validation appariee litterature/wiki (ou les fenetres du sous-corpus) pour separer sur-apprentissage et decalage de domaine ; verifier canal et fenetres d'evaluation ; repliquer avec un autre seed avant de conclure sur l'effet melange/domaines.",
+ "fichiers": [
+  "reports/rapport-n2-3mo.md",
+  "reports/n2-3mo.json"
+ ]
+}
