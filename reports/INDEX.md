@@ -1008,7 +1008,7 @@
 | [rapport-r31-jeux-bornes.md](rapport-r31-jeux-bornes.md) | R31 — Jeux de restitution SFT bornés (étape 1b) |
 | [rapport-r31-jeux-difficiles.md](rapport-r31-jeux-difficiles.md) | Rapport — variante difficile des jeux R31 bornés (reprise bornée) |
 | [rapport-r31-jeux.md](rapport-r31-jeux.md) | R31 — Jeux de restitution SFT (étape 1) |
-| [rapport-r31-sft.md](rapport-r31-sft.md) | Rapport — préparation SFT natif R31 (étape 1/1b/difficile) |
+| [rapport-r31-sft.md](rapport-r31-sft.md) | Rapport — SFT natif R31 (étape 1/1b/difficile) : résultat du run GPU |
 | [rapport-r41-bloc-tableaux.md](rapport-r41-bloc-tableaux.md) | R4.1 — le bloc tableaux : 996 cellules, 802 exactes à leur place, le texte plat rate 3/3 |
 | [rapport-r42-bloc-code.md](rapport-r42-bloc-code.md) | R4.2 — le bloc code : 294 fichiers, 453 038 nœuds, 24/24 extraits exécutés |
 | [rapport-r43-bloc-maths.md](rapport-r43-bloc-maths.md) | R4.3 — le bloc maths : 32 formules exactes, 10/10 dérivées, l'oracle sympy d'accord |

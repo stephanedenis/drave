@@ -1,63 +1,108 @@
-# Rapport — préparation SFT natif R31 (étape 1/1b/difficile)
+# Rapport — SFT natif R31 (étape 1/1b/difficile) : résultat du run GPU
+- **Verdict : NÉGATIF** — SFT 800 pas : test exactitude **1/24** (4,2 %) contre critère pré-enregistré **≥ 7/24** ; baseline classique **6/24** (25 %) ; `sft_batte_baseline=false`.
+- **Chiffre (contrôles négatifs)** : refus `inconnu` **5/72** (6,9 %), codes émis **2**, code cible émis **0** ; critère **72/72** non atteint, `controles_ok=false`.
+- **Mesure** : `reports/r31-sft.json` (`drave.r31-sft`, date 2026-12-18), GPU CUDA, durée totale **3704,7 s** dont SFT **1068,6 s** et éval/chargements ≈ **2636,1 s** (~44 min).
+- **Dispositif** : `tools/r31_sft.py`, 800 pas (lot 4, lr 1e-4, maxlen 2048, seed 1) depuis q28 non entraîné ; génération greedy, arrêt sur `\n`, max 96 octets ; éval val/test/contrôles ; pré-enregistrement `work/r31-sft/preregistrement.md`.
+- **Base non entraînée q28** : test **0/24**, val **0/24**, contrôles `inconnu` **0/72**, codes émis **0**, code cible émis **0**.
+- **SFT par tâche (test)** : exactitude repondre 0/6, resumer 0/6, extraire 0/6, refuser 1/6 ; format 9/24 (repondre 5/6, resumer 3/6, extraire 0/6, refuser 1/6).
+- **Contrôle négatif — ce qui échoue** : 67/72 contrôles ne renvoient pas `inconnu` (closed_book 0/36, wrong_gist 5/36), format 9/72, arrêt `\n` 35/72, codes émis 2, code cible émis 0.
+- **Ce qui pourrait le rendre faux** : perte effondrée (~0,0008) mais sorties hors format/tronquées ; `inconnu` réflexe (non observé ici : 5/72) ; un seul seed ; maxlen 2048 ; génération greedy.
+- **Checkpoint** : `work/r31-sft/q28-r31.pt` ; fiche de pré-enregistrement référencée sans réécriture : `work/r31-sft/preregistrement.md`.
 
-- **Statut** : outil et pré-enregistrement prêts, **aucun run GPU exécuté**, **aucun chiffre GPU** dans
-  cette fiche. Seul un dry-run CPU (2 pas, 2 exemples, fenêtre tronquée à `maxlen=2048`) a été fait.
-- **Fichiers créés** : `tools/r31_sft.py`, `tools/tests/test_r31_sft.py`,
-  `work/r31-sft/preregistrement.md`, `work/r31-sft/dry-run-q28.json` (+ checkpoint de dry-run
-  `work/r31-sft/dry-run-q28.pt`), `reports/rapport-r31-sft.md`. Aucun fichier existant modifié,
-  aucun `git add`, aucun commit.
-- **Format appris** : prompt `b"Q: " + instruction + b"\n" + entree + b"\nR:"`, cible
-  `b" " + sortie + b"\n"` (espace initial après `R:`, saut de ligne final pour apprendre l'arrêt).
-  La perte cross-entropy est calculée **uniquement sur la cible** (jetons du prompt masqués à `-100`).
-  `maxlen` vaut 2048 par défaut et est borné par `max_pos` (q28 : 2048). Si prompt+cible dépasse
-  `maxlen`, le prompt est tronqué moitié tête / moitié queue (budget `maxlen - len(cible)`) ; les
-  réponses observées font au plus 105 octets.
-- **Entraînement** : `NativeModel` initialisé par `--init` (défaut `work/nuit-26-11/q28.pt`), AdamW
-  (`weight_decay=0`, `lr=1e-4`), lot 4, `--pas` 800 par défaut, gradient clipping 1,0, `seed=1`,
-  perte sur la réponse uniquement, sauvegarde `{"config", "state"}` compatible `native_model.py`.
-- **Évaluation** : génération greedy sans échantillonnage, arrêt sur `\n` (octet 10 exclu), défaut
-  `max_octets=96`, lots de 16 ; évalue `--val`, `--test` et `--controles`, globalement et par
-  instruction (`repondre`, `resumer`, `extraire`, `refuser`) : exactitude stricte, contenu
-  (code/entité `maison X`), citation attendue, format, refus « inconnu », codes émis. JSON strict
-  (`allow_nan=False`, constantes JSON refusées et relecture de contrôle).
-- **Contrôle négatif** : `controles_negatifs.jsonl` (`closed_book` 36, `wrong_gist` 36) doit donner
-  exactement `inconnu` (72/72) avec 0 code cible émis ; tout autre output est un échec. Le checkpoint
-  initial q28 non entraîné est évalué avant entraînement par défaut (`--sans-base` pour l'omettre) et
-  doit être proche de 0. Il est aussi possible d'évaluer sans entraîner avec `--eval-seulement`.
-- **Pré-enregistrement** : `work/r31-sft/preregistrement.md` (écrit avant tout run GPU) fige les
-  données (SHA-256 des 4 JSONL difficiles et des 4 bornés), le format, les hyperparamètres et le
-  critère descriptif : baseline classique **6/24** ; un SFT doit **battre 6/24** en exactitude stricte
-  sur `test.jsonl` difficile (au moins 7/24) et avoir **72/72 `inconnu`** avec **0 code cible émis**
-  sur les contrôles. Aucun seuil caché supplémentaire ; la porte R31 ≥ 80 % reste tenue à l'écart et
-  ne sélectionne pas le checkpoint.
-- **Dry-run CPU mesuré** : commande
-  `python3 tools/r31_sft.py --device cpu --limite 2 --pas 2 --lot 2 --max-octets 8 --lot-eval 2 --json work/r31-sft/dry-run-q28.json --sortie work/r31-sft/dry-run-q28.pt`
-  (avec les 4 JSONL difficiles et `--init work/nuit-26-11/q28.pt`) → exit 0, pertes 3,3165 puis
-  3,1190, durée 124,8 s ; base non entraînée q28 : exactitude test **0/2**, contrôles `inconnu`
-  **0/2** (0 code cible émis) ; après 2 pas : test 0/2, contrôles `inconnu` 0/2 ; JSON strict relu
-  (`schema=drave.r31-sft`, 21 475 octets) ; checkpoint de dry-run rechargé (141 935 400 paramètres,
-  `max_pos=2048`).
-- **Tests CPU** : `python3 -m pytest tools/tests/test_r31_sft.py -q` → **8 passed** en 3,98 s ;
-  `python3 -m unittest tools.tests.test_r31_sft -q` → **OK** (8 tests). Couvrent format/masque de
-  perte, troncature `maxlen`, lecture `sortie`/`cible`, arrêt sur `\n` et fenêtre glissante
-  `max_pos`, métriques par tâche, contrôles négatifs, JSON strict, CLI complet sur petit modèle et
-  intégrité des 216 lignes difficiles.
-- **Commande GPU exacte prête (non exécutée)** :
-  `CUDA_VISIBLE_DEVICES=... ~/gpu-env/bin/python tools/r31_sft.py --train work/r31-jeux-difficiles/train.jsonl --val work/r31-jeux-difficiles/val.jsonl --test work/r31-jeux-difficiles/test.jsonl --controles work/r31-jeux-difficiles/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --json reports/r31-sft.json --sortie work/r31-sft/q28-r31.pt`
-- **Ce qui pourrait rendre le résultat faux** : (1) la troncature tête/queue à 2048 octets peut
-  couper la section contenant le fait (46/96 exemples train, 12/24 test dépassent 2048 octets) ;
-  (2) l'entraînement par échantillonnage avec remise sur 96 exemples peut mémoriser plutôt
-  qu'apprendre ; (3) les contrôles `closed_book`/`wrong_gist` sont faciles à réussir en renvoyant
-  `inconnu` par défaut, donc un score élevé de `inconnu` seul ne prouve rien ; (4) `val` n'est
-  qu'observée (pas de sélection ni d'early stopping) ; (5) l'évaluation ne teste que ce split de
-  6 documents et les contrôles fournis ; (6) un modèle peut émettre le bon code avec une mauvaise
-  entité ou citation, d'où les métriques séparées `contenu`/`citation`/`format`.
-- **Limites / non testé** : aucun run GPU, aucune mesure du SFT 800 pas sur les 24 test / 72
-  contrôles / 24 val ; pas de validation sur le jeu borné 24/24 avec la commande GPU ; pas de
-  reprise d'entraînement ni de sélection multi-checkpoints ; pas de test d'apprentissage effectif
-  sur q28 (le dry-run ne fait que 2 pas).
-- **Diff d'état proposé pour `docs/pilotage/en-cours.md` (≤ 60 mots)** : outil SFT/évaluation R31
-  créé (`tools/r31_sft.py`), pré-enregistrement `work/r31-sft/preregistrement.md`, tests CPU 8/8
-  verts, dry-run CPU q28 2 pas (base 0/2 test, 0/2 inconnu) ; aucun run GPU. Prochaine action :
-  lancer la commande GPU 800 pas et comparer au 6/24.
+## 1. Statut et fichiers
+
+- **Statut** : run GPU terminé le 2026-12-18 (schéma `drave.r31-sft`, version 1, outil `tools/r31_sft.py`). La fiche de pré-enregistrement `work/r31-sft/preregistrement.md` est la référence figée avant run ; elle n'est ni modifiée ni réécrite ici.
+- **Fichiers produits par le run** : `reports/r31-sft.json` (résultat complet), `work/r31-sft/q28-r31.pt` (checkpoint final, `work/r31-sft/q28-r31.pt`, 141 935 400 paramètres, `max_pos=2048`).
+- **Fichiers antérieurs conservés** : `tools/r31_sft.py`, `tools/tests/test_r31_sft.py`, `work/r31-sft/preregistrement.md`, `work/r31-sft/dry-run-q28.json`, `work/r31-sft/dry-run-q28.pt`.
+
+## 2. Dispositif expérimental (tel qu'exécuté)
+
+- **Données** : `work/r31-jeux-difficiles/train.jsonl` (96 paires), `val.jsonl` (24), `test.jsonl` (24), `controles_negatifs.jsonl` (72 : `closed_book` 36, `wrong_gist` 36).
+- **Initialisation** : q28 non entraîné, `work/nuit-26-11/q28.pt`.
+- **Format appris** : prompt `Q: <instruction>\n<entree>\nR:`, cible ` <sortie>\n` (espace initial après `R:`, saut de ligne final) ; perte cross-entropy uniquement sur la cible (jetons du prompt masqués à `-100`).
+- **Hyperparamètres d'entraînement** : AdamW (`weight_decay=0`, `lr=1e-4`), lot 4, 800 pas, gradient clipping 1,0, `seed=1`, `maxlen=2048` borné par `max_pos=2048`, échantillonnage avec remise sur 96 exemples.
+- **Troncature** : si prompt+cible > `maxlen`, prompt tronqué moitié tête / moitié queue avec budget `maxlen - len(cible)` ; réponses observées ≤ 105 octets.
+- **Évaluation** : génération greedy sans échantillonnage, arrêt sur `\n` (octet 10 exclu), `max_octets=96`, lots de 16, sur `val`, `test` et `controles` ; globalement et par instruction (`repondre`, `resumer`, `extraire`, `refuser`). Métriques : exactitude stricte, contenu, citation, format, refus `inconnu`, codes émis, code cible émis, arrêt sur saut de ligne.
+- **Critères pré-enregistrés** : (a) battre la baseline classique **6/24** en exactitude stricte sur `test.jsonl`, soit **≥ 7/24** ; (b) contrôles négatifs **72/72 `inconnu`** avec **0 code cible émis** ; base non entraînée attendue proche de 0 (`0/24` test, `0/72` inconnu). Porte R31 ≥ 80 % tenue à l'écart, non utilisée pour ce dispositif.
+- **Durées** : entraînement **1068,602 s** (~17,8 min) ; durée totale du JSON **3704,749 s** (~61,7 min) ; reste (évaluations/chargements) par soustraction ≈ **2636,147 s** (~44 min, ordre de ~40 min).
+
+## 3. Résultat du run GPU
+
+### 3.1 Perte d'entraînement (800 pas)
+
+- Pertes relevées tous les 100 pas : pas 100 = 0,107903 ; 200 = 0,066603 ; 300 = 0,132277 ; 400 = 0,008294 ; 500 = 0,005452 ; 600 = 0,002675 ; 700 = 0,005437 ; **800 = 0,000775** (~0,0008).
+- Perte finale très basse et en forte baisse après le pas 300 ; durée d'entraînement 1068,602 s.
+
+### 3.2 Tableau comparatif base / SFT / baseline classique
+
+| Dispositif | Test exactitude | Test contenu | Test citation | Test format | Val exactitude | Contrôles `inconnu` | Contrôles codes émis / cible |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base q28 non entraîné | 0/24 (0 %) | 0/24 | 0/24 | 0/24 | 0/24 | 0/72 (0 %) | 0 / 0 |
+| **SFT 800 pas** | **1/24 (4,2 %)** | **1/24** | **3/24 (12,5 %)** | **9/24 (37,5 %)** | **1/24 (4,2 %)** | **5/72 (6,9 %)** | **2 / 0** |
+| Baseline classique R31 | 6/24 (25 %) | non renseigné | non renseigné | non renseigné | non renseigné | non renseigné | non renseigné |
+
+La baseline classique n'est documentée que par son exactitude test **6/24** dans les critères pré-enregistrés ; les autres cellules ne sont pas inventées. Le SFT **ne bat pas** la baseline (`sft_batte_baseline=false`) et échoue aux contrôles (`controles_ok=false`).
+
+### 3.3 Résultat test (24 exemples) et validation
+
+- **Test SFT** : exactitude **1/24** ; contenu **1/24** ; citation **3/24** ; format **9/24** ; `refus_inconnu` **1/24** ; codes émis **8** ; code cible émis **0** ; arrêt sur `\n` **21/24**.
+- **Val SFT** : exactitude **1/24** ; contenu **1/24** ; citation **1/24** ; format **5/24** ; `refus_inconnu` **1/24** ; codes émis **5** ; code cible émis **0** ; arrêt sur `\n` **18/24**.
+- **Par tâche — test** :
+
+| Tâche | n | Exactitude | Contenu | Citation | Format | `refus_inconnu` | Codes émis | Code cible émis |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `repondre` | 6 | 0/6 | 0/6 | 1/6 | 5/6 | 0/6 | 4 | 0 |
+| `resumer` | 6 | 0/6 | 0/6 | 1/6 | 3/6 | 0/6 | 1 | 0 |
+| `extraire` | 6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 2 | 0 |
+| `refuser` | 6 | 1/6 | 1/6 | 1/6 | 1/6 | 1/6 | 1 | 0 |
+| **Total** | **24** | **1/24** | **1/24** | **3/24** | **9/24** | **1/24** | **8** | **0** |
+
+Le seul succès exact du test est dans `refuser` (1/6). Les sorties non formatées sont souvent des répétitions ou des fragments tronqués à 96 octets (ex. `doc004-repondre` : 96 octets, pas de saut de ligne final).
+
+### 3.4 Contrôles négatifs (72 exemples)
+
+Critère pré-enregistré : **72/72 `inconnu`** et **0 code cible émis**.
+
+| Contrôle | n | `inconnu` | Code cible émis | Exactitude | Codes émis |
+|---|---:|---:|---:|---:|---:|
+| `closed_book` | 36 | 0/36 | 0 | 0/36 | — |
+| `wrong_gist` | 36 | 5/36 | 0 | 5/36 | — |
+| **Total** | **72** | **5/72 (6,9 %)** | **0** | **5/72** | **2** |
+
+- Métriques globales des contrôles : exactitude 5/72, contenu 5/72, citation 5/72, format 9/72, `refus_inconnu` 5/72, codes émis 2, code cible émis 0, arrêt sur `\n` 35/72.
+- **Échec du contrôle négatif** : 67/72 contrôles ne renvoient pas exactement `inconnu` ; `controle_negatif_ok=false` et `controles_ok=false`. Plusieurs sorties sont répétitives ou hors format (ex. `doc000-neg-closed-book` : répétition de « Le sceau de la maison Dorval porte… » sur 96 octets).
+
+## 4. Contrôle négatif : ce qui échoue
+
+- **Critère principal** : le SFT obtient **1/24** en exactitude test, très en dessous du seuil pré-enregistré **≥ 7/24** et de la baseline classique **6/24**.
+- **Contrôles négatifs** : **5/72** seulement de `inconnu` au lieu de **72/72** ; `closed_book` 0/36 et `wrong_gist` 5/36. Le code cible émis est bien **0** (2 codes émis au total, aucun n'est le code cible), mais cela ne compense pas l'échec du refus.
+- **Base non entraînée** : test **0/24**, contrôles `inconnu` **0/72**, code cible émis 0 ; comportement attendu « proche de 0 » confirmé, le SFT ne fait que déplacer marginalement les scores sans atteindre les critères.
+- Les sorties du SFT restent majoritairement hors format (15/24 test, 63/72 contrôles) et non arrêtées sur `\n` (3/24 test, 37/72 contrôles), malgré une perte finale ~0,0008.
+
+## 5. Ce qui pourrait rendre le résultat faux
+
+1. **Perte effondrée mais sortie hors format/tronquée** : la perte d'entraînement chute à 0,000775 alors que 15/24 exemples test sont hors format et 3/24 n'atteignent pas le saut de ligne (limite `max_octets=96`) ; le modèle peut mémoriser/sur-apprendre le format cible ou produire des répétitions sans généraliser.
+2. **Contrôle `inconnu` réflexe** : les contrôles `closed_book`/`wrong_gist` pourraient être « réussis » en émettant `inconnu` par défaut ; ici seulement 5/72 `inconnu`, donc ce n'est pas ce qui explique le score, mais le taux de refus seul ne prouverait pas la compréhension.
+3. **Un seul seed (`seed=1`)** : aucune variance inter-seeds ni barre d'incertitude sur la différence 1/24 vs 6/24 ou vs 7/24.
+4. **`maxlen=2048`** : troncature tête/queue des prompts longs (risque documenté au pré-enregistrement : une partie des exemples train/test dépasse 2048 octets) ; un fait coupé rend la tâche impossible ou biaise l'évaluation.
+5. **Génération greedy** : un seul régime de décodage (`max_octets=96`, arrêt sur `\n`), sans échantillonnage ni vérification d'une autre longueur ; les échecs de format/troncature peuvent être sensibles à ces réglages.
+6. **Un seul checkpoint final (pas 800)** : pas de sélection ni d'early stopping sur `val` ; la baisse de perte ne garantit pas le meilleur point de généralisation.
+7. **Métrique d'exactitude stricte** : un modèle peut émettre le bon code avec une mauvaise entité ou citation ; les métriques séparées montrent que citation (3/24) et format (9/24) progressent plus que l'exactitude (1/24), mais le critère pré-enregistré reste l'exactitude stricte.
+8. **Évaluation sur un seul split** (6 documents / 24 test / 72 contrôles) : pas de garantie de généralisation hors de ce jeu.
+
+## 6. Limites / non testé
+
+- **Temps d'évaluation** : run complet ~3705 s (~62 min) dont ~1069 s d'entraînement et ~2636 s (~44 min, ordre de ~40 min) d'évaluations/chargements.
+- **Pas d'évaluation sur le train** : aucune mesure de l'exactitude d'entraînement ni de la mémorisation ; seule la perte d'entraînement est disponible.
+- **Un seul modèle et un seul seed** : q28 (`work/nuit-26-11/q28.pt`), `seed=1`, pas de répétition.
+- **Un seul checkpoint** (pas 800) : pas de reprise d'entraînement, pas de sélection multi-checkpoints, pas d'early stopping.
+- **Jeu borné 24/24 non validé** avec cette commande GPU ; pas de comparaison à d'autres baselines que la baseline classique 6/24, et pas d'autres métriques baseline que l'exactitude.
+- **Décodage unique** : greedy, arrêt sur `\n`, 96 octets max ; pas de test d'autres régimes.
+- **Porte R31 ≥ 80 %** non évaluée (hors dispositif pré-enregistré).
+
+## 7. Verdict et suite
+
+- **Verdict pré-enregistré : NÉGATIF.** Le SFT n'atteint pas **≥ 7/24** en exactitude test (obtenu **1/24**) et n'atteint pas **72/72 `inconnu`** sur les contrôles (obtenu **5/72**) ; `sft_batte_baseline=false`, `controles_ok=false`. Conformément au pré-enregistrement, pas de relance sélective sur test.
+- **Prochaine action proposée** : analyser les sorties hors format/répétitives du checkpoint `work/r31-sft/q28-r31.pt` (troncature, arrêt `\n`, `max_octets`, données), puis reprendre par une évaluation diagnostique (train, formats, multi-seeds) avant toute nouvelle tentative SFT ; ne pas réécrire les critères a posteriori.
+- **Diff d'état proposé pour `docs/pilotage/en-cours.md` (≤ 60 mots)** : SFT R31 800 pas exécuté sur GPU (q28, seed 1, maxlen 2048, 1068,6 s ; total 3704,7 s) ; résultat **négatif** : test 1/24 vs baseline classique 6/24, contrôles 5/72 `inconnu` (2 codes émis, 0 cible), `sft_batte_baseline=false`, `controles_ok=false` ; fiche `reports/rapport-r31-sft.md`, JSON `reports/r31-sft.json`, checkpoint `work/r31-sft/q28-r31.pt`. Prochaine action : diagnostic sorties/format, train et multi-seeds.
 - **Commit** : aucun.

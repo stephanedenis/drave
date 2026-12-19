@@ -21403,3 +21403,272 @@ en-cours · 1793 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
 ⏵ Je raccourcis la puce A6.2 et committe la calibration alpha
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **A6.2 — flux, routage, quantification, calibration'); e=t.index('\\n',s)\nnew=\"- **A6.2 — flux, routage, quantification, calibration (17–19/12).** **int4 G=32 : PPL 32,4768 ≤ 3 … [1451 caractères tronqués]`
+
+  ```
+en-cours · 1785 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1177 fiches → reports/INDEX.md
+  revue de documentation · 1180 fiche(s) · 1657 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2796 reports/README.md
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3962]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la fin du SFT R31 et le démarrage de R21 32 sections 8k
+
+- **bash** `{"command": "date; tail -12 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- 32s'; ls -l work/nuit-1218/r21/gist-32sections-8k.log work/nuit-1218/r21/gist-32sections-8k.done 2>/dev/null; tail -3 work/nuit-1218/r21/gist-32sections-8 … [246 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:13:14 EST
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 2048, device cuda
+pas 100/800 · perte 0.1079 · 133.5s
+pas 200/800 · perte 0.0666 · 266.9s
+pas 300/800 · perte 0.1323 · 400.6s
+pas 400/800 · perte 0.0083 · 534.4s
+pas 500/800 · perte 0.0055 · 667.9s
+pas 600/800 · perte 0.0027 · 801.3s
+pas 700/800 · perte 0.0054 · 935.0s
+pas 800/800 · perte 0.0008 · 1068.6s
+checkpoint sauvé: work/r31-sft/q28-r31.pt
+évaluation finale...
+--- 32s
+--- N2 large
+pas   1250 · perte 1.4681 · PPL val 3.216 · 851 s
+--- git
+f0fbb0b85 Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de l'évaluation finale du SFT R31
+
+- **bash** `{"command": "sleep 300; date; echo '--- SFT'; tail -12 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- 32s'; ls -l work/nuit-1218/r21/gist-32sections-8k.log work/nuit-1218/r21/gist-32sections-8k.done 2>/dev/null; tail -2 work/nuit … [299 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:18:24 EST
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 2048, device cuda
+pas 100/800 · perte 0.1079 · 133.5s
+pas 200/800 · perte 0.0666 · 266.9s
+pas 300/800 · perte 0.1323 · 400.6s
+pas 400/800 · perte 0.0083 · 534.4s
+pas 500/800 · perte 0.0055 · 667.9s
+pas 600/800 · perte 0.0027 · 801.3s
+pas 700/800 · perte 0.0054 · 935.0s
+pas 800/800 · perte 0.0008 · 1068.6s
+checkpoint sauvé: work/r31-sft/q28-r31.pt
+évaluation finale...
+--- 32s
+--- N2 large
+pas   1650 · perte 1.3756 · PPL val 3.154 · 1132 s
+--- git
+bc0a5f5ba Nuit 18/12 vague 9 — A6.2 alpha fixe négatif trade-off (0,80–1,00 : aucun α sur EN+FR) ; 1 180 fiches / 1 657 JSON
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3962 (bash: python3 - <<'PY'
+import pathlib
+p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()
+s=t.index('- **A6.2 — flux, routage, quantification, calibration'); e=t.index('\n',s)
+new="- **A6.2 — flux, routage, quantification, calibration (17–19/12).** **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 atteinte sur le corpus de référence** ; **robustesse négative** (FR, wikitext2, corpus_en) ; **latence** flux ×51,2 → temps ×1,045 ; **calibration** : clipping MSE EN 31,82 / FR 4,04 ; aucun α 0,80–1,00 ne gagne les deux ; 30B non relancé ([int6](../../reports/rapport-a6.2-flux-int6.md) · [graine](../../reports/rapport-a6.2-int4-graine-reelle.md) · [latence](../../reports/rapport-a6.2-latence.md) · [calibration](../../reports/rapport-a6.2-int4-calibration.md) · [alpha](../../reports/rapport-a6.2-int4-alpha.md))."
+t=t[:s]+new+t[e:]; p.write_text(t)
+PY
+python3 tools/verifie_en_cours.py; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w reports/README.md
+python3 /tmp/refresh_hb_40e0ebff.py
+git add docs/pilotage/en-cours.md docs/pilotage/backlog/A6.2-moe-local.md docs/pilotage/manques.md docs/pilotage/roadmap-a-moteur.md reports/INDEX.md reports/README.md reports/rapport-a6.2-int4-alpha.md reports/a6.2-int4-alpha.json tools/a62_int4_alpha.py tools/tests/test_a62_int4_alpha.py
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 9 — A6.2 alpha fixe négatif trade-off (0,80–1,00 : aucun α sur EN+FR) ; 1 180 fiches / 1 657 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de l'évaluation finale du SFT R31
+
+- **bash** `{"command": "sleep 300; date; echo '--- SFT'; tail -20 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; echo '--- 32s'; ls -l work/nuit-1218/r21/gist-32sections-8k.log work/nuit-1218/r21/gist-32sections-8k.done 2>/dev/null; tail -3 work/nuit … [261 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:23:27 EST
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 96 exemples, 800 pas, lot 4, lr 0.0001, maxlen 2048, device cuda
+pas 100/800 · perte 0.1079 · 133.5s
+pas 200/800 · perte 0.0666 · 266.9s
+pas 300/800 · perte 0.1323 · 400.6s
+pas 400/800 · perte 0.0083 · 534.4s
+pas 500/800 · perte 0.0055 · 667.9s
+pas 600/800 · perte 0.0027 · 801.3s
+pas 700/800 · perte 0.0054 · 935.0s
+pas 800/800 · perte 0.0008 · 1068.6s
+checkpoint sauvé: work/r31-sft/q28-r31.pt
+évaluation finale...
+--- 32s
+--- N2 large
+pas   2100 · perte 1.3467 · PPL val 3.093 · 1442 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de la fin du SFT R31
+
+- **bash** `{"command": "sleep 120; date; tail -8 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.done reports/r31-sft.json 2>/dev/null; tail -3 work/nuit-1218/r21/gist-32sections-8k.log 2>/dev/null", "description": "Wait 2 min for R31 SFT final eval", "timeoutMs": 140000, "workdir": "/home … [44 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:25:31 EST
+pas 400/800 · perte 0.0083 · 534.4s
+pas 500/800 · perte 0.0055 · 667.9s
+pas 600/800 · perte 0.0027 · 801.3s
+pas 700/800 · perte 0.0054 · 935.0s
+pas 800/800 · perte 0.0008 · 1068.6s
+checkpoint sauvé: work/r31-sft/q28-r31.pt
+évaluation finale...
+{"json": "reports/r31-sft.json", "sortie": "work/r31-sft/q28-r31.pt", "test_exactitude": "1/24", "controles_inconnu": "5/72", "duree_s": 3704.749}
+-rw-r--r--. 1 stephane stephane 76273 18 déc 22:23 reports/r31-sft.json
+-rw-r--r--. 1 stephane stephane    29 18 déc 22:23 work/nuit-1218/r31-sft.done
+        **sdpa_kwargs,
+    )
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1024.00 MiB. GPU 0 has a total capacity of 15.55 GiB of which 985.06 MiB is free. Including non-PyTorch memory, this process has 14.59 GiB memory in use. Of the allocated memory 14.38 GiB is allocated by PyTorch, and 68.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-allo
+… [7 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3776 (bash: bash work/nuit-1218/lancer_r31_sft_apres_r21.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+background job bash-3816 (bash: bash work/nuit-1218/lancer_r21_32sections_8k_apres_sft.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Je lis le verdict SFT R31 et lance sa fiche de résultat
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/r31-sft.json'))\nprint('keys',list(d.keys()))\nfor k in ('base_non_entraine','train','val','test','controles','comparaison_baseline','verdict','criteres'):\n if k in d: print(k, json.dumps(d[k],ensure_ascii=False)[:1200])\nPY\nech … [471 caractères tronqués]`
+
+  ```
+keys ['schema', 'version', 'outil', 'date', 'format', 'parametres', 'criteres_pre_enregistres', 'checkpoint', 'base_non_entraine', 'entrainement', 'val', 'test', 'controles', 'comparaison_baseline', 'duree_s']
+base_non_entraine {"test": {"n": 24, "exactitude": {"ok": 0, "n": 24, "taux": 0.0}, "contenu": {"ok": 0, "n": 24, "taux": 0.0}, "citation": {"ok": 0, "n": 24, "taux": 0.0}, "format": {"ok": 0, "n": 24, "taux": 0.0}, "refus_inconnu": {"ok": 0, "n": 24, "taux": 0.0}, "codes_emis": 0, "code_cible_emis": 0, "par_tache": {"repondre": {"n": 6, "exactitude": {"ok": 0, "n": 6, "taux": 0.0}, "contenu": {"ok": 0, "n": 6, "taux": 0.0}, "citation": {"ok": 0, "n": 6, "taux": 0.0}, "format": {"ok": 0, "n": 6, "taux": 0.0}, "refus_inconnu": {"ok": 0, "n": 6, "taux": 0.0}, "codes_emis": 0, "code_cible_emis": 0}, "resumer": {"n": 6, "exactitude": {"ok": 0, "n": 6, "taux": 0.0}, "contenu": {"ok": 0, "n": 6, "taux": 0.0}, "citation": {"ok": 0, "n": 6, "taux": 0.0}, "format": {"ok": 0, "n": 6, "taux": 0.0}, "refus_inconnu": {"ok": 0, "n": 6, "taux": 0.0}, "codes_emis": 0, "code_cible_emis": 0}, "extraire": {"n": 6, "exactitude": {"ok": 0, "n": 6, "taux": 0.0}, "contenu": {"ok": 0, "n": 6, "taux"
+… [4343 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 9 : fiche de résultat SFT R31 (négatif, contrôle en échec)
+
+- **subagent** `{"description": "Rapport SFT R31 résultat", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 60 lignes d'un coup ; lis `reports/r31-sft.json` par script python ciblé (pas en  … [1933 caractères tronqués]`
+
+  ```
+started subagent c660e7d1-aa76-4504-8015-fbc163867410
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 9 (2e tâche CPU) : jeux R31 courts (≤900 o) pour un SFT non tronqué
+
+- **subagent** `{"description": "R31 jeux courts gist seul", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 60 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. CPU uniqueme … [2294 caractères tronqués]`
+
+  ```
+started subagent 1b4ee873-9d90-4e6d-a8f1-76ecff9f6b6f
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de N1 seed2, N2 large et des fiches R31/SFT
+
+- **bash** `{"command": "sleep 480; date; echo '--- N1 seed2'; tail -4 work/nuit-1218/n1/status-seed2.log 2>/dev/null; tail -1 work/nuit-1218/n1/sft_40000_seed2.log 2>/dev/null; ls -l work/nuit-1218/n1/.done-seed2 2>/dev/null; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; echo '--- rappor … [270 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:34:37 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+pas 4200 · perte 0.0372 · 635s
+--- N2 large
+pas   3100 · perte 1.3319 · PPL val 3.042 · 2116 s
+--- rapports
+-rw-------. 1 stephane stephane 12367 18 déc 22:28 reports/rapport-r31-sft.md
+--- git
+bc0a5f5ba Nuit 18/12 vague 9 — A6.2 alpha fixe négatif trade-off (0,80–1,00 : aucun α sur EN+FR) ; 1 180 fiches / 1 657 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent c660e7d1-aa76-4504-8015-fbc163867410 sent a message: 
+Fiche reports/rapport-r31-sft.md complétée à partir de reports/r31-sft.json (seul fichier modifié ; aucun commit, aucun git add, aucun autre fichier touché).
+
+Faits vérifiés dans le JSON : base non entraînée test 0/24, val 0/24, contrôles inconnu 0/72, codes émis 0, code cible émis 0. SFT 800 pas (seed 1, lot 4, lr 1e-4, maxlen 2048, max_pos 2048, 141 935 400 paramètres) : perte finale 0,000775 (~0,0008), entraînement 1068,602 s, durée totale 3704,749 s (~62 min ; reste éval/chargements ≈ 2636 s ~44 min), checkpoint work/r31-sft/q28-r31.pt. Test SFT : exactitude 1/24 (seul succès refuser 1/6), contenu 1/24, citation 3/24, format 9/24, refus_inconnu 1/24, codes émis 8, code cible émis 0, arrêt \n 21/24. Par tâche test exactitude : repondre 0/6, resumer 0/6, extraire 0/6, refuser 1/6 ; format : repondre 5/6, resumer 3/6, extraire 0/6, refuser 1/6. Val : exactitude 1/24, format 5/24. Contrôles : inconnu 5/72 (closed_book 0/36, wrong_gist 5/36), codes émis 2, code cible émis 0, format 9/72, arrêt \n 35/72. Baseline classique 6/24 (25 %) ; sft_batte_baseline=false, controles_ok=false, controle_negatif_ok=false. Verdict pré-enregistré NÉGATIF (1/24 < 7/24 ; 5/72 ≠ 72/72). La fiche contient les 10 premières lignes demandées, le tableau comparatif base/SFT/baseline classique (cellules baseline non renseignées laissées « non renseigné »), les contrôles négatifs, ce qui pourrait rendre faux, limites (dont pas d'éval train, un seul seed/modèle/checkpoint, décodage greedy), diff d'état ≤60 mots (53 mots), mention commit aucun.
+
+Contrôle : script python ciblé sur le JSON (12 vérifications OK), 3 tableaux Markdown cohérents, 108 lignes, 10 premières lignes conformes ; git status montre uniquement reports/rapport-r31-sft.md côté périmètre autorisé (les modifications journal/ sont hors de mon action).
+
+### 👤 Utilisateur
+
+Background subagent c660e7d1-aa76-4504-8015-fbc163867410 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R31 SFT complétée et vérifiée contre le JSON.
+
+1. fait — Run SFT R31 800 pas terminé : verdict **NÉGATIF** ; test 1/24, contrôles `inconnu` 5/72, `sft_batte_baseline=false`, `controles_ok=false`.
+2. fichiers — Modifié : `reports/rapport-r31-sft.md` ; références : `reports/r31-sft.json`, `work/r31-sft/preregistrement.md`, `work/r31-sft/q28-r31.pt`.
+3. mesure — Commande Python ciblée sur `reports/r31-sft.json` : 12 vérifications OK, 3 tableaux cohérents, 10 premières lignes conformes ; `git status` : seul `reports/rapport-r31-sft.md` modifié.
+4. contrôle négatif — 67/72 contrôles ne renvoient pas `inconnu` (closed_book 0/36, wrong_gist 5/36), test 1/24 < 7/24, baseline 6/24 non battue.
+5. ce qui pourrait le rendre faux — Perte effondrée (~0,0008) avec sorties hors format/tronquées, `inconnu` réflexe, un seul seed, maxlen 2048, génération greedy.
+6. limites — Pas d'éval sur train, un modèle/seed/checkpoint, éval/chargements ~44 min, décodage unique, jeu borné non validé.
+7. prochaine action — Diagnostiquer les sorties hors format/répétitives et évaluer train + multi-seeds avant toute nouvelle tentative SFT, sans modifier les critères.
+8. diff d'état — SFT R31 800 pas exécuté sur GPU (q28, seed 1, maxlen 2048, 1068,6 s ; total 3704,7 s) ; résultat **négatif** : test 1/24 vs baseline classique 6/24, contrôles 5/72 `inconnu` (2 codes émis, 0 cible), `sft_batte_baseline=false`, `controles_ok=false` ; fiche `reports/rapport-r31-sft.md`, JSON `reports/r31-sft.json`, checkpoint `work/r31-sft/q28-r31.pt`. Prochaine action : diagnostic sorties/format, train et multi-seeds.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Mise à jour des documents pour le SFT R31 négatif (1/24, contrôles 5/72)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"**R3 … [2029 caractères tronqués]`
+
+  ```
+en-cours · 1788 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2798 reports/README.md
+  1177 fiches → reports/INDEX.md
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1657 JSON, le disque en a 1658
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le nouveau JSON apparu (R31 jeux courts) et les jobs en cours
+
+- **bash** `{"command": "date; ls -lt reports/*.json reports/rapport-* 2>/dev/null | head -12; echo '--- jeux courts'; ls -l tools/r31_jeux_courts.py reports/rapport-r31-jeux-courts.md reports/r31-jeux-courts.json 2>/dev/null; echo '--- jobs'; tail -2 work/nuit-1218/n1/status-seed2.log 2>/dev/null; tail -1 work … [233 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:35:12 EST
+-rw-------. 1 stephane stephane   12367 18 déc 22:28 reports/rapport-r31-sft.md
+-rw-r--r--. 1 stephane stephane   76273 18 déc 22:23 reports/r31-sft.json
+-rw-------. 1 stephane stephane    7381 18 déc 22:02 reports/rapport-a6.2-int4-alpha.md
+-rw-r--r--. 1 stephane stephane   44825 18 déc 21:59 reports/a6.2-int4-alpha.json
+-rw-------. 1 stephane stephane   14092 18 déc 21:31 reports/rapport-r21-gist-appris.md
+-rw-r--r--. 1 stephane stephane   73066 18 déc 21:21 reports/r21-gist-appris.json
+-rw-------. 1 stephane stephane   11618 18 déc 21:17 reports/rapport-r21-concurrents.md
+-rw-r--r--. 1 stephane stephane    6943 18 déc 21:15 reports/rapport-a6.2-int4-calibration.md
+-rw-r--r--. 1 stephane stephane   31542 18 déc 21:14 reports/a6.2-int4-calibration.json
+-rw-r--r--. 1 stephane stephane   57354 18 déc 21:10 reports/r21-concurrents.json
+-rw-------. 1 stephane stephane   10211 18 déc 20:53 reports/rapport-r21-table-entites.md
+-rw-r--r--. 1 stephane stephane   47282 18 déc 20:51 reports/r21-entites.json
+--- jeux courts
+--- jobs
+[2026-12-18 22:23:51] N1 40k seed2 : début
+pas   3150 · perte 1.2319 · PPL val 3.043 · 2150 s
+-rw-r--r--. 1 stephane stephane 29 18 
+… [397 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige le compteur JSON et committe le résultat SFT R31 négatif
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text().replace(\"**1 180 f. / 1 657 JSON**\",\"**1 180 f. / 1 658 JSON**\").replace(\"| fichiers / JSON de résultats | **1180** / **1657** |\",\"| fichiers / JSON de résultats | **1180** / **1658** | … [731 caractères tronqués]`
