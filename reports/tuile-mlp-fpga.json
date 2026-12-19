@@ -1,0 +1,123 @@
+{
+  "schema": "drave.tuile-mlp-fpga",
+  "version": 1,
+  "date": "2026-12-19",
+  "ligne_roadmap": "P2 / P0 — candidat P2-lite (tuile dense int8 à poids fixes)",
+  "statut": "M2 simulé bit-exact (iverilog) ; M3 synthétisé (Quartus 21.1, 5SGSMD5K1F40C1) ; pas de carte, pas d'énergie",
+  "dispositif": {
+    "rtl": "../FPGA-Stratix-V/rtl/mlp_tile.sv",
+    "rtl_sha256": "010cd6e41bf2bd838c96134d735f6b6251ef787b6fe34909cce62f1b0c1f4680",
+    "tb": "../FPGA-Stratix-V/tb/tb_mlp_tile.sv",
+    "tb_sha256": "398fd5ad993d0d4258fdef4b003d9a1621d04f36eb168706724962b6f93793bd",
+    "generateur": "tools/gen_tuile_mlp_fpga.py",
+    "generateur_sha256": "31073d1022e58285552d5e7c342b99b3280bb48e253f264aea73d89af6cc6345",
+    "script_rejeu": "../FPGA-Stratix-V/tools/run_mlp_tile.sh",
+    "drvm": "work/n2h/base-propre.drvm",
+    "drvm_sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+    "corpus": "data/wiki_mix/propre/val.txt",
+    "p": 40,
+    "nb": 8,
+    "couche_up": {
+      "nin": 224,
+      "n_out_total": 2304,
+      "lignes": 40,
+      "max_abs_acc": 29679
+    },
+    "couche_down": {
+      "nin": 2304,
+      "n_out_total": 224,
+      "lignes": 40,
+      "max_abs_acc": 84512
+    },
+    "poids": "int8 par tenseur ; activations int8 (échelles statiques, activations ln2 réelles) ; accumulateur int32",
+    "simulateur": "iverilog 13.0",
+    "synthèse": "Quartus Prime Standard 21.1.1, Stratix V GS 5SGSMD5K1F40C1"
+  },
+  "simulation": {
+    "up": {
+      "nin": 224,
+      "passages": 2,
+      "cycles_par_passage": 227,
+      "divergences": 0,
+      "negatif_divergences_attendues": 2,
+      "negatif_rc": 1,
+      "valide_rc": 0
+    },
+    "down": {
+      "nin": 2304,
+      "passages": 2,
+      "cycles_par_passage": 2307,
+      "divergences": 0,
+      "negatif_divergences_attendues": 2,
+      "negatif_rc": 1,
+      "valide_rc": 0
+    },
+    "controle_negatif": "expect_negatif.hex = acc[0]+1 → 2 divergences sur 80 comparaisons, rc=1"
+  },
+  "synthese": {
+    "up": {
+      "alm": 1115,
+      "regs": 1329,
+      "dsp": 40,
+      "m20k": 9,
+      "mem_bits": 73472,
+      "fmax_io_mhz": 138.22,
+      "slack_r2r_ns": 0.546,
+      "slack_in2r_ns": 0.478,
+      "hold_slack_ns": 0.187,
+      "cycles_pass": 227,
+      "fmax_core_approx_mhz": 224.52
+    },
+    "down": {
+      "alm": 1119,
+      "regs": 1336,
+      "dsp": 40,
+      "m20k": 66,
+      "mem_bits": 755712,
+      "fmax_io_mhz": 124.53,
+      "slack_r2r_ns": 0.471,
+      "slack_in2r_ns": 0.504,
+      "hold_slack_ns": 0.178,
+      "cycles_pass": 2307,
+      "fmax_core_approx_mhz": 220.8
+    },
+    "ressources_par_tuile": {
+      "up": "8 bancs poids M20K + 1 xmem M20K ; 40 DSP ; 1 115 ALM ; 1 329 registres",
+      "down": "8 bancs poids × 8 M20K (profondeur 2304 arrondie à 4 096) = 64 M20K + 2 xmem = 66 M20K ; 40 DSP ; 1 119 ALM ; 1 336 registres"
+    },
+    "note_timing": "fmax_core_approx = 5 ns/(5 ns − slack reg→reg) ; fmax_io = Fmax Summary avec E/S non brochées (registre de sortie dans DDIO, délai de broche) ; le cœur passe 5 ns."
+  },
+  "extrapolation_mlp_complet": {
+    "statut": "calculé, non synthétisé",
+    "tuiles": {
+      "couche1": 58,
+      "couche2": 6,
+      "total": 64
+    },
+    "m20k_poids_layout_mesure": 848,
+    "m20k_activations_partagees": 3,
+    "m20k_total_layout_mesure": 851,
+    "pct_m20k_layout_mesure": 42.3,
+    "m20k_poids_layout_compacte_down": 704,
+    "m20k_total_layout_compacte_down": 707,
+    "pct_m20k_layout_compacte_down": 35.1,
+    "m20k_minimum_brut": 404,
+    "pct_m20k_minimum_brut": 20.1,
+    "dsp_si_39_tuiles": 1560,
+    "alm_si_39_tuiles": 43641,
+    "pct_alm_si_39_tuiles": 25.3,
+    "pct_dsp_si_39_tuiles": 98.1,
+    "cycles_inference_simple": 2752,
+    "latence_us_200mhz": 13.76,
+    "latence_us_core_224mhz": 12.26,
+    "note": "39 tuiles = 1 560 DSP (98,1 %) ; le layout mesuré consomme 848 M20K de poids + 3 xmem = 851 (42,2 %) ; le compactage down en bancs de 512 mots donne 704 + 3 = 707 (35,1 %) ; minimum brut 404 (20,1 %). Latence simple : 2 passages couche 1 (39 tuiles) + 1 passage couche 2 (6 tuiles, 224 sorties) = 2 752 cycles, sans réduction/partage d'entrée."
+  },
+  "limites": [
+    "aucune exécution sur carte (M4) ni lien hôte",
+    "MLP up/down+ReLU (convention P0), pas le FFN complet ni le modèle natif",
+    "la tuile v0 ne fait ni biais, ni ReLU, ni requantification, ni réduction multi-tuiles",
+    "extrapolation du MLP complet non synthétisée : le layout mesuré consomme 42,2 % du M20K et 98,1 % des DSP avec 39 tuiles ; un design complet doit partager les bancs et le xmem",
+    "fmax global 138/125 MHz pénalisé par les E/S non brochées (registre de sortie en DDIO) ; fmax cœur registre→registre ≈ 224/221 MHz",
+    "énergie et latence murale non mesurées ; licence Quartus jusqu'au 2026-12-24"
+  ]
+}

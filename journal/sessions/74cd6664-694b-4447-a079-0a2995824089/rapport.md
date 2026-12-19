@@ -7,25 +7,27 @@
 | Identifiant | `74cd6664-694b-4447-a079-0a2995824089` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 15:52 |
-| Durée | 0.2 h |
-| Tours | 1 |
-| Messages | 44 |
-| Appels d'outils | 72 |
-| Fichiers touchés | 3 |
-| Commandes | 51 |
+| Durée | 0.7 h |
+| Tours | 2 |
+| Messages | 104 |
+| Appels d'outils | 146 |
+| Fichiers touchés | 12 |
+| Commandes | 104 |
 | Sous-agents | 0 |
-| Commits | 2 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — Évalue la possibilité de faire un modèle neuronal à poids fixe multicouche sur fpga
 
+**Tour 2** — go
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — Évalue la possibilité de faire un modèle neuronal à poids fixe multicouche sur fpga
 
-*72 appels d'outils.* Actions notables :
+*74 appels d'outils.* Actions notables :
 
 - bash — Lister la racine et les dossiers principaux
 - grep
@@ -41,11 +43,50 @@
 - bash — Lire la fiche carte et le PE événementiel
 - bash — Lire le script de coût FPGA et le JSON des listes
 - bash — Vérifier le nombre de DSP et le rapport PE
-- … et 44 autres
+- … et 45 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit (hook de journalisation en cours)
+⏵ Évaluation terminée et commitée : MLP fixe int8 faisable sur une carte, conditions posées
+
+**Verdict.** Oui pour un **MLP multicouche à poids fixés** (entraînés hors ligne, gelés à l'inférence), en **int8 résident sur une carte** Stratix V GS D5, avec le contrat P0/P2. Non pour le **ternaire post-entraînement**, non pour des **poids aléatoires non entraînés** comme modèle général, et non comme concurrent du GPU sur le débit dense. Ce n'est pas non plus une réponse au coût du modèle natif 11 M, dont l'attention porte 84,4 % de l'arithmétique.
+
+**Chiffres mesurés** sur le MLP réel 224→2304→224 (FFN `up/down` du bloc `b0`, 1 032 192 poids) :
+- **Fit M20K** : int8 = 1,03 Mo = **413 M20K**, soit **21,0 %** du total (23,4 % du M20K utile) ; int4 10,5 % ; ternaire 2 bits dense 5,3 % ; f32 84,1 % du total (93,5 % de l'utile, tendu). Capacité sur puce : ≈ **4,22 M poids int8** (8,43 M int4, 16,87 M ternaire).
+- **Calcul** : **3,25 µs** théoriques à 1 590 DSP × 200 MHz (1 MAC/DSP/cycle), 6,5–13 µs à 50–25 % d'utilisation, 5,9–23,6 µs à 110 MHz ; bande passante requise 318 Go/s, soit 16–32 % de la bande M20K brute.
+- **Qualité** : chemin entier int8 (activations int8, accumulateur int32) sur vraies activations `ln2` : **1,26–1,33 %** d'erreur L2 médiane (max 2,08 %) ; int4 **8,1 %** ; ternaire TWN **83,5 %**. Contrôles négatifs : poids permutés 1,33, mélangés 1,05, entrée bruitée 0,70 %, entier/flottant 9e-16.
+- **Concurrent** : à 380 Go/s VRAM, le GPU lit ces 1,03 Mo int8 en ≈ 2,7 µs (hors lancement) : pas de victoire brute garantie. L'avantage FPGA est la **résidence**, le **déterminisme** et l'énergie potentielle (non mesurée).
+
+**Conditions et bloquants.** Il manque la tuile DSP dense + bancs M20K, le séquenceur, la ReLU/requantification et le chemin de chargement/lecture. Le PE événementiel et le lecteur DDR3 existent, mais le lien hôte est le vrai point dur : **PCIe non énuméré dans le rig, NIC 0/2**, seuls 3 liens DAC carte↔carte ; un premier essai est possible par bitstream + JTAG (auto-test), pas comme service. **Licence Quartus d'évaluation à renouveler avant le 2026-12-24.** Un excédent > 4,2 M poids int8 bascule vers DDR3 (9,66 Go/s, ≈ 107 µs par Mo) ou 4 cartes quand le ring/la NIC seront opérationnels.
+
+**Prochaine action** : jalon P2-lite sous P0 — tuile DSP + bancs M20K, simulation bit-exacte puis synthèse Quartus (M2/M3), avant l'auto-test carte et toute mesure de service.
+
+**Artefacts** : fiche [reports/rapport-modele-poids-fixe-fpga.md](reports/r
+… [395 caractères tronqués]
+
+### Tour 2 — go
+
+*72 appels d'outils.* Actions notables :
+
+- bash — Inspecter le dépôt FPGA voisin
+- bash — Vérifier Quartus, iverilog, licence et machine
+- bash — Lire le rapport PE et les fichiers de projet Quartus
+- bash — Lire les bancs de test et l'environnement Quartus
+- bash — Tester l'environnement Quartus et iverilog
+- bash — Lire les fichiers de projet, contraintes et générateur d'événements
+- todo_write
+- bash — Inspecter l'état git et conventions du dépôt FPGA
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_tile.sv`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/gen_tuile_mlp_fpga.py`
+- bash — Voir le format des fichiers .qpf existants
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_tile.sv`
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.sdc`
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qpf`
+- … et 53 autres
+
+**Synthèse produite :**
+
+⏵ Raccourcissement de la puce d'état puis commit Qtrinet
 
 ## 3. Travail accompli
 
@@ -54,8 +95,17 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_poids_fixe_fpga.py` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-poids-fixe-fpga.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-poids-fixe-fpga.md` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_tile.sv` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/gen_tuile_mlp_fpga.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_tile.sv` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.sdc` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qpf` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qsf` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/run_mlp_tile.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -99,7 +149,7 @@
 - **T1** Vérifier la date système et le corpus de validation
 - **T1** Corriger et exécuter l'outil de mesure
 - **T1** Relancer l'outil et inspecter les estimations
-- … et 11 autres
+- … et 64 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -227,15 +277,23 @@
 
 ## 5. Erreurs rencontrées
 
-4 sorties en erreur ou divergentes. Les premières :
+10 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : __pycache__/ *.pyc .venv/ *.egg-info/ /build/ /dist/ reports/*.tmp models/ data/ qtrinet-core/target/  # Traces de session : la copie brute reste sur disque (volumineuse, binaire), # le digest markdow
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/poids-fixe-fpga/mesure_quant.py", line 8, in <module>     from tools import drvm ModuleNotFound
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/poids-fixe-fpga/mesure_quant.py", line 202, in <module>     res = chemin_entier(8, per_row, et)
 - **T1** : A  reports/poids-fixe-fpga.json A  reports/rapport-modele-poids-fixe-fpga.md A  tools/modele_poids_fixe_fpga.py [stderr]   ❌ commit refusé : 2 fait(s) stagé(s) sans docs/pilotage/en-cours.md      · re
+- **T2** : --- /home/stephane/intelFPGA/21.1/quartus/bin/quartus_sh /home/stephane/.altera.quartus/license.dat ﻿# Altera Corporation Software and/or Intellectual Property License File - PROD # Issued 25 Septemb
+- **T2** : ddr3_model.sv Makefile qrun.log sim_build_k1 sim_build_k2 tb_event_engine.sv tb_event_pe.sv tb_event_reader_dbg.sv tb_event_reader.sv tb_ring_5b.sv tb_ring_5.sv tb_ring_chain.sv tb_ring_node.sv tb_v14
+- **T2** : 50	        .clk(clk), .rst_n(rst_n),     51	        .start(start), .busy(busy), .done(done),     52	        .w_we(w_we), .w_bank(w_bank), .w_addr(w_addr), .w_data(w_data),     53	        .x_we(x_we), 
+- **T2** : 59:    logic [31:0]        attendu [0:P-1]; 61:    string fweights, fx, fexpect; 120:            if (got !== attendu[k]) begin 122:                    $display("  DIVERGENT acc[%0d] = %0d (0x%08x), at
+- **T2** : valid rc=0 tuile : P=40 NIN=224 NB=8 AW=8 fichiers : sim/mlp_tile/up/weights.hex | sim/mlp_tile/up/x.hex | sim/mlp_tile/up/expect.hex cycles cumulés (2 passages) : 454 RESULTAT : OK — P=40 NIN=224, 2 
+- **T2** : valid rc=0 tuile : P=40 NIN=2304 NB=8 AW=12 fichiers : sim/mlp_tile/down/weights.hex | sim/mlp_tile/down/x.hex | sim/mlp_tile/down/expect.hex cycles cumulés (2 passages) : 4614 RESULTAT : OK — P=40 NI
 
 ## 6. Commits
 
 - POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %" -m "Dispositif : FFN up/down du bloc b0
 - POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %" -m "Dispositif : FFN up/down du bloc b0
+- MLP tuile dense int8 — M2 bit-exact (up 224, down 2304), M3 Quartus : 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz" -m "RTL mlp_tile (P=40, bancs M20K 4
+- TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz" -m "RTL mlp_tile (P=40, bancs M20K 40 bits, 
 

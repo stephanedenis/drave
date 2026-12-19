@@ -33168,3 +33168,841 @@ Created file
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && export PYTHONPATH=. CUDA_VISIBLE_DEVICES=0 && for g in \"g1:work/r31-sft/q28-r31-court.pt\" \"g2:work/r31-sft/q28-r31-court-seed2.pt\"; do nom=${g%%:*}; pt=${g#*:}; for mo in 112 128; do echo \"=== $nom max_octets=$mo\"; ~/gpu-env/bi … [351 caractères tronqués]`
+
+  ```
+=== g1 max_octets=112
+[still running after 300000ms; moved to background job bash-4968]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'avancement de l'éval R31 (GPU partagé) et de N1/N2
+
+- **bash** `{"command": "date; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -3; echo '--- R31 work'; ls -lt work/r31-diagnostic | head -8; echo '--- N1'; tail -2 work/nuit-1218/n1/sft_40000_20x.log; tail -4 work/nuit-1218/n1/status-20x.log; ls -lt work/nuit-1218/n1/*.jso … [359 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 16:03:01 EST
+0, 14761 MiB, 100 %
+1, 3965 MiB, 99 %
+--- R31 work
+total 12
+-rw-------. 1 stephane stephane 1471 19 déc 15:57 prereg-etape0-maxoctets.md
+-rw-r--r--. 1 stephane stephane 7017 19 déc 15:42 preregistrement.md
+--- N1
+pas 7700 · perte 0.0729 · 1192s
+pas 7800 · perte 0.0740 · 1208s
+[2026-12-19 15:34:56] N1 20x : génération corpus (budget 900s)
+[2026-12-19 15:41:03] corpus rc=0
+[2026-12-19 15:41:03] mix20 rc=1
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+-rw-r--r--. 1 stephane stephane 2863 19 déc 04:15 work/nuit-1218/n1/q28_nat10_48k_seed3_template_lexical.json
+-rw-r--r--. 1 stephane stephane 1361 19 déc 04:14 work/nuit-1218/n1/q28_nat10_48k_seed3_template_random.json
+-rw-r--r--. 1 stephane stephane 5367 19 déc 04:13 work/nuit-1218/n1/q28_nat10_48k_seed3_externe.json
+-rw-r--r--. 1 stephane stephane 5313 19 déc 03:55 work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4082 19 déc 03:46 work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json
+--- N2
+pas   2450 · perte 1.3267 · PPL val 3.291 · 1947 s
+--- A5.4
+2e8f720af A5.4 — horloge MAC/PCS 312,5 MHz : loopback 4/4 (0xA5A503E3), 3 liens DAC, NIC 0/2
+- **Heartbeat** : 2026-12-19 15
+… [89 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je stoppe l'éval R31 qui sature GPU0 avec N2 ; je la relancerai proprement plus tard
+
+- **job_kill** `{"job_id": "bash-4968", "reason": "GPU0 saturé (14,7/16 Go) avec N2 3mo seed2 ; relancer en CPU ou après N1/N2"}`
+
+  ```
+requested cancellation of job bash-4968
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie que GPU0 est libéré et que N1 passe en évaluation
+
+- **bash** `{"command": "sleep 20; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -3; echo '--- N1'; tail -3 work/nuit-1218/n1/status-20x.log; tail -2 work/nuit-1218/n1/sft_40000_20x.log; ls -lt work/nuit-1218/n1/q28_nat10_40k_20x*.json 2>/dev/null | head; echo '--- N2'; t … [176 caractères tronqués]`
+
+  ```
+0, 7794 MiB, 100 %
+1, 3983 MiB, 97 %
+--- N1
+[2026-12-19 15:41:03] mix20 rc=1
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+pas 8000 · perte 0.0393 · 1238s
+{"sortie": "work/nuit-1218/n1/q28_nat10_40k_20x.pt", "pas": 8000, "lr": 1e-05, "duree_s": 1238.5}
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+--- N2
+pas   2500 · perte 1.2931 · PPL val 3.279 · 2009 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je relance l'éval R31 (112 o, 2 graines) sur GPU1 en parallèle de N1, mémoire vérifiée
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_gpu1.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nfor g in \"g1:work/r31-sft/q28-r31-court.pt\" \"g2:w … [522 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_gpu1.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/r31-diagnostic/lancer_eval_112_gpu1.sh; bash work/r31-diagnostic/lancer_eval_112_gpu1.sh", "description": "Run R31 eval-only at 112/128 on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-4971
+  ```
+
+### 🤖 Assistant
+
+⏵ Je surveille la mémoire GPU1 après le lancement de l'éval R31
+
+- **bash** `{"command": "sleep 20; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -3; echo '--- R31 log'; cat work/r31-diagnostic/eval-maxoctets-g1-112.log 2>/dev/null | tail -5; echo '--- N1 status'; tail -2 work/nuit-1218/n1/status-20x.log; ls -lt work/nuit-1218/n1/q28_n … [164 caractères tronqués]`
+
+  ```
+0, 7777 MiB, 100 %
+1, 15915 MiB, 100 %
+--- R31 log
+évaluation finale...
+--- N1 status
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre le diagnostic R31 dans la roadmap R (prochaine action de relance)
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md", "old_string": "| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24, SFT court 8/24 mais contrôles 62–70/72 ; viser ≥ 80 % tenu à l'écart ; R3.2 après |", "new_st … [438 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "echo '--- R31 log'; tail -5 work/r31-diagnostic/eval-maxoctets-g1-112.log 2>/dev/null; echo '--- N1 eval'; tail -5 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.log 2>/dev/null; ls -lt work/nuit-1218/n1/q28_nat10_40k_20x*.json 2>/dev/null | head -5; echo '--- N2'; tail -1 work/nuit-1218/n2 … [183 caractères tronqués]`
+
+  ```
+--- R31 log
+évaluation finale...
+--- N1 eval
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+--- N2
+pas   2550 · perte 1.3053 · PPL val 3.278 · 2044 s
+--- A5.4
+2e8f720af A5.4 — horloge MAC/PCS 312,5 MHz : loopback 4/4 (0xA5A503E3), 3 liens DAC, NIC 0/2
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie si l'éval R31 progresse ou bloque GPU1 (mémoire presque pleine)
+
+- **bash** `{"command": "date; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo '--- procs'; ps -eo pid,etime,pcpu,pmem,cmd | grep -E 'r31_sft|n1_neural_rsn.py eval|n1_neural_rsn.py sft|entrainer_rope' | grep -v grep | head -10; echo '--- R31 log full'; cat work/r31-diagnosti … [294 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 16:04:34 EST
+0, 7797 MiB, 100 %
+1, 15903 MiB, 100 %
+--- procs
+ 187004       34:49  100  1.5 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large_3mo/train.txt --canal data/corpus_propre_large_3mo/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 2 --dim 896 --expert-hidden 896 --init work/nuit-26-11/q28.pt --pas 8000 --sortie work/nuit-1218/n2-3mo-seed2/142m_3mo_s2_8k.pt --drvm work/nuit-1218/n2-3mo-seed2/142m_3mo_s2_8k.drvm
+ 222660       01:03  106  0.7 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_40k_20x.pt --data work/n1-neural/test_reel_64.jsonl --json work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json --max-octets 320 --device cuda
+ 223502       00:38  110  0.6 /home/stephane/gpu-env/bin/python tools/r31_sft.py --eval-seulement --init work/r31-sft/q28-r31-court.pt --max-octets 112 --maxlen 1024 --device cuda --json work/r31-diagnostic/eval-maxoctets-g1-112.json
+--- R31 log full
+évaluation finale...
+--- N1 eval log
+-rw-r--r--. 1 stephane stephane    0 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.log
+-rw-r--r--. 1 stephane stephane  224 19 déc 16:0
+… [295 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je laisse l'éval R31 finir (38 s écoulées) et surveille la mémoire GPU1
+
+- **bash** `{"command": "sleep 30; date; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader | head -3; ls -lt work/r31-diagnostic/eval-maxoctets-*.json work/nuit-1218/n1/q28_nat10_40k_20x*.json 2>/dev/null | head -8; echo '--- logs'; tail -2 work/r31-diagnostic/eval-maxoctets-g1-112. … [196 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 16:05:10 EST
+0, 7812 MiB, 100 %
+1, 12685 MiB, 100 %
+-rw-r--r--. 1 stephane stephane 4102 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+--- logs
+évaluation finale...
+ "parse_taux": 1.0,
+ "f1_faits": 0.5225
+}
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 20× a fini le test réel avec F1 0,5225 ; j'inspecte le résultat et la suite des évals
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json'))\nfor k,v in d.items():\n if k!='exemples' and k!='details': print(k, json.dumps(v,ensure_ascii=False)[:500])\nPY\necho '--- N1 logs'; ls -lt work/nuit-1218/n1/q28_nat10_40k_20x*.json | he … [311 caractères tronqués]`
+
+  ```
+modele "work/nuit-1218/n1/q28_nat10_40k_20x.pt"
+data "work/n1-neural/test_reel_64.jsonl"
+parametres 141935400
+n 61
+exact 16
+exact_taux 0.2623
+parse 61
+parse_taux 1.0
+faits_tp 87
+faits_fp 74
+faits_fn 85
+f1_faits 0.5225
+par_template {"reel": {"n": 61, "exact": 16, "parse": 61, "exact_taux": 0.2623, "parse_taux": 1.0}}
+echecs [{"id": "reel-00", "texte": "Le chat de la voisine qui dort sur le toit se réveille.", "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille", "obtenu": "RSN1|possession=de la voisine>chat;qualite=qui dort sur le toit se réveille>voisine;qualité=qui dort>chat;theme=de la voisine>chat", "parse": true}, {"id": "reel-01", "texte": "J'ai vu l'homme avec le télescope
+--- N1 logs
+-rw-r--r--. 1 stephane stephane 4102 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+--- R31
+évaluation fin
+… [6 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin des évals R31/N1 en surveillant les sorties (N1 réel : 16/61, F1 0,5225)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time()\nwhile time.time()-t0<150:\n    r31=pathlib.Path('work/r31-diagnostic/eval-maxoctets-g1-112.json').exists()\n    n1=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json').exists()\n    if r31 or n1:\n        print('r31',r31 … [555 caractères tronqués]`
+
+  ```
+rien encore
+sam 19 déc 2026 16:08:01 EST
+-rw-r--r--. 1 stephane stephane 4102 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+--- R31 log
+évaluation finale...
+--- N1 eval logs
+-rw-r--r--. 1 stephane stephane   0 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_naturel.log
+-rw-r--r--. 1 stephane stephane 204 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.log
+--- N2
+pas   2900 · perte 1.3127 · PPL val 3.313 · 2287 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute les quatre premiers rapports du 19/12 à reports/README en restant sous budget
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 — veille et portes** — [`rapport-veille-sophontic.md`](rapport-veille-sophontic.md)  · [`rapport-porte-perturbation.md`](rapport-porte-perturbation.md) (102 paires flip/hold) · [`rapport-inspe … [896 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; tail -5 reports/README.md; echo '--- N1/R31'; ls -lt work/r31-diagnostic/eval-maxoctets-*.json work/nuit-1218/n1/q28_nat10_40k_20x*.json 2>/dev/null | head -8; tail -3 work/nuit-1218/n1/status-20x.log; echo '--- N2'; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_ … [134 caractères tronqués]`
+
+  ```
+2794 reports/README.md
+- [`restitution-mesures.json`](restitution-mesures.json) · [`hybride-mesures.json`](hybride-mesures.json) ·
+  [`universaux-mesures.json`](universaux-mesures.json) · [`semantique-mesures.json`](semantique-mesures.json) —
+  les blocs B10–B12.
+
+Les JSON de campagne sont décrits dans leur fiche ; [`INDEX.md`](INDEX.md) donne le titre de chaque fiche.
+--- N1/R31
+-rw-r--r--. 1 stephane stephane 4102 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+--- N2
+pas   2900 · perte 1.3127 · PPL val 3.313 · 2287 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je relis reports/README (modifié par A5.4) et surveille les évals partagées GPU1
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "offset": 108, "limit": 20}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md</path>
+<type>file</type>
+<content>
+108: 
+109: - **17/12** — `preuve` Python 42/42 et CIC Rust parité 42/42 : [`rapport-rsn-preuve.md`](rapport-rsn-preuve.md) · [`rapport-rsn-preuve-rust.md`](rapport-rsn-preuve-rust.md) ; N1 [`rapport-n1-neural-adapter.md`](rapport-n1-neural-adapter.md) (9/61) · [`rapport-n1-neural-decode.md`](rapport-n1-neural-decode.md)  · [`rapport-n1-surface-v2.md`](rapport-n1-surface-v2.md) (miroir 28/64) ; N4.9 [`rapport-n4-9-regles-analogues.md`](rapport-n4-9-regles-analogues.md)  ; palier 1 non validé [`palier1-critere-v4.md`](palier1-critere-v4.md) · [`rapport-palier1-critere-v4-confirmation.md`](rapport-palier1-critere-v4-confirmation.md) · [`rapport-porte-n2-repin.md`](rapport-porte-n2-repin.md) (2,6835) ; N6.7 [`rapport-n6-7-ocr-fr.md`](rapport-n6-7-ocr-fr.md) ; N2 [`rapport-n2-plongement.md`](rapport-n2-plongement.md) · [`rapport-n2-plongement-probe.md`](rapport-n2-plongement-probe.md) · [`rapport-corpus-propre-large.md`](rapport-corpus-propre-large.md)  · [`rapport-n2-large.md`](rapport-n2-large.md) (3,0255, nég.) · [`rapport-n2-large-diagnostic.md`](rapport-n2-large-diagnostic.md)
+… [4136 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date; ps -eo pid,etime,pcpu,pmem,cmd | grep -E 'r31_sft|n1_neural_rsn.py eval' | grep -v grep | head -8; echo '--- R31 files/log'; ls -lt work/r31-diagnostic/ | head -8; tail -5 work/r31-diagnostic/eval-maxoctets-g1-112.log 2>/dev/null; echo '--- N1'; ps -eo pid,etime,pcpu,cmd | grep 'n … [227 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 16:08:21 EST
+ 223502       04:25  101  0.6 /home/stephane/gpu-env/bin/python tools/r31_sft.py --eval-seulement --init work/r31-sft/q28-r31-court.pt --max-octets 112 --maxlen 1024 --device cuda --json work/r31-diagnostic/eval-maxoctets-g1-112.json
+ 224860       03:28  102  0.7 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_40k_20x.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json --max-octets 320 --device cuda
+--- R31 files/log
+total 20
+-rw-r--r--. 1 stephane stephane   22 19 déc 16:03 eval-maxoctets-g1-112.log
+-rwx--x--x. 1 stephane stephane  664 19 déc 16:03 lancer_eval_112_gpu1.sh
+-rw-------. 1 stephane stephane 1471 19 déc 15:57 prereg-etape0-maxoctets.md
+-rw-r--r--. 1 stephane stephane 7017 19 déc 15:42 preregistrement.md
+évaluation finale...
+--- N1
+ 224860       03:28  102 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_40k_20x.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json --max-octets 320 --device cuda
+-rw-r--r--. 1 stephane stephane 4102 19 d
+… [150 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je libère GPU1 pour finir N1 plus vite ; R31 étape 0 sera relancé après
+
+- **job_kill** `{"job_id": "bash-4971", "reason": "Éviter contention GPU1 avec l'éval N1 ; relancer R31 étape 0 après N1"}`
+
+  ```
+requested cancellation of job bash-4971
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 — veille et portes** — [`rapport-veille-sophontic.md`](rapport-veille-sophontic.md)  · [`rapport-porte-perturbation.md`](rapport-porte-perturbation.md) (102 paires flip/hold) · [`rapport-inspe … [896 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'arrêt de R31, le budget README et la vitesse N1
+
+- **bash** `{"command": "sleep 5; wc -w reports/README.md; ps -eo pid,etime,pcpu,cmd | grep -E 'r31_sft|n1_neural_rsn.py eval' | grep -v grep | head -5; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo '--- N1 status'; tail -2 work/nuit-1218/n1/status-20x.log; echo '--- N2';  … [174 caractères tronqués]`
+
+  ```
+2802 reports/README.md
+ 224860       03:46  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_40k_20x.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json --max-octets 320 --device cuda
+0, 7774 MiB, 100 %
+1, 7937 MiB, 99 %
+--- N1 status
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+--- N2
+pas   2950 · perte 1.2359 · PPL val 3.296 · 2321 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends les évaluations N1 (naturel/externe/gabarits) et je corrige le budget README
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); target=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json')\nwhile time.time()-t0<170 and not target.exists(): time.sleep(5)\nprint('naturel',target.exists())\nPY\ndate; ls -lt work/nuit-1218/n1/q28_nat10_40k_20x*.json 2 … [412 caractères tronqués]`
+
+  ```
+naturel False
+sam 19 déc 2026 16:11:48 EST
+-rw-r--r--. 1 stephane stephane 4102 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+--- N2
+pas   3200 · perte 1.2532 · PPL val 3.328 · 2495 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ A5.4 vient de livrer un MLP FPGA int8 ; j'inspecte son commit et j'attends N1
+
+- **bash** `{"command": "git show --stat --oneline b4a6387af | head -20; echo '--- A5.4 new report?'; ls -lt reports/*fpga* reports/*mlp* 2>/dev/null | head -8; echo '--- N1'; ps -eo pid,etime,pcpu,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2; tail -2 work/nuit-1218/n1/q28_nat10_40k_20x_naturel.l … [255 caractères tronqués]`
+
+  ```
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+ docs/pilotage/en-cours.md                          |    3 +-
+ journal/2026-12-19/README.md                       |   13 +-
+ journal/2026-12-19/distribue.md                    |   11 +-
+ journal/2026-12-19/docs.md                         |    9 +-
+ journal/2026-12-19/memoire.md                      |    9 +-
+ journal/2026-12-19/mesures.md                      |    9 +-
+ journal/2026-12-19/moteur.md                       |    9 +-
+ journal/README.md                                  |    9 +-
+ .../346583c5-dae2-454e-89a1-4a8382710b86/digest.md | 1571 +++++++++++++
+ .../rapport.md                                     |  203 ++
+ .../40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md | 2377 ++++++++++++++++++++
+ .../40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md   |   10 +-
+ .../rapport.md                                     |   68 +-
+ .../74cd6664-694b-4447-a079-0a2995824089/digest.md | 2091 +++++++++++++++++
+ .../rapport.md                                     |  241 ++
+ journal/sessions/MANIFEST.md                       |   11 +-
+ .../a1801d4d-74cf-44ec-a409-c240e
+… [1932 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la validation N1 nature (300) pour confirmer le gain du corpus
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); target=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json')\nwhile time.time()-t0<160 and not target.exists(): time.sleep(5)\nprint('naturel',target.exists())\nPY\ndate; tail -4 work/nuit-1218/n1/status-20x.log; python3  … [465 caractères tronqués]`
+
+  ```
+naturel False
+sam 19 déc 2026 16:14:45 EST
+[2026-12-19 15:41:03] mix20 rc=1
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+--- N2
+pas   3450 · perte 1.2701 · PPL val 3.312 · 2668 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le résultat FPGA poids fixe (A5.4) pendant la fin de l'éval N1 nature
+
+- **bash** `{"command": "sed -n '1,24p' reports/rapport-modele-poids-fixe-fpga.md; echo '--- N1 process'; ps -eo pid,etime,pcpu,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2; echo '--- N2'; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log", "description": "Read A5.4 fixed-weight FPGA report sum … [68 caractères tronqués]`
+
+  ```
+# Modèle neuronal à poids fixe multicouche sur FPGA — faisabilité, budget et conditions
+
+> **Verdict.** **Oui pour un MLP à poids fixés** (entraînés hors ligne, gelés à l'inférence)
+> en **int8**, **résident sur une carte** Stratix V, tant que les poids tiennent en M20K
+> (≈ **4,2 M poids int8 utiles**, 16,9 M en ternaire 2 bits dense). **Non** comme
+> accélérateur de matrices dense généraliste face au GPU ; **non** pour le **ternaire
+> post-entraînement** ; **non** pour des poids **aléatoires non entraînés** comme modèle
+> général. Le blocage pratique n'est pas le datapath mais le **lien hôte** (PCIe non
+> énuméré dans le rig, NIC 0/2) et le **RTL dense** encore à écrire.
+>
+> **Date** : 2026-12-19 · **Ligne de roadmap** : **P2** (bloc dense en profil matriciel)
+> sous le contrat **P0** (bloc fonctionnel) — candidat préalable « P2-lite » : MLP fixe
+> 224→2304→224 sur une carte.
+> **Chiffre.** MLP réel 224→2304→224 = **1 032 192** poids ; int8 = **1 032 192 o** =
+> **413 M20K** = **21,0 %** du total (**23,4 %** du M20K utile à 90 %) ; **3,25 µs**
+> théoriques à 1 590 DSP × 200 MHz (6,5–13 µs à 50–25 % ; 5,9–23,6 µs à 110 MHz) ;
+> quantification **int8** chemin entier : **1,26–1,33 %
+… [900 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends encore l'éval N1 nature (10 min écoulées) et je surveille N2/A5.4
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); target=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json')\nwhile time.time()-t0<170 and not target.exists(): time.sleep(5)\nprint('naturel',target.exists())\nPY\ndate; tail -5 work/nuit-1218/n1/status-20x.log; echo '-- … [335 caractères tronqués]`
+
+  ```
+naturel True
+sam 19 déc 2026 16:15:44 EST
+[2026-12-19 15:41:03] mix20 rc=1
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   3550 · perte 1.2313 · PPL val 3.360 · 2738 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le résultat N1 nature et vérifie si le gain se confirme
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json','work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json']:\n d=json.load(open(f)); print(f.split('/')[-1], {k:d.get(k) for k in ('n','exact','exact_taux','parse','parse_taux','f1_faits')})\nPY\necho '-- … [574 caractères tronqués]`
+
+  ```
+q28_nat10_40k_20x_reel64.json {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse': 61, 'parse_taux': 1.0, 'f1_faits': 0.5225}
+q28_nat10_40k_20x_naturel.json {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse': 300, 'parse_taux': 1.0, 'f1_faits': 0.435}
+--- comparer 40k seed1/2/3
+work/nuit-1218/n1/q28_nat10_40k_seed1_naturel.json absent
+q28_nat10_40k_seed2_naturel.json {'n': 300, 'exact': 44, 'exact_taux': 0.1467, 'parse_taux': 1.0, 'f1_faits': 0.4157}
+q28_nat10_40k_seed3_naturel.json {'n': 300, 'exact': 45, 'exact_taux': 0.15, 'parse_taux': 0.9967, 'f1_faits': 0.4275}
+work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json
+work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json
+work/nuit-1218/n1/q28_nat10_40k_externe.json
+work/nuit-1218/n1/q28_nat10_40k_naturel.json
+work/nuit-1218/n1/q28_nat10_40k_reel64.json
+work/nuit-1218/n1/q28_nat10_40k_seed2_externe.json
+work/nuit-1218/n1/q28_nat10_40k_seed2_naturel.json
+work/nuit-1218/n1/q28_nat10_40k_seed2_reel64.json
+work/nuit-1218/n1/q28_nat10_40k_seed2_template_lexical.json
+work/nuit-1218/n1/q28_nat10_40k_seed2_template_random.json
+work/nuit-1218/n1/q28_nat10_40k_seed3_externe.json
+work/nuit-1218/n1/q28_nat10
+… [299 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je compare N1 20× aux trois graines 40k et j'attends les évals restantes
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n1/q28_nat10_40k_naturel.json','work/nuit-1218/n1/q28_nat10_40k_seed2_naturel.json','work/nuit-1218/n1/q28_nat10_40k_seed3_naturel.json','work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json']:\n d=json.load(open(f)); print(f.split('/ … [458 caractères tronqués]`
+
+  ```
+q28_nat10_40k_naturel.json {'n': 300, 'exact': 42, 'exact_taux': 0.14, 'parse_taux': 1.0, 'f1_faits': 0.4267}
+q28_nat10_40k_seed2_naturel.json {'n': 300, 'exact': 44, 'exact_taux': 0.1467, 'parse_taux': 1.0, 'f1_faits': 0.4157}
+q28_nat10_40k_seed3_naturel.json {'n': 300, 'exact': 45, 'exact_taux': 0.15, 'parse_taux': 0.9967, 'f1_faits': 0.4275}
+q28_nat10_40k_20x_naturel.json {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse_taux': 1.0, 'f1_faits': 0.435}
+--- N1 status
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   3550 · perte 1.2313 · PPL val 3.360 · 2738 s
+--- A5.4
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre le résultat P2-lite FPGA (MLP int8) dans le plan FPGA et les capacités
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md", "old_string": "| **P2** | **Bloc dense 11 M (attention/projections) en profil matriciel dans un bloc fonctionnel** | résidence 11 M sur connes M20K, énergie, service déterministe ; l'attention est * … [837 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Ring bus simulé (P1)** | banc hôte 4 workers + hôte, codecs DRVF/`liste-h` : 517 513 o → 180 711 o (×2,86), 5 hops bit-exact, CRC 5/5, SHA rejeu identique, 12/12 contrôles négatifs | [rappo … [525 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis l'état courant (en-cours/roadmap A) après le commit A5.4 pour préparer mon intégration
+
+- **bash** `{"command": "sed -n '1,90p' docs/pilotage/en-cours.md; echo '--- roadmap-a A5/A6 rows'; grep -n \"A5\\|A6\\|bloc fonctionnel\\|FPGA\" docs/pilotage/roadmap-a-moteur.md | head -20; echo '--- N1/N2 progress'; tail -2 work/nuit-1218/n1/status-20x.log; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log … [138 caractères tronqués]`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-19, 15 h 20 HNE (A5.4 : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2)**
+
+> **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+
+## Sessions en cours
+
+### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(active)*
+
+- **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+- **Rôle** : FPGA (A5.4), 40G/ring.
+- **Plan** : retest 4 JTAG, VJTAG/I2C, lien 40G.
+- **Ambition** : lien 40G.
+- **Stratégie** : mesurer, consigner, isoler.
+- **Objectif final** : lien NIC mesuré.
+- **Ce qu'elle fait** : **horloge MAC/PCS 312,5 MHz** corrigée, **4/4 loopback** `0xA5A503E3`, **3 liens DAC** carte↔carte, **NIC 0/2** (`Disabled`) ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md)).
+- **Ce que font les autres** : pilotage docs/blocs fonctionnels/plan FPGA (session 40e0).
+- 
+… [7327 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance l'éval R31 étape 0 (112/128, 2 graines) sur CPU pendant que les GPU tournent
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_cpu.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. OMP_NUM_THREADS=6 MKL_NUM_THREADS=6\nfor g in \"g1:work/r31-sft/q28-r31-court … [533 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_cpu.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/r31-diagnostic/lancer_eval_112_cpu.sh; bash work/r31-diagnostic/lancer_eval_112_cpu.sh", "description": "Run R31 eval step 0 on CPU", "run_in_background": true}`
+
+  ```
+started background job bash-4989
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie budgets/tableaux après les modifications documentaires et l'avancement R31/N1/N2
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -4; bash tools/porte-tableaux.sh 2>&1 | tail -3; echo '--- R31 CPU'; ls -lt work/r31-diagnostic/eval-maxoctets-*.json 2>/dev/null; tail -2 work/r31-diagnostic/eval-maxoctets-g1-112.log 2>/dev/null; echo '--- N1'; tail -2 work/nuit-1218/n1/st … [227 caractères tronqués]`
+
+  ```
+· 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · reports/README.md : 2802 mots > budget 2800 (T1)
+  ✅ 2520 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6972 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-19)
+--- R31 CPU
+évaluation finale...
+--- N1
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   3600 · perte 1.1935 · PPL val 3.354 · 2773 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de N1 externe ou de l'éval R31 CPU (surveillance des fichiers)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-maxoctets-g1-112.json'); n1=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_externe.json')\nwhile time.time()-t0<165:\n    if r31.exists() or n1.exists(): break\n    time.sleep(5)\nprint( … [487 caractères tronqués]`
+
+  ```
+r31 False n1_ext False
+sam 19 déc 2026 16:19:33 EST
+--- R31
+évaluation finale...
+--- N1
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   3850 · perte 1.2481 · PPL val 3.326 · 2951 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends l'éval R31 CPU et N1 externe en cours (GPU/CPU occupés)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-maxoctets-g1-112.json'); n1=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_externe.json')\nwhile time.time()-t0<170:\n    if r31.exists() or n1.exists(): break\n    time.sleep(5)\nprint( … [529 caractères tronqués]`
+
+  ```
+r31 False n1_ext False
+sam 19 déc 2026 16:22:36 EST
+--- R31
+évaluation finale...
+ 233265       06:16  543 /home/stephane/gpu-env/bin/python tools/r31_sft.py --eval-seulement --init work/r31-sft/q28-r31-court.pt --max-octets 112 --maxlen 1024 --device cpu --json work/r31-diagnostic/eval-maxoctets-g1-112.json
+--- N1
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   4100 · perte 1.2066 · PPL val 3.357 · 3129 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la sortie R31 CPU (g1 112) ou N1 externe ; les GPU restent occupés
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-maxoctets-g1-112.json'); n1=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_externe.json')\nwhile time.time()-t0<170:\n    if r31.exists() or n1.exists(): break\n    time.sleep(5)\nprint( … [519 caractères tronqués]`
+
+  ```
+r31 False n1_ext False
+sam 19 déc 2026 16:25:46 EST
+--- R31
+évaluation finale...
+--- N1
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   4400 · perte 1.2196 · PPL val 3.461 · 3342 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+total 0
+drwxr-xr-x. 1 stephane stephane  212 19 déc 16:22 e40vdef
+drwxr-xr-x. 1 stephane stephane  658 19 déc 16:11 i2cr26
+drwxr-xr-x. 1 stephane stephane  658 19 déc 16:03 i2cr32
+  ```
+
+### 🤖 Assistant
+
+⏵ Je resserre reports/README sous budget et j'attends N1/R31
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 — suites immédiates** — [`bloc fonctionnel DRVM`](rapport-bloc-fonctionnel-drvm.md) · [`ring P1`](rapport-ring-p1-sim.md) · [`A6.2 politique quantifiée`](rapport-a6.2-politique-quantifiee.md)  … [319 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "Les JSON de campagne sont décrits dans leur fiche ; [`INDEX.md`](INDEX.md) donne le titre de chaque fiche.", "new_string": "Les JSON sont décrits dans leur fiche ; [`INDEX.md`](INDEX.md) donne le titre  … [18 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; sleep 45; date; ls -lt work/r31-diagnostic/eval-maxoctets-*.json 2>/dev/null; tail -3 work/r31-diagnostic/eval-maxoctets-g1-112.log 2>/dev/null; echo '--- N1'; tail -2 work/nuit-1218/n1/status-20x.log; echo '--- N2'; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_ … [157 caractères tronqués]`
+
+  ```
+2794 reports/README.md
+sam 19 déc 2026 16:26:53 EST
+évaluation finale...
+--- N1
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   4500 · perte 1.1650 · PPL val 3.386 · 3414 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'arrête l'éval R31 CPU trop lente (recalcul complet) ; elle sera relancée sur GPU1 dès N1 fini
+
+- **job_kill** `{"job_id": "bash-4989", "reason": "Éval CPU trop lente (recalcul complet) ; relancer sur GPU1 libéré après N1"}`
+
+  ```
+requested cancellation of job bash-4989
+  ```
+
+- **bash** `{"command": "sleep 3; ps -eo pid,etime,pcpu,cmd | grep -E 'r31_sft|n1_neural_rsn.py eval' | grep -v grep | head -5; echo '--- N1'; tail -2 work/nuit-1218/n1/status-20x.log; echo '--- N2'; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log", "description": "Confirm R31 CPU stopped and check N1", "wo … [58 caractères tronqués]`
+
+  ```
+232886       11:25  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_40k_20x.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1/q28_nat10_40k_20x_externe.json --max-octets 320 --device cuda
+--- N1
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   4500 · perte 1.1650 · PPL val 3.386 · 3414 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de l'éval N1 externe (500) et je surveille N2/A5.4
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); target=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_externe.json')\nwhile time.time()-t0<170 and not target.exists(): time.sleep(5)\nprint('externe',target.exists())\nPY\ndate; tail -4 work/nuit-1218/n1/status-20x.log; echo '-- … [362 caractères tronqués]`
+
+  ```
+externe False
+sam 19 déc 2026 16:30:12 EST
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+--- N2
+pas   4750 · perte 1.1761 · PPL val 3.496 · 3591 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+total 0
+drwxr-xr-x. 1 stephane stephane  260 19 déc 16:29 e40vdef
+drwxr-xr-x. 1 stephane stephane  658 19 déc 16:11 i2cr26
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends N1 externe (15 min écoulées) et la fin de N2 ; A5.4 travaille encore sur e40vdef
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); target=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_externe.json')\nwhile time.time()-t0<170 and not target.exists(): time.sleep(5)\nprint('externe',target.exists())\nPY\ndate; tail -3 work/nuit-1218/n1/status-20x.log; echo '-- … [273 caractères tronqués]`
+
+  ```
+externe True
+sam 19 déc 2026 16:32:52 EST
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+[2026-12-19 16:32:48] eval q28_nat10_40k_20x_externe rc=0
+--- N2
+pas   5000 · perte 1.1568 · PPL val 3.483 · 3767 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+total 0
+drwxr-xr-x. 1 stephane stephane  260 19 déc 16:29 e40vdef
+drwxr-xr-x. 1 stephane stephane  658 19 déc 16:11 i2cr26
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le résultat N1 externe (500) et compare aux trois graines 40k
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,glob\nfor f in ['work/nuit-1218/n1/q28_nat10_40k_20x_externe.json','work/nuit-1218/n1/q28_nat10_40k_externe.json','work/nuit-1218/n1/q28_nat10_40k_seed2_externe.json','work/nuit-1218/n1/q28_nat10_40k_seed3_externe.json']:\n d=json.load(open(f)); print(f.spl … [323 caractères tronqués]`
+
+  ```
+q28_nat10_40k_20x_externe.json {'n': 500, 'exact': 43, 'exact_taux': 0.086, 'parse_taux': 0.996, 'f1_faits': 0.3851}
+q28_nat10_40k_externe.json {'n': 500, 'exact': 32, 'exact_taux': 0.064, 'parse_taux': 0.998, 'f1_faits': 0.362}
+q28_nat10_40k_seed2_externe.json {'n': 500, 'exact': 36, 'exact_taux': 0.072, 'parse_taux': 1.0, 'f1_faits': 0.3738}
+q28_nat10_40k_seed3_externe.json {'n': 500, 'exact': 39, 'exact_taux': 0.078, 'parse_taux': 0.992, 'f1_faits': 0.36}
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+[2026-12-19 16:32:48] eval q28_nat10_40k_20x_externe rc=0
+--- N2
+pas   5000 · perte 1.1568 · PPL val 3.483 · 3767 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je collecte les métadonnées N1 20× pour la fiche pendant les évals gabarits
+
+- **bash** `{"command": "cat work/n1-naturel-20x/mix20.json; echo '--- sidecar'; python3 - <<'PY'\nimport json\nd=json.load(open('work/nuit-1218/n1/q28_nat10_40k_20x.pt.json'))\nprint(json.dumps(d,ensure_ascii=False)[:700])\nc=json.load(open('work/n1-naturel-20x/corpus.json'))\nprint('temps_gen',c.get('temps_ge … [501 caractères tronqués]`
+
+  ```
+{
+  "naturels": 60948,
+  "synthetiques": 4000,
+  "total": 64911,
+  "synthetique_pct": 6.16,
+  "identite_val_test_externe_vs_10x": {
+    "val.jsonl": false,
+    "test.jsonl": false,
+    "test_externe.jsonl": false
+  }
+}
+--- sidecar
+{"sortie": "work/nuit-1218/n1/q28_nat10_40k_20x.pt", "init": "work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt", "train": "work/n1-naturel-20x/train_mix20.jsonl", "pas": 8000, "lot": 4, "lr": 1e-05, "maxlen": 300, "seed": 1, "paires": 64911, "duree_s": 1238.5, "pertes": [{"pas": 100, "perte": 0.034, "s": 15.2}, {"pas": 200, "perte": 0.1604, "s": 30.6}, {"pas": 300, "perte": 0.0456, "s": 45.8}, {"pas": 400, "perte": 0.0638, "s": 61.2}, {"pas": 500, "perte": 0.0319, "s": 76.6}, {"pas": 600, "perte": 0.0896, "s": 92.0}, {"pas": 700, "perte": 0.0529, "s": 107.1}, {"pas": 800, "perte": 0.086, "s": 122.6}, {"pas": 900, "perte": 0.0579, "s": 138.0}, {"pas": 1000, "perte": 0.1355, "s": 153.2}, {"
+temps_gen 366.18 stats {'train': (60948, 184.07), 'val': (1000, 178.07), 'test': (1000, 175.12), 'test_externe': (500, 203.72)}
+--- N1 status
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+[2026-12-19 16:32:48] eval q28_nat10_40k_20x_externe rc=0
+--- N2
+pas
+… [307 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends les évals gabarits N1 (contrôles 200/200) et je surveille N2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); a=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_template_random.json'); b=pathlib.Path('work/nuit-1218/n1/q28_nat10_40k_20x_template_lexical.json')\nwhile time.time()-t0<170 and not (a.exists() and b.exists()): time.sleep(5)\npr … [340 caractères tronqués]`
+
+  ```
+random True lexical True
+sam 19 déc 2026 16:35:31 EST
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+[2026-12-19 16:32:48] eval q28_nat10_40k_20x_externe rc=0
+[2026-12-19 16:34:07] eval q28_nat10_40k_20x_template_random rc=0
+--- N2
+pas   5200 · perte 1.1707 · PPL val 3.482 · 3911 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 20× est terminé : je lis les gabarits et clôture la mesure avant R31 GPU
+
+- **bash** `{"command": "cat work/nuit-1218/n1/status-20x.log | tail -8; ls -lt work/nuit-1218/n1/q28_nat10_40k_20x*.json; python3 - <<'PY'\nimport json,pathlib\nfor f in ['reel64','naturel','externe','template_random','template_lexical']:\n p=pathlib.Path(f'work/nuit-1218/n1/q28_nat10_40k_20x_{f}.json')\n if p … [506 caractères tronqués]`
+
+  ```
+[2026-12-19 15:42:44] sft 40k 20x début (mix 64911)
+[2026-12-19 16:03:30] sft 40k 20x rc=0
+[2026-12-19 16:04:52] eval q28_nat10_40k_20x_reel64 rc=0
+[2026-12-19 16:15:40] eval q28_nat10_40k_20x_naturel rc=0
+[2026-12-19 16:32:48] eval q28_nat10_40k_20x_externe rc=0
+[2026-12-19 16:34:07] eval q28_nat10_40k_20x_template_random rc=0
+[2026-12-19 16:35:31] eval q28_nat10_40k_20x_template_lexical rc=0
+[2026-12-19 16:35:31] N1 20x : fin
+-rw-r--r--. 1 stephane stephane 2823 19 déc 16:35 work/nuit-1218/n1/q28_nat10_40k_20x_template_lexical.json
+-rw-r--r--. 1 stephane stephane 1323 19 déc 16:34 work/nuit-1218/n1/q28_nat10_40k_20x_template_random.json
+-rw-r--r--. 1 stephane stephane 5396 19 déc 16:32 work/nuit-1218/n1/q28_nat10_40k_20x_externe.json
+-rw-r--r--. 1 stephane stephane 4938 19 déc 16:15 work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json
+-rw-r--r--. 1 stephane stephane 4102 19 déc 16:04 work/nuit-1218/n1/q28_nat10_40k_20x_reel64.json
+-rw-r--r--. 1 stephane stephane 5005 19 déc 16:03 work/nuit-1218/n1/q28_nat10_40k_20x.pt.json
+reel64 {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse_taux': 1.0, 'f1_faits': 0.5225}
+naturel {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse_taux': 1.0, '
+… [412 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4918 (bash: bash work/nuit-1218/lancer_n1_20x_train.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ N1 20× positif : je lance R31 GPU sur GPU1 libéré et je prépare la fiche N1
+
+- **bash** `{"command": "bash work/r31-diagnostic/lancer_eval_112_gpu1.sh", "description": "Run R31 eval-only on freed GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-5002
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,re\n# contrôle de fuite simple : phrases du test réel dans le train 20x (texte brut)\ntr=pathlib.Path('work/n1-naturel-20x/train.jsonl').read_text()\nreel=[json.loads(l) for l in pathlib.Path('work/n1-neural/test_reel_64.jsonl').read_text().splitlin … [543 caractères tronqués]`

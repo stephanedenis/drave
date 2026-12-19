@@ -271,3 +271,9 @@ sont dans [stratégies FPGA](../docs/implantation/strategies-fpga.md),
 [bilan multi-matériel](bilan-multi-materiel.md),
 [rapport-bloc-fonctionnel-drvm](rapport-bloc-fonctionnel-drvm.md) et
 [horloge/loopback 40G](rapport-fpga-40g-horloge-loopback.md).
+
+## 9. Suite M2/M3
+
+La tuile dense int8 qui implémente ce MLP est écrite, simulée bit-exacte et
+synthétisée : [rapport-tuile-mlp-fpga](rapport-tuile-mlp-fpga.md) (up 224 et down
+2304 : 0 divergence ; Quartus : 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur ≈ 224/221 MHz).

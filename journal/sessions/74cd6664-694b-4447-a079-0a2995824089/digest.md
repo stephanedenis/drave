@@ -2089,3 +2089,1739 @@ taille=0
 ⏵ Commit final avec la ligne d'état (journal automatique inclus)
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-modele-poids-fixe-fpga.md reports/poids-fixe-fpga.json tools/modele_poids_fixe_fpga.py docs/pilotage/en-cours.md && git status --short | grep -E \"poids-fixe|modele_poids|en-cours\" && git commit -m \"POIDS FI … [960 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+A  reports/poids-fixe-fpga.json
+A  reports/rapport-modele-poids-fixe-fpga.md
+A  tools/modele_poids_fixe_fpga.py
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-51]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit (hook de journalisation en cours)
+
+- **job_output** `{"job_id": "bash-51", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée du hook de journalisation
+
+- **job_output** `{"job_id": "bash-51", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 b4a6387af] POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+ 27 files changed, 14308 insertions(+), 51 deletions(-)
+ create mode 100644 journal/sessions/346583c5-dae2-454e-89a1-4a8382710b86/digest.md
+ create mode 100644 journal/sessions/346583c5-dae2-454e-89a1-4a8382710b86/rapport.md
+ create mode 100644 journal/sessions/74cd6664-694b-4447-a079-0a2995824089/digest.md
+ create mode 100644 journal/sessions/74cd6664-694b-4447-a079-0a2995824089/rapport.md
+ create mode 100644 journal/sessions/db342bb9-4a93-4d80-91a7-a6208551df3e/digest.md
+ create mode 100644 journal/sessions/db342bb9-4a93-4d80-91a7-a6208551df3e/rapport.md
+ create mode 100644 journal/sessions/dea081cc-f7c4-4e4b-84d0-bc993bc50109/digest.md
+ create mode 100644 journal/sessions/dea081cc-f7c4-4e4b-84d0-bc993bc50109/rapport.md
+ create mode 100644 journal/sessions/f9efb50d-fe70-453e-866f-0e6a0bb8ada8/digest.md
+ create mode 100644 journal/sessions/f9efb50d-fe70-453e-866f-0e6a0bb8ada8/rapport.md
+ create mode 100644 reports/poids-fixe-fpga.json
+ create mode 100644 reports/rapport-modele-poids-fixe-fpga.md
+ create mode 100644 tools/modele_poids_fixe_fpga.py
+… [2114 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état après commit et de la revue
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -30 && echo \"---\" && python3 tools/revue_documentation.py; echo \"revue=$?\"; git log --oneline -2", "description": "Vérifier l'arbre et la revue après commit"}`
+
+  ```
+M docs/implantation/plan-blocs-fpga.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-r-lecteur.md
+ M docs/theorie/blocs-fonctionnels.md
+ M drave-core/src/drvm.rs
+ M tools/bloc_fonctionnel.py
+ M tools/drvm.py
+ M tools/tests/test_bloc_fonctionnel.py
+?? reports/a6.2-politique-quantifiee.json
+?? reports/bloc-fonctionnel-drvm.json
+?? reports/r31-diagnostic-sft.json
+?? reports/rapport-a6.2-politique-quantifiee.md
+?? reports/rapport-bloc-fonctionnel-drvm.md
+?? reports/rapport-r31-diagnostic-sft.md
+?? reports/rapport-ring-p1-sim.md
+?? reports/ring-p1-sim.json
+?? tools/a62_politique_quantifiee.py
+?? tools/bloc_fonctionnel_ab.py
+?? tools/r31_diagnostic.py
+?? tools/ring_p1_sim.py
+?? tools/tests/test_a62_politique_quantifiee.py
+?? tools/tests/test_drvm_bloc_fonctionnel.py
+?? tools/tests/test_r31_diagnostic.py
+?? tools/tests/test_ring_p1_sim.py
+---
+  revue de documentation · 1211 fiche(s) · 1688 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–
+… [121 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Évaluation terminée et commitée : MLP fixe int8 faisable sur une carte, conditions posées
+
+**Verdict.** Oui pour un **MLP multicouche à poids fixés** (entraînés hors ligne, gelés à l'inférence), en **int8 résident sur une carte** Stratix V GS D5, avec le contrat P0/P2. Non pour le **ternaire post-entraînement**, non pour des **poids aléatoires non entraînés** comme modèle général, et non comme concurrent du GPU sur le débit dense. Ce n'est pas non plus une réponse au coût du modèle natif 11 M, dont l'attention porte 84,4 % de l'arithmétique.
+
+**Chiffres mesurés** sur le MLP réel 224→2304→224 (FFN `up/down` du bloc `b0`, 1 032 192 poids) :
+- **Fit M20K** : int8 = 1,03 Mo = **413 M20K**, soit **21,0 %** du total (23,4 % du M20K utile) ; int4 10,5 % ; ternaire 2 bits dense 5,3 % ; f32 84,1 % du total (93,5 % de l'utile, tendu). Capacité sur puce : ≈ **4,22 M poids int8** (8,43 M int4, 16,87 M ternaire).
+- **Calcul** : **3,25 µs** théoriques à 1 590 DSP × 200 MHz (1 MAC/DSP/cycle), 6,5–13 µs à 50–25 % d'utilisation, 5,9–23,6 µs à 110 MHz ; bande passante requise 318 Go/s, soit 16–32 % de la bande M20K brute.
+- **Qualité** : chemin entier int8 (activations int8, accumulateur int32) sur vraies activations `ln2` : **1,26–1,33 %** d'erreur L2 médiane (max 2,08 %) ; int4 **8,1 %** ; ternaire TWN **83,5 %**. Contrôles négatifs : poids permutés 1,33, mélangés 1,05, entrée bruitée 0,70 %, entier/flottant 9e-16.
+- **Concurrent** : à 380 Go/s VRAM, le GPU lit ces 1,03 Mo int8 en ≈ 2,7 µs (hors lancement) : pas de victoire brute garantie. L'avantage FPGA est la **résidence**, le **déterminisme** et l'énergie potentielle (non mesurée).
+
+**Conditions et bloquants.** Il manque la tuile DSP dense + bancs M20K, le séquenceur, la ReLU/requantification et le chemin de chargement/lecture. Le PE événementiel et le lecteur DDR3 existent, mais le lien hôte est le vrai point dur : **PCIe non énuméré dans le rig, NIC 0/2**, seuls 3 liens DAC carte↔carte ; un premier essai est possible par bitstream + JTAG (auto-test), pas comme service. **Licence Quartus d'évaluation à renouveler avant le 2026-12-24.** Un excédent > 4,2 M poids int8 bascule vers DDR3 (9,66 Go/s, ≈ 107 µs par Mo) ou 4 cartes quand le ring/la NIC seront opérationnels.
+
+**Prochaine action** : jalon P2-lite sous P0 — tuile DSP + bancs M20K, simulation bit-exacte puis synthèse Quartus (M2/M3), avant l'auto-test carte et toute mesure de service.
+
+**Artefacts** : fiche [reports/rapport-modele-poids-fixe-fpga.md](reports/rapport-modele-poids-fixe-fpga.md), JSON [reports/poids-fixe-fpga.json](reports/poids-fixe-fpga.json), outil reproductible [tools/modele_poids_fixe_fpga.py](tools/modele_poids_fixe_fpga.py), ligne d'état dans [docs/pilotage/en-cours.md](docs/pilotage/en-cours.md), commit **`b4a6387af`**. Revue de documentation, tableaux et budget passent ; la passe complète des 113 portes n'a pas été relancée.
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+go
+
+### 🤖 Assistant
+
+⏵ Reprise du jalon P2-lite : inspection de la chaîne RTL/Quartus et préparation de la tuile dense
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git status --short | head -30 && echo \"---\" && ls && echo \"--- rtl ---\" && ls rtl && echo \"--- syn ---\" && ls syn && echo \"--- tb ---\" && ls tb | head -40 && echo \"--- tools ---\" && ls tools | head -40", "description … [36 caractères tronqués]`
+
+  ```
+?? tb/tb_ring_5.sv
+?? tb/tb_ring_5b.sv
+---
+backups
+device
+docs
+pcie_x1
+qsf
+README.md
+references
+rtl
+safe_idle
+sim
+syn
+tb
+tools
+work
+--- rtl ---
+event_engine.sv
+event_pe.sv
+event_reader.sv
+i2c_qsfp.sv
+idt_read.sv
+idt_write.sv
+link_led.sv
+ring_node.sv
+v14_graph_dijkstra.sv
+v14_l2_distance.sv
+--- syn ---
+db
+eng
+event_pe_dsp0.qpf
+event_pe_dsp0.qsf
+event_pe_dsp1.qpf
+event_pe_dsp1.qsf
+event_pe.sdc
+i2c_qsfp.qsf
+i2c_qsfp.sdc
+idt_read.qsf
+idt_read.sdc
+idt_write.qsf
+idt_write.sdc
+incremental_db
+output_files_dsp0
+output_files_dsp1
+reader
+--- tb ---
+ddr3_model.sv
+Makefile
+qrun.log
+sim_build_k1
+sim_build_k2
+tb_event_engine.sv
+tb_event_pe.sv
+tb_event_reader_dbg.sv
+tb_event_reader.sv
+tb_ring_5b.sv
+tb_ring_5.sv
+tb_ring_chain.sv
+tb_ring_node.sv
+tb_v14_graph_dijkstra.py
+tb_v14_l2_distance.py
+--- tools ---
+build_x8.sh
+fetch_reference_design.sh
+gen_events.py
+host_check.sh
+install_license.sh
+jtag_program_svf.sh
+jtag_read_id.sh
+jtag_scan.sh
+pack_lists.py
+preload_me.c
+quartus_env.sh
+quartus_pgm_otma.sh
+setup_compat_libs.sh
+  ```
+
+- **bash** `{"command": "which quartus_sh quartus_map quartus_fit quartus_sta iverilog vvp yosys 2>/dev/null; echo \"---\"; ls ~/intelFPGA/21.1/quartus/bin/quartus_sh 2>/dev/null; ls ~/.altera.quartus/license.dat 2>/dev/null && head -20 ~/.altera.quartus/license.dat 2>/dev/null; echo \"--- env script ---\"; cat … [198 caractères tronqués]`
+
+  ```
+---
+/home/stephane/intelFPGA/21.1/quartus/bin/quartus_sh
+/home/stephane/.altera.quartus/license.dat
+﻿# Altera Corporation Software and/or Intellectual Property License File - PROD
+# Issued 25 September 2026
+# Evaluation-License Expires 25 September 2026
+# Continued use of the product(s) beyond License Expiration requires purchase of a  
+# seat license  
+# Fixed Node License
+# Primary Machine Name-Hauru2
+# Primary Machine ID-NIC ID 64006A551B60
+# Companion ID-N/A
+# Companion ID 2-N/A
+# Product License Summary:
+# 1 Quartus® Prime Software 90-Day Evaluation (Standard and Pro Editions) (License: EVALUATION-LIC), 1 Seat(s)
+# - Maintenance Expiration of 2026.12
+# - License Expires 24-Dec-2026
+################################################################################ 
+# FEATURE START 
+# The following is license file for FPGA AI Suite 
+# Number of seat licenses is 1 
+# Maintenance for this license expires on 2026.12 
+# License Expires 24-Dec-2026 
+--- env script ---
+#!/usr/bin/env bash
+# =============================================================================
+# quartus_env.sh — environnement Quartus Prime Standard 21.1 pour la carte
+#                  Storey 
+… [3526 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cat docs/rapport-pe-evenementiel.md | sed -n '1,150p' && echo \"=== qsf exemples ===\" && ls qsf && echo \"---\" && sed -n '1,160p' qsf/*.qsf 2>/dev/null | head -160", "description": "Lire le rapport PE et les fichiers de proj … [12 caractères tronqués]`
+
+  ```
+# PE événementiel sur Stratix V — premiers résultats matériels
+
+Première brique de RTL du projet : l'unité de calcul qui exécute
+`acc[adresse] += x × poids` à partir d'un flux d'événements, **sans aucun
+multiplieur**. Vérifiée en simulation sur les données réelles du modèle, puis
+synthétisée sur la vraie puce.
+
+Machine : Quartus Prime Standard 21.1.1, device **5SGSMD5K1F40C1** (Stratix V GS,
+celui de la carte Storey Peak).
+
+---
+
+## 1. Vérification : 308 919 événements réels, aucune divergence
+
+Le flux de test n'est pas synthétique : `tools/gen_events.py` lit le GGUF de
+Qwen2.5-0.5B, quantifie `blk.0.ffn_gate.weight` exactement comme le moteur
+logiciel (int8, une échelle par ligne de sortie) et écrit les listes par source
+au format matériel. Le banc de test compare l'accumulateur du RTL à celui calculé
+en logiciel **avec la même arithmétique**.
+
+| Sources | Mots | Résultat |
+|---|---|---|
+| 1 | 4 837 | ✅ aucune divergence |
+| 2 | 9 667 | ✅ |
+| 4 | 19 335 | ✅ |
+| 16 | 77 275 | ✅ |
+| **64** | **308 919** | ✅ **aucune divergence**, 4 864 destinations |
+
+Simulateur : **iverilog 13.0, construit depuis les sources** (flex 2.6.4 puis
+iverilog, dans `$HOME`). Aucune licence n'est nécessaire
+… [7128 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && ls tb && echo \"--- tb_event_reader ---\" && sed -n '1,160p' tb/tb_event_reader.sv 2>/dev/null && echo \"--- tools ---\" && ls tools && sed -n '1,80p' tools/quartus_env.sh 2>/dev/null", "description": "Lire les bancs de test e … [27 caractères tronqués]`
+
+  ```
+ddr3_model.sv
+Makefile
+qrun.log
+sim_build_k1
+sim_build_k2
+tb_event_engine.sv
+tb_event_pe.sv
+tb_event_reader_dbg.sv
+tb_event_reader.sv
+tb_ring_5b.sv
+tb_ring_5.sv
+tb_ring_chain.sv
+tb_ring_node.sv
+tb_v14_graph_dijkstra.py
+tb_v14_l2_distance.py
+--- tb_event_reader ---
+// =============================================================================
+// tb_event_reader.sv — chaîne complète : image DDR3 → lecteur → PE → accumulateur
+//
+// Le test charge l'image produite par tools/pack_lists.py (vraies listes du
+// modèle Qwen2.5-0.5B), lance le lecteur, laisse le PE accumuler, puis compare
+// l'accumulateur au calcul logiciel. C'est la vérification de bout en bout du
+// chemin mémoire.
+// =============================================================================
+
+`timescale 1ns/1ps
+
+module tb_event_reader;
+    localparam int ACC_AW = 13;
+    localparam int ACC_W  = 24;
+    localparam int LAT    = 24;
+
+    logic clk = 0, rst_n = 0;
+    logic start, done;
+    logic [31:0] mem_addr, n_events, n_act_seen;
+    logic        mem_read;
+    logic [63:0] mem_rdata;
+    logic        mem_rvalid;
+    logic [15:0] ev_data;
+    logic        ev_valid, ev_ready;
+    logic signed [7:0] x;
+    logic      
+… [6924 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la licence Quartus et d'iverilog sur cette machine
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh; echo \"--- lmhostid ---\"; \"$HOME/intelFPGA/21.1/quartus/linux64/lmutil\" lmhostid 2>&1 | head -5; echo \"--- quartus version ---\"; quartus_sh --version 2>&1 | head -8; echo \"--- iverilog ---\"; … [152 caractères tronqués]`
+
+  ```
+⚠  questa_lic.dat : HOSTID=b8ca3a840e66 absent de cette machine
+     NIC de cette machine : 506b4b5723b1 506b4b5723b0 64006a551b60 64006a551b97
+     → re-héberger la licence (centre de licences Altera)
+--- lmhostid ---
+lmutil - Copyright (c) 1989-2018 Flexera. All Rights Reserved.
+The FlexNet host ID of this machine is ""506b4b5723b1 506b4b5723b0 64006a551b60 64006a551b97""
+Only use ONE from the list of hostids.
+--- quartus version ---
+Quartus Prime Shell
+Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition
+Copyright (C) 2022  Intel Corporation. All rights reserved.
+--- iverilog ---
+Icarus Verilog version 13.0 (stable) (v13_0)
+
+Copyright (c) 2000-2026 Stephen Williams (steve@icarus.com)
+
+/home/stephane/iverilog/bin/iverilog
+/home/stephane/iverilog/bin/vvp
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cat syn/event_pe_dsp0.qsf 2>/dev/null; echo \"--- sdc ---\"; cat syn/event_pe.sdc 2>/dev/null; echo \"--- makefile ---\"; cat tb/Makefile 2>/dev/null | head -80; echo \"--- sim dir ---\"; ls sim | head -20; echo \"--- source s … [133 caractères tronqués]`
+
+  ```
+# Synthèse du PE événementiel — Stratix V GS 5SGSMD5K1F40C1
+# USE_DSP=0 : 0 = décalages+additions (contrainte CDC : aucun DSP)
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY event_pe
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files_dsp0
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/event_pe.sv
+set_global_assignment -name SDC_FILE event_pe.sdc
+set_parameter -name USE_DSP 0
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 16
+
+set_global_assignment -name LAST_QUARTUS_VERSION "21.1.1 Standard Edition"--- sdc ---
+# Contrainte d'horloge volontairement ambitieuse : on cherche la fréquence
+# maximale réelle, quartus_sta la donnera dans son rapport.
+create_clock -name clk -period 4.000 [get_ports clk]
+set_input_delay  -clock clk -max 1.0 [all_inputs]
+set_input_delay  -clock clk -min 0.5 [all_inputs]
+set_output_delay -clock clk -max 1.0 [all_outputs]
+set_output_delay -clock clk -min 0.5 [all_outputs]
+derive_clock_uncertainty
+--- makefile ---
+# =========================================================
+… [7667 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Établissement du plan de travail M2/M3 (RTL, simulation bit-exacte, synthèse Quartus)
+
+- **todo_write** `{"todos": [{"content": "Écrire la tuile dense int8 (poids M20K 40 bits, DSP, accumulateur int32)", "status": "in_progress"}, {"content": "Générer les vecteurs réels (up 224, down 2304) et la référence int32 CPU", "status": "pending"}, {"content": "Simuler bit-exact avec iverilog et contrôle négatif" … [218 caractères tronqués]`
+
+  ```
+Updated todo list: 4 pending, 1 in progress, 0 completed.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git log --oneline -5 && echo \"--- gitignore ---\" && cat .gitignore 2>/dev/null | head -60 && echo \"--- ls-files ---\" && git ls-files | head -40 && echo \"--- sim tracked ---\" && git ls-files sim | head -20 && echo \"--- t … [125 caractères tronqués]`
+
+  ```
+bbaf2f9 I2C — statut IDT deplace au VIR 1 (le VIR 0 est occupe par le hub SLD)
+2abf17f I2C — ecriture de la config 125 MHz dans l'IDT8NxQ001 + compteur CLK_125M
+0d339a4 I2C — lecteur des 24 registres de l'IDT8NxQ001 (0x6E, bus N7/P7)
+1dbb3c8 I2C — lecture de l'octet d'ID et de la conformité (131) ; statut 32 bits corrigé
+6a8071b I2C — test de presence des modules QSFP (ACK 0xA0), design i2c_qsfp
+--- gitignore ---
+sim_build_k1/
+sim_build_k2/
+__pycache__/
+results.xml
+*.wlf
+transcript
+vsim.wlf
+output_files/
+db/
+incremental_db/
+*.rpt
+*.smsg
+*.summary
+*.qws
+nipada_k1.qsf
+nipada_k2.qsf
+references/
+greybox_tmp/
+*.qdb
+*.sof
+*.svf
+*.pof
+*.jic
+*.rbf
+*.sopcinfo
+qwave.db
+design.bin
+qrun.log
+work/
+--- ls-files ---
+.gitignore
+README.md
+backups/SHA256SUMS
+device/5SGSKF40I3LNAC.md
+docs/bellman_ford_rtl.md
+docs/carte-storey-peak.md
+docs/inventaire-cartes.md
+docs/journal-bringup.md
+docs/journal-pcie-x1.md
+docs/leds-lien.md
+docs/multicartes.md
+docs/projet-pcie-auto.md
+docs/projet-pcie-x1.md
+docs/rapport-lecteur-ddr3.md
+docs/rapport-pe-evenementiel.md
+docs/resume-8-pages.md
+docs/toolchain.md
+pcie_x1/README.md
+qsf/nipada_k1.qpf
+qsf/nipada_k1.qsf.template
+qsf/nipada_k1.sdc
+qsf/nipada_k2.qpf
+qsf/nipada_k
+… [646 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la tuile dense int8 (poids M20K 40 bits, 40 voies DSP, accumulateur int32)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_tile.sv", "content": "// =============================================================================\n// mlp_tile.sv — tuile dense int8 pour MLP à poids fixes (Stratix V GS)\n//\n// Calcule une couche `acc[o] = sum_i W[o … [6746 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_tile.sv</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Générateur de vecteurs réels (couches up et down) pour la tuile
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/gen_tuile_mlp_fpga.py", "content": "#!/usr/bin/env python3\n\"\"\"gen_tuile_mlp_fpga.py — vecteurs et référence int32 pour la tuile MLP FPGA.\n\nGénère, pour la tuile `mlp_tile` (P voies, NIN entrées, poids int8 par bancs de\n40 bi … [6215 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/gen_tuile_mlp_fpga.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Banc de test SystemVerilog et fichiers de projet Quartus
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cat syn/event_pe_dsp0.qpf && echo \"---\" && cat qsf/nipada_k1.qpf | head -20 && echo \"--- tracked syn ---\" && git ls-files syn | head -30", "description": "Voir le format des fichiers .qpf existants"}`
+
+  ```
+QUARTUS_VERSION = "21.1"
+PROJECT_REVISION = "event_pe_dsp0"
+---
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2022  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the applicable agreement for further details, at
+# https://fpgasoftware.intel.com/eula.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+--- tracked syn ---
+syn/eng/event_engine.qpf
+syn/eng/event_engine.qsf
+syn/event_pe.sdc
+syn/even
+… [561 caractères tronqués]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_tile.sv", "content": "// =============================================================================\n// tb_mlp_tile.sv — banc de vérification bit-exacte de `mlp_tile`.\n//\n// Charge les poids (NB × NIN mots de 40 bit … [5655 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_tile.sv</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.sdc", "content": "# mlp_tile — contrainte d'horloge 200 MHz (5 ns) ; quartus_sta donnera fmax.\ncreate_clock -name clk -period 5.000 [get_ports clk]\nset_input_delay  -clock clk -max 1.0 [all_inputs]\nset_input_delay  … [167 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.sdc</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qpf", "content": "QUARTUS_VERSION = \"21.1\"\nPROJECT_REVISION = \"mlp_tile\"\n"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qpf</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qsf", "content": "# Synthèse de la tuile MLP dense int8 — Stratix V GS 5SGSMD5K1F40C1\n# P=40 voies, NIN=224 : 8 bancs M20K de 40 bits, 40 DSP 18×18, accumulateur int32.\nset_global_assignment -name FAMILY \"Stratix V … [626 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qsf</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du nom de device et génération des vecteurs réels (up et down)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -i 's/5SGSMDK5K1F40C1/5SGSMD5K1F40C1/' syn/mlp_tile.qsf && grep DEVICE syn/mlp_tile.qsf && cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/gen_tuile_mlp_fpga.py --couche up --sortie-dir ../FPGA-Stratix- … [273 caractères tronqués]`
+
+  ```
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+tuile up : P=40 NIN=224 NB=8 max|acc|=29679 → ../FPGA-Stratix-V/sim/mlp_tile/up
+tuile down : P=40 NIN=2304 NB=8 max|acc|=84512 → ../FPGA-Stratix-V/sim/mlp_tile/down
+../FPGA-Stratix-V/sim/mlp_tile/down:
+total 220K
+-rw-r--r--. 1 stephane stephane  360 19 déc 16:13 expect.hex
+-rw-r--r--. 1 stephane stephane  360 19 déc 16:13 expect_negatif.hex
+-rw-r--r--. 1 stephane stephane  934 19 déc 16:13 meta.json
+-rw-r--r--. 1 stephane stephane 198K 19 déc 16:13 weights.hex
+-rw-r--r--. 1 stephane stephane 6,8K 19 déc 16:13 x.hex
+
+../FPGA-Stratix-V/sim/mlp_tile/up:
+total 36K
+-rw-r--r--. 1 stephane stephane 360 19 déc 16:13 expect.hex
+-rw-r--r--. 1 stephane stephane 360 19 déc 16:13 expect_negatif.hex
+-rw-r--r--. 1 stephane stephane 931 19 déc 16:13 meta.json
+-rw-r--r--. 1 stephane stephane 20K 19 déc 16:13 weights.hex
+-rw-r--r--. 1 stephane stephane 672 19 déc 16:13 x.hex
+  ```
+
+### 🤖 Assistant
+
+⏵ Simulation bit-exacte avec iverilog (up 224 puis down 2304) et contrôle négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && export PATH=\"$HOME/iverilog/bin:$PATH\" && mkdir -p work/mlp_tile_sim && iverilog -g2012 -DTB_NIN=224 -DTB_P=40 -o work/mlp_tile_sim/sim_up rtl/mlp_tile.sv tb/tb_mlp_tile.sv && vvp work/mlp_tile_sim/sim_up +WEIGHTS=sim/mlp_ti … [193 caractères tronqués]`
+
+  ```
+rc=8
+[stderr]
+tb/tb_mlp_tile.sv:59: syntax error
+tb/tb_mlp_tile.sv:1: error: Syntax error in variable list.
+tb/tb_mlp_tile.sv:120: syntax error
+tb/tb_mlp_tile.sv:123: syntax error
+tb/tb_mlp_tile.sv:123: error: Malformed statement
+tb/tb_mlp_tile.sv:120: error: Malformed conditional expression.
+tb/tb_mlp_tile.sv:150: syntax error
+tb/tb_mlp_tile.sv:150: error: Malformed statement
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des lignes fautives du banc de test
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && nl -ba tb/tb_mlp_tile.sv | sed -n '50,70p;112,130p;144,156p'", "description": "Afficher les lignes en erreur du testbench"}`
+
+  ```
+50	        .clk(clk), .rst_n(rst_n),
+    51	        .start(start), .busy(busy), .done(done),
+    52	        .w_we(w_we), .w_bank(w_bank), .w_addr(w_addr), .w_data(w_data),
+    53	        .x_we(x_we), .x_addr(x_addr), .x_data(x_data),
+    54	        .out_addr(out_addr), .out_data(out_data)
+    55	    );
+    56	
+    57	    logic [39:0]        wflat [0:NB*NIN-1];
+    58	    logic [7:0]         xflat [0:NIN-1];
+    59	    logic [31:0]        expect [0:P-1];
+    60	
+    61	    string fweights, fx, fexpect;
+    62	    int errors = 0;
+    63	    int cycles_total = 0;
+    64	    int fd;
+    65	
+    66	    task automatic charger_et_lancer();
+    67	        int idx, b, a;
+    68	        logic [31:0] got;
+    69	        int cycles;
+    70	        int k;
+   112	        cycles_total = cycles_total + cycles;
+   113	
+   114	        // Lire les P accumulateurs
+   115	        for (k = 0; k < P; k++) begin
+   116	            @(negedge clk);
+   117	            out_addr = k[OAW-1:0];
+   118	            #1;
+   119	            got = out_data;
+   120	            if (got !== expect[k]) begin
+   121	                if (errors < 8)
+   122	                    $display("  DIVERGENT acc[%0d] = %0d (0x%08x), at
+… [794 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Renommage du tableau `expect` (mot-clé SystemVerilog) et relance de la simulation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -i 's/\\bexpect\\b/attendu/g; s/attendu \\[0:P-1\\]/attendu [0:P-1]/g' tb/tb_mlp_tile.sv && grep -n \"attendu\\|expect\" tb/tb_mlp_tile.sv | head -20 && export PATH=\"$HOME/iverilog/bin:$PATH\" && iverilog -g2012 -DTB_NIN= … [166 caractères tronqués]`
+
+  ```
+59:    logic [31:0]        attendu [0:P-1];
+61:    string fweights, fx, fexpect;
+120:            if (got !== attendu[k]) begin
+122:                    $display("  DIVERGENT acc[%0d] = %0d (0x%08x), attendu %0d (0x%08x)",
+123:                             k, $signed(out_data), got, $signed(attendu[k]), attendu[k]);
+134:        if (!$value$plusargs("EXPECT=%s", fexpect)) fexpect = "sim/mlp_tile/up/attendu.hex";
+136:        $display("fichiers : %s | %s | %s", fweights, fx, fexpect);
+144:        fd = $fopen(fexpect, "r");
+145:        if (fd == 0) begin $display("ECHEC : attendu introuvable %s", fexpect); $fatal(1); end
+150:        $readmemh(fexpect, attendu);
+compile ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la simulation couche up et du contrôle négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -i 's#sim/mlp_tile/up/attendu.hex#sim/mlp_tile/up/expect.hex#' tb/tb_mlp_tile.sv && export PATH=\"$HOME/iverilog/bin:$PATH\" && iverilog -g2012 -DTB_NIN=224 -DTB_P=40 -o work/mlp_tile_sim/sim_up rtl/mlp_tile.sv tb/tb_mlp_t … [531 caractères tronqués]`
+
+  ```
+valid rc=0
+tuile : P=40 NIN=224 NB=8 AW=8
+fichiers : sim/mlp_tile/up/weights.hex | sim/mlp_tile/up/x.hex | sim/mlp_tile/up/expect.hex
+cycles cumulés (2 passages) : 454
+RESULTAT : OK — P=40 NIN=224, 2 passages, 0 divergence
+tb/tb_mlp_tile.sv:168: $finish called at 45791000 (1ps)
+--- negatif ---
+neg rc=1
+tuile : P=40 NIN=224 NB=8 AW=8
+fichiers : sim/mlp_tile/up/weights.hex | sim/mlp_tile/up/x.hex | sim/mlp_tile/up/expect_negatif.hex
+  DIVERGENT acc[0] = 22024 (0x00005608), attendu 22025 (0x00005609)
+  DIVERGENT acc[0] = 22024 (0x00005608), attendu 22025 (0x00005609)
+cycles cumulés (2 passages) : 454
+RESULTAT : ECHEC — 2 divergence(s) sur 80 comparaisons
+FATAL: tb/tb_mlp_tile.sv:167: divergence
+       Time: 45791000  Scope: tb_mlp_tile.$unm_blk_19
+  ```
+
+### 🤖 Assistant
+
+⏵ Simulation bit-exacte de la couche down (2304 entrées) et contrôle négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && export PATH=\"$HOME/iverilog/bin:$PATH\" && iverilog -g2012 -DTB_NIN=2304 -DTB_P=40 -o work/mlp_tile_sim/sim_down rtl/mlp_tile.sv tb/tb_mlp_tile.sv && vvp work/mlp_tile_sim/sim_down +WEIGHTS=sim/mlp_tile/down/weights.hex +X=si … [470 caractères tronqués]`
+
+  ```
+valid rc=0
+tuile : P=40 NIN=2304 NB=8 AW=12
+fichiers : sim/mlp_tile/down/weights.hex | sim/mlp_tile/down/x.hex | sim/mlp_tile/down/expect.hex
+cycles cumulés (2 passages) : 4614
+RESULTAT : OK — P=40 NIN=2304, 2 passages, 0 divergence
+tb/tb_mlp_tile.sv:168: $finish called at 461791000 (1ps)
+--- negatif ---
+neg rc=1
+tuile : P=40 NIN=2304 NB=8 AW=12
+fichiers : sim/mlp_tile/down/weights.hex | sim/mlp_tile/down/x.hex | sim/mlp_tile/down/expect_negatif.hex
+  DIVERGENT acc[0] = 12245 (0x00002fd5), attendu 12246 (0x00002fd6)
+  DIVERGENT acc[0] = 12245 (0x00002fd5), attendu 12246 (0x00002fd6)
+cycles cumulés (2 passages) : 4614
+RESULTAT : ECHEC — 2 divergence(s) sur 80 comparaisons
+FATAL: tb/tb_mlp_tile.sv:167: divergence
+       Time: 461791000  Scope: tb_mlp_tile.$unm_blk_19
+  ```
+
+### 🤖 Assistant
+
+⏵ M2 validé : synthèse Quartus de la tuile (P=40, NIN=224) en cours
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; mkdir -p work && cd syn && quartus_sh --flow compile mlp_tile > ../work/mlp_tile_syn.log 2>&1; echo \"rc=$?\"; tail -30 ../work/mlp_tile_syn.log", "description": "Lancer la compilat … [56 caractères tronqués]`
+
+  ```
+started background job bash-67
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du script de rejeu M2 (génération + simulations valide/négative)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/run_mlp_tile.sh", "content": "#!/usr/bin/env bash\n# run_mlp_tile.sh — rejeu M2 : vecteurs réels + iverilog (up 224, down 2304).\n# Vérifie 0 divergence sur les deux couches et l'échec du contrôle négatif.\nset -euo pipefail … [1636 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/run_mlp_tile.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && chmod +x tools/run_mlp_tile.sh && jobs; ps aux | grep -E \"quartus|ison\" | grep -v grep | head -10; tail -5 work/mlp_tile_syn.log 2>/dev/null", "description": "Vérifier l'avancement de la synthèse Quartus"}`
+
+  ```
+stephane  231908  1.9  0.0   7836  4284 ?        Ss   16:14   0:00 bash -c cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; mkdir -p work && cd syn && quartus_sh --flow compile mlp_tile > ../work/mlp_tile_syn.log 2>&1; echo "rc=$?"; tail -30 ../work/mlp_tile_syn.log
+stephane  231936 11.8  0.1 512036 231680 ?       Sl   16:14   0:00 quartus_sh --flow compile mlp_tile
+stephane  231960 23.5  0.2 703324 354252 ?       Sl   16:14   0:01 quartus_map --ipc_flow=15 --ipc_mode --smart --read_settings_files=on --write_settings_files=off mlp_tile -c mlp_tile
+stephane  232014  0.0  0.0   9860  3612 ?        S    16:14   0:00 /home/stephane/intelFPGA/21.1/quartus//sopc_builder/bin/ip-catalog --xml --project-directory= --search-path=/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/,/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn
+stephane  232015  511  0.1 4432568 214376 ?      Sl   16:14   0:04 /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/linux64/jre64/bin/java -Xmx1500M -XX:+UseSerialGC -cp /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/sopc_builder/model/lib/Nlview.jar:/home/stephane/Data13TB/step
+… [15043 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de la synthèse Quartus
+
+- **job_output** `{"job_id": "bash-67", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'avancement de la compilation Quartus
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && tail -20 work/mlp_tile_syn.log && ps -o pid,etime,pcpu,cmd -C quartus_sh -C quartus_map -C quartus_fit -C quartus_sta 2>/dev/null | head", "description": "Afficher la fin du journal de synthèse"}`
+
+  ```
+Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK0
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M20K
+        Info (286033): Parameter READ_DURING_WRITE_MODE_MIXED_PORTS set to OLD_DATA
+        Info (286033): Parameter RDCONTROL_REG_B set to CLOCK0
+Info (12130): Elaborated megafunction instantiation "altsyncram:xmem_rtl_0"
+Info (12133): Instantiated megafunction "altsyncram:xmem_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "8"
+    Info (12134): Parameter "WIDTHAD_A" = "8"
+    Info (12134): Parameter "NUMWORDS_A" = "224"
+    Info (12134): Parameter "WIDTH_B" = "8"
+    Info (12134): Parameter "WIDTHAD_B" = "8"
+    Info (12134): Parameter "NUMWORDS_B" = "224"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter    PID     ELAPSED %CPU CMD
+ 231936       0
+… [188 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du fit et de l'analyse temporelle
+
+- **job_output** `{"job_id": "bash-67", "wait": true, "timeout_ms": 180000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'étape Quartus en cours
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && tail -25 work/mlp_tile_syn.log && ps -o pid,etime,pcpu,cmd -C quartus_fit -C quartus_sta -C quartus_sh 2>/dev/null | head", "description": "Afficher l'étape Quartus en cours"}`
+
+  ```
+Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off mlp_tile -c mlp_tile
+Info: qfit2_default_script.tcl version: #1
+Info: Project  = mlp_tile
+Info: Revision = mlp_tile
+Info (16303): High Performance Effort optimization mode selected -- timing performance will be prioritized at the potential cost of increased compilation time
+Info (20032): Parallel compilation is enabled and will use up to 16 processors
+Info (119006): Selected device 5SGSMD5K1F40C1 for design "mlp_tile"
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (171004): Fitter is performing a Standard Fit compilation using maximum Fitter effort to optimize design performance
+Info (169124): Fitter converted 1 user pins into dedicated programming pins
+    Info (169125): Pin ~ALTERA_DATA0~ is reserved at location AP33
+Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+Info (176045): Design uses memory blocks. Violating setup or hold times of memory block address registers f
+… [1339 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Détection d'une inférence RAM suspecte (fanout 73 943) : inspection du rapport de synthèse
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -n \"altsyncram\\|RAM_BLOCK_TYPE\\|M20K\\|registers\\|logic cells\\|Elaborated megafunction\" work/mlp_tile_syn.log | head -60 && echo \"--- fit report? ---\" && ls work/syn_mlp_tile 2>/dev/null | head", "description": "I … [59 caractères tronqués]`
+
+  ```
+34:    Info (276029): Inferred altsyncram megafunction from the following design logic: "xmem_rtl_0" 
+49:        Info (286033): Parameter RAM_BLOCK_TYPE set to M20K
+52:Info (12130): Elaborated megafunction instantiation "altsyncram:xmem_rtl_0"
+53:Info (12133): Instantiated megafunction "altsyncram:xmem_rtl_0" with the following parameter:
+68:    Info (12134): Parameter "RAM_BLOCK_TYPE" = "M20K"
+71:Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_ab02.tdf
+72:    Info (12023): Found entity 1: altsyncram_ab02 File: /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/db/altsyncram_ab02.tdf Line: 28
+79:    Info (21061): Implemented 99989 logic cells
+104:Info (176045): Design uses memory blocks. Violating setup or hold times of memory block address registers for either read or write operations could cause memory contents to be corrupted. Make sure that all memory block address registers meet the setup and hold time requirements.
+--- fit report? ---
+mlp_tile.flow.rpt
+mlp_tile.map.rpt
+mlp_tile.map.summary
+  ```
+
+### 🤖 Assistant
+
+⏵ Arrêt de la synthèse (bancs de poids inférés en registres) et lecture du journal de map
+
+- **job_kill** `{"job_id": "bash-67", "reason": "Bancs de poids inférés en registres au lieu de M20K ; correction RTL avant relance"}`
+
+  ```
+requested cancellation of job bash-67
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && pkill -f \"quartus_fit.*mlp_tile\" 2>/dev/null; pkill -f \"quartus_sh --flow compile mlp_tile\" 2>/dev/null; sed -n '1,100p' work/mlp_tile_syn.log && echo \"=== event_pe mem ===\" && sed -n '120,240p' rtl/event_pe.sv | tail -1 … [79 caractères tronqués]`
+
+  ```
+(no output)
+[killed by signal: SIGTERM]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des processus Quartus et lecture du journal de map
+
+- **bash** `{"command": "ps -eo pid,etime,cmd | grep -E \"quartus_(sh|map|fit|sta)\" | grep -v grep | head; echo \"---\"; cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -n '1,105p' work/mlp_tile_syn.log", "description": "Lire le début du journal de synthèse"}`
+
+  ```
+---
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition
+    Info: Copyright (C) 2022  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details, at
+    Info: https://fpgasoftware.intel.com/eula.
+    Info: Processing started: Sat Dec 19 16:14:17
+… [6249 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -n -A80 \"bram\" rtl/event_pe.sv | tail -140", "description": "Voir comment event_pe infère sa BRAM"}`
+
+  ```
+106-            D_EVENT: if (s_valid && (s_data[7:0] != 8'h00)) begin
+107-                ev_valid = 1'b1;
+108-                ev_addr  = addr_q[ACC_AW-1:0] + s_data[7:0];
+109-            end
+110-            D_ESC_HI: if (s_valid) begin
+111-                ev_valid = 1'b1;
+112-                // écart étendu sur 24 bits : 16 bits bas puis 8 bits hauts.
+113-                // La valeur vient du mot d'ÉCHAPPEMENT, pas de celui-ci.
+114-                ev_addr  = addr_q[ACC_AW-1:0] + {s_data[7:0], esc_lo_q};
+115-                ev_val   = esc_val_q;
+116-            end
+117-            default: ;
+118-        endcase
+119-    end
+120-
+121-    // --------------------------------------------------------------------- //
+122-    // Produit x * valeur — décalages et additions, ou DSP
+123-    // --------------------------------------------------------------------- //
+124-    generate
+125-        if (USE_DSP) begin : g_dsp
+126-            (* multstyle = "dsp" *)
+127-            wire signed [15:0] p = x_q * ev_val;
+128-            assign prod = {{8{p[15]}}, p};
+129-        end else begin : g_logic
+130-            // x * w = Σ_{b<7} (w[b] ? x<<b : 0) − (w[7] ? x<<7 : 0)
+131-            logic signe
+… [5130 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'inférence M20K : bancs de poids dans un sous-module dédié
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && python3 - <<'PY'\nfrom pathlib import Path\np = Path('rtl/mlp_tile.sv')\nt = p.read_text()\n# 1) insérer le module banc avant mlp_tile\nbanc = '''// ============================================================================= … [2307 caractères tronqués]`
+
+  ```
+cycles cumulés (2 passages) : 454
+RESULTAT : OK — P=40 NIN=224, 2 passages, 0 divergence
+tb/tb_mlp_tile.sv:168: $finish called at 45791000 (1ps)
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse seule (quartus_map) pour vérifier l'inférence des 8 bancs M20K
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && rm -rf ../work/syn_mlp_tile/db ../work/syn_mlp_tile/incremental_db 2>/dev/null; quartus_map --read_settings_files=on --write_settings_files=off mlp_tile -c mlp_tile > ../w … [383 caractères tronqués]`
+
+  ```
+rc=0
+Info (19000): Inferred 9 megafunctions from design logic
+    Info (21061): Implemented 2459 logic cells
+    Info (21064): Implemented 328 RAM segments
+    Info (21062): Implemented 40 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 0 warnings
+--- altsyncram ---
+9
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des ressources exactes (M20K, ALM, DSP) après map
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -n -iE \"M20K|block memory|memory bits|RAM segments|logic cells|DSP\" work/syn_mlp_tile/mlp_tile.map.rpt | head -40 && echo \"=== summary ===\" && cat work/syn_mlp_tile/mlp_tile.map.summary | head -80", "description": "Li … [44 caractères tronqués]`
+
+  ```
+18: 10. Analysis & Synthesis DSP Block Usage Summary
+88:; Total block memory bits         ; 73,472                                          ;
+89:; Total DSP Blocks                ; 40                                              ;
+134:; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+137:; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+153:; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+271:; Total MLAB memory bits                      ; 0         ;
+272:; Total block memory bits                     ; 73472     ;
+274:; Total DSP Blocks                            ; 40        ;
+286:; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                            ; Entity Name     ; Library Name ;
+324:; altsyncram:xmem_rtl_0|altsyncram_ab02:auto_generated|ALTSYNCRAM                                 
+… [4592 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de la compilation complète Quartus (fit, sta) après correction M20K
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && quartus_sh --flow compile mlp_tile > ../work/mlp_tile_syn.log 2>&1; echo \"rc=$?\"; tail -20 ../work/mlp_tile_syn.log", "description": "Compiler le flux complet Quartus po … [44 caractères tronqués]`
+
+  ```
+started background job bash-78
+  ```
+
+### 🤖 Assistant
+
+⏵ Test du script de rejeu M2 (génération + 4 simulations)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && bash tools/run_mlp_tile.sh 2>&1 | tail -15; echo \"rc=${PIPESTATUS[0]}\"", "description": "Exécuter le script de rejeu M2", "timeoutMs": 180000}`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/../Qtrinet/tools/gen_tuile_mlp_fpga.py", line 161, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/../Qtrinet/tools/gen_tuile_mlp_fpga.py", line 72, in main
+    mlp = M.charger_mlp(a.drvm)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_poids_fixe_fpga.py", line 104, in charger_mlp
+    with drvm.read_drvm(chemin) as d:
+         ~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm.py", line 466, in read_drvm
+    f = p.open("rb")
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/n2h/base-propre.drvm'
+rc=1
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du script M2 : chemins DRVM/corpus depuis le dépôt Qtrinet
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/run_mlp_tile.sh')\nt = p.read_text()\nt = t.replace('''python3 \"$QTRINET_DIR/tools/gen_tuile_mlp_fpga.py\" --couche up \\\\\n    --sortie-dir sim/mlp_tile/up\npython … [684 caractères tronqués]`
+
+  ```
+tuile up : P=40 NIN=224 NB=8 max|acc|=29679 → sim/mlp_tile/up
+tuile down : P=40 NIN=2304 NB=8 max|acc|=84512 → sim/mlp_tile/down
+RESULTAT : OK — P=40 NIN=224, 2 passages, 0 divergence
+tb/tb_mlp_tile.sv:168: $finish called at 45791000 (1ps)
+contrôle négatif up : échec attendu (OK)
+RESULTAT : OK — P=40 NIN=2304, 2 passages, 0 divergence
+tb/tb_mlp_tile.sv:168: $finish called at 461791000 (1ps)
+contrôle négatif down : échec attendu (OK)
+M2 : OK (up et down bit-exactes, contrôles négatifs en échec)
+rc=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'avancement de la compilation complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && tail -12 work/mlp_tile_syn.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E \"quartus_(fit|sta|sh)\" | grep -v grep | head -5", "description": "Voir l'état de la compilation Quartus"}`
+
+  ```
+Info (12023): Found entity 1: altsyncram_2e02 File: /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/db/altsyncram_2e02.tdf Line: 28
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 2939 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 78 input pins
+    Info (21059): Implemented 34 output pins
+    Info (21061): Implemented 2459 logic cells
+    Info (21064): Implemented 328 RAM segments
+    Info (21062): Implemented 40 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 0 warnings
+    Info: Peak vir 238640       00:37  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 238641       00:37  2.6 quartus_sh --flow compile ring_top
+ 239025       00:16  0.6 bash -c cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && quartus_sh --flow compile mlp_tile > ../work/mlp_tile_syn.log 2>&1; echo "rc=$?"; tail -20 ../work/mlp_tile_syn.log
+ 239068 
+… [195 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du fit et de l'analyse STA de mlp_tile
+
+- **job_output** `{"job_id": "bash-78", "wait": true, "timeout_ms": 180000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'étape Quartus et des ressources de la tuile
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && tail -20 work/mlp_tile_syn.log; ps -eo pid,etime,pcpu,cmd | grep -E \"quartus_(fit|sta|sh)\" | grep -v grep | head -8", "description": "Afficher l'état détaillé de la compilation"}`
+
+  ```
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332129): Detected timing requirements -- optimizing circuit to achieve only the specified requirements
+Info (332111): Found 1 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111): ======== ============
+    Info (332111):    5.000          clk
+Info (176235): Finished register packing
+    Extra Info (176218): Packed 640 registers into blocks of type DSP block
+    Extra Info (176218): Packed 2 registers into blocks of type I/O output buffer
+    Extra Info (176220): Created 2 register duplicates
+Info (128000): Starting physical synthesis optimizations for speed
+Info (128002): Starting physical synthesis algorithm register retiming
+Info (128003): Physical synthesis algorithm register retiming complete: estimated slack improvement of 0 ps
+Info (128002): Starting physical synthesis algorithm combinational resynthesis using boolean division
+Info (128003): Physical synthesis algorithm combinational resynthesis using boolean division complete: estimated slack improvement of 0 ps
+Info (128002): Starting physical synthesis algorithm register retiming
+Info 
+… [1135 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du fit (optimisation physique en cours)
+
+- **job_output** `{"job_id": "bash-78", "wait": true, "timeout_ms": 240000}`
+
+  ```
+rc=0
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.145               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 1.565
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.565               0.000 clk 
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 1341 megabytes
+    Info: Processing ended: Sat Dec 19 16:24:51 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:22
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 6 warnings
+Info (23030): Evaluation of Tcl script /home/stephane/intelFPGA/21.1/quartus/common/tcl/internal/qsh_flow.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 507 megabytes
+    Info: Processing ended: Sat Dec 19 16:24:52 2026
+    Info: Elapsed time: 00:04:19
+    Info: Total CPU time (on all pr
+… [53 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des résultats M3 (ALM, M20K, DSP, fréquence, slack)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && echo \"=== fit summary ===\" && grep -n -E \"Logic utilization|ALMs|Combinational ALUTs|Dedicated logic registers|Total registers|DSP block|M20K|Block memory bits|Total block memory|fmax|Worst-case setup slack|Worst-case hold  … [334 caractères tronqués]`
+
+  ```
+=== fit summary ===
+78:; Logic utilization (in ALMs)     ; 1,118 / 172,600 ( < 1 % )                       ;
+79:; Total registers                 ; 1379                                            ;
+82:; Total block memory bits         ; 73,472 / 41,246,720 ( < 1 % )                   ;
+975:; Logic utilization (ALMs needed / total ALMs on device)           ; 1,118 / 172,600       ; < 1 % ;
+976:; ALMs needed [=A-B+C]                                             ; 1,118                 ;       ;
+977:;     [A] ALMs used in final placement [=a+b+c+d]                  ; 1,133 / 172,600       ; < 1 % ;
+978:;         [a] ALMs used for LUT logic and registers                ; 557                   ;       ;
+979:;         [b] ALMs used for LUT logic                              ; 485                   ;       ;
+980:;         [c] ALMs used for registers                              ; 91                    ;       ;
+981:;         [d] ALMs used for memory (up to half of total ALMs)      ; 0                     ;       ;
+982:;     [B] Estimate of ALMs recoverable by dense packing            ; 31 / 172,600          ; < 1 % ;
+983:;     [C] Estimate of ALMs unavailable [=a+b+c+d]                  ; 
+… [11404 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -n -E \"slack|Period|Clock Name|clk\" work/syn_mlp_tile/mlp_tile.sta.rpt 2>/dev/null | head -80; echo \"--- fit resources block ---\"; grep -n -A40 \"Fitter Resource Usage Summary\" work/syn_mlp_tile/mlp_tile.fit.rpt | he … [187 caractères tronqués]`
+
+  ```
+137:; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
+139:; clk        ; Base ; 5.000  ; 200.0 MHz ; 0.000 ; 2.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
+146:; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
+148:; 102.13 MHz ; 102.13 MHz      ; clk        ;      ;
+150:This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+164:; clk   ; -4.791 ; -151.291          ;
+173:; clk   ; 0.178 ; 0.000             ;
+182:; clk   ; 3.452 ; 0.000                 ;
+19
+… [11697 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse du chemin critique expliquant fmax = 102 MHz
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -n -B3 -A45 \"Slow 900mV 85C Model Setup Summary\" work/syn_mlp_tile/mlp_tile.sta.rpt | head -120 && echo \"=== detailed paths ===\" && grep -n -E \"Path #|From Node|To Node|Slack|Data Arrival|Data Required|Logic Cell|DSP … [120 caractères tronqués]`
+
+  ```
+13-  5. Clocks
+14-  6. Slow 900mV 85C Model Fmax Summary
+15-  7. Timing Closure Recommendations
+16:  8. Slow 900mV 85C Model Setup Summary
+17-  9. Slow 900mV 85C Model Hold Summary
+18- 10. Slow 900mV 85C Model Recovery Summary
+19- 11. Slow 900mV 85C Model Removal Summary
+20- 12. Slow 900mV 85C Model Minimum Pulse Width Summary
+21- 13. Slow 900mV 85C Model Metastability Summary
+22- 14. Slow 900mV 0C Model Fmax Summary
+23- 15. Slow 900mV 0C Model Setup Summary
+24- 16. Slow 900mV 0C Model Hold Summary
+25- 17. Slow 900mV 0C Model Recovery Summary
+26- 18. Slow 900mV 0C Model Removal Summary
+27- 19. Slow 900mV 0C Model Minimum Pulse Width Summary
+28- 20. Slow 900mV 0C Model Metastability Summary
+29- 21. Fast 900mV 85C Model Setup Summary
+30- 22. Fast 900mV 85C Model Hold Summary
+31- 23. Fast 900mV 85C Model Recovery Summary
+32- 24. Fast 900mV 85C Model Removal Summary
+33- 25. Fast 900mV 85C Model Minimum Pulse Width Summary
+34- 26. Fast 900mV 85C Model Metastability Summary
+35- 27. Fast 900mV 0C Model Setup Summary
+36- 28. Fast 900mV 0C Model Hold Summary
+37- 29. Fast 900mV 0C Model Recovery Summary
+38- 30. Fast 900mV 0C Model Removal Summary
+39- 31. Fast 900mV 0C Model Minimum Pulse Wid
+… [7679 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des chemins critiques détaillés pour comprendre les 102 MHz
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && cat > /tmp/sta_detail.tcl <<'TCL'\nproject_open mlp_tile\ncreate_timing_netlist\nread_sdc mlp_tile.sdc\nupdate_timing_netlist\nreport_timing -npaths 5 -detail full_path -f … [393 caractères tronqués]`
+
+  ```
+rc=0
+    Info (332115): -setup
+    Info (332115): -npaths 5
+    Info (332115): -detail full_path
+    Info (332115): -file {../work/mlp_tile_timing.rpt}
+Info (23030): Evaluation of Tcl script /tmp/sta_detail.tcl was successful
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 996 megabytes
+    Info: Processing ended: Sat Dec 19 16:25:27 2026
+    Info: Elapsed time: 00:00:05
+    Info: Total CPU time (on all processors): 00:00:04
+-rw-r--r--. 1 stephane stephane 33297 19 déc 16:25 ../work/mlp_tile_timing.rpt
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 5 setup paths (5 violated).  Worst case slack is -4.791 
+
+Tcl Command:
+    report_timing -setup -file ../work/mlp_tile_timing.rpt -from_clock [get_clocks {clk}] -to_clock [get_clocks {clk}] -npaths 5 -detail full_path
+
+Options:
+    -from_clock [get_clocks {clk}] 
+    -to_clock [get_clocks {clk}] 
+    -setup 
+    -npaths 5 
+    -detail full_path 
+    -file {../work/mlp_tile_timing.rpt} 
+
+Delay Model:
+    Slow 900mV 85C Model
+
++-----------------------------------------------------------------------------------------------------------+
+; Summary of Paths       
+… [7748 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure des fmax internes (registre→registre) avant de corriger le chemin de sortie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && cat > /tmp/sta_detail2.tcl <<'TCL'\nproject_open mlp_tile\ncreate_timing_netlist\nread_sdc mlp_tile.sdc\nupdate_timing_netlist\nreport_timing -npaths 3 -detail summary -fr … [597 caractères tronqués]`
+
+  ```
+rc=0
+=== r2r ===
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Report Timing                                                                                                                                                                                ;
++-------+-------------------------------------------------------------------------------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                                                 ; To Node            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------------------------------------------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; 0.399 ; altsyncram:xmem_rtl_0|altsyncram_ab02:auto_generated|ram_block1a0~PORT_B_WRITE_ENABLE_REG ; g_lane[29].prod[0] ; clk          ; clk         ; 5.000        ; -0.831     ; 3.690      ;
+; 0.399 ; altsyncram:xmem
+… [1601 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Enregistrement de la sortie (supprime le chemin combinatoire out_addr→out_data) et relance
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && python3 - <<'PY'\nfrom pathlib import Path\np = Path('rtl/mlp_tile.sv')\nt = p.read_text()\nold = '''    // --------------------------------------------------------------------- //\n    // Lecture d'un accumulateur (mux P:1)\n … [1702 caractères tronqués]`
+
+  ```
+tuile up : P=40 NIN=224 NB=8 max|acc|=29679 → sim/mlp_tile/up
+tuile down : P=40 NIN=2304 NB=8 max|acc|=84512 → sim/mlp_tile/down
+RESULTAT : OK — P=40 NIN=224, 2 passages, 0 divergence
+tb/tb_mlp_tile.sv:169: $finish called at 45796000 (1ps)
+contrôle négatif up : échec attendu (OK)
+RESULTAT : OK — P=40 NIN=2304, 2 passages, 0 divergence
+tb/tb_mlp_tile.sv:169: $finish called at 461796000 (1ps)
+contrôle négatif down : échec attendu (OK)
+M2 : OK (up et down bit-exactes, contrôles négatifs en échec)
+M2 rc=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de la synthèse Quartus après enregistrement de la sortie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && quartus_sh --flow compile mlp_tile > ../work/mlp_tile_syn.log 2>&1; echo \"rc=$?\"; tail -8 ../work/mlp_tile_syn.log", "description": "Recompiler la tuile MLP avec sortie  … [40 caractères tronqués]`
+
+  ```
+started background job bash-89
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la synthèse complète avec sortie enregistrée
+
+- **job_output** `{"job_id": "bash-89", "wait": true, "timeout_ms": 240000}`
+
+  ```
+rc=0
+    Info: Total CPU time (on all processors): 00:00:16
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 6 warnings
+Info (23030): Evaluation of Tcl script /home/stephane/intelFPGA/21.1/quartus/common/tcl/internal/qsh_flow.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 514 megabytes
+    Info: Processing ended: Sat Dec 19 16:29:32 2026
+    Info: Elapsed time: 00:03:28
+    Info: Total CPU time (on all processors): 00:12:06
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des résultats finaux M3 (ressources, fmax, slack)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -n -E \"Logic utilization \\(in ALMs\\)|Total registers|Total block memory bits|Total DSP Blocks\" work/syn_mlp_tile/mlp_tile.fit.rpt | head -10 && echo \"---\" && grep -n -E \"M20K blocks|DSP block|Logic utilization \\(A … [379 caractères tronqués]`
+
+  ```
+78:; Logic utilization (in ALMs)     ; 1,115 / 172,600 ( < 1 % )                       ;
+79:; Total registers                 ; 1329                                            ;
+82:; Total block memory bits         ; 73,472 / 41,246,720 ( < 1 % )                   ;
+84:; Total DSP Blocks                ; 40 / 1,590 ( 3 % )                              ;
+969:; Total block memory bits                                          ; 73,472 / 41,246,720   ; < 1 % ;
+972:; Total DSP Blocks                                                 ; 40 / 1,590            ; 3 %   ;
+1063:; Total block memory bits                                     ; 73472                   ; 0                              ;
+---
+925:; Logic utilization (ALMs needed / total ALMs on device)           ; 1,115 / 172,600       ; < 1 % ;
+926:; ALMs needed [=A-B+C]                                             ; 1,115                 ;       ;
+967:; M20K blocks                                                      ; 9 / 2,014             ; < 1 % ;
+1020:; Logic utilization (ALMs needed / total ALMs on device)      ; 1115 / 172600 ( < 1 % ) ; 0 / 172600 ( 0 % )             ;
+1021:; ALMs needed [=A-B+C]                                
+… [5082 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification des chemins critiques restants après enregistrement de la sortie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && cat > /tmp/sta_detail3.tcl <<'TCL'\nproject_open mlp_tile\ncreate_timing_netlist\nread_sdc mlp_tile.sdc\nupdate_timing_netlist\nreport_timing -npaths 6 -detail summary -fr … [804 caractères tronqués]`
+
+  ```
+rc=0
+=== all ===
++-----------------------------------------------------------------------------------------------------------------+
+; Report Timing                                                                                                   ;
++--------+-------------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node         ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------+--------------+--------------+-------------+--------------+------------+------------+
+; -2.235 ; out_data[27]~reg0 ; out_data[27] ; clk          ; clk         ; 5.000        ; -3.320     ; 2.835      ;
+; -2.227 ; out_data[24]~reg0 ; out_data[24] ; clk          ; clk         ; 5.000        ; -3.320     ; 2.827      ;
+; -2.212 ; out_data[15]~reg0 ; out_data[15] ; clk          ; clk         ; 5.000        ; -3.320     ; 2.812      ;
+; -2.205 ; out_data[29]~reg0 ; out_data[29] ; clk          ; clk         ; 5.000        ; -3.320     ; 2.805      ;
+; -2.196 ; out_data[23]~reg0 ; out_data[23] ; clk          ; clk         ; 5.000        ; -3.320     ; 2.796      ;
+; -2.192 ; out_data[20]
+… [3887 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du chemin de sortie à skew −3,32 ns (contrainte à corriger)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && cat > /tmp/sta_path.tcl <<'TCL'\nproject_open mlp_tile\ncreate_timing_netlist\nread_sdc mlp_tile.sdc\nupdate_timing_netlist\nreport_timing -npaths 1 -detail full_path -fro … [257 caractères tronqués]`
+
+  ```
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 1 setup paths (1 violated).  Worst case slack is -2.235 
+
+Tcl Command:
+    report_timing -setup -file ../work/mlp_tile_path_out.rpt -from_clock [get_clocks {clk}] -to_clock [get_clocks {clk}] -npaths 1 -detail full_path
+
+Options:
+    -from_clock [get_clocks {clk}] 
+    -to_clock [get_clocks {clk}] 
+    -setup 
+    -npaths 1 
+    -detail full_path 
+    -file {../work/mlp_tile_path_out.rpt} 
+
+Delay Model:
+    Slow 900mV 85C Model
+
++-----------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                ;
++--------+-------------------+--------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node         ; To Node      ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------+--------------+--------------+-------------+--------------+------------+------------+
+; -2.235 ; out_data[27]~reg0 ; out_data[27] ; clk          ; clk         ; 5.000        ; -3.320     ; 2.835      ;
+… [6190 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse complémentaire de la tuile down (NIN=2304) pour mesurer le coût mémoire
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && ps -eo pid,etime,cmd | grep -E \"quartus_(fit|sh)\" | grep -v grep | head -5; cat > syn/mlp_tile_down.qpf <<'EOF'\nQUARTUS_VERSION = \"21.1\"\nPROJECT_REVISION = \"mlp_tile_down\"\nEOF\ncat > syn/mlp_tile_down.qsf <<'EOF'\n# S … [1055 caractères tronqués]`
+
+  ```
+started background job bash-93
+  ```
+
+### 🤖 Assistant
+
+⏵ Avancement de la synthèse down et calculs d'extrapolation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && tail -5 work/mlp_tile_down_syn.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E \"quartus_(fit|map|sta|sh)\" | grep -v grep | head -8; echo \"--- up fmax detail ---\"; grep -n \"Worst-case setup slack\" work/syn_mlp_tile/m … [87 caractères tronqués]`
+
+  ```
+Info (21059): Implemented 34 output pins
+    Info (21061): Implemented 2397 logic cells
+    Info (21064): Implemented 328 RAM segments
+    Info (21062): Implemented 40 DSP elements
+Info: Quartus Prime An 256098       00:29  2.7 quartus_sh --flow compile mlp_tile_down
+ 256364       00:15  100 quartus_fit --ipc_flow=15 --ipc_mode --smart --read_settings_files=off --write_settings_files=off mlp_tile_down -c mlp_tile_down
+--- up fmax detail ---
+776:Info (332146): Worst-case setup slack is -2.235
+802:Info (332146): Worst-case setup slack is -2.074
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de la synthèse down (NIN=2304)
+
+- **job_output** `{"job_id": "bash-93", "wait": true, "timeout_ms": 240000}`
+
+  ```
+rc=0
+Info: Quartus Prime Shell was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 500 megabytes
+    Info: Processing ended: Sat Dec 19 16:33:50 2026
+    Info: Elapsed time: 00:03:41
+    Info: Total CPU time (on all processors): 00:12:59
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des résultats de la tuile down et confrontation avec up
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && for p in up down; do if [ $p = up ]; then dir=work/syn_mlp_tile; nom=mlp_tile; else dir=work/syn_mlp_tile_down; nom=mlp_tile_down; fi; echo \"=== $p ($nom) ===\"; grep -E \"Logic utilization \\(in ALMs\\)|Total registers|Total … [359 caractères tronqués]`
+
+  ```
+=== up (mlp_tile) ===
+; Logic utilization (in ALMs)     ; 1,115 / 172,600 ( < 1 % )                       ;
+; Total registers                 ; 1329                                            ;
+; Total block memory bits         ; 73,472 / 41,246,720 ( < 1 % )                   ;
+; Total DSP Blocks                ; 40 / 1,590 ( 3 % )                              ;
+; Total block memory bits                                          ; 73,472 / 41,246,720   ; < 1 % ;
+; M20K blocks                                                      ; 9 / 2,014             ; < 1 % ;
+; Name                                                                                            ; Type       ; Mode             ; Clock Mode   ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Port A Input Registers ; Port A Output Registers ; Port B Input Registers ; Port B Output Registers ; Size ; Implementation Port A Depth ; Implementation Port A Width ; Implementation Port B Depth ; Implementation Port B Width ; Implementation Bits ; M20K blocks ; MLABs ; MIF  ; Location         ; Mixed Width RDW Mode ; Port A RDW Mode ; Port B RDW Mode ; ECC Mode ; ECC Pipeline Registers ; Fits in MLABs                  
+… [2541 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; for proj in mlp_tile mlp_tile_down; do cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn; cat > /tmp/sta_${proj}.tcl <<TCL\nproject_open $proj\ncreate_timing_netlist\nre … [599 caractères tronqués]`
+
+  ```
+=== mlp_tile r2r ===
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Report Timing                                                                                                                                                                                ;
++-------+-------------------------------------------------------------------------------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                                                 ; To Node            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------------------------------------------------------+--------------------+--------------+-------------+--------------+------------+------------+
+; 0.546 ; altsyncram:xmem_rtl_0|altsyncram_ab02:auto_generated|ram_block1a0~PORT_B_WRITE_ENABLE_REG ; g_lane[28].prod[0] ; clk          ; clk         ; 5.000        ; -0.799     ; 3.575      ;
+; 0.546 ; altsyncram:
+… [6194 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Détail du fit mémoire de la tuile down (66 M20K inattendu)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -n \"altsyncram:mem_rtl_0\" work/syn_mlp_tile_down/mlp_tile_down.fit.rpt | head -12 | cut -c1-400 && echo \"--- xmem ---\" && grep -n \"xmem_rtl_0\" work/syn_mlp_tile_down/mlp_tile_down.fit.rpt | head -3 | cut -c1-400 &&  … [204 caractères tronqués]`
+
+  ```
+3057:;       |altsyncram:mem_rtl_0|              ; 0.0 (0.0)            ; 0.0 (0.0)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 0 (0)               ; 0 (0)                     ; 0 (0)         ; 92160             ; 8     ; 0          ; 0    ; 0            ; |mlp_tile|mlp_weight_bank:g_bank[0].u_bank|altsyncra
+3058:;          |altsyncram_qj02:auto_generated| ; 0.0 (0.0)            ; 0.0 (0.0)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 0 (0)               ; 0 (0)                     ; 0 (0)         ; 92160             ; 8     ; 0          ; 0    ; 0            ; |mlp_tile|mlp_weight_bank:g_bank[0].u_bank|altsyncra
+3060:;       |altsyncram:mem_rtl_0|              ; 0.0 (0.0)            ; 0.0 (0.0)                        ; 0.0 (0.0)                                         ; 0.0 (0.0)                        ; 0.0 (0.0)            ; 0 (0)               ; 0 (0)                     ; 0 (0)         ; 92160             ; 8     ; 0          ; 0    ; 0            ; |mlp_tile|mlp_weight_bank:g_bank[1].u_bank|altsync
+… [8329 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extrait des fmax et slacks exacts des deux configurations
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && for f in work/syn_mlp_tile/mlp_tile.sta.rpt work/syn_mlp_tile_down/mlp_tile_down.sta.rpt; do echo \"=== $f ===\"; grep -A4 \"; Fmax       ; Restricted Fmax\" $f | head -6; grep -n \"Worst-case setup slack\\|Worst-case hold sla … [293 caractères tronqués]`
+
+  ```
+=== work/syn_mlp_tile/mlp_tile.sta.rpt ===
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 138.22 MHz ; 138.22 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+--
+776:Info (332146): Worst-case setup slack is -2.235
+780:Info (332146): Worst-case hold slack is 0.187
+802:Info (332146): Worst-case setup slack is -2.074
+=== work/syn_mlp_tile_down/mlp_tile_down.sta.rpt ===
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 124.53 MHz ; 124.53 MHz      ; clk        ; 
+… [2634 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Calcul des extrapolations et écriture du JSON de résultats M2/M3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport hashlib, json, math\nfrom pathlib import Path\nFP = Path('../FPGA-Stratix-V')\ndef sha(p):\n    h=hashlib.sha256(); h.update(Path(p).read_bytes()); return h.hexdigest()\n\nup = {'alm':1115,'regs':1329,'dsp':4 … [5674 caractères tronqués]`
+
+  ```
+{
+ "up": {
+  "alm": 1115,
+  "regs": 1329,
+  "dsp": 40,
+  "m20k": 9,
+  "mem_bits": 73472,
+  "fmax_io_mhz": 138.22,
+  "slack_r2r_ns": 0.546,
+  "slack_in2r_ns": 0.478,
+  "hold_slack_ns": 0.187,
+  "cycles_pass": 227,
+  "fmax_core_approx_mhz": 224.52
+ },
+ "down": {
+  "alm": 1119,
+  "regs": 1336,
+  "dsp": 40,
+  "m20k": 66,
+  "mem_bits": 755712,
+  "fmax_io_mhz": 124.53,
+  "slack_r2r_ns": 0.471,
+  "slack_in2r_ns": 0.504,
+  "hold_slack_ns": 0.178,
+  "cycles_pass": 2307,
+  "fmax_core_approx_mhz": 220.8
+ },
+ "extrapolation": {
+  "statut": "calculé, non synthétisé",
+  "tuiles": {
+   "couche1": 58,
+   "couche2": 6,
+   "total": 64
+  },
+  "m20k_poids_layout_mesure": 848,
+  "m20k_activations_partagees": 3,
+  "m20k_total_layout_mesure": 851,
+  "pct_m20k_layout_mesure": 42.3,
+  "m20k_poids_layout_compacte_down": 704,
+  "m20k_total_layout_compacte_down": 707,
+  "pct_m20k_layout_compacte_down": 35.1,
+  "m20k_minimum_brut": 404,
+  "pct_m20k_minimum_brut": 20.1,
+  "dsp_si_39_tuiles": 1560,
+  "alm_si_39_tuiles": 43641,
+  "pct_alm_si_39_tuiles": 25.3,
+  "pct_dsp_si_39_tuiles": 98.1,
+  "cycles_inference_simple": 2752,
+  "latence_us_200mhz": 13.76,
+  "latence_us_core_224mhz": 12.26,
+  "note": "39 tuiles = 1
+… [336 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche M2/M3 (tuile MLP FPGA bit-exacte et synthèse)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md", "content": "# Tuile MLP dense int8 sur Stratix V — M2 bit-exact, M3 synthèse (ALM, DSP, M20K, fmax)\n\n> **Verdict.** ✅ **M2 et M3 passent** : la tuile `mlp_tile` (P=40 voies, 8 bancs\n> M20K de 40 bit … [10146 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche matérielle dans le dépôt FPGA voisin et mise à jour de l'état
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md", "content": "# Tuile MLP dense int8 sur Stratix V — M2 bit-exact, M3 synthèse\n\n> **Verdict.** `mlp_tile` (P=40 voies, 8 bancs M20K de 40 bits, 40 DSP 18×18,\n> accumulateur int32) calcule les deux … [3263 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\nprint('fiches', len(list(pathlib.Path('reports').glob('*.md'))))\nprint('json', len(list(pathlib.Path('reports').glob('*.json'))))\nPY\ncd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && gi … [140 caractères tronqués]`
+
+  ```
+fiches 1212
+json 1689
+?? docs/rapport-tuile-mlp-fpga.md
+?? rtl/mlp_tile.sv
+?? sim/mlp_tile/
+?? syn/mlp_tile.qpf
+?? syn/mlp_tile.qsf
+?? syn/mlp_tile.sdc
+?? syn/mlp_tile_down.qpf
+?? syn/mlp_tile_down.qsf
+?? tb/tb_mlp_tile.sv
+?? tb/tb_ring_5.sv
+?? tb/tb_ring_5b.sv
+?? tools/run_mlp_tile.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des sources, vecteurs et fiche dans le dépôt FPGA
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/mlp_tile.sv tb/tb_mlp_tile.sv tools/run_mlp_tile.sh syn/mlp_tile.qpf syn/mlp_tile.qsf syn/mlp_tile.sdc syn/mlp_tile_down.qpf syn/mlp_tile_down.qsf sim/mlp_tile docs/rapport-tuile-mlp-fpga.md && git status --short | … [789 caractères tronqués]`
+
+  ```
+A  docs/rapport-tuile-mlp-fpga.md
+A  rtl/mlp_tile.sv
+A  sim/mlp_tile/down/expect.hex
+A  sim/mlp_tile/down/expect_negatif.hex
+A  sim/mlp_tile/down/meta.json
+A  sim/mlp_tile/down/weights.hex
+A  sim/mlp_tile/down/x.hex
+A  sim/mlp_tile/up/expect.hex
+A  sim/mlp_tile/up/expect_negatif.hex
+A  sim/mlp_tile/up/meta.json
+A  sim/mlp_tile/up/weights.hex
+A  sim/mlp_tile/up/x.hex
+A  syn/mlp_tile.qpf
+A  syn/mlp_tile.qsf
+A  syn/mlp_tile.sdc
+A  syn/mlp_tile_down.qpf
+A  syn/mlp_tile_down.qsf
+A  tb/tb_mlp_tile.sv
+A  tools/run_mlp_tile.sh
+[main 0b84cb5] MLP tuile dense int8 — M2 bit-exact (up 224, down 2304), M3 Quartus : 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+ 19 files changed, 23531 insertions(+)
+ create mode 100644 docs/rapport-tuile-mlp-fpga.md
+ create mode 100644 rtl/mlp_tile.sv
+ create mode 100644 sim/mlp_tile/down/expect.hex
+ create mode 100644 sim/mlp_tile/down/expect_negatif.hex
+ create mode 100644 sim/mlp_tile/down/meta.json
+ create mode 100644 sim/mlp_tile/down/weights.hex
+ create mode 100644 sim/mlp_tile/down/x.hex
+ create mode 100644 sim/mlp_tile/up/expect.hex
+ create mode 100644 sim/mlp_tile/up/expect_negatif.hex
+ create mode 100644 sim/mlp_tile/up/meta.json
+ create mode 10
+… [480 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-poids-fixe-fpga.md", "old_string": "Les chiffres matériels de référence\nsont dans [stratégies FPGA](../docs/implantation/strategies-fpga.md),\n[bilan multi-matériel](bilan-multi-materiel.md),\n[rapport-bloc-foncti … [693 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-poids-fixe-fpga.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état courant et des compteurs pour les résultats M2/M3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,80p' docs/pilotage/en-cours.md", "description": "Lire l'état courant avant édition"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-19, 15 h 20 HNE (A5.4 : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2)**
+
+> **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+
+## Sessions en cours
+
+### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(active)*
+
+- **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+- **Rôle** : FPGA (A5.4), 40G/ring.
+- **Plan** : retest 4 JTAG, VJTAG/I2C, lien 40G.
+- **Ambition** : lien 40G.
+- **Stratégie** : mesurer, consigner, isoler.
+- **Objectif final** : lien NIC mesuré.
+- **Ce qu'elle fait** : **horloge MAC/PCS 312,5 MHz** corrigée, **4/4 loopback** `0xA5A503E3`, **3 liens DAC** carte↔carte, **NIC 0/2** (`Disabled`) ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md)).
+- **Ce que font les autres** : pilotage docs/blocs fonctionnels/plan FPGA (session 40e0).
+- 
+… [5700 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Poids fixe FPGA (candidat P2-lite / P0)** : fiche [`rapport-modele-poids-fixe-fpga.md`](../../reports/rapport-modele-poids-fixe-fpga.md) — MLP réel 224→2304→224 : int8 = 413 M20K (21,0 %), 3 … [1206 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1211** / **1688** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1212** / **1689** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification documentaire puis commit Qtrinet des outils, fiche, JSON et état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py; echo \"revue=$?\"; python3 tools/verifie_en_cours.py; echo \"en_cours=$?\"; bash tools/porte-tableaux.sh | tail -4; echo \"tableaux=${PIPESTATUS[0]}\"; python3 tools/verifie_etat_a_jour.py --inde … [117 caractères tronqués]`
+
+  ```
+revue de documentation · 1212 fiche(s) · 1689 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+  en-cours · 939 mots · 7 sections · 2 session(s) · 5 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **Tuile MLP FPGA M2/M3** : fiche [`rapport-tuile-mlp-fpga.md
+en_cours=1
+  ✅ 2521 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6977 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-19)
+tableaux=0
+  ✅ index : aucun fait stagé sans état
+index=0
+ M docs/implantation/plan-blocs-fpga.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-r-lecteur.md
+ M docs/theorie/blocs-fonctionnels.md
+ M drave-core/src/drvm.rs
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/74cd6664-694b-4447-a079-0a29
+… [783 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Raccourcissement de la puce d'état puis commit Qtrinet
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md')\nt = p.read_text()\nold = \"- **Tuile MLP FPGA M2/M3** : fiche [`rapport-tuile-mlp-fpga.md`](../../reports/rapport-tuile-mlp-fpga.md) — `mlp_tile` (P=4 … [2142 caractères tronqués]`

@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**17 commits** · **27 session(s)** · **5 thème(s)**
+**18 commits** · **27 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,6 +15,7 @@
 | docs | 3 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 6 | [mesures.md](mesures.md) |
+| modele | 1 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
@@ -25,15 +26,15 @@
 | `0bc13247-f398-4cf4-be8d-c661ce4a2480` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:32 | 0.1 h | [rapport](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/rapport.md) · [digest](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/digest.md) |
 | `2bd92eed-4661-42be-bb08-323586deef1c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 11:50 | 0.3 h | [rapport](../sessions/2bd92eed-4661-42be-bb08-323586deef1c/rapport.md) · [digest](../sessions/2bd92eed-4661-42be-bb08-323586deef1c/digest.md) |
 | `346583c5-dae2-454e-89a1-4a8382710b86` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 15:25 | 0.4 h | [rapport](../sessions/346583c5-dae2-454e-89a1-4a8382710b86/rapport.md) · [digest](../sessions/346583c5-dae2-454e-89a1-4a8382710b86/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 30.7 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 31.2 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `49e6f4de-1550-499a-80b3-87b764f4979c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 09:09 | 0.1 h | [rapport](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/rapport.md) · [digest](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/digest.md) |
 | `5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 04:17 | 0.1 h | [rapport](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/rapport.md) · [digest](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/digest.md) |
 | `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 00:48 | 0.1 h | [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md) |
-| `74cd6664-694b-4447-a079-0a2995824089` | Modèle neuronal multicouche sur FPGA | 2026-12-19 15:52 | 0.2 h | [rapport](../sessions/74cd6664-694b-4447-a079-0a2995824089/rapport.md) · [digest](../sessions/74cd6664-694b-4447-a079-0a2995824089/digest.md) |
+| `74cd6664-694b-4447-a079-0a2995824089` | Modèle neuronal multicouche sur FPGA | 2026-12-19 15:52 | 0.7 h | [rapport](../sessions/74cd6664-694b-4447-a079-0a2995824089/rapport.md) · [digest](../sessions/74cd6664-694b-4447-a079-0a2995824089/digest.md) |
 | `74d2f4c9-098e-4f99-876c-250380a7557e` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:15 | 0.2 h | [rapport](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/rapport.md) · [digest](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/digest.md) |
 | `970d00a0-eeb5-47e7-b147-8a89ff8f0e44` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:45 | 0.4 h | [rapport](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/rapport.md) · [digest](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/digest.md) |
 | `9dabfeb5-a2dc-435c-b9b5-bd987d8b1139` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:51 | 0.2 h | [rapport](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/rapport.md) · [digest](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/digest.md) |
-| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 3.8 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
+| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 4.4 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 | `a775a276-1288-4e57-9256-393065942bf8` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:36 | 0.4 h | [rapport](../sessions/a775a276-1288-4e57-9256-393065942bf8/rapport.md) · [digest](../sessions/a775a276-1288-4e57-9256-393065942bf8/digest.md) |
 | `ad4243ca-52a5-41fc-824b-a55e519353e0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:43 | 0.4 h | [rapport](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/rapport.md) · [digest](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/digest.md) |
 | `be4f5049-d0cc-4381-8b27-4a7bbca84179` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:36 | 0.1 h | [rapport](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/rapport.md) · [digest](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/digest.md) |
@@ -70,6 +71,7 @@
 | 13:53 | `57aebd895` | REFONTE DOCS — en-cours/manques/roadmap courts et référencés, archive détaillée du 19/12, capacités réelles, blocs fonctionnels surface/matriciel (POC + plan FPGA) |
 | 13:57 | `0c9458432` | REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE) |
 | 15:10 | `2e8f720af` | A5.4 — horloge MAC/PCS 312,5 MHz : loopback 4/4 (0xA5A503E3), 3 liens DAC, NIC 0/2 |
+| 16:01 | `b4a6387af` | POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 % |
 
 ## Le récit de la journée (écrit à la main)
 
