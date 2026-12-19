@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1177 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1178 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1006,6 +1006,7 @@
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
 | [rapport-r31-jeux-bornes.md](rapport-r31-jeux-bornes.md) | R31 — Jeux de restitution SFT bornés (étape 1b) |
+| [rapport-r31-jeux-courts.md](rapport-r31-jeux-courts.md) | Rapport — variante R31 courte (gist seul, prompt ≤ 1 024 octets) |
 | [rapport-r31-jeux-difficiles.md](rapport-r31-jeux-difficiles.md) | Rapport — variante difficile des jeux R31 bornés (reprise bornée) |
 | [rapport-r31-jeux.md](rapport-r31-jeux.md) | R31 — Jeux de restitution SFT (étape 1) |
 | [rapport-r31-sft.md](rapport-r31-sft.md) | Rapport — SFT natif R31 (étape 1/1b/difficile) : résultat du run GPU |

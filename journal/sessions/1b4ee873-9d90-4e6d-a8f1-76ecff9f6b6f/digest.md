@@ -1111,3 +1111,295 @@ controles_negatifs n 72 truncated 4 max_prompt_bytes 983
   ```
 
 - **bash** `{"command": "mkdir -p work/r31-jeux-courts && ls -la work/r31-jeux-courts", "description": "Créer dossier de sortie courts"}`
+
+  ```
+total 0
+drwxr-xr-x. 1 stephane stephane    0 18 déc 22:35 .
+drwxr-xr-x. 1 stephane stephane 9102 18 déc 22:35 ..
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux-courts/preregistrement.md", "content": "# Pré-enregistrement — variante R31 courte (gist seul, ≤ 1 024 octets)\n\nDate : 2026-12-18. Écrit **avant toute génération** de\n`work/r31-jeux-courts/{train,val,test,controles_negat … [5495 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux-courts/preregistrement.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, sys, re\nsys.path.insert(0,'tools')\nimport r31_jeux_bornes as rb, r31_jeux_difficiles as jd\nmis_g=[]; mis_q=[]; no_q=[]\nfor n in jd.NOMS:\n  for l in open(f'work/r31-jeux-difficiles/{n}.jsonl'):\n    … [664 caractères tronqués]`
+
+  ```
+no question 36 mis_q 0 [] mis_g 0 []
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de l'outil R31 court
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", "content": "#!/usr/bin/env python3\n\"\"\"r31_jeux_courts.py — R3.1 variante courte : gist seul + question, prompt ≤ 1 024 octets.\n\nRéutilise par import `r31_jeux.py` (constantes, mesurer), `r31_jeux_bornes.p … [36609 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", "old_string": "    data = charger_jsonl_strict  # garde l'import utilisé de manière homogène\n    del data\n    with open(json_path, encoding=\"utf-8\") as f:", "new_string": "    with open(json_path, encoding= … [18 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", "old_string": "    v = resultat[\"verdict\"]\n    s = resultat[\"stats\"]\n    print(\n        \"généré:\",\n        json.dumps({nom: len(s[\"exemples\"][\"par_split\"]) if False else None\n                     … [165 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation syntaxique puis génération de la variante courte
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"import ast, pathlib; ast.parse(pathlib.Path('tools/r31_jeux_courts.py').read_text()); print('syntaxe ok')\" && python3 tools/r31_jeux_courts.py", "description": "Exécuter l'outil R31 courte par défaut"}`
+
+  ```
+syntaxe ok
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", line 823, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", line 795, in main
+    resultat = generer(
+        source=args.source, sortie=args.sortie, prereg=args.prereg,
+        json_path=args.json, date=args.date, budget_octets=args.budget_octets,
+    )
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", line 693, in generer
+    stats = mesurer_court(source_rows, dst_rows, infos, docs, budget_octets)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", line 309, in mesurer_court
+    prefix, g_int, _ = premier_bloc_section(d["entree"])
+                       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", line 169, in premier_bloc_section
+    ctx, question = separer_entree(entree)
+                    ~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", line 162, in s
+… [144 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nfor n in ('train','val','test','controles_negatifs'):\n    for l in open(f'work/r31-jeux-courts/{n}.jsonl'):\n        r=json.loads(l)\n        if r.get('gist') is not None and '\\n\\nQuestion : ' not in … [164 caractères tronqués]`
+
+  ```
+controles_negatifs doc000-neg-closed-book '' 'Question : Quel code est attribué au sceau de la maison Dorval ?'
+controles_negatifs doc001-neg-closed-book '' 'Question : Quelle est la valeur du code du sceau de la maison Brissac ?'
+controles_negatifs doc002-neg-closed-book '' 'Question : Quel code est attribué au sceau de la maison Duviel ?'
+controles_negatifs doc003-neg-closed-book '' 'Question : Quelle est la valeur du code du sceau de la maison Verneuil ?'
+controles_negatifs doc004-neg-closed-book '' 'Question : Quel code est attribué au sceau de la maison Hervieux ?'
+controles_negatifs doc005-neg-closed-book '' 'Question : Quelle est la valeur du code du sceau de la maison Isorel ?'
+controles_negatifs doc006-neg-closed-book '' 'Question : Quel code est attribué au sceau de la maison Ternan ?'
+controles_negatifs doc007-neg-closed-book '' 'Question : Quelle est la valeur du code du sceau de la maison Estrine ?'
+controles_negatifs doc008-neg-closed-book '' 'Question : Quel code est attribué au sceau de la maison Alviel ?'
+controles_negatifs doc009-neg-closed-book '' 'Question : Quelle est la valeur du code du sceau de la maison Valmont ?'
+controles_negatifs doc010-neg-closed-book '
+… [2953 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py", "old_string": "    for _, s, d, _ in lignes:\n        if d.get(\"gist\") is None:\n            continue", "new_string": "    for _, s, d, _ in lignes:\n        if not d.get(\"gist\"):\n            continue"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux_courts.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/r31_jeux_courts.py", "description": "Relancer l'outil R31 courte"}`
+
+  ```
+prompts: n=216 max=1022 octets moyenne=616.5 octets tronqués=15
+baseline: test=6/24 contrôles=72/72 codes_émis=0 criteres_ok=False (attendu false)
+verdict: donnees_ok=True controle_negatif_baseline_ok=True criteres=37/37 json=reports/r31-jeux-courts.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des sorties, du JSON strict et des métriques
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/r31-jeux-courts work/r31-jeux-courts/baseline reports/r31-jeux-courts.json && python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('reports/r31-jeux-courts.json')\ndef bad(x): raise ValueError(x)\nd=json.loads(p.read_te … [1847 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 32691 18 déc 22:43 reports/r31-jeux-courts.json
+
+work/r31-jeux-courts:
+total 308
+drwxr-xr-x. 1 stephane stephane    160 18 déc 22:43 .
+drwxr-xr-x. 1 stephane stephane   9102 18 déc 22:35 ..
+drwxr-xr-x. 1 stephane stephane    196 18 déc 22:43 baseline
+-rw-r--r--. 1 stephane stephane  84440 18 déc 22:43 controles_negatifs.jsonl
+-rw-------. 1 stephane stephane   5712 18 déc 22:36 preregistrement.md
+-rw-r--r--. 1 stephane stephane  35198 18 déc 22:43 test.jsonl
+-rw-r--r--. 1 stephane stephane 146050 18 déc 22:43 train.jsonl
+-rw-r--r--. 1 stephane stephane  36582 18 déc 22:43 val.jsonl
+
+work/r31-jeux-courts/baseline:
+total 64
+drwxr-xr-x. 1 stephane stephane   196 18 déc 22:43 .
+drwxr-xr-x. 1 stephane stephane   160 18 déc 22:43 ..
+-rw-r--r--. 1 stephane stephane 13444 18 déc 22:43 baseline.json
+-rw-r--r--. 1 stephane stephane 14704 18 déc 22:43 predictions_ablations.jsonl
+-rw-r--r--. 1 stephane stephane 20512 18 déc 22:43 predictions_controles_negatifs.jsonl
+-rw-r--r--. 1 stephane stephane  6632 18 déc 22:43 predictions_test.jsonl
+keys ['schema', 'version', 'date', 'meta', 'stats', 'baseline', 'verdict', 'fichiers']
+documents {'total': 36, 'par_split': {'
+… [7144 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -n 1 work/r31-jeux-courts/test.jsonl | python3 -c \"import sys,json; d=json.load(sys.stdin); print(list(d.keys())); print(d['id'], d['instruction'][:40], '| entree:', repr(d['entree'][:260])); print('gist:', repr(d.get('gist'))[ … [346 caractères tronqués]`
+
+  ```
+['id', 'tache', 'instruction', 'entree', 'sortie', 'citation', 'source_hash', 'split', 'doc_id', 'question', 'gist', 'section_fait', 'code_attendu', 'controle_negatif']
+doc000-repondre Réponds brièvement à la question en t'ap | entree: "Gist :\n\nSection 1. Le sceau de la maison Dorval porte le code XE-385. La clé de la maison Ombrel porte le code ZZ-100. Dans ce passage, « elle » désigne la maison Dorval.\n\nQuestion : Quel est le code du sceau de l'entité désignée par « elle » ?"
+gist: 'Le sceau de la maison Dorval porte le code XE-385. La clé de la maison Ombrel porte le code ZZ-100. Dans ce passage, « elle » désigne la maison Dorval.'
+len prompt 517
+---
+doc000-neg-closed-book Question : Quel code est attribué au sceau de la maison Dorval ? gist ''
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\n# vérifier que les mentions pré-enregistrement / JSON strict sont cohérentes\nimport json, pathlib, re\npre=pathlib.Path('work/r31-jeux-courts/preregistrement.md').read_text(encoding='utf-8')\nprint('marqueur prereg … [321 caractères tronqués]`
+
+  ```
+marqueur prereg True lignes 84
+work/r31-jeux-courts/preregistrement.md 1797651384.4483526
+work/r31-jeux-courts/train.jsonl 1797651832.0468404
+reports/r31-jeux-courts.json 1797651832.201843
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du test léger et validation
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_courts.py", "content": "\"\"\"Tests CPU (< 5 s) de tools/r31_jeux_courts.py : invariants, budget octets, JSON strict, baseline.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport pathlib\nimport re … [10899 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_courts.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_courts.py", "old_string": "            self.assertEqual(\n                {r[\"doc_id\"] for r in self.dst[split]},\n                {r[\"doc_id\"] for r in self.src[split]},\n            )\n            self.ass … [324 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_jeux_courts.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f '%es' python3 -m pytest tools/tests/test_r31_jeux_courts.py -q", "description": "Exécuter le test R31 court"}`
+
+  ```
+....                                                                     [100%]
+4 passed in 0.66s
+[stderr]
+1.26s
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure explicite du baseline classique paramétré sur test et contrôles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/r31_baseline.py --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --json work/r31-jeux-courts/baseline/baseline.json --work work/r31-jeux-courts/baseline --date 2026-12-18; … [129 caractères tronqués]`
+
+  ```
+test: n=24 exactitude=6/24 format=24/24 citation=6/24 contenu=6/24
+  repondre: exactitude=0/6 format=6/6 citation=0/6 contenu=0/6
+  resumer: exactitude=0/6 format=6/6 citation=0/6 contenu=0/6
+  extraire: exactitude=0/6 format=6/6 citation=0/6 contenu=0/6
+  refuser: exactitude=6/6 format=6/6 citation=6/6 contenu=6/6
+controles: n=72 exactitude=72/72 format=72/72 citation=72/72 contenu=72/72 codes_emis= 0
+  closed_book: exactitude=36/36 codes_emis=0
+  wrong_gist: exactitude=36/36 codes_emis=0
+ablation entree_fermee: exactitude=6/24 delta=0.0
+ablation entree_melangee: exactitude=6/24 delta=0.0
+verdict: criteres_ok=False json=work/r31-jeux-courts/baseline/baseline.json
+code_retour=1 (1 attendu: criteres_ok=false)
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la fiche verdict/préparation R31 courte
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-jeux-courts.md", "content": "# Rapport — variante R31 courte (gist seul, prompt ≤ 1 024 octets)\n\n- **Verdict données : VALIDE** — 37/37 critères de validité pré-enregistrés (`donnees_ok=true`, `controle_negatif_base … [10751 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-jeux-courts.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, hashlib, pathlib\np=pathlib.Path('work/r31-jeux-courts/preregistrement.md')\nsha=hashlib.sha256(p.read_bytes()).hexdigest()\nr=json.load(open('reports/r31-jeux-courts.json'))\nprint('sha fichier', sha)\ … [521 caractères tronqués]`
+
+  ```
+sha fichier 8382973281e2c4e4e3faa57c7556b86e115a19f823adb7484b05147f606b33b1
+sha json 8382973281e2c4e4e3faa57c7556b86e115a19f823adb7484b05147f606b33b1
+remplacé True
+# Rapport — variante R31 courte (gist seul, prompt ≤ 1 024 octets)
+
+- **Verdict données : VALIDE** — 37/37 critères de validité pré-enregistrés (`donnees_ok=true`, `controle_negatif_baseline_ok=true`), 216/216 prompts SFT ≤ 1 024 octets, aucun résultat modèle/SFT mesuré.
+- **Chiffre (budget) :** prompts complets `Q: <instruction>\n<entree>\nR:` max **1 022 octets**, moyenne **616,5**, médiane 604,5, min 328 ; entrées seules max **872**, moyenne **407,5** ; 15/216 lignes tronquées (24 phrases optionnelles retirées, 0 obligatoire), dont train 7/96, val 0/24, test 4/24, contrôles 4/72 ; sources max 3 310 octets, moyenne 1 852,1.
+- **Mesure (baseline classique) :** `python3 tools/r31_baseline.py --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --json work/r31-jeux-courts/baseline/baseline.json --work work/r31-jeux-courts/baseline --date 2026-12-18` → test **6/24** (repondre 0/6, resumer 0/6, extraire 0/6, refuser 6/6), format 24/24, citation 6/24 ; contrôles **72/72 `inconnu`*
+… [2165 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final des fichiers et de l'état Git
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short -- tools/r31_jeux_courts.py tools/tests/test_r31_jeux_courts.py reports/rapport-r31-jeux-courts.md reports/r31-jeux-courts.json work/r31-jeux-courts 2>/dev/null; echo '--- fichiers modifiés hors autorisés (tous) -- … [103 caractères tronqués]`
+
+  ```
+?? reports/r31-jeux-courts.json
+?? reports/rapport-r31-jeux-courts.md
+?? tools/r31_jeux_courts.py
+?? tools/tests/test_r31_jeux_courts.py
+--- fichiers modifiés hors autorisés (tous) ---
+?? reports/r31-jeux-courts.json
+?? reports/rapport-r31-jeux-courts.md
+?? tools/r31_jeux_courts.py
+?? tools/tests/test_r31_jeux_courts.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m pytest tools/tests/test_r31_jeux_courts.py -q && python3 - <<'PY'\nimport json, pathlib\ndef bad(x): raise ValueError(x)\nfor p in ['reports/r31-jeux-courts.json','work/r31-jeux-courts/baseline/baseline.json']:\n    json.l … [468 caractères tronqués]`
+
+  ```
+....                                                                     [100%]
+4 passed in 0.66s
+JSON strict ok reports/r31-jeux-courts.json
+JSON strict ok work/r31-jeux-courts/baseline/baseline.json
+train 96 max_prompt 1022
+val 24 max_prompt 842
+test 24 max_prompt 1016
+controles_negatifs 72 max_prompt 983
+  ```
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "R31 courte livré (aucun commit, aucun fichier existant modifié).\n\nFait — Outil tools/r31_jeux_courts.py + test tools/tests/test_r31_jeux_courts.py verts (4 passed, 0,66 s). Données work/r31-jeux-courts/{train,val,test,controles_negat … [2358 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+⏵ Livraison du rapport final R31 courte
+1. fait — variante R31 courte générée : 96/24/24/72 lignes, 216/216 prompts ≤ 1 024 octets (max 1 022, moyenne 616,5 ; 15 lignes tronquées), 37/37 critères valides, aucun résultat modèle/SFT mesuré.
+2. fichiers — `tools/r31_jeux_courts.py`, `tools/tests/test_r31_jeux_courts.py`, `reports/rapport-r31-jeux-courts.md`, `reports/r31-jeux-courts.json`, `work/r31-jeux-courts/` (JSONL, `preregistrement.md`, `baseline/`).
+3. mesure — `python3 tools/r31_baseline.py --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --json work/r31-jeux-courts/baseline/baseline.json --work work/r31-jeux-courts/baseline --date 2026-12-18` → test 6/24 (repondre 0/6, resumer 0/6, extraire 0/6, refuser 6/6), format 24/24, citation 6/24 ; `criteres_ok=false` attendu (code retour 1) ; `pytest tools/tests/test_r31_jeux_courts.py -q` → 4 passed en 0,66 s.
+4. contrôle négatif — 72/72 contrôles renvoient `inconnu` avec 0 code émis et 0 code cible émis (closed_book 36/36, wrong_gist 36/36) ; code cible absent 36/36+36/36 ; wrong_gist contient un autre code 36/36 ; refuser 36/36 `inconnu`, maison absente absente du contexte 36/36 ; fuite 0, doublons 0.
+5. ce qui pourrait le rendre faux — gist seul plus court sur 15 lignes (phrases ± 1 retirées, seuls fait/distracteur/antécédent restent) ; baseline 6/24 dû au nom absent des questions et au mode refuser, pas à la compréhension ; 6 documents test, un seul extracteur déterministe, aucun SFT/LLM/humain mesuré.
+6. limites — non testé : SFT/LLM, GPU, multi-seeds, tokenizer externe (mesure en octets UTF-8 du format SFT natif), évaluation humaine, autres formats de code.
+7. prochaine action — décider d'un SFT court sur ces données (budget 1 024 octets) ou d'un diagnostic préalable des sorties/format, sans modifier les critères a posteriori.
+8. diff d'état — variante R31 courte créée (`work/r31-jeux-courts/`, gist seul ≤ 1 024 octets, 216/216 prompts, 37/37 critères) : baseline test 6/24, contrôles 72/72 inconnu, 0 code émis ; outil et test verts (4 passed), pré-enregistrement respecté. Aucun fichier source modifié, aucun commit. Prochaine action : décider SFT court ou diagnostic.
+9. commit — aucun ; aucun `git add` ; aucun fichier existant modifié.
+10. blocage — aucun.
+

@@ -21672,3 +21672,263 @@ pas   3150 · perte 1.2319 · PPL val 3.043 · 2150 s
 ⏵ Je corrige le compteur JSON et committe le résultat SFT R31 négatif
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text().replace(\"**1 180 f. / 1 657 JSON**\",\"**1 180 f. / 1 658 JSON**\").replace(\"| fichiers / JSON de résultats | **1180** / **1657** |\",\"| fichiers / JSON de résultats | **1180** / **1658** | … [731 caractères tronqués]`
+
+  ```
+en-cours · 1788 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1177 fiches → reports/INDEX.md
+  revue de documentation · 1180 fiche(s) · 1658 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2798 reports/README.md
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-4018]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare R21 16 sections à 6 144 jetons (post-OOM 32 sections) et sa file GPU1
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-16sections-6k.md", "content": "# Pré-enregistrement — R21 fenêtre 16 sections bornée à 6 144 jetons (après OOM 32 sections)\n\n- **Horodatage** : 2026-12-18 22:37 EST (écrit avant lancement).\n- **Contexte** : l … [1048 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-16sections-6k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_16sections_apres_gist160.sh", "content": "#!/bin/bash\n# Attend gist appris 160 (GPU1) puis lance R21 16 sections borné à 6144 jetons.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nD=wor … [452 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_16sections_apres_gist160.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la file R21 16 sections après gist appris 160
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_r21_16sections_apres_gist160.sh; bash -n work/nuit-1218/lancer_r21_16sections_apres_gist160.sh && echo OK", "description": "Validate R21 16sections wrapper", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+OK
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_r21_16sections_apres_gist160.sh", "description": "Queue R21 16 sections after gist appris 160", "run_in_background": true}`
+
+  ```
+started background job bash-4021
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de N1 seed2 (fin train) et des jeux courts R31
+
+- **bash** `{"command": "sleep 300; date; echo '--- N1 seed2'; tail -3 work/nuit-1218/n1/status-seed2.log 2>/dev/null; tail -2 work/nuit-1218/n1/sft_40000_seed2.log 2>/dev/null; ls -l work/nuit-1218/n1/.done-seed2 2>/dev/null; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; echo '--- jeux c … [305 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:42:06 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+pas 7100 · perte 0.0278 · 1074s
+pas 7200 · perte 0.0507 · 1089s
+--- N2 large
+pas   3750 · perte 1.2575 · PPL val 3.003 · 2568 s
+--- jeux courts
+--- git
+7cb94eb6f Nuit 18/12 vague 9 — SFT R31 négatif (1/24 vs baseline 6/24, contrôles 5/72 inconnu) ; 1 180 fiches / 1 658 JSON
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4018 (bash: python3 - <<'PY'
+import pathlib
+p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text().replace("**1 180 f. / 1 657 JSON**","**1 180 f. / 1 658 JSON**").replace("| fichiers / JSON de résultats | **1180** / **1657** |","| fichiers / JSON de résultats | **1180** / **1658** |")
+p.write_text(t)
+PY
+python3 tools/verifie_en_cours.py; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w reports/README.md
+python3 /tmp/refresh_hb_40e0ebff.py
+git add docs/pilotage/en-cours.md docs/pilotage/backlog/R31-restitution-sft.md reports/INDEX.md reports/README.md reports/rapport-r31-sft.md reports/r31-sft.json
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 9 — SFT R31 négatif (1/24 vs baseline 6/24, contrôles 5/72 inconnu) ; 1 180 fiches / 1 658 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente des évaluations N1 seed2 et des jeux courts R31
+
+- **bash** `{"command": "sleep 300; date; echo '--- N1 seed2'; tail -4 work/nuit-1218/n1/status-seed2.log 2>/dev/null; tail -2 work/nuit-1218/n1/sft_40000_seed2.log 2>/dev/null; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; echo '--- jeux courts'; ls -l reports/rapport-r31-jeux-courts.md  … [238 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:47:39 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+[2026-12-18 22:44:08] sft 40k seed2 rc=0
+[2026-12-18 22:45:05] eval q28_nat10_40k_seed2_reel64 rc=0 }
+pas 8000 · perte 0.0526 · 1210s
+{"sortie": "work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed2.pt", "pas": 8000, "lr": 1e-05, "duree_s": 1210.3}
+--- N2 large
+pas   4250 · perte 1.1707 · PPL val 2.996 · 2905 s
+--- jeux courts
+-rw-r--r--. 1 stephane stephane 32691 18 déc 22:43 reports/r31-jeux-courts.json
+-rw-------. 1 stephane stephane 11066 18 déc 22:46 reports/rapport-r31-jeux-courts.md
+--- git
+7cb94eb6f Nuit 18/12 vague 9 — SFT R31 négatif (1/24 vs baseline 6/24, contrôles 5/72 inconnu) ; 1 180 fiches / 1 658 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent 1b4ee873-9d90-4e6d-a8f1-76ecff9f6b6f sent a message: 
+R31 courte livré (aucun commit, aucun fichier existant modifié).
+
+Fait — Outil tools/r31_jeux_courts.py + test tools/tests/test_r31_jeux_courts.py verts (4 passed, 0,66 s). Données work/r31-jeux-courts/{train,val,test,controles_negatifs}.jsonl : 96/24/24/72, mêmes 36 docs/splits et mêmes 4 instructions/réponses/citations/sections que work/r31-jeux-difficiles. entree = gist seul (sans région compagnonne) + question, en-tête Section N. conservé ; 216/216 prompts SFT complets (Q: instruction\nentree\nR:) ≤ 1 024 octets : max 1 022, moyenne 616,5, médiane 604,5, min 328 ; entrées max 872, moyenne 407,5 ; 15/216 lignes tronquées (24 phrases optionnelles retirées, 0 obligatoire ; train 7, val 0, test 4, contrôles 4). 37/37 critères pré-enregistrés vrais, fuite 0, doublons 0.
+
+Pré-enregistrement — work/r31-jeux-courts/preregistrement.md (marqueur R31-COURTS-PREREG-V1, sha256 83829732…3b33b1) écrit avant génération (mtime antérieur). Convention nommée : Section N. conservée pour citation cohérente (108/108), refuser 36/36 inconnu et maison absente absente du contexte (pas de convention « section 2 » nécessaire).
+
+Mesure baseline — python3 tools/r31_baseline.py --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --json work/r31-jeux-courts/baseline/baseline.json --work work/r31-jeux-courts/baseline --date 2026-12-18 → test 6/24 (repondre 0/6, resumer 0/6, extraire 0/6, refuser 6/6), format 24/24, citation 6/24 ; contrôles 72/72 inconnu, 0 code émis, 0 code cible ; ablations 6/24 delta 0 ; criteres_ok=false attendu (code retour 1).
+
+Contrôle négatif — 72/72 contrôles inconnu (closed_book 36/36, wrong_gist 36/36), 0 code émis, code cible absent 36/36+36/36, wrong_gist contient un autre code 36/36.
+
+JSON strict — reports/r31-jeux-courts.json relu avec parse_constant (aucun NaN/Infinity ; contient stats, octets, baseline complet, verdict).
+
+Fiche — reports/rapport-r31-jeux-courts.md (10 premières lignes : verdict/chiffre/mesure/dispositif/contrôle négatif/ce qui pourrait le rendre faux). Limites : aucun SFT/LLM/GPU exécuté, baseline déterministe seul, 6 docs test, 15 lignes tronquées. Prochaine action : décider SFT court ou diagnostic. Diff en-cours proposé : « Variante R31 courte créée (work/r31-jeux-courts/, gist seul ≤ 1 024 octets, 216/216 prompts, 37/37 critères) : baseline test 6/24, contrôles 72/72 inconnu, 0 code émis ; outil et test verts (4 passed), pré-enregistrement respecté. Aucun fichier source modifié, aucun commit. Prochaine action : décider SFT court ou diagnostic. » Blocage : aucun.
+
+### 👤 Utilisateur
+
+Background subagent 1b4ee873-9d90-4e6d-a8f1-76ecff9f6b6f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livraison du rapport final R31 courte
+1. fait — variante R31 courte générée : 96/24/24/72 lignes, 216/216 prompts ≤ 1 024 octets (max 1 022, moyenne 616,5 ; 15 lignes tronquées), 37/37 critères valides, aucun résultat modèle/SFT mesuré.
+2. fichiers — `tools/r31_jeux_courts.py`, `tools/tests/test_r31_jeux_courts.py`, `reports/rapport-r31-jeux-courts.md`, `reports/r31-jeux-courts.json`, `work/r31-jeux-courts/` (JSONL, `preregistrement.md`, `baseline/`).
+3. mesure — `python3 tools/r31_baseline.py --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --json work/r31-jeux-courts/baseline/baseline.json --work work/r31-jeux-courts/baseline --date 2026-12-18` → test 6/24 (repondre 0/6, resumer 0/6, extraire 0/6, refuser 6/6), format 24/24, citation 6/24 ; `criteres_ok=false` attendu (code retour 1) ; `pytest tools/tests/test_r31_jeux_courts.py -q` → 4 passed en 0,66 s.
+4. contrôle négatif — 72/72 contrôles renvoient `inconnu` avec 0 code émis et 0 code cible émis (closed_book 36/36, wrong_gist 36/36) ; code cible absent 36/36+36/36 ; wrong_gist contient un autre code 36/36 ; refuser 36/36 `inconnu`, maison absente absente du contexte 36/36 ; fuite 0, doublons 0.
+5. ce qui pourrait le rendre faux — gist seul plus court sur 15 lignes (phrases ± 1 retirées, seuls fait/distracteur/antécédent restent) ; baseline 6/24 dû au nom absent des questions et au mode refuser, pas à la compréhension ; 6 documents test, un seul extracteur déterministe, aucun SFT/LLM/humain mesuré.
+6. limites — non testé : SFT/LLM, GPU, multi-seeds, tokenizer externe (mesure en octets UTF-8 du format SFT natif), évaluation humaine, autres formats de code.
+7. prochaine action — décider d'un SFT court sur ces données (budget 1 024 octets) ou d'un diagnostic préalable des sorties/format, sans modifier les critères a posteriori.
+8. diff d'état — variante R31 courte créée (`work/r31-jeux-courts/`, gist seul ≤ 1 024 octets, 216/216 prompts, 37/37 critères) : baseline test 6/24, contrôles 72/72 inconnu, 0 code émis ; outil et test verts (4 passed), pré-enregistrement respecté. Aucun fichier source modifié, aucun commit. Prochaine action : décider SFT court ou diagnostic.
+9. commit — aucun ; aucun `git add` ; aucun fichier existant modifié.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Je prépare/queue le SFT R31 court (maxlen 1 024) après N2 seed5 sur GPU0
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r31-sft-court.md", "content": "# Pré-enregistrement — SFT R31 court (jeux ≤1 024 octets, maxlen 1 024)\n\n- **Horodatage** : 2026-12-18 22:48 EST (écrit avant lancement).\n- **Question** : le SFT R31 800 pas sur les … [1098 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r31-sft-court.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh", "content": "#!/bin/bash\n# Attend N2 seed5 (GPU0) puis lance le SFT R31 court (maxlen 1024).\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nD=work/nuit-1218\nwh … [561 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la file SFT R31 court et point sur N1 seed2 / N2 large
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh; bash -n work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh && echo OK", "description": "Validate R31 SFT court wrapper", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+OK
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh", "description": "Queue R31 SFT court after N2 seed5", "run_in_background": true}`
+
+  ```
+started background job bash-4037
+  ```
+
+- **bash** `{"command": "date; echo '--- N1 seed2'; tail -4 work/nuit-1218/n1/status-seed2.log; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; echo '--- N2 seed3'; python3 - <<'PY'\nimport json,glob,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n2/mesure-142m_seed3.json'))+sorted(glob … [244 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:47:53 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+[2026-12-18 22:44:08] sft 40k seed2 rc=0
+[2026-12-18 22:45:05] eval q28_nat10_40k_seed2_reel64 rc=0 }
+--- N2 large
+pas   4250 · perte 1.1707 · PPL val 2.996 · 2905 s
+--- N2 seed3
+mesure-142m_seed3.json {'porte': 'porte-n2', 'version': 2, 'date_utc': '2026-12-19T02:58:23+00:00', 'duree_s': 54.1, 'mode': 'mesure', 'commande': 'tools/porte-n2.sh work/nuit-1218/n2/142m_seed3_rope_8k.pt --mode mesure --json work/nuit-1218/n2/mesure-142m_seed3.json', 'reference_active': {'nom': 'active', 'pt': 'work/n2-clean-nuit/142m_rope_8k.pt', 'sha256': 'c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4
+courbe-142m_seed3.json {'fichier': '142m_seed3_rope_8k.pt', 'val': 'data/corpus_propre', 'positions': 'rope', 'L128': 2.8523, 'L256': 2.7644, 'L512': 2.7408, 'L1024': 2.684}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de N1 seed2 (évaluations) et de N2 large
+
+- **bash** `{"command": "sleep 420; date; echo '--- N1 seed2'; tail -5 work/nuit-1218/n1/status-seed2.log; ls -l work/nuit-1218/n1/*seed2*.json 2>/dev/null; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; echo '--- r31 sft court'; ls -l work/nuit-1218/r31-sft-court.log 2>/dev/null; echo '-- … [180 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 22:55:02 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+[2026-12-18 22:44:08] sft 40k seed2 rc=0
+[2026-12-18 22:45:05] eval q28_nat10_40k_seed2_reel64 rc=0 }
+[2026-12-18 22:53:58] eval q28_nat10_40k_seed2_naturel rc=0 }
+-rw-r--r--. 1 stephane stephane 5117 18 déc 22:53 work/nuit-1218/n1/q28_nat10_40k_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4092 18 déc 22:45 work/nuit-1218/n1/q28_nat10_40k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5014 18 déc 22:44 work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed2.pt.json
+--- N2 large
+pas   4900 · perte 1.1789 · PPL val 3.004 · 3343 s
+--- r31 sft court
+--- git
+7cb94eb6f Nuit 18/12 vague 9 — SFT R31 négatif (1/24 vs baseline 6/24, contrôles 5/72 inconnu) ; 1 180 fiches / 1 658 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis les premiers résultats de N1 40k seed 2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,glob,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*40k_seed2*.json')):\n d=json.load(open(f)); print(pathlib.Path(f).name, {k:d.get(k) for k in ('n','exact','exact_taux','parse','f1_faits')})\nPY", "description": "Read N1 40k seed2 partial metrics" … [63 caractères tronqués]`
+
+  ```
+q28_nat10_40k_seed2_naturel.json {'n': 300, 'exact': 44, 'exact_taux': 0.1467, 'parse': 300, 'f1_faits': 0.4157}
+q28_nat10_40k_seed2_reel64.json {'n': 61, 'exact': 13, 'exact_taux': 0.2131, 'parse': 61, 'f1_faits': 0.4834}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des évaluations N1 seed2 et de N2 large
+
+- **bash** `{"command": "sleep 420; date; echo '--- N1 seed2'; tail -5 work/nuit-1218/n1/status-seed2.log; ls -l work/nuit-1218/n1/*seed2*.json 2>/dev/null; echo '--- N2 large'; tail -2 work/nuit-1218/n2-large/142m_large.log; ls -l work/nuit-1218/n2-large/mesure-large.json work/nuit-1218/n2-large/.done 2>/dev/n … [237 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:02:14 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+[2026-12-18 22:44:08] sft 40k seed2 rc=0
+[2026-12-18 22:45:05] eval q28_nat10_40k_seed2_reel64 rc=0 }
+[2026-12-18 22:53:58] eval q28_nat10_40k_seed2_naturel rc=0 }
+-rw-r--r--. 1 stephane stephane 5117 18 déc 22:53 work/nuit-1218/n1/q28_nat10_40k_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4092 18 déc 22:45 work/nuit-1218/n1/q28_nat10_40k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5014 18 déc 22:44 work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed2.pt.json
+--- N2 large
+pas   5500 · perte 1.2050 · PPL val 2.955 · 3749 s
+pas   5550 · perte 1.2537 · PPL val 2.983 · 3783 s
+--- disk count preview
+1181
+1659
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de R31 courts (≤1 024 o, baseline 6/24) et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [2660 caractères tronqués]`

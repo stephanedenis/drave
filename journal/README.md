@@ -143,7 +143,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `18df3d65` | — | 2026-11-25 15:57 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) |
 | `1966e052` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.0 h | 1 | 33 | 0 | 0 | [rapport](sessions/1966e052-ebc6-4f4b-b7f9-6d1c6cb4b445/rapport.md) |
 | `1b0cf09a` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.0 h | 1 | 100 | 4 | 0 | [rapport](sessions/1b0cf09a-a77a-443d-82e2-68a5d6cacdf0/rapport.md) |
-| `1b4ee873` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 22:26 | 0.2 h | 1 | 42 | 1 | 0 | [rapport](sessions/1b4ee873-9d90-4e6d-a8f1-76ecff9f6b6f/rapport.md) |
+| `1b4ee873` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 22:26 | 0.3 h | 1 | 62 | 4 | 0 | [rapport](sessions/1b4ee873-9d90-4e6d-a8f1-76ecff9f6b6f/rapport.md) |
 | `1b725c95` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 21:04 | 0.4 h | 1 | 42 | 3 | 0 | [rapport](sessions/1b725c95-ec02-49cd-8d5a-30c52302ebe8/rapport.md) |
 | `1e7ef596` | Session status update | 2026-11-04 07:25 | 29.8 h | 276 | 1512 | 15 | 296 | [rapport](sessions/1e7ef596-93e6-45f1-b7f2-2940044b6e3a/rapport.md) |
 | `1ee3e863` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:07 | 0.0 h | 1 | 18 | 1 | 0 | [rapport](sessions/1ee3e863-1d0f-42c7-b46e-a3af52a9863c/rapport.md) |
@@ -218,7 +218,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
-| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 13.2 h | 3 | 957 | 38 | 22 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
+| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 13.7 h | 3 | 968 | 40 | 23 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
 | `412fbc00` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | 1 | 11 | 0 | 0 | [rapport](sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
 | `4236535e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | 1 | 25 | 0 | 0 | [rapport](sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) |

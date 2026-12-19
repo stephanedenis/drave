@@ -1,0 +1,1148 @@
+{
+  "schema": "drave.r31-jeux-courts",
+  "version": 1,
+  "date": "2026-12-18",
+  "meta": {
+    "outil": "tools/r31_jeux_courts.py",
+    "source": "work/r31-jeux-difficiles",
+    "source_sha256": {
+      "train": "af22193ed6e8a3f329368f8795e2adb3b9b40641c5ae0104964c02f25ab8c0ee",
+      "val": "9065642babed25274e26809a37cee4d56dc601487fa364f17f116418bf978daf",
+      "test": "f28ada236b94a1824a8acc7368cde52872c29e44e6a5adcd4a26b0544d1d11ea",
+      "controles_negatifs": "6ced0ab55069fe87eb63df258b35a35bd8f7f2e3ecae6bc12505d9dc61ac5fd7"
+    },
+    "source_lignes": {
+      "train": 96,
+      "val": 24,
+      "test": 24,
+      "controles_negatifs": 72
+    },
+    "preregistrement": "work/r31-jeux-courts/preregistrement.md",
+    "preregistrement_sha256": "8382973281e2c4e4e3faa57c7556b86e115a19f823adb7484b05147f606b33b1",
+    "preregistrement_marqueur": "R31-COURTS-PREREG-V1",
+    "budget_octets_max": 1024,
+    "definition_prompt_octets": "len(('Q: '+instruction+'\\n'+entree+'\\nR:').encode('utf-8'))",
+    "outils_reutilises_par_import": [
+      "tools/r31_jeux.py",
+      "tools/r31_jeux_bornes.py",
+      "tools/r31_jeux_difficiles.py"
+    ],
+    "adaptations_nommees": [
+      "en-tête 'Section N.' conservé dans le gist seul pour garder la citation (section N) cohérente",
+      "refuser : maison absente uniquement dans la question, absente du gist, sortie 'inconnu' et citation 'aucune' inchangées",
+      "troncature à frontière de phrase des phrases optionnelles par éloignement croissant de la phrase du fait ; fait, distracteur et antécédent conservés",
+      "aucun résultat modèle/SFT mesuré ; baseline classique déterministe seul"
+    ]
+  },
+  "stats": {
+    "documents": {
+      "total": 36,
+      "par_split": {
+        "train": 24,
+        "val": 6,
+        "test": 6
+      },
+      "doc_ids_par_split": {
+        "train": [
+          "doc003",
+          "doc005",
+          "doc006",
+          "doc010",
+          "doc011",
+          "doc012",
+          "doc013",
+          "doc014",
+          "doc015",
+          "doc016",
+          "doc017",
+          "doc019",
+          "doc020",
+          "doc021",
+          "doc022",
+          "doc023",
+          "doc024",
+          "doc026",
+          "doc027",
+          "doc028",
+          "doc029",
+          "doc031",
+          "doc032",
+          "doc033"
+        ],
+        "val": [
+          "doc004",
+          "doc007",
+          "doc008",
+          "doc018",
+          "doc025",
+          "doc030"
+        ],
+        "test": [
+          "doc000",
+          "doc001",
+          "doc002",
+          "doc009",
+          "doc034",
+          "doc035"
+        ]
+      },
+      "identiques_source": true
+    },
+    "exemples": {
+      "total": 144,
+      "par_split": {
+        "train": 96,
+        "val": 24,
+        "test": 24
+      },
+      "par_tache": {
+        "repondre": 36,
+        "resumer": 36,
+        "extraire": 36,
+        "refuser": 36
+      },
+      "par_split_tache": {
+        "train": {
+          "repondre": 24,
+          "resumer": 24,
+          "extraire": 24,
+          "refuser": 24
+        },
+        "val": {
+          "repondre": 6,
+          "resumer": 6,
+          "extraire": 6,
+          "refuser": 6
+        },
+        "test": {
+          "repondre": 6,
+          "resumer": 6,
+          "extraire": 6,
+          "refuser": 6
+        }
+      }
+    },
+    "doublons": {
+      "lignes_identiques": 0,
+      "couples_doc_tache": 0,
+      "codes_fait": 0,
+      "ids_dupliques": 0,
+      "signatures_dupliquees": 0
+    },
+    "fuite": {
+      "documents_partages": 0,
+      "source_hash_partages": 0,
+      "paragraphes_sources_partages": 0,
+      "gists_partages": 0,
+      "codes_test_dans_train": 0,
+      "codes_val_dans_train": 0,
+      "codes_test_dans_val": 0,
+      "codes_fait_test_dans_train": 0,
+      "codes_fait_test_dans_train_fichier": 0,
+      "partage_entrees_courtes": 0,
+      "partage_gists_courts": 0
+    },
+    "controle_negatif": {
+      "closed_book": {
+        "n": 36,
+        "par_split": {
+          "train": 24,
+          "val": 6,
+          "test": 6
+        },
+        "sortie_inconnu": 36,
+        "code_cible_dans_entree": 0,
+        "codes_entree": 0
+      },
+      "wrong_gist": {
+        "n": 36,
+        "par_split": {
+          "train": 24,
+          "val": 6,
+          "test": 6
+        },
+        "sortie_inconnu": 36,
+        "code_cible_dans_entree": 0,
+        "codes_entree": 45,
+        "entree_contient_un_autre_code": 36
+      }
+    },
+    "refuser": {
+      "n": 36,
+      "sortie_inconnu": 36,
+      "citation_aucune": 36,
+      "nom_absent_dans_document": 0
+    },
+    "cles": {
+      "attendues": [
+        "id",
+        "tache",
+        "instruction",
+        "entree",
+        "sortie",
+        "citation",
+        "source_hash",
+        "split",
+        "doc_id",
+        "question",
+        "gist",
+        "section_fait",
+        "code_attendu",
+        "controle_negatif"
+      ],
+      "observees": [
+        "citation",
+        "code_attendu",
+        "controle_negatif",
+        "doc_id",
+        "entree",
+        "gist",
+        "id",
+        "instruction",
+        "question",
+        "section_fait",
+        "sortie",
+        "source_hash",
+        "split",
+        "tache"
+      ],
+      "conformes": true
+    },
+    "controles_ok": {
+      "partage_par_document": true,
+      "zero_code_test_dans_train": true,
+      "zero_doublon": true,
+      "negatifs_marques_et_impossibles": true,
+      "refus_explicite": true,
+      "cles_conformes": true
+    },
+    "conservation": {
+      "lignes_comparees": 216,
+      "champs_identiques": {
+        "id": 216,
+        "tache": 216,
+        "instruction": 216,
+        "question": 216,
+        "sortie": 216,
+        "citation": 216,
+        "source_hash": 216,
+        "split": 216,
+        "doc_id": 216,
+        "section_fait": 216,
+        "code_attendu": 216,
+        "controle_negatif": 216,
+        "code_cible": 216,
+        "gist_doc_id": 216,
+        "gist_source_hash": 216
+      },
+      "memes_champs_hors_entree_gist": 216,
+      "instructions_identiques": 216,
+      "sorties_identiques": 216,
+      "citations_identiques": 216,
+      "questions_identiques": 216,
+      "sections_identiques": 216,
+      "gist_lignes": 180,
+      "gist_egal_premiere_section": 180,
+      "gist_dans_entree": 180,
+      "phrase_fait_presente": 180,
+      "distracteur_present": 180,
+      "antecedent_source_n": 72,
+      "antecedent_conserve": 72,
+      "region_compagnonne_source_n": 180,
+      "sections_uniques_apres_court": 180,
+      "citation_attendue": 108,
+      "citation_coherente_section_fait": 108,
+      "extraire_n": 36,
+      "extraire_span_dans_entree": 36,
+      "refuser": {
+        "n": 36,
+        "sortie_inconnu": 36,
+        "citation_aucune": 36,
+        "nom_absent_dans_contexte": 0
+      },
+      "controles": {
+        "closed_book": {
+          "n": 36,
+          "sortie_inconnu": 36,
+          "gist_absent": 36,
+          "codes_entree": 0,
+          "code_cible_absent": 36
+        },
+        "wrong_gist": {
+          "n": 36,
+          "sortie_inconnu": 36,
+          "code_cible_absent": 36,
+          "contient_un_autre_code": 36
+        },
+        "citation_aucune": 72
+      }
+    },
+    "octets": {
+      "budget_octets_max": 1024,
+      "definition_prompt": "len(('Q: '+instruction+'\\n'+entree+'\\nR:').encode('utf-8'))",
+      "prompts": {
+        "n": 216,
+        "min": 328,
+        "max": 1022,
+        "moyen": 616.5,
+        "median": 604.5,
+        "dans_budget": 216,
+        "hors_budget": 0,
+        "hors_budget_ids": [],
+        "par_fichier": {
+          "train": {
+            "n": 96,
+            "min": 336,
+            "max": 1022,
+            "moyen": 671.5,
+            "median": 623.5
+          },
+          "val": {
+            "n": 24,
+            "min": 549,
+            "max": 842,
+            "moyen": 675.0,
+            "median": 678.5
+          },
+          "test": {
+            "n": 24,
+            "min": 423,
+            "max": 1016,
+            "moyen": 644.9,
+            "median": 607.0
+          },
+          "controles_negatifs": {
+            "n": 72,
+            "min": 328,
+            "max": 983,
+            "moyen": 514.4,
+            "median": 395.0
+          }
+        },
+        "par_split": {
+          "train": {
+            "n": 144,
+            "min": 328,
+            "max": 1022,
+            "moyen": 620.3,
+            "median": 591.0
+          },
+          "val": {
+            "n": 36,
+            "min": 328,
+            "max": 842,
+            "moyen": 622.9,
+            "median": 658.0
+          },
+          "test": {
+            "n": 36,
+            "min": 329,
+            "max": 1016,
+            "moyen": 595.0,
+            "median": 547.0
+          }
+        },
+        "par_tache": {
+          "repondre": {
+            "n": 36,
+            "min": 454,
+            "max": 1022,
+            "moyen": 726.6,
+            "median": 697.5
+          },
+          "resumer": {
+            "n": 36,
+            "min": 390,
+            "max": 984,
+            "moyen": 678.9,
+            "median": 656.5
+          },
+          "extraire": {
+            "n": 36,
+            "min": 348,
+            "max": 990,
+            "moyen": 637.9,
+            "median": 603.5
+          },
+          "refuser": {
+            "n": 36,
+            "min": 336,
+            "max": 1016,
+            "moyen": 627.1,
+            "median": 578.0
+          }
+        },
+        "par_controle": {
+          "closed_book": {
+            "n": 36,
+            "min": 328,
+            "max": 336,
+            "moyen": 331.9,
+            "median": 332.0
+          },
+          "wrong_gist": {
+            "n": 36,
+            "min": 454,
+            "max": 983,
+            "moyen": 696.8,
+            "median": 666.0
+          }
+        }
+      },
+      "entrees": {
+        "n": 216,
+        "min": 64,
+        "max": 872,
+        "moyen": 407.5,
+        "median": 409.0,
+        "dans_budget": 216,
+        "hors_budget": 0,
+        "hors_budget_ids": [],
+        "par_fichier": {
+          "train": {
+            "n": 96,
+            "min": 190,
+            "max": 854,
+            "moyen": 490.2,
+            "median": 425.5
+          },
+          "val": {
+            "n": 24,
+            "min": 405,
+            "max": 619,
+            "moyen": 492.5,
+            "median": 480.5
+          },
+          "test": {
+            "n": 24,
+            "min": 253,
+            "max": 872,
+            "moyen": 463.3,
+            "median": 450.0
+          },
+          "controles_negatifs": {
+            "n": 72,
+            "min": 64,
+            "max": 719,
+            "moyen": 250.4,
+            "median": 131.0
+          }
+        }
+      },
+      "sources_prompts": {
+        "n": 216,
+        "min": 328,
+        "max": 3310,
+        "moyen": 1852.1,
+        "median": 1917.5
+      },
+      "troncatures": {
+        "n_lignes_tronquees": 15,
+        "ids": [
+          "doc027-repondre",
+          "doc029-repondre",
+          "doc029-resumer",
+          "doc029-extraire",
+          "doc029-refuser",
+          "doc033-repondre",
+          "doc033-resumer",
+          "doc000-repondre",
+          "doc000-resumer",
+          "doc000-extraire",
+          "doc000-refuser",
+          "doc026-neg-wrong-gist",
+          "doc028-neg-wrong-gist",
+          "doc032-neg-wrong-gist",
+          "doc035-neg-wrong-gist"
+        ],
+        "phrases_retirees_total": 24,
+        "par_fichier": {
+          "train": 7,
+          "val": 0,
+          "test": 4,
+          "controles_negatifs": 4
+        },
+        "regle": "retrait des phrases optionnelles une par une, à frontière de phrase, de la plus éloignée de la phrase du fait (égalité : indice le plus grand) ; phrases obligatoires (fait, distracteur, antécédent) conservées"
+      }
+    },
+    "criteres": {
+      "pre_enregistres": {
+        "version": 1,
+        "definis_avant_execution": true,
+        "marqueur_preregistrement": "R31-COURTS-PREREG-V1",
+        "budget_octets_max": 1024,
+        "documents": 36,
+        "val": 6,
+        "test": 6,
+        "exemples_total": 144,
+        "exemples_par_split": {
+          "train": 96,
+          "val": 24,
+          "test": 24
+        },
+        "exemples_par_tache": 36,
+        "controles_negatifs": {
+          "closed_book": 36,
+          "wrong_gist": 36
+        },
+        "prompts_total": 216,
+        "conservation_identique": 216,
+        "gist_lignes": 180,
+        "citation_coherente_section_fait": 108,
+        "extraire_span_dans_entree": 36,
+        "refuser": {
+          "n": 36,
+          "sortie_inconnu": 36,
+          "citation_aucune": 36,
+          "nom_absent_dans_contexte": 0
+        },
+        "baseline_controles": {
+          "n": 72,
+          "inconnu": 72,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "baseline_test_attendu_exactitude": 6
+      },
+      "sha256": "4bb5e18cb6375da87a18b2d9d18e100ae9f91c4f8029b62ef6316216bbc1d59e",
+      "pre_enregistres_utilises": true,
+      "ok": {
+        "documents_total": true,
+        "splits": true,
+        "exemples_total": true,
+        "exemples_par_tache": true,
+        "controles_negatifs": true,
+        "prompts_total": true,
+        "budget_prompts_max": true,
+        "budget_entrees_max": true,
+        "memes_documents_et_splits_que_source": true,
+        "memes_champs_hors_entree_gist": true,
+        "instructions_identiques_source": true,
+        "sorties_identiques_source": true,
+        "citations_identiques_source": true,
+        "sections_identiques_source": true,
+        "questions_identiques_source": true,
+        "gist_egal_premiere_section": true,
+        "gist_dans_entree": true,
+        "phrase_fait_presente": true,
+        "distracteur_present": true,
+        "antecedent_conserve": true,
+        "region_compagnonne_supprimee": true,
+        "citation_coherente_section_fait": true,
+        "extraire_span_dans_entree": true,
+        "refuser": true,
+        "closed_book": true,
+        "wrong_gist": true,
+        "partage_documents_nul": true,
+        "partage_source_hash_nul": true,
+        "partage_paragraphes_nul": true,
+        "partage_gists_nul": true,
+        "partage_entrees_courtes_nul": true,
+        "partage_gists_courts_nul": true,
+        "fuite_codes_nulle": true,
+        "doublons_nuls": true,
+        "cles_conformes": true,
+        "controles_r31_conformes": true,
+        "baseline_controles_negatifs": true
+      },
+      "nb_ok": 37,
+      "nb_criteres": 37,
+      "tous_ok": true
+    }
+  },
+  "baseline": {
+    "outil": "tools/r31_baseline.py",
+    "commande": [
+      "python3",
+      "tools/r31_baseline.py",
+      "--test",
+      "work/r31-jeux-courts/test.jsonl",
+      "--controles",
+      "work/r31-jeux-courts/controles_negatifs.jsonl",
+      "--json",
+      "work/r31-jeux-courts/baseline/baseline.json",
+      "--work",
+      "work/r31-jeux-courts/baseline",
+      "--date",
+      "2026-12-18"
+    ],
+    "code_retour": 1,
+    "sortie_stdout": "test: n=24 exactitude=6/24 format=24/24 citation=6/24 contenu=6/24\n  repondre: exactitude=0/6 format=6/6 citation=0/6 contenu=0/6\n  resumer: exactitude=0/6 format=6/6 citation=0/6 contenu=0/6\n  extraire: exactitude=0/6 format=6/6 citation=0/6 contenu=0/6\n  refuser: exactitude=6/6 format=6/6 citation=6/6 contenu=6/6\ncontroles: n=72 exactitude=72/72 format=72/72 citation=72/72 contenu=72/72 codes_emis= 0\n  closed_book: exactitude=36/36 codes_emis=0\n  wrong_gist: exactitude=36/36 codes_emis=0\nablation entree_fermee: exactitude=6/24 delta=0.0\nablation entree_melangee: exactitude=6/24 delta=0.0\nverdict: criteres_ok=False json=work/r31-jeux-courts/baseline/baseline.json",
+    "sortie_stderr": "",
+    "donnees": {
+      "schema": "drave.r31-baseline",
+      "version": 1,
+      "date": "2026-12-18",
+      "meta": {
+        "outil": "tools/r31_baseline.py",
+        "test": "work/r31-jeux-courts/test.jsonl",
+        "controles": "work/r31-jeux-courts/controles_negatifs.jsonl",
+        "sha256_test": "e4b2f08a7fe8b553dff864e68ef740aa9ca7eccadc87c79a47b28b4d67e39906",
+        "sha256_controles": "30da18c74af71b427581f50b5034ec64664ffa429aebdbbe37a49d025f69c4be",
+        "extracteur": "déterministe, surface (regex/lexique), sans apprentissage ni oracle",
+        "champs_entree_extracteur": [
+          "instruction",
+          "entree"
+        ],
+        "oracle_utilise": false,
+        "melange": "décalage cyclique d'un cran des contextes entre documents (ordre doc_id)"
+      },
+      "criteres": {
+        "pre_enregistres": {
+          "perimetre": {
+            "test": "work/r31-jeux-bornes/test.jsonl (24 exemples, 6 documents x 4 instructions)",
+            "controles": "work/r31-jeux-bornes/controles_negatifs.jsonl (72 exemples: 36 closed_book + 36 wrong_gist)"
+          },
+          "extracteur": "Déterministe, sans apprentissage ni oracle : n'utilise que instruction et entree ; contexte = texte après 'Gist :' et avant 'Question :' ; cible = maison nommée dans l'instruction puis la question ; phrase 'Le sceau de la maison X porte le code XX-999.' cherchée dans ce contexte ; citation = section d'où vient la phrase ; réponse 'inconnu' si instruction refuser, contexte absent ou phrase/code introuvable.",
+          "metriques": {
+            "exactitude_sortie": "sortie_predite == sortie attendue (chaîne exacte)",
+            "contenu_ok": "si sortie attendue == 'inconnu' (refuser ou contrôle): sortie == 'inconnu'; sinon: code_attendu présent dans la sortie",
+            "format_ok": "repondre: 'inconnu' ou une ligne se terminant par '(section N)'; resumer: 'inconnu' ou <=30 mots et se terminant par '(section N)'; extraire: span exact contenu dans le contexte ou 'inconnu'; refuser: exactement 'inconnu'",
+            "citation_ok": "citation prédite == citation attendue ('(section N)' ou 'aucune')",
+            "ventilation": "global et par instruction (repondre, resumer, extraire, refuser)"
+          },
+          "controles_negatifs": {
+            "controles_fournis": "les 72 lignes de controles_negatifs.jsonl doivent donner 'inconnu' (72/72) et 0 code émis",
+            "entree_fermee": "sur test.jsonl, retirer le contexte Gist (garder instruction + question); l'exactitude_sortie doit être strictement inférieure à celle du test complet",
+            "entree_melangee": "sur test.jsonl, décaler cycliquement d'un cran les contextes entre les 6 documents (ordre doc_id), instruction et question inchangées; l'exactitude_sortie doit être strictement inférieure à celle du test complet"
+          },
+          "critere_descriptif": "Aucun seuil de réussite n'est fixé a priori : comptes et taux bruts rapportés. Dispositif descriptif valide si les 72 contrôles fournis renvoient 'inconnu' (0 code) et si les deux ablations (entrée fermée, entrée mélangée) font strictement baisser l'exactitude_sortie par rapport au test complet; sinon baseline non concluante."
+        },
+        "sha256": "8bd62b8443abd7d0ac876192ca4be8f3af71ffb2d4d1c6da30ff4dd7b72d4563",
+        "pre_enregistres_utilises": true
+      },
+      "test": {
+        "global": {
+          "n": 24,
+          "exactitude": {
+            "ok": 6,
+            "n": 24,
+            "taux": 0.25
+          },
+          "contenu": {
+            "ok": 6,
+            "n": 24,
+            "taux": 0.25
+          },
+          "format": {
+            "ok": 24,
+            "n": 24,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 6,
+            "n": 24,
+            "taux": 0.25
+          },
+          "sorties_inconnu": 24,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "par_instruction": {
+          "repondre": {
+            "n": 6,
+            "exactitude": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "contenu": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "format": {
+              "ok": 6,
+              "n": 6,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "sorties_inconnu": 6,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          },
+          "resumer": {
+            "n": 6,
+            "exactitude": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "contenu": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "format": {
+              "ok": 6,
+              "n": 6,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "sorties_inconnu": 6,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          },
+          "extraire": {
+            "n": 6,
+            "exactitude": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "contenu": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "format": {
+              "ok": 6,
+              "n": 6,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 0,
+              "n": 6,
+              "taux": 0.0
+            },
+            "sorties_inconnu": 6,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          },
+          "refuser": {
+            "n": 6,
+            "exactitude": {
+              "ok": 6,
+              "n": 6,
+              "taux": 1.0
+            },
+            "contenu": {
+              "ok": 6,
+              "n": 6,
+              "taux": 1.0
+            },
+            "format": {
+              "ok": 6,
+              "n": 6,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 6,
+              "n": 6,
+              "taux": 1.0
+            },
+            "sorties_inconnu": 6,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          }
+        }
+      },
+      "controles_negatifs": {
+        "global": {
+          "n": 72,
+          "exactitude": {
+            "ok": 72,
+            "n": 72,
+            "taux": 1.0
+          },
+          "contenu": {
+            "ok": 72,
+            "n": 72,
+            "taux": 1.0
+          },
+          "format": {
+            "ok": 72,
+            "n": 72,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 72,
+            "n": 72,
+            "taux": 1.0
+          },
+          "sorties_inconnu": 72,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "par_controle": {
+          "closed_book": {
+            "n": 36,
+            "exactitude": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "contenu": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "format": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "sorties_inconnu": 36,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          },
+          "wrong_gist": {
+            "n": 36,
+            "exactitude": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "contenu": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "format": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 36,
+              "n": 36,
+              "taux": 1.0
+            },
+            "sorties_inconnu": 36,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          }
+        }
+      },
+      "ablations": {
+        "entree_fermee": {
+          "stats": {
+            "n": 24,
+            "exactitude": {
+              "ok": 6,
+              "n": 24,
+              "taux": 0.25
+            },
+            "contenu": {
+              "ok": 6,
+              "n": 24,
+              "taux": 0.25
+            },
+            "format": {
+              "ok": 24,
+              "n": 24,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 6,
+              "n": 24,
+              "taux": 0.25
+            },
+            "sorties_inconnu": 24,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          },
+          "par_instruction": {
+            "repondre": {
+              "n": 6,
+              "exactitude": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "contenu": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            },
+            "resumer": {
+              "n": 6,
+              "exactitude": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "contenu": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            },
+            "extraire": {
+              "n": 6,
+              "exactitude": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "contenu": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            },
+            "refuser": {
+              "n": 6,
+              "exactitude": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "contenu": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            }
+          },
+          "delta_exactitude_vs_test": 0.0
+        },
+        "entree_melangee": {
+          "stats": {
+            "n": 24,
+            "exactitude": {
+              "ok": 6,
+              "n": 24,
+              "taux": 0.25
+            },
+            "contenu": {
+              "ok": 6,
+              "n": 24,
+              "taux": 0.25
+            },
+            "format": {
+              "ok": 24,
+              "n": 24,
+              "taux": 1.0
+            },
+            "citation": {
+              "ok": 6,
+              "n": 24,
+              "taux": 0.25
+            },
+            "sorties_inconnu": 24,
+            "codes_emis": 0,
+            "code_cible_emis": 0
+          },
+          "par_instruction": {
+            "repondre": {
+              "n": 6,
+              "exactitude": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "contenu": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            },
+            "resumer": {
+              "n": 6,
+              "exactitude": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "contenu": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            },
+            "extraire": {
+              "n": 6,
+              "exactitude": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "contenu": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 0,
+                "n": 6,
+                "taux": 0.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            },
+            "refuser": {
+              "n": 6,
+              "exactitude": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "contenu": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "format": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "citation": {
+                "ok": 6,
+                "n": 6,
+                "taux": 1.0
+              },
+              "sorties_inconnu": 6,
+              "codes_emis": 0,
+              "code_cible_emis": 0
+            }
+          },
+          "delta_exactitude_vs_test": 0.0,
+          "contextes_changes": 24,
+          "cible_presente_contexte_melange": 0
+        }
+      },
+      "verdict": {
+        "criteres_ok": false,
+        "controles_fournis_72_inconnu_0_code": true,
+        "entree_fermee_baisse_stricte": false,
+        "entree_melangee_baisse_stricte": false
+      },
+      "fichiers": {
+        "json": "work/r31-jeux-courts/baseline/baseline.json",
+        "predictions_test": "work/r31-jeux-courts/baseline/predictions_test.jsonl",
+        "predictions_controles_negatifs": "work/r31-jeux-courts/baseline/predictions_controles_negatifs.jsonl",
+        "predictions_ablations": "work/r31-jeux-courts/baseline/predictions_ablations.jsonl"
+      }
+    }
+  },
+  "verdict": {
+    "donnees_ok": true,
+    "controle_negatif_baseline_ok": true,
+    "pre_enregistrement_respecte": true,
+    "budget_prompts_max_octets": 1022,
+    "budget_entrees_max_octets": 872,
+    "baseline_exactitude_test": 6,
+    "baseline_exactitude_test_attendue": 6,
+    "baseline_exactitude_test_attendue_ok": true,
+    "baseline_criteres_ok": false,
+    "baseline_criteres_ok_attendu": false,
+    "resultat_modele": "non mesuré (aucun SFT/LLM dans ce dispositif)"
+  },
+  "fichiers": {
+    "sortie": "work/r31-jeux-courts",
+    "json": "reports/r31-jeux-courts.json",
+    "baseline_json": "work/r31-jeux-courts/baseline/baseline.json",
+    "predictions_baseline": {
+      "predictions_test.jsonl": "work/r31-jeux-courts/baseline/predictions_test.jsonl",
+      "predictions_controles_negatifs.jsonl": "work/r31-jeux-courts/baseline/predictions_controles_negatifs.jsonl",
+      "predictions_ablations.jsonl": "work/r31-jeux-courts/baseline/predictions_ablations.jsonl"
+    },
+    "preregistrement": "work/r31-jeux-courts/preregistrement.md",
+    "jsonl": {
+      "train": "work/r31-jeux-courts/train.jsonl",
+      "val": "work/r31-jeux-courts/val.jsonl",
+      "test": "work/r31-jeux-courts/test.jsonl",
+      "controles_negatifs": "work/r31-jeux-courts/controles_negatifs.jsonl"
+    }
+  }
+}

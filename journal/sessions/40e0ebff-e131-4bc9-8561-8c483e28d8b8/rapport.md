@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 13.2 h |
+| Durée | 13.7 h |
 | Tours | 3 |
-| Messages | 891 |
-| Appels d'outils | 957 |
-| Fichiers touchés | 38 |
-| Commandes | 779 |
+| Messages | 902 |
+| Appels d'outils | 968 |
+| Fichiers touchés | 40 |
+| Commandes | 788 |
 | Sous-agents | 48 |
-| Commits | 22 |
+| Commits | 23 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*221 appels d'outils.* Actions notables :
+*232 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 197 autres
+- … et 208 autres
 
 **Synthèse produite :**
 
-⏵ Attente de N1 seed2 (fin train) et des jeux courts R31
+⏵ Attente de la fin de N1 seed2 puis lancement de son rapport
 
 ## 3. Travail accompli
 
@@ -197,6 +197,8 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_gist_appris_long.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-16sections-6k.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_16sections_apres_gist160.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r31-sft-court.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -291,7 +293,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 739 autres
+- … et 748 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -461,4 +463,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 9 — A6.2 alpha fixe négatif trade-off (0,80–1,00 : aucun α sur EN+FR) ; 1 180 fiches / 1 657 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 9 — SFT R31 négatif (1/24 vs baseline 6/24, contrôles 5/72 inconnu) ; 1 180 fiches / 1 658 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 
