@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**15 commits** · **22 session(s)** · **5 thème(s)**
+**17 commits** · **22 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 4 | [distribue.md](distribue.md) |
-| docs | 2 | [docs.md](docs.md) |
+| distribue | 5 | [distribue.md](distribue.md) |
+| docs | 3 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 6 | [mesures.md](mesures.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
@@ -31,7 +31,7 @@
 | `74d2f4c9-098e-4f99-876c-250380a7557e` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:15 | 0.2 h | [rapport](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/rapport.md) · [digest](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/digest.md) |
 | `970d00a0-eeb5-47e7-b147-8a89ff8f0e44` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:45 | 0.4 h | [rapport](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/rapport.md) · [digest](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/digest.md) |
 | `9dabfeb5-a2dc-435c-b9b5-bd987d8b1139` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:51 | 0.2 h | [rapport](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/rapport.md) · [digest](../sessions/9dabfeb5-a2dc-435c-b9b5-bd987d8b1139/digest.md) |
-| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 1.8 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
+| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 3.1 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 | `a775a276-1288-4e57-9256-393065942bf8` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:36 | 0.4 h | [rapport](../sessions/a775a276-1288-4e57-9256-393065942bf8/rapport.md) · [digest](../sessions/a775a276-1288-4e57-9256-393065942bf8/digest.md) |
 | `ad4243ca-52a5-41fc-824b-a55e519353e0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:43 | 0.4 h | [rapport](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/rapport.md) · [digest](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/digest.md) |
 | `be4f5049-d0cc-4381-8b27-4a7bbca84179` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:36 | 0.1 h | [rapport](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/rapport.md) · [digest](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/digest.md) |
@@ -63,9 +63,12 @@
 | 12:17 | `31093c4ab` | Journal — digest de session des suites Sophontic |
 | 12:41 | `f13a27a98` | A5.4 — 4/4 JTAG, 4 cartes reprogrammées 0xA5A501E6, 8/8 cages avec module ; lien 0/2 |
 | 13:53 | `57aebd895` | REFONTE DOCS — en-cours/manques/roadmap courts et référencés, archive détaillée du 19/12, capacités réelles, blocs fonctionnels surface/matriciel (POC + plan FPGA) |
+| 13:57 | `0c9458432` | REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE) |
+| 15:10 | `b7ec850f2` | A5.4 — horloge MAC/PCS 312,5 MHz : loopback 4/4 (0xA5A503E3), 3 liens DAC, NIC 0/2 |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
 - **A5.4 — FPGA** : 4/4 JTAG avec le nouveau hub et 4 câbles neufs ; 4 cartes reprogrammées (`0xA5A501E6`), `1-3.1` TX instable (retombe `0xA5A501E0`, reprogrammable) ; VJTAG corrigé (USER1 DR 7 bits) ; 8/8 cages avec module ; NIC 0/2 liens, optique fluctuante 2/4→4/4. Fiche [`rapport-fpga-jtag-4-sur-4.md`](../../reports/rapport-fpga-jtag-4-sur-4.md).
+- **A5.4 — horloge 40G** : `clk_txmac`/`clk_rxmac` étaient à 125 MHz au lieu de ≥ 312,5 MHz ; PLL 312,5 MHz → 4/4 loopback PMA `0xA5A503E3`, 3 liens DAC carte↔carte `0xA5A503E3`, NIC 0/2 (`Disabled`, lumière dans les deux sens, inversion de voies négative). Fiche [`rapport-fpga-40g-horloge-loopback.md`](../../reports/rapport-fpga-40g-horloge-loopback.md).
 <!-- /notes -->

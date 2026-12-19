@@ -7,15 +7,15 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 1.8 h |
+| Durée | 3.1 h |
 | Tours | 2 |
-| Messages | 184 |
-| Appels d'outils | 394 |
-| Fichiers touchés | 8 |
-| Commandes | 324 |
+| Messages | 258 |
+| Appels d'outils | 490 |
+| Fichiers touchés | 10 |
+| Commandes | 391 |
 | Sous-agents | 0 |
-| Commits | 2 |
-| Compactages de contexte | 0 |
+| Commits | 6 |
+| Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
 
@@ -63,7 +63,7 @@
 
 ### Tour 2 — les lumières des connecteurs optiques clignotent bien à chaque bout. il faut trouver le problème ailleurs que dans la li … [14 caractères tronqués]
 
-*213 appels d'outils.* Actions notables :
+*309 appels d'outils.* Actions notables :
 
 - bash — Read 40G synthesis and refclk reports
 - bash — Inspect constraints, QSF, and Qsys clocks
@@ -79,11 +79,11 @@
 - bash — Check fit report for clock and PLL details
 - bash — Read Intel 40G example top-level clocking
 - bash — Read Stratix IV 40G example clock setup
-- … et 184 autres
+- … et 255 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la programmation de la sonde externe 2
+⏵ Attente de l'amend (hooks journal)
 
 ## 3. Travail accompli
 
@@ -99,6 +99,8 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-12-19/README.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 20 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fpga-40g-horloge-loopback.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/fpga-40g-horloge-loopback.json` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -142,7 +144,7 @@
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 284 autres
+- … et 351 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -270,7 +272,7 @@
 
 ## 5. Erreurs rencontrées
 
-12 sorties en erreur ou divergentes. Les premières :
+14 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
 - **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 
@@ -284,9 +286,15 @@
 - **T2** : --- pcs10g_rx_rx_polarity_inv ' --include='*.v' | head -12", "description": "Look for transceiver polarity controls in the generated IP"}`    ``` e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv:
 - **T2** : Error: Quartus Prime Analysis & Synthesis was unsuccessful. 3 errors, 0 warnings     Error: Peak virtual memory: 421 megabytes     Error: Processing ended: Sat Dec 19 13:50:41 2026     Error: Elapsed 
 - **T2** : 29:Error (10170): Verilog HDL syntax error at ring_top.v(180) near text: ")"; mismatched closing parenthesis . Check for and fix any syntax errors that appear immediately before or at the specified ke
+- **T2** : wire   [31:0] pma_bridge_phy_mgmt_writedata;      // pma_bridge:phy_mgmt_writedata -> gx:phy_mgmt_writedata 	wire    [8:0] pma_bridge_phy_mgmt_address;        // pma_bridge:phy_mgmt_address -> gx:phy_
+- **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short; echo ---; git add docs/pilotage/en-cours.md docs/pilotage/roadmap-a-moteur.md docs/pilot
 - ps aux | grep -E "archive_sessions|session_report|journal_auto|git commit" | grep -v grep | head -20; echo ---; cd /home/stephane/Data13TB/stephane/GitHub/Qtrin
+- A5.4 — horloge MAC/PCS 312,5 MHz : loopback 4/4 (0xA5A503E3), 3 liens DAC, NIC 0/2" 2>&1 | tail -20; echo "=== status"; git status --short | head -20; echo "===
+- ps -eo pid,etime,cmd | grep -E "git commit|journal_auto|session_report|archive_sessions|python3 tools" | grep -v grep; echo ---; cd /home/stephane/Data13TB/step
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF' import pathlib p=pathlib.Path('journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -i 's/2026-12-19, 15 h 10 HNE/2026-12-19, 15 h 20 HNE/' docs/pilotage/en-cours.md; git add docs/pilotage
 

@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-19",
+  "ligne_roadmap": "A5.4",
+  "designs": {
+    "e40clk": "~/fpga-work/e40clk (PLL 125 -> 312.5 MHz, clk_txmac/rxmac = clk_312)",
+    "e40probe": "e40clk + lecture/ecriture CSR PHY via status bus (0x40-0x7F), loopback 0x61",
+    "e40probe2": "e40probe + desactivation loopback et relectures externes",
+    "e40q0": "e40clk avec broches QSFP0 (U4/R4/N4/L4, V2/T2/P2/M2), refclk T7/T6",
+    "e40rx": "e40clk avec lecture I2C offset 0x2A (bias TX)",
+    "e40rx22": "e40clk avec lecture I2C offset 0x22 (puissance recue)",
+    "e40rev": "e40clk avec ordre des voies QSFP1 inverse (0<->3, 1<->2)"
+  },
+  "cause": {
+    "bug": "clk_txmac et clk_rxmac de alt_e40 reliees a CLK_125M (125 MHz)",
+    "exigence_ip": ">= 312.5 MHz (adaptateur e40.v : MAC + PCS clock - at least 312.5Mhz ; exemple Intel ~315 MHz)",
+    "correctif": "PLL Qsys clkgen 125 -> 312.5 MHz, reset maintenu jusqu'a pll_locked, bit9 VJTAG = pll_locked",
+    "svf_md5": "8cf270a6297919b0359718930c1cfcb5",
+    "svf_octets": 53874157,
+    "programmation": "4/4 cartes, rc=0, 43 s chacune"
+  },
+  "statut_externe_4_cartes": "0xA5A503E6",
+  "statut_decode": {
+    "0xA5A503E6": "pll_locked=1, tx_lanes_stable=1, local_fault=1, lanes_deskewed=0",
+    "0xA5A503E3": "pll_locked=1, tx_lanes_stable=1, local_fault=0, lanes_deskewed=1"
+  },
+  "csr_phy": {
+    "acces": "status_addr 0x0040-0x007F -> PHY CSR (alt_e40_pma_sv_bridge)",
+    "0x42": {"role": "reset_control", "lu": "0x3"},
+    "0x61": {"role": "PMA serial loopback", "ecrit": "0xF", "relu": "0xF"},
+    "0x66": {"role": "rx_is_lockedtodata", "lu_loopback": "0xF"},
+    "0x67": {"role": "rx_is_lockedtoref", "lu_loopback": "0xF"}
+  },
+  "loopback_pma": {
+    "commande": "ecriture CSR 0x61 = 0xF",
+    "statut_avant": "0xA5A503E6",
+    "statut_apres": "0xA5A503E3 (4/4 cartes)",
+    "relecture_0x61": "0xF",
+    "retour_apres_0x61_0": "0xA5A503E6",
+    "conclusion": "chaine MAC/PCS/PMA 40GBASE-R valide sur les 4 cartes apres correction d'horloge"
+  },
+  "liens_dac_carte_a_carte": [
+    {"lien": "1-3.1 QSFP1 <-> 1-3.2 QSFP0", "statut_1_3_1": "0xA5A503E3", "statut_1_3_2": "0xA5A503E3"},
+    {"lien": "1-3.2 QSFP1 <-> 1-3.4 QSFP0", "statut_1_3_2": "0xA5A503E3", "statut_1_3_4": "0xA5A503E3"},
+    {"lien": "1-3.4 QSFP1 <-> 1-3.3 QSFP0", "statut_1_3_4": "0xA5A503E3", "statut_1_3_3": "E6 lu trop tot (non confirme)"}
+  ],
+  "ring": {
+    "nic_p6p1": "1-3.1 QSFP0",
+    "liens": ["1-3.1 QSFP1 <-> 1-3.2 QSFP0", "1-3.2 QSFP1 <-> 1-3.4 QSFP0", "1-3.4 QSFP1 <-> 1-3.3 QSFP0"],
+    "nic_p6p2": "1-3.3 QSFP1",
+    "confirmation_modules": "bias TX I2C 0x2A non nul seulement sur 1-3.1 QSFP0 (0x08180004) et 1-3.3 QSFP1 (0x1123111D), nul sur les cages DAC"
+  },
+  "nic": {
+    "carrier": "0/2",
+    "phys_state": "3: Disabled",
+    "module": "QSFP-40G-SR4, MPO, 40GBase-SR4",
+    "ethtool_m": "bias ~7 mA, puissance TX 0.0000 mW / -inf",
+    "oma_fpga_vers_nic": "p6p2 4/4 ; p6p1 2/4 -> 3/4 quand 1-3.1 QSFP0 est pilote (canal 2 eteint)",
+    "rx_power_nic_vers_fpga": {
+      "1-3.1_QSFP0": "0x1FF11D3B",
+      "1-3.3_QSFP1": "0x1535099A",
+      "cages_DAC": "0x00000000"
+    },
+    "offset_i2c": "0x22 = puissance recue ; 0x2A = bias TX (corrige), pas puissance recue",
+    "correlation_offset_0x22": {"0x22":"0x0022 -> -24.7 dBm","0x24":"0x0001 -> -40 dBm","0x26":"0x0037 -> -22.6 dBm","0x28":"0x00d4 -> -16.9 dBm"},
+    "inversion_voies_1_3_3": "statut 0xA5A503E6, carrier 0 (negatif)",
+    "rechargement_mlx4": "sans effet"
+  },
+  "controles_negatifs": [
+    "sans loopback 0x61 : 0xA5A503E6 ; avec 0x61=0xF : 0xA5A503E3 ; retour E6 apres 0x61=0",
+    "meme port QSFP1 aux deux bouts d'un lien DAC : E6 ; QSFP1 d'un cote / QSFP0 de l'autre : E3",
+    "lumiere presente dans les deux sens NIC<->FPGA sans lien ; inversion d'ordre des voies negative"
+  ],
+  "reserves": [
+    "le correctif horloge ne prouve pas la compatibilite AOC/NIC en donnees",
+    "lien 1-3.3 QSFP0 <-> 1-3.4 QSFP1 lu seulement cote 1-3.4 (E3)",
+    "calibration des puissances recues non relue ; prouve la lumiere, pas sa qualite",
+    "IP alt_e40 en OpenCore Plus (limite 1 h apres programmation)",
+    "configuration NIC non modifiee (firmware 2.43.7028, mlx4_en 4.0-0)"
+  ],
+  "suite": "design deux ports QSFP0+QSFP1 ; isoler NIC+AOC (compatibilite 40G reelle, boucle p6p1<->p6p2 ou module 40G connu, phys_state Disabled) ; puis ring_node/l4"
+}

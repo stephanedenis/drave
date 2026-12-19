@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-19, 13 h 55 HNE (refonte docs : références + archive ; blocs fonctionnels ; plan FPGA)**
+**Mis à jour : 2026-12-19, 15 h 20 HNE (A5.4 : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -14,10 +14,10 @@
 - **Ambition** : lien 40G.
 - **Stratégie** : mesurer, consigner, isoler.
 - **Objectif final** : lien NIC mesuré.
-- **Ce qu'elle fait** : **4/4 JTAG**, **4/4 cartes** reprogrammées, **8/8 cages**, **0/2 liens** ([fiche](../../reports/rapport-fpga-jtag-4-sur-4.md)).
+- **Ce qu'elle fait** : **horloge MAC/PCS 312,5 MHz** corrigée, **4/4 loopback** `0xA5A503E3`, **3 liens DAC** carte↔carte, **NIC 0/2** (`Disabled`) ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md)).
 - **Ce que font les autres** : pilotage docs/blocs fonctionnels/plan FPGA (session 40e0).
-- **Prochaine action** : fiabiliser `1-3.1`/optique, lien 40G, puis DAC/CDR.
-- **Bloquants** : carrier 0, TX `1-3.1`, optique fluctuante.
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC.
+- **Bloquants** : NIC `phys_state Disabled` ; AOC/NIC 40G ; lien `1-3.3 QSFP0` non relu des deux côtés.
 - **Journal** : [la session](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/).
 
 ### Session `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Pilotage docs, blocs fonctionnels, plan FPGA *(active)*
@@ -36,7 +36,7 @@
 
 ## Ce qui est en cours
 
-- **Maintenant** : refonte documentaire (capacités / manques / roadmap / archive) ; contrat [`bloc fonctionnel`](../theorie/blocs-fonctionnels.md) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md) ; A5.4 0/2 liens ; les portes restent la référence ([references](references-non-regression.md)).
+- **Maintenant** : contrat [`bloc fonctionnel`](../theorie/blocs-fonctionnels.md) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md) ; A5.4 horloge corrigée, 3 liens DAC, NIC 0/2 ; les portes restent la référence ([references](references-non-regression.md)).
 - **Chantiers** : **C1**, **C2**, **C3**, **C4**, **C5**, **C6**, **C7** clos ou hors graphe — détails archivés ([archive](../archive/etat-detail-2026-12-19.md)), capacités résumées dans [`capacites.md`](capacites.md).
 - **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; 113 portes, 111 vertes / 2 rouges tolérées à la dernière passe.
 
@@ -46,7 +46,7 @@
 |---|---|---|
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1205** / **1682** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1206** / **1683** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **165** | `docs/**/*.md` |
 | dernière passe complète | **19/12 11 h 17** : 113 portes, 111 vertes, 2 rouges (`indice`, `melange`) | `work/portes/matin-1219/registre.txt` (local) |
 
@@ -54,7 +54,7 @@
 
 | chantier | état court | bloquant / prochaine action | page |
 |---|---|---|---|
-| **A — le moteur** | A1–A8 mesurés ; A5.4 4/4 JTAG, 0/2 liens ; A6.2 ÷10 local | **A5.4** lien/optique ; **A6.2** robustesse/30B ; **A3.4** runtime Colab | [A](roadmap-a-moteur.md) |
+| **A — le moteur** | A1–A8 mesurés ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2 ; A6.2 ÷10 local | **A5.4** NIC/AOC et 2 ports ; **A6.2** robustesse/30B ; **A3.4** runtime Colab | [A](roadmap-a-moteur.md) |
 | **B — l'intelligence** | étage 1 : R0.7, B1–B12, I13 ; étage 2 : B13 partiel | **B10.3** encodeur ; **B13** T15/T132/T133 | [B](roadmap-b-intelligence.md) |
 | **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes | **N1/N2/N4** seuils ; **R31** SFT ; **N6.6f** intégration ; N5 gelé | [N](roadmap-n-natif.md) |
 | **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 | **R31** SFT ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
@@ -65,7 +65,7 @@
 
 ## Les questions ouvertes
 
-- **A5.4 / FPGA** : quand le lien 40G tient-il ? → fiabiliser `1-3.1`/optique puis DAC/CDR ([backlog A5.4](backlog/A5.4-fpga.md)) ; le plan FPGA est [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
+- **A5.4 / FPGA** : quand le lien 40G tient-il ? → horloge 312,5 MHz corrigée, liens DAC OK ; isoler NIC/AOC et faire le design 2 ports ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md), [backlog A5.4](backlog/A5.4-fpga.md)) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
 - **A3.4 / Colab** : compte fourni le 19/12 → valider l'accès/runtime et lancer la recette ([roadmap A](roadmap-a-moteur.md)).
 - **N1/N2** : quels leviers après les 3 graines et les corpus négatifs ? → corpus/objectif contrastif, val appariée ([manques](manques.md)).
 - **Pensée / J4** : gold de pensée T15 et 41 désaccords → décision humaine ([manques](manques.md)).

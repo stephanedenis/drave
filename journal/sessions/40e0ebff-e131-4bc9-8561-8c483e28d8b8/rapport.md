@@ -9,8 +9,8 @@
 | Début | 2026-12-18 09:23 |
 | Durée | 28.6 h |
 | Tours | 8 |
-| Messages | 1241 |
-| Appels d'outils | 1331 |
+| Messages | 1243 |
+| Appels d'outils | 1332 |
 | Fichiers touchés | 75 |
 | Commandes | 1009 |
 | Sous-agents | 71 |
@@ -34,6 +34,8 @@
 - **complete** — Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisab
 … [49 caractères tronqués]
 - **create** — Simplifier en-cours, manques et roadmaps (références plutôt que duplication, archivage des détails complétés, capacités réelles vs reste à faire) ; concevoir les blocs multicouches exposant seulement la surface en natif Drave avec version matricielle interne ; utiliser Drave et ses portes ; commence
+… [69 caractères tronqués]
+- **complete** — Simplifier en-cours, manques et roadmaps (références plutôt que duplication, archivage des détails complétés, capacités réelles vs reste à faire) ; concevoir les blocs multicouches exposant seulement la surface en natif Drave avec version matricielle interne ; utiliser Drave et ses portes ; commence
 … [69 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -327,7 +329,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ### Tour 8 — simplifie les fichiers en-cours.md, manques.md et les fichiers roadmap pour que l'entretien devienne trivial. référencer … [502 caractères tronqués]
 
-*73 appels d'outils.* Actions notables :
+*74 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check sessions, git state, doc budgets and existing block concepts
@@ -343,11 +345,35 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - bash — Read en-cours and documentation validators
 - bash — Read budget and documentation review implementations
 - bash — Inspect other pilotage docs and maintenance guide
-- … et 50 autres
+- … et 51 autres
 
 **Synthèse produite :**
 
-⏵ Je corrige l'heure de l'en-tête d'en-cours (pas de date future) et je repousse
+⏵ Refonte livrée, POC bloc fonctionnel et plan FPGA committés et poussés (`0c9458432`)
+
+\## 1. Documents simplifiés et référencés
+
+**Principe** : quatre vues courtes, chacune avec un seul rôle — plus de duplication.
+
+| document | rôle | taille |
+|---|---|---|
+| [`en-cours.md`](docs/pilotage/en-cours.md) | maintenant : sessions actives, quelques puces, chiffres, liens | **765 mots** (avant 1 871) |
+| [`capacites.md`](docs/pilotage/capacites.md) (nouveau) | capacités **mesurées et utilisables**, une ligne par bloc | 597 mots |
+| [`manques.md`](docs/pilotage/manques.md) | écarts et blocages vérifiés, un par ligne, avec le lien de la mesure | **692 mots** (avant 1 093) |
+| [`roadmap.md`](docs/pilotage/roadmap.md) | index de pilotage, priorités, bloqués, liens | **702 mots** (avant 2 383) |
+| pages A/B/N/R | tableaux courts état/prochaine action, détails renvoyés | **268–326 mots** chacune (avant 692–1 961) |
+
+- **Détails archivés** : `docs/archive/etat-detail-2026-12-19.md` + les 7 fichiers détaillés du 19/12 (`en-cours`, `manques`, `roadmap`, `roadmap-a/b/n/r-...`) ; rien n'est perdu, l'histoire reste consultable hors chargement.
+- Navigation mise à jour : `docs/README.md`, `docs/theorie/carte.md`, `docs/pilotage/README.md`, `docs/archive/README.md`.
+- **Chantiers C1–C7** conservés dans `en-cours` pour les validateurs ; compteurs `1 205 fiches / 1 682 JSON`, **165 docs**, 113 portes.
+
+**Validation Drave** : `verifie_en_cours`, `revue_documentation`, `taille_documents`, `porte-tableaux`, `verifie_backlog`, `verifie_journal`, `verifier_schemas`, `verifie_etat_a_jour` — **tous verts**. Seule alerte : le heartbeat d'une autre session active (`a1801d4d`, FPGA) est périmé ; `sessions.py --check` reste à code 0.
+
+\## 2. Blocs multicouches surface native / intérieur matriciel
+
+- **Spécification** : [`docs/theorie/blocs-fonctionnels.md`](docs/theorie/blocs-fonctionnels.md) — seules les **couches de surface** sont exposées au bus/DRVM (ports typés, DRVF de surface, rejeu) ; l'**intérieur multicouche** reste opaque et exécutable en profil `natif` (listes valuées creuses) ou `matriciel` (noyaux denses standard CPU/GPU, puis FPGA), sous le même contrat. Champ DRVM optionnel `bloc_fonctionnel`, règles de non-fuite N1/N2/N3, portes P1–P6 et optimisation (fusion, quantification, backend, comparaison native/matricielle).
+- **POC livré** : [`tools/bloc_fonctionnel.py`](tools/bloc_fonctionnel.py) + [`tools/tests/test_bloc_fonctionnel.py`](tools/tests/test_bloc_fonctionnel.py) — p
+… [1448 caractères tronqués]
 
 ## 3. Travail accompli
 

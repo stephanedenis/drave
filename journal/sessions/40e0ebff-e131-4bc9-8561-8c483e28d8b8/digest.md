@@ -30718,3 +30718,76 @@ sam 19 déc 2026 13:57:44 EST
 ⏵ Je corrige l'heure de l'en-tête d'en-cours (pas de date future) et je repousse
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-19, [^*]+\\*\\*','**Mis à jour : 2026-12-19, 13 h 55 HNE (refonte docs : références + archive ; blocs fonctionnels ; plan FPGA)**',t,count=1)\np.write … [567 caractères tronqués]`
+
+  ```
+en-cours · 765 mots · 7 sections · 2 session(s) · 3 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1205 fiche(s) · 1682 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+[s/v7 0c9458432] REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE)
+ 14 files changed, 131 insertions(+), 38 deletions(-)
+RC:0
+To github.com:stephanedenis/drave.git
+   57aebd895..0c9458432  s/v7 -> s/v7
+## s/v7...origin/s/v7
+0c9458432 REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je clôture le goal de refonte documentaire et de conception des blocs/FPGA
+
+- **update_goal** `{"goal_id": "goal-9baca135-819f-44d0-b13d-ed139f831247", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Simplifier en-cours, manques et roadmaps (références plutôt que duplication, archivage des détails complétés, capacités réelles vs reste à faire) ; concevoir les blocs multicouches exposant seulement la surface en natif Drave avec version matricielle interne ; utiliser Drave et ses portes ; commencer le plan des blocs fonctionnels pour le FPGA ; valider et committer.
+
+
+  ```
+{"goal":{"id":"goal-9baca135-819f-44d0-b13d-ed139f831247","revision":2,"objective":"Simplifier en-cours, manques et roadmaps (références plutôt que duplication, archivage des détails complétés, capacités réelles vs reste à faire) ; concevoir les blocs multicouches exposant seulement la surface en natif Drave avec version matricielle interne ; utiliser Drave et ses portes ; commencer le plan des blocs fonctionnels pour le FPGA ; valider et committer.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Refonte livrée, POC bloc fonctionnel et plan FPGA committés et poussés (`0c9458432`)
+
+## 1. Documents simplifiés et référencés
+
+**Principe** : quatre vues courtes, chacune avec un seul rôle — plus de duplication.
+
+| document | rôle | taille |
+|---|---|---|
+| [`en-cours.md`](docs/pilotage/en-cours.md) | maintenant : sessions actives, quelques puces, chiffres, liens | **765 mots** (avant 1 871) |
+| [`capacites.md`](docs/pilotage/capacites.md) (nouveau) | capacités **mesurées et utilisables**, une ligne par bloc | 597 mots |
+| [`manques.md`](docs/pilotage/manques.md) | écarts et blocages vérifiés, un par ligne, avec le lien de la mesure | **692 mots** (avant 1 093) |
+| [`roadmap.md`](docs/pilotage/roadmap.md) | index de pilotage, priorités, bloqués, liens | **702 mots** (avant 2 383) |
+| pages A/B/N/R | tableaux courts état/prochaine action, détails renvoyés | **268–326 mots** chacune (avant 692–1 961) |
+
+- **Détails archivés** : `docs/archive/etat-detail-2026-12-19.md` + les 7 fichiers détaillés du 19/12 (`en-cours`, `manques`, `roadmap`, `roadmap-a/b/n/r-...`) ; rien n'est perdu, l'histoire reste consultable hors chargement.
+- Navigation mise à jour : `docs/README.md`, `docs/theorie/carte.md`, `docs/pilotage/README.md`, `docs/archive/README.md`.
+- **Chantiers C1–C7** conservés dans `en-cours` pour les validateurs ; compteurs `1 205 fiches / 1 682 JSON`, **165 docs**, 113 portes.
+
+**Validation Drave** : `verifie_en_cours`, `revue_documentation`, `taille_documents`, `porte-tableaux`, `verifie_backlog`, `verifie_journal`, `verifier_schemas`, `verifie_etat_a_jour` — **tous verts**. Seule alerte : le heartbeat d'une autre session active (`a1801d4d`, FPGA) est périmé ; `sessions.py --check` reste à code 0.
+
+## 2. Blocs multicouches surface native / intérieur matriciel
+
+- **Spécification** : [`docs/theorie/blocs-fonctionnels.md`](docs/theorie/blocs-fonctionnels.md) — seules les **couches de surface** sont exposées au bus/DRVM (ports typés, DRVF de surface, rejeu) ; l'**intérieur multicouche** reste opaque et exécutable en profil `natif` (listes valuées creuses) ou `matriciel` (noyaux denses standard CPU/GPU, puis FPGA), sous le même contrat. Champ DRVM optionnel `bloc_fonctionnel`, règles de non-fuite N1/N2/N3, portes P1–P6 et optimisation (fusion, quantification, backend, comparaison native/matricielle).
+- **POC livré** : [`tools/bloc_fonctionnel.py`](tools/bloc_fonctionnel.py) + [`tools/tests/test_bloc_fonctionnel.py`](tools/tests/test_bloc_fonctionnel.py) — pile 2 couches, surface seule, profils matriciel/natif équivalents, trace/rejeu SHA, refus nommés, contrôle par poids modifiés. **6 tests verts**, `--porte` **code 0** (`P1`–`P6` vrais, écart max 0,0). Reste à faire : intégration DRVM/chargeur et A/B sur un bloc réel.
+
+## 3. Plan des blocs fonctionnels pour le FPGA
+
+- **Plan** : [`docs/implantation/plan-blocs-fpga.md`](docs/implantation/plan-blocs-fpga.md).
+- Critères : gain mesuré CPU/GPU, profil matériel, contrat Drave, bénéfice après lien/ring ; chaque candidat a baseline, négatif et porte.
+- Priorités : **P0** contrat + backend matriciel de référence → **P1** bus/ring (`liste-h`, DRVF, compactage, workers déterministes) → **P2** bloc dense 11 M (attention/projections) → **P3** FFN creux/k-WTA natif → **P4** routeur R0.7/filtres R21/relecture R22 → **P5** preuve/OCR/vision. Jalons **J0–J5**, avec la décision M1 et les blocages actuels (0/2 liens, carrier 0, TX `1-3.1`, optique).
+
+## 4. Suite immédiate
+
+1. **P0** : intégrer le champ `bloc_fonctionnel` dans DRVM/chargeur, puis A/B sur un MLP réel.
+2. **A5.4** : fiabiliser `1-3.1`/optique pour obtenir 2/2 liens, puis P1 (bus/ring).
+3. **P1** : tests du ring avec codec DRVF/`liste-h` avant tout modèle FPGA.
+4. **A6.2/N1/N2/R31** : poursuivre les prochaines actions listées dans `roadmap.md` et `manques.md`.
+
+Commits : **`57aebd895`** (refonte + POC + plan FPGA) et **`0c9458432`** (horodatage), poussés sur `s/v7` ; arbre propre.
+

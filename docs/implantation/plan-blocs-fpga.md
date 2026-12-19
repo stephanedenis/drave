@@ -1,6 +1,6 @@
 # Plan des blocs fonctionnels pour le FPGA (19/12/2026)
 
-> **Résumé.** Plan de candidature et d'ordre des **blocs fonctionnels** qui bénéficieront du FPGA quand l'infrastructure A5.4 sera fonctionnelle. Ce n'est pas un engagement RTL : chaque bloc doit d'abord passer le contrat [`blocs-fonctionnels.md`](../theorie/blocs-fonctionnels.md), un A/B CPU/GPU, puis les portes du ring. L'infra est en cours : **4/4 JTAG**, 4/4 cartes reprogrammées, 8/8 cages, **0/2 liens 40G** (carrier 0, TX `1-3.1` instable, optique fluctuante). **Ne pas charger** pour une autre tâche ; les stratégies matérielles détaillées sont dans [`strategies-fpga.md`](strategies-fpga.md) et [`plan-4-fpga-40g.md`](plan-4-fpga-40g.md).
+> **Résumé.** Plan de candidature et d'ordre des **blocs fonctionnels** qui bénéficieront du FPGA quand l'infrastructure A5.4 sera fonctionnelle. Ce n'est pas un engagement RTL : chaque bloc doit d'abord passer le contrat [`blocs-fonctionnels.md`](../theorie/blocs-fonctionnels.md), un A/B CPU/GPU, puis les portes du ring. L'infra est en cours : **horloge MAC/PCS 312,5 MHz corrigée**, 4/4 loopback, 3 liens DAC carte↔carte, **NIC 0/2** (`Disabled`) → design deux ports QSFP0+QSFP1 puis isoler NIC/AOC ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md)). **Ne pas charger** pour une autre tâche ; les stratégies matérielles détaillées sont dans [`strategies-fpga.md`](strategies-fpga.md) et [`plan-4-fpga-40g.md`](plan-4-fpga-40g.md).
 
 ## 1. Critères de sélection
 
@@ -31,7 +31,7 @@ Chaque candidat doit fournir : une **baseline CPU/GPU**, un **négatif** (poids 
 | jalon | contenu | critère de sortie | dépendances |
 |---|---|---|---|
 | **J0 — maintenant** | simplifier docs ; prototype `bloc_fonctionnel` POC livré (`tools/bloc_fonctionnel.py`, tests P1–P6) ; reste intégration DRVM/chargeur et A/B modèle réel | tests verts, `porte-perturbation` 102 paires OK, fiche | cette refonte |
-| **J1 — infra** | fiabiliser `1-3.1`/optique, obtenir **2/2 liens**, valider PHY/DAC/CDR et le ring | lien mesuré, ring 4 nœuds, protocole v5 | A5.4 |
+| **J1 — infra** | design 2 ports QSFP0+QSFP1 ; isoler NIC/AOC ; obtenir **2/2 liens** ; valider PHY/DAC/CDR et le ring | lien mesuré, ring 4 nœuds, protocole v5 | A5.4 |
 | **J2 — bus** | P1 : codec `liste-h`/DRVF, compactage, worker de service ; rejouer les 16,6 Mo/128 jetons à 40 k tok/s | débit cible, rejeu identique, 0 perte | J1, P0 |
 | **J3 — modèle** | M1 fit 11 M (3,61 Mo quantifié / profil 3,25 Mo) ; M2/M3 simulateur et synthèse | fit ≤ 90 %, 110–177 MHz, énergie mesurée | J1/J2, M1 |
 | **J4 — P2/P3** | bloc dense 11 M en profil matriciel FPGA, puis FFN créux natif | A/B GPU vs FPGA, gain énergie/latence ou résidence | J3 |
