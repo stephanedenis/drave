@@ -7,12 +7,12 @@
 | Identifiant | `1f529b78-18ea-481d-ae82-62386b21bbfe` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 20:23 |
-| Durée | 0.0 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 13 |
-| Appels d'outils | 23 |
-| Fichiers touchés | 0 |
-| Commandes | 23 |
+| Messages | 33 |
+| Appels d'outils | 50 |
+| Fichiers touchés | 4 |
+| Commandes | 41 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80  … [3620 caractères tronqués]
 
-*23 appels d'outils.* Actions notables :
+*50 appels d'outils.* Actions notables :
 
 - bash — Check target files and sizes
 - bash — Grep function definitions in tools
@@ -41,11 +41,21 @@
 - bash — Inspect baseline for task conventions
 - bash — Analyze sequence length vs 2048
 - bash — Find model config usage
-- … et 9 autres
+- … et 36 autres
 
 **Synthèse produite :**
 
-⏵ Inspection ciblée des outils et jeux R31
+⏵ Rapport final R31 SFT
+1. **fait** — Outil `tools/r31_sft.py` créé (format, SFT perte réponse seule, évaluation greedy contrôles/JSON strict) + dry-run CPU q28 2 pas / 2 exemples validé.
+2. **fichiers** — `tools/r31_sft.py`, `tools/tests/test_r31_sft.py`, `reports/rapport-r31-sft.md`, `work/r31-sft/preregistrement.md`, `work/r31-sft/dry-run-q28.json` (+ `dry-run-q28.pt`).
+3. **mesure** — `python3 tools/r31_sft.py --device cpu --limite 2 --pas 2 --lot 2 --max-octets 8 --lot-eval 2 --json work/r31-sft/dry-run-q28.json --sortie work/r31-sft/dry-run-q28.pt` → exit 0, pertes 3,3165→3,1190, 124,8 s ; pytest `tools/tests/test_r31_sft.py` → 8 passed (3,98 s).
+4. **contrôle négatif** — Base q28 non entraînée : test 0/2 exactitude, contrôles `inconnu` 0/2 ; après 2 pas : test 0/2, contrôles `inconnu` 0/2 ; les contrôles échouent dès qu’ils ne renvoient pas exactement `inconnu` ou émettent `code_cible`.
+5. **ce qui pourrait le rendre faux** — Troncature tête/queue à 2048 coupe la section du fait sur 46/96 train et 12/24 test ; mémorisation possible sur 96 exemples ; contrôles satisfaits par un `inconnu` réflexe.
+6. **limites** — Aucun run GPU ni mesure 800 pas / 24 test / 72 contrôles ; pas de sélection multi-checkpoints ; dry-run limité à 2 pas et 2 exemples.
+7. **prochaine action** — Lancer la commande GPU prête : `CUDA_VISIBLE_DEVICES=... ~/gpu-env/bin/python tools/r31_sft.py --train work/r31-jeux-difficiles/train.jsonl --val work/r31-jeux-difficiles/val.jsonl --test work/r31-jeux-difficiles/test.jsonl --controles work/r31-jeux-difficiles/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --json reports/r31-sft.json --sortie work/r31-sft/q28-r31.pt`.
+8. **diff d'état** — Outil SFT/évaluation R31 créé (tools/r31_sft.py), pré-enregistrement work/r31-sft/preregistrement.md, tests CPU 8/8 verts, dry-run CPU q28 2 pas (base 0/2 test, 0/2 inconnu) ; aucun run GPU. Prochaine action : lancer la commande GPU 800 pas et comparer au 6/24.
+9. **commit** — aucun.
+10. **blocage** — aucun.
 
 ## 3. Travail accompli
 
@@ -53,6 +63,10 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-sft/preregistrement.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_sft.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-sft.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -79,14 +93,35 @@
 - **T1** Benchmark q28 CPU forward speed
 - **T1** Locate baseline metric functions
 - **T1** Read baseline prediction and metrics
+- **T1** Check code fields across splits
+- **T1** Check disk, directory, CPU, memory
+- **T1** Compile and check key lines
+- **T1** Hash R31 JSONL datasets for prereg
+- **T1** Run R31 SFT tests
+- **T1** Benchmark q28 CPU greedy 4 bytes
+- **T1** Debug max_pos and prompt lengths
+- **T1** Reproduce q28 forward on prompts
+- **T1** Debug greedy forward input
+- **T1** Re-run R31 SFT tests
+- **T1** Benchmark fixed q28 greedy CPU
+- **T1** Run q28 CPU dry-run training/eval
+- **T1** Inspect dry-run JSON metrics
+- **T1** Verify dry-run checkpoint reload
+- **T1** Check gitignore and our files status
+- **T1** Run pytest and unittest suites
+- **T1** Verify deliverables and CLI help
+- … et 1 autres
 
 ## 4. Mesures et résultats marquants
 
 - **T1** `....                                                                     [100%]`
+- **T1** `/dev/mapper/system-root   11T  9,2T  1,7T  85% /home/stephane/Data13TB`
+- **T1** `........                                                                 [100%]`
 
 ## 5. Erreurs rencontrées
 
-1 sorties en erreur ou divergentes. Les premières :
+2 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-------. 1 stephane stephane  5218 18 déc 20:17 reports/rapport-r31-jeux-difficiles.md -rw-r--r--. 1 stephane stephane 47209 16 déc 11:55 tools/n1_neural_rsn.py -rw-r--r--. 1 stephane stephane 1141
+- **T1** : [2048, 2048] [stderr] Traceback (most recent call last):   File "<stdin>", line 7, in <module>   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", line 214, in generer_greedy_lo
 

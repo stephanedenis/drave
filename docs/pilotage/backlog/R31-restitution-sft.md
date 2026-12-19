@@ -1,7 +1,7 @@
 # R31 — Restitution : SFT de lecture (réponse, résumé, extraction)
 
 > **Statut** : partiel · **Priorité** : P1 · **Programme** : R · **Dépend de** : R01, R03, R21 · **Plafonné par** : N4
-> **Ligne de roadmap** : R3.1 · **Fiches** : [`rapport-r31-jeux.md`](../../../reports/rapport-r31-jeux.md) (étape 1) · [`rapport-r31-jeux-bornes.md`](../../../reports/rapport-r31-jeux-bornes.md) (variante bornée ≤900 jetons) · [`rapport-r31-baseline.md`](../../../reports/rapport-r31-baseline.md) (baseline classique 24/24, plafond de surface) · [`rapport-r31-jeux-difficiles.md`](../../../reports/rapport-r31-jeux-difficiles.md) (variante difficile, baseline 6/24, 18/12) ; résultat modèle attendu : rapport-r31-restitution-sft.md
+> **Ligne de roadmap** : R3.1 · **Fiches** : [`rapport-r31-jeux.md`](../../../reports/rapport-r31-jeux.md) (étape 1) · [`rapport-r31-jeux-bornes.md`](../../../reports/rapport-r31-jeux-bornes.md) (variante bornée ≤900 jetons) · [`rapport-r31-baseline.md`](../../../reports/rapport-r31-baseline.md) (baseline classique 24/24, plafond de surface) · [`rapport-r31-jeux-difficiles.md`](../../../reports/rapport-r31-jeux-difficiles.md) (variante difficile, baseline 6/24) · [`rapport-r31-sft.md`](../../../reports/rapport-r31-sft.md) (outil SFT/éval, 18/12) ; résultat modèle attendu : rapport-r31-restitution-sft.md
 > **Résumé** : Apprendre au modèle à répondre, résumer et extraire depuis ce qu'il a lu, sur des jeux tenus à l'écart.
 > **Glossaire** : [SFT](../../theorie/glossaire/entrees/sft.md) · [tenu à l’écart](../../theorie/glossaire/entrees/tenu-a-l-ecart.md) · [span](../../theorie/glossaire/entrees/span.md).
 

@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 11.0 h |
+| Durée | 11.6 h |
 | Tours | 3 |
-| Messages | 793 |
-| Appels d'outils | 866 |
-| Fichiers touchés | 24 |
-| Commandes | 711 |
-| Sous-agents | 40 |
-| Commits | 16 |
+| Messages | 823 |
+| Appels d'outils | 895 |
+| Fichiers touchés | 30 |
+| Commandes | 731 |
+| Sous-agents | 43 |
+| Commits | 17 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*130 appels d'outils.* Actions notables :
+*159 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 108 autres
+- … et 137 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin de N1 48k, N2 seed2 et de la file R21
+⏵ Attente de R21 concurrents/gist appris et de la calibration A6.2
 
 ## 3. Travail accompli
 
@@ -183,6 +183,12 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_large.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_suite.sh` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_large_apres_seeds.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r31_sft_apres_r21.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-32sections-8k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_32sections_8k_apres_sft.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_40k.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_apres_32s.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -226,6 +232,9 @@ Les décisions restantes (run 30B
 - tour 3 — R21 gist appris outil
 - tour 3 — R31 difficiles reprise étroite
 - tour 3 — R31 SFT outil préparation
+- tour 3 — Rapport N1 40k/48k
+- tour 3 — Rapport R21 table entités
+- tour 3 — A6.2 calibration int4 G32
 
 ### Commandes exécutées (échantillon)
 
@@ -269,7 +278,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 671 autres
+- … et 691 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -397,7 +406,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-41 sorties en erreur ou divergentes. Les premières :
+43 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -433,4 +442,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 2 — N4.18 variante 1354 négative (72/80), R31 bornés (≤877 jetons, −87,4 %) ; 1 170 fiches / 1 648 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 3 — corpus propre large N2 (29,06 Mo, 0 contamination), R31 baseline 24/24 plafond, R21 table d'entités prépa ; 1 173 fiches / 1 650 JSON" | ta
 - Nuit 18/12 vague 4/5 — R31 difficile (baseline 24/24→6/24), prépa R21 table/concurrents/gist appris ; 1 176 fiches / 1 651 JSON" | tail -4; echo "RC:${PIPESTATU
+- Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON" | tail -4; echo "RC:
 

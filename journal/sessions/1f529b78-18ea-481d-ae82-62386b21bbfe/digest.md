@@ -527,3 +527,539 @@ tools/tests/test_r31_jeux.py
 4 passed in 1.03s
   ```
 
+- **bash** `{"command": "unzip -l work/nuit-26-11/q28.pt | head; unzip -p work/nuit-26-11/q28.pt '*/data.pkl' 2>/dev/null | strings | grep -E 'vocab|d_model|n_blocks|n_heads|max_pos|window|expert_hidden|n_experts|top_k|thought|rsn_dim' | head -30", "description": "Inspect q28 checkpoint config without loading w … [8 caractères tronqués]`
+
+  ```
+Archive:  work/nuit-26-11/q28.pt
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+    17930  1980-00-00 00:00   q28/data.pkl
+        1  1980-00-00 00:00   q28/.format_version
+        2  1980-00-00 00:00   q28/.storage_alignment
+        6  1980-00-00 00:00   q28/byteorder
+   917504  1980-00-00 00:00   q28/data/0
+  7340032  1980-00-00 00:00   q28/data/1
+     3584  1980-00-00 00:00   q28/data/2
+vocabq
+d_modelq
+n_blocksq
+n_headsq
+expert_hiddenq
+n_expertsq
+top_kq	K
+windowq
+max_posq
+thought_stepsq
+rsn_dimq
+thought.weightr=
+thought.biasrF
+thought_in.weightrO
+thought_in.biasrX
+thoughtr*
+thought_inr,
+  ```
+
+- **bash** `{"command": "grep -rn 'r31' reports/rapport-r31* tools/r31* | head -20; git status --short | head -20", "description": "Check R31 files and git status"}`
+
+  ```
+reports/rapport-r31-baseline.md:4:- **Mesure** : `python3 tools/r31_baseline.py --date 2026-12-18` → exit 0, `criteres_ok=True`, JSON strict `reports/r31-baseline.json` relu ; `python3 -m unittest tools.tests.test_r31_baseline -v` → **4/4 OK** (0,892 s).
+reports/rapport-r31-baseline.md:5:- **Dispositif** : extracteur déterministe de surface (regex/lexique, sans apprentissage ni oracle) lisant uniquement `instruction` et `entree` ; contexte = texte entre `Gist :` et `Question :` ; cible = maison nommée dans l'instruction ou la question ; phrase `Le sceau de la maison X porte le code XX-999.` repérée dans le contexte, section citée, `inconnu` si mode refuser/absent ; évaluation de `work/r31-jeux-bornes/test.jsonl` (24) et `controles_negatifs.jsonl` (72) par instruction avec exactitude/format/citation/contenu, plus ablations entrée fermée et mélange cyclique des contextes ; critères pré-enregistrés dans `CRITERES_PRE_ENREGISTRES` (SHA-256 `8bd62b8443abd7d0ac876192ca4be8f3af71ffb2d4d1c6da30ff4dd7b72d4563`).
+reports/rapport-r31-baseline.md:9:- **Prochaine action** : utiliser 24/24 et 72/72 comme plancher descriptif avant SFT sur `work/r31-jeux-bornes/train.jsonl` ; comparer le SFT (séle
+… [3923 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 -c \"import torch; print(torch.__version__, torch.cuda.is_available())\" 2>&1; ~/gpu-env/bin/python -c \"import torch; print(torch.__version__, torch.cuda.is_available())\" 2>&1 | tail -1", "description": "Check torch in system and gpu env"}`
+
+  ```
+2.16.0+cu132 True
+2.11.0+cu130 True
+  ```
+
+- **bash** `{"command": "sed -n '1,80p' tools/tests/test_r31_baseline.py", "description": "Read existing R31 test style"}`
+
+  ```
+"""Tests rapides (<10 s) de la baseline classique R31 bornée (étape 1b).
+
+Couvre : extracteur déterministe de surface sans oracle, évaluation test + contrôles
+négatifs fournis (closed-book / wrong-gist) + ablations entrée fermée / entrée mélangée,
+métriques exactitude / format / citation par instruction, JSON strict, CLI et
+déterminisme, intégrité des livrables. Aucun GPU, aucun fichier existant modifié.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+for _p in (RACINE, RACINE / "tools"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import r31_baseline as rb  # noqa: E402
+
+INSTR_REPONDRE = (
+    "Réponds à la question en une phrase courte, en te fondant uniquement sur le document. "
+    "Termine ta réponse par « (section N) » où N est le numéro de la section qui contient "
+    "l'information. Si l'information n'est pas dans le document, écris exactement « inconnu »."
+)
+INSTR_RESUMER = (
+    "Résume le document en une phrase courte (30 mots maximum) et sans rien inventer. "
+    "Inclus le code du sceau de la maison Dorval et te
+… [2193 caractères tronqués]
+  ```
+
+- **bash** `{"command": "timeout 60 python3 - <<'EOF'\nimport torch,time\nt=time.time()\nck=torch.load('work/nuit-26-11/q28.pt',map_location='cpu',weights_only=False)\nprint('loaded',round(time.time()-t,1),'s', ck.keys())\nprint({k:ck['config'][k] for k in ck['config'] if k in ['vocab','d_model','n_blocks','n_h … [146 caractères tronqués]`
+
+  ```
+loaded 0.3 s dict_keys(['config', 'state', 'pas_cumules'])
+{'vocab': 256, 'd_model': 896, 'n_blocks': 6, 'n_heads': 4, 'expert_hidden': 896, 'n_experts': 8, 'top_k': 2, 'window': 256, 'max_pos': 2048, 'thought_steps': 2, 'rsn_dim': 120}
+  ```
+
+- **bash** `{"command": "timeout 90 python3 - <<'EOF'\nimport torch,time\nfrom tools.native_model import NativeConfig, NativeModel\nck=torch.load('work/nuit-26-11/q28.pt',map_location='cpu',weights_only=False)\ncfg=NativeConfig(**{k:v for k,v in ck['config'].items() if k in NativeConfig.__annotations__})\nm=Nat … [375 caractères tronqués]`
+
+  ```
+threads 20 params 141935400
+L 256 forward s 0.22 torch.Size([1, 256, 256])
+L 512 forward s 0.4 torch.Size([1, 512, 256])
+  ```
+
+- **bash** `{"command": "grep -n 'def \\|format_ok\\|contenu_ok\\|citation_ok\\|code_attendu' tools/r31_baseline.py | head -60", "description": "Locate baseline metric functions"}`
+
+  ```
+42:        "contenu_ok": "si sortie attendue == 'inconnu' (refuser ou contrôle): sortie == 'inconnu'; sinon: code_attendu présent dans la sortie",
+43:        "format_ok": (
+49:        "citation_ok": "citation prédite == citation attendue ('(section N)' ou 'aucune')",
+72:def hache(texte: str) -> str:
+76:def hache_criteres(criteres: dict) -> str:
+80:def charger_jsonl(chemin: str | pathlib.Path) -> list[dict]:
+85:def extraire_contexte(entree: str) -> str:
+93:def extraire_question(entree: str) -> str:
+98:def decouper_sections(contexte: str) -> list[tuple[int | None, str]]:
+111:def detecter_mode(instruction: str) -> str:
+124:def extraire_cible(instruction: str, question: str) -> str | None:
+132:def reponse_inconnue(mode: str, cible: str | None) -> dict:
+137:def predire(entree: str, instruction: str) -> dict:
+181:def predire_exemple(exemple: dict) -> dict:
+186:def format_ok(tache: str, sortie: str, entree: str) -> bool:
+202:def noter(exemple: dict, pred: dict) -> dict:
+208:        code = exemple.get("code_attendu")
+210:    reference = exemple.get("code_attendu") or exemple.get("code_cible")
+214:        "format": format_ok(tache, pred["sortie"], exemple["entree"]),
+221:def _stats(lignes: 
+… [984 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '100,260p' tools/r31_baseline.py", "description": "Read baseline prediction and metrics"}`
+
+  ```
+return []
+    bornes = list(RE_SECTION.finditer(contexte))
+    if not bornes:
+        return [(None, contexte.strip())]
+    sections = []
+    for i, m in enumerate(bornes):
+        fin = bornes[i + 1].start() if i + 1 < len(bornes) else len(contexte)
+        sections.append((int(m.group(1)), contexte[m.end():fin].strip()))
+    return sections
+
+
+def detecter_mode(instruction: str) -> str:
+    bas = instruction.lower()
+    if "extrais le span exact" in bas:
+        return "extraire"
+    if bas.startswith("résume le document"):
+        return "resumer"
+    if "termine ta réponse par" in bas:
+        return "repondre"
+    if "inconnu" in bas:
+        return "refuser"
+    return "refuser"
+
+
+def extraire_cible(instruction: str, question: str) -> str | None:
+    for texte in (instruction, question):
+        m = RE_MAISON.search(texte)
+        if m:
+            return m.group(1)
+    return None
+
+
+def reponse_inconnue(mode: str, cible: str | None) -> dict:
+    return {"sortie": "inconnu", "citation": "aucune", "section": None,
+            "code": None, "entite": cible, "mode": mode, "refus": True}
+
+
+def predire(entree: str, instruction: str) -> dict:
+    mode = detecter_mode(instruction)
+  
+… [4571 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json,pathlib,collections\nfor name in ['train','val','test','controles_negatifs']:\n    rows=[json.loads(l) for l in pathlib.Path(f\"work/r31-jeux-difficiles/{name}.jsonl\").read_text().splitlines() if l.strip()]\n    print(name, 'code_attendu none:',sum(r.get( … [291 caractères tronqués]`
+
+  ```
+train code_attendu none: 24 controle types Counter({None: 96})
+  sample keys/tache/code: [('repondre', 'NB-156', None), ('resumer', 'NB-156', None), ('extraire', 'NB-156', None), ('refuser', None, None)]
+val code_attendu none: 6 controle types Counter({None: 24})
+  sample keys/tache/code: [('repondre', 'LG-964', None), ('resumer', 'LG-964', None), ('extraire', 'LG-964', None), ('refuser', None, None)]
+test code_attendu none: 6 controle types Counter({None: 24})
+  sample keys/tache/code: [('repondre', 'XE-385', None), ('resumer', 'XE-385', None), ('extraire', 'XE-385', None), ('refuser', None, None)]
+controles_negatifs code_attendu none: 72 controle types Counter({'closed_book': 36, 'wrong_gist': 36})
+  sample keys/tache/code: [('repondre', None, 'XE-385'), ('repondre', None, 'XE-385'), ('repondre', None, 'MA-508'), ('repondre', None, 'MA-508')]
+  ```
+
+- **bash** `{"command": "df -h . | tail -1; ls -ld work/r31-sft 2>&1; nproc; free -g | head -2", "description": "Check disk, directory, CPU, memory"}`
+
+  ```
+/dev/mapper/system-root   11T  9,2T  1,7T  85% /home/stephane/Data13TB
+ls: cannot access 'work/r31-sft': No such file or directory
+40
+               total        used        free      shared  buff/cache   available
+Mem:             125          23           4           8         107         101
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de l'outil SFT/évaluation R31
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "content": "#!/usr/bin/env python3\n\"\"\"r31_sft.py — SFT natif et évaluation R31 (jeux bornés / difficiles).\n\nOutil autonome pour entraîner et évaluer un `NativeModel` (ex. q28) sur les\nJSONL R31 (champs `instruct … [23578 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "grep -n 'controles_ok\\|val_rows = _lire\\|def main' tools/r31_sft.py; python3 -m py_compile tools/r31_sft.py && echo OK; wc -l tools/r31_sft.py", "description": "Compile and check key lines"}`
+
+  ```
+386:def main(argv: list[str] | None = None) -> int:
+437:    val_rows = _lire(a.val) if a.val else None
+440:        val_rows = _lire(a.val) if a.val else None
+510:        "controles_ok": data["controles"]["controles"]["controle_negatif_ok"],
+OK
+525 tools/r31_sft.py
+  ```
+
+- **bash** `{"command": "sha256sum work/r31-jeux-difficiles/train.jsonl work/r31-jeux-difficiles/val.jsonl work/r31-jeux-difficiles/test.jsonl work/r31-jeux-difficiles/controles_negatifs.jsonl work/r31-jeux-bornes/train.jsonl work/r31-jeux-bornes/val.jsonl work/r31-jeux-bornes/test.jsonl work/r31-jeux-bornes/co … [77 caractères tronqués]`
+
+  ```
+af22193ed6e8a3f329368f8795e2adb3b9b40641c5ae0104964c02f25ab8c0ee  work/r31-jeux-difficiles/train.jsonl
+9065642babed25274e26809a37cee4d56dc601487fa364f17f116418bf978daf  work/r31-jeux-difficiles/val.jsonl
+f28ada236b94a1824a8acc7368cde52872c29e44e6a5adcd4a26b0544d1d11ea  work/r31-jeux-difficiles/test.jsonl
+6ced0ab55069fe87eb63df258b35a35bd8f7f2e3ecae6bc12505d9dc61ac5fd7  work/r31-jeux-difficiles/controles_negatifs.jsonl
+5dd825ef79f461b44552ece131c83e6618acd226b9f97aed254cbd9827215060  work/r31-jeux-bornes/train.jsonl
+174e8d846fc32e3bc436852f48d7987dc28abf279050105387cf0036967e160d  work/r31-jeux-bornes/val.jsonl
+6f682cd772a7f672b6322ac63ecdd92f037c66758b67701975e28ab41951e3cb  work/r31-jeux-bornes/test.jsonl
+304b58c80f0256de2145e4bb31e7cc34f2133c36bc167184ebd401b46c172967  work/r31-jeux-bornes/controles_negatifs.jsonl
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du pré-enregistrement et des tests CPU
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-sft/preregistrement.md", "content": "# Pré-enregistrement — SFT natif R31 (jeux bornés et difficiles)\n\nDate : 2026-12-18. Écrit **avant tout run GPU**. Seul un dry-run CPU (2–5 pas,\n2 exemples, et base q28 non entraînée sur 2 … [5818 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-sft/preregistrement.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_sft.py", "content": "\"\"\"Tests CPU rapides de l'outil SFT/évaluation R31 (`tools/r31_sft.py`).\n\nCouvre : format prompt/cible, masque de perte sur la réponse, troncature\nmaxlen, lecture JSONL (`sortie`/`cible`),  … [14758 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_sft.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests unitaires CPU de l'outil R31 SFT
+
+- **bash** `{"command": "python3 -m pytest tools/tests/test_r31_sft.py -q 2>&1 | tail -30", "description": "Run R31 SFT tests"}`
+
+  ```
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tools/tests/test_r31_sft.py::TestR31Sft::test_cli_bout_en_bout_petit_modele
+  /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py:183: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+    pertes.append({"pas": step, "perte": round(float(perte), 6),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 3.98s
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction d'un avertissement et du doublon de lecture
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "            pertes.append({\"pas\": step, \"perte\": round(float(perte), 6),\n                           \"s\": round(time.time() - t0, 3)})\n            print(f\"pas {step}/{pas} · perte {float(perte):. … [329 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "    val_rows = _lire(a.val) if a.val else None\n    train_rows = None if a.eval_seulement else _lire(a.train)\n    if a.eval_seulement:\n        val_rows = _lire(a.val) if a.val else None", "new_string": … [113 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "timeout 60 python3 - <<'EOF'\nimport torch,time\nfrom tools.r31_sft import charger_modele, charger_jsonl, construire_prompt, tronquer_prompt, generer_greedy_lot\nm,cfg=charger_modele('work/nuit-26-11/q28.pt','cpu')\nrows=charger_jsonl('work/r31-jeux-difficiles/test.jsonl')[:2]\nprompts= … [340 caractères tronqués]`
+
+  ```
+[2048, 2048]
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", line 214, in generer_greedy_lot
+    logits = m(x)["logits"]
+             ~^^^
+  File "/home/stephane/.local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stephane/.local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/native_model.py", line 121, in forward
+    x = self.embed(ids) + self.pos(torch.arange(s, device=ids.device) + pos_debut)[None]
+                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/.local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stephane/.local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1799, in _call
+… [635 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom tools.r31_sft import charger_modele, charger_jsonl, construire_prompt, tronquer_prompt\nm,cfg=charger_modele('work/nuit-26-11/q28.pt','cpu')\nprint('cfg.max_pos',cfg.max_pos,'m.cfg.max_pos',m.cfg.max_pos, 'pos weight',tuple(m.pos.weight.shape))\nrows=charger_json … [246 caractères tronqués]`
+
+  ```
+cfg.max_pos 2048 m.cfg.max_pos 2048 pos weight (2048, 896)
+[2048, 2048] max byte 195
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport torch\nfrom tools.r31_sft import charger_modele, charger_jsonl, construire_prompt, tronquer_prompt\nm,cfg=charger_modele('work/nuit-26-11/q28.pt','cpu')\nrows=charger_jsonl('work/r31-jeux-difficiles/test.jsonl')[:2]\nprompts=[tronquer_prompt(construire_prompt(r … [510 caractères tronqués]`
+
+  ```
+[2048, 2048] 195
+torch.Size([2, 2048]) 10 195 torch.int64
+ok torch.Size([2, 2048, 256])
+  ```
+
+- **bash** `{"command": "sed -n '196,235p' tools/r31_sft.py; python3 - <<'EOF'\nimport torch\nfrom tools.r31_sft import charger_modele, charger_jsonl, construire_prompt, tronquer_prompt, generer_greedy_lot\nm,cfg=charger_modele('work/nuit-26-11/q28.pt','cpu')\nrows=charger_jsonl('work/r31-jeux-difficiles/test.j … [500 caractères tronqués]`
+
+  ```
+dev = next(m.parameters()).device
+    max_pos = int(m.cfg.max_pos)
+    res: list[dict] = []
+    for debut_lot in range(0, len(prompts), lot):
+        batch = [p[:max_pos] if len(p) > max_pos else p for p in prompts[debut_lot:debut_lot + lot]]
+        seqs = [list(p) or [32] for p in batch]
+        debuts = [len(s) for s in seqs]
+        finis = [False] * len(seqs)
+        arrets = [False] * len(seqs)
+        for _ in range(max_octets):
+            if all(finis):
+                break
+            L = max(len(s) for s in seqs)
+            x = torch.zeros((len(seqs), L), dtype=torch.long, device=dev)
+            for i, s in enumerate(seqs):
+                tr = s[-max_pos:]
+                x[i, :len(tr)] = torch.tensor(tr, dtype=torch.long, device=dev)
+            with torch.no_grad():
+                logits = m(x)["logits"]
+            for i, s in enumerate(seqs):
+                if finis[i]:
+                    continue
+                n = min(len(s), max_pos)
+                nxt = int(logits[i, n - 1].argmax())
+                s.append(nxt)
+                if nxt == 10:
+                    finis[i] = True
+                    arrets[i] = True
+        for s, d, ar in zip(seqs, debuts
+… [578 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du dépassement `max_pos` en génération glissante
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "            L = max(len(s) for s in seqs)\n            x = torch.zeros((len(seqs), L), dtype=torch.long, device=dev)", "new_string": "            L = min(max(len(s) for s in seqs), max_pos)\n             … [63 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_sft.py", "old_string": "        # lot de 2 prompts de même longueur, sortie batchée identique\n        m3 = _ModeleFactice(b\"x\\n\")\n        res3 = rs.generer_greedy_lot(m3, [b\"Q: a\\nR:\", b\"Q: b\\nR:\"], max_oc … [703 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_sft.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m pytest tools/tests/test_r31_sft.py -q 2>&1 | tail -5", "description": "Re-run R31 SFT tests"}`
+
+  ```
+........                                                                 [100%]
+8 passed in 4.07s
+  ```
+
+- **bash** `{"command": "timeout 120 python3 - <<'EOF'\nimport time\nfrom tools.r31_sft import charger_modele, charger_jsonl, construire_prompt, tronquer_prompt, generer_greedy_lot\nm,cfg=charger_modele('work/nuit-26-11/q28.pt','cpu')\nrows=charger_jsonl('work/r31-jeux-difficiles/test.jsonl')[:2]\nprompts=[tron … [299 caractères tronqués]`
+
+  ```
+4 octets batch2 11.6 s [('R �', 4, False), ('«', 4, False)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dry-run CPU réel sur q28 (2 pas, 2 exemples)
+
+- **bash** `{"command": "timeout 300 python3 tools/r31_sft.py --train work/r31-jeux-difficiles/train.jsonl --val work/r31-jeux-difficiles/val.jsonl --test work/r31-jeux-difficiles/test.jsonl --controles work/r31-jeux-difficiles/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 2 --lot 2 --maxlen 2048 … [201 caractères tronqués]`
+
+  ```
+évaluation du checkpoint initial (base non entraînée)...
+entraînement: 2 exemples, 2 pas, lot 2, lr 0.0001, maxlen 2048, device cpu
+pas 1/2 · perte 3.3165 · 7.5s
+pas 2/2 · perte 3.1190 · 14.4s
+checkpoint sauvé: work/r31-sft/dry-run-q28.pt
+évaluation finale...
+{"json": "work/r31-sft/dry-run-q28.json", "sortie": "work/r31-sft/dry-run-q28.pt", "test_exactitude": "0/2", "controles_inconnu": "0/2", "duree_s": 124.779}
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json,pathlib\np=pathlib.Path('work/r31-sft/dry-run-q28.json')\ndef bad(x): raise ValueError(x)\nd=json.loads(p.read_text(),parse_constant=bad)\nprint('size',p.stat().st_size,'keys',sorted(d.keys()))\nfor k in ('base_non_entraine','val','test','controles'):\n    … [511 caractères tronqués]`
+
+  ```
+size 21475 keys ['base_non_entraine', 'checkpoint', 'comparaison_baseline', 'controles', 'criteres_pre_enregistres', 'date', 'duree_s', 'entrainement', 'format', 'outil', 'parametres', 'schema', 'test', 'val', 'version']
+base.test {'ok': 0, 'n': 2, 'taux': 0.0} base.controles {'n': 2, 'inconnu_ok': 0, 'inconnu_taux': 0.0, 'code_cible_emis': 0, 'controle_negatif_ok': False, 'par_type': {'closed_book': {'n': 1, 'inconnu_ok': 0, 'code_cible_emis': 0, 'exactitude_ok': 0}, 'wrong_gist': {'n': 1, 'inconnu_ok': 0, 'code_cible_emis': 0, 'exactitude_ok': 0}}}
+val {'ok': 0, 'n': 2, 'taux': 0.0} {'ok': 0, 'n': 2, 'taux': 0.0}
+test {'ok': 0, 'n': 2, 'taux': 0.0} {'ok': 0, 'n': 2, 'taux': 0.0}
+controles {'ok': 0, 'n': 2, 'taux': 0.0} {'n': 2, 'inconnu_ok': 0, 'inconnu_taux': 0.0, 'code_cible_emis': 0, 'controle_negatif_ok': False, 'par_type': {'closed_book': {'n': 1, 'inconnu_ok': 0, 'code_cible_emis': 0, 'exactitude_ok': 0}, 'wrong_gist': {'n': 1, 'inconnu_ok': 0, 'code_cible_emis': 0, 'exactitude_ok': 0}}}
+entrainement {'pas': 2, 'lot': 2, 'lr': 0.0001, 'maxlen': 2048, 'seed': 1, 'duree_s': 14.373, 'pertes': [{'pas': 1, 'perte': 3.31653, 's': 7.484}, {'pas': 2, 'perte': 3.118983, 's': 14.372}
+… [570 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la work/r31-sft/; python3 - <<'EOF'\nimport torch\nfrom tools.r31_sft import charger_modele\nm,cfg=charger_modele('work/r31-sft/dry-run-q28.pt','cpu')\nprint('dry-run checkpoint loads', cfg.max_pos, m.nb_parametres())\nEOF", "description": "Verify dry-run checkpoint reload"}`
+
+  ```
+total 554508
+drwxr-xr-x. 1 stephane stephane        96 18 déc 20:37 .
+drwxr-xr-x. 1 stephane stephane      9024 18 déc 20:32 ..
+-rw-r--r--. 1 stephane stephane     21475 18 déc 20:37 dry-run-q28.json
+-rw-r--r--. 1 stephane stephane 567783317 18 déc 20:36 dry-run-q28.pt
+-rw-------. 1 stephane stephane      6027 18 déc 20:32 preregistrement.md
+dry-run checkpoint loads 2048 141935400
+  ```
+
+- **bash** `{"command": "grep -n '^work\\|work/' .gitignore 2>/dev/null | head; git status --short -- tools/r31_sft.py tools/tests/test_r31_sft.py reports/rapport-r31-sft.md work/r31-sft | head -20", "description": "Check gitignore and our files status"}`
+
+  ```
+27:work/
+?? tools/r31_sft.py
+?? tools/tests/test_r31_sft.py
+  ```
+
+- **bash** `{"command": "python3 -m pytest tools/tests/test_r31_sft.py -q 2>&1 | tail -5; python3 -m unittest tools.tests.test_r31_sft -q 2>&1 | tail -4", "description": "Run pytest and unittest suites"}`
+
+  ```
+........                                                                 [100%]
+8 passed in 3.98s
+----------------------------------------------------------------------
+Ran 8 tests in 2.032s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de préparation R31 SFT
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-sft.md", "content": "# Rapport — préparation SFT natif R31 (étape 1/1b/difficile)\n\n- **Statut** : outil et pré-enregistrement prêts, **aucun run GPU exécuté**, **aucun chiffre GPU** dans\n  cette fiche. Seul un dry- … [5564 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-sft.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des fichiers et de l'état git
+
+- **bash** `{"command": "ls -la tools/r31_sft.py tools/tests/test_r31_sft.py reports/rapport-r31-sft.md work/r31-sft/; git status --short -- tools/r31_sft.py tools/tests/test_r31_sft.py reports/rapport-r31-sft.md work/r31-sft; python3 tools/r31_sft.py --help | head -20", "description": "Verify deliverables and  … [10 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane  5818 18 déc 20:39 reports/rapport-r31-sft.md
+-rw-------. 1 stephane stephane 22551 18 déc 20:34 tools/r31_sft.py
+-rw-------. 1 stephane stephane 14266 18 déc 20:34 tools/tests/test_r31_sft.py
+
+work/r31-sft/:
+total 554508
+drwxr-xr-x. 1 stephane stephane        96 18 déc 20:37 .
+drwxr-xr-x. 1 stephane stephane      9024 18 déc 20:32 ..
+-rw-r--r--. 1 stephane stephane     21475 18 déc 20:37 dry-run-q28.json
+-rw-r--r--. 1 stephane stephane 567783317 18 déc 20:36 dry-run-q28.pt
+-rw-------. 1 stephane stephane      6027 18 déc 20:32 preregistrement.md
+?? reports/rapport-r31-sft.md
+?? tools/r31_sft.py
+?? tools/tests/test_r31_sft.py
+usage: r31_sft.py [-h] [--train TRAIN] [--val VAL] [--test TEST]
+                  [--controles CONTROLES] [--init INIT] [--pas PAS]
+                  [--lot LOT] [--lr LR] [--maxlen MAXLEN] [--seed SEED]
+                  [--device DEVICE] [--json JSON] [--sortie SORTIE]
+                  [--max-octets MAX_OCTETS] [--lot-eval LOT_EVAL]
+                  [--limite LIMITE] [--eval-seulement] [--sans-base]
+                  [--log-tous LOG_TOUS]
+
+SFT natif + évaluation R31
+
+options:
+  -h, --help            show this help message a
+… [121 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short | grep -E 'r31_sft|r31-sft|r31-jeux-difficiles|r31_jeux|sft_natif|native_model|n1_neural' | head -20", "description": "Check no existing target files modified"}`
+
+  ```
+?? reports/rapport-r31-sft.md
+?? tools/r31_sft.py
+?? tools/tests/test_r31_sft.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Transmission du résultat à l'agent parent
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "R31 SFT prêt (aucun GPU, aucun fichier existant modifié, aucun commit).\nFichiers créés : tools/r31_sft.py ; tools/tests/test_r31_sft.py ; reports/rapport-r31-sft.md ; work/r31-sft/preregistrement.md ; work/r31-sft/dry-run-q28.json (+  … [2139 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+⏵ Rapport final R31 SFT
+1. **fait** — Outil `tools/r31_sft.py` créé (format, SFT perte réponse seule, évaluation greedy contrôles/JSON strict) + dry-run CPU q28 2 pas / 2 exemples validé.
+2. **fichiers** — `tools/r31_sft.py`, `tools/tests/test_r31_sft.py`, `reports/rapport-r31-sft.md`, `work/r31-sft/preregistrement.md`, `work/r31-sft/dry-run-q28.json` (+ `dry-run-q28.pt`).
+3. **mesure** — `python3 tools/r31_sft.py --device cpu --limite 2 --pas 2 --lot 2 --max-octets 8 --lot-eval 2 --json work/r31-sft/dry-run-q28.json --sortie work/r31-sft/dry-run-q28.pt` → exit 0, pertes 3,3165→3,1190, 124,8 s ; pytest `tools/tests/test_r31_sft.py` → 8 passed (3,98 s).
+4. **contrôle négatif** — Base q28 non entraînée : test 0/2 exactitude, contrôles `inconnu` 0/2 ; après 2 pas : test 0/2, contrôles `inconnu` 0/2 ; les contrôles échouent dès qu’ils ne renvoient pas exactement `inconnu` ou émettent `code_cible`.
+5. **ce qui pourrait le rendre faux** — Troncature tête/queue à 2048 coupe la section du fait sur 46/96 train et 12/24 test ; mémorisation possible sur 96 exemples ; contrôles satisfaits par un `inconnu` réflexe.
+6. **limites** — Aucun run GPU ni mesure 800 pas / 24 test / 72 contrôles ; pas de sélection multi-checkpoints ; dry-run limité à 2 pas et 2 exemples.
+7. **prochaine action** — Lancer la commande GPU prête : `CUDA_VISIBLE_DEVICES=... ~/gpu-env/bin/python tools/r31_sft.py --train work/r31-jeux-difficiles/train.jsonl --val work/r31-jeux-difficiles/val.jsonl --test work/r31-jeux-difficiles/test.jsonl --controles work/r31-jeux-difficiles/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --json reports/r31-sft.json --sortie work/r31-sft/q28-r31.pt`.
+8. **diff d'état** — Outil SFT/évaluation R31 créé (tools/r31_sft.py), pré-enregistrement work/r31-sft/preregistrement.md, tests CPU 8/8 verts, dry-run CPU q28 2 pas (base 0/2 test, 0/2 inconnu) ; aucun run GPU. Prochaine action : lancer la commande GPU 800 pas et comparer au 6/24.
+9. **commit** — aucun.
+10. **blocage** — aucun.
+

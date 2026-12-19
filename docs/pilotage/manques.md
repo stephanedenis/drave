@@ -36,7 +36,7 @@
 
 ## 2. Natif (N)
 
-- **N1 neural sous le seuil.** Naturel 10× : **13/61 (21,31 %), F1 0,474** (32k : F1 0,505,
+- **N1 neural sous le seuil.** Naturel 10× : 40k **14/61 (22,95 %)** F1 0,4909, littérature 42/300 ; 48k littérature 45/300 ; 24k **13/61** ; 32k F1 0,505,
   littérature 10,67 %, externe 6,6 %) ; critère 50 % / F1 0,5 non atteint ; **N1 classique reste
   défaut** ; décodages par rôles, sous-chaînes et beam l4 **négatifs** (8/61 F1 0,3730 / 0,3718 / 0,3733 vs standard 9/61 F1 0,4308) ([naturel](../../reports/rapport-n1-neural-naturel-10x.md) · [rôles](../../reports/rapport-n1-decodage-roles.md) · [sous-chaînes](../../reports/rapport-n1-decodage-souschaines.md) · [beam](../../reports/rapport-n1-decodage-beam.md)).
 - **N2 — porte propre à 2,6835** (manque 0,1835), **palier 1 v4 non validé**, **corpus propre large 29,06 Mo prêt** (0 contamination) (aucun candidat ne
