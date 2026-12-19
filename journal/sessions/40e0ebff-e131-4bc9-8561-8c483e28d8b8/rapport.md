@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 9.6 h |
+| Durée | 9.9 h |
 | Tours | 3 |
-| Messages | 699 |
-| Appels d'outils | 785 |
-| Fichiers touchés | 15 |
-| Commandes | 655 |
-| Sous-agents | 29 |
-| Commits | 12 |
+| Messages | 722 |
+| Appels d'outils | 809 |
+| Fichiers touchés | 20 |
+| Commandes | 670 |
+| Sous-agents | 33 |
+| Commits | 13 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*49 appels d'outils.* Actions notables :
+*73 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 31 autres
+- … et 55 autres
 
 **Synthèse produite :**
 
-⏵ Je vérifie le commit d'état et la progression des jobs locaux
+⏵ J'attends la fin de N1 40k et du commit de vague 1
 
 ## 3. Travail accompli
 
@@ -174,6 +174,11 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-48k.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seeds23.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_40k_48k.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_nuit_1218.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-32sections.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_32sections.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/suivi.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1218.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -206,6 +211,10 @@ Les décisions restantes (run 30B
 - tour 2 — N1 décodage beam contraint
 - tour 3 — N4.17 multi-seed N4.16
 - tour 3 — A6.2 latence réelle
+- tour 3 — R31 jeux restitution SFT
+- tour 3 — N4.18 variante 1354 paires
+- tour 3 — R31 jeux bornés gist
+- tour 3 — N2 corpus propre large
 
 ### Commandes exécutées (échantillon)
 
@@ -249,7 +258,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 615 autres
+- … et 630 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -377,7 +386,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-34 sorties en erreur ou divergentes. Les premières :
+35 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -409,4 +418,5 @@ Les décisions restantes (run 30B
 - Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12)" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165
 - Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON" | 
 

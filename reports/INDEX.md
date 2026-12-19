@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1162 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1165 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -44,6 +44,7 @@
 | [rapport-a6.2-int4-graine-reelle.md](rapport-a6.2-int4-graine-reelle.md) | A6.2 — int4 groupé G=32 à la graine réelle (politique à init aléatoire, seeds 0/1/2) : porte **ATTEINTE 3/3** |
 | [rapport-a6.2-int4-robustesse-en2.md](rapport-a6.2-int4-robustesse-en2.md) | A6.2 — robustesse int4 groupé G=32 : NÉGATIF qualité sur `wikitext2_test.txt` et `corpus_en.txt` |
 | [rapport-a6.2-int4-robustesse.md](rapport-a6.2-int4-robustesse.md) | A6.2 — robustesse de int4 groupé G=32 : porte tenue sur A (graine 7), négatif nommé sur B (corpus FR) |
+| [rapport-a6.2-latence.md](rapport-a6.2-latence.md) | A6.2 — latence réelle des régimes de flux (petit MoE, CPU) : le flux d'octets n'est pas corrélé au temps ici |
 | [rapport-a6.2-residence.md](rapport-a6.2-residence.md) | A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures |
 | [rapport-a6.2-routage-appris.md](rapport-a6.2-routage-appris.md) | A6.2 — routage appris avec le coût de flux : ÷2 d'experts routés au mieux sur le petit MoE local, pas de run 30B |
 | [rapport-a80-audit-final.md](rapport-a80-audit-final.md) | A8.0 — audit final : 19/33, les 14 restantes classées |
@@ -582,6 +583,7 @@
 | [rapport-n4-14-seed2.md](rapport-n4-14-seed2.md) | N4.14 — Stabilité au second seed (seed=2) du train N4.13 |
 | [rapport-n4-15-multiseed.md](rapport-n4-15-multiseed.md) | N4.15 — Stabilité multi-seed (5 seeds) de N4.13/N4.14 |
 | [rapport-n4-16-diacritiques-ile.md](rapport-n4-16-diacritiques-ile.md) | N4.16 — 30 mots accentués variés dont `î` ajoutés au train N4.11 : 76/80 exact (95,00 %), négatif nommé vs N4.13 |
+| [rapport-n4-17-multiseed.md](rapport-n4-17-multiseed.md) | N4.17 — Stabilité multi-seed (5 seeds) de N4.16 : NEGATIF_N4_17_SEED_SOUS_64 |
 | [rapport-n4-9-regles-analogues.md](rapport-n4-9-regles-analogues.md) | N4.9 — règles analogues : **9/20 exact sur règles inédites** (0/10 crochets, 9/10 trois_fois) contre 0/20 avant ; N4.10 analogie de casse : **0/20** (négatif) |
 | [rapport-n4-9-terminateur.md](rapport-n4-9-terminateur.md) | N4.9 — l'arrêt s'apprend : jeton de fin `\n` → **exact 35/40** au 142 M q28 (0/40 sans), 28/40 au 34 M ; les règles inédites restent 0/20 |
 | [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente) |
@@ -994,6 +996,7 @@
 | [rapport-r13.4-graines.md](rapport-r13.4-graines.md) | R13.4 — deux graines : le BPE 512 est dans le bruit, le 1024 perd |
 | [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
+| [rapport-r31-jeux.md](rapport-r31-jeux.md) | R31 — Jeux de restitution SFT (étape 1) |
 | [rapport-r41-bloc-tableaux.md](rapport-r41-bloc-tableaux.md) | R4.1 — le bloc tableaux : 996 cellules, 802 exactes à leur place, le texte plat rate 3/3 |
 | [rapport-r42-bloc-code.md](rapport-r42-bloc-code.md) | R4.2 — le bloc code : 294 fichiers, 453 038 nœuds, 24/24 extraits exécutés |
 | [rapport-r43-bloc-maths.md](rapport-r43-bloc-maths.md) | R4.3 — le bloc maths : 32 formules exactes, 10/10 dérivées, l'oracle sympy d'accord |

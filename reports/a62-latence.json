@@ -1,0 +1,756 @@
+{
+ "schema": "drave.a6.2-latence",
+ "version": 1,
+ "date": "2026-12-18T19:08:33-05:00",
+ "ligne": "A6.2",
+ "titre": "A6.2 — latence réelle des régimes de flux (f32/top-2/dense/int4 G=32/int8)",
+ "preregistrage": {
+  "avant_execution": true,
+  "fichier": "reports/rapport-a6.2-latence.md",
+  "question": "Sur ce petit MoE CPU (test 20000..21024, seq 128, politique apprise top-1), le temps de passage réel est-il corrélé au flux d'octets d'experts par jeton (727 920 à 37 269 504 o) ?",
+  "attendu": "Pas de corrélation causale attendue : le forward existant fait des matmuls denses f32 sur tous les experts (masquage ensuite) et les modèles quantifiés sont des copies f32 déquantifiées, sans kernel sparse/int ; temps du même ordre, corrélation faible ou non monotone dominée par le bruit. PPL identique à chaque passe ; poids aléatoires = PPL changée.",
+  "seuil_cache": null,
+  "nature": "descriptif, sans seuil de corrélation fixé"
+ },
+ "dispositif": {
+  "modele": {
+   "chemin": "work/n2h/base-propre.drvm",
+   "octets_fichier": 47278428,
+   "sha256_avant": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+   "sha256_apres": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+   "n_blocks": 6,
+   "n_experts": 8,
+   "top_k_oracle": 2,
+   "d_model": 224,
+   "expert_hidden": 288
+  },
+  "corpus": {
+   "chemin": "data/corpus_en_val.txt",
+   "octets_fichier": 2032162,
+   "sha256": "958eb2e119c354de9109df2c3fa6385fd1d212c7a62d6c5679e556f0de96a0d5",
+   "slices": {
+    "offsets_octets": {
+     "train": [
+      0,
+      2048
+     ],
+     "dev": [
+      10000,
+      10512
+     ],
+     "test": [
+      20000,
+      21024
+     ]
+    },
+    "tailles_octets": {
+     "train": 2048,
+     "dev": 512,
+     "test": 1024
+    },
+    "sha256": {
+     "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+     "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+     "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+    },
+    "fuite_octets": 0
+   }
+  },
+  "politique": {
+   "type_features": "etat",
+   "k": 1,
+   "epochs": 250,
+   "lr": 0.05,
+   "l2_candidats": [
+    0.0001,
+    0.01
+   ],
+   "l2_choisie": 0.0001,
+   "score_dev": 0.9954,
+   "graine": 20261218,
+   "entraine_sur": "train 0..2048 (dev pour L2), test jamais lu"
+  },
+  "protocole": {
+   "chronometre": "time.perf_counter() autour de a62_routage_appris.eval_perplexite sur region test (passe complète incluant log_softmax/NLL)",
+   "hors_chronometre": [
+    "chargement modele",
+    "collecte train/dev",
+    "entrainement politique",
+    "quantification/copie",
+    "verifications"
+   ],
+   "chaudes": 2,
+   "repetitions": 5,
+   "threads_torch": 1,
+   "device": "cpu",
+   "seq": 128,
+   "n_fenetres": 8,
+   "jetons_traites_par_passe": 1024,
+   "jetons_nll_par_passe": 1016,
+   "base_ms_par_jeton": "durée / 1024 positions traitées (8 fenêtres × 128), NLL sur 1016 cibles"
+  }
+ },
+ "resultats": {
+  "f32_appris_top1": {
+   "nom": "f32_appris_top1",
+   "description": "référence f32, politique apprise top-1 k=1",
+   "k": 1,
+   "flux_octets_par_jeton": 4658688,
+   "flux_detail": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "octets_donnees_par_jeton": 4658688,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 4658688,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "quantification": null,
+   "ppl_attendue": 32.2952,
+   "controle_negatif": false,
+   "perplexite_test": 32.2952,
+   "perplexite_brute_moyenne_nll": 32.295241,
+   "ppl_chaque_passe": [
+    32.2952,
+    32.2952,
+    32.2952,
+    32.2952,
+    32.2952
+   ],
+   "tokens_nll_par_passe": 1016,
+   "determinisme": {
+    "ppl_identique": true,
+    "nll_bit_identique": true,
+    "ecart_nll_max": 0.0,
+    "ppl_chauffe": [
+     32.2952,
+     32.2952
+    ],
+    "ppl_chauffe_identique_aux_passes": true
+   },
+   "statistiques": {
+    "n_passes": 5,
+    "durees_s": [
+     0.684682,
+     0.707207,
+     0.720109,
+     0.695284,
+     0.710898
+    ],
+    "duree_moyenne_s": 0.703636,
+    "duree_mediane_s": 0.707207,
+    "duree_min_s": 0.684682,
+    "duree_max_s": 0.720109,
+    "ecart_type_s": 0.013837,
+    "etendue_s": 0.035427,
+    "ms_par_jeton": [
+     0.6686,
+     0.6906,
+     0.7032,
+     0.679,
+     0.6942
+    ],
+    "ms_par_jeton_moyen": 0.6871,
+    "ms_par_jeton_median": 0.6906,
+    "ms_par_jeton_ecart_type": 0.0135,
+    "ms_par_jeton_etendue": 0.0346,
+    "jetons_par_s": [
+     1495.585,
+     1447.949,
+     1422.007,
+     1472.778,
+     1440.431
+    ],
+    "jetons_par_s_moyen": 1455.75,
+    "jetons_par_s_min": 1422.007,
+    "jetons_par_s_max": 1495.585,
+    "jetons_par_passe": 1024,
+    "base_ms_par_jeton": "durée murale (s) × 1000 / jetons_par_passe"
+   },
+   "mesure": {
+    "chaudes": 2,
+    "repetitions": 5,
+    "jetons_traites_par_passe": 1024,
+    "fenetres_par_passe": 8,
+    "seq": 128,
+    "chrono": "time.perf_counter() autour de a62.eval_perplexite (passe complète incluant log_softmax/NLL)"
+   }
+  },
+  "f32_oracle_top2": {
+   "nom": "f32_oracle_top2",
+   "description": "routeur existant top-2 f32 (oracle), k=2",
+   "k": 2,
+   "flux_octets_par_jeton": 9317376,
+   "flux_detail": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 2,
+    "octets_donnees_par_jeton": 9317376,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 9317376,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 1.0,
+    "reduction_flux_vs_dense_f32": 4.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "quantification": null,
+   "ppl_attendue": 35.987,
+   "controle_negatif": false,
+   "perplexite_test": 35.987,
+   "perplexite_brute_moyenne_nll": 35.987024,
+   "ppl_chaque_passe": [
+    35.987,
+    35.987,
+    35.987,
+    35.987,
+    35.987
+   ],
+   "tokens_nll_par_passe": 1016,
+   "determinisme": {
+    "ppl_identique": true,
+    "nll_bit_identique": true,
+    "ecart_nll_max": 0.0,
+    "ppl_chauffe": [
+     35.987,
+     35.987
+    ],
+    "ppl_chauffe_identique_aux_passes": true
+   },
+   "statistiques": {
+    "n_passes": 5,
+    "durees_s": [
+     0.670031,
+     0.691173,
+     0.665863,
+     0.715303,
+     0.689946
+    ],
+    "duree_moyenne_s": 0.686463,
+    "duree_mediane_s": 0.689946,
+    "duree_min_s": 0.665863,
+    "duree_max_s": 0.715303,
+    "ecart_type_s": 0.019751,
+    "etendue_s": 0.04944,
+    "ms_par_jeton": [
+     0.6543,
+     0.675,
+     0.6503,
+     0.6985,
+     0.6738
+    ],
+    "ms_par_jeton_moyen": 0.6704,
+    "ms_par_jeton_median": 0.6738,
+    "ms_par_jeton_ecart_type": 0.0193,
+    "ms_par_jeton_etendue": 0.0483,
+    "jetons_par_s": [
+     1528.286,
+     1481.539,
+     1537.854,
+     1431.561,
+     1484.173
+    ],
+    "jetons_par_s_moyen": 1492.683,
+    "jetons_par_s_min": 1431.561,
+    "jetons_par_s_max": 1537.854,
+    "jetons_par_passe": 1024,
+    "base_ms_par_jeton": "durée murale (s) × 1000 / jetons_par_passe"
+   },
+   "mesure": {
+    "chaudes": 2,
+    "repetitions": 5,
+    "jetons_traites_par_passe": 1024,
+    "fenetres_par_passe": 8,
+    "seq": 128,
+    "chrono": "time.perf_counter() autour de a62.eval_perplexite (passe complète incluant log_softmax/NLL)"
+   }
+  },
+  "dense_f32": {
+   "nom": "dense_f32",
+   "description": "dense f32 (tous les experts), k=ne",
+   "k": 8,
+   "flux_octets_par_jeton": 37269504,
+   "flux_detail": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 8,
+    "octets_donnees_par_jeton": 37269504,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 37269504,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 0.25,
+    "reduction_flux_vs_dense_f32": 1.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "quantification": null,
+   "ppl_attendue": null,
+   "controle_negatif": false,
+   "perplexite_test": 51.0936,
+   "perplexite_brute_moyenne_nll": 51.093573,
+   "ppl_chaque_passe": [
+    51.0936,
+    51.0936,
+    51.0936,
+    51.0936,
+    51.0936
+   ],
+   "tokens_nll_par_passe": 1016,
+   "determinisme": {
+    "ppl_identique": true,
+    "nll_bit_identique": true,
+    "ecart_nll_max": 0.0,
+    "ppl_chauffe": [
+     51.0936,
+     51.0936
+    ],
+    "ppl_chauffe_identique_aux_passes": true
+   },
+   "statistiques": {
+    "n_passes": 5,
+    "durees_s": [
+     0.671767,
+     0.700861,
+     0.71672,
+     0.680455,
+     0.691019
+    ],
+    "duree_moyenne_s": 0.692165,
+    "duree_mediane_s": 0.691019,
+    "duree_min_s": 0.671767,
+    "duree_max_s": 0.71672,
+    "ecart_type_s": 0.017558,
+    "etendue_s": 0.044953,
+    "ms_par_jeton": [
+     0.656,
+     0.6844,
+     0.6999,
+     0.6645,
+     0.6748
+    ],
+    "ms_par_jeton_moyen": 0.6759,
+    "ms_par_jeton_median": 0.6748,
+    "ms_par_jeton_ecart_type": 0.0171,
+    "ms_par_jeton_etendue": 0.0439,
+    "jetons_par_s": [
+     1524.337,
+     1461.061,
+     1428.73,
+     1504.875,
+     1481.869
+    ],
+    "jetons_par_s_moyen": 1480.174,
+    "jetons_par_s_min": 1428.73,
+    "jetons_par_s_max": 1524.337,
+    "jetons_par_passe": 1024,
+    "base_ms_par_jeton": "durée murale (s) × 1000 / jetons_par_passe"
+   },
+   "mesure": {
+    "chaudes": 2,
+    "repetitions": 5,
+    "jetons_traites_par_passe": 1024,
+    "fenetres_par_passe": 8,
+    "seq": 128,
+    "chrono": "time.perf_counter() autour de a62.eval_perplexite (passe complète incluant log_softmax/NLL)"
+   }
+  },
+  "int4_g32_appris_top1": {
+   "nom": "int4_g32_appris_top1",
+   "description": "experts int4 groupé G=32, politique apprise top-1",
+   "k": 1,
+   "flux_octets_par_jeton": 727920,
+   "flux_detail": {
+    "schema": "int4_g32",
+    "bits_par_parametre": 4,
+    "echelle": "par_groupe",
+    "G": 32,
+    "k_experts_par_jeton_par_bloc": 1,
+    "octets_donnees_par_jeton": 582336,
+    "octets_echelles_par_jeton": 145584,
+    "octets_experts_par_jeton": 727920,
+    "bits_effectifs_par_parametre": 5.0,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 12.8,
+    "reduction_flux_vs_dense_f32": 51.2,
+    "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))"
+   },
+   "quantification": {
+    "schema": "int4_g32",
+    "bits_par_parametre": 4,
+    "G": 32,
+    "n_tenseurs_experts": 30,
+    "n_echelles": 291168,
+    "echelle_min": 0.00394272,
+    "echelle_max": 0.04229904,
+    "echelle_moyenne": 0.01756236,
+    "erreur_abs_max": 0.02014132,
+    "erreur_rel_max": 0.07119207,
+    "erreur_rel_moyenne": 0.0693692
+   },
+   "ppl_attendue": 32.4768,
+   "controle_negatif": false,
+   "perplexite_test": 32.4768,
+   "perplexite_brute_moyenne_nll": 32.476784,
+   "ppl_chaque_passe": [
+    32.4768,
+    32.4768,
+    32.4768,
+    32.4768,
+    32.4768
+   ],
+   "tokens_nll_par_passe": 1016,
+   "determinisme": {
+    "ppl_identique": true,
+    "nll_bit_identique": true,
+    "ecart_nll_max": 0.0,
+    "ppl_chauffe": [
+     32.4768,
+     32.4768
+    ],
+    "ppl_chauffe_identique_aux_passes": true
+   },
+   "statistiques": {
+    "n_passes": 5,
+    "durees_s": [
+     0.750536,
+     0.709972,
+     0.69475,
+     0.690652,
+     0.699887
+    ],
+    "duree_moyenne_s": 0.709159,
+    "duree_mediane_s": 0.699887,
+    "duree_min_s": 0.690652,
+    "duree_max_s": 0.750536,
+    "ecart_type_s": 0.024232,
+    "etendue_s": 0.059884,
+    "ms_par_jeton": [
+     0.7329,
+     0.6933,
+     0.6785,
+     0.6745,
+     0.6835
+    ],
+    "ms_par_jeton_moyen": 0.6925,
+    "ms_par_jeton_median": 0.6835,
+    "ms_par_jeton_ecart_type": 0.0237,
+    "ms_par_jeton_etendue": 0.0585,
+    "jetons_par_s": [
+     1364.359,
+     1442.311,
+     1473.912,
+     1482.658,
+     1463.094
+    ],
+    "jetons_par_s_moyen": 1445.267,
+    "jetons_par_s_min": 1364.359,
+    "jetons_par_s_max": 1482.658,
+    "jetons_par_passe": 1024,
+    "base_ms_par_jeton": "durée murale (s) × 1000 / jetons_par_passe"
+   },
+   "mesure": {
+    "chaudes": 2,
+    "repetitions": 5,
+    "jetons_traites_par_passe": 1024,
+    "fenetres_par_passe": 8,
+    "seq": 128,
+    "chrono": "time.perf_counter() autour de a62.eval_perplexite (passe complète incluant log_softmax/NLL)"
+   }
+  },
+  "int8_par_tenseur_appris_top1": {
+   "nom": "int8_par_tenseur_appris_top1",
+   "description": "experts int8 échelle par tenseur, politique apprise top-1",
+   "k": 1,
+   "flux_octets_par_jeton": 1164792,
+   "flux_detail": {
+    "schema": "int8_par_tenseur",
+    "bits_par_parametre": 8,
+    "echelle": "par_tenseur",
+    "k_experts_par_jeton_par_bloc": 1,
+    "octets_donnees_par_jeton": 1164672,
+    "octets_echelles_partagees_par_jeton": 120,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 1164792,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 7.9992,
+    "reduction_flux_vs_dense_f32": 31.9967,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "quantification": {
+    "schema": "int8_par_tenseur",
+    "n_tenseurs_experts": 30,
+    "n_echelles": 30,
+    "echelle_min": 0.00106184,
+    "echelle_max": 0.00233144,
+    "echelle_moyenne": 0.00166719,
+    "erreur_abs_max": 0.00116572,
+    "erreur_rel_max": 0.00393703,
+    "erreur_rel_moyenne": 0.0039365
+   },
+   "ppl_attendue": 32.0441,
+   "controle_negatif": false,
+   "perplexite_test": 32.0441,
+   "perplexite_brute_moyenne_nll": 32.044067,
+   "ppl_chaque_passe": [
+    32.0441,
+    32.0441,
+    32.0441,
+    32.0441,
+    32.0441
+   ],
+   "tokens_nll_par_passe": 1016,
+   "determinisme": {
+    "ppl_identique": true,
+    "nll_bit_identique": true,
+    "ecart_nll_max": 0.0,
+    "ppl_chauffe": [
+     32.0441,
+     32.0441
+    ],
+    "ppl_chauffe_identique_aux_passes": true
+   },
+   "statistiques": {
+    "n_passes": 5,
+    "durees_s": [
+     0.68444,
+     0.684942,
+     0.674795,
+     0.670753,
+     0.676506
+    ],
+    "duree_moyenne_s": 0.678287,
+    "duree_mediane_s": 0.676506,
+    "duree_min_s": 0.670753,
+    "duree_max_s": 0.684942,
+    "ecart_type_s": 0.00621,
+    "etendue_s": 0.014189,
+    "ms_par_jeton": [
+     0.6684,
+     0.6689,
+     0.659,
+     0.655,
+     0.6606
+    ],
+    "ms_par_jeton_moyen": 0.6624,
+    "ms_par_jeton_median": 0.6606,
+    "ms_par_jeton_ecart_type": 0.0061,
+    "ms_par_jeton_etendue": 0.0139,
+    "jetons_par_s": [
+     1496.113,
+     1495.017,
+     1517.498,
+     1526.643,
+     1513.661
+    ],
+    "jetons_par_s_moyen": 1509.786,
+    "jetons_par_s_min": 1495.017,
+    "jetons_par_s_max": 1526.643,
+    "jetons_par_passe": 1024,
+    "base_ms_par_jeton": "durée murale (s) × 1000 / jetons_par_passe"
+   },
+   "mesure": {
+    "chaudes": 2,
+    "repetitions": 5,
+    "jetons_traites_par_passe": 1024,
+    "fenetres_par_passe": 8,
+    "seq": 128,
+    "chrono": "time.perf_counter() autour de a62.eval_perplexite (passe complète incluant log_softmax/NLL)"
+   }
+  },
+  "poids_aleatoires_appris_top1": {
+   "nom": "poids_aleatoires_appris_top1",
+   "description": "contrôle négatif : poids d'experts aléatoires, politique apprise top-1",
+   "k": 1,
+   "flux_octets_par_jeton": 4658688,
+   "flux_detail": {
+    "schema": "f32",
+    "bits_par_parametre": 32,
+    "echelle": null,
+    "k_experts_par_jeton_par_bloc": 1,
+    "octets_donnees_par_jeton": 4658688,
+    "octets_echelles_partagees_par_jeton": 0,
+    "octets_echelles_experts_par_jeton": 0,
+    "octets_experts_par_jeton": 4658688,
+    "reference_top2_f32_par_jeton": 9317376,
+    "reference_dense_f32_par_jeton": 37269504,
+    "reference_top1_f32_par_jeton": 4658688,
+    "reduction_flux_vs_top2_f32": 2.0,
+    "reduction_flux_vs_dense_f32": 8.0,
+    "formule": "flux = k * somme_blocs(octets_donnees_expert) + somme_blocs(octets_echelles_partagees) + k * somme_blocs(octets_echelles_expert)"
+   },
+   "quantification": {
+    "seed": 424242,
+    "facteur": 1.0,
+    "erreur_abs_max": 0.336507,
+    "description": "poids d'experts réinitialisés aléatoirement (même moyenne/écart-type)"
+   },
+   "ppl_attendue": 62.6681,
+   "controle_negatif": true,
+   "perplexite_test": 62.6681,
+   "perplexite_brute_moyenne_nll": 62.668078,
+   "ppl_chaque_passe": [
+    62.6681,
+    62.6681,
+    62.6681,
+    62.6681,
+    62.6681
+   ],
+   "tokens_nll_par_passe": 1016,
+   "determinisme": {
+    "ppl_identique": true,
+    "nll_bit_identique": true,
+    "ecart_nll_max": 0.0,
+    "ppl_chauffe": [
+     62.6681,
+     62.6681
+    ],
+    "ppl_chauffe_identique_aux_passes": true
+   },
+   "statistiques": {
+    "n_passes": 5,
+    "durees_s": [
+     0.675759,
+     0.695346,
+     0.677242,
+     0.699174,
+     0.752548
+    ],
+    "duree_moyenne_s": 0.700014,
+    "duree_mediane_s": 0.695346,
+    "duree_min_s": 0.675759,
+    "duree_max_s": 0.752548,
+    "ecart_type_s": 0.031182,
+    "etendue_s": 0.076789,
+    "ms_par_jeton": [
+     0.6599,
+     0.679,
+     0.6614,
+     0.6828,
+     0.7349
+    ],
+    "ms_par_jeton_moyen": 0.6836,
+    "ms_par_jeton_median": 0.679,
+    "ms_par_jeton_ecart_type": 0.0305,
+    "ms_par_jeton_etendue": 0.075,
+    "jetons_par_s": [
+     1515.333,
+     1472.647,
+     1512.015,
+     1464.585,
+     1360.71
+    ],
+    "jetons_par_s_moyen": 1465.058,
+    "jetons_par_s_min": 1360.71,
+    "jetons_par_s_max": 1515.333,
+    "jetons_par_passe": 1024,
+    "base_ms_par_jeton": "durée murale (s) × 1000 / jetons_par_passe"
+   },
+   "mesure": {
+    "chaudes": 2,
+    "repetitions": 5,
+    "jetons_traites_par_passe": 1024,
+    "fenetres_par_passe": 8,
+    "seq": 128,
+    "chrono": "time.perf_counter() autour de a62.eval_perplexite (passe complète incluant log_softmax/NLL)"
+   }
+  }
+ },
+ "question_flux_temps": {
+  "question": "Sur ce petit MoE CPU (test 20000..21024, seq 128, politique apprise top-1), le temps de passage réel est-il corrélé au flux d'octets d'experts par jeton (727 920 à 37 269 504 o) ?",
+  "attendu_preregistre": "Pas de corrélation causale attendue : le forward existant fait des matmuls denses f32 sur tous les experts (masquage ensuite) et les modèles quantifiés sont des copies f32 déquantifiées, sans kernel sparse/int ; temps du même ordre, corrélation faible ou non monotone dominée par le bruit. PPL identique à chaque passe ; poids aléatoires = PPL changée.",
+  "correlation": {
+   "n": 5,
+   "pearson": -0.06462,
+   "spearman": -0.1,
+   "descriptif": true,
+   "avertissement": "n=5 : corrélation descriptive, sans seuil ni causalité",
+   "regimes": [
+    "f32_appris_top1",
+    "f32_oracle_top2",
+    "dense_f32",
+    "int4_g32_appris_top1",
+    "int8_par_tenseur_appris_top1"
+   ],
+   "ratio_flux_max_sur_min": 51.2,
+   "ratio_temps_median_max_sur_min": 1.0454
+  },
+  "reponse_descriptive": "Flux ×51.2 entre dense f32 et int4 G=32 ; temps médian ×1.0454 ; Pearson=-0.06462 ; Spearman=-0.1 (n=5, descriptif)"
+ },
+ "controles": {
+  "determinisme_ppl_chaque_regime": true,
+  "ppl_vs_references": {
+   "f32_appris_top1": {
+    "attendue": 32.2952,
+    "mesuree": 32.2952,
+    "ecart": 0.0
+   },
+   "f32_oracle_top2": {
+    "attendue": 35.987,
+    "mesuree": 35.987,
+    "ecart": 0.0
+   },
+   "int4_g32_appris_top1": {
+    "attendue": 32.4768,
+    "mesuree": 32.4768,
+    "ecart": 0.0
+   },
+   "int8_par_tenseur_appris_top1": {
+    "attendue": 32.0441,
+    "mesuree": 32.0441,
+    "ecart": 0.0
+   },
+   "poids_aleatoires_appris_top1": {
+    "attendue": 62.6681,
+    "mesuree": 62.6681,
+    "ecart": 0.0
+   }
+  },
+  "controle_negatif": {
+   "regime": "poids_aleatoires_appris_top1",
+   "ppl_reference_f32_top1": 32.2952,
+   "ppl_poids_aleatoires": 62.6681,
+   "ppl_changee": true,
+   "ecart_abs_ppl": 30.3729,
+   "ecart_rel_ppl": 0.940477,
+   "latence_mediane_reference_s": 0.707207,
+   "latence_mediane_controle_s": 0.695346,
+   "critere": "PPL changee (poids aleatoires) ; pas seulement la latence"
+  },
+  "modele_original_intact": true,
+  "sha256_modele_avant_apres_identique": true,
+  "json_strict_sans_nan": true
+ },
+ "limites": [
+  "petit modèle 11,8 M, 6 blocs, 8 experts, 1 corpus, 1 split, 1 graine, 1 024 jetons de test",
+  "CPU uniquement (1 thread torch), overhead Python/torch dans la passe",
+  "le chronomètre englobe a62.eval_perplexite (forward + log_softmax/NLL)",
+  "pas de kernel matériel sparse/int4/int8, aucun accès mémoire réel au format quantifié",
+  "non transposable au 30B (taille, bande passante, batch, kernels)"
+ ],
+ "prochaine_action": "concevoir un chemin d'exécution sparse/kernel quantifié (ou mesurer le coût réel d'accès aux échelles et sorties d'experts) avant toute extrapolation au 30B",
+ "duree_mesure_s": 37.634,
+ "fichiers": {
+  "outil": "tools/a62_latence.py",
+  "tests": "tools/tests/test_a62_latence.py",
+  "rapport": "reports/rapport-a6.2-latence.md",
+  "json": "reports/a62-latence.json",
+  "travail": "work/a62-latence/"
+ }
+}

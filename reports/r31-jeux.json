@@ -1,0 +1,213 @@
+{
+  "schema": "drave.r31-jeux",
+  "version": 1,
+  "date": "2026-12-18",
+  "meta": {
+    "corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_litterature.txt",
+    "hash_corpus": "392f6c6274daaedfcb2957aa92b489cd28de6fcd7e92c7ae9eb4d8f14e9ed2df",
+    "documents_demandes": 36,
+    "val": 6,
+    "test": 6,
+    "sections_min": 8,
+    "sections_max": 12,
+    "paragraphes_par_section": 3,
+    "graine": 20261218
+  },
+  "stats": {
+    "documents": {
+      "total": 36,
+      "par_split": {
+        "train": 24,
+        "val": 6,
+        "test": 6
+      },
+      "doc_ids_par_split": {
+        "train": [
+          "doc003",
+          "doc005",
+          "doc006",
+          "doc010",
+          "doc011",
+          "doc012",
+          "doc013",
+          "doc014",
+          "doc015",
+          "doc016",
+          "doc017",
+          "doc019",
+          "doc020",
+          "doc021",
+          "doc022",
+          "doc023",
+          "doc024",
+          "doc026",
+          "doc027",
+          "doc028",
+          "doc029",
+          "doc031",
+          "doc032",
+          "doc033"
+        ],
+        "val": [
+          "doc004",
+          "doc007",
+          "doc008",
+          "doc018",
+          "doc025",
+          "doc030"
+        ],
+        "test": [
+          "doc000",
+          "doc001",
+          "doc002",
+          "doc009",
+          "doc034",
+          "doc035"
+        ]
+      }
+    },
+    "exemples": {
+      "total": 144,
+      "par_split": {
+        "train": 96,
+        "val": 24,
+        "test": 24
+      },
+      "par_tache": {
+        "repondre": 36,
+        "resumer": 36,
+        "extraire": 36,
+        "refuser": 36
+      },
+      "par_split_tache": {
+        "train": {
+          "repondre": 24,
+          "resumer": 24,
+          "extraire": 24,
+          "refuser": 24
+        },
+        "val": {
+          "repondre": 6,
+          "resumer": 6,
+          "extraire": 6,
+          "refuser": 6
+        },
+        "test": {
+          "repondre": 6,
+          "resumer": 6,
+          "extraire": 6,
+          "refuser": 6
+        }
+      }
+    },
+    "doublons": {
+      "lignes_identiques": 0,
+      "couples_doc_tache": 0,
+      "codes_fait": 0
+    },
+    "fuite": {
+      "documents_partages": 0,
+      "source_hash_partages": 0,
+      "paragraphes_sources_partages": 0,
+      "gists_partages": 0,
+      "codes_test_dans_train": 0,
+      "codes_val_dans_train": 0,
+      "codes_test_dans_val": 0,
+      "codes_fait_test_dans_train": 0,
+      "codes_fait_test_dans_train_fichier": 0
+    },
+    "controle_negatif": {
+      "closed_book": {
+        "n": 36,
+        "par_split": {
+          "train": 24,
+          "val": 6,
+          "test": 6
+        },
+        "sortie_inconnu": 36,
+        "code_cible_dans_entree": 0,
+        "codes_entree": 0
+      },
+      "wrong_gist": {
+        "n": 36,
+        "par_split": {
+          "train": 24,
+          "val": 6,
+          "test": 6
+        },
+        "sortie_inconnu": 36,
+        "code_cible_dans_entree": 0,
+        "codes_entree": 36,
+        "entree_contient_un_autre_code": 36
+      }
+    },
+    "refuser": {
+      "n": 36,
+      "sortie_inconnu": 36,
+      "citation_aucune": 36,
+      "nom_absent_dans_document": 0
+    },
+    "cles": {
+      "attendues": [
+        "id",
+        "tache",
+        "instruction",
+        "entree",
+        "sortie",
+        "citation",
+        "source_hash",
+        "split",
+        "doc_id",
+        "question",
+        "gist",
+        "section_fait",
+        "code_attendu",
+        "controle_negatif"
+      ],
+      "observees": [
+        "citation",
+        "code_attendu",
+        "controle_negatif",
+        "doc_id",
+        "entree",
+        "gist",
+        "id",
+        "instruction",
+        "question",
+        "section_fait",
+        "sortie",
+        "source_hash",
+        "split",
+        "tache"
+      ],
+      "conformes": true
+    },
+    "controles_ok": {
+      "partage_par_document": true,
+      "zero_code_test_dans_train": true,
+      "zero_doublon": true,
+      "negatifs_marques_et_impossibles": true,
+      "refus_explicite": true,
+      "cles_conformes": true
+    }
+  },
+  "fichiers": {
+    "train.jsonl": {
+      "lignes": 96,
+      "sha256": "559e0ee0051297774ad5f0296d8c2070628cc3bf34a610db9528f5a10e0bea9e"
+    },
+    "val.jsonl": {
+      "lignes": 24,
+      "sha256": "26cd394b03109ef34748977dd8a53a136be1922d1434516dd1d595296da83e75"
+    },
+    "test.jsonl": {
+      "lignes": 24,
+      "sha256": "bdc955ba06283cff203ae52905801502ed09b86095fb2780deb0e687db9a405f"
+    },
+    "controles_negatifs.jsonl": {
+      "lignes": 72,
+      "sha256": "286a56ed90b013cd3ffc70169cd8bafcf9362ef7c5a8731821158eeaaafe4bbd"
+    }
+  },
+  "sortie": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux"
+}
