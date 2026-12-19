@@ -7,14 +7,14 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 0.1 h |
+| Durée | 0.5 h |
 | Tours | 1 |
-| Messages | 17 |
-| Appels d'outils | 36 |
-| Fichiers touchés | 0 |
-| Commandes | 29 |
+| Messages | 78 |
+| Appels d'outils | 174 |
+| Fichiers touchés | 8 |
+| Commandes | 123 |
 | Sous-agents | 0 |
-| Commits | 0 |
+| Commits | 1 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -25,7 +25,7 @@
 
 ### Tour 1 — on reprends les chantiers fpga. les cartes ont été rapprochées du cpu et ul y a un nouveau hub usb et 4 fils neufs pour  … [17 caractères tronqués]
 
-*36 appels d'outils.* Actions notables :
+*174 appels d'outils.* Actions notables :
 
 - read
 - glob
@@ -41,11 +41,11 @@
 - bash — Ping and verbose SSH to the rig
 - bash — Show USB topology tree and recent kernel logs
 - bash — Check rig SSH key and hardware docs
-- … et 17 autres
+- … et 147 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin de programmation des 4 cartes
+⏵ Attente de la fin du commit (hook de journalisation)
 
 ## 3. Travail accompli
 
@@ -53,6 +53,14 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fpga-jtag-4-sur-4.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/fpga-jtag-4-sur-4.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/A5.4-fpga.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 0 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-12-19/README.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 20 |
 
 ### Commandes exécutées (échantillon)
 
@@ -85,6 +93,18 @@
 - **T1** Program all four FPGA cards via JTAG
 - **T1** Measure NIC optical power before programming
 - **T1** Check programming progress on rig
+- **T1** Check latest session reports and git status
+- **T1** Inspect programming log and running openocd
+- **T1** Read VJTAG status from all four cards
+- **T1** Check NIC link and optical power after programming
+- **T1** Read recent reports on cabling and physical diagnosis
+- **T1** Read card inventory and FPGA repo log
+- **T1** Inspect current ring_top QSF and top-level RTL
+- **T1** Find VJTAG VIR mapping and I2C read scripts
+- **T1** Look for I2C QSFP measurements in digest
+- **T1** Read I2C QSFP and VJTAG reports
+- **T1** Read VJTAG protocol details
+- … et 83 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -109,4 +129,106 @@
 - **T1** `[    9.490956] RAPL PMU: API unit is 2^-32 Joules, 4 fixed counters, 655360 ms ovfl timer`
 - **T1** `6516:reports/rapport-i2c-qsfp.md:21:- **Carte** : 1-3.1, programmée par le SVF (`ring_top.svf`, 53,9 Mo — la taille du device).`
 - **T1** `6517:reports/rapport-ring-40g-phy.md:31:| Bitstream / SVF | **25,1 Mo** / **53,9 Mo** | `ring_top_time_limited.sof`, `ring_top.svf` |`
+- **T1** `Time used: 0m42s973ms`
+- **T1** `-rw-------. 1 stephane stephane  8737 19 déc 02:37 reports/rapport-n2-3mo.md`
+- **T1** `2abf17f I2C — ecriture de la config 125 MHz dans l'IDT8NxQ001 + compteur CLK_125M`
+- **T1** `771b599 docs — renvois croisés rig, valeurs SVF testées (6 MHz/2,5 V), hack 2e HIP documenté — 11 fichiers`
+- **T1** `11:# Refclk 40G : REFCLK1B2R (T7/T6), 644,53125 MHz`
+- **T1** `input  wire       CLK_QSFP,   // 644,53125 MHz, REFCLK1B2R (T7/T6)`
+- **T1** `input  wire       CLK_125M,   // 125 MHz, statut / MAC client`
+- **T1** `- **Carte** : 1-3.1, programmée par le SVF (`ring_top.svf`, 53,9 Mo — la taille du device).`
+- **T1** `644,53125 MHz fonctionnent. Les broches Y7/Y6 et AB6/AB5 ne sont **pas** alimentées par`
+- **T1** `# Correction : l'horloge 125 MHz est vivante — le « compteur mort » était une erreur de lecture VJTAG`
+- **T1** `> 125 MHz est **vivante**. Le « compteur mort » du round 19 était une **erreur d'adresse VJTAG**`
+- **T1** `- « l'horloge 125 MHz est morte » (round 19) ;`
+- **T1** `**configuré** (le NVM ou la SRAM d'usine), c'est lui qui fournit la 125 MHz ;`
+- **T1** `- la chaîne « IDT vide → 125 MHz morte → PCS/MAC en reset → aucun lien ».`
+- **T1** `> **18 366 cellules**, 12 999 registres, **fit en 3 min 49**, 0 erreur. Le bitstream (25,1 Mo,`
+- **T1** ``PHY_CONFIG=1`, `PHY_REFCLK=1` : **4 voies × 10,3125 Gbps**, 64b/66b, refclk **644,53125 MHz**.`
+- **T1** `644,53125 MHz → **5156,25 MHz** (×2 dans le CGB) → 10,3125 Gbps ; SDC : 1,551 ns / 8 ns.`
+- **T1** `- **Programmation** : OpenOCD 0.12.0, 6 MHz, `1-3.1`…`1-3.4`, SVF de **53 874 157 o**`
+- **T1** `| Broches | **27** / 864 (3 %) | `ring_top.fit.rpt` |`
+- **T1** `| Bitstream / SVF | **25,1 Mo** / **53,9 Mo** | `ring_top_time_limited.sof`, `ring_top.svf` |`
+- **T1** `| Cartes programmées | **4/4**, 0 erreur, 20 commandes SVF | OpenOCD 6 MHz |`
+- **T1** `| PLL | ATX, refclk **644,53125 MHz**, VCO **5156,25 MHz**, mode 40 | fit report |`
+- **T1** `**Le point qui compte.** Le 40G **n'est pas un mur de fit** : le MAC/PCS complet occupe **10,6 %**`
+- **T1** `- **Le `status`/reconfig** : l'horloge `status` est désormais pilotée (125 MHz) mais l'Avalon-MM`
+- **T1** `- **L'horloge client 125 MHz** : suffisante pour le lien (aucun trafic) mais **pas** pour 40 Gbps`
+- **T1** `(256 bits × 125 MHz = 32 Gbps) ; le ring à pleine vitesse demandera 156,25 MHz.`
+- **T1** `# Refclk 40G : REFCLK1B2R (T7/T6), 644,53125 MHz`
+- **T1** `# Horloge de statut / MAC client : 125 MHz (M23)`
+- **T1** `- **Le compteur s'incrémente** (0x50F9E4 → 0x56588B) : la `CLK_125M` vit à 125 MHz (round 27).`
+- **T1** `- **Le `tls = 0`** : il peut venir du refclk 644 MHz (T7/T6), du reset PMA, ou d'un défaut de`
+- **T1** `2. **Refclk 644 MHz** : lire le `PLL locked` via le MIF du contrôleur (avec la première lecture).`
+- **T1** `| **M3** | 100–200 PE tiennent-ils en fréquence ? | synthèse d'un tableau de 64 tuiles avec bancs M20K ; extrapolation | fmax ≥ 150 MHz ; ≤ 203 ALM/PE ; pas de congestion | un tableau source-majeur éq`
+- **T1** `| **M4** | le ring tient-il 4,8 Go/s ? | P0/P2 du rig : cartes visibles, JTAG, PCIe, I2C QSFP, deux cartes en ring | 4,8 Go/s mesurés, 4 cartes visibles, aucune erreur silencieuse | une seule carte en`
+- **T1** `| l'attention domine | le FFN est plus dense que 10 %, ou l'early exit saute des blocs | M0/M1 |`
+- **T1** `| le modèle tient en 3,61 Mo | le point 11,8 M quantifié fait > 4,2 Mo ; la M20K utile < 90 % | M1/M3 |`
+- **T1** `| S3 fait 10–40 k tok/s | le DSP ne tient pas 25 % d'utilisation ; fmax < 110 MHz ; congestion | M2/M3 |`
+- **T1** `| le ring à 4,8 Go/s | pas de bring-up 40G ; la synchronisation coûte plus que le gain | M4 |`
+- **T1** `hors dépôt) — 176 ALM, 0 DSP, 112,5 MHz ; 1 202 ALM, 0,86 évt/cycle.`
+- **T1** `- [`rapport-gpu-scatter.md`](../../reports/rapport-gpu-scatter.md) — 29,37 G évt/s.`
+- **T1** `[`listes-natif-12m.json`](../../reports/listes-natif-12m.json) — 3,61 Mo, 10 %, bpb, Pareto.`
+- **T1** `depuis les dimensions et le support mesuré (0,900174). Le point **3,61 Mo** est mesuré dans`
+- **T1** ``reports/listes-natif-12m.json` (`pareto_6000.hubs_10_liste`) ; le point **11,65 Mo** est le`
+- **T1** `> référence** est prêt (SVF + JIC), le **fit M1** est calculé à **4,40 Mo** (89,7 % M20K) à fenêtre`
+- **T1** `> 256 — 5,09 Mo à 512. **Hauru n'a pas de slot libre**, mais le **riser 2×NVMe x8x4x4** rouvre`
+- **T1** ``safe_idle` évite le blocage du POST, et les noyaux **K1** (distance L2 V14, 14 DSP, 2 cycles) et`
+- **T1** `Celeron G1840 (2 cœurs), **8 Go DDR3 single-channel**, **aucun disque**, 1 GbE, 3 ports PEG ×16`
+- **T1** `Gen3 + 5 slots PCH ×1 Gen2 — le **plan de contrôle**, pas un hôte de calcul. Une carte **40GbE**`
+- **T1** `va être ajoutée à Hauru (le T7910) pour relier la machine à la chaîne : le Slot2_CPU2 (×16, node`
+- **T1** `NUMA 1) est libre si les 4 cartes restent au rig ; le Slot3 est ×4 Gen2 (2 Go/s, **sous** le 40G).`
+- **T1** `ring QSFP+ (4,8 Go/s par lien) et le 40G vers Hauru : les **listes valuées** (le format RSN)`
+- **T1** `sont **validées à la ligne** — le codec **`liste-h`** (×2,10 et −38 % en logiciel), les`
+- **T1** `**trace** (le flux A6.2 : **16,6 Mo par passe de 128 jetons**, soit 130 Ko/token) et le`
+- **T1** `**rejeu déterministe**. Débit : 10–40 k tok/s × 130 Ko = **1,3–5,2 Go/s** ; le ring à 4,8 Go/s`
+- **T1** `2. **Le natif 11 M en S3, puis le 34 M/73 M en S4.** **M1** (le fit ; **calcul 4,40 Mo à 256**,`
+- **T1** `5,09 Mo à 512) reste la première`
+- **T1** `exécutables. Le 73 M (293 Mo de DRVM, ~18 Mo à 2 bits) ne tient **pas** en M20K → DDR3 et S4.`
+- **T1** `4. **Le bord / le quotidien.** Le natif 11 M (3,61 Mo) résident : latence **déterministe**,`
+- **T1** `énergie ; le 3B Q4 (2,1 Go) tient en DDR3 mais à **~4,6 tok/s** (9,7 Go/s) — le GPU garde la`
+- **T1** `PCIe ×8 (6,5 Go/s) : son rôle est le **ring externe** (les cartes déportées), le **banc`
+- **T1** `**Ce que les 4 cartes ne changent pas.** Le GPU garde le **débit dense** (29,37 G év/s contre`
+- **T1** `9,7 Go/s contre la HBM), l'entraînement, et la capacité au-delà de la DDR3. Le FPGA reste un`
+- **T1** `(le risque QSFP+) ; (c) la **place du 40G** sur Hauru (Slot2_CPU2 ×16 vs Slot3 ×4 Gen2 ; NUMA :`
+- **T1** `hPnPPTAdtwsoGfklmz7LffGcmsNHmpKnN/dZDTyUwPaaEMiDL7LvHGG4xeuTMDVMUkiRXXy939F8b4xXz7vHiSW7iQG5LNpvslVPBan5f8L66tmkUKDUdcQx7/+cmPcFBBGjvHsBlxG63mjUa/UEIODUA9qrajHsp9MsPHj1m784t3mrq9Jt/fwcsIEf721U9sT67JnY`
+- **T1** `8PNk+U7KOq4tXeOc9s3DgYNeSqqLZ0eKttgce5j5/o+Dpy7Xt2yNCCL3umrJ8VZX+mSpZGW3ALn0H/c56Qwu7mnQ59BN8u0FrMydT+qtysDE4goZyOf6lKabCm/Bmeas1Y+96wwGhVbg0RKCBOfXJNqGkYaoaDWjd06GFygLJJM+1YtgCeW/riiKZuML2tN2Hs3b5S/u`
+- **T1** `| 00:12 | `822e39cc9` | Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON |`
+- **T1** `| 03:03 | `5a8025695` | Nuit 19/12 vague 15 — N1 48k s2 (12/61, litt. 47/300), N2 3mo négatif 3,5783, R22 relecture 100 % (122 j), filtre 12 s reconstitué ; 1 195 fiches / 1 673 JSON |`
+- **T1** `| 03:35 | `90c6cdd69` | Nuit 19/12 vague 16 — N1 40k seed3 16/61 (3 graines 14,33 ± 1,53), filtre 16 s seed2 83,3 % ; 1 197 fiches / 1 674 JSON |`
+- **T1** `| 09:13 | `eb329ecd7` | Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON |`
+- **T1** `docs/pilotage/roadmap-a-moteur.md:20:| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4** : M0/M1 faits ; **NIC 2 × 40G** installée (10/12, x8 Gen3, NUMA 1, 2/2 liens down) `
+- **T1** `| **A2** | placer sur une machine : [KV](../theorie/glossaire/entrees/kv.md) paginé, [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md), [top-k](../theorie/glossaire/entrees`
+- **T1** `| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4** : M0/M1 faits ; **NIC 2 × 40G** installée (10/12, x8 Gen3, NUMA 1, 2/2 liens down) ; câblage B ; **PHY 40G émet** (`tx_l`
+- **T1** `| **A6** | apprendre des flux : capteur hebbien, routage MoE, [élagage](../theorie/glossaire/entrees/elagage.md) | ✅ / ⏳ | **A6.2** : flux **16,6 Mo = 3,12 %** du fichier, **5 400 o/bloc/jeton** ; exp`
+- **T1** `| **A8** | l'ordonnanceur place **et** perte : `choisir_avec_perte` | ✅ **opt-in** ; 6 portes épinglées ; **A8.3e** : lot aligné sur le jeton (**0,00 %**, 61,9920 unique, 47,3769 Q4_0) | **A8.3e fait*`
+- **T1** `s.  The RX power's at bytes 0x2A-0x31 (raw). Hmm — I need the calibrated values? The raw ADC: 0 = dark.  Hmm — the raw RX power for a lane: 2 bytes. If all 4 are ~0 → dark.  Let me read **bytes 0x2A-0`
+- **T1** `ed values? The raw ADC: 0 = dark.  Hmm — the raw RX power for a lane: 2 bytes. If all 4 are ~0 → dark.  Let me read **bytes 0x2A-0x31** (8 bytes = RX1-4). Expose the **high bytes** of each (bytes 0x2A`
+- **T1** `bytes. If all 4 are ~0 → dark.  Let me read **bytes 0x2A-0x31** (8 bytes = RX1-4). Expose the **high bytes** of each (bytes 0x2A, 0x2C, 0x2E, 0x30) in the status: `{4×8}`.  The status = `{q1_data[0x2A`
+- **T1** ``{4×8}`.  The status = `{q1_data[0x2A], q1_data[0x2C], q1_data[0x2E], q1_data[0x30]}`. Hmm, the addressing.  Hmm. My I2C reads 4 bytes from offset 0x00. Let me change: read **4 bytes from offset 0x2A*`
+- **T1** `⏵ **La config IDT est là** : 125 MHz = MINT 25 / N 20 (entrée 100 MHz) — je cherche la séquence d'écriture`
+- **T1** `⏵ **Config 125 MHz calculée** (MINT 25 / N 20, octets 0x32/0x14/0x80) : je construis l'écrivain IDT + compteur 125M`
+- **T1** `- **bash** `{"command": "mkdir -p ~/fpga-work/idtw && cd ~/fpga-work/idtw && cat > ring_top.v <<'EOF'\n// idt_write — ecrit la config 125 MHz (MINT=25, N=20, entree 100 MHz) dans\n// l'IDT8NxQ001 (0x6`
+- **T1** `- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nold = \"\"\"**A5.4`
+- **T1** `⏵ **CORRECTION MAJEURE** : le compteur tourne (0x140BC8 → 0x1B7E8C → 0x2359FB) — l'horloge 125 MHz est **vivante** ; le « compteur mort » était une erreur de lecture VJTAG !`
+- **T1** `- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"\"`
+- **T1** `[s/v7 4839e5646] A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG`
+- **T1** `* instruction is 0 × 0.`
+- **T1** `�w��Wz�O�!�`�(i3%Ah�%4`
+- **T1** `�z��r9�3\��ه~F) }��x�y!�`�(i3%Ah�%4`
+- **T1** `;�������kفA-TX�Rj�+s�!���r�mj�1����iRl�CĂ�טx�Kl!Zh��1�4��}خ���3u��d��[Ya�<!�`�(i3%Ah�%4`
+- **T1** `�[����I[ �!�`�(i3�Q�^�y�N��B�)Yo2��C�������m�!�`�(i3 ���3�Һ�j_ R�ϼ��/Et%�{[���G��!�`�(i3%Ah�%4`
+- **T1** `- **17/12** — `preuve` Python 42/42 et CIC Rust parité 42/42 : [`rapport-rsn-preuve.md`](rapport-rsn-preuve.md) · [`rapport-rsn-preuve-rust.md`](rapport-rsn-preuve-rust.md) ; N1 [`rapport-n1-neural-ad`
+- **T1** `[still running after 60000ms; moved to background job bash-123]`
+
+## 5. Erreurs rencontrées
+
+2 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
+- **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 
+
+## 6. Commits
+
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short; echo ---; git add docs/pilotage/en-cours.md docs/pilotage/roadmap-a-moteur.md docs/pilot
 

@@ -28452,3 +28452,61 @@ sam 19 déc 2026 12:17:23 EST
 ⏵ Je committe le digest de session restant pour laisser l'arbre propre
 
 - **bash** `{"command": "ls -l journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md; head -5 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md; git add journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md && git commit -m \"Journal — digest de session des suites Sophontic\" | … [240 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 44712 19 déc 12:17 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+# Session DSH — relecture
+
+- identifiant : `a1801d4d-74cf-44ec-a409-c240e11ff56c`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-12-19 12:13:58
+[s/v7 31093c4ab] Journal — digest de session des suites Sophontic
+ 12 files changed, 1018 insertions(+), 34 deletions(-)
+ create mode 100644 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+RC:0
+## s/v7...origin/s/v7 [ahead 1]
+To github.com:stephanedenis/drave.git
+   8132a8cc7..31093c4ab  s/v7 -> s/v7
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je clôture le goal des trois suites livrées et poussées
+
+- **update_goal** `{"goal_id": "goal-2768bd41-fba7-480c-8310-dd973420b498", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisabilité ; intégrer état/docs, valider et committer.
+
+
+  ```
+{"goal":{"id":"goal-2768bd41-fba7-480c-8310-dd973420b498","revision":2,"objective":"Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisabilité ; intégrer état/docs, valider et committer.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Trois suites livrées, validées et poussées (`8132a8cc7`) — arbre propre
+
+**Les trois suites concrètes sont faites, validées et poussées sur `s/v7`** (`8132a8cc7` + digest `31093c4ab`), **1 204 fiches / 1 681 JSON**, arbre propre.
+
+### (a) Fiche de veille normalisée
+- **`reports/rapport-veille-sophontic.md`** + **`reports/veille-sophontic.json`** (JSON strict), liée depuis **`docs/theorie/carte.md`** et `reports/README.md`.
+- Format normalisé : identification, corpus, revendications C1–C7 avec statut et source, contrôle indépendant, réutilisable pour Drave, limites, sources.
+- Verdict : 3 000/3 000 MiniBench **reproduit** mais expliqué par un raccourci (2 998/3 000 ; fine-tuning ordinaire 3 000/2 996/3 000) ; raisonnement latent **non établi** (ablation 100 % identique, sondes ≤ 49 %) ; généralisation **négative** (54 % sur leurres) ; **QSD vérifié localement avec écarts de documentation**.
+
+### (b) Protocole « porte-perturbation » appliqué à R31/R21
+- **`tools/porte_perturbation.py`** + **`tools/tests/test_porte_perturbation.py`** (8 tests verts), **`reports/rapport-porte-perturbation.md`**, **`reports/porte-perturbation.json`**.
+- **102 paires** : R31 (18 `flip` + 24 `hold`), R21 (30 + 30) ; **invariants 102/102**, 0 collision, 0 fuite, déterminisme identique, paires corrompues détectées.
+- Contrôles négatifs : `toujours_original` → `strict_flip = 0` ; `toujours_inconnu`/`closed_book` → 0 bonne réponse factuelle, 0 code émis ; `--porte` code **0**.
+- Résultats : `baseline_classique` R31 **0/18** strict flip et 6/24 hold ; `raccourci_surface` **18/18** flip R31 et **30/30** flip R21 (et hold 24/24, 30/30) → ces jeux restent solubles en surface ; limite nommée, pas de Qwen/GPU dans cette passe.
+
+### (c) Inspection locale de QSD
+- **`reports/rapport-inspection-qsd.md`** + **`reports/inspection-qsd.json`** (strict) ; clone `work/qsd` tag **v0.13.0**, commit `dd7cf3b93097a829739a71d1ccae90bcc66d1f68`.
+- **16 tests Python verts** (1,29 s), `validate_registry()` **54 entrées / 21 opérateurs**, **55 obligations** (33 axes, 21 invariantes, 1 relation), `all_true_kernels_pass` et `all_impostors_separated` vrais.
+- **Lean v4.32.2 : `lake build` OK**, 8 jobs Lake, 6 modules/.olean, 33,31 s (0,16 s à cache), 0 warning, 0 `sorry` ; contrôles négatifs : imposteur identité rejeté, noyau `neg` saboté rejeté, omission d'une obligation (`pol`) → 54 obligations et imposteur non bloqué.
+- Écarts relevés : README 17 « law forms » vs 25 au schéma (23 utilisées ; 17 = carriers), « 8 cibles » = 8 jobs Lake pour 6 modules, `FLIP/TRANSFER` seulement en prose. Réutilisation **sélective comme patron** (obligation + témoin + imposteur, grilles/pins SHA-256, noyau Fraction), **pas comme dépendance** ; réserve de brevets à faire valider avant copie.
+
+### Parallélisation
+Vérifié : **40 threads, charge ~3,7** ; les pics durables à 100 % viennent de **`contcal` (mono-thread, ~52 %, 9 jours)** et **DSH/node (~34 %)**, pas de nos suites. Les trois suites ont tourné **en parallèle** (principal + 2 sous-agents ; build Lean déjà en 8 jobs). `porte-perturbation` et les tests QSD sont trop petits pour gagner au parallélisme. **Colab** n'a pas été nécessaire ici ; je le garde pour une passe plus lourde (Qwen/124M ou balayage multi-jeux) si tu veux, et je n'ai pas touché à `contcal`.
+

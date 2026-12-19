@@ -7,10 +7,10 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 26.9 h |
+| Durée | 27.0 h |
 | Tours | 6 |
-| Messages | 1204 |
-| Appels d'outils | 1249 |
+| Messages | 1206 |
+| Appels d'outils | 1250 |
 | Fichiers touchés | 64 |
 | Commandes | 979 |
 | Sous-agents | 71 |
@@ -30,6 +30,8 @@
 - **create** — Poursuite de la nuit du 19/12/2026 jusqu'à 12:00 HNE en mode carpe-diem : enchaîner des tâches mesurables du roadmap à forte composante locale via sous-agents légers, avec pré-enregistrements, runs GPU/CPU, fiches/JSON, état/journal/commits/push, puis passe complète et clôture avant midi.
 - **complete** — Poursuite de la nuit du 19/12/2026 jusqu'à 12:00 HNE en mode carpe-diem : enchaîner des tâches mesurables du roadmap à forte composante locale via sous-agents légers, avec pré-enregistrements, runs GPU/CPU, fiches/JSON, état/journal/commits/push, puis passe complète et clôture avant midi.
 - **create** — Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisab
+… [49 caractères tronqués]
+- **complete** — Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisab
 … [49 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -243,7 +245,7 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 
 ### Tour 6 — fais les trois suites concrètes — (a) une fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) un protocole « … [189 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*35 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check repo state, docs structure and Lean/network availability
@@ -259,11 +261,31 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 - bash — Inspect QSD audit intermediate results and Lean build log
 - bash — Wait 5 min and check subagent deliverables
 - bash — Inspect CPU load, top processes and subagent progress
-- … et 20 autres
+- … et 21 autres
 
 **Synthèse produite :**
 
-⏵ Je committe le digest de session restant pour laisser l'arbre propre
+⏵ Trois suites livrées, validées et poussées (`8132a8cc7`) — arbre propre
+
+**Les trois suites concrètes sont faites, validées et poussées sur `s/v7`** (`8132a8cc7` + digest `31093c4ab`), **1 204 fiches / 1 681 JSON**, arbre propre.
+
+\### (a) Fiche de veille normalisée
+- **`reports/rapport-veille-sophontic.md`** + **`reports/veille-sophontic.json`** (JSON strict), liée depuis **`docs/theorie/carte.md`** et `reports/README.md`.
+- Format normalisé : identification, corpus, revendications C1–C7 avec statut et source, contrôle indépendant, réutilisable pour Drave, limites, sources.
+- Verdict : 3 000/3 000 MiniBench **reproduit** mais expliqué par un raccourci (2 998/3 000 ; fine-tuning ordinaire 3 000/2 996/3 000) ; raisonnement latent **non établi** (ablation 100 % identique, sondes ≤ 49 %) ; généralisation **négative** (54 % sur leurres) ; **QSD vérifié localement avec écarts de documentation**.
+
+\### (b) Protocole « porte-perturbation » appliqué à R31/R21
+- **`tools/porte_perturbation.py`** + **`tools/tests/test_porte_perturbation.py`** (8 tests verts), **`reports/rapport-porte-perturbation.md`**, **`reports/porte-perturbation.json`**.
+- **102 paires** : R31 (18 `flip` + 24 `hold`), R21 (30 + 30) ; **invariants 102/102**, 0 collision, 0 fuite, déterminisme identique, paires corrompues détectées.
+- Contrôles négatifs : `toujours_original` → `strict_flip = 0` ; `toujours_inconnu`/`closed_book` → 0 bonne réponse factuelle, 0 code émis ; `--porte` code **0**.
+- Résultats : `baseline_classique` R31 **0/18** strict flip et 6/24 hold ; `raccourci_surface` **18/18** flip R31 et **30/30** flip R21 (et hold 24/24, 30/30) → ces jeux restent solubles en surface ; limite nommée, pas de Qwen/GPU dans cette passe.
+
+\### (c) Inspection locale de QSD
+- **`reports/rapport-inspection-qsd.md`** + **`reports/inspection-qsd.json`** (strict) ; clone `work/qsd` tag **v0.13.0**, commit `dd7cf3b93097a829739a71d1ccae90bcc66d1f68`.
+- **16 tests Python verts** (1,29 s), `validate_registry()` **54 entrées / 21 opérateurs**, **55 obligations** (33 axes, 21 invariantes, 1 relation), `all_true_kernels_pass` et `all_impostors_separated` vrais.
+- **Lean v4.32.2 : `lake build` OK**, 8 jobs Lake, 6 modules/.olean, 33,31 s (0,16 s à cache), 0 warning, 0 `sorry` ; contrôles négatifs : imposteur identité rejeté, noyau `neg` saboté rejeté, omission d'une obligation (`pol`) → 54 obligations et imposteur non bloqué.
+- Écarts relevés : README 17 « law forms » vs 25 au schéma (23 utilisées ; 17 = carriers
+… [803 caractères tronqués]
 
 ## 3. Travail accompli
 
