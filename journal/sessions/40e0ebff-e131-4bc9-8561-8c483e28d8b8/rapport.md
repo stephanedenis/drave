@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 18.2 h |
+| Durée | 18.3 h |
 | Tours | 3 |
-| Messages | 1065 |
-| Appels d'outils | 1101 |
+| Messages | 1067 |
+| Appels d'outils | 1103 |
 | Fichiers touchés | 57 |
-| Commandes | 883 |
+| Commandes | 885 |
 | Sous-agents | 65 |
-| Commits | 34 |
+| Commits | 36 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*365 appels d'outils.* Actions notables :
+*367 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 338 autres
+- … et 340 autres
 
 **Synthèse produite :**
 
-⏵ J'ajoute le lien filtre s2 au README et committe la vague 16
+⏵ Je mets l'état à l'heure et committe la correction budget README
 
 ## 3. Travail accompli
 
@@ -327,7 +327,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 843 autres
+- … et 845 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -509,4 +509,6 @@ Les décisions restantes (run 30B
 - Nuit 19/12 — correction budget puce R (≤80 mots)" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 19/12 vague 15 — N1 48k s2 (12/61, litt. 47/300), N2 3mo négatif 3,5783, R22 relecture 100 % (122 j), filtre 12 s reconstitué ; 1 195 fiches / 1 673 JSON" 
 - Nuit 19/12 vague 16 — N1 40k seed3 16/61 (3 graines 14,33 ± 1,53), filtre 16 s seed2 83,3 % ; 1 197 fiches / 1 674 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
+- Nuit 19/12 — correction budget reports/README (≤2 800 mots)" | tail -4; echo RC:${PIPESTATUS[0]}; date; tail -3 work/nuit-1218/n1/sft_48000_seed3.log; tail -3 w
+- Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour" | tail -4; echo RC:${PIPESTATUS[0]}
 

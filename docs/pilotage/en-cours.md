@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-19, 03 h 40 HNE (nuit : N1 40k s3 16/61, 3 graines 14,33 ± 1,53 ; filtre 16 s2 83,3 % ; N1 48k s3 en cours ; **1 197 f. / 1 674 JSON**)**1 195 f. / 1 673 JSON**)**1 191 f. / 1 668 JSON**)**1 190 f. / 1 667 JSON**)**1 186 f. / 1 662 JSON**)**1 183 f. / 1 661 JSON**)**1 182 f. / 1 660 JSON**)**1 181 f. / 1 659 JSON**)**1 180 f. / 1 658 JSON**)**1 179 f. / 1 656 JSON**)**1 179 f. / 1 655 JSON**)**1 178 f. / 1 653 JSON**)**1 176 f. / 1 651 JSON**)**1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
+**Mis à jour : 2026-12-19, 03 h 42 HNE (nuit : N1 48k s3 en cours, 40k s3 16/61 et filtre 16 s2 intégrés ; **1 197 f. / 1 674 JSON**)**1 197 f. / 1 674 JSON**)**1 195 f. / 1 673 JSON**)**1 191 f. / 1 668 JSON**)**1 190 f. / 1 667 JSON**)**1 186 f. / 1 662 JSON**)**1 183 f. / 1 661 JSON**)**1 182 f. / 1 660 JSON**)**1 181 f. / 1 659 JSON**)**1 180 f. / 1 658 JSON**)**1 179 f. / 1 656 JSON**)**1 179 f. / 1 655 JSON**)**1 178 f. / 1 653 JSON**)**1 176 f. / 1 651 JSON**)**1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».

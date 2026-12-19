@@ -25136,3 +25136,61 @@ MISS README · [`rapport-r21-filtre-16sections.md`](rapport-r21-filtre-16
 ⏵ J'ajoute le lien filtre s2 au README et committe la vague 16
 
 - **bash** `{"command": "grep -o \"[^ ]*rapport-r21-filtre[^)]*\" reports/README.md | head -5; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\na=\"[`rapport-r21-filtre-16sections.md`](rapport-r21-filtre-16sections.md)\"\nb=\"[`rapport-r21-filtre-16sections.md`](rapport-r2 … [1173 caractères tronqués]`
+
+  ```
+[`rapport-r21-filtre-16sections.md`](rapport-r21-filtre-16sections.md
+[`rapport-r21-filtre.md`](rapport-r21-filtre.md
+  en-cours · 1843 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2801 reports/README.md
+  1194 fiches → reports/INDEX.md
+  revue de documentation · 1197 fiche(s) · 1674 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 violation(s) :
+     · reports/README.md : 2801 mots > budget 2800 (T1)
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 journal/sessions/c1163036-a2e4-4f3c-b7c6-a24c57c2dd53/rapport.md
+ create mode 100644 reports/n1-40k-seed3.json
+ create mode 100644 reports/r21-filtre-16sections-seed2.json
+ create mode 100644 reports/rapport-n1-40k-seed3.md
+ create mode 100644 reports/rapport-r21-filtre-16sections-seed2.md
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige le budget README (1 mot) et committe la correction
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('reports/README.md'); t=p.read_text()\nfor x in [\"(6/24)\",\"(1/24)\",\"(8/24, contrôles 62/72)\",\"(3/25)\",\"(0/30)\",\"(2/30)\",\"(FR)\",\"(24/24)\",\"(9/61)\",\"(0/2)\"]:\n if len(t.split())<=2800: break\n if x in t:\n  t=t.replac … [609 caractères tronqués]`
+
+  ```
+2800
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  1194 fiches → reports/INDEX.md
+  revue de documentation · 1197 fiche(s) · 1674 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+RC:1
+sam 19 déc 2026 03:39:21 EST
+pas 5400 · perte 0.0226 · 820s
+pas 5500 · perte 0.0253 · 835s
+pas 5600 · perte 0.0210 · 850s
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+[stderr]
+  ❌ commit refusé : 1 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/README.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets l'état à l'heure et committe la correction budget README
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-19, [^*]+\\*\\*', '**Mis à jour : 2026-12-19, 03 h 42 HNE (nuit : N1 48k s3 en cours, 40k s3 16/61 et filtre 16 s2 intégrés ; **1 197 f. / 1 674 JSON* … [555 caractères tronqués]`

@@ -5,21 +5,21 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**5 commits** · **15 session(s)** · **2 thème(s)**
+**6 commits** · **15 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
-| mesures | 4 | [mesures.md](mesures.md) |
+| mesures | 5 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `0bc13247-f398-4cf4-be8d-c661ce4a2480` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:32 | 0.1 h | [rapport](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/rapport.md) · [digest](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 18.2 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 18.3 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 00:48 | 0.1 h | [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md) |
 | `74d2f4c9-098e-4f99-876c-250380a7557e` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:15 | 0.2 h | [rapport](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/rapport.md) · [digest](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/digest.md) |
 | `970d00a0-eeb5-47e7-b147-8a89ff8f0e44` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:45 | 0.4 h | [rapport](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/rapport.md) · [digest](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/digest.md) |
@@ -43,6 +43,7 @@
 | 01:43 | `f8cfb2538` | Nuit 19/12 vague 14 — SFT R31 court 8/24 (>6/24) mais contrôles 62/72 (3 codes cibles) → négatif partiel ; 1 191 fiches / 1 668 JSON |
 | 01:47 | `e73e58143` | Nuit 19/12 — correction budget puce R (≤80 mots) |
 | 03:03 | `5a8025695` | Nuit 19/12 vague 15 — N1 48k s2 (12/61, litt. 47/300), N2 3mo négatif 3,5783, R22 relecture 100 % (122 j), filtre 12 s reconstitué ; 1 195 fiches / 1 673 JSON |
+| 03:35 | `90c6cdd69` | Nuit 19/12 vague 16 — N1 40k seed3 16/61 (3 graines 14,33 ± 1,53), filtre 16 s seed2 83,3 % ; 1 197 fiches / 1 674 JSON |
 
 ## Le récit de la journée (écrit à la main)
 
