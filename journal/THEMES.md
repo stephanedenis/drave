@@ -353,6 +353,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-16](2026-12-16/moteur.md) | — |
 | [2026-12-17](2026-12-17/moteur.md) | — |
 | [2026-12-18](2026-12-18/moteur.md) | — |
+| [2026-12-19](2026-12-19/moteur.md) | — |
 
 ### `mesures` — Campagnes et mesures
 

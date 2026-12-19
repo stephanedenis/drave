@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-19, 04 h 35 HNE (nuit : N1 48k s3 15/61, 3 graines 48k 12,67 ± 2,08 ; tous les runs GPU terminés ; passe complète en cours ; **1 198 f. / 1 675 JSON**)**1 197 f. / 1 674 JSON**)**1 197 f. / 1 674 JSON**)**1 195 f. / 1 673 JSON**)**1 191 f. / 1 668 JSON**)**1 190 f. / 1 667 JSON**)**1 186 f. / 1 662 JSON**)**1 183 f. / 1 661 JSON**)**1 182 f. / 1 660 JSON**)**1 181 f. / 1 659 JSON**)**1 180 f. / 1 658 JSON**)**1 179 f. / 1 656 JSON**)**1 179 f. / 1 655 JSON**)**1 178 f. / 1 653 JSON**)**1 176 f. / 1 651 JSON**)**1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
+**Mis à jour : 2026-12-19, 06 h 45 HNE (nuit : 113 portes, 111 vertes, 2 rouges tolérées `indice` 849 s et `melange` 105 s ; 17 vagues de résultats mesurés/committés ; **1 198 f. / 1 675 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -16,9 +16,9 @@
 - **Ambition** : des heures locales pleines, des résultats mesurés et reprenables au réveil.
 - **Stratégie** : jobs locaux longs en fond, sous-agents 2–3 par vague (10–45 min), intégration/commit par le principal.
 - **Objectif final** : résultats mesurés/écrits/committés/poussés avant 08:00 ; passe complète verte ; bilan de nuit.
-- **Ce qu'elle fait** : N1 40k/48k positif ; R21 table 100 %, concurrents et gist appris mesurés ; A6.2 calibration/alpha ; SFT R31 négatif ; N1 seed2 et N2 large en cours ; **vagues 1–9 rendues**.
+- **Ce qu'elle fait** : tous les runs GPU sont terminés ; **17 vagues** de résultats mesurés/committés ; **passe complète de nuit terminée : 113 portes, 111 vertes, 2 rouges tolérées** ; clôture, push et bilan.
 - **Ce que font les autres** : session Coût en pause (Windows).
-- **Prochaine action** : passe complète (113 portes), références non-régression, push final et bilan avant 08 h.
+- **Prochaine action** : push final et bilan de nuit ; passation au réveil (questions consolidées dans `en-cours`).
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
 
@@ -47,7 +47,7 @@
 - **N4.11–N4.18 — consignes courtes (18–19/12).** **N4.11 73/80**, **N4.12 robuste** (66/80, 70/80), **N4.13 78/80**, **N4.14 seed2 73/80**, **N4.15 5 seeds 75,00 ± 2,55**, **N4.16 76/80 (négatif)**, **N4.17 multi-seed 72,20 ± 6,98 (négatif)**, **N4.18 variante 1354 paires 72/80 (négatif)** ; contrôles 0/80, fuite 0 ; zéro-shot **0/98** ([N4.11](../../reports/rapport-n4-11-couverture-regles.md) · [N4.15](../../reports/rapport-n4-15-multiseed.md) · [N4.16](../../reports/rapport-n4-16-diacritiques-ile.md) · [N4.17](../../reports/rapport-n4-17-multiseed.md) · [N4.18](../../reports/rapport-n4-18-variante-1354.md)).
 - **N6.6f v14 — pièces 1–4 (18/12).** Checkpoint MLP torch rejoué (MRR 0,0209 vs lexique 0,0262 ; rechargement 1,5e-7) ; adaptateur fins-de-mots (150 vs 146 tokens, 4 en trop, 1,351 %, 18 tests) ; calibration (couverture 0,8053, inconnu 0,1947, 33/9/0) ; **proxy** 3 articles/53 paires (corr. centrée 0,0745, MRR 0,1262) ; **chef sous le lexique, non intégré** ([checkpoint](../../reports/rapport-chef-v14-checkpoint.md) · [adaptateur](../../reports/rapport-adaptateur-v14-mots.md) · [calibration](../../reports/rapport-calibration-v14.md) · [proxy](../../reports/rapport-proxy-v14-chef.md)).
 - **R / D / décisions (17–19/12).** **R31** difficile 6/24, courts, SFT long 1/24, court 8/24 (contrôles 62/72) ; **R21** table 30/30, bruitée 0/30 sans fait/voisin, gist160 46,7 %, 16 s gist 93,3 %, full2 16,7 % (32 s OOM), filtre 2 graines 88,3 % (s2 83,3 %), bm25_top3 98,3 % ; **R22 store 30/30 (100 %, 122 j)** vs full2 13,3 % ([table](../../reports/rapport-r21-table-entites.md) · [gist160](../../reports/rapport-r21-gist-appris-160.md) · [16s](../../reports/rapport-r21-gist-16sections.md) · [filtre](../../reports/rapport-r21-filtre-16sections-seed2.md) · [R22](../../reports/rapport-r22-memoire-episodique.md) · [R31](../../reports/rapport-r31-sft-court.md)).
-- **Pilotage (18/12).** Roadmap A/B/N/R, backlog 50/68/3, manques et références à jour ; **passe 113 portes : 110 vertes / 3 rouges (2 tolérées, `lecteur` corrigée/rejouée verte)** ; **mode nuit 18/12** : N2 seeds 2–3 et N1 40k/48k en cours, file sous-agents préparée.
+- **Pilotage (18–19/12).** Roadmap A/B/N/R, backlog 50/68/3, manques et références à jour ; **passe nuit 113 portes : 111 vertes, 2 rouges tolérées (`indice` 849 s, `melange` 105 s)** ; 17 vagues mesurées (A6.2, N1/N2/N4, R21/R22/R31) et 1 198 fiches / 1 675 JSON.
 
 ## Les chiffres de l'état
 

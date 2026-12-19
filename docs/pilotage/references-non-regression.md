@@ -1,11 +1,10 @@
 # Références de non-régression
 
 > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
-> passe complète : **18/12 (13 h 59 → 16 h 00) — 113 portes, 110 vertes, 3 rouges** : `indice`
-> (863 s) et `melange` (109 s) tolérées ; `lecteur`, rouge de circonstance (gold du banc pilote
-> déplacé par le découpage de la roadmap), **corrigée** et **rejouée verte**. Le disque porte
-> **113 portes**. **Charger** dès qu'une porte est rouge ; l'état courant est dans
-> [`en-cours.md`](en-cours.md).
+> passe complète : **18 → 19/12 (04 h 34 → 06 h 34) — 113 portes, 111 vertes, 2 rouges** :
+> `indice` (849 s) et `melange` (105 s) tolérées ; toutes les autres vertes (`lecteur`, `vision`,
+> `interlingua`, `codec-listes`, `rsn`, `n2`, `sessions`, `reflexe`). Le disque porte **113 portes**.
+> **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
 ## 1. Ce qui se vérifie en une commande
 
@@ -54,6 +53,10 @@ de ce tableau est une régression : on la corrige avant de continuer.
 
 ## 5. Les passes précédentes
 
+- **Passe complète de la nuit du 18 → 19/12 (04 h 34 → 06 h 34)** : **113 portes, 111 vertes,
+  2 rouges** — `indice` (849 s) et `melange` (105 s) tolérées ; `lecteur` verte, `vision` verte
+  (550 s), `interlingua` verte (43 s), `codec-listes` verte, `rsn` 12 cas, `n2` 57 s, `sessions`
+  et `reflexe` vertes ; aucune autre rouge. Journal `work/portes/nuit-1218/registre.txt`.
 - **17/12 (sous-ensemble final, 15 h 51)** : `PORTES="rsn n2 n3"` — **24/24 vertes, 0 rouge**
   (`porte-rsn` 12 cas, `porte-n2` 2,6835, `porte-trois-niveaux`) ; docs, état, sessions, tableaux,
   journal et schémas verts ; journal `work/portes/final-1217/registre.txt`.

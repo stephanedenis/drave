@@ -25528,3 +25528,470 @@ en-cours · 1863 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
 ⏵ Je compacte README, committe la vague 17 et pousse
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('reports/README.md'); t=p.read_text()\nfor x in [\"(24/24)\",\"(6/24)\",\"(8/24, contrôles 62/72)\",\"(100 %, 122 j)\",\"(1/24)\",\" (2/30)\",\"(0/30)\",\"(FR)\"]:\n if len(t.split())<=2800: break\n if x in t: t=t.replace(x,\"\",1)\n#  … [1083 caractères tronqués]`
+
+  ```
+README words 2799
+  en-cours · 1863 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2799 reports/README.md
+  1195 fiches → reports/INDEX.md
+  revue de documentation · 1198 fiche(s) · 1675 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+ 18 files changed, 2553 insertions(+), 29 deletions(-)
+ create mode 100644 journal/sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/digest.md
+ create mode 100644 journal/sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/rapport.md
+ create mode 100644 reports/n1-48k-seed3.json
+ create mode 100644 reports/rapport-n1-48k-seed3.md
+To github.com:stephanedenis/drave.git
+   c09dbe05c..9986ccc7e  s/v7 -> s/v7
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la passe complète de nuit (113 portes, ~2 h)
+
+- **bash** `{"command": "bash work/lancer_passe_nuit_1218.sh", "description": "Run full night gate pass", "run_in_background": true}`
+
+  ```
+started background job bash-4518
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours — attente et suivi du registre
+
+- **bash** `{"command": "sleep 570; date; tail -5 work/portes/nuit-1218.log 2>/dev/null; echo '--- registre'; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print c, g+0, r+0}' work/portes/nuit-1218/registre.txt 2>/dev/null; ls work/portes/nuit-1218.done 2>/dev/null", "description": "Wait 9.5 min and m … [106 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:43:37 EST
+  porte-bus              ✅                          81 s    ✅ le canal diffusé par fichier change la région du milieu
+  porte-bus-socket       ✅                         101 s    ✅ le bus du pilote agit (113.0068 -> 148.9144)
+  porte-c4-retard        ✅                          29 s  PORTE TENUE : un état n'est valide qu'à sa position (×633 pour un pas), et l'asynchronisme ne
+  porte-cerveau          ✅                           9 s    ✅ porte tenue (quatre facultés composent, chacune reste active, le tout est déterministe)
+  porte-chrono-couches   ✅                          11 s  ✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+--- registre
+17 17 0
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (17/113 portes) — attente
+
+- **bash** `{"command": "sleep 570; date; tail -4 work/portes/nuit-1218.log 2>/dev/null; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print c, g+0, r+0}' work/portes/nuit-1218/registre.txt 2>/dev/null; ls work/portes/nuit-1218.done 2>/dev/null", "description": "Wait 9.5 min and monitor full gate pass … [85 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:53:11 EST
+  porte-diff-couche      ✅                          19 s    ✅ le contrat est tenu : la divergence commence à la couche 1, premier jeton tracé
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-drvm-listes      ✅                           5 s    ✅ porte-drvm-listes : verte
+  porte-echange-experts  ✅                          54 s    PORTE TENUE
+30 30 0
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (30/113 portes) — attente
+
+- **bash** `{"command": "sleep 570; date; tail -4 work/portes/nuit-1218.log 2>/dev/null; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print c, g+0, r+0}' work/portes/nuit-1218/registre.txt 2>/dev/null; ls work/portes/nuit-1218.done 2>/dev/null", "description": "Wait 9.5 min and monitor full gate pass … [85 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 05:02:45 EST
+  porte-flux             ✅                          25 s    mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  porte-format           ✅                           0 s  ✅ porte format verte
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         213 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+37 37 0
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (37/113 portes) — attente
+
+- **bash** `{"command": "sleep 570; date; tail -4 work/portes/nuit-1218.log 2>/dev/null; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print c, g+0, r+0}' work/portes/nuit-1218/registre.txt 2>/dev/null; ls work/portes/nuit-1218.done 2>/dev/null", "description": "Wait 9.5 min and monitor full gate pass … [85 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 05:12:19 EST
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         213 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  porte-greffe           ✅                         635 s    ✅ la porte est franchie. Ce qu'elle établit : l'injection d'état est BRANCHÉE
+  porte-harnais-invariants ✅                         108 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+39 39 0
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (39/113 portes) — suivi après le long test greffe
+
+- **bash** `{"command": "sleep 580; date; grep -c '^porte-' work/portes/nuit-1218/registre.txt 2>/dev/null; tail -n 6 work/portes/nuit-1218/registre.txt 2>/dev/null; test -f work/portes/nuit-1218.done && cat work/portes/nuit-1218.done || echo EN_COURS", "description": "Wait 9.5 min and check gate pass registry  … [89 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 05:22:05 EST
+44
+porte-harnais-invariants 0 108
+porte-homeostasie 0 512
+porte-horloge 0 26
+porte-i07-robustesse 0 1
+porte-i10b-parite 0 19
+porte-i12 0 9
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (44/113 portes) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/nuit-1218/registre.txt; tail -n 8 work/portes/nuit-1218/registre.txt; test -f work/portes/nuit-1218.done && cat work/portes/nuit-1218.done || echo EN_COURS", "description": "Wait 9.5 min and check gate pass progress", "timeoutMs": 595000, "workdir": "/ … [48 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 05:31:40 EST
+44 work/portes/nuit-1218/registre.txt
+porte-gain 0 213
+porte-greffe 0 635
+porte-harnais-invariants 0 108
+porte-homeostasie 0 512
+porte-horloge 0 26
+porte-i07-robustesse 0 1
+porte-i10b-parite 0 19
+porte-i12 0 9
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (porte longue en cours) — suivi du processus
+
+- **bash** `{"command": "sleep 550; date; wc -l work/portes/nuit-1218/registre.txt; tail -n 4 work/portes/nuit-1218/registre.txt; ps -eo pid,etime,pcpu,cmd | grep -E 'porte-|toutes-les-portes' | grep -v grep | cut -c1-110; test -f work/portes/nuit-1218.done && cat work/portes/nuit-1218.done || echo EN_COURS", " … [143 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 05:40:55 EST
+65 work/portes/nuit-1218/registre.txt
+porte-n3-composition 0 6
+porte-n3-court 0 6
+porte-n3-deux-processus 0 4
+porte-n3-deux-regions 0 5
+3026498    01:06:52  0.0 bash tools/toutes-les-portes.sh
+3346082       00:02  0.0 timeout 1800 bash tools/porte-n3-generation.sh
+3346083       00:02  0.0 bash tools/porte-n3-generation.sh
+3346135       00:00  116 /home/stephane/gpu-env/bin/python - /tmp/porte-n3-generation-drXGLb/m.drvm
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (65/113 portes) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/nuit-1218/registre.txt; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/nuit-1218/registre.txt; tail -n 5 work/portes/nuit-1218/registre.txt; test -f work/portes/nuit-1218.done && ca … [188 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 05:50:29 EST
+85 work/portes/nuit-1218/registre.txt
+total 85 vertes 83 rouges 2
+porte-n3-sparsite 0 4
+porte-n3-variante 0 5
+porte-natif-multisurface 0 99
+porte-occupation-elagage 0 57
+porte-occupation-moteur 0 52
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (85/113 portes, 83 vertes, 2 rouges) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/nuit-1218/registre.txt; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/nuit-1218/registre.txt; tail -n 5 work/portes/nuit-1218/registre.txt; test -f work/portes/nuit-1218.done && ca … [183 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:00:03 EST
+89 work/portes/nuit-1218/registre.txt
+total 89 vertes 87 rouges 2
+porte-occupation-moteur 0 52
+porte-ocr-scans 0 419
+porte-ocr 0 47
+porte-pannes 0 46
+porte-peripherie 0 14
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (89/113 portes, 87 vertes, 2 rouges) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/nuit-1218/registre.txt; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/nuit-1218/registre.txt; tail -n 5 work/portes/nuit-1218/registre.txt; test -f work/portes/nuit-1218.done && ca … [183 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:09:37 EST
+93 work/portes/nuit-1218/registre.txt
+total 93 vertes 91 rouges 2
+porte-peripherie 0 14
+porte-poids-creux 0 332
+porte-pont 0 83
+porte-prechargement 0 167
+porte-produit 0 165
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (93/113 portes, 91 vertes, 2 rouges) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/nuit-1218/registre.txt; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/nuit-1218/registre.txt; tail -n 6 work/portes/nuit-1218/registre.txt; test -f work/portes/nuit-1218.done && ca … [183 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:19:11 EST
+98 work/portes/nuit-1218/registre.txt
+total 98 vertes 96 rouges 2
+porte-produit 0 165
+porte-profondeur-routee 0 530
+porte-promotion 0 1
+porte-push-paresseux 0 26
+porte-r13-bpe 0 51
+porte-recurrence 0 15
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours (98/113 portes, 96 vertes, 2 rouges) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/nuit-1218/registre.txt; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/nuit-1218/registre.txt; tail -n 6 work/portes/nuit-1218/registre.txt; test -f work/portes/nuit-1218.done && ca … [183 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:28:45 EST
+112 work/portes/nuit-1218/registre.txt
+total 112 vertes 110 rouges 2
+porte-speculatif 0 66
+porte-tableaux 0 2
+porte-tokenizer-kimi 0 7
+porte-topologie 0 99
+porte-trace 0 27
+porte-trois-niveaux 0 11
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète presque finie (112/113) — vérification du verdict
+
+- **bash** `{"command": "sleep 180; date; test -f work/portes/nuit-1218.done && cat work/portes/nuit-1218.done || echo EN_COURS; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else {r++; print \"ROUGE:\",$1,$3}} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/nuit-1218/registre.txt; tail -3 work/po … [179 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:31:48 EST
+EN_COURS
+ROUGE: porte-indice 849
+ROUGE: porte-melange 105
+total 112 vertes 110 rouges 2
+porte-topologie 0 99
+porte-trace 0 27
+porte-trois-niveaux 0 11
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la dernière porte (vision) de la passe complète
+
+- **bash** `{"command": "sleep 120; date; ps -eo pid,etime,pcpu,cmd | grep -E 'porte-|toutes-les-portes' | grep -v grep | cut -c1-110; test -f work/portes/nuit-1218.done && cat work/portes/nuit-1218.done || echo EN_COURS; tail -4 work/portes/nuit-1218.log", "description": "Check last gate and full pass completi … [87 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:33:51 EST
+3026498    01:59:49  0.0 bash tools/toutes-les-portes.sh
+3571483       08:50  0.0 timeout 1800 bash tools/porte-vision.sh
+3571484       08:50  0.0 bash tools/porte-vision.sh
+3571490       08:50  0.0 timeout 2400 env DRAVE_VISION_POIDS=all DRAVE_VISION_COUCHES=32 DRAVE_VISION_FUSION=1
+3571491       08:50 99.5 ./drave-core/target/release/drave models/vision/mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+EN_COURS
+  porte-tokenizer-kimi   ✅                           7 s    ✅ 10 textes identiques au tokenizer officiel (accents, emoji, CJK, arabe, code, nombres)
+  porte-topologie        ✅                          99 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+  porte-trois-niveaux    ✅                          11 s  PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/1
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de porte-vision (dernière porte de la passe)
+
+- **bash** `{"command": "sleep 300; date; ps -eo pid,etime,pcpu,cmd | grep -E 'porte-vision|toutes-les-portes' | grep -v grep | cut -c1-110; test -f work/portes/nuit-1218.done && cat work/portes/nuit-1218.done || echo EN_COURS; tail -3 work/portes/nuit-1218.log", "description": "Wait 5 min for porte-vision comp … [91 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:38:56 EST
+rc=1 fin=2026-12-19 06:34:11
+      ❌ l'état de A ne rend pas le code de A dans une
+         invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : work/portes/nuit-1218
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4518 (bash: bash work/lancer_passe_nuit_1218.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Passe complète terminée : je vérifie le registre, les rouges et les références
+
+- **bash** `{"command": "date; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else {r++; print \"ROUGE:\",$1,$3}} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/nuit-1218/registre.txt; cat work/portes/nuit-1218.done; echo '--- references'; sed -n '1,80p' docs/pilotage/references-non-regression.md; … [177 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 06:39:02 EST
+ROUGE: porte-indice 849
+ROUGE: porte-melange 105
+total 113 vertes 111 rouges 2
+rc=1 fin=2026-12-19 06:34:11
+--- references
+# Références de non-régression
+
+> **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
+> passe complète : **18/12 (13 h 59 → 16 h 00) — 113 portes, 110 vertes, 3 rouges** : `indice`
+> (863 s) et `melange` (109 s) tolérées ; `lecteur`, rouge de circonstance (gold du banc pilote
+> déplacé par le découpage de la roadmap), **corrigée** et **rejouée verte**. Le disque porte
+> **113 portes**. **Charger** dès qu'une porte est rouge ; l'état courant est dans
+> [`en-cours.md`](en-cours.md).
+
+## 1. Ce qui se vérifie en une commande
+
+| quoi | commande | attendu |
+|---|---|---|
+| tests unitaires | `cargo test --release` (dans `drave-core/`) | zéro échec ; le compte est dans la sortie |
+| toutes les portes | `bash tools/toutes-les-portes.sh` | le nombre de portes est celui du disque (`ls tools/porte-*.sh`) ; voir la dernière passe ci-dessus |
+| une porte | `bash tools/porte-<nom>.sh` | sa dernière ligne dit ce qu'elle verrouille |
+
+**Ne jamais lire un verdict à travers un tube** : le registre est la sour
+… [3978 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le bilan final : durées des portes clés et heures de passe
+
+- **bash** `{"command": "stat -c '%y %n' work/portes/nuit-1218.log work/portes/nuit-1218/registre.txt; head -2 work/portes/nuit-1218.log; awk '$1 ~ /^porte-(vision|lecteur|interlingua|codec-listes|rsn|n2|n3|indice|melange|sessions|reflexe)$/ {print $1,$2,$3}' work/portes/nuit-1218/registre.txt; echo '--- en-cou … [315 caractères tronqués]`
+
+  ```
+2026-12-19 06:34:11.054822935 -0500 work/portes/nuit-1218.log
+2026-12-19 06:34:11.049822857 -0500 work/portes/nuit-1218/registre.txt
+=== PASSE COMPLÈTE DES PORTES (113 portes, borne 1800 s) ===
+    journaux : work/portes/nuit-1218
+porte-codec-listes 0 1
+porte-indice 1 849
+porte-interlingua 0 43
+porte-lecteur 0 0
+porte-melange 1 105
+porte-n2 0 57
+porte-reflexe 0 154
+porte-rsn 0 17
+porte-sessions 0 0
+porte-vision 0 550
+--- en-cours pilotage & session
+3:**Mis à jour : 2026-12-19, 04 h 35 HNE (nuit : N1 48k s3 15/61, 3 graines 48k 12,67 ± 2,08 ; tous les runs GPU terminés ; passe complète en cours ; **1 198 f. / 1 675 JSON**)**1 197 f. / 1 674 JSON**)**1 197 f. / 1 674 JSON**)**1 195 f. / 1 673 JSON**)**1 191 f. / 1 668 JSON**)**1 190 f. / 1 667 JSON**)**1 186 f. / 1 662 JSON**)**1 183 f. / 1 661 JSON**)**1 182 f. / 1 660 JSON**)**1 181 f. / 1 659 JSON**)**1 180 f. / 1 658 JSON**)**1 179 f. / 1 656 JSON**)**1 179 f. / 1 655 JSON**)**1 178 f. / 1 653 JSON**)**1 176 f. / 1 651 JSON**)**1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
+11:### Session `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Pilotage nuit locale *(active)*
+19:- **Ce qu
+… [2889 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige l'en-tête d'en-cours et mets à jour références/état avec la passe finale
+
+- **bash** `{"command": "stat -c '%w | %y' work/portes/nuit-1218.log; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4; echo '--- counts words en-cours'; wc -w docs/pilotage/en-cours.md", "description": "Get pass start time and current counters", "workdir": "/ho … [46 caractères tronqués]`
+
+  ```
+2026-12-19 04:34:02.680409583 -0500 | 2026-12-19 06:34:11.054822935 -0500
+  1195 fiches → reports/INDEX.md
+  revue de documentation · 1198 fiche(s) · 1675 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+--- counts words en-cours
+1863 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour finale de l'état, des références et du pilotage
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitli … [3813 caractères tronqués]`
+
+  ```
+MISS docs/pilotage/en-cours.md - **Ce qu'elle fait** : tous les runs GPU sont terminés (N1 seeds 3, N
+  en-cours · 1756 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1195 fiches → reports/INDEX.md
+  revue de documentation · 1198 fiche(s) · 1675 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ la page vivante date du dernier commit (2026-12-19)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ plans cohérents
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+     sources et images relatives.
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige la ligne de session d'en-cours et rédige le bilan final
+
+- **bash** `{"command": "sed -n '17,23p' docs/pilotage/en-cours.md; sed -n '1,4p' docs/pilotage/en-cours.md; grep -n \"Pilotage (18–19/12)\" -A1 docs/pilotage/en-cours.md", "description": "Read en-cours session lines for final correction", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+- **Stratégie** : jobs locaux longs en fond, sous-agents 2–3 par vague (10–45 min), intégration/commit par le principal.
+- **Objectif final** : résultats mesurés/écrits/committés/poussés avant 08:00 ; passe complète verte ; bilan de nuit.
+- **Ce qu'elle fait** : N1 40k/48k positif ; R21 table 100 %, concurrents et gist appris mesurés ; A6.2 calibration/alpha ; SFT R31 négatif ; N1 seed2 et N2 large en cours ; **vagues 1–9 rendues**.
+- **Ce que font les autres** : session Coût en pause (Windows).
+- **Prochaine action** : push final et bilan de nuit ; passation au réveil (questions consolidées dans `en-cours`).
+- **Bloquants** : aucun.
+- **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
+# En ce moment
+
+**Mis à jour : 2026-12-19, 06 h 45 HNE (nuit : 113 portes, 111 vertes, 2 rouges tolérées `indice` 849 s et `melange` 105 s ; 17 vagues de résultats mesurés/committés ; **1 198 f. / 1 675 JSON**)**
+
+50:- **Pilotage (18–19/12).** Roadmap A/B/N/R, backlog 50/68/3, manques et références à jour ; **passe nuit 113 portes : 111 vertes, 2 rouges tolérées (`indice` 849 s, `melange` 105 s)** ; 17 vagues mesurées (A6.2, N1/N2/N4, R21/R22/R31) et 1 198 fiche
+… [19 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je finalise l'état de session et le bilan de nuit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"- **Ce qu'elle fait** : N1 40k/48k positif ; R21 table 100 %, concurrents et gist appris mesurés ; A6.2 calibration/alpha ; SFT R31 négatif ; N1 seed2 et N2 large en cours ; **vagues 1– … [686 caractères tronqués]`
+
+  ```
+en-cours · 1755 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1195 fiches → reports/INDEX.md
+  revue de documentation · 1198 fiche(s) · 1675 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rédige le bilan de nuit final dans work/bilan-nuit-1218.md
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1218.md", "content": "# Bilan de la nuit du 18 → 19/12/2026 (19 h 00 → 08 h 00 HNE)\n\n> Brouillon de travail (gitignoré) ; le bilan final est la réponse à l'humain + l'état.\n\n## 1. La demande\n\n« Si tu te souviens du  … [8601 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1218.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit final, push et vérification de l'arbre propre
+
+- **bash** `{"command": "python3 /tmp/refresh_hb_40e0ebff.py; git add docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md; python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Nuit 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice/melange), état et référ … [368 caractères tronqués]`
