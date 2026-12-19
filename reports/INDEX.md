@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1175 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1176 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -41,6 +41,7 @@
 | [rapport-a6.2-flux-int6.md](rapport-a6.2-flux-int6.md) | A6.2 — flux d'experts quantifié par groupes (int6/int4) : porte ÷10 vs top-2 **ATTEINTE** par int4 G=32 |
 | [rapport-a6.2-flux-quant.md](rapport-a6.2-flux-quant.md) | A6.2 — flux d'experts quantifié (f16/int8/int2) : ÷8 vs top-2 (non ÷10), ÷32 vs dense (÷10 atteint) |
 | [rapport-a6.2-hc.md](rapport-a6.2-hc.md) | A6.2 — le flux HC de DeepSeek-V4.1 : **1 638 400 valeurs par jeton**, 800 Mio par passe de 128 (dérivé, sans trace moteur) |
+| [rapport-a6.2-int4-calibration.md](rapport-a6.2-int4-calibration.md) | A6.2 — Calibration des échelles int4 groupé G=32 : gain EN, perte FR (croisement de corpus) |
 | [rapport-a6.2-int4-graine-reelle.md](rapport-a6.2-int4-graine-reelle.md) | A6.2 — int4 groupé G=32 à la graine réelle (politique à init aléatoire, seeds 0/1/2) : porte **ATTEINTE 3/3** |
 | [rapport-a6.2-int4-robustesse-en2.md](rapport-a6.2-int4-robustesse-en2.md) | A6.2 — robustesse int4 groupé G=32 : NÉGATIF qualité sur `wikitext2_test.txt` et `corpus_en.txt` |
 | [rapport-a6.2-int4-robustesse.md](rapport-a6.2-int4-robustesse.md) | A6.2 — robustesse de int4 groupé G=32 : porte tenue sur A (graine 7), négatif nommé sur B (corpus FR) |
@@ -997,7 +998,7 @@
 | [rapport-r13.2-vocab1024.md](rapport-r13.2-vocab1024.md) | R13.2 — vocab 1024 : le BPE perd encore plus à octets égaux |
 | [rapport-r13.3-anglais.md](rapport-r13.3-anglais.md) | R13.3 — anglais 100 Mo : le BPE perd encore à octets égaux |
 | [rapport-r13.4-graines.md](rapport-r13.4-graines.md) | R13.4 — deux graines : le BPE 512 est dans le bruit, le 1024 perd |
-| [rapport-r21-concurrents.md](rapport-r21-concurrents.md) | R2.1 suite n° 3 — concurrents séparés à longueur constante : pré-enregistrement et préparation |
+| [rapport-r21-concurrents.md](rapport-r21-concurrents.md) | R2.1 suite n° 3 — concurrents séparés à longueur constante : résultat mesuré |
 | [rapport-r21-gist-appris.md](rapport-r21-gist-appris.md) | R2.1 suite n° 1 — le gist appris (préparation, non mesuré) |
 | [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait |
 | [rapport-r21-table-entites.md](rapport-r21-table-entites.md) | R2.1 suite n° 2 — table d'entités et de faits (résultat mesuré) |

@@ -19881,3 +19881,363 @@ sfttest:0
 ⏵ Je compacte R/README et committe la vague 6 (N1, R21 table, SFT R31)
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **R / D / décisions (17–19/12).**'); e=t.index('\\n',s)\nnew=\"- **R / D / décisions (17–19/12).** J4 41/46, Panini 26/21, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossie … [1993 caractères tronqués]`
+
+  ```
+en-cours · 1768 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2799 reports/README.md
+  1175 fiches → reports/INDEX.md
+  revue de documentation · 1178 fiche(s) · 1653 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3814]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare la reprise R21 32 sections à 8 192 jetons (post-OOM) et sa file
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-32sections-8k.md", "content": "# Pré-enregistrement — R21 32 sections, reprise bornée à 8 192 jetons (après OOM)\n\n- **Horodatage** : 2026-12-18 21:05 EST (écrit avant le run de reprise).\n- **Contexte** : le p … [1408 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-32sections-8k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_32sections_8k_apres_sft.sh", "content": "#!/bin/bash\n# Attend la fin du SFT R31 (GPU1) puis relance R21 32 sections borné à 8192 jetons.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nD= … [481 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_32sections_8k_apres_sft.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare la réplication N1 40k seed 2 (GPU1 après R21 32 sections) et lance les files
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-seed2.md", "content": "# Pré-enregistrement — N1 nat10 40k, graine 2 (réplication)\n\n- **Horodatage** : 2026-12-18 21:06 EST (écrit avant lancement).\n- **Question** : le gain du 40k (`q28_nat10_continue_mix … [878 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_40k.sh", "content": "#!/bin/bash\n# Nuit 18→19/12 — réplication N1 nat10 40k seed 2 (GPU1). Pré-reg : prereg-n1-40k-seed2.md\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYT … [1347 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_40k.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_apres_32s.sh", "content": "#!/bin/bash\n# Attend R21 32 sections 8k puis lance N1 40k seed2 sur GPU1.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f work/nuit-1218/r21/g … [91 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_apres_32s.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des files GPU1 : R21 32 sections 8k puis N1 40k seed 2
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_r21_32sections_8k_apres_sft.sh work/nuit-1218/lancer_n1_seed2_40k.sh work/nuit-1218/lancer_n1_seed2_apres_32s.sh; bash -n work/nuit-1218/lancer_r21_32sections_8k_apres_sft.sh && bash -n work/nuit-1218/lancer_n1_seed2_40k.sh && bash -n work/nuit-1218/lancer … [151 caractères tronqués]`
+
+  ```
+OK
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_r21_32sections_8k_apres_sft.sh", "description": "Queue R21 32sections-8k after R31 SFT", "run_in_background": true}`
+
+  ```
+started background job bash-3816
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n1_seed2_apres_32s.sh", "description": "Queue N1 40k seed2 after R21 32sections-8k", "run_in_background": true}`
+
+  ```
+started background job bash-3817
+  ```
+
+### 🤖 Assistant
+
+⏵ Je cherche une tâche CPU utile pour la prochaine vague en attendant les runs GPU
+
+- **bash** `{"command": "date; git log --oneline -1; echo '--- r21'; ls -l work/nuit-1218/r21/ reports/r21-concurrents.json reports/r21-gist-appris.json 2>/dev/null; tail -3 work/nuit-1218/r21/concurrents.log 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; echo '--- n1 seed2 files'; ls -l  … [341 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 20:59:41 EST
+9bde1fa5e Nuit 18/12 vague 4/5 — R31 difficile (baseline 24/24→6/24), prépa R21 table/concurrents/gist appris ; 1 176 fiches / 1 651 JSON
+--- r21
+work/nuit-1218/r21/:
+total 24
+-rw-r--r--. 1 stephane stephane 1270 18 déc 20:57 concurrents.log
+-rw-r--r--. 1 stephane stephane   29 18 déc 20:51 entites.done
+-rw-r--r--. 1 stephane stephane 1789 18 déc 20:51 entites.log
+-rw-r--r--. 1 stephane stephane   25 18 déc 20:51 gist-32sections.done
+-rw-r--r--. 1 stephane stephane 6797 18 déc 20:51 gist-32sections.log
+modèle chargé · 30 documents · 12 sections · bras ['adjacent', 'separes_d3', 'separes_d6', 'separes_d10', 'gist', 'closed_book', 'wrong_gist']
+  5/30 documents
+  10/30 documents
+--- N2
+pas   2850 · perte 1.0831 · PPL val 3.313 · 1928 s
+--- n1 seed2 files
+--- S/v14 candidates
+arbre_svg.py
+candidats_corpus.py
+construire_donnees.py
+donnees
+exporter_corpus.py
+generateur.py
+gold-retro-traduction.json
+llm.py
+mesure_analyseur.py
+mesure_arbre.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 7 : calibration des échelles int4 G=32 sur A6.2 (CPU, sans GPU)
+
+- **subagent** `{"description": "A6.2 calibration int4 G32", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. **CPU unique … [2484 caractères tronqués]`
+
+  ```
+started subagent 36c828c7-4fca-43ef-aef5-70c43bd64fbd
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de R21 concurrents/gist appris et de la calibration A6.2
+
+- **bash** `{"command": "sleep 420; date; echo '--- r21'; ls -l work/nuit-1218/r21/*.done reports/r21-concurrents.json reports/r21-gist-appris.json 2>/dev/null; tail -3 work/nuit-1218/r21/concurrents.log 2>/dev/null; tail -3 work/nuit-1218/r21/gist-appris.log 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n … [290 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:07:01 EST
+--- r21
+-rw-r--r--. 1 stephane stephane 29 18 déc 20:51 work/nuit-1218/r21/entites.done
+-rw-r--r--. 1 stephane stephane 25 18 déc 20:51 work/nuit-1218/r21/gist-32sections.done
+  15/30 documents
+  20/30 documents
+  25/30 documents
+--- N2
+pas   3500 · perte 1.0247 · PPL val 3.240 · 2368 s
+--- r31 sft
+--- git
+e55a9cbd0 Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3814 (bash: python3 - <<'PY'
+import pathlib
+p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()
+s=t.index('- **R / D / décisions (17–19/12).**'); e=t.index('\n',s)
+new="- **R / D / décisions (17–19/12).** J4 41/46, Panini 26/21, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossier-decisions-2026-12-17.md)) ; **R31** jeux étape 1/bornée, difficile 6/24, SFT outil prêt ([difficile](../../reports/rapport-r31-jeux-difficiles.md) · [SFT](../../reports/rapport-r31-sft.md)) ; **R21** table 30/30 à 226,7 j vs gist 93,3 %/587 j ; concurrents/gist appris prépa ([table](../../reports/rapport-r21-table-entites.md) · [concurrents](../../reports/rapport-r21-concurrents.md) · [gist appris](../../reports/rapport-r21-gist-appris.md)) ; **D** : 3/3 DE, Dracula bloquée ; R0.1–R0.7/R4.1–R4.3 mesurés ([D](../../reports/rapport-integration-traductions-de.md))."
+t=t[:s]+new+t[e:]; p.write_text(t)
+p=pathlib.Path('reports/README.md'); t=p.read_text()
+for a,b in [("(36 docs/144 ex.) · ",""),("`(prépa)`","")]:
+ t=t.replace(a,b)
+# remove the two "(prépa)" labels explicitly
+t=t.replace("](rapport-r21-concurrents.md) (prépa)","](rapport-r21-concurrents.md)").replace("](rapport-r21-gist-appris.md) (prépa)","](rapport-r21-gist-appris.md)")
+p.write_text(t)
+PY
+python3 tools/verifie_en_cours.py; wc -w reports/README.md; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2
+python3 /tmp/refresh_hb_40e0ebff.py
+git add docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap.md docs/pilotage/backlog/R31-restitution-sft.md reports/INDEX.md reports/README.md reports/rapport-n1-40k-48k.md reports/n1-40k-48k.json reports/rapport-r21-table-entites.md reports/r21-entites.json reports/rapport-r31-sft.md tools/r31_sft.py tools/tests/test_r31_sft.py
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de R21 concurrents et du démarrage gist appris
+
+- **bash** `{"command": "sleep 300; date; echo '--- r21'; ls -l work/nuit-1218/r21/*.done reports/r21-concurrents.json reports/r21-gist-appris.json 2>/dev/null; tail -3 work/nuit-1218/r21/gist-appris.log 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; echo '--- calibration'; ls -l reports/ … [237 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:12:09 EST
+--- r21
+-rw-r--r--. 1 stephane stephane 57354 18 déc 21:10 reports/r21-concurrents.json
+-rw-r--r--. 1 stephane stephane    29 18 déc 21:10 work/nuit-1218/r21/concurrents.done
+-rw-r--r--. 1 stephane stephane    29 18 déc 20:51 work/nuit-1218/r21/entites.done
+-rw-r--r--. 1 stephane stephane    25 18 déc 20:51 work/nuit-1218/r21/gist-32sections.done
+passe 1/2 : résumés
+  résumés 5/30
+  résumés 10/30
+--- N2
+pas   3950 · perte 1.0784 · PPL val 3.238 · 2671 s
+--- calibration
+--- git
+e55a9cbd0 Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ R21 concurrents terminé ; je lis son résumé et lance la fiche de résultat
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/r21-concurrents.json'))\nprint('keys',list(d.keys()))\nprint(json.dumps(d.get('resume',d.get('resultat',{})),ensure_ascii=False)[:1600])\nPY\ntail -4 work/nuit-1218/r21/gist-appris.log 2>/dev/null", "description": "Print R21 concu … [85 caractères tronqués]`
+
+  ```
+keys ['schema', 'version', 'date', 'dispositif', 'resume', 'details']
+{"adjacent": {"n": 30, "correct": 0.5333, "citation_juste": 0.5667, "code_invente": 0.4, "refus": 0.0, "entree_jetons_moyen": 4823.4}, "separes_d3": {"n": 30, "correct": 0.2333, "citation_juste": 0.2, "code_invente": 0.7, "refus": 0.0, "entree_jetons_moyen": 4823.4}, "separes_d6": {"n": 30, "correct": 0.1, "citation_juste": 0.1, "code_invente": 0.9, "refus": 0.0, "entree_jetons_moyen": 4823.4}, "separes_d10": {"n": 30, "correct": 0.1333, "citation_juste": 0.1333, "code_invente": 0.8333, "refus": 0.0, "entree_jetons_moyen": 4823.3}, "gist": {"n": 30, "correct": 0.9333, "citation_juste": 0.9, "code_invente": 0.0, "refus": 0.0333, "entree_jetons_moyen": 587.0}, "closed_book": {"n": 30, "correct": 0.0, "citation_juste": 0.0, "code_invente": 0.0, "refus": 1.0, "entree_jetons_moyen": 100.0}, "wrong_gist": {"n": 30, "correct": 0.0, "citation_juste": 0.0, "code_invente": 0.9667, "refus": 0.0333, "entree_jetons_moyen": 587.0}}
+modèle chargé · 30 documents · 12 sections · bras ['gist_extractif', 'gist_appris', 'gist_appris_plus_derniere', 'full2', 'closed_book', 'wrong_gist']
+passe 1/2 : résumés
+  résumés 5/30
+  résumés 10
+… [3 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 7 : fiche de résultat R21 concurrents (mise à jour du rapport prépa)
+
+- **subagent** `{"description": "Rapport R21 concurrents", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 60 lignes d'un coup ; lis `reports/r21-concurrents.json` par script python ciblé ( … [1710 caractères tronqués]`
+
+  ```
+started subagent 4f912c89-08ed-45b8-8b50-239184a03616
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de gist appris, calibration A6.2 et N2 seed3
+
+- **bash** `{"command": "sleep 420; date; echo '--- r21'; ls -l work/nuit-1218/r21/*.done reports/r21-gist-appris.json 2>/dev/null; tail -4 work/nuit-1218/r21/gist-appris.log 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed3.log; echo '--- calib'; ls -l reports/rapport-a6.2-int4-calibration.md re … [308 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:19:54 EST
+--- r21
+-rw-r--r--. 1 stephane stephane 29 18 déc 21:10 work/nuit-1218/r21/concurrents.done
+-rw-r--r--. 1 stephane stephane 29 18 déc 20:51 work/nuit-1218/r21/entites.done
+-rw-r--r--. 1 stephane stephane 25 18 déc 20:51 work/nuit-1218/r21/gist-32sections.done
+  réponses 5/30
+  réponses 10/30
+  réponses 15/30
+  réponses 20/30
+--- N2
+pas   4650 · perte 1.0197 · PPL val 3.237 · 3144 s
+--- calib
+-rw-r--r--. 1 stephane stephane 31542 18 déc 21:14 reports/a6.2-int4-calibration.json
+-rw-r--r--. 1 stephane stephane  6943 18 déc 21:15 reports/rapport-a6.2-int4-calibration.md
+--- rapports
+-rw-------. 1 stephane stephane 11618 18 déc 21:17 reports/rapport-r21-concurrents.md
+--- git
+e55a9cbd0 Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent 36c828c7-4fca-43ef-aef5-70c43bd64fbd sent a message: 
+A6.2 calibration int4 G=32 terminée (CPU, 29,61 s). Fichiers créés uniquement : tools/a62_int4_calibration.py, tools/tests/test_a62_int4_calibration.py, reports/rapport-a6.2-int4-calibration.md, reports/a6.2-int4-calibration.json, work/a62-calibration/{preregistrement.md,mesure.log,resume.txt,test.log}. Aucun fichier existant modifié (git diff vide), aucun commit, pas de git add, en-cours/roadmap/AGENTS/journal intacts. Pré-enregistrement écrit avant mesure. Résultats PPL test (politique apprise top-1 k=1, splits 0/2048, 10000/512, 20000/1024, seq 128) : EN f32 32,2952 ; naïf 32,4768 ; clipping_mse 31,8228 (gain 2,0137 % vs naïf, -1,46 % vs f32, ≥0,1 % pré-enregistré) ; asymétrique 32,6215. FR f32 3,9254 ; naïf 3,9899 ; clipping_mse 4,0371 (dégradée +1,183 %, IC95 ΔNLL vs f32 [0,01344;0,04327]) ; asymétrique 3,9698 (gain 0,5038 % vs naïf). Aucun format ne gagne sur les deux corpus : verdict JSON POSITIF_EN_GAIN_0_1_PCT_NEGATIF_FR (positif=true branche gain EN, positif_complet_sans_degrader_fr=false, negatif_nomme=NEGATIF_ROBUSTESSE_FR). Flux constant 727 920 o/jeton (EN/FR, identique a62_flux_int6 écart 0,0). Contrôles : poids aléatoires EN 62,6681 / FR 26,0807 (chute confirmée), déterminisme 2 passes écart 0,0 PPL, SHA modèle 4577eb03…ffe880 avant/après/attendu, script a62_flux_int6 intact, 13 refus nommés, fuite 0, refs f32/naïf reproduites, JSON strict NaN/Inf rejetés. Tests : ~/gpu-env/bin/python -m unittest tools.tests.test_a62_int4_calibration -v -> 6 tests OK en 9,15 s. Commande mesure : ~/gpu-env/bin/python tools/a62_int4_calibration.py --mesure --json reports/a6.2-int4-calibration.json. Ligne en-cours (39 mots) : « A6.2 calibration int4 G=32 : clipping MSE gagne EN (31,8228 vs 32,4768, +2,01 %) mais dégrade FR (4,0371 vs 3,9899) ; asymétrique gagne FR (3,9698) mais perd EN (32,6215) ; flux constant 727 920 ; verdict croisé POSITIF_EN_GAIN/NEGATIF_ROBUSTESSE_FR. »
+
+### 👤 Utilisateur
+
+Background subagent 36c828c7-4fca-43ef-aef5-70c43bd64fbd finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final A6.2 calibration int4 G=32.
+
+1. **fait** — Calibration `clipping_mse` : PPL EN **31,8228** (naïf 32,4768, f32 32,2952 ; gain **+2,0137 %** vs naïf) mais FR **4,0371** (naïf 3,9899 ; **dégradée**) ; `asymetrique_sans_zero` : FR **3,9698** (gain 0,5038 %) mais EN **32,6215** (dégradé) ; flux constant **727 920 o/jeton** ; verdict croisé `POSITIF_EN_GAIN_0_1_PCT_NEGATIF_FR` (`NEGATIF_ROBUSTESSE_FR`).
+2. **fichiers** — `tools/a62_int4_calibration.py`, `tools/tests/test_a62_int4_calibration.py`, `reports/rapport-a6.2-int4-calibration.md`, `reports/a6.2-int4-calibration.json`, `work/a62-calibration/{preregistrement.md,mesure.log,resume.txt,test.log}` ; aucun fichier existant modifié.
+3. **mesure** — `~/gpu-env/bin/python tools/a62_int4_calibration.py --mesure --json reports/a6.2-int4-calibration.json` → 29,61 s CPU, JSON strict 31 Ko ; `python -m unittest tools.tests.test_a62_int4_calibration -v` → **6 tests OK en 9,15 s**.
+4. **contrôle négatif** — Poids aléatoires : PPL EN **62,6681** / FR **26,0807** (chute confirmée) ; déterminisme 2 passes écart 0,0 ; SHA modèle `4577eb03…ffe880` intact avant/après/attendu ; script `a62_flux_int6.py` intact ; 13 refus nommés ; JSON strict NaN/Inf rejetés ; fuite 0.
+5. **ce qui pourrait le rendre faux** — 1 024 jetons de test, un seul petit modèle 11,8 M et une seule graine ; politique apprise sur f32 non réentraînée ; MSE locale non corrélée à la PPL (IC95 EN vs f32 inclut 0, FR exclut 0 en dégradation) ; asymétrique simple non optimisé.
+6. **limites** — Non testé : 30B, QAT/réentraînement, politique quantifiée, autres graines/corpus/découpages de groupes, mesure matérielle (flux = compte d'octets).
+7. **prochaine action** — Calibration conjointe EN+FR ou politique réentraînée sur modèle quantifié pour tenir les deux corpus, puis robustesse multi-graines/corpus et transposition 30B.
+8. **diff d'état** — Ligne en-cours : « A6.2 calibration int4 G=32 : clipping MSE gagne EN (31,8228 vs 32,4768, +2,01 %) mais dégrade FR (4,0371 vs 3,9899) ; asymétrique gagne FR (3,9698) mais perd EN (32,6215) ; flux constant 727 920 ; verdict croisé POSITIF_EN_GAIN/NEGATIF_ROBUSTESSE_FR. »
+9. **commit** — aucun.
+10. **blocage** — aucun.
+
+### 👤 Utilisateur
+
+Agent 4f912c89-08ed-45b8-8b50-239184a03616 sent a message: 
+Rapport final — fiche R2.1 complétée (seul fichier modifié : reports/rapport-r21-concurrents.md ; 149 lignes ; 10 premières lignes = chiffre/mesure/dispositif/contrôle négatif/ce qui pourrait le rendre faux).
+
+⏵ Fiche R2.1 concurrents complétée et vérifiée
+1. fait — réponse exacte : adjacent 16/30 (53,3 %), separes_d3 7/30 (23,3 %), separes_d6 3/30 (10,0 %), separes_d10 4/30 (13,3 %), gist 28/30 (93,3 %) ; la séparation abaisse la réponse exacte (ratios vs adjacent : 0,438 / 0,188 / 0,250), contrairement à l'attendu pré-enregistré ; pas de gradient d6→d10 (3 vs 4/30) ; contrôles corrects 4/7 vs 3/7 vs 3/7 vs 4/7 et 0 refus dans les bras de contenu.
+2. fichiers — modifié uniquement reports/rapport-r21-concurrents.md ; source reports/r21-concurrents.json (non modifié) ; pré-enregistrement référencé work/r21-concurrents/preregistrement.md (non modifié).
+3. mesure — commande : CUDA_VISIBLE_DEVICES=1 python3 tools/r21_concurrents.py --mesure --documents 30 --sections 12 --json reports/r21-concurrents.json (JSON daté 2026-12-18, 7 bras × 30 docs) ; contrôles négatifs : closed_book 0/30 correct, 30/30 refus ; wrong_gist 0/30 correct, 29/30 code inventé (autre doc), 1 refus ; gist 28/30 correct, 27/30 citation juste, 1 refus (doc27, gist tronqué sans fait) ; jetons moyens contenu 4 823,4/4 823,4/4 823,4/4 823,3, gist/wrong_gist 587,0, closed_book 100,0 ; 3 docs tronqués à 6144 (doc07, doc25, doc26).
+4. contrôle négatif — échouent comme attendu : closed_book refuse 30/30 ; wrong_gist 0/30 réponse exacte et 0/30 citation juste, mais 29/30 recopient le code d'un autre document ; code cible absent des prompts 30/30 (--unite).
+5. ce qui pourrait le rendre faux — longueur constante en sections/mots/caractères mais pas en structure locale (adjacent seul bras où fait et concurrents partagent le paragraphe §2) ; positions des concurrents corrélées au rang/récence (§3, §7, §10/11 citées par le modèle) ; 3 docs tronqués à 6144 ; gist tronqué doc27 (29/30 seulement) ; un modèle (Qwen2.5-3B-Instruct), une graine, une question, n=30 sans IC/test ; code_invente compte tout code ≠ cible (voisin/ancien/lointain inclus) ; citation juste ≠ réponse juste (4 cas adjacent §2 avec mauvais code).
+6. limites — non testé : second modèle/graine, répétitions, températures, croisement distance × gist/longueur, audit de troncature à 6144, intervalles de confiance/test apparié, analyse attention/jugement humain.
+7. prochaine action — relire le JSON vs pré-enregistrement, puis isoler le confondu adjacent (co-localisation §2) et tester position/récence ; second modèle ou graine et effectif supérieur avec contrôle de troncature ; ne pas conclure que la séparation améliore la réponse du fait.
+8. diff d'état — ligne pour en-cours (≤60 mots) : « R2.1 suite n° 3 (concurrents séparés, 12 sections, Qwen2.5-3B-Instruct) : réponse exacte adjacent 53,3 %, d3 23,3 %, d6 10,0 %, d10 13,3 %, gist 93,3 % ; contrôles closed_book 0/30, wrong_gist 0/30 ; la séparation abaisse la réponse exacte, sans gradient monotone ; fiche reports/rapport-r21-concurrents.md. »
+9. commit — aucun ; pas de git add ; aucun autre fichier touché.
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Background subagent 4f912c89-08ed-45b8-8b50-239184a03616 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R2.1 concurrents complétée et transmise au parent
+1. fait — réponse exacte : `adjacent` 16/30 (53,3 %), `separes_d3` 7/30 (23,3 %), `separes_d6` 3/30 (10,0 %), `separes_d10` 4/30 (13,3 %), `gist` 28/30 (93,3 %) ; ratios vs adjacent 0,438 / 0,188 / 0,250 (baisse, contrairement à l'attendu pré-enregistré ; pas de gradient d6→d10 : 3 vs 4/30) ; 0 refus dans les bras de contenu.
+2. fichiers — modifié uniquement `reports/rapport-r21-concurrents.md` ; source `reports/r21-concurrents.json` (non modifié) ; pré-enregistrement référencé `work/r21-concurrents/preregistrement.md` (non modifié).
+3. mesure — `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_concurrents.py --mesure --documents 30 --sections 12 --json reports/r21-concurrents.json` → JSON daté 2026-12-18, 7 bras × 30 docs ; `closed_book` 0/30 correct et 30/30 refus ; `wrong_gist` 0/30 correct, 0/30 citation juste, 29/30 code inventé, 1 refus ; `gist` 28/30 correct, 27/30 citation juste, 1 refus (doc27) ; jetons moyens contenu 4 823,4/4 823,4/4 823,4/4 823,3, gist/wrong_gist 587,0, closed_book 100,0 ; 3 docs à 6144 jetons (doc07, doc25, doc26).
+4. contrôle négatif — échouent comme attendu : `closed_book` refuse 30/30 ; `wrong_gist` ne donne jamais le code cible (0/30) mais recopie le code d'un autre document 29/30 ; code cible absent des deux prompts 30/30 (`--unite`).
+5. ce qui pourrait le rendre faux — longueur constante en sections/mots/caractères mais pas en structure locale (`adjacent` seul bras où fait et concurrents partagent le paragraphe §2) ; positions corrélées au rang/récence (§3, §7, §10/11 citées par le modèle) ; 3 docs tronqués à 6144 ; gist tronqué doc27 (29/30 seulement) ; un seul modèle/graine/question, n=30, sans IC ni test ; `code_invente` inclut voisin/ancien/lointain ; `citation juste` ≠ réponse juste (4 cas §2 avec mauvais code en adjacent).
+6. limites — non testé : second modèle ou graine, répétitions/températures, croisement distance × gist/longueur, audit de la troncature à 6144, IC/test apparié, analyse attention ou jugement humain.
+7. prochaine action — relire le JSON face au pré-enregistrement, puis isoler le confondu `adjacent` (co-localisation §2) et tester position/récence ; second modèle ou graine et effectif supérieur avec contrôle de troncature.
+8. diff d'état — ligne pour en-cours (≤ 60 mots) : « R2.1 suite n° 3 (concurrents séparés, 12 sections, Qwen2.5-3B-Instruct) : réponse exacte adjacent 53,3 %, d3 23,3 %, d6 10,0 %, d10 13,3 %, gist 93,3 % ; contrôles closed_book 0/30, wrong_gist 0/30 ; la séparation abaisse la réponse exacte, sans gradient monotone ; fiche reports/rapport-r21-concurrents.md. »
+9. commit — aucun ; pas de `git add` ; aucun autre fichier touché.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Je valide la calibration A6.2 et j'intègre A6.2 calibration + R21 concurrents
+
+- **bash** `{"command": "set +e\n~/gpu-env/bin/python -m unittest tools.tests.test_a62_int4_calibration 2>&1 | tail -3; echo \"calib:$?\"\npython3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4; echo '--- gist appris'; ls -l work/nuit-1218/r21/gist-appris.done reports … [217 caractères tronqués]`
+
+  ```
+Ran 6 tests in 9.382s
+
+OK
+calib:0
+  1176 fiches → reports/INDEX.md
+  revue de documentation · 1179 fiche(s) · 1655 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1178 fichiers, le disque en a 1179
+     · compteurs : en-cours.md dit 1653 JSON, le disque en a 1655
+--- gist appris
+  réponses 20/30
+  réponses 25/30
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des documents pour calibration A6.2 et R21 concurrents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n# en-cours\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text() … [5177 caractères tronqués]`
+
+  ```
+MISS README `N1Neural`, 9/61)
+  1176 fiches → reports/INDEX.md
+  revue de documentation · 1179 fiche(s) · 1655 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1812 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A6.2 — flux, routage, quantification, latence (17–19/12).*
+2814 reports/README.md
+  ❌ 1 violation(s) :
+     · reports/README.md : 2814 mots > budget 2800 (T1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je compacte A6.2/README et committe la vague 7
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **A6.2 — flux, routage, quantification, latence (17–19/12).**'); e=t.index('\\n',s)\nnew=\"- **A6.2 — flux, routage, quantification, latence (17–19/12).** Flux 16,6 Mo = 3,12 % ; … [1910 caractères tronqués]`

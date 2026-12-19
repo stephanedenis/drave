@@ -198,7 +198,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `34e1d4be` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 53 | 0 | 0 | [rapport](sessions/34e1d4be-3708-4065-ae77-eca21f86e857/rapport.md) |
 | `34ffd6df` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:21 | 0.0 h | 1 | 11 | 1 | 0 | [rapport](sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/rapport.md) |
 | `36134aff` | Tu travailles depuis le poste | 2026-12-05 15:07 | 1.0 h | 1 | 58 | 0 | 0 | [rapport](sessions/36134aff-e81f-4541-890f-1e7d15a7d59f/rapport.md) |
-| `36c828c7` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 20:59 | 0.0 h | 1 | 8 | 0 | 0 | [rapport](sessions/36c828c7-4fca-43ef-aef5-70c43bd64fbd/rapport.md) |
+| `36c828c7` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 20:59 | 0.3 h | 1 | 47 | 0 | 0 | [rapport](sessions/36c828c7-4fca-43ef-aef5-70c43bd64fbd/rapport.md) |
 | `36f6c4ab` | Tu es le **surveillant du | 2026-11-29 09:15 | 2.3 h | 1 | 43 | 0 | 0 | [rapport](sessions/36f6c4ab-e16b-4c84-bd1c-5ef55239dba4/rapport.md) |
 | `37a1b490` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:53 | 0.1 h | 1 | 12 | 1 | 0 | [rapport](sessions/37a1b490-ba9d-4631-b20d-be6debfff5a6/rapport.md) |
 | `37f448dc` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | 1 | 83 | 2 | 0 | [rapport](sessions/37f448dc-8a74-4934-a28b-81e60c6982c5/rapport.md) |
@@ -217,7 +217,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
-| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 11.6 h | 3 | 895 | 30 | 17 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
+| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 12.0 h | 3 | 903 | 30 | 18 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
 | `412fbc00` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | 1 | 11 | 0 | 0 | [rapport](sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
 | `4236535e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | 1 | 25 | 0 | 0 | [rapport](sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) |
@@ -246,6 +246,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `4e819b1d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:08 | 0.2 h | 1 | 23 | 3 | 0 | [rapport](sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/rapport.md) |
 | `4e86f5e2` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 14:55 | 0.2 h | 1 | 37 | 0 | 0 | [rapport](sessions/4e86f5e2-cc8e-43d7-8be0-ba9622de2dc7/rapport.md) |
 | `4f3e8570` | Configuration RAID0 NVMe pour modèles IA | 2026-10-12 15:30 | 25.5 h | 13 | 822 | 41 | 57 | [rapport](sessions/4f3e8570-3d81-41e0-a055-1002702a6959/rapport.md) |
+| `4f912c89` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 21:12 | 0.1 h | 1 | 27 | 1 | 0 | [rapport](sessions/4f912c89-08ed-45b8-8b50-239184a03616/rapport.md) |
 | `5185ccb1` | Tu es relecteur ADVERSARIAL dans | 2026-09-30 17:03 | 0.4 h | 1 | 123 | 9 | 0 | [rapport](sessions/5185ccb1-be24-4716-89df-62621e790444/rapport.md) |
 | `535c9590` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-18 08:21 | 0.5 h | 1 | 32 | 0 | 0 | [rapport](sessions/535c9590-ca9e-4b67-a625-241768482dea/rapport.md) |
 | `536cd5d6` | Étude des sessions et du pilotage | 2026-11-02 15:33 | 24.9 h | 79 | 501 | 17 | 51 | [rapport](sessions/536cd5d6-94ac-4057-8fe9-11709a4587c7/rapport.md) |

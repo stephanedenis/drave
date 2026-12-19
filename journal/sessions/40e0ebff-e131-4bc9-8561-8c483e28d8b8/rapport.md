@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 11.6 h |
+| Durée | 12.0 h |
 | Tours | 3 |
-| Messages | 823 |
-| Appels d'outils | 895 |
+| Messages | 837 |
+| Appels d'outils | 903 |
 | Fichiers touchés | 30 |
-| Commandes | 731 |
-| Sous-agents | 43 |
-| Commits | 17 |
+| Commandes | 737 |
+| Sous-agents | 44 |
+| Commits | 18 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*159 appels d'outils.* Actions notables :
+*167 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 137 autres
+- … et 144 autres
 
 **Synthèse produite :**
 
-⏵ Attente de R21 concurrents/gist appris et de la calibration A6.2
+⏵ Je collecte le commit vague 7 et je vérifie la fin de la suite R21
 
 ## 3. Travail accompli
 
@@ -235,6 +235,7 @@ Les décisions restantes (run 30B
 - tour 3 — Rapport N1 40k/48k
 - tour 3 — Rapport R21 table entités
 - tour 3 — A6.2 calibration int4 G32
+- tour 3 — Rapport R21 concurrents
 
 ### Commandes exécutées (échantillon)
 
@@ -278,7 +279,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 691 autres
+- … et 697 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -443,4 +444,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 3 — corpus propre large N2 (29,06 Mo, 0 contamination), R31 baseline 24/24 plafond, R21 table d'entités prépa ; 1 173 fiches / 1 650 JSON" | ta
 - Nuit 18/12 vague 4/5 — R31 difficile (baseline 24/24→6/24), prépa R21 table/concurrents/gist appris ; 1 176 fiches / 1 651 JSON" | tail -4; echo "RC:${PIPESTATU
 - Nuit 18/12 vague 6 — N1 40k/48k positif (14/61, litt. 42/300), R21 table entités 30/30 (226,7 j), SFT R31 prêt ; 1 178 fiches / 1 653 JSON" | tail -4; echo "RC:
+- Nuit 18/12 vague 7 — A6.2 calibration croisée (EN 31,82 / FR 4,04), R21 concurrents (adj. 53,3 % → 10–23 %) ; 1 179 fiches / 1 655 JSON" | tail -4; echo "RC:${P
 
