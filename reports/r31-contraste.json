@@ -1,0 +1,314 @@
+{
+ "schema": "drave.r31-contraste",
+ "version": 1,
+ "date": "2026-12-19",
+ "ligne": "R31",
+ "verdict": "NEGATIF_CONTROLES_PARTIEL_TEST_SEED2",
+ "question": "Un jeu contrastif apparié (même question, gist présent vs absent) et lr 5e-5 corrigent-ils les contrôles sans casser le test ?",
+ "prereg": {
+  "fichier": "work/r31-contraste/preregistrement.md",
+  "sha256": "13978a6e24ac5b212ffb4c1c4b1636db96abcfae90c25ebfb6376fd43b06db25"
+ },
+ "dataset": {
+  "fichier": "work/r31-contraste/train.jsonl",
+  "sha256": "5e7492eb8f637d05adde804594ff78c43269fa16c0547de1f0ec3c107b5456cb",
+  "meta": {
+   "schema": "drave.r31-contraste",
+   "date": "2026-12-19",
+   "sortie": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-contraste/train.jsonl",
+   "base_n": 96,
+   "ajoutes_n": 48,
+   "total_n": 144,
+   "paires": 24,
+   "positifs": 24,
+   "negatifs": 24,
+   "question_identique_dans_paire": true,
+   "chevauchement_controles_test_val": 0,
+   "paires_wrong_gist_controle": 0,
+   "sha256": "5e7492eb8f637d05adde804594ff78c43269fa16c0547de1f0ec3c107b5456cb"
+  },
+  "outil": "tools/r31_contraste.py",
+  "tests": "tools/tests/test_r31_contraste.py (1 passed)"
+ },
+ "dispositif": {
+  "modele": "q28 142 M",
+  "init": "work/nuit-26-11/q28.pt",
+  "pas": 800,
+  "lot": 4,
+  "lr": 5e-05,
+  "maxlen": 1024,
+  "max_octets": 96,
+  "graines": [
+   1,
+   2
+  ],
+  "sans_base": true,
+  "jeux": "work/r31-jeux-courts/{val,test,controles_negatifs}.jsonl"
+ },
+ "resultats": {
+  "seed1": {
+   "contraste": {
+    "test": {
+     "n": 24,
+     "exact": 6,
+     "exact_taux": 0.25,
+     "format": 12,
+     "format_taux": 0.5,
+     "par_tache": {
+      "repondre": {
+       "exact": 0,
+       "format": 6,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 56,
+     "inconnu_taux": 0.777778,
+     "format": 72,
+     "codes_emis": 16,
+     "code_cible_emis": 2
+    },
+    "duree_s": 1118.949
+   },
+   "ablation_sft_court": {
+    "test": {
+     "n": 24,
+     "exact": 8,
+     "exact_taux": 0.333333,
+     "format": 14,
+     "format_taux": 0.583333,
+     "par_tache": {
+      "repondre": {
+       "exact": 0,
+       "format": 6,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 2,
+       "format": 2,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 62,
+     "inconnu_taux": 0.861111,
+     "format": 71,
+     "codes_emis": 10,
+     "code_cible_emis": 3
+    },
+    "duree_s": 1822.768
+   },
+   "variante_house_name": {
+    "test": {
+     "n": 24,
+     "exact": 8,
+     "exact_taux": 0.333333,
+     "format": 13,
+     "format_taux": 0.541667,
+     "par_tache": {
+      "repondre": {
+       "exact": 1,
+       "format": 6,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 1,
+       "format": 1,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 19,
+     "inconnu_taux": 0.263889,
+     "format": 69,
+     "codes_emis": 48,
+     "code_cible_emis": 7
+    },
+    "duree_s": 1158.812
+   }
+  },
+  "seed2": {
+   "contraste": {
+    "test": {
+     "n": 24,
+     "exact": 10,
+     "exact_taux": 0.416667,
+     "format": 14,
+     "format_taux": 0.583333,
+     "par_tache": {
+      "repondre": {
+       "exact": 2,
+       "format": 6,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 2,
+       "format": 2,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 46,
+     "inconnu_taux": 0.638889,
+     "format": 72,
+     "codes_emis": 26,
+     "code_cible_emis": 3
+    },
+    "duree_s": 864.975
+   },
+   "ablation_sft_court": {
+    "test": {
+     "n": 24,
+     "exact": 8,
+     "exact_taux": 0.333333,
+     "format": 12,
+     "format_taux": 0.5,
+     "par_tache": {
+      "repondre": {
+       "exact": 2,
+       "format": 6,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 70,
+     "inconnu_taux": 0.972222,
+     "format": 72,
+     "codes_emis": 2,
+     "code_cible_emis": 1
+    },
+    "duree_s": 1633.735
+   },
+   "variante_house_name": {
+    "test": {
+     "n": 24,
+     "exact": 4,
+     "exact_taux": 0.166667,
+     "format": 10,
+     "format_taux": 0.416667,
+     "par_tache": {
+      "repondre": {
+       "exact": 0,
+       "format": 6,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 0,
+       "format": 0,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 4,
+       "format": 4,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 31,
+     "inconnu_taux": 0.430556,
+     "format": 71,
+     "codes_emis": 39,
+     "code_cible_emis": 3
+    },
+    "duree_s": 920.887
+   }
+  }
+ },
+ "controles": {
+  "criteres_primaires": "inchangés : test >=7/24 ET contrôles 72/72 ET 0 code cible ; seed1 test 6/24 et contrôles 56/72 (échec double), seed2 test 10/24 mais contrôles 46/72 et 3 codes cibles (échec contrôles)",
+  "ablation": "SFT court sans exemples : 8/24,62/72,10/3 et 8/24,70/72,2/1",
+  "variante_house_name": "8/24,19/72,48/7 et 4/24,31/72,39/3",
+  "base_non_entrainee": "0/24 et 0/72 (publié)",
+  "comparaison": "le contraste apparié améliore les contrôles par rapport à la variante house-name (56/72 vs 19/72 ; 46/72 vs 31/72) et donne un test 10/24 au seed2, mais reste sous l'ablation (62/70) avec plus de codes émis (16/26 vs 10/2) : négatif sur le critère primaire."
+ },
+ "hypotheses": [
+  "H1 : le contraste apparié réduit le raccourci maison->code mais 24 paires ne suffisent pas ; le modèle émet encore 16/26 codes et échoue les contrôles wrong_gist.",
+  "H2 : seed2 gagne 2/6 en repondre et 2/6 en extraire (test 10/24) mais perd les contrôles : compromis réfutation/réponse non résolu.",
+  "H3 : la troncature resumer (format 0/6 à 96 o) et le manque d'early stop/checkpoints masquent peut-être une meilleure généralisation."
+ ],
+ "limites": [
+  "48 exemples seulement, 2 graines",
+  "lr unique 5e-5, pas d'early stop ni checkpoints intermédiaires",
+  "pas d'ablation positives seules/négatifs seuls",
+  "jeu synthétique 36 docs, greedy, max_octets 96",
+  "formes de question dérivées des contrôles"
+ ],
+ "prochaine_action": "ne pas conserver cette recette ; tester l'ablation positives/négatifs séparés, plus de paires et un lr/early-stop plus bas avec checkpoints sur val+contrôles ; ou revoir l'objectif (gist-grounding) avant de relancer 800 pas."
+}

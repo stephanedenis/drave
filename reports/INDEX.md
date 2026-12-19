@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1213 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1214 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1032,6 +1032,7 @@
 | [rapport-r22-store.md](rapport-r22-store.md) | R2.2 — mémoire épisodique bornée et relecture : préparation et pré-enregistrement |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
+| [rapport-r31-contraste.md](rapport-r31-contraste.md) | R31 — jeu contrastif apparié (lr 5e-5) : mitigé, contrôles encore sous l'ablation |
 | [rapport-r31-diagnostic-sft.md](rapport-r31-diagnostic-sft.md) | Rapport de diagnostic — SFT R31 courts (graines 1 et 2) |
 | [rapport-r31-eval-maxoctets.md](rapport-r31-eval-maxoctets.md) | R31 — étape 0 : `max_octets=112` corrige le format de `resumer`, pas l'exact ni les contrôles |
 | [rapport-r31-jeux-bornes.md](rapport-r31-jeux-bornes.md) | R31 — Jeux de restitution SFT bornés (étape 1b) |
