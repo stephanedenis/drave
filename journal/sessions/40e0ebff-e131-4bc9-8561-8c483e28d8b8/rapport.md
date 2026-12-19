@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 21.3 h |
-| Tours | 3 |
-| Messages | 1111 |
-| Appels d'outils | 1143 |
-| Fichiers touchés | 57 |
-| Commandes | 922 |
-| Sous-agents | 66 |
-| Commits | 38 |
+| Durée | 23.8 h |
+| Tours | 4 |
+| Messages | 1137 |
+| Appels d'outils | 1167 |
+| Fichiers touchés | 61 |
+| Commandes | 936 |
+| Sous-agents | 69 |
+| Commits | 39 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -25,6 +25,9 @@
 … [116 caractères tronqués]
 - **create** — Nuit du 18 au 19/12 2026 : en mode nuit (19:30–08:00) et carpe-diem, enchaîner des tâches mesurables du roadmap à forte composante locale (GPU/CPU/OCR/entraînements/portes) via des sous-agents légers, avec préparation avant 19:30, intégration, état/journal/rapports, commits et push jusqu'au réveil à
 … [7 caractères tronqués]
+- **complete** — Nuit du 18 au 19/12 2026 : en mode nuit (19:30–08:00) et carpe-diem, enchaîner des tâches mesurables du roadmap à forte composante locale (GPU/CPU/OCR/entraînements/portes) via des sous-agents légers, avec préparation avant 19:30, intégration, état/journal/rapports, commits et push jusqu'au réveil à
+… [7 caractères tronqués]
+- **create** — Poursuite de la nuit du 19/12/2026 jusqu'à 12:00 HNE en mode carpe-diem : enchaîner des tâches mesurables du roadmap à forte composante locale via sous-agents légers, avec pré-enregistrements, runs GPU/CPU, fiches/JSON, état/journal/commits/push, puis passe complète et clôture avant midi.
 
 ## 1. Ce qui a été demandé
 
@@ -33,6 +36,8 @@
 **Tour 2** — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au contexte avec un maximum d'efficacité. Asure-toi que tout est cohérent et à jour, puis enchaine avec des tâches en subagent (contextes légers) jusqu'à 17h en autonomie totale
 
 **Tour 3** — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. Fais ça toute la nuit, en utilisant les tâches qui dépendfent le plus des ressources locales et le moins de rélexions profondes dsh. je serai de retour demain 8h. D'ici là soit autonome et rappelle-toi du mode carpe-diem qu'on a défini.
+
+**Tour 4** — continue jusqu'à midi
 
 ## 2. Déroulé, étape par étape
 
@@ -131,7 +136,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*407 appels d'outils.* Actions notables :
+*409 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +152,49 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 373 autres
+- … et 375 autres
 
 **Synthèse produite :**
 
-⏵ Commit final, push et vérification de l'arbre propre
+⏵ Nuit terminée à 06 h 45 : 17 vagues, passe complète verte, tout est poussé
+
+**État final** — branche `s/v7` propre et poussée (`48566fde3`), **1 198 fiches / 1 675 JSON**. Passe complète de nuit : **113 portes, 111 vertes, 2 rouges tolérées** (`indice` 849 s, `melange` 105 s) ; `lecteur`, `vision`, `interlingua`, `codec-listes`, `rsn`, `n2`, `sessions`, `reflexe` vertes. Revue docs, budgets, journal, backlog, schémas, sessions et index verts. Réservations ressources libérées.
+
+**Principaux résultats mesurés**
+- **N1 nat10 (3 graines par palier)** : 40k **14,33 ± 1,53** exact (13–16/61), F1 0,4935, littérature 43,67, externe **35,67 ± 3,51** ; 48k **12,67 ± 2,08**, littérature **45,00 ± 2,00**, externe 31,00 ; graine 3 40k **16/61, F1 0,5061** (> 32k). Positif pré-enregistré ; 40k meilleur exact/externe, 48k littérature ; critère global 50 %/F1 0,5 non atteint.
+- **N2** : **5 graines val 2,6864 ± 0,0039 / test 2,7346 ± 0,0092**, 0/5 < 2,5 ; la graine n'est pas le levier. Corpus large 29,06 Mo **négatif 3,0255/3,0011** ; sous-corpus apparié 3,24 Mo **négatif 3,5783/3,5716** (sur-apprentissage, dépôt ×10) ; diagnostic split : 0 contamination ≥96 o, test≤val non expliqué.
+- **R21** : table 30/30 (226,7 j) → gist 93,3 %, full2 13,3 % ; **table bruitée** : sans fait/voisin 0/30, section fausse 30/30 mais 0 citation, sans citation 26/30 ; **gist appris** 46,7 % à 160 j vs 93,3 % (8/30 encore tronqués) ; concurrents adj. 53,3 % → 10–23 % ; 16 sections gist 93,3 %, full2 16,7 % ; filtre 2 graines **88,3 %** (s2 83,3 %), bm25_top3 98,3 % ; 32 sections **OOM CUDA** (2 essais, aucun chiffre inventé).
+- **R22** : magasin borné + relecture **30/30 (100 %, 122 j)** vs oracle 96,7 % et full2 13,3 % — positif pré-enregistré.
+- **R31** : baseline 24/24 → **6/24** en variante difficile et jeux courts ; SFT long **négatif 1/24**, contrôles 5/72 ; SFT court **8/24** (> baseline 6/24) mais **contrôles 62/72** (3 codes cibles) → **négatif partiel**.
+- **A6.2** : latence flux ×51,2 → temps ×1,045 seulement ; calibration int4 : clipping MSE gagne EN (31,82) mais dégrade FR (4,04), alpha fixe aucun compromis EN+FR → négatifs nommés.
+- 17 vagues de sous-agents légers (outils + fiches vérifiées, tests CPU verts, JSON stricts), aucun sous-agent n'a touché l'état ni commité.
+
+**Limites et suite** — bilan détaillé dans `work/bilan-nuit-1218.md` ; état, questions et prochaines actions dans `docs/pilotage/en-cours.md` et `docs/pilotage/references-non-regression.md`. Les négatifs (N2 lar
+… [85 caractères tronqués]
+
+### Tour 4 — continue jusqu'à midi
+
+*22 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Check date, git state and session status
+- bash — Refresh heartbeat and inspect CLI options for short runs
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r31-sft-court-seed2.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-table-seed2.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r22-store-seed2.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_replic_12h.sh`
+- bash — Validate replication launcher
+- bash — Run short replications for R31/R21/R22
+- bash — Update session plan/state and check replication progress
+- bash — Wait 6 min and check table/store/SFT progress
+- bash — Wait 3 min for table seed2 completion
+- sous-agent — Rapport R21 table seed2
+- bash — Wait 5 min and check store seed2/SFT seed2
+- … et 8 autres
+
+**Synthèse produite :**
+
+⏵ Je compacte README, committe la vague 18, pousse et lance la passe complète
 
 ## 3. Travail accompli
 
@@ -216,6 +259,10 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed3_48k_apres_40k.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-filtre-16s-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_filtre16_seed2_apres_r22.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r31-sft-court-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-table-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r22-store-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_replic_12h.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -285,6 +332,9 @@ Les décisions restantes (run 30B
 - tour 3 — Rapport filtre 16 s seed2
 - tour 3 — Rapport N1 40k seed3
 - tour 3 — Rapport N1 48k seed3
+- tour 4 — Rapport R21 table seed2
+- tour 4 — Rapport R22 store seed2
+- tour 4 — Rapport SFT court seed2
 
 ### Commandes exécutées (échantillon)
 
@@ -328,7 +378,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 882 autres
+- … et 896 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -456,7 +506,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-67 sorties en erreur ou divergentes. Les premières :
+69 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -514,4 +564,5 @@ Les décisions restantes (run 30B
 - Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour" | tail -4; echo RC:${PIPESTATUS[0]}
 - Nuit 19/12 vague 17 — N1 48k seed3 15/61 (48k 3 graines 12,67 ± 2,08 ; 40k 14,33 ± 1,53), tous runs GPU finis ; 1 198 fiches / 1 675 JSON" | tail -5 && git push
 - Nuit 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice/melange), état et références à jour ; 17 vagues mesurées ; 1 198 fiches / 1
+- Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON" | tail -5 && git push orig
 

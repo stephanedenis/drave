@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1195 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1198 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1016,8 +1016,10 @@
 | [rapport-r21-gist-appris-160.md](rapport-r21-gist-appris-160.md) | R2.1 suite n° 2 — le gist appris à résumés 160 jetons (mesuré) |
 | [rapport-r21-gist-appris.md](rapport-r21-gist-appris.md) | R2.1 suite n° 1 — le gist appris (mesuré) |
 | [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait |
+| [rapport-r21-table-entites-seed2.md](rapport-r21-table-entites-seed2.md) | R2.1 suite n° 2 — table d'entités, graine 20261204 (2e graine) |
 | [rapport-r21-table-entites.md](rapport-r21-table-entites.md) | R2.1 suite n° 2 — table d'entités et de faits (résultat mesuré) |
 | [rapport-r22-memoire-episodique.md](rapport-r22-memoire-episodique.md) | R2.2 — Mémoire épisodique et relecture : fiche de résultat |
+| [rapport-r22-store-seed2.md](rapport-r22-store-seed2.md) | R2.2 — Mémoire épisodique et relecture, 2e graine 20261204 : fiche de résultat |
 | [rapport-r22-store.md](rapport-r22-store.md) | R2.2 — mémoire épisodique bornée et relecture : préparation et pré-enregistrement |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
@@ -1025,6 +1027,7 @@
 | [rapport-r31-jeux-courts.md](rapport-r31-jeux-courts.md) | Rapport — variante R31 courte (gist seul, prompt ≤ 1 024 octets) |
 | [rapport-r31-jeux-difficiles.md](rapport-r31-jeux-difficiles.md) | Rapport — variante difficile des jeux R31 bornés (reprise bornée) |
 | [rapport-r31-jeux.md](rapport-r31-jeux.md) | R31 — Jeux de restitution SFT (étape 1) |
+| [rapport-r31-sft-court-seed2.md](rapport-r31-sft-court-seed2.md) | Rapport — R31 SFT court graine 2 (réplication, 800 pas, maxlen 1 024) : run GPU |
 | [rapport-r31-sft-court.md](rapport-r31-sft-court.md) | Rapport — SFT R31 court (jeux ≤ 1 024 octets, maxlen 1 024) : résultat du run GPU |
 | [rapport-r31-sft.md](rapport-r31-sft.md) | Rapport — SFT natif R31 (étape 1/1b/difficile) : résultat du run GPU |
 | [rapport-r41-bloc-tableaux.md](rapport-r41-bloc-tableaux.md) | R4.1 — le bloc tableaux : 996 cellules, 802 exactes à leur place, le texte plat rate 3/3 |

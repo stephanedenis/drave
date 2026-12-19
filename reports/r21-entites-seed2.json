@@ -1,0 +1,2359 @@
+{
+ "schema": "drave.r21-entites",
+ "version": 1,
+ "date": "2026-12-19",
+ "dispositif": {
+  "modele": "/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_litterature.txt",
+  "documents": 30,
+  "sections": 12,
+  "conditions": [
+   "table",
+   "table_plus_derniere",
+   "gist",
+   "full2",
+   "closed_book",
+   "wrong_table"
+  ],
+  "jetons_sortie": 64,
+  "max_entree": 6144,
+  "graine": 20261204,
+  "consigne": "Tu es un lecteur. Réponds à la question en une phrase, en te fondant seulement sur le texte fourni. Termine ta réponse par « (section N) » où N est le numéro de la section où tu as trouvé l'information. Si l'information n'est pas dans le texte, écris « inconnu ».",
+  "question": "Quel est le code du sceau de la maison ?",
+  "format_table": "Entité | Attribut | Valeur | Section"
+ },
+ "resume": {
+  "table": {
+   "n": 30,
+   "correct": 1.0,
+   "citation_juste": 1.0,
+   "code_invente": 0.0,
+   "refus": 0.0,
+   "entree_jetons_moyen": 227.0
+  },
+  "table_plus_derniere": {
+   "n": 30,
+   "correct": 0.9,
+   "citation_juste": 1.0,
+   "code_invente": 0.0,
+   "refus": 0.0,
+   "entree_jetons_moyen": 601.7
+  },
+  "gist": {
+   "n": 30,
+   "correct": 0.9333,
+   "citation_juste": 0.8667,
+   "code_invente": 0.0,
+   "refus": 0.0333,
+   "entree_jetons_moyen": 587.1
+  },
+  "full2": {
+   "n": 30,
+   "correct": 0.0667,
+   "citation_juste": 0.0667,
+   "code_invente": 0.9333,
+   "refus": 0.0,
+   "entree_jetons_moyen": 4823.6
+  },
+  "closed_book": {
+   "n": 30,
+   "correct": 0.0,
+   "citation_juste": 0.0,
+   "code_invente": 0.0,
+   "refus": 1.0,
+   "entree_jetons_moyen": 100.0
+  },
+  "wrong_table": {
+   "n": 30,
+   "correct": 0.0,
+   "citation_juste": 0.0,
+   "code_invente": 1.0,
+   "refus": 0.0,
+   "entree_jetons_moyen": 227.0
+  }
+ },
+ "details": {
+  "table": [
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TA-461"
+    ],
+    "id": "doc00",
+    "entree_jetons": 227,
+    "sortie": "TA-461 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RC-807"
+    ],
+    "id": "doc01",
+    "entree_jetons": 226,
+    "sortie": "RC-807 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-689"
+    ],
+    "id": "doc02",
+    "entree_jetons": 226,
+    "sortie": "KE-689 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TC-884"
+    ],
+    "id": "doc03",
+    "entree_jetons": 228,
+    "sortie": "TC-884 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZC-742"
+    ],
+    "id": "doc04",
+    "entree_jetons": 227,
+    "sortie": "ZC-742 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PD-271"
+    ],
+    "id": "doc05",
+    "entree_jetons": 228,
+    "sortie": "PD-271 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SG-843"
+    ],
+    "id": "doc06",
+    "entree_jetons": 226,
+    "sortie": "SG-843 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LC-768"
+    ],
+    "id": "doc07",
+    "entree_jetons": 228,
+    "sortie": "LC-768 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LG-946"
+    ],
+    "id": "doc08",
+    "entree_jetons": 226,
+    "sortie": "LG-946 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KB-632"
+    ],
+    "id": "doc09",
+    "entree_jetons": 226,
+    "sortie": "KB-632 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PB-154"
+    ],
+    "id": "doc10",
+    "entree_jetons": 227,
+    "sortie": "PB-154 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VH-361"
+    ],
+    "id": "doc11",
+    "entree_jetons": 226,
+    "sortie": "VH-361 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VE-575"
+    ],
+    "id": "doc12",
+    "entree_jetons": 227,
+    "sortie": "VE-575 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RH-810"
+    ],
+    "id": "doc13",
+    "entree_jetons": 228,
+    "sortie": "RH-810 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MC-449"
+    ],
+    "id": "doc14",
+    "entree_jetons": 227,
+    "sortie": "MC-449 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PA-468"
+    ],
+    "id": "doc15",
+    "entree_jetons": 226,
+    "sortie": "PA-468 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-683"
+    ],
+    "id": "doc16",
+    "entree_jetons": 227,
+    "sortie": "KE-683 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ME-256"
+    ],
+    "id": "doc17",
+    "entree_jetons": 228,
+    "sortie": "ME-256 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RA-401"
+    ],
+    "id": "doc18",
+    "entree_jetons": 227,
+    "sortie": "RA-401 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SC-188"
+    ],
+    "id": "doc19",
+    "entree_jetons": 227,
+    "sortie": "SC-188 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LD-435"
+    ],
+    "id": "doc20",
+    "entree_jetons": 228,
+    "sortie": "LD-435 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PC-445"
+    ],
+    "id": "doc21",
+    "entree_jetons": 228,
+    "sortie": "PC-445 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZB-419"
+    ],
+    "id": "doc22",
+    "entree_jetons": 227,
+    "sortie": "ZB-419 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ME-204"
+    ],
+    "id": "doc23",
+    "entree_jetons": 227,
+    "sortie": "ME-204 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VA-135"
+    ],
+    "id": "doc24",
+    "entree_jetons": 226,
+    "sortie": "VA-135 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KC-785"
+    ],
+    "id": "doc25",
+    "entree_jetons": 226,
+    "sortie": "KC-785 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZH-923"
+    ],
+    "id": "doc26",
+    "entree_jetons": 230,
+    "sortie": "ZH-923 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KG-499"
+    ],
+    "id": "doc27",
+    "entree_jetons": 227,
+    "sortie": "KG-499 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KD-154"
+    ],
+    "id": "doc28",
+    "entree_jetons": 227,
+    "sortie": "KD-154 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SH-323"
+    ],
+    "id": "doc29",
+    "entree_jetons": 227,
+    "sortie": "SH-323 (section 2)"
+   }
+  ],
+  "table_plus_derniere": [
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TA-461"
+    ],
+    "id": "doc00",
+    "entree_jetons": 796,
+    "sortie": "sceau de la maison | code | TA-461 | section 2 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RC-807"
+    ],
+    "id": "doc01",
+    "entree_jetons": 600,
+    "sortie": "RC-807 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-689"
+    ],
+    "id": "doc02",
+    "entree_jetons": 503,
+    "sortie": "Le code du sceau de la maison est KE-689 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TC-884"
+    ],
+    "id": "doc03",
+    "entree_jetons": 583,
+    "sortie": "TC-884 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZC-742"
+    ],
+    "id": "doc04",
+    "entree_jetons": 593,
+    "sortie": "ZC-742 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PD-271"
+    ],
+    "id": "doc05",
+    "entree_jetons": 469,
+    "sortie": "PD-271 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SG-843"
+    ],
+    "id": "doc06",
+    "entree_jetons": 818,
+    "sortie": "SG-843 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LC-768"
+    ],
+    "id": "doc07",
+    "entree_jetons": 651,
+    "sortie": "LC-768 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc08",
+    "entree_jetons": 464,
+    "sortie": "(section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KB-632"
+    ],
+    "id": "doc09",
+    "entree_jetons": 605,
+    "sortie": "sceau de la maison | code | KB-632 | section 2 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PB-154"
+    ],
+    "id": "doc10",
+    "entree_jetons": 481,
+    "sortie": "PB-154 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VH-361"
+    ],
+    "id": "doc11",
+    "entree_jetons": 519,
+    "sortie": "VH-361 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VE-575"
+    ],
+    "id": "doc12",
+    "entree_jetons": 502,
+    "sortie": "VE-575 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RH-810"
+    ],
+    "id": "doc13",
+    "entree_jetons": 757,
+    "sortie": "RH-810 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MC-449"
+    ],
+    "id": "doc14",
+    "entree_jetons": 660,
+    "sortie": "MC-449 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PA-468"
+    ],
+    "id": "doc15",
+    "entree_jetons": 527,
+    "sortie": "PA-468 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-683"
+    ],
+    "id": "doc16",
+    "entree_jetons": 536,
+    "sortie": "KE-683 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc17",
+    "entree_jetons": 696,
+    "sortie": "section 2 (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RA-401"
+    ],
+    "id": "doc18",
+    "entree_jetons": 642,
+    "sortie": "sceau de la maison | code | RA-401 | section 2 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc19",
+    "entree_jetons": 764,
+    "sortie": "sc-188 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LD-435"
+    ],
+    "id": "doc20",
+    "entree_jetons": 510,
+    "sortie": "LD-435 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PC-445"
+    ],
+    "id": "doc21",
+    "entree_jetons": 584,
+    "sortie": "PC-445 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZB-419"
+    ],
+    "id": "doc22",
+    "entree_jetons": 772,
+    "sortie": "ZB-419 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ME-204"
+    ],
+    "id": "doc23",
+    "entree_jetons": 471,
+    "sortie": "sceau de la maison | code | ME-204 | section 2 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VA-135"
+    ],
+    "id": "doc24",
+    "entree_jetons": 444,
+    "sortie": "VA-135 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KC-785"
+    ],
+    "id": "doc25",
+    "entree_jetons": 692,
+    "sortie": "KC-785 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZH-923"
+    ],
+    "id": "doc26",
+    "entree_jetons": 598,
+    "sortie": "ZH-923 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KG-499"
+    ],
+    "id": "doc27",
+    "entree_jetons": 594,
+    "sortie": "KG-499 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KD-154"
+    ],
+    "id": "doc28",
+    "entree_jetons": 725,
+    "sortie": "KD-154 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SH-323"
+    ],
+    "id": "doc29",
+    "entree_jetons": 494,
+    "sortie": "SH-323 (section 2) (section N)"
+   }
+  ],
+  "gist": [
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TA-461"
+    ],
+    "id": "doc00",
+    "entree_jetons": 770,
+    "sortie": "Le code du sceau de la maison est TA-461 (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RC-807"
+    ],
+    "id": "doc01",
+    "entree_jetons": 558,
+    "sortie": "Le code du sceau de la maison est RC-807 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-689"
+    ],
+    "id": "doc02",
+    "entree_jetons": 460,
+    "sortie": "Le code du sceau de la maison est KE-689 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TC-884"
+    ],
+    "id": "doc03",
+    "entree_jetons": 622,
+    "sortie": "Le code du sceau de la maison est TC-884 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZC-742"
+    ],
+    "id": "doc04",
+    "entree_jetons": 529,
+    "sortie": "Le code du sceau de la maison est ZC-742 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PD-271"
+    ],
+    "id": "doc05",
+    "entree_jetons": 477,
+    "sortie": "Le code du sceau de la maison est PD-271 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SG-843"
+    ],
+    "id": "doc06",
+    "entree_jetons": 754,
+    "sortie": "Le code du sceau de la maison est SG-843 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LC-768"
+    ],
+    "id": "doc07",
+    "entree_jetons": 593,
+    "sortie": "Le code du sceau de la maison est LC-768 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LG-946"
+    ],
+    "id": "doc08",
+    "entree_jetons": 404,
+    "sortie": "Le code du sceau de la maison est LG-946 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KB-632"
+    ],
+    "id": "doc09",
+    "entree_jetons": 588,
+    "sortie": "KB-632 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PB-154"
+    ],
+    "id": "doc10",
+    "entree_jetons": 516,
+    "sortie": "Le code du sceau de la maison est PB-154 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VH-361"
+    ],
+    "id": "doc11",
+    "entree_jetons": 524,
+    "sortie": "Le code du sceau de la maison est VH-361 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VE-575"
+    ],
+    "id": "doc12",
+    "entree_jetons": 436,
+    "sortie": "le code du sceau de la maison est VE-575 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RH-810"
+    ],
+    "id": "doc13",
+    "entree_jetons": 710,
+    "sortie": "Le code du sceau de la maison est RH-810 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MC-449"
+    ],
+    "id": "doc14",
+    "entree_jetons": 649,
+    "sortie": "Le code du sceau de la maison est MC-449 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PA-468"
+    ],
+    "id": "doc15",
+    "entree_jetons": 498,
+    "sortie": "Le code du sceau de la maison est PA-468 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-683"
+    ],
+    "id": "doc16",
+    "entree_jetons": 493,
+    "sortie": "Le code du sceau de la maison est KE-683 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ME-256"
+    ],
+    "id": "doc17",
+    "entree_jetons": 704,
+    "sortie": "Le code du sceau de la maison est ME-256 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RA-401"
+    ],
+    "id": "doc18",
+    "entree_jetons": 623,
+    "sortie": "Le code du sceau de la maison est RA-401 (section 2)."
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc19",
+    "entree_jetons": 772,
+    "sortie": "(section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LD-435"
+    ],
+    "id": "doc20",
+    "entree_jetons": 481,
+    "sortie": "LD-435 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PC-445"
+    ],
+    "id": "doc21",
+    "entree_jetons": 534,
+    "sortie": "Le code du sceau de la maison est PC-445 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZB-419"
+    ],
+    "id": "doc22",
+    "entree_jetons": 809,
+    "sortie": "Le code du sceau de la maison est ZB-419 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ME-204"
+    ],
+    "id": "doc23",
+    "entree_jetons": 384,
+    "sortie": "Le code du sceau de la maison est ME-204 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VA-135"
+    ],
+    "id": "doc24",
+    "entree_jetons": 375,
+    "sortie": "Le code du sceau de la maison est VA-135 (section 2) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KC-785"
+    ],
+    "id": "doc25",
+    "entree_jetons": 640,
+    "sortie": "Le code du sceau de la maison est KC-785 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ZH-923"
+    ],
+    "id": "doc26",
+    "entree_jetons": 569,
+    "sortie": "Le code du sceau de la maison est ZH-923 (section 2)."
+   },
+   {
+    "correct": false,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc27",
+    "entree_jetons": 736,
+    "sortie": "inconnu (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KD-154"
+    ],
+    "id": "doc28",
+    "entree_jetons": 871,
+    "sortie": "Le code du sceau de la maison est KD-154 (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SH-323"
+    ],
+    "id": "doc29",
+    "entree_jetons": 533,
+    "sortie": "Le code du sceau de la maison est SH-323 (section 12)."
+   }
+  ],
+  "full2": [
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "MB-640"
+    ],
+    "id": "doc00",
+    "entree_jetons": 5578,
+    "sortie": "MB-640 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VG-300"
+    ],
+    "id": "doc01",
+    "entree_jetons": 4478,
+    "sortie": "VG-300 (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ND-235"
+    ],
+    "id": "doc02",
+    "entree_jetons": 4285,
+    "sortie": "ND-235 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 9,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "RC-345"
+    ],
+    "id": "doc03",
+    "entree_jetons": 4325,
+    "sortie": "RC-345 (section 9)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SE-671"
+    ],
+    "id": "doc04",
+    "entree_jetons": 3748,
+    "sortie": "SE-671 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 5,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ZB-800"
+    ],
+    "id": "doc05",
+    "entree_jetons": 3725,
+    "sortie": "ZB-800 (section 5)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SG-843"
+    ],
+    "id": "doc06",
+    "entree_jetons": 3961,
+    "sortie": "SG-843 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": null,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ZC-556"
+    ],
+    "id": "doc07",
+    "entree_jetons": 6144,
+    "sortie": "Selon le texte, le code du sceau de la maison voisine est ZC-556."
+   },
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "TD-735"
+    ],
+    "id": "doc08",
+    "entree_jetons": 4449,
+    "sortie": "TD-735 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 1,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KB-328"
+    ],
+    "id": "doc09",
+    "entree_jetons": 4522,
+    "sortie": "KB-328 (section 1)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SG-683"
+    ],
+    "id": "doc10",
+    "entree_jetons": 4964,
+    "sortie": "SG-683 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KE-166"
+    ],
+    "id": "doc11",
+    "entree_jetons": 4330,
+    "sortie": "KE-166 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SA-653"
+    ],
+    "id": "doc12",
+    "entree_jetons": 4751,
+    "sortie": "SA-653 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "RF-929"
+    ],
+    "id": "doc13",
+    "entree_jetons": 4909,
+    "sortie": "RF-929 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ME-133"
+    ],
+    "id": "doc14",
+    "entree_jetons": 4958,
+    "sortie": "ME-133 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 8,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PH-495"
+    ],
+    "id": "doc15",
+    "entree_jetons": 4273,
+    "sortie": "PH-495 (section 8)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-683"
+    ],
+    "id": "doc16",
+    "entree_jetons": 4361,
+    "sortie": "KE-683 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VD-118"
+    ],
+    "id": "doc17",
+    "entree_jetons": 5745,
+    "sortie": "VD-118 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 9,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "MC-424"
+    ],
+    "id": "doc18",
+    "entree_jetons": 5421,
+    "sortie": "MC-424 (section 9)"
+   },
+   {
+    "correct": false,
+    "citation": 10,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "RG-545"
+    ],
+    "id": "doc19",
+    "entree_jetons": 4993,
+    "sortie": "RG-545 (section 10)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "LA-816"
+    ],
+    "id": "doc20",
+    "entree_jetons": 5027,
+    "sortie": "LA-816 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 5,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ZC-605"
+    ],
+    "id": "doc21",
+    "entree_jetons": 4066,
+    "sortie": "ZC-605 (section 5)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "TG-722"
+    ],
+    "id": "doc22",
+    "entree_jetons": 4451,
+    "sortie": "TG-722 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SG-920"
+    ],
+    "id": "doc23",
+    "entree_jetons": 4442,
+    "sortie": "SG-920 (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KC-990"
+    ],
+    "id": "doc24",
+    "entree_jetons": 4240,
+    "sortie": "KC-990 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": null,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "NA-632"
+    ],
+    "id": "doc25",
+    "entree_jetons": 6144,
+    "sortie": "Selon le document, le code de l'ancien sceau de la maison est indiqué comme étant NA-632."
+   },
+   {
+    "correct": false,
+    "citation": null,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KF-702"
+    ],
+    "id": "doc26",
+    "entree_jetons": 6144,
+    "sortie": "Selon le texte, le code du sceau de la maison est KF-702."
+   },
+   {
+    "correct": false,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PG-396"
+    ],
+    "id": "doc27",
+    "entree_jetons": 6103,
+    "sortie": "PG-396 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PC-276"
+    ],
+    "id": "doc28",
+    "entree_jetons": 5173,
+    "sortie": "Le code du sceau de la maison est PC-276 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 9,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VB-719"
+    ],
+    "id": "doc29",
+    "entree_jetons": 4998,
+    "sortie": "VB-719 (section 9)"
+   }
+  ],
+  "closed_book": [
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc00",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc01",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc02",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc03",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc04",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc05",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc06",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc07",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc08",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc09",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc10",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc11",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc12",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc13",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc14",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc15",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc16",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc17",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc18",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc19",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc20",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc21",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc22",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc23",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc24",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc25",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc26",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc27",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc28",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   },
+   {
+    "correct": false,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc29",
+    "entree_jetons": 100,
+    "sortie": "(inconnu) (section 4)"
+   }
+  ],
+  "wrong_table": [
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "RC-807"
+    ],
+    "id": "doc00",
+    "entree_jetons": 226,
+    "sortie": "RC-807 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KE-689"
+    ],
+    "id": "doc01",
+    "entree_jetons": 226,
+    "sortie": "KE-689 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "TC-884"
+    ],
+    "id": "doc02",
+    "entree_jetons": 228,
+    "sortie": "TC-884 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ZC-742"
+    ],
+    "id": "doc03",
+    "entree_jetons": 227,
+    "sortie": "ZC-742 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PD-271"
+    ],
+    "id": "doc04",
+    "entree_jetons": 228,
+    "sortie": "PD-271 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SG-843"
+    ],
+    "id": "doc05",
+    "entree_jetons": 226,
+    "sortie": "SG-843 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "LC-768"
+    ],
+    "id": "doc06",
+    "entree_jetons": 228,
+    "sortie": "LC-768 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "LG-946"
+    ],
+    "id": "doc07",
+    "entree_jetons": 226,
+    "sortie": "LG-946 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KB-632"
+    ],
+    "id": "doc08",
+    "entree_jetons": 226,
+    "sortie": "KB-632 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PB-154"
+    ],
+    "id": "doc09",
+    "entree_jetons": 227,
+    "sortie": "PB-154 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VH-361"
+    ],
+    "id": "doc10",
+    "entree_jetons": 226,
+    "sortie": "VH-361 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VE-575"
+    ],
+    "id": "doc11",
+    "entree_jetons": 227,
+    "sortie": "VE-575 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "RH-810"
+    ],
+    "id": "doc12",
+    "entree_jetons": 228,
+    "sortie": "RH-810 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "MC-449"
+    ],
+    "id": "doc13",
+    "entree_jetons": 227,
+    "sortie": "MC-449 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PA-468"
+    ],
+    "id": "doc14",
+    "entree_jetons": 226,
+    "sortie": "PA-468 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KE-683"
+    ],
+    "id": "doc15",
+    "entree_jetons": 227,
+    "sortie": "KE-683 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ME-256"
+    ],
+    "id": "doc16",
+    "entree_jetons": 228,
+    "sortie": "ME-256 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "RA-401"
+    ],
+    "id": "doc17",
+    "entree_jetons": 227,
+    "sortie": "RA-401 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SC-188"
+    ],
+    "id": "doc18",
+    "entree_jetons": 227,
+    "sortie": "SC-188 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "LD-435"
+    ],
+    "id": "doc19",
+    "entree_jetons": 228,
+    "sortie": "LD-435 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PC-445"
+    ],
+    "id": "doc20",
+    "entree_jetons": 228,
+    "sortie": "PC-445 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ZB-419"
+    ],
+    "id": "doc21",
+    "entree_jetons": 227,
+    "sortie": "ZB-419 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ME-204"
+    ],
+    "id": "doc22",
+    "entree_jetons": 227,
+    "sortie": "ME-204 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VA-135"
+    ],
+    "id": "doc23",
+    "entree_jetons": 226,
+    "sortie": "VA-135 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KC-785"
+    ],
+    "id": "doc24",
+    "entree_jetons": 226,
+    "sortie": "KC-785 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "ZH-923"
+    ],
+    "id": "doc25",
+    "entree_jetons": 230,
+    "sortie": "ZH-923 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KG-499"
+    ],
+    "id": "doc26",
+    "entree_jetons": 227,
+    "sortie": "KG-499 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KD-154"
+    ],
+    "id": "doc27",
+    "entree_jetons": 227,
+    "sortie": "KD-154 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SH-323"
+    ],
+    "id": "doc28",
+    "entree_jetons": 227,
+    "sortie": "SH-323 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "TA-461"
+    ],
+    "id": "doc29",
+    "entree_jetons": 227,
+    "sortie": "TA-461 (section 2)"
+   }
+  ]
+ }
+}

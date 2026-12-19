@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-19, 06 h 45 HNE (nuit : 113 portes, 111 vertes, 2 rouges tolérées `indice` 849 s et `melange` 105 s ; 17 vagues de résultats mesurés/committés ; **1 198 f. / 1 675 JSON**)**
+**Mis à jour : 2026-12-19, 09 h 15 HNE (reprise : réplications R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; intégration et passe complète ; **1 201 f. / 1 678 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -16,9 +16,9 @@
 - **Ambition** : des heures locales pleines, des résultats mesurés et reprenables au réveil.
 - **Stratégie** : jobs locaux longs en fond, sous-agents 2–3 par vague (10–45 min), intégration/commit par le principal.
 - **Objectif final** : résultats mesurés/écrits/committés/poussés avant 08:00 ; passe complète verte ; bilan de nuit.
-- **Ce qu'elle fait** : tous les runs GPU sont terminés ; **17 vagues** de résultats mesurés/committés ; **passe complète de nuit terminée : 113 portes, 111 vertes, 2 rouges tolérées** ; clôture, push et bilan.
+- **Ce qu'elle fait** : reprise 08 h 40 → 12 h ; réplications courtes rendues (R31 court s2 8/24, contrôles 70/72 ; R21 table s2 30/30 ; R22 store s2 29/30) ; intégration puis passe complète et clôture avant midi.
 - **Ce que font les autres** : session Coût en pause (Windows).
-- **Prochaine action** : push final et bilan de nuit ; passation au réveil (questions consolidées dans `en-cours`).
+- **Prochaine action** : passe complète ~09 h 20 → 11 h 20, push final et bilan avant 12 h.
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
 
@@ -46,7 +46,7 @@
 - **N4 / N6 / N6.7 (15–18/12).** N4.9 inédites 9/20 exact, N4.10 casse 0/20 ; **N6.6f preuve Python+Rust 42/42**, `porte-rsn` 12 cas, cargo 174 ; **N6.7 clos** : OCR FR 0,477, **pont brut 0,4753 vs 0,1520** (75 textes), **campagne brut 75/76** (1 refus `OCR_VIDE` diagnostiqué PDF vectoriel sans texte) ([N4.9](../../reports/rapport-n4-9-regles-analogues.md) · [preuve](../../reports/rapport-rsn-preuve.md) · [campagne](../../reports/rapport-n6-7-ocr-brut-campagne.md) · [pont brut](../../reports/rapport-n6-7-pont-campagne-brut.md) · [diagnostic](../../reports/rapport-n6-7-ocr-vide-diagnostic.md)).
 - **N4.11–N4.18 — consignes courtes (18–19/12).** **N4.11 73/80**, **N4.12 robuste** (66/80, 70/80), **N4.13 78/80**, **N4.14 seed2 73/80**, **N4.15 5 seeds 75,00 ± 2,55**, **N4.16 76/80 (négatif)**, **N4.17 multi-seed 72,20 ± 6,98 (négatif)**, **N4.18 variante 1354 paires 72/80 (négatif)** ; contrôles 0/80, fuite 0 ; zéro-shot **0/98** ([N4.11](../../reports/rapport-n4-11-couverture-regles.md) · [N4.15](../../reports/rapport-n4-15-multiseed.md) · [N4.16](../../reports/rapport-n4-16-diacritiques-ile.md) · [N4.17](../../reports/rapport-n4-17-multiseed.md) · [N4.18](../../reports/rapport-n4-18-variante-1354.md)).
 - **N6.6f v14 — pièces 1–4 (18/12).** Checkpoint MLP torch rejoué (MRR 0,0209 vs lexique 0,0262 ; rechargement 1,5e-7) ; adaptateur fins-de-mots (150 vs 146 tokens, 4 en trop, 1,351 %, 18 tests) ; calibration (couverture 0,8053, inconnu 0,1947, 33/9/0) ; **proxy** 3 articles/53 paires (corr. centrée 0,0745, MRR 0,1262) ; **chef sous le lexique, non intégré** ([checkpoint](../../reports/rapport-chef-v14-checkpoint.md) · [adaptateur](../../reports/rapport-adaptateur-v14-mots.md) · [calibration](../../reports/rapport-calibration-v14.md) · [proxy](../../reports/rapport-proxy-v14-chef.md)).
-- **R / D / décisions (17–19/12).** **R31** difficile 6/24, courts, SFT long 1/24, court 8/24 (contrôles 62/72) ; **R21** table 30/30, bruitée 0/30 sans fait/voisin, gist160 46,7 %, 16 s gist 93,3 %, full2 16,7 % (32 s OOM), filtre 2 graines 88,3 % (s2 83,3 %), bm25_top3 98,3 % ; **R22 store 30/30 (100 %, 122 j)** vs full2 13,3 % ([table](../../reports/rapport-r21-table-entites.md) · [gist160](../../reports/rapport-r21-gist-appris-160.md) · [16s](../../reports/rapport-r21-gist-16sections.md) · [filtre](../../reports/rapport-r21-filtre-16sections-seed2.md) · [R22](../../reports/rapport-r22-memoire-episodique.md) · [R31](../../reports/rapport-r31-sft-court.md)).
+- **R / D / décisions (17–19/12).** **R31** difficile 6/24, courts, SFT long 1/24, court s1 8/24 (62/72), **s2 8/24 (70/72)** ; **R21** table 2 graines 30/30 (226,7/227 j), bruitée 0/30 sans fait/voisin, gist160 46,7 %, 16 s gist 93,3 %, full2 16,7 %, filtre 2 graines 88,3 %, bm25_top3 98,3 % ; **R22** store 2 graines **100 %/96,7 %** (122 j) vs full2 6,7–13,3 % ([R31](../../reports/rapport-r31-sft-court-seed2.md) · [table s2](../../reports/rapport-r21-table-entites-seed2.md) · [R22 s2](../../reports/rapport-r22-store-seed2.md) · [16s](../../reports/rapport-r21-gist-16sections.md) · [filtre](../../reports/rapport-r21-filtre-16sections-seed2.md) · [R22](../../reports/rapport-r22-memoire-episodique.md)).
 - **Pilotage (18–19/12).** Roadmap A/B/N/R, backlog 50/68/3, manques et références à jour ; **passe nuit 113 portes : 111 vertes, 2 rouges tolérées (`indice` 849 s, `melange` 105 s)** ; 17 vagues mesurées (A6.2, N1/N2/N4, R21/R22/R31) et 1 198 fiches / 1 675 JSON.
 
 ## Les chiffres de l'état
@@ -55,7 +55,7 @@
 |---|---|---|
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1198** / **1675** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1201** / **1678** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **162** (hors archive, README et cartes) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | dernière passe complète | **18/12 16 h 00** : **113 portes, 110 vertes, 3 rouges** — `indice` (863 s) et `melange` (109 s) tolérées ; `lecteur` corrigée/rejouée verte ; `interlingua` verte (44 s) | `work/portes/18-12-autonomie/registre.txt` (local) |

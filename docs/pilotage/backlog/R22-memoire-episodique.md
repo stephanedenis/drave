@@ -1,7 +1,7 @@
 # R22 — Mémoire épisodique et relecture
 
 > **Statut** : mesurée · **Priorité** : P2 · **Programme** : R · **Dépend de** : R01, R21
-> **Ligne de roadmap** : R2.2 · **Fiche de résultat attendue** : rapport-r22-memoire-episodique.md (à créer dans `reports/`) ; **prépa 18/12** : [`rapport-r22-store.md`](../../../reports/rapport-r22-store.md) ; **résultat 19/12** : [`rapport-r22-memoire-episodique.md`](../../../reports/rapport-r22-memoire-episodique.md) (relecture 30/30, 122 j ; oracle 96,7 % ; full2 13,3 %)
+> **Ligne de roadmap** : R2.2 · **Fiche de résultat attendue** : rapport-r22-memoire-episodique.md (à créer dans `reports/`) ; **prépa 18/12** : [`rapport-r22-store.md`](../../../reports/rapport-r22-store.md) ; **résultat 19/12** : [`rapport-r22-memoire-episodique.md`](../../../reports/rapport-r22-memoire-episodique.md) (relecture 30/30, 122 j ; oracle 96,7 % ; full2 13,3 %) · [graine 2](../../../reports/rapport-r22-store-seed2.md) (29/30, 122 j)
 > **Résumé** : Stocker les régions, les offsets et les états pour pouvoir revenir sur un passage.
 > **Glossaire** : [gist](../../theorie/glossaire/entrees/gist.md) · [KV](../../theorie/glossaire/entrees/kv.md) · [retrieval](../../theorie/glossaire/entrees/retrieval.md).
 
