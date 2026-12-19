@@ -30673,3 +30673,48 @@ en-cours · 765 mots · 7 sections · 2 session(s) · 3 puces · 5 questions
 ⏵ Je vérifie le code de sortie des sessions puis je committe et pousse la refonte
 
 - **bash** `{"command": "python3 tools/sessions.py --check >/tmp/sessions_check.out 2>&1; echo sessions_rc:$?; tail -6 /tmp/sessions_check.out; python3 /tmp/refresh_hb_40e0ebff.py; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -2; git add docs/README.md docs/archive/README.md docs/archive/en-cours-20 … [1159 caractères tronqués]`
+
+  ```
+sessions_rc:0
+  ⚠ fichiers proches : docs/pilotage/ (40e0ebff-e131-4bc9-8561-8c483e28d8b8) / docs/pilotage/backlog/A5.4-fpga.md (a1801d4d-74cf-44ec-a409-c240e11ff56c)
+  ⚠ fichiers proches : docs/pilotage/ (40e0ebff-e131-4bc9-8561-8c483e28d8b8) / docs/pilotage/roadmap-a-moteur.md (a1801d4d-74cf-44ec-a409-c240e11ff56c)
+  ⚠ fichiers proches : docs/pilotage/ (40e0ebff-e131-4bc9-8561-8c483e28d8b8) / docs/pilotage/en-cours.md (a1801d4d-74cf-44ec-a409-c240e11ff56c)
+  ⚠ mandat périmé (74 min) : a1801d4d-74cf-44ec-a409-c240e11ff56c — heartbeat à rafraîchir
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 docs/archive/roadmap-r-lecteur-2026-12-19.md
+ create mode 100644 docs/implantation/plan-blocs-fpga.md
+ create mode 100644 docs/pilotage/capacites.md
+ create mode 100644 docs/theorie/blocs-fonctionnels.md
+ create mode 100644 tools/bloc_fonctionnel.py
+ create mode 100644 tools/tests/test_bloc_fonctionnel.py
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je pousse la refonte et vérifie l'arbre propre
+
+- **bash** `{"command": "git push origin s/v7 2>&1 | tail -2; echo PUSH:${PIPESTATUS[0]}; git status --short | head -20; git log --oneline -2; date", "description": "Push simplified docs/POC and check tree status", "timeoutMs": 120000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   f13a27a98..57aebd895  s/v7 -> s/v7
+PUSH:0
+57aebd895 REFONTE DOCS — en-cours/manques/roadmap courts et référencés, archive détaillée du 19/12, capacités réelles, blocs fonctionnels surface/matriciel (POC + plan FPGA)
+f13a27a98 A5.4 — 4/4 JTAG, 4 cartes reprogrammées 0xA5A501E6, 8/8 cages avec module ; lien 0/2
+sam 19 déc 2026 13:57:44 EST
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-9baca135-819f-44d0-b13d-ed139f831247","revision":1,"objective":"Simplifier en-cours, manques et roadmaps (références plutôt que duplication, archivage des détails complétés, capacités réelles vs reste à faire) ; concevoir les blocs multicouches exposant seulement la surface en natif Drave avec version matricielle interne ; utiliser Drave et ses portes ; commencer le plan des blocs fonctionnels pour le FPGA ; valider et committer.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige l'heure de l'en-tête d'en-cours (pas de date future) et je repousse
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-19, [^*]+\\*\\*','**Mis à jour : 2026-12-19, 13 h 55 HNE (refonte docs : références + archive ; blocs fonctionnels ; plan FPGA)**',t,count=1)\np.write … [567 caractères tronqués]`

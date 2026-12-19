@@ -10165,3 +10165,48 @@ started background job bash-323
 ⏵ Attente de compilation de la sonde externe 2
 
 - **job_output** `{"job_id": "bash-323", "wait": true, "timeout_ms": 240000}`
+
+  ```
+fixed
+            5'd22: begin
+                if (st_rvalid) begin rd_post_lr <= st_rdata; sb_rd <= 1'b0; sb_st <= 5'd23; end
+            end
+            5'd23: begin end
+            endcase
+        end
+    end
+
+    // --- UIF : 4 offsets 5 bits (0x00, 0x08, 0x10, 0x1F) ---
+    reg  [6:0]  ra;
+    reg         rd, wr;
+    reg  [31:0] wd;
+    reg  [31:0] val [0:3];
+    reg  [31:0] statut;
+    reg  [1:0]  idx;
+    reg  [3:0]  mif_st;
+    wire [31:0] u_rdata;
+    wire        u_wrq;
+    always @(posedge CLK_125M) begin
+        if (rst) begin
+            mif_st <= 4'd0; rd <= 1'b0; wr <= 1'b0; idx <= 2'd0;
+        end else begin
+            case (mif_st)
+            4'd0: begin ra <= 7'h38; wd <= 32'd1; wr <= 1'b1; mif_st <= 4'd1; end
+            4'd1: begin if (!u_wrq) begin wr <= 1'b0; mif_st <= 4'd2; end end
+            4'd2: begin
+                ra <= 7'h3B;
+                case (idx)
+                  2'd0: wd <= 32'h00; 2'd1: wd <= 32'h04; 2'd2: wd <= 32'h08; default: wd <= 32'h0C;
+                endcase
+                wr <= 1'b1; mif_st <= 4'd3;
+            end
+            4'd3: begin if (!u_wrq) begin wr <= 1'b0; mif_st <= 4'd4; end end
+            4'd4: begin ra <= 7'h3A; wd
+… [231 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fin de la compilation de la sonde externe 2
+
+- **job_output** `{"job_id": "bash-323", "wait": true, "timeout_ms": 240000}`

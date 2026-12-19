@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 28.5 h |
+| Durée | 28.6 h |
 | Tours | 8 |
-| Messages | 1239 |
-| Appels d'outils | 1328 |
+| Messages | 1241 |
+| Appels d'outils | 1331 |
 | Fichiers touchés | 75 |
-| Commandes | 1007 |
+| Commandes | 1009 |
 | Sous-agents | 71 |
-| Commits | 43 |
+| Commits | 44 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -327,7 +327,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ### Tour 8 — simplifie les fichiers en-cours.md, manques.md et les fichiers roadmap pour que l'entretien devienne trivial. référencer … [502 caractères tronqués]
 
-*70 appels d'outils.* Actions notables :
+*73 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check sessions, git state, doc budgets and existing block concepts
@@ -343,11 +343,11 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - bash — Read en-cours and documentation validators
 - bash — Read budget and documentation review implementations
 - bash — Inspect other pilotage docs and maintenance guide
-- … et 47 autres
+- … et 50 autres
 
 **Synthèse produite :**
 
-⏵ Je vérifie le code de sortie des sessions puis je committe et pousse la refonte
+⏵ Je corrige l'heure de l'en-tête d'en-cours (pas de date future) et je repousse
 
 ## 3. Travail accompli
 
@@ -547,7 +547,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 967 autres
+- … et 969 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -738,4 +738,5 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - VEILLE SOPHONTIC, PORTE-PERTURBATION R31/R21, INSPECTION QSD — 102 paires flip/hold (raccourci 18/18 et 30/30), QSD 16 tests, 55 obligations, Lean 8 jobs 0 sorr
 - Journal — digest de session des suites Sophontic" | tail -4; echo RC:${PIPESTATUS[0]}; git status -sb | head -5; git push origin s/v7 2>&1 | tail -2
 - REFONTE DOCS — en-cours/manques/roadmap courts et référencés, archive détaillée du 19/12, capacités réelles, blocs fonctionnels surface/matriciel (POC + plan FP
+- REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE)" | tail -3; echo RC:${PIPESTATUS[0]}; git push origin s/v7 2>&1 | tail -2; git status -sb | head -4; gi
 

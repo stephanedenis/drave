@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-19, 14 h 15 HNE (refonte docs : références + archive ; blocs fonctionnels ; plan FPGA)**
+**Mis à jour : 2026-12-19, 13 h 55 HNE (refonte docs : références + archive ; blocs fonctionnels ; plan FPGA)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
