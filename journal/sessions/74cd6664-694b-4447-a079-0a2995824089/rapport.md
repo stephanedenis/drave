@@ -7,14 +7,14 @@
 | Identifiant | `74cd6664-694b-4447-a079-0a2995824089` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 15:52 |
-| Durée | 1.4 h |
+| Durée | 1.5 h |
 | Tours | 3 |
-| Messages | 126 |
-| Appels d'outils | 170 |
+| Messages | 136 |
+| Appels d'outils | 185 |
 | Fichiers touchés | 15 |
-| Commandes | 119 |
+| Commandes | 130 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -121,7 +121,7 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 
 ### Tour 3 — continue
 
-*20 appels d'outils.* Actions notables :
+*35 appels d'outils.* Actions notables :
 
 - bash — Choisir M/S et vérifier la requantification fixe
 - bash — Vérifier l'erreur de bout en bout du chemin fixe
@@ -137,11 +137,11 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 - job_output
 - bash — Lire les résultats Quartus de mlp_block
 - bash — Rapports de timing internes et E/S du bloc
-- … et 4 autres
+- … et 18 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la synthèse `mlp_block` pipeline
+⏵ Commit Qtrinet de la chaîne complète et du bloc post-traité
 
 ## 3. Travail accompli
 
@@ -159,8 +159,8 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qpf` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qsf` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/run_mlp_tile.sh` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_block.sv` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/gen_mlp_complet_fpga.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_full.sv` | 1 | 0 |
@@ -207,7 +207,7 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 - **T1** Vérifier la date système et le corpus de validation
 - **T1** Corriger et exécuter l'outil de mesure
 - **T1** Relancer l'outil et inspecter les estimations
-- … et 79 autres
+- … et 90 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -357,4 +357,6 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 - POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %" -m "Dispositif : FFN up/down du bloc b0
 - MLP tuile dense int8 — M2 bit-exact (up 224, down 2304), M3 Quartus : 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz" -m "RTL mlp_tile (P=40, bancs M20K 4
 - TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz" -m "RTL mlp_tile (P=40, bancs M20K 40 bits, 
+- MLP bloc + chaîne complète — M2b bit-exact 224→2304→224 (2560 comparaisons, 0 divergence), M3b Quartus : 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz" -m "mlp_block
+- MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz" -m "mlp_bloc
 

@@ -4242,3 +4242,262 @@ started background job bash-118
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && export PATH=\"$HOME/iverilog/bin:$PATH\" && vvp work/mlp_tile_sim/sim_full +UP_W=work/mlp_tile_sim/full/up_weights.hex +UP_B=work/mlp_tile_sim/full/up_bias.hex +X=work/mlp_tile_sim/full/x.hex +HIDDEN=work/mlp_tile_sim/full/hid … [368 caractères tronqués]`
+
+  ```
+neg rc=1
+cycles up : 24824 (58 groupes), down : 15048 (6 groupes)
+comparaisons : 2320 sorties up + 240 accumulateurs down
+RESULTAT : ECHEC — 2 divergence(s)
+FATAL: tb/tb_mlp_full.sv:284: divergence MLP complet
+       Time: 2620426000  Scope: tb_mlp_full.$unm_blk_44
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la synthèse `mlp_block` pipeline
+
+- **job_output** `{"job_id": "bash-118", "wait": true, "timeout_ms": 240000}`
+
+  ```
+rc=0
+Info: Quartus Prime Shell was successful. 0 errors, 9 warnings
+    Info: Peak virtual memory: 512 megabytes
+    Info: Processing ended: Sat Dec 19 17:20:28 2026
+    Info: Elapsed time: 00:03:51
+    Info: Total CPU time (on all processors): 00:14:27
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des résultats du bloc pipeline (ALM, DSP, M20K, fmax)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && echo \"=== fit summary ===\" && grep -E \"Logic utilization \\(in ALMs\\)|Total registers|Total block memory bits|Total DSP Blocks\" work/syn_mlp_block/mlp_block.fit.rpt | head -6 && grep -E \"M20K blocks\" work/syn_mlp_block/ … [618 caractères tronqués]`
+
+  ```
+=== fit summary ===
+; Logic utilization (in ALMs)     ; 1,469 / 172,600 ( < 1 % )                       ;
+; Total registers                 ; 1896                                            ;
+; Total block memory bits         ; 74,752 / 41,246,720 ( < 1 % )                   ;
+; Total DSP Blocks                ; 41 / 1,590 ( 3 % )                              ;
+; Total block memory bits                                          ; 74,752 / 41,246,720   ; < 1 % ;
+; Total DSP Blocks                                                 ; 41 / 1,590            ; 3 %   ;
+; M20K blocks                                                      ; 10 / 2,014            ; < 1 % ;
+; Name                                                                                                            ; Type       ; Mode             ; Clock Mode   ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Port A Input Registers ; Port A Output Registers ; Port B Input Registers ; Port B Output Registers ; Size ; Implementation Port A Depth ; Implementation Port A Width ; Implementation Port B Depth ; Implementation Port B Width ; Implementation Bits ; M20K blocks ; MLABs ; MIF  ; Location       ; Mixed Width R
+… [1858 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && cat > /tmp/sta_block2.tcl <<'TCL'\nproject_open mlp_block\ncreate_timing_netlist\nread_sdc mlp_tile.sdc\nupdate_timing_netlist\nreport_timing -npaths 3 -detail summary -fr … [493 caractères tronqués]`
+
+  ```
+=== r2r ===
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Report Timing                                                                                                                                                                                                                ;
++-------+-----------------------------------------------------------------------------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                                                                                 ; To Node                            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------------------------------------------------------------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.337 ; mlp_tile:u_tile|altsyncram:xmem_rtl_0|altsyncram_ab02
+… [1965 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rejeu script M2b complet en fond et mise à jour du JSON/rapport
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && bash tools/run_mlp_full.sh > work/mlp_tile_sim/run_full.log 2>&1; echo \"rc=$?\"; tail -5 work/mlp_tile_sim/run_full.log", "description": "Rejouer le script M2b complet après pipelining", "run_in_background": true}`
+
+  ```
+started background job bash-122
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, hashlib\nfrom pathlib import Path\njp=Path('reports/tuile-mlp-fpga.json')\nd=json.loads(jp.read_text())\nFP=Path('../FPGA-Stratix-V')\ndef sha(p):\n    h=hashlib.sha256(); h.update(Path(p).read_bytes()) … [3590 caractères tronqués]`
+
+  ```
+JSON mis à jour : reports/tuile-mlp-fpga.json 7094 octets
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la fiche Qtrinet avec M2b (chaîne complète) et M3b (bloc post-traité)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md", "limit": 50}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md</path>
+<type>file</type>
+<content>
+1: # Tuile MLP dense int8 sur Stratix V — M2 bit-exact, M3 synthèse (ALM, DSP, M20K, fmax)
+2: 
+3: > **Verdict.** ✅ **M2 et M3 passent** : la tuile `mlp_tile` (P=40 voies, 8 bancs
+4: > M20K de 40 bits, 40 DSP 18×18, accumulateur int32) calcule les deux couches du MLP
+5: > réel **bit-exactement** contre la référence int32 CPU (up 224 entrées, down 2304
+6: > entrées, 2 passages, 0 divergence ; contrôle négatif en échec attendu) et **tient
+7: > dans Quartus 21.1** : **1 115 ALM**, **40 DSP**, **9 M20K** (up) ; **1 119 ALM**,
+8: > **40 DSP**, **66 M20K** (down) ; cœur **≈ 224 / 221 MHz** (registre→registre,
+9: > 5 ns passé), Fmax global **138 / 125 MHz** avec E/S non brochées.
+10: >
+11: > **Date** : 2026-12-19 · **Ligne de roadmap** : **P2 / P0** (candidat P2-lite, suite
+12: > de [rapport-modele-poids-fixe-fpga](rapport-modele-poids-fixe-fpga.md))
+13: > **Chiffre.** 2 couches, 4 simulations (2 valides + 2 négatives), 0 divergence sur
+14: > 2 × 80 comparaisons ; up : 227 cycles/passage, down : 2 307 cycles/passage ;
+15: > 9 M20K (up), 66 M20K (down), 40 DSP, 1 115–1 
+… [2615 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '90,220p' reports/rapport-tuile-mlp-fpga.md", "description": "Lire la fin de la fiche à mettre à jour"}`
+
+  ```
+## 4. Extrapolation au MLP complet (calculée, non synthétisée)
+
+| grandeur | valeur | base |
+|---|---:|---|
+| tuiles pour les deux couches | 58 (up) + 6 (down) = 64 | 2304 et 224 sorties / 40 voies |
+| M20K poids, layout mesuré | **848** (464 + 384) | 58×8 + 6×64 |
+| M20K activations partagées | 3 (1 + 2) | xmem up + down |
+| **total M20K layout mesuré** | **851 / 2 014 = 42,3 %** | marge sous 90 % (1 813 blocs) |
+| total M20K avec bancs down compactés à 512 mots | **707 / 2 014 = 35,1 %** | 48 bancs × 5 M20K au lieu de 8 |
+| minimum brut des poids | 404 / 2 014 = 20,1 % | 8 257 536 bits / 20 480 |
+| 39 tuiles (1 560 DSP, 98,1 %) | **43 641 ALM = 25,3 %** | 39 × 1 119 ALM |
+| latence simple (2 passages up + down) | 2 752 cycles → **13,8 µs à 200 MHz** (12,3 µs à 224 MHz) | 2×224 + 2304 |
+
+**Lecture.** Le fit du MLP complet est **plausible avec marge** : ≤ 42,3 % du M20K,
+~25 % des ALM, 98 % des DSP si l'on instancie 39 tuiles (il faut alors partager les
+bancs de poids et le `xmem` entre tuiles et faire deux passages en couche 1 ; le
+découpage en 1 560 DSP est serré, on peut descendre à 20–30 tuiles pour respirer).
+Le layout mesuré gaspille la profondeur M20K (224/512 en couche 1 ; 
+… [2872 caractères tronqués]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md", "content": "# Tuile MLP dense int8 sur Stratix V — M2/M2b bit-exact, M3/M3b synthèse (tuile et bloc post-traité)\n\n> **Verdict.** ✅ **M2, M2b, M3 et M3b passent** : la tuile `mlp_tile` (P=40 voies,\n> … [13168 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la fiche matérielle du dépôt FPGA et vérification du script M2b
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md", "content": "# Tuile MLP dense int8 sur Stratix V — M2/M2b bit-exact, M3/M3b synthèse\n\n> **Verdict.** `mlp_tile` (P=40 voies, 8 bancs M20K de 40 bits, 40 DSP 18×18,\n> accumulateur int32) et `mlp_ … [5660 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **job_output** `{"job_id": "bash-122", "wait": true, "timeout_ms": 180000}`
+
+  ```
+rc=0
+rtl/mlp_block.sv:194: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in '+z_round[47:0]').
+comparaisons : 2320 sorties up + 240 accumulateurs down
+RESULTAT : OK — MLP complet bit-exact, 0 divergence
+tb/tb_mlp_full.sv:285: $finish called at 2620426000 (1ps)
+M2b : OK (MLP complet bit-exact, contrôle négatif en échec)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du bloc post-traité et de la chaîne complète dans le dépôt FPGA
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/mlp_block.sv tb/tb_mlp_full.sv tools/run_mlp_full.sh syn/mlp_block.qpf syn/mlp_block.qsf docs/rapport-tuile-mlp-fpga.md && git status --short | grep -E \"^[AM]\" | head -20 && git commit -m \"MLP bloc + chaîne comp … [827 caractères tronqués]`
+
+  ```
+M  docs/rapport-tuile-mlp-fpga.md
+A  rtl/mlp_block.sv
+A  syn/mlp_block.qpf
+A  syn/mlp_block.qsf
+A  tb/tb_mlp_full.sv
+A  tools/run_mlp_full.sh
+[main 1b640b3] MLP bloc + chaîne complète — M2b bit-exact 224→2304→224 (2560 comparaisons, 0 divergence), M3b Quartus : 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+ 6 files changed, 601 insertions(+), 18 deletions(-)
+ create mode 100644 rtl/mlp_block.sv
+ create mode 100644 syn/mlp_block.qpf
+ create mode 100644 syn/mlp_block.qsf
+ create mode 100644 tb/tb_mlp_full.sv
+ create mode 100755 tools/run_mlp_full.sh
+1b640b3 MLP bloc + chaîne complète — M2b bit-exact 224→2304→224 (2560 comparaisons, 0 divergence), M3b Quartus : 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\nprint('fiches', len(list(pathlib.Path('reports').glob('*.md'))))\nprint('json', len(list(pathlib.Path('reports').glob('*.json'))))\nPY\ncat docs/pilotage/en-cours.md | grep -n \"Tuile MLP FPGA\\|fich … [84 caractères tronqués]`
+
+  ```
+fiches 1215
+json 1692
+50:| fichiers / JSON de résultats | **1215** / **1692** | `reports/*.md` / `reports/*.json` |
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état du dépôt Qtrinet (session concurrente) avant commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -5 && echo \"--- status ---\" && git status --short | head -40 && echo \"--- en-cours ce qui est en cours ---\" && sed -n '37,56p' docs/pilotage/en-cours.md && echo \"--- counts ---\" && python3 - <<'PY'\nimport pat … [204 caractères tronqués]`
+
+  ```
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+2e8f720af A5.4 — horloge MAC/PCS 312,5 MHz : loopback 4/4 (0xA5A503E3), 3 liens DAC, NIC 0/2
+0c9458432 REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE)
+--- status ---
+ M journal/README.md
+ M reports/rapport-tuile-mlp-fpga.md
+ M reports/tuile-mlp-fpga.json
+?? tools/gen_mlp_complet_fpga.py
+--- en-cours ce qui est en cours ---
+## Ce qui est en cours
+
+- **Maintenant** : P0 DRVM/bloc fonctionnel validé et A/B MLP réel ×6,24 ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 diagnostic + éval 112 ; N1 20× positif (16/61, F1 0,5225) ; N2 3mo seed2 négatif confirmé + val appariée pire que large ; portes et revue à rejouer ([roadmap](roadmap.md)).
+- **A5.4 — FPGA** : horloge 312,5
+… [1304 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la ligne M2b/M3b à l'état courant puis commit Qtrinet
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md')\nt = p.read_text()\nold = \"- **A5.4 — FPGA** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erre … [1009 caractères tronqués]`
+
+  ```
+en-cours · 1082 mots · 7 sections · 2 session(s) · 5 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+en_cours=0
+  revue de documentation · 1215 fiche(s) · 1692 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+  ❌ 2 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+     reports/rapport-tuile-mlp-fpga.md:102 — 4 cellules ≠ 2 attendues
+     reports/rapport-tuile-mlp-fpga.md:103 — 4 cellules ≠ 2 attendues
+tableaux=1
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  2525 fichier(s) examiné(s)
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des barres verticales dans les tableaux de la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-tuile-mlp-fpga.md')\nt=p.read_text()\nt=t.replace('| requantification | M=793, S=20, `max |B|` = 2 902 951 (< int32) |', '| requantification | M=793, S=20, B max abs … [375 caractères tronqués]`
+
+  ```
+✅ 2525 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7005 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-19)
+tableaux=0
+revue=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit Qtrinet de la chaîne complète et du bloc post-traité
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/gen_mlp_complet_fpga.py reports/rapport-tuile-mlp-fpga.md reports/tuile-mlp-fpga.json docs/pilotage/en-cours.md && git status --short | grep -E \"^[AM]\" | head -10 && git commit -m \"MLP FPGA M2b/M3b — chaîne complète  … [987 caractères tronqués]`

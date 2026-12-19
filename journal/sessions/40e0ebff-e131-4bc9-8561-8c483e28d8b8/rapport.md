@@ -7,12 +7,12 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 31.9 h |
-| Tours | 9 |
-| Messages | 1383 |
-| Appels d'outils | 1533 |
-| Fichiers touchés | 87 |
-| Commandes | 1141 |
+| Durée | 32.0 h |
+| Tours | 10 |
+| Messages | 1398 |
+| Appels d'outils | 1552 |
+| Fichiers touchés | 91 |
+| Commandes | 1156 |
 | Sous-agents | 75 |
 | Commits | 45 |
 | Compactages de contexte | 3 |
@@ -59,6 +59,8 @@
 **Tour 8** — simplifie les fichiers en-cours.md, manques.md et les fichiers roadmap pour que l'entretien devienne trivial. référencer au lieu de dupliquer les états non-finaux. résumer les blocs en archivant les détails des parties complétées afin de clarifier le rester à faire vs capacités réelles. Permettre d'optimiser les blocs multicouches en n'exposant que les couches de surface en natif drave et avoir un … [222 caractères tronqués]
 
 **Tour 9** — fais tout "4. Suite immédiate"
+
+**Tour 10** — <goal_round> Objective: "Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser." Round: 1/1000  Continue working toward the o … [499 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -381,7 +383,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ### Tour 9 — fais tout "4. Suite immédiate"
 
-*201 appels d'outils.* Actions notables :
+*203 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check state, sessions, resources, GPU and FPGA artifacts
@@ -397,11 +399,55 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - bash — Inspect N1 corpus generation and next-action options
 - bash — Inspect N2 corpora/diagnostic and R31 failure details
 - bash — Inspect N2 eval, corpora and A6.2 30B resources
-- … et 178 autres
+- … et 180 autres
 
 **Synthèse produite :**
 
-⏵ Je mets à jour le plan de session et je committe les suites immédiates
+⏵ Suites immédiates livrées et poussées (`f370131e6`) ; A5.4 reste bloqué NIC/AOC 0/2, session FPGA active
+
+\## 1. P0 — DRVM + bloc fonctionnel + A/B MLP réel ✅
+
+- `bloc_fonctionnel` optionnel intégré dans **Rust** (`drave-core/src/drvm.rs`) et **Python** (`tools/drvm.py`) : clés fermées, validation stricte, 10 refus nommés, anciens manifestes inchangés ; ancien modèle réel `work/n2h/base-propre.drvm` relu sans changement (19 blocs, 126 tenseurs, 47 259 392 o).
+- Tests : **`cargo test --release` 175 passed**, **pytest 14 + 30 sous-tests**, `bloc_fonctionnel.py --porte` code 0.
+- **A/B réel** sur le MLP 224→2304→224 du bloc `b0` de `base-propre.drvm` (SHA `4577eb03…ffe880`) :
+  - écart max matriciel/natif **3,1086e-15 ≤ 1e-4** ;
+  - médian **0,9914 ms** matriciel vs **6,1891 ms** natif (**×6,24**) ;
+  - **1 539 événements / 12 312 o** natif vs **2 752 valeurs / 11 008 o** dense ;
+  - négatifs : poids/entrée modifiés, dimension 225≠224, indice hors borne, profil inconnu, `trace.interne=true` refusés.
+- Limites nommées : un seul FFN f32 CPU, natif Python/numpy, pas le moteur complet ni GPU/FPGA ; champ validé mais pas encore consommé par le moteur.
+- Fiche : [`rapport-bloc-fonctionnel-drvm.md`](reports/rapport-bloc-fonctionnel-drvm.md) · [JSON](reports/bloc-fonctionnel-drvm.json).
+
+\## 2. A5.4 / P1 — ring simulé ✅, lien matériel 2/2 ❌ bloqué
+
+- **A5.4 (session FPGA active `a1801d4d`)** : horloge MAC/PCS **312,5 MHz** corrigée ; **4/4 loopback** `0xA5A503E3` ; **3 liens DAC** carte↔carte ; **NIC 0/2** (`Disabled`, carrier 0). Cause restante : NIC/AOC et lien `1-3.3 QSFP0` non relu ; prochaine étape active : **design deux ports QSFP0+QSFP1 + isolement NIC/AOC**. Je n'ai pas piloté le matériel en parallèle pour éviter tout conflit ; **2/2 liens non obtenu**.
+- **P2-lite/M2-M3 FPGA (même session)** : MLP 224→2304→224 int8 = **413 M20K (21 %)**, 3,25 µs théoriques, erreur **1,26–1,33 %**, ternaire PTQ 83,5 % ; tuile M2 bit-exact up/down, M3 Quartus **1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz**.
+- **P1 bus/ring hôte** : ring 4 workers + hôte, vrais codecs DRVF/`liste-h`, charge réelle `test.drvf` 517 513 o → **180 711 o** (**×2,86 vs DRVF**, −65,1 %), **5 hops bit-exact**, CRC 5/5, SHA rejeu identique, **12/12 contrôles négatifs** ; 8 tests verts, porte code 0. Limites : ring émulé logiciel, pas de PHY/G3/G5/G6, une seule charge, K1/K2 symboliques.
+- Fiches : [`rapport-ring-p1-sim.md`](reports/rapport-ring-p1-sim.md) · [`rapport-modele-poids-fixe-fpga.md`](repo
+… [2810 caractères tronqués]
+
+### Tour 10 — <goal_round> Objective: "Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A … [779 caractères tronqués]
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Inspect current A5.4 state, active processes and reports
+- bash — Read latest A5.4 findings and session journal
+- bash — Read-only inventory of NIC links and FPGA sibling tools
+- bash — List FPGA reports and current active plan
+- bash — Inspect R31 data format and GPU availability
+- bash — Inspect R31 question patterns and resource release tool
+- bash — Release GPU claims and inspect R31 train row structure
+- bash — Inspect R31 control rows and prompt construction
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/preregistrement.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_variante.py`
+- bash — Generate R31 variant dataset and claim GPUs
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/lancer.sh`
+- bash — Train and evaluate R31 variant seeds 1 and 2
+- bash — Check R31 variant startup and A5.4 compile status
+- … et 3 autres
+
+**Synthèse produite :**
+
+⏵ J'attends l'entraînement R31 variante et le compile ring_top A5.4
 
 ## 3. Travail accompli
 
@@ -496,6 +542,10 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-3mo-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/preregistrement.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_variante.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/lancer.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_variante.py` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -617,7 +667,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1101 autres
+- … et 1116 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -745,7 +795,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ## 5. Erreurs rencontrées
 
-74 sorties en erreur ou divergentes. Les premières :
+75 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4

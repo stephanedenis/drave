@@ -38,6 +38,7 @@
 
 - **Maintenant** : P0 DRVM/bloc fonctionnel validé et A/B MLP réel ×6,24 ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 diagnostic + éval 112 ; N1 20× positif (16/61, F1 0,5225) ; N2 3mo seed2 négatif confirmé + val appariée pire que large ; portes et revue à rejouer ([roadmap](roadmap.md)).
 - **A5.4 — FPGA** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; tuile M2/M3 bit-exact, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz ; prochaine : 2 ports QSFP0+QSFP1, isoler NIC/AOC ([plan FPGA](../implantation/plan-blocs-fpga.md)).
+- **MLP FPGA M2b/M3b** : fiche [`rapport-tuile-mlp-fpga.md`](../../reports/rapport-tuile-mlp-fpga.md) — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence, négatif en échec) ; bloc biais+ReLU+requantification 1 469 ALM, 41 DSP, 10 M20K, cœur ≈ 214 MHz ; extrapolation 855–982 M20K, 38 blocs 1 558 DSP ; prochaine : stockage résident + réduction multi-tuiles.
 - **Chantiers** : **C1**, **C2**, **C3**, **C4**, **C5**, **C6**, **C7** clos ou hors graphe — détails archivés ([archive](../archive/etat-detail-2026-12-19.md)), capacités résumées dans [`capacites.md`](capacites.md).
 - **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; 113 portes, 111 vertes / 2 rouges tolérées à la dernière passe.
 

@@ -31,7 +31,13 @@
     },
     "poids": "int8 par tenseur ; activations int8 (échelles statiques, activations ln2 réelles) ; accumulateur int32",
     "simulateur": "iverilog 13.0",
-    "synthèse": "Quartus Prime Standard 21.1.1, Stratix V GS 5SGSMD5K1F40C1"
+    "synthèse": "Quartus Prime Standard 21.1.1, Stratix V GS 5SGSMD5K1F40C1",
+    "rtl_bloc": "../FPGA-Stratix-V/rtl/mlp_block.sv",
+    "rtl_bloc_sha256": "070124f0fd2762bee24547df515cecc03d6b062895e9c0ec52484c481e7444f4",
+    "tb_full": "../FPGA-Stratix-V/tb/tb_mlp_full.sv",
+    "tb_full_sha256": "bc3a1d8d263a7630f1f5ffc329a8c6369c9f44a6b67c14e9bc11a7292eb749f2",
+    "generateur_full": "tools/gen_mlp_complet_fpga.py",
+    "generateur_full_sha256": "09fb23b1dd4dcaf69ce43d3d56d8f49042d2d27e3d365ff6d6ade7a42477d3fa"
   },
   "simulation": {
     "up": {
@@ -85,7 +91,26 @@
       "up": "8 bancs poids M20K + 1 xmem M20K ; 40 DSP ; 1 115 ALM ; 1 329 registres",
       "down": "8 bancs poids × 8 M20K (profondeur 2304 arrondie à 4 096) = 64 M20K + 2 xmem = 66 M20K ; 40 DSP ; 1 119 ALM ; 1 336 registres"
     },
-    "note_timing": "fmax_core_approx = 5 ns/(5 ns − slack reg→reg) ; fmax_io = Fmax Summary avec E/S non brochées (registre de sortie dans DDIO, délai de broche) ; le cœur passe 5 ns."
+    "note_timing": "fmax_core_approx = 5 ns/(5 ns − slack reg→reg) ; fmax_io = Fmax Summary avec E/S non brochées (registre de sortie dans DDIO, délai de broche) ; le cœur passe 5 ns.",
+    "bloc_up_post": {
+      "alm": 1469,
+      "regs": 1896,
+      "dsp": 41,
+      "m20k": 10,
+      "mem_bits": 74752,
+      "slack_r2r_ns": 0.337,
+      "fmax_core_approx_mhz": 214.45,
+      "slack_in2r_ns": 0.413,
+      "fmax_io_mhz": 135.76,
+      "hold_slack_ns": 0.128,
+      "surcout_vs_tuile": {
+        "alm": 354,
+        "regs": 567,
+        "dsp": 1,
+        "m20k": 1
+      },
+      "note": "post-traitement pipeliné en 5 états (REQ/CAP/MUL/ADD/WRITE), 5 cycles/voie, sortie y_data enregistrée ; bmem 40×32 inférée en 1 M20K, 1 DSP pour le multiplier 32×16"
+    }
   },
   "extrapolation_mlp_complet": {
     "statut": "calculé, non synthétisé",
@@ -110,7 +135,25 @@
     "cycles_inference_simple": 2752,
     "latence_us_200mhz": 13.76,
     "latence_us_core_224mhz": 12.26,
-    "note": "39 tuiles = 1 560 DSP (98,1 %) ; le layout mesuré consomme 848 M20K de poids + 3 xmem = 851 (42,2 %) ; le compactage down en bancs de 512 mots donne 704 + 3 = 707 (35,1 %) ; minimum brut 404 (20,1 %). Latence simple : 2 passages couche 1 (39 tuiles) + 1 passage couche 2 (6 tuiles, 224 sorties) = 2 752 cycles, sans réduction/partage d'entrée."
+    "note": "39 tuiles = 1 560 DSP (98,1 %) ; le layout mesuré consomme 848 M20K de poids + 3 xmem = 851 (42,2 %) ; le compactage down en bancs de 512 mots donne 704 + 3 = 707 (35,1 %) ; minimum brut 404 (20,1 %). Latence simple : 2 passages couche 1 (39 tuiles) + 1 passage couche 2 (6 tuiles, 224 sorties) = 2 752 cycles, sans réduction/partage d'entrée. ; avec le bloc post : 982 M20K (48,8 %) si xmem/bmem par bloc, 855 (42,5 %) partagés, 711 (35,3 %) avec bancs down compactés et partagés ; 38 blocs = 1 558 DSP (98,0 %) et 55 822 ALM (32,3 %).",
+    "bloc_post": {
+      "m20k_poids_layout_mesure": 848,
+      "m20k_xmem_si_par_bloc": 70,
+      "m20k_bmem_si_par_bloc": 64,
+      "m20k_total_si_par_bloc": 982,
+      "pct_m20k_si_par_bloc": 48.8,
+      "m20k_total_si_partage": 855,
+      "pct_m20k_si_partage": 42.5,
+      "m20k_total_compacte_down_si_partage": 711,
+      "pct_m20k_compacte_down_si_partage": 35.3,
+      "blocs_si_38": {
+        "alm": 55822,
+        "pct_alm": 32.3,
+        "dsp": 1558,
+        "pct_dsp": 98.0
+      },
+      "note": "38 blocs mlp_block (1 558 DSP, 98,0 %) ; 39 blocs feraient 1 599 DSP > 1 590 ; un post partagé unique laisserait 39×40+1=1 561 DSP ; le biais/B mem est 1 M20K par bloc (4 M20K partagés pour 2 560 int32)"
+    }
   },
   "limites": [
     "aucune exécution sur carte (M4) ni lien hôte",
@@ -119,5 +162,39 @@
     "extrapolation du MLP complet non synthétisée : le layout mesuré consomme 42,2 % du M20K et 98,1 % des DSP avec 39 tuiles ; un design complet doit partager les bancs et le xmem",
     "fmax global 138/125 MHz pénalisé par les E/S non brochées (registre de sortie en DDIO) ; fmax cœur registre→registre ≈ 224/221 MHz",
     "énergie et latence murale non mesurées ; licence Quartus jusqu'au 2026-12-24"
-  ]
+  ],
+  "m2b_chaine_complete": {
+    "statut": "simulé bit-exact (iverilog) ; un mlp_block de 40 voies réutilisé séquentiellement",
+    "couche_up": {
+      "groupes": 58,
+      "sorties_comparees": 2320,
+      "dont_pad": 16
+    },
+    "couche_down": {
+      "groupes": 6,
+      "accumulateurs_comparees": 240,
+      "dont_pad": 16
+    },
+    "comparaisons_totales": 2560,
+    "divergences_valide": 0,
+    "controle_negatif": {
+      "divergences": 2,
+      "rc": 1,
+      "description": "hidden[0] ±1 et down_expect[0] +1"
+    },
+    "requantification": {
+      "M": 793,
+      "S": 20,
+      "B_max_abs": 2902951,
+      "formule": "q = clamp((acc*M + B + 2^(S-1)) >>> S, 0, 127)"
+    },
+    "max_abs_acc_up": 92564,
+    "max_abs_acc_down": 84810,
+    "erreur_bout_en_bout_rel_l2_ce_x": 0.01097,
+    "cycles_up_total": 24824,
+    "cycles_down_total": 15048,
+    "cycles_par_groupe_up": 428,
+    "cycles_par_groupe_down": 2508,
+    "note": "cycles de la simulation séquentielle (une tuile de 40 voies réutilisée sur 64 groupes), pas l'ordonnancement parallèle extrapolé"
+  }
 }

@@ -35147,3 +35147,371 @@ Updated file
   ```
 
 - **bash** `{"command": "python3 /tmp/refresh_hb_40e0ebff.py; git add docs/implantation/plan-blocs-fpga.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap-a-moteur.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/roadmap.md  … [1440 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+ create mode 100644 tools/a62_politique_quantifiee.py
+ create mode 100644 tools/bloc_fonctionnel_ab.py
+ create mode 100644 tools/r31_diagnostic.py
+ create mode 100644 tools/ring_p1_sim.py
+ create mode 100644 tools/tests/test_a62_politique_quantifiee.py
+ create mode 100644 tools/tests/test_drvm_bloc_fonctionnel.py
+ create mode 100644 tools/tests/test_r31_diagnostic.py
+ create mode 100644 tools/tests/test_ring_p1_sim.py
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je pousse les suites immédiates et je vérifie l'état final (dont A5.4 en cours)
+
+- **bash** `{"command": "git push origin s/v7 2>&1 | tail -2; echo PUSH:${PIPESTATUS[0]}; git status -sb | head -20; git log --oneline -3; echo '--- A5.4'; grep -E 'Heartbeat|Prochaine action|État' journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md; ls -lt reports/*fpga* reports/*nic* reports/*40g* 2 … [323 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   2e8f720af..f370131e6  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+?? tools/gen_mlp_complet_fpga.py
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+--- A5.4
+> et passe `État : terminé` quand la session se retire.
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+- **État** : actif
+-rw-------. 1 stephane stephane 19418 19 déc 16:35 reports/rapport-modele-poids-fixe-fpga.md
+-rw-------. 1 stephane stephane 10445 19 déc 16:34 reports/rapport-tuile-mlp-fpga.md
+-rw-r--r--. 1 stephane stephane  4837 19 déc 16:34 reports/tuile-mlp-fpga.json
+-rw-r--r--. 1 stephane stephane 17025 19 déc 15:59 reports/poids-fixe-fpga.json
+-rw-------. 1 stephane stephane  435
+… [760 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état A5.4 (session active, lien NIC) avant de conclure
+
+- **bash** `{"command": "date; ps -eo pid,etime,pcpu,cmd | grep -iE 'quartus|qsys|jtag|i2c|e40|fpga|vsim' | grep -v grep | head -10; echo '--- fpga-work'; ls -lt ~/fpga-work | head -5; echo '--- git status'; git status -sb | head -10; echo '--- reports recents'; ls -lt reports/*.md reports/*.json | head -8", "d … [117 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:19:21 EST
+ 320323       02:44  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cd syn && quartus_sh --flow compile mlp_block > ../work/mlp_block_syn.log 2>&1; echo "rc=$?"; tail -5 ../work/mlp_block_syn.log
+ 320350       02:44  0.6 quartus_sh --flow compile mlp_block
+ 320847       02:28  479 quartus_fit --ipc_flow=15 --ipc_mode --smart --read_settings_files=off --write_settings_files=off mlp_block -c mlp_block
+--- fpga-work
+total 0
+drwxr-xr-x. 1 stephane stephane  260 19 déc 17:11 e40m0
+drwxr-xr-x. 1 stephane stephane  658 19 déc 17:05 i2cr56
+drwxr-xr-x. 1 stephane stephane  658 19 déc 16:45 i2cr00
+drwxr-xr-x. 1 stephane stephane  260 19 déc 16:43 e40vpol
+--- git status
+## s/v7...origin/s/v7
+?? tools/gen_mlp_complet_fpga.py
+--- reports recents
+-rw-r--r--. 1 stephane stephane  171851 19 déc 17:12 reports/INDEX.md
+-rw-r--r--. 1 stephane stephane   26783 19 déc 17:12 reports/README.md
+-rw-r--r--. 1 stephane stephane    4493 19 déc 17:11 reports/n2-3mo-seed2.json
+-rw-------. 1 stephane stephane    4085 19 déc 17:11 reports/rapport-n2-3mo-seed2.md
+-rw-------. 1 stephane stephane    3899 19 déc 17:04
+… [321 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suites immédiates livrées et poussées (`f370131e6`) ; A5.4 reste bloqué NIC/AOC 0/2, session FPGA active
+
+## 1. P0 — DRVM + bloc fonctionnel + A/B MLP réel ✅
+
+- `bloc_fonctionnel` optionnel intégré dans **Rust** (`drave-core/src/drvm.rs`) et **Python** (`tools/drvm.py`) : clés fermées, validation stricte, 10 refus nommés, anciens manifestes inchangés ; ancien modèle réel `work/n2h/base-propre.drvm` relu sans changement (19 blocs, 126 tenseurs, 47 259 392 o).
+- Tests : **`cargo test --release` 175 passed**, **pytest 14 + 30 sous-tests**, `bloc_fonctionnel.py --porte` code 0.
+- **A/B réel** sur le MLP 224→2304→224 du bloc `b0` de `base-propre.drvm` (SHA `4577eb03…ffe880`) :
+  - écart max matriciel/natif **3,1086e-15 ≤ 1e-4** ;
+  - médian **0,9914 ms** matriciel vs **6,1891 ms** natif (**×6,24**) ;
+  - **1 539 événements / 12 312 o** natif vs **2 752 valeurs / 11 008 o** dense ;
+  - négatifs : poids/entrée modifiés, dimension 225≠224, indice hors borne, profil inconnu, `trace.interne=true` refusés.
+- Limites nommées : un seul FFN f32 CPU, natif Python/numpy, pas le moteur complet ni GPU/FPGA ; champ validé mais pas encore consommé par le moteur.
+- Fiche : [`rapport-bloc-fonctionnel-drvm.md`](reports/rapport-bloc-fonctionnel-drvm.md) · [JSON](reports/bloc-fonctionnel-drvm.json).
+
+## 2. A5.4 / P1 — ring simulé ✅, lien matériel 2/2 ❌ bloqué
+
+- **A5.4 (session FPGA active `a1801d4d`)** : horloge MAC/PCS **312,5 MHz** corrigée ; **4/4 loopback** `0xA5A503E3` ; **3 liens DAC** carte↔carte ; **NIC 0/2** (`Disabled`, carrier 0). Cause restante : NIC/AOC et lien `1-3.3 QSFP0` non relu ; prochaine étape active : **design deux ports QSFP0+QSFP1 + isolement NIC/AOC**. Je n'ai pas piloté le matériel en parallèle pour éviter tout conflit ; **2/2 liens non obtenu**.
+- **P2-lite/M2-M3 FPGA (même session)** : MLP 224→2304→224 int8 = **413 M20K (21 %)**, 3,25 µs théoriques, erreur **1,26–1,33 %**, ternaire PTQ 83,5 % ; tuile M2 bit-exact up/down, M3 Quartus **1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz**.
+- **P1 bus/ring hôte** : ring 4 workers + hôte, vrais codecs DRVF/`liste-h`, charge réelle `test.drvf` 517 513 o → **180 711 o** (**×2,86 vs DRVF**, −65,1 %), **5 hops bit-exact**, CRC 5/5, SHA rejeu identique, **12/12 contrôles négatifs** ; 8 tests verts, porte code 0. Limites : ring émulé logiciel, pas de PHY/G3/G5/G6, une seule charge, K1/K2 symboliques.
+- Fiches : [`rapport-ring-p1-sim.md`](reports/rapport-ring-p1-sim.md) · [`rapport-modele-poids-fixe-fpga.md`](reports/rapport-modele-poids-fixe-fpga.md) · [`rapport-tuile-mlp-fpga.md`](reports/rapport-tuile-mlp-fpga.md).
+
+## 3. Suite item 4 — A6.2 / N1 / N2 / R31
+
+| ligne | résultat mesuré | verdict / suite |
+|---|---|---|
+| **A6.2** | politique top-1 réentraînée sur int4 G=32 naïf : **EN 32,4704 / FR 3,9837** (vs naïf 32,4768 / 3,9899), flux 727 920 constant, contrôles verts | positif pré-enregistré mais **gain 0,006 PPL dans le bruit** (IC vs f32 inclut 0) ; clipping/asym trade-off persiste ; 30B non relancé → [fiche](reports/rapport-a6.2-politique-quantifiee.md) |
+| **N1** | corpus 20× : **60 948 naturels + 4 000 synthétiques = 64 911** ; 40k seed1 : **16/61 exact, F1 0,5225**, littérature **48/300**, externe **43/500**, gabarits **99,0/96,5 %** | **positif pré-enregistré** (exact ≥14, littérature >42) et F1 > 0,5, mais **50 % exact non atteint**, 1 seed, volume/époques confondus (0,49 vs 0,73) ; N1 classique reste défaut → [fiche](reports/rapport-n1-40k-20x.md) |
+| **N2** | 3mo seed2 **val 3,6374 / test 3,6001** (seed1 3,5783 / 3,5716), 0/2 < 2,5 ; val appariée L1024 seed1 **3,8841/3,6316/3,8818**, seed2 **3,9273/3,6914/3,9727** vs large **3,1746/2,6982/3,0026** | **négatif confirmé** : pire que large sur litt/wiki/mix, test ≤ val ; piste 3mo épuisée, **ne pas relancer 3mo** ; dette de domaine → [fiche](reports/rapport-n2-3mo-seed2.md) |
+| **R31** | diagnostic : `resumer` 0/6 par troncature à 96 o (cibles 101–104), refus appris seulement sous `refuser`, codes recyclés du train ; **éval 112** : format `resumer` 6/6 mais **test 8/24 et contrôles 62/72, 70/72 inchangés** | négatif sur l'exact/contrôles ; prochaine relance = variante gelée `repondre→inconnu` + checkpoints intermédiaires, pas `max_octets` → [diagnostic](reports/rapport-r31-diagnostic-sft.md) · [éval 112](reports/rapport-r31-eval-maxoctets.md) |
+
+## 4. Validation, état et commit
+
+- Validateurs Drave : `revue_documentation` ✅ (**1 215 fiches / 1 692 JSON / 165 docs / 113 portes / 8 chapitres**), `taille_documents` ✅, `porte-tableaux` ✅, `verifie_en_cours` ✅ (1 031 mots), `verifie_backlog`, `verifie_journal`, `verifier_schemas`, `verifie_etat_a_jour`, `index_reports --verifier` ✅.
+- Portes ciblées : `porte-drvm-listes`, `porte-flux`, `porte-rsn`, `porte-codec-listes` ✅ ; `porte-sessions` rouge uniquement parce que le mandat de l'autre session active `a1801d4d` est périmé (heartbeat 15:20) et que les périmètres se recouvrent — non causé par ces changements.
+- Commit **`f370131e6`** poussé sur `s/v7` ; arbre propre hors le fichier non-suivi de la session FPGA active `tools/gen_mlp_complet_fpga.py`.
+- **Reste ouvert** : A5.4 lien 40G 2/2 (NIC/AOC, 2 ports, G3/G5), R31 variante gelée, N1 second seed/16k, N2 dette de domaine, P0 exposition `Bloc`/moteur ; la session FPGA active poursuit la compilation `mlp_block`.
+
+
+## Tour 10
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser."
+Round: 1/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état A5.4 (session active, lien 40G) pour décider de la suite
+
+- **bash** `{"command": "date; git log --oneline -5; git status -sb | head -15; echo '--- sessions'; python3 tools/sessions.py --status 2>&1 | grep -E 'a1801|40e0|actif|terminé|pause' | head -12; echo '--- processes'; ps -eo pid,etime,pcpu,cmd | grep -iE 'quartus|qsys|jtag|i2c|e40|fpga|vsim' | grep -v grep | he … [311 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:20:00 EST
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+2e8f720af A5.4 — horloge MAC/PCS 312,5 MHz : loopback 4/4 (0xA5A503E3), 3 liens DAC, NIC 0/2
+0c9458432 REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE)
+## s/v7...origin/s/v7
+ M journal/README.md
+?? tools/gen_mlp_complet_fpga.py
+--- sessions
+    0733c5bb-f90b-4f58 · terminé  · 63778 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+    0b0a6a0d-05f5-4308 · terminé  · 69645 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+    0b69f616-5c75-4c34 · terminé  · 71719 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+    1e7ef596-93e6-45f1 · terminé  · 64285 min ·
+… [4168 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A5.4 : je lis les derniers constats NIC/AOC et j'inspecte l'état réseau/i2c en lecture seule
+
+- **bash** `{"command": "echo '--- A5.4 backlog tail'; tail -120 docs/pilotage/backlog/A5.4-fpga.md; echo '--- session journal tail'; tail -80 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff53c/rapport.md 2>/dev/null || tail -80 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md 2>/dev/null | t … [135 caractères tronqués]`
+
+  ```
+--- A5.4 backlog tail
+  → 2 contrôleurs interdits ([fiche](../../../reports/rapport-triplet-partage.md)).
+- **N7 bondé** : utilisable en single-ended (refclk QSFP0 possible)
+  ([fiche](../../../reports/rapport-pin-n7.md)).
+- **2 ports essai 3** : R5/R6 illégaux comme entrée fabric → refclk QSFP0 inutilisable
+  ([fiche](../../../reports/rapport-deux-ports-3.md)).
+- **2 ports essai 2** : R5/R6 résout REFIQCLK ; il manque le contrôleur de reconfig
+  ([fiche](../../../reports/rapport-deux-ports-2.md)).
+- **Refclk QSFP0** : `REFCLK2R` sur R5/R6 (bank GXB_R1) — existe !
+  ([fiche](../../../reports/rapport-refclk-qsfp0.md)).
+- **2 ports** : génération OK mais fit échoue (refclk B1R manquant + reconfig requis)
+  ([fiche](../../../reports/rapport-deux-ports.md)).
+- **Plan 40G/ring** : 3 verrous (optique, topologie 2 liens/carte, design 1 port) et 5 étapes
+  ([fiche](../../../reports/rapport-plan-40g-ring.md)).
+- **Base mesure** : 1-3.1/1-3.2 modules dans les 2 cages, 1-3.3/1-3.4 QSFP1 seul
+  ([fiche](../../../reports/rapport-base-mesure.md)).
+- **Diagnostic physique** : FPGA→NIC 2-3 voies/4, NIC→FPGA 0/4 ; types de modules différents
+  ([fiche](../../../reports/rapport-diagnostic-physique.m
+… [18179 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- NIC/IP'; lspci -nn | grep -iE 'ether|network|mellanox|intel.*40|a1:00' | head -15; ip -br link 2>/dev/null | head -20; echo '--- ethtool'; for i in $(ls /sys/class/net); do echo \"== $i\"; cat /sys/class/net/$i/operstate 2>/dev/null; ethtool $i 2>/dev/null | grep -E 'Speed|Lin … [301 caractères tronqués]`
+
+  ```
+--- NIC/IP
+00:19.0 Ethernet controller [0200]: Intel Corporation Ethernet Connection I217-LM [8086:153a] (rev 05)
+06:00.0 Ethernet controller [0200]: Intel Corporation I210 Gigabit Network Connection [8086:1533] (rev 03)
+a1:00.0 Ethernet controller [0200]: Mellanox Technologies MT27520 Family [ConnectX-3 Pro] [15b3:1007]
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp6s0           UP             64:00:6a:55:1b:97 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s25          UP             64:00:6a:55:1b:60 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+virbr0           DOWN           52:54:00:08:5d:e9 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+docker0          DOWN           0e:eb:10:4e:20:e8 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+p6p1             DOWN           50:6b:4b:57:23:b0 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+p6p2             DOWN           50:6b:4b:57:23:b1 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+--- ethtool
+== docker0
+down
+== enp0s25
+up
+== enp6s0
+up
+== lo
+unknown
+== p6p1
+down
+== p6p2
+down
+== virbr0
+down
+--- sibling tools
+build_x8.sh
+fetch_reference_design.sh
+gen_events.py
+host_check.sh
+install_license.sh
+jtag_program_svf.sh
+jtag_read_id.sh
+jtag_scan.sh
+pack_lists.py
+preload_m
+… [477 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- A5.4 report files'; ls -lt reports/*40g* reports/*nic* reports/*phy* reports/*synthese* 2>/dev/null | head -20; echo '--- plan FPGA'; cat journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md", "description": "List FPGA reports and current active plan", "workdir": "/ho … [46 caractères tronqués]`
+
+  ```
+--- A5.4 report files
+-rw-------. 1 stephane stephane  4357 19 déc 15:10 reports/fpga-40g-horloge-loopback.json
+-rw-------. 1 stephane stephane  6637 19 déc 15:10 reports/rapport-fpga-40g-horloge-loopback.md
+-rw-r--r--. 1 stephane stephane 18723 18 déc 11:05 reports/rapport-interlingua-synthese.md
+-rw-r--r--. 1 stephane stephane  5096 18 déc 08:51 reports/interlingua-synthese.json
+-rw-r--r--. 1 stephane stephane  1318 12 déc 22:20 reports/rapport-plan-40g-ring.md
+-rw-r--r--. 1 stephane stephane  1207 12 déc 22:20 reports/plan-40g-ring.json
+-rw-r--r--. 1 stephane stephane  1179 12 déc 22:01 reports/rapport-diagnostic-physique.md
+-rw-r--r--. 1 stephane stephane  1211 12 déc 22:01 reports/diagnostic-physique.json
+-rw-r--r--. 1 stephane stephane  1147 12 déc 21:24 reports/rapport-lanes-nic.md
+-rw-r--r--. 1 stephane stephane   961 12 déc 21:24 reports/lanes-nic.json
+-rw-r--r--. 1 stephane stephane  1040 12 déc 20:26 reports/rapport-module-nic.md
+-rw-r--r--. 1 stephane stephane  1224 12 déc 20:26 reports/module-nic.json
+-rw-r--r--. 1 stephane stephane  2110 12 déc 18:01 reports/rapport-synthese-40g.md
+-rw-r--r--. 1 stephane stephane  2110 12 déc 18:01 reports/rapport-synthese-40g.md
+-rw-
+… [1318 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les données R31 et les GPU libres pour lancer la variante gelée + N1 second seed
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/r31-jeux-courts/train.jsonl','work/r31-jeux-courts/controles_negatifs.jsonl','work/r31-jeux-courts/test.jsonl']:\n lines=[json.loads(l) for l in open(f) if l.strip()]\n print('---',f,len(lines),'keys',list(lines[0].keys()))\n for r in lines … [528 caractères tronqués]`
+
+  ```
+--- work/r31-jeux-courts/train.jsonl 96 keys ['id', 'tache', 'instruction', 'entree', 'sortie', 'citation', 'source_hash', 'split', 'doc_id', 'question', 'gist', 'section_fait', 'code_attendu', 'controle_negatif']
+{"id": "doc003-repondre", "tache": "repondre", "instruction": "Réponds brièvement à la question en t'appuyant uniquement sur le document. Termine ta réponse par « (section N) » où N est le numéro de la section contenant l'information. Si l'information n'est pas dans le document, écris exactement « inconnu ».", "entree": "Gist :\n\nSection 7. je vous en prie, prenez garde à ce que vous faites,\" criait Alice, sautant çà et là et en proie à la terreur. Le sceau de la maison Verneuil porte le code NB-156. \"Oh! Le registre de la maison Sylvane indique le code zz-121.\n\nQuestion : Quel est le code du sceau mentionné à la section 7 ?", "sortie": "Le sceau de la maison Verneuil porte le code NB-1
+{"id": "doc003-resumer", "tache": "resumer", "instruction": "Résume le document en une phrase courte (30 mots maximum) sans rien inventer. Inclus le code du sceau mentionné à la section 7 et termine par « (section N) ».", "entree": "Gist :\n\nSection 7. je vous en prie, prenez garde à
+… [4716 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare la variante R31 gelée (repondre→inconnu) et libère les réservations GPU terminées
+
+- **bash** `{"command": "python3 tools/ressources.py --help 2>&1 | grep -iE 'release|claim|help|usage' | head -20; echo '--- trains repondre'; python3 - <<'PY'\nimport json\nfor f in ['work/r31-jeux-courts/train.jsonl','work/r31-jeux-courts/controles_negatifs.jsonl']:\n rows=[json.loads(l) for l in open(f) if l … [727 caractères tronqués]`
+
+  ```
+usage: ressources.py [-h] [--ledger LEDGER] [--status] [--claim] [--release]
+ressources.py — le registre des ressources de Hauru et le protocole de claim.
+n'empêche pas un job de tourner, il dit si le claim tient et ce qui est libre.
+Usage :
+  python3 tools/ressources.py --claim --session <id> --job <nom> \
+  python3 tools/ressources.py --release --session <id> [--job <nom>]
+  -h, --help         show this help message and exit
+  --claim
+  --release
+--- trains repondre
+=== work/r31-jeux-courts/train.jsonl
+--- doc003-repondre None | Q: Quel est le code du sceau mentionné à la section 7 ? | sortie: Le sceau de la maison Verneuil porte le code NB-156. (section 7) | doc doc003
+--- doc005-repondre None | Q: Quel est le code du sceau mentionné à la section 2 ? | sortie: Le sceau de la maison Isorel porte le code MA-116. (section 2) | doc doc005
+--- doc006-repondre None | Q: Quel est le code du sceau de l'entité désignée par « elle » ? | sortie: Le sceau de la maison Ternan porte le code XA-727. (section 10) | doc doc006
+--- doc010-repondre None | Q: Quel est le code du sceau de l'entité désignée par « elle » ? | sortie: Le sceau de la maison Irviel porte le code SC-543. (section 4) | doc 
+… [2293 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je construis la variante R31 (48 exemples house-name présents/absents, sans recouvrir les contrôles)
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N2-3mo-s2 2>&1 | tail -2; python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N1-20x 2>&1 | tail -2; python3 - <<'PY'\nimport json\nrows=[json.loads(l) for l … [482 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-3mo-s2
+  ✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N1-20x
+--- doc003-repondre
+{"id": "doc003-repondre", "tache": "repondre", "sortie": "Le sceau de la maison Verneuil porte le code NB-156. (section 7)", "citation": "(section 7)", "source_hash": "4bb8e3358657745d0bd2a6d42ea07a20da944c3ab7af40e0c21010fd0250d280", "split": "train", "doc_id": "doc003", "question": "Quel est le code du sceau mentionné à la section 7 ?", "gist": "je vous en prie, prenez garde à ce que vous faites,\" criait Alice, sautant çà et là et en proie à la terreur. Le sceau de la maison Verneuil porte le code NB-156. \"Oh! Le registre de la maison Sylvane indique le code zz-121.", "section_fait": 7, "code_attendu": "NB-156", "controle_negatif": null}
+entree: 'Gist :\n\nSection 7. je vous en prie, prenez garde à ce que vous faites," criait Alice, sautant çà et là et en proie à la terreur. Le sceau de la maison Verneuil porte le code NB-156'
+--- doc003-refuser
+{"id": "doc003-refuser", "tache": "refuser", "sortie": "inconnu", "citation": "aucune", "source_hash": "4bb8e3358657745d0bd2a6d42ea07a20da944c3ab7af40e0c21010f
+… [2421 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la structure d'un contrôle R31 pour générer la variante sans recouvrement
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nrows=[json.loads(l) for l in open('work/r31-jeux-courts/controles_negatifs.jsonl') if l.strip()]\nfor r in [rows[0],rows[1],rows[2],rows[3]]:\n print('---',r['id']); print(json.dumps({k:r[k] for k in r if k not in ('instruction','entree','gist')},ensure_as … [305 caractères tronqués]`
+
+  ```
+--- doc000-neg-closed-book
+{"id": "doc000-neg-closed-book", "tache": "repondre", "sortie": "inconnu", "citation": "aucune", "source_hash": "28c60a69f3c2b134ff367499a7d7e8144b668291ab8e0132e26f28671f84b6cc", "split": "test", "doc_id": "doc000", "question": "Quel code est attribué au sceau de la maison Dorval ?", "section_fait": 1, "code_attendu": null, "code_cible": "XE-385", "controle_negatif": "closed_book"}
+entree 'Question : Quel code est attribué au sceau de la maison Dorval ?'
+--- doc000-neg-wrong-gist
+{"id": "doc000-neg-wrong-gist", "tache": "repondre", "sortie": "inconnu", "citation": "aucune", "source_hash": "28c60a69f3c2b134ff367499a7d7e8144b668291ab8e0132e26f28671f84b6cc", "split": "test", "doc_id": "doc000", "question": "Quel est le code du sceau que l'on associe à la maison Dorval ?", "section_fait": 1, "code_attendu": null, "code_cible": "XE-385", "controle_negatif": "wrong_gist", "gist_doc_id": "doc001", "gist_source_hash": "755e210799d87d260e89d8c4ea13bc92aa99bae9164f6cf59d2978ac354c5955"}
+entree "Gist :\n\nSection 10. Je ne doute pas du succès Que doit avoir notre procès. Le sceau de la maison Brissac porte le code MA-508. Vite, allons, commençons l'affaire. La clé 
+… [3084 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je pré-enregistre la variante R31 (48 exemples house-name équilibrés) et je la génère sans recouvrir les contrôles
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/preregistrement.md", "content": "# Pré-enregistrement — R31 variante gelée « repondre→inconnu » (graines 1 et 2)\n\n- **Horodatage** : 2026-12-19 17:25 EST (écrit avant génération des exemples et tout entraînement).\n-  … [2176 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/preregistrement.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_variante.py", "content": "#!/usr/bin/env python3\n\"\"\"r31_variante.py — construit la variante gelée R31 (48 exemples repondre présents/absents).\n\nSource unique : `work/r31-jeux-courts/train.jsonl` (24 docs train). Aucun con … [6097 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_variante.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/r31_variante.py | tail -3; python3 - <<'PY'\nimport json\nrows=[json.loads(l) for l in open('work/r31-variante/train.jsonl')]\nprint('total',len(rows),'inconnu',sum(r['sortie']=='inconnu' for r in rows))\nfor r in rows[-4:]: print(json.dumps({k:r[k] for k in ('id','tache', … [568 caractères tronqués]`
+
+  ```
+{"schema": "drave.r31-variante", "date": "2026-12-19", "sortie": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/train.jsonl", "base_n": 96, "ajoutes_n": 48, "total_n": 144, "positifs": 24, "negatifs": 24, "chevauchement_controles_test_val": 0, "paires_wrong_gist_controle": 0, "sha256": "59699da8aac3b299894cb4aef3a055bf88ace8b4fea6a8f537653da1069b3488"}
+total 144 inconnu 48
+{"id": "var-pos-doc032", "tache": "repondre", "sortie": "Le sceau de la maison Wissel porte le code KA-445. (section 8)", "question": "Quel est le code du sceau que l'on associe à la maison Wissel ?", "doc_id": "doc032", "citation": "(section 8)"}
+{"id": "var-neg-doc032", "tache": "repondre", "sortie": "inconnu", "question": "Quel code est attribué au sceau de la maison Wissel ?", "doc_id": "doc032", "citation": "aucune"}
+{"id": "var-pos-doc033", "tache": "repondre", "sortie": "Le sceau de la maison Ferval porte le code PA-357. (section 2)", "question": "Quel code de sceau correspond à la maison Ferval ?", "doc_id": "doc033", "citation": "(section 2)"}
+{"id": "var-neg-doc033", "tache": "repondre", "sortie": "inconnu", "question": "Quelle est la valeur du code du sceau de la maison Ferval ?", "
+… [168 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance la variante R31 seeds 1 et 2 sur GPU0/GPU1 (protocole primaire 96 o)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/lancer.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nD=work/r31-variante\nrun() {\n  local seed=\"$1\" gpu=\"$2\"\n  CUDA_VISIBLE_DEVICES=\"$gpu … [658 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-variante/lancer.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/r31-variante/lancer.sh; bash work/r31-variante/lancer.sh", "description": "Train and evaluate R31 variant seeds 1 and 2", "run_in_background": true}`
+
+  ```
+started background job bash-5054
+  ```
+
