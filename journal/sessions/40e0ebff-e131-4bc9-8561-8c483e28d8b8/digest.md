@@ -21932,3 +21932,222 @@ pas   5550 · perte 1.2537 · PPL val 2.983 · 3783 s
 ⏵ Intégration de R31 courts (≤1 024 o, baseline 6/24) et commit
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [2660 caractères tronqués]`
+
+  ```
+en-cours · 1794 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2798 reports/README.md
+  1178 fiches → reports/INDEX.md
+  revue de documentation · 1181 fiche(s) · 1659 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-4042]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N1 seed2 puis lancement de son rapport
+
+- **bash** `{"command": "sleep 300; date; echo '--- N1 seed2'; tail -6 work/nuit-1218/n1/status-seed2.log; ls -l work/nuit-1218/n1/.done-seed2 2>/dev/null; echo '--- N2 large'; tail -1 work/nuit-1218/n2-large/142m_large.log; ls -l work/nuit-1218/n2-large/.done work/nuit-1218/n2-large/mesure-large.json 2>/dev/nu … [193 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:08:28 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+[2026-12-18 22:44:08] sft 40k seed2 rc=0
+[2026-12-18 22:45:05] eval q28_nat10_40k_seed2_reel64 rc=0 }
+[2026-12-18 22:53:58] eval q28_nat10_40k_seed2_naturel rc=0 }
+--- N2 large
+pas   6100 · perte 1.2411 · PPL val 2.959 · 4167 s
+--- git
+ef8236ac3 Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4042 (bash: python3 - <<'PY'
+import pathlib,re
+def rep(path,pairs):
+ p=pathlib.Path(path); t=p.read_text(); o=t
+ for a,b in pairs:
+  if a not in t: print('MISS',path,a[:60])
+  t=t.replace(a,b)
+ if t!=o: p.write_text(t)
+p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()
+t=re.sub(r'\*\*Mis à jour : 2026-12-18, [^*]+\*\*', '**Mis à jour : 2026-12-18, 23 h 05 HNE (nuit : R31 courts ≤1024 o, N1 seed2 et N2 large en fin, SFT négatif ; **1 181 f. / 1 659 JSON**)**', t, count=1)
+t=t.replace("| fichiers / JSON de résultats | **1180** / **1658** |","| fichiers / JSON de résultats | **1181** / **1659** |")
+old="**R31** jeux, difficile 6/24, **SFT négatif (1/24, contrôles 5/72)** ([difficile](../../reports/rapport-r31-jeux-difficiles.md) · [SFT](../../reports/rapport-r31-sft.md)) ;"
+new="**R31** jeux/difficile 6/24, courts ≤1024 o, **SFT négatif (1/24, contrôles 5/72)** ([difficile](../../reports/rapport-r31-jeux-difficiles.md) · [courts](../../reports/rapport-r31-jeux-courts.md) · [SFT](../../reports/rapport-r31-sft.md)) ;"
+if old not in t: print('MISS R31')
+t=t.replace(old,new)
+p.write_text(t)
+rep('docs/pilotage/backlog/R31-restitution-sft.md',[
+("· [`rapport-r31-sft.md`](../../../reports/rapport-r31-sft.md) (SFT 800 pas négatif : 1/24, contrôles 5/72, 18/12)",
+ "· [`rapport-r31-jeux-courts.md`](../../../reports/rapport-r31-jeux-courts.md) (jeux courts ≤1 024 o, baseline 6/24, 18/12) · [`rapport-r31-sft.md`](../../../reports/rapport-r31-sft.md) (SFT 800 pas négatif : 1/24, contrôles 5/72)"),
+])
+p=pathlib.Path('reports/README.md'); t=p.read_text()
+old="· [`rapport-r31-sft.md`](rapport-r31-sft.md) (SFT 1/24, contrôles 5/72)"
+new="· [`rapport-r31-jeux-courts.md`](rapport-r31-jeux-courts.md) (≤1 024 o, 6/24) · [`rapport-r31-sft.md`](rapport-r31-sft.md) (1/24, contrôles 5/72)"
+if old not in t: print('MISS README')
+t=t.replace(old,new)
+# trim ~8 words: shorten old line 113 details or this line
+for a,b in [("(≤1 024 o, 6/24)","(6/24)"),(" (1/24, contrôles 5/72)"," (1/24)"),("(36 docs/144 ex.)",""),("(vagues 1–10)","")]:
+ t=t.replace(a,b)
+p.write_text(t)
+PY
+python3 tools/verifie_en_cours.py; wc -w reports/README.md; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2
+python3 /tmp/refresh_hb_40e0ebff.py
+git add docs/pilotage/en-cours.md docs/pilotage/backlog/R31-restitution-sft.md reports/INDEX.md reports/README.md reports/rapport-r31-jeux-courts.md reports/r31-jeux-courts.json tools/r31_jeux_courts.py tools/tests/test_r31_jeux_courts.py
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N1 seed2 et de N2 large
+
+- **bash** `{"command": "sleep 300; date; echo '--- N1 seed2'; tail -6 work/nuit-1218/n1/status-seed2.log; ls -l work/nuit-1218/n1/.done-seed2 2>/dev/null; echo '--- N2 large'; tail -2 work/nuit-1218/n2-large/142m_large.log; ls -l work/nuit-1218/n2-large/mesure-large.json work/nuit-1218/n2-large/.done 2>/dev/nu … [282 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:13:37 EST
+--- N1 seed2
+[2026-12-18 22:23:51] N1 40k seed2 : début
+[2026-12-18 22:44:08] sft 40k seed2 rc=0
+[2026-12-18 22:45:05] eval q28_nat10_40k_seed2_reel64 rc=0 }
+[2026-12-18 22:53:58] eval q28_nat10_40k_seed2_naturel rc=0 }
+[2026-12-18 23:11:12] eval q28_nat10_40k_seed2_externe rc=0 }
+[2026-12-18 23:12:29] eval q28_nat10_40k_seed2_template_random rc=0 }
+--- N2 large
+pas   6500 · perte 1.2162 · PPL val 2.940 · 4438 s
+pas   6550 · perte 1.3637 · PPL val 2.951 · 4472 s
+--- N2 seed4
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale de N1 seed2 puis lancement du rapport de réplication
+
+- **bash** `{"command": "sleep 120; date; tail -3 work/nuit-1218/n1/status-seed2.log; ls -l work/nuit-1218/n1/.done-seed2 2>/dev/null; python3 - <<'PY'\nimport json,glob,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*40k_seed2*.json')):\n d=json.load(open(f)); print(pathlib.Path(f).name, {k:d.get(k) for … [210 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:15:41 EST
+[2026-12-18 23:12:29] eval q28_nat10_40k_seed2_template_random rc=0 }
+[2026-12-18 23:13:52] eval q28_nat10_40k_seed2_template_lexical rc=0 }
+[2026-12-18 23:13:52] N1 40k seed2 : fin
+-rw-r--r--. 1 stephane stephane 0 18 déc 23:13 work/nuit-1218/n1/.done-seed2
+q28_nat10_40k_seed2_externe.json {'n': 500, 'exact': 36, 'exact_taux': 0.072, 'parse': 500, 'f1_faits': 0.3738}
+q28_nat10_40k_seed2_naturel.json {'n': 300, 'exact': 44, 'exact_taux': 0.1467, 'parse': 300, 'f1_faits': 0.4157}
+q28_nat10_40k_seed2_reel64.json {'n': 61, 'exact': 13, 'exact_taux': 0.2131, 'parse': 61, 'f1_faits': 0.4834}
+q28_nat10_40k_seed2_template_lexical.json {'n': 200, 'exact': 194, 'exact_taux': 0.97, 'parse': 200, 'f1_faits': 0.9808}
+q28_nat10_40k_seed2_template_random.json {'n': 200, 'exact': 199, 'exact_taux': 0.995, 'parse': 200, 'f1_faits': 0.9982}
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3817 (bash: bash work/nuit-1218/lancer_n1_seed2_apres_32s.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vague 10 : rapport N1 40k seed 2 (réplication positive)
+
+- **subagent** `{"description": "Rapport N1 40k seed2", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis les JSON d'éval par script python ciblé. CPU uniquement.\n\ … [1854 caractères tronqués]`
+
+  ```
+started subagent 4baedfe1-da99-4ced-9b6c-f60b505f580c
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N2 large et du rapport N1 seed2
+
+- **bash** `{"command": "sleep 420; date; echo '--- N2 large'; tail -3 work/nuit-1218/n2-large/142m_large.log; ls -l work/nuit-1218/n2-large/mesure-large.json work/nuit-1218/n2-large/.done 2>/dev/null; echo '--- N2 seed4'; tail -2 work/nuit-1218/n2/142m_seed4.log 2>/dev/null; echo '--- N1 report'; ls -l reports … [249 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:22:58 EST
+--- N2 large
+pas   7250 · perte 1.1896 · PPL val 2.934 · 4952 s
+pas   7300 · perte 1.2341 · PPL val 2.929 · 4986 s
+pas   7350 · perte 1.3646 · PPL val 2.943 · 5019 s
+--- N2 seed4
+pas    850 · perte 1.3632 · PPL val 3.720 · 482 s
+pas    900 · perte 1.3920 · PPL val 3.698 · 510 s
+--- N1 report
+-rw-r--r--. 1 stephane stephane 18089 18 déc 23:21 reports/n1-40k-seed2.json
+-rw-------. 1 stephane stephane 10119 18 déc 23:22 reports/rapport-n1-40k-seed2.md
+--- git
+ef8236ac3 Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de N2 large et clôture du rapport N1 seed2
+
+- **bash** `{"command": "sleep 300; date; echo '--- N2 large'; tail -6 work/nuit-1218/n2-large/142m_large.log; tail -8 work/nuit-1218/n2-large/mesure-large.log 2>/dev/null; tail -6 work/nuit-1218/n2-large/courbe-large.log 2>/dev/null; ls -l work/nuit-1218/n2-large/.done 2>/dev/null; echo '--- N2 seed5'; tail -2 … [283 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:28:09 EST
+--- N2 large
+pas   7550 · perte 1.3370 · PPL val 2.922 · 5155 s
+pas   7600 · perte 1.1329 · PPL val 2.925 · 5188 s
+pas   7650 · perte 1.1903 · PPL val 2.932 · 5222 s
+pas   7700 · perte 1.1776 · PPL val 2.926 · 5256 s
+pas   7750 · perte 1.1808 · PPL val 2.931 · 5289 s
+pas   7800 · perte 1.1962 · PPL val 2.931 · 5323 s
+--- N2 seed5
+--- N1 seed2 report
+# N1 nat10 40k graine 2 — réplication : 13/61 exact réel, 44/300 littérature, 36/500 externe
+**Ligne N** · **Verdict pré-enregistré** : ✅ **positif** (réplication) — exact réel 13/61 ≥ 13/61 et littérature 44/300 > 32/300, avec gabarits 99,5 % / 97,0 % ≥ 90 % et parse 61/61 ; le négatif nommé « bruit de graine » n'est pas retenu.
+- **Chiffre** : 40k graine 2 — réel 13/61 exact (21,31 %, F1 0,4834, parse 61/61), littérature 44/300 (14,67 %, F1 0,4157, parse 300/300), externe 36/500 (7,20 %, F1 0,3738, parse 500/500), gabarits 199/200 (99,5 %, F1 0,9982) et 194/200 (97,0 %, F1 0,9808), parse 200/200 partout.
+- **Mesure** : évaluations greedy 0-shot (`--max-octets 320`) par `tools/n1_neural_rsn.py eval` sur les 5 jeux identiques (JSON complets `work/nuit-1218/n1/q28_nat10_40k_seed2_*.json`, n = 61/300/500/200/2
+… [1555 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je valide et j'intègre la réplication N1 40k seed 2
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4", "description": "Regenerate index and get counts after N1 seed2 report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+1179 fiches → reports/INDEX.md
+  revue de documentation · 1182 fiche(s) · 1660 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1181 fichiers, le disque en a 1182
+     · compteurs : en-cours.md dit 1659 JSON, le disque en a 1660
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des documents et commit de N1 seed 2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [3616 caractères tronqués]`
+
+  ```
+en-cours · 1811 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2803 reports/README.md
+  1179 fiches → reports/INDEX.md
+  revue de documentation · 1182 fiche(s) · 1660 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 violation(s) :
+     · reports/README.md : 2803 mots > budget 2800 (T1)
+  ```
+
+### 👤 Utilisateur
+
+Agent 4baedfe1-da99-4ced-9b6c-f60b505f580c sent a message: 
+Résultat N1 nat10 40k seed 2 (réplication) terminé.
+
+VERDICT : positif au pré-enregistrement (work/nuit-1218/prereg-n1-40k-seed2.md). Exact réel 13/61 (21,31 %, seuil ≥13/61 atteint par égalité), littérature 44/300 (14,67 %, >32/300), externe 36/500 (7,20 %, meilleur des trois : seed1 32/500, 32k 33/500), gabarits random 199/200 (99,5 %) et lexical 194/200 (97,0 %) ≥90 %, parse 61/61 et 100 % sur les 5 jeux. F1 : réel 0,4834 (F1 32k 0,5046, seed1 0,4909), littérature 0,4157 (seed1 0,4267), externe 0,3738 (seed1 0,3620, 32k 0,3544). Écarts inter-seed : réel 14→13 (−1), littérature 42→44 (+2), externe 32→36 (+4), gabarits random 200→199, lexical 192→194. Contrôles : fuite 0/61 phrase entière dans train_mix10.jsonl (0 égalité normalisée, 0 sous-chaîne >25 car. ; seulement fragments courts « le grand lit. » 13 car. et « la voisine arrive » 18 car. sans ponctuation) ; déterminisme d'évaluation vérifié par réexécution CPU des 61 réels = identique champ pour champ (13/61, F1 0,4834, parse 61/61) ; déterminisme d'entraînement non rejoué. Contrôle négatif / ce qui échoue : pas de gain F1 réel (0,4834 < 0,5046 32k et < 0,4909 seed1), exact réel < seed1 (13 vs 14/61).
+
+Fichiers créés uniquement : reports/rapport-n1-40k-seed2.md (72 lignes, 10 premières lignes = chiffre, mesure, dispositif, contrôle négatif, ce qui pourrait le rendre faux) et reports/n1-40k-seed2.json (JSON strict validé sans NaN/Infinity). Aucun fichier existant modifié, aucun git add, aucun commit, en-cours/roadmap/AGENTS/journal non touchés (git status : seulement les 2 fichiers ??). Blocage : aucun.
+
+### 🤖 Assistant
+
+⏵ Je compacte README et committe N1 seed 2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace(\"(13/61, ext 36/500)\",\"(13/61)\").replace(\"(40k 14/61, lit. 45/300)\",\"(14/61)\")\np.write_text(t)\nPY\nwc -w reports/README.md; python3 tools/verifie_en_cours.py; python3 tools/inde … [681 caractères tronqués]`

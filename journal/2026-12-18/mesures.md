@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (10)
+## Commits du jour (11)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -18,6 +18,7 @@
 | 21:32 | `f0fbb0b85` | Nuit 18/12 vague 8 — R21 gist appris négatif (2/30 vs 28/30, résumés tronqués 27/30) ; 1 179 fiches / 1 656 JSON | `en-cours.md`, `README.md`, `distribue.md` (+17) |
 | 22:12 | `bc0a5f5ba` | Nuit 18/12 vague 9 — A6.2 alpha fixe négatif trade-off (0,80–1,00 : aucun α sur EN+FR) ; 1 180 fiches / 1 657 JSON | `A6.2-moe-local.md`, `en-cours.md`, `manques.md` (+22) |
 | 22:35 | `7cb94eb6f` | Nuit 18/12 vague 9 — SFT R31 négatif (1/24 vs baseline 6/24, contrôles 5/72 inconnu) ; 1 180 fiches / 1 658 JSON | `R31-restitution-sft.md`, `en-cours.md`, `README.md` (+20) |
+| 23:02 | `ef8236ac3` | Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON | `R31-restitution-sft.md`, `en-cours.md`, `README.md` (+20) |
 
 ## Chiffres du jour
 
@@ -45,10 +46,11 @@
 - `36c828c7-4fca-43ef-aef5-70c43bd64fbd` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 20:59, 0.3 h) → [rapport](../sessions/36c828c7-4fca-43ef-aef5-70c43bd64fbd/rapport.md) · [digest](../sessions/36c828c7-4fca-43ef-aef5-70c43bd64fbd/digest.md)
 - `3a4bea65-006d-4e2f-80fb-0f12a081d9f8` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 19:44, 0.2 h) → [rapport](../sessions/3a4bea65-006d-4e2f-80fb-0f12a081d9f8/rapport.md) · [digest](../sessions/3a4bea65-006d-4e2f-80fb-0f12a081d9f8/digest.md)
 - `3c7676a7-7e44-4f6e-a8e1-d1b667700b6d` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:28, 0.2 h) → [rapport](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/rapport.md) · [digest](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/digest.md)
-- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 13.7 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 14.1 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `412fbc00-0c63-45a4-80a8-224bc199174a` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:13, 0.1 h) → [rapport](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) · [digest](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/digest.md)
 - `425aee4a-285a-40d5-b8f4-5cf6bdc334a7` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:24, 0.2 h) → [rapport](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/rapport.md) · [digest](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/digest.md)
 - `43dfce04-2a40-42f9-a4d6-febe5840ee03` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 13:01, 0.1 h) → [rapport](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md) · [digest](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/digest.md)
+- `4baedfe1-da99-4ced-9b6c-f60b505f580c` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 23:15, 0.2 h) → [rapport](../sessions/4baedfe1-da99-4ced-9b6c-f60b505f580c/rapport.md) · [digest](../sessions/4baedfe1-da99-4ced-9b6c-f60b505f580c/digest.md)
 - `4c93b95f-1573-4c5d-9553-6e10d9970bd3` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 19:56, 0.2 h) → [rapport](../sessions/4c93b95f-1573-4c5d-9553-6e10d9970bd3/rapport.md) · [digest](../sessions/4c93b95f-1573-4c5d-9553-6e10d9970bd3/digest.md)
 - `4d47d0b0-17d9-41f5-a045-508e97833420` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 11:40, 0.2 h) → [rapport](../sessions/4d47d0b0-17d9-41f5-a045-508e97833420/rapport.md) · [digest](../sessions/4d47d0b0-17d9-41f5-a045-508e97833420/digest.md)
 - `4f912c89-08ed-45b8-8b50-239184a03616` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 21:12, 0.1 h) → [rapport](../sessions/4f912c89-08ed-45b8-8b50-239184a03616/rapport.md) · [digest](../sessions/4f912c89-08ed-45b8-8b50-239184a03616/digest.md)
@@ -102,6 +104,7 @@
 - [reports/rapport-r21-table-entites.md](../../reports/rapport-r21-table-entites.md)
 - [reports/rapport-r31-baseline.md](../../reports/rapport-r31-baseline.md)
 - [reports/rapport-r31-jeux-bornes.md](../../reports/rapport-r31-jeux-bornes.md)
+- [reports/rapport-r31-jeux-courts.md](../../reports/rapport-r31-jeux-courts.md)
 - [reports/rapport-r31-jeux-difficiles.md](../../reports/rapport-r31-jeux-difficiles.md)
 - [reports/rapport-r31-sft.md](../../reports/rapport-r31-sft.md)
 

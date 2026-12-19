@@ -218,7 +218,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
-| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 13.7 h | 3 | 968 | 40 | 23 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
+| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 14.1 h | 3 | 979 | 40 | 24 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
 | `412fbc00` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | 1 | 11 | 0 | 0 | [rapport](sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
 | `4236535e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | 1 | 25 | 0 | 0 | [rapport](sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) |
@@ -239,6 +239,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `4a79f18f` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:08 | 0.1 h | 1 | 20 | 1 | 0 | [rapport](sessions/4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca/rapport.md) |
 | `4b146dfd` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 23 | 0 | 0 | [rapport](sessions/4b146dfd-ce0b-4af8-910f-610ab438d4e6/rapport.md) |
 | `4b4881ed` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 18:04 | 0.3 h | 1 | 49 | 3 | 0 | [rapport](sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/rapport.md) |
+| `4baedfe1` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:15 | 0.2 h | 1 | 33 | 1 | 0 | [rapport](sessions/4baedfe1-da99-4ced-9b6c-f60b505f580c/rapport.md) |
 | `4c93b95f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:56 | 0.2 h | 1 | 32 | 4 | 0 | [rapport](sessions/4c93b95f-1573-4c5d-9553-6e10d9970bd3/rapport.md) |
 | `4d291608` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | 1 | 88 | 5 | 0 | [rapport](sessions/4d291608-c11a-4f55-93f6-50448f421e4c/rapport.md) |
 | `4d47d0b0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:40 | 0.2 h | 1 | 64 | 3 | 0 | [rapport](sessions/4d47d0b0-17d9-41f5-a045-508e97833420/rapport.md) |
