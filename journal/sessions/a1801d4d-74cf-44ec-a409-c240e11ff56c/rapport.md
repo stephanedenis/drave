@@ -7,25 +7,27 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 0.5 h |
-| Tours | 1 |
-| Messages | 78 |
-| Appels d'outils | 174 |
+| Durée | 1.7 h |
+| Tours | 2 |
+| Messages | 182 |
+| Appels d'outils | 392 |
 | Fichiers touchés | 8 |
-| Commandes | 123 |
+| Commandes | 323 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — on reprends les chantiers fpga. les cartes ont été rapprochées du cpu et ul y a un nouveau hub usb et 4 fils neufs pour la programmation.
 
+**Tour 2** — les lumières des connecteurs optiques clignotent bien à chaque bout. il faut trouver le problème ailleurs que dans la liaison physique
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — on reprends les chantiers fpga. les cartes ont été rapprochées du cpu et ul y a un nouveau hub usb et 4 fils neufs pour  … [17 caractères tronqués]
 
-*174 appels d'outils.* Actions notables :
+*181 appels d'outils.* Actions notables :
 
 - read
 - glob
@@ -41,11 +43,47 @@
 - bash — Ping and verbose SSH to the rig
 - bash — Show USB topology tree and recent kernel logs
 - bash — Check rig SSH key and hardware docs
-- … et 147 autres
+- … et 152 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit (hook de journalisation)
+⏵ Bilan du retest FPGA (4/4 JTAG, lien toujours down)
+
+**Fait**
+- **4/4 JTAG** : le nouveau hub USB (Genesys Logic `05e3:0610`) et les 4 câbles neufs règlent `1-3.2` — `1-3.1`…`1-3.4` sont présents et stables.
+- **4/4 cartes reprogrammées** (`ring_top.svf`, md5 `3912e270…`, 20 commandes, 0 erreur, 43 s chacune) : toutes lisent **`0xA5A501E6`** (`tx_lanes_stable=1`, `local_fault=1`, `deskewed=0`).
+- **Point d'attention** : `1-3.1` retombe seule à `0xA5A501E0` (`tx_stable=0`) après ~10 min ; reprogrammée, elle revient à `0xA5A501E6` (3 lectures et instantané final). TX instable à surveiller.
+- **VJTAG corrigé** : USER1 DR = **7 bits** = `(adresse << 5) | VIR` (nœud 1 → `0x20 | VIR`). VIR 1 = statut, VIR 2/3 = `q0_data`/`q1_data`. Les 4 cartes détectent un module `0x0D` dans **les deux cages** (`8/8`).
+- **Lien NIC toujours 0/2** : `carrier 0`, `Link detected: no`, `Disabled`. L'OMA **fluctue** (2/4 → 3/4 → 4/4) ; à 12 h 38 elle vaut **4/4 sur les deux ports** (`p6p1` ch4 faible −36,99 dBm). Ce n'est plus une voie fixe du design : connectique optique ou TX `1-3.1` à fiabiliser.
+- **I2C** : le FSM force toujours l'offset `0x00` (ID/état, pas la puissance RX) ; le sens NIC → FPGA n'est donc pas re-mesuré.
+
+**Commit / état** : `f13a27a98`, poussé sur `origin/s/v7` ; fiche [`rapport-fpga-jtag-4-sur-4.md`](reports/rapport-fpga-jtag-4-sur-4.md) · JSON [`fpga-jtag-4-sur-4.json`](reports/fpga-jtag-4-sur-4.json) ; `en-cours`/roadmap/backlog à jour ; portes état, doc, tableaux, budget, sessions, registre vertes.
+
+**Prochain geste** : réenfoncer/nettoyer les connecteurs optiques (QSFP et MPO) et surveiller `1-3.1` ; dès que 4/4 tient plusieurs minutes, je recompile l'I2C à l'offset `0x2A` (sens NIC → FPGA), puis DAC/CDR et branchement `ring_node`/`l4`.
+
+### Tour 2 — les lumières des connecteurs optiques clignotent bien à chaque bout. il faut trouver le problème ailleurs que dans la li … [14 caractères tronqués]
+
+*211 appels d'outils.* Actions notables :
+
+- bash — Read 40G synthesis and refclk reports
+- bash — Inspect constraints, QSF, and Qsys clocks
+- bash — Look for IP evaluation and time-limit warnings
+- bash — Find required MAC clock frequencies in IP files
+- bash — Inspect generated e40 wrapper clock ports
+- bash — Search generated RTL for MAC clock expectations
+- bash — Read e40 IP HTML configuration summary
+- bash — Inspect e40 XML clock interface definitions
+- bash — Find alt_e40_top wrapper clock usage
+- bash — Search e40 IP files for MAC clock frequency info
+- bash — Locate alt_e40 top module source
+- bash — Check fit report for clock and PLL details
+- bash — Read Intel 40G example top-level clocking
+- bash — Read Stratix IV 40G example clock setup
+- … et 183 autres
+
+**Synthèse produite :**
+
+⏵ Fin de la compilation de la sonde externe 2
 
 ## 3. Travail accompli
 
@@ -104,7 +142,7 @@
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 83 autres
+- … et 283 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -220,15 +258,35 @@
 - **T1** `�[����I[ �!�`�(i3�Q�^�y�N��B�)Yo2��C�������m�!�`�(i3 ���3�Һ�j_ R�ϼ��/Et%�{[���G��!�`�(i3%Ah�%4`
 - **T1** `- **17/12** — `preuve` Python 42/42 et CIC Rust parité 42/42 : [`rapport-rsn-preuve.md`](rapport-rsn-preuve.md) · [`rapport-rsn-preuve-rust.md`](rapport-rsn-preuve-rust.md) ; N1 [`rapport-n1-neural-ad`
 - **T1** `[still running after 60000ms; moved to background job bash-123]`
+- **T1** `[still running after 60000ms; moved to background job bash-127]`
+- **T2** `1. **Vérifier physiquement le refclk 644 MHz** vers le PMA (AC-coupling, VCCR).`
+- **T2** `> 3. Le **reset** (`rst = ~rst_cnt[19]`) est relâché après **4,19 ms** ; et **`tx_lanes_stable``
+- **T2** `# `PHY_REFCLK = 1` confirmé dans le Qsys (644,53125 MHz)`
+- **T2** `> soit, d'après `fileset.tcl`, le **644,53125 MHz** (40G, `phy_refclk == 1` → `10312.5`). La`
+- **T2** `e40/e40.html:141:        <td class="parametervalue">644.53125 MHz</td>`
+- **T2** `e40/e40.xml:272:   parameterizationKey="e40:1.0:AUTO_DEVICE=5SGSMD5K1F40C1,AUTO_DEVICE_FAMILY=Stratix V,AUTO_DEVICE_SPEEDGRADE=1_H1,AUTO_GENERATION_ID=1797171681,AUTO_UNIQUE_ID=(alt_e40_e100:21.1:AN_1`
+- **T2** `e40/e40.xml:1181:   parameterizationKey="alt_e40_e100:21.1:AN_100G=0,AN_40GBP=1,AN_40GCR=0,AN_BASER=0,AN_CHAN=1,AN_FEC=0,AN_GIGE=0,AN_PAUSE=3,AN_PAUSE_C0=1,AN_PAUSE_C1=1,AN_SELECTOR=1,AN_TECH=8,AN_XAU`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 
-2 sorties en erreur ou divergentes. Les premières :
+12 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
 - **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 
+- **T2** : build_x8.sh fetch_reference_design.sh gen_events.py host_check.sh install_license.sh jtag_program_svf.sh jtag_read_id.sh jtag_scan.sh pack_lists.py preload_me.c quartus_env.sh quartus_pgm_otma.sh setu
+- **T2** : Info: Processing started: Sat Dec 19 13:18:54 2026 Info: Command: quartus_cpf -c output_files/ring_top_time_limited.sof ring_top.svf Error (213031): Programming option to create Serial Vector Format F
+- **T2** : Info: ******************************************************************* Info: Running Quartus Prime Convert_programming_file     Info: Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition     Inf
+- **T2** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 
+- **T2** : wire   [31:0] pma_bridge_phy_mgmt_writedata;      // pma_bridge:phy_mgmt_writedata -> gx:phy_mgmt_writedata 	wire    [8:0] pma_bridge_phy_mgmt_address;        // pma_bridge:phy_mgmt_address -> gx:phy_
+- **T2** : Info (332111):    6.369 u_e40|e40|GEN_PHY.phy|GEN_40BIT_PMA_SV.pma|BLD_PMA_SV_FULLDUP.sv_pma_full|alt_e40_e4x10|sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native_inst|sv_xcvr_native_insts[3].g
+- **T2** : Info (332111):    1.551 u_e40|e40|GEN_PHY.phy|GEN_40BIT_PMA_SV.pma|BLD_PMA_SV_FULLDUP.sv_pma_full|alt_e40_e4x10|sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native_inst|sv_xcvr_native_insts[3].g
+- **T2** : --- pcs10g_rx_rx_polarity_inv ' --include='*.v' | head -12", "description": "Look for transceiver polarity controls in the generated IP"}`    ``` e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv:
+- **T2** : Error: Quartus Prime Analysis & Synthesis was unsuccessful. 3 errors, 0 warnings     Error: Peak virtual memory: 421 megabytes     Error: Processing ended: Sat Dec 19 13:50:41 2026     Error: Elapsed 
+- **T2** : 29:Error (10170): Verilog HDL syntax error at ring_top.v(180) near text: ")"; mismatched closing parenthesis . Check for and fix any syntax errors that appear immediately before or at the specified ke
 
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short; echo ---; git add docs/pilotage/en-cours.md docs/pilotage/roadmap-a-moteur.md docs/pilot
+- ps aux | grep -E "archive_sessions|session_report|journal_auto|git commit" | grep -v grep | head -20; echo ---; cd /home/stephane/Data13TB/stephane/GitHub/Qtrin
 

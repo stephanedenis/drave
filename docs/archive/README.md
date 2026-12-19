@@ -1,4 +1,4 @@
-# Archives de la documentation — 2026-09 → 2026-11
+# Archives de la documentation — 2026-09 → 2026-12
 
 > **Facultatif.** Ces documents sont **conservés pour l'histoire** : décisions, plans, notes et études datés. Ils ne
 > sont **pas** l'état courant, ni la feuille de route, ni les résultats. Le chargement par défaut ne les lit pas ;
@@ -64,6 +64,9 @@
 | [etat-modules-2026-10-10.md](etat-modules-2026-10-10.md) | l'index des modules du 10/10/2026 (remplacé par `en-cours.md`) |
 | [etat-cerveau.md](etat-cerveau.md) | l'état des capacités du moteur (ancien) |
 | [etat-emulation-professeur.md](etat-emulation-professeur.md) | l'état de l'émulation d'un professeur |
+| [etat-detail-2026-12-19.md](etat-detail-2026-12-19.md) | l'instantané détaillé du 19/12 avant simplification (état, manques, roadmaps) |
+| [en-cours-2026-12-19.md](en-cours-2026-12-19.md) | l'état courant complet au 19/12 |
+| [manques-2026-12-19.md](manques-2026-12-19.md) | le registre des manques détaillé au 19/12 |
 
 ## Les roadmaps archivées
 
@@ -72,3 +75,4 @@
 | [roadmap-detail-2026-10-29.md](roadmap-detail-2026-10-29.md) | l'ancien plan A/B (473 lignes), fusionné dans [`../pilotage/roadmap.md`](../pilotage/roadmap.md) |
 | [roadmap-native-2026-10-29.md](roadmap-native-2026-10-29.md) | l'ancien programme N (176 lignes), fusionné dans [`../pilotage/roadmap.md`](../pilotage/roadmap.md) |
 | [roadmap-chronique-2026-11-16.md](roadmap-chronique-2026-11-16.md) | la chronique 14–16/11 (J1.1–J14.2, T/U/V), extraite de la roadmap |
+| [roadmap-2026-12-19.md](roadmap-2026-12-19.md) · [roadmap-a-moteur-2026-12-19.md](roadmap-a-moteur-2026-12-19.md) · [roadmap-b-intelligence-2026-12-19.md](roadmap-b-intelligence-2026-12-19.md) · [roadmap-n-natif-2026-12-19.md](roadmap-n-natif-2026-12-19.md) · [roadmap-r-lecteur-2026-12-19.md](roadmap-r-lecteur-2026-12-19.md) | les roadmaps détaillées archivées lors de la simplification du 19/12 |

@@ -16,16 +16,19 @@
 | ordre | document | ce qu'il répond | quand le lire |
 |---|---|---|---|
 | 1 | [`en-cours.md`](en-cours.md) | que se passe-t-il **maintenant** ? | au début de chaque session |
-| 2 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? (index du plan) | pour choisir la tâche |
-| 3 | [`roadmap-a-moteur.md`](roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](roadmap-r-lecteur.md) · [`programme-r.md`](programme-r.md) · [`programme-i.md`](programme-i.md) · [`plan-interactions.md`](plan-interactions.md) | le **détail par programme** (A, B, N, R, I) et les chartes | pour une tâche A, B, N, R ou I |
-| 4 | [`backlog/index.md`](backlog/index.md) | les **contrats** par fonctionnalité | pour coder une fonctionnalité |
-| 5 | [`backlog/dependances.md`](backlog/dependances.md) | le **graphe** des dépendances du backlog | avant de déclarer une dépendance |
+| 2 | [`capacites.md`](capacites.md) · [`manques.md`](manques.md) | ce qui est **acquis** et ce qui **manque** | pour choisir sans relire l'histoire |
+| 3 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? (index du plan) | pour choisir la tâche |
+| 4 | [`roadmap-a-moteur.md`](roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](roadmap-r-lecteur.md) · [`programme-r.md`](programme-r.md) · [`programme-i.md`](programme-i.md) · [`plan-interactions.md`](plan-interactions.md) | les **pages courtes** par programme (A, B, N, R, I) et les chartes | pour une tâche A, B, N, R ou I |
+| 5 | [`backlog/index.md`](backlog/index.md) | les **contrats** par fonctionnalité | pour coder une fonctionnalité |
+| 6 | [`backlog/dependances.md`](backlog/dependances.md) | le **graphe** des dépendances du backlog | avant de déclarer une dépendance |
+
+**Détail archivé** : [`../archive/etat-detail-2026-12-19.md`](../archive/etat-detail-2026-12-19.md) (instantané complet du 19/12 avant simplification). **Blocs fonctionnels / FPGA** : [`../theorie/blocs-fonctionnels.md`](../theorie/blocs-fonctionnels.md) · [`../implantation/plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
 
 **Vue d'ensemble (datée 02/11)** : [`chantiers.md`](chantiers.md) (relations, tensions, capacité) et
 [`plan-travail.md`](plan-travail.md) (territoires, cadence) — utiles pour l'histoire des mandats, pas pour
 l'état du jour.
 
-**Documents datés — ne pas charger par défaut** : [`manques.md`](manques.md) (18/12),
+**Documents datés — ne pas charger par défaut** : [`manques.md`](manques.md) (19/12),
 [`utilisation.md`](utilisation.md) (29/11), [`chantiers.md`](chantiers.md) (02/11),
 [`plan-travail.md`](plan-travail.md) (02/11).
 

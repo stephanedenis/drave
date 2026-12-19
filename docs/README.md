@@ -33,17 +33,18 @@
 | document | pour quoi |
 |---|---|
 | [`pilotage/README.md`](pilotage/README.md) | la **carte du pilotage** : [lecture](theorie/glossaire/entrees/lecture.md), qui écrit quoi, outils |
-| [`pilotage/en-cours.md`](pilotage/en-cours.md) | l'**état courant** : synthèse, chantiers, sessions |
+| [`pilotage/en-cours.md`](pilotage/en-cours.md) | l'**état courant** : sessions, maintenant, chiffres, liens |
+| [`pilotage/capacites.md`](pilotage/capacites.md) | les **capacités réelles** mesurées et utilisables |
+| [`pilotage/manques.md`](pilotage/manques.md) | les **manques** mesurés *(daté 19/12)* |
 | [`pilotage/roadmap.md`](pilotage/roadmap.md) | l'**ordre** : index du plan (A/B/N/R/I · S/L/D), prochaine action |
-| [`pilotage/roadmap-a-moteur.md`](pilotage/roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](pilotage/roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](pilotage/roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](pilotage/roadmap-r-lecteur.md) | le **détail par programme** A · B · N · R |
-| [`pilotage/chantiers.md`](pilotage/chantiers.md) | relations, capacité *(daté 02/11)* |
-| [`pilotage/plan-travail.md`](pilotage/plan-travail.md) | territoires, cadence *(daté 02/11)* |
-| [`pilotage/programme-r.md`](pilotage/programme-r.md) · [`pilotage/programme-i.md`](pilotage/programme-i.md) · [`pilotage/plan-interactions.md`](pilotage/plan-interactions.md) | charte R · charte et plan I (interactions) |
+| [`pilotage/roadmap-a-moteur.md`](pilotage/roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](pilotage/roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](pilotage/roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](pilotage/roadmap-r-lecteur.md) | pages A · B · N · R |
+| [`pilotage/chantiers.md`](pilotage/chantiers.md) | relations, capacité |
+| [`pilotage/plan-travail.md`](pilotage/plan-travail.md) | territoires, cadence |
+| [`pilotage/programme-r.md`](pilotage/programme-r.md) · [`pilotage/programme-i.md`](pilotage/programme-i.md) · [`pilotage/plan-interactions.md`](pilotage/plan-interactions.md) | charte R · charte/plan I |
 | [`pilotage/natif-plan.md`](pilotage/natif-plan.md) · [`pilotage/plans-tarif.md`](pilotage/plans-tarif.md) | plan natif · files par fenêtre tarifaire |
 | [`pilotage/backlog/index.md`](pilotage/backlog/index.md) | le **backlog** : une fiche par fonctionnalité |
 | [`pilotage/references-non-regression.md`](pilotage/references-non-regression.md) | **rouges tolérées**, repères d'une passe |
 | [`pilotage/utilisation.md`](pilotage/utilisation.md) | ce qui marche aujourd'hui *(daté 29/11)* |
-| [`pilotage/manques.md`](pilotage/manques.md) | les manques mesurés *(daté 18/12)* |
 | [`pilotage/semaine-autonome.md`](pilotage/semaine-autonome.md) | chantier 7–14/11, Panini *(clos, daté)* |
 
 ## Théorie — ce qui reste vrai
@@ -65,7 +66,7 @@
 | [`theorie/synthese/index.md`](theorie/synthese/index.md) | la synthèse en 8 chapitres |
 | [`theorie/glossaire.md`](theorie/glossaire.md) | vocabulaire : [couche](theorie/glossaire/entrees/couche.md) vs étage, [unité](theorie/glossaire/entrees/unite.md) de sens, RSN |
 | [`theorie/glossaire/README.md`](theorie/glossaire/README.md) | **336 fiches** du glossaire |
-| [`theorie/architecture-native.md`](theorie/architecture-native.md) · [`theorie/modele-natif.md`](theorie/modele-natif.md) | format natif · modèle natif, bus, blocs |
+| [`theorie/architecture-native.md`](theorie/architecture-native.md) · [`theorie/modele-natif.md`](theorie/modele-natif.md) · [`theorie/blocs-fonctionnels.md`](theorie/blocs-fonctionnels.md) | format natif · modèle natif · blocs fonctionnels surface/matriciel |
 | [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — neuronal, flou, mathématique : contrat RSN, deux identités, ports du natif |
 | [`theorie/pensee-iterative.md`](theorie/pensee-iterative.md) | la RSN plurielle et les stratégies |
 | [`theorie/lecture-rapide.md`](theorie/lecture-rapide.md) | la [lecture rapide](theorie/glossaire/entrees/lecture-rapide.md) humaine, 14 techniques |
@@ -92,6 +93,7 @@
 | [`implantation/numa-segregation.md`](implantation/numa-segregation.md) · [`implantation/configuration-nvme-raid-amd.md`](implantation/configuration-nvme-raid-amd.md) | ségrégation [NUMA](theorie/glossaire/entrees/numa.md) mesurée · array [NVMe](theorie/glossaire/entrees/nvme-ssd-odirect-pread.md) |
 | [`implantation/strategies-fpga.md`](implantation/strategies-fpga.md) | stratégies [FPGA](theorie/glossaire/entrees/fpga.md) : P0/P1/P2, M0/M1, RTL |
 | [`implantation/plan-4-fpga-40g.md`](implantation/plan-4-fpga-40g.md) | quatre cartes : câblages 40G, rôles, images, portes |
+| [`implantation/plan-blocs-fpga.md`](implantation/plan-blocs-fpga.md) | plan des blocs fonctionnels candidats au FPGA (P0–P5, J0–J5) |
 
 ## Produit — ce qui s'utilise aujourd'hui
 
@@ -109,7 +111,7 @@
 | document | pour quoi |
 |---|---|
 | [`schemas/README.md`](schemas/README.md) | l'index des schémas et la convention SVG |
-| [`archive/README.md`](archive/README.md) | plans, notes et études 2026-09/10, hors chargement |
+| [`archive/README.md`](archive/README.md) | plans, notes, études et états datés, hors chargement |
 | [`REPRISE.md`](../REPRISE.md) | la **check-list de début de session** |
 
 ## La règle de rangement

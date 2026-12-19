@@ -12,8 +12,8 @@
 | [la RSN à trois niveaux](rsn-3-niveaux.md) — le noyau, les faits, les affirmations | [le rapport](../../reports/rapport-rsn.md) |
 | [l'interface de la RSN](rsn-interface.md) — cinq verbes, six paradigmes, la substitution | [les comparables](../../reports/rapport-rsn-comparables.md) |
 | [la mission](../methode/mission.md) — deux programmes, priorités | |
-| [l'état](../pilotage/en-cours.md) — ce qui est en cours, les chiffres, les questions | |
-| [la roadmap](../pilotage/roadmap.md) — programmes A, B, N, R, I, lignes S, L, D | |
+| [l'état](../pilotage/en-cours.md) · [capacités](../pilotage/capacites.md) · [manques](../pilotage/manques.md) — maintenant, acquis, écarts | |
+| [la roadmap](../pilotage/roadmap.md) — programmes A, B, N, R, I, S/L/D · [plan FPGA](../implantation/plan-blocs-fpga.md) | |
 | [le programme I](interactions-modules.md) — formats, actions, interaction, socle neutre (Panini-FS) | |
 | [la lecture rapide](lecture-rapide.md) · [le backlog](../pilotage/backlog/index.md) — une fiche/fonctionnalité | |
 | [la mémoire de travail](memoire-de-travail.md) — écho, structure, filtre | [les fiches](../../reports/rapport-r21-gist.md) |
@@ -25,7 +25,7 @@
 | le bloc | le concept | les preuves |
 |---|---|---|
 | **le bus, les flux** | [la vision](vision.md) · [le format de flux](../implantation/format-flux.md) · [les clusters](../implantation/format-clusters.md) | [les portes](../pilotage/references-non-regression.md) |
-| **le bloc neuronal** | [le format de flux](../implantation/format-flux.md) · [la modularisation](../methode/modularisation.md) | [les mesures](../../reports/README.md) |
+| **le bloc neuronal** | [le format de flux](../implantation/format-flux.md) · [la modularisation](../methode/modularisation.md) · [blocs fonctionnels](blocs-fonctionnels.md) | [les mesures](../../reports/README.md) |
 | **le bloc classique** | [la vision](vision.md) · [la modularisation](../methode/modularisation.md) | [les jeux](jeux-symboliques.md) |
 | **la langue** | [le protocole sémantique](protocole-semantique.md) · [les jeux symboliques](jeux-symboliques.md) · [la généalogie](genealogie-des-langues.md) · [le banc externe](../implantation/llm-externe.md) | [B7/B8](../../reports/rapport-langues-maitres.md) · [B9](../../reports/rapport-deepseek.md) |
 | **la pensée** | [la synthèse 05](synthese/05-la-pensee-sans-verbaliser.md) · [la synthèse 08](synthese/08-les-operations.md) | [B4](../../reports/rapport-operateur-negation.md) · [B5/B6](../../reports/rapport-jeux-symboliques.md) |

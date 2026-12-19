@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 27.0 h |
-| Tours | 6 |
-| Messages | 1206 |
-| Appels d'outils | 1250 |
-| Fichiers touchés | 64 |
-| Commandes | 979 |
+| Durée | 28.5 h |
+| Tours | 8 |
+| Messages | 1239 |
+| Appels d'outils | 1328 |
+| Fichiers touchés | 75 |
+| Commandes | 1007 |
 | Sous-agents | 71 |
-| Commits | 42 |
+| Commits | 43 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -33,6 +33,8 @@
 … [49 caractères tronqués]
 - **complete** — Réaliser les trois suites concrètes de l'étude Sophontic : (a) fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) protocole « porte-perturbation » implémenté, testé et appliqué aux jeux R31/R21 ; (c) inspection locale de QSD (clone, build Lean, 55 obligations) avec rapport de réutilisab
 … [49 caractères tronqués]
+- **create** — Simplifier en-cours, manques et roadmaps (références plutôt que duplication, archivage des détails complétés, capacités réelles vs reste à faire) ; concevoir les blocs multicouches exposant seulement la surface en natif Drave avec version matricielle interne ; utiliser Drave et ses portes ; commence
+… [69 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -47,6 +49,10 @@
 **Tour 5** — Étudie les travaux de  Julian D. Michels (Sophontic AI)
 
 **Tour 6** — fais les trois suites concrètes — (a) une fiche de veille normalisée dans docs/theorie/ ou reports/ ; (b) un protocole « porte-perturbation » appliqué à nos jeux R31/R21 ; (c) une inspection locale de QSD (build Lean, 55 obligations) pour voir ce qui est réutilisable. Je peux faire l'un des trois si tu veux.
+
+**Tour 7** — vérifie l'état du projet vs vision et roadmap. Pourrait-on commencer à utiliser Drave pour faire évoluer Drave?
+
+**Tour 8** — simplifie les fichiers en-cours.md, manques.md et les fichiers roadmap pour que l'entretien devienne trivial. référencer au lieu de dupliquer les états non-finaux. résumer les blocs en archivant les détails des parties complétées afin de clarifier le rester à faire vs capacités réelles. Permettre d'optimiser les blocs multicouches en n'exposant que les couches de surface en natif drave et avoir un … [222 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -287,21 +293,77 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 - Écarts relevés : README 17 « law forms » vs 25 au schéma (23 utilisées ; 17 = carriers
 … [803 caractères tronqués]
 
+### Tour 7 — vérifie l'état du projet vs vision et roadmap. Pourrait-on commencer à utiliser Drave pour faire évoluer Drave?
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Check git state, document sizes and roadmap structure
+- read
+- bash — Inspect latest commit and current en-cours state
+- bash — Run read-only consistency checks on docs and state
+- bash — Read current workstreams and latest A5.4 measurements
+
+**Synthèse produite :**
+
+⏵ Audit vision/roadmap fait : moteur solide, intelligence encore en recherche, dérives documentaires à corriger
+
+\## Verdict court
+
+**Le projet est très cohérent avec sa vision sur le moteur et la méthode ; il l'est encore peu sur l'intelligence de haut niveau.** Drave sait aujourd'hui construire, instrumenter, rejouer et vérifier des blocs et des flux — c'est son cœur de vision — mais ses modèles natifs ne sont pas encore des agents fiables capables de faire évoluer le dépôt en autonomie. **On peut commencer à utiliser Drave pour faire évoluer Drave dès maintenant, à condition de distinguer trois niveaux : méthode/outils (oui, déjà), blocs classiques et lecteur sur tâches bornées (oui, en pilote), modèles natifs comme auteurs autonomes de code/docs (non, prématuré).**
+
+---
+
+\## 1. État vs vision
+
+La vision repose sur cinq propriétés du bus (bloc typé/substituable, observable, répartissable, rejouable), la thèse « la structure bat la taille », l'hybridation neuronal/classique, et deux étages d'intelligence strictement ordonnés (langue fiable d'abord, pensée abstraite ensuite).
+
+| axe de vision | état réel au 19/12 | écart |
+|---|---|---|
+| **Bus, blocs, observabilité, rejeu** | `A1–A8` mesurés ; DRVM, flux, traces, rejeu, **113 portes** (dernière passe 111 vertes, 2 rouges tolérées `indice`/`melange`), 1 205 fiches / 1 682 JSON ; méthode de pré-enregistrement et de contrôle négatif très robuste | peu d'écart sur le cœur ; la **demonstration distribuée et matérielle** reste incomplète |
+| **Coût proportionnel à l'activité** | A6.2 : flux 16,6 Mo = 3,12 % ; int4 G=32 : **÷12,8 vs top-2 / ÷51,2 vs dense**, porte ÷10 atteinte **sur le corpus de référence** (marge 0,43 %, graine réelle 3/3) | **écart majeur** : la latence CPU ne suit pas — flux ×51,2 mais temps ×1,045 seulement ; robustesse hors corpus négative (FR +1,64 %, wikitext2 +1,58 %, corpus_en +1,75 %) ; calibration/alpha sans compromis EN+FR ; **30B non relancé** |
+| **Étage 1 — langue** | R0.7 : 398 langues 0,9687 ; B1–B12, I01–I13/Interlingua (713 tests, `porte-interlingua` 128 tests) ; B13 : 183/183 portes internes, POS 0,9415, gold réel 432 mesuré | bon avancement, mais `B10.3` bloqué par l'encodeur, `B1.5` sans corpus humain, `J4` 41 désaccords, `R4.4` sans vérité humaine ; ce n'est pas encore une qualité de traducteur généraliste |
+| **Étage 2 — pensée abstraite** | N1 neural 40k **14,33 ± 1,53 exact (13–16/61)**, F1 0,4935 ; 48k 12,67 ± 2,08 ; N2 n=5 val 2,6864 ± 0,0039, **0/5 < 2,5** (manque ≈ 0
+… [8151 caractères tronqués]
+
+### Tour 8 — simplifie les fichiers en-cours.md, manques.md et les fichiers roadmap pour que l'entretien devienne trivial. référencer … [502 caractères tronqués]
+
+*70 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Check sessions, git state, doc budgets and existing block concepts
+- bash — Read architecture, flux and FPGA strategy docs
+- bash — Read roadmap A and B pages for simplification
+- bash — Inspect roadmap N/R and en-cours structure
+- bash — Locate block/DRVM implementation and docs
+- bash — Inspect archive conventions and docs navigation
+- bash — Read flux format and native implementation boundaries
+- bash — Search existing functional block and format contracts
+- bash — Inspect format block and native execution structures
+- bash — Read FPGA strategy candidates and 4-card plan
+- bash — Read en-cours and documentation validators
+- bash — Read budget and documentation review implementations
+- bash — Inspect other pilotage docs and maintenance guide
+- … et 47 autres
+
+**Synthèse produite :**
+
+⏵ Je vérifie le code de sortie des sessions puis je committe et pousse la refonte
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-b-intelligence.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-b-intelligence.md` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 3 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -357,6 +419,17 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md` | 0 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/carte.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/README.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -474,7 +547,7 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 939 autres
+- … et 967 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -602,7 +675,7 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 
 ## 5. Erreurs rencontrées
 
-70 sorties en erreur ou divergentes. Les premières :
+71 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -664,4 +737,5 @@ Le corpus est donc **très ouvert sur l'évaluation**, mais **fermé sur le cœu
 - Matin 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice 841 s/melange 104 s), réplications R31/R21/R22 intégrées ; 1 201 fiches / 
 - VEILLE SOPHONTIC, PORTE-PERTURBATION R31/R21, INSPECTION QSD — 102 paires flip/hold (raccourci 18/18 et 30/30), QSD 16 tests, 55 obligations, Lean 8 jobs 0 sorr
 - Journal — digest de session des suites Sophontic" | tail -4; echo RC:${PIPESTATUS[0]}; git status -sb | head -5; git push origin s/v7 2>&1 | tail -2
+- REFONTE DOCS — en-cours/manques/roadmap courts et référencés, archive détaillée du 19/12, capacités réelles, blocs fonctionnels surface/matriciel (POC + plan FP
 
