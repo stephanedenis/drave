@@ -1,0 +1,261 @@
+{
+ "schema": "drave.n1-40k-20x",
+ "version": 1,
+ "date": "2026-12-19",
+ "ligne": "N1",
+ "verdict": "POSITIF_PRE_ENREGISTRE_20X_SEUIL_GLOBAL_NON_ATTEINT",
+ "question": "Le corpus naturel plus grand (60 948 vs 45 000) améliore-t-il N1 neural au-delà des 3 graines 40k ?",
+ "prereg": {
+  "fichier": "work/nuit-1218/prereg-n1-20x.md",
+  "sha256": "291e45d682d5bbcb1bc9379a0bc55dee6f7060f064432f710e5b246f596298e4",
+  "amendement": "corpus généré 60 948 (quota 90k non atteint), évals comparables 10x, val/test/externe régénérés non identiques"
+ },
+ "dispositif": {
+  "modele": "q28 142 M",
+  "parametres": 141935400,
+  "init": "work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt",
+  "train": "work/n1-naturel-20x/train_mix20.jsonl",
+  "pas": 8000,
+  "lot": 4,
+  "lr": 1e-05,
+  "maxlen": 300,
+  "seed": 1,
+  "duree_s": 1238.5,
+  "paires": 64911,
+  "corpus": {
+   "naturels": 60948,
+   "synthetiques": 4000,
+   "total": 64911,
+   "synthetique_pct": 6.16,
+   "identite_val_test_externe_vs_10x": {
+    "val.jsonl": false,
+    "test.jsonl": false,
+    "test_externe.jsonl": false
+   }
+  },
+  "generation_s": 366.18,
+  "epochs_estimees": 0.493,
+  "sha256_modele": "f28a1adc9bfba36da0e9d5c6a7e5ffd8f7ec8c66c37bc0ab7c913f60fe826c4f",
+  "sha256_corpus_meta": "c8d59f42747557db19c665dec2e5f7be09aed9e83fe057f15d6cfe5e4f867585"
+ },
+ "resultats": {
+  "seed1": {
+   "reel64": {
+    "n": 61,
+    "exact": 14,
+    "exact_taux": 0.2295,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4909
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 42,
+    "exact_taux": 0.14,
+    "parse": 300,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4267
+   },
+   "externe": {
+    "n": 500,
+    "exact": 32,
+    "exact_taux": 0.064,
+    "parse": 499,
+    "parse_taux": 0.998,
+    "f1_faits": 0.362
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 200,
+    "exact_taux": 1.0,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 1.0
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 192,
+    "exact_taux": 0.96,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.972
+   }
+  },
+  "seed2": {
+   "reel64": {
+    "n": 61,
+    "exact": 13,
+    "exact_taux": 0.2131,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4834
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 44,
+    "exact_taux": 0.1467,
+    "parse": 300,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4157
+   },
+   "externe": {
+    "n": 500,
+    "exact": 36,
+    "exact_taux": 0.072,
+    "parse": 500,
+    "parse_taux": 1.0,
+    "f1_faits": 0.3738
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 199,
+    "exact_taux": 0.995,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9982
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 194,
+    "exact_taux": 0.97,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9808
+   }
+  },
+  "seed3": {
+   "reel64": {
+    "n": 61,
+    "exact": 16,
+    "exact_taux": 0.2623,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.5061
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 45,
+    "exact_taux": 0.15,
+    "parse": 299,
+    "parse_taux": 0.9967,
+    "f1_faits": 0.4275
+   },
+   "externe": {
+    "n": 500,
+    "exact": 39,
+    "exact_taux": 0.078,
+    "parse": 496,
+    "parse_taux": 0.992,
+    "f1_faits": 0.36
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 199,
+    "exact_taux": 0.995,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9945
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 192,
+    "exact_taux": 0.96,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.972
+   }
+  },
+  "20x": {
+   "reel64": {
+    "n": 61,
+    "exact": 16,
+    "exact_taux": 0.2623,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.5225
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 48,
+    "exact_taux": 0.16,
+    "parse": 300,
+    "parse_taux": 1.0,
+    "f1_faits": 0.435
+   },
+   "externe": {
+    "n": 500,
+    "exact": 43,
+    "exact_taux": 0.086,
+    "parse": 498,
+    "parse_taux": 0.996,
+    "f1_faits": 0.3851
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 198,
+    "exact_taux": 0.99,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9963
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 193,
+    "exact_taux": 0.965,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.972
+   }
+  }
+ },
+ "moyennes_seed1_3": {
+  "reel64": {
+   "exact_moy": 14.333333333333334,
+   "exact_ecart": 1.5275252316519468,
+   "f1_moy": 0.49346666666666666,
+   "f1_ecart": 0.011565609942122954
+  },
+  "naturel": {
+   "exact_moy": 43.666666666666664,
+   "exact_ecart": 1.5275252316519468,
+   "f1_moy": 0.4233,
+   "f1_ecart": 0.00659393660873381
+  },
+  "externe": {
+   "exact_moy": 35.666666666666664,
+   "exact_ecart": 3.511884584284246,
+   "f1_moy": 0.3652666666666667,
+   "f1_ecart": 0.007457434768962691
+  },
+  "template_random": {
+   "exact_moy": 199.33333333333334,
+   "exact_ecart": 0.5773502691896257,
+   "f1_moy": 0.9975666666666667,
+   "f1_ecart": 0.0028041635710730505
+  },
+  "template_lexical": {
+   "exact_moy": 192.66666666666666,
+   "exact_ecart": 1.1547005383792515,
+   "f1_moy": 0.9749333333333333,
+   "f1_ecart": 0.005080682368868724
+  }
+ },
+ "controles": {
+  "fuite_test_reel_train": "0/61 (texte brut)",
+  "determinisme_cpu_3_exemples": "deux passes identiques sha 9695d37436b3d764",
+  "gabarits_random": "198/200 (0.990)",
+  "gabarits_lexical": "193/200 (0.965)",
+  "parse_reel": "61/61",
+  "seuils_globaux": "50 % exact NON atteint : 16/61 = 26,23 % ; F1 réel 0,5225 > 0,5 ; gabarits >= 90 % ; parse 61/61",
+  "controle_negatif_principal": "un seul seed, volume et époques confondus (0,49 vs 0,73) ; jeux 20x non identiques au 10x"
+ },
+ "limites": [
+  "un seul seed 20x",
+  "source littéraire épuisée : 60 948 naturels, pas 90k",
+  "ratio synthétique 6,16 % vs 9,1 %",
+  "val/test/externe 20x non identiques au 10x (évals comparables = anciens jeux)",
+  "8 000 pas = 0,49 époque",
+  "pas de gold humain ; pas de causalité volume vs époques ; PPL non mesurée ici"
+ ],
+ "prochaine_action": "confirmer avec un second seed 20x et/ou 16k pas (contrôle époques) ; garder N1 classique par défaut ; ne pas déclarer 50 % exact"
+}

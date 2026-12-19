@@ -1,0 +1,166 @@
+{
+ "schema": "drave.n2-3mo-seed2",
+ "version": 1,
+ "date": "2026-12-19",
+ "ligne": "N2",
+ "verdict": "NEGATIF_CONFIRME_DEUX_GRAINES_VAL_APPARIEE",
+ "question": "Le run N2 3mo graine 1 (val 3,5783, test 3,5716) est-il un accident de graine ? Second seed + validation appariée littérature/wiki/mix.",
+ "prereg": {
+  "fichier": "work/nuit-1218/prereg-n2-3mo-seed2.md",
+  "sha256": "34d2d455301639f07ccf5ca829d80e9e954744f1041fad090fde1bbdc8abd5e0"
+ },
+ "dispositif": {
+  "corpus": "data/corpus_propre_large_3mo/train.txt",
+  "canal": "data/corpus_propre_large_3mo/train.canal",
+  "modele": "142 M q28 RoPE (141 935 400 params)",
+  "seq": 512,
+  "window": 512,
+  "lot": 8,
+  "lr": 0.0001,
+  "graine": 2,
+  "init": "work/nuit-26-11/q28.pt",
+  "pas": 8000,
+  "duree_s": 5891.897471189499,
+  "checkpoint": "work/nuit-1218/n2-3mo-seed2/142m_3mo_s2_8k.pt",
+  "checkpoint_sha256": "6028e0366810b4eebf56262a09977ce0efb3cd63794fe77da63ca4dd500e8ec7",
+  "sha256_drvm": "22751fa352cd0e5e047cb9dc2d573b4c48814beb3d189b6846511e6e6a2c88e6",
+  "courbe": {
+   "fichier": "142m_3mo_s2_8k.pt",
+   "val": "data/corpus_propre",
+   "positions": "rope",
+   "L128": 3.9833,
+   "L256": 3.8,
+   "L512": 3.7071,
+   "L1024": 3.6374
+  }
+ },
+ "resultats": {
+  "seed1": {
+   "val": 3.5783,
+   "test": 3.5716,
+   "permute": 1353.4991,
+   "controles": {
+    "determinisme": true,
+    "permutation": {
+     "graine": 0,
+     "ppl": 1353.4991,
+     "seuil": 100.0,
+     "sensible": true
+    },
+    "test_superieur_val": false,
+    "reference": null
+   },
+   "avertissements": [
+    "test (3,5716) ≤ val (3,5783) : vérifier le split"
+   ]
+  },
+  "seed2": {
+   "val": 3.6374,
+   "test": 3.6001,
+   "permute": 1424.9383,
+   "controles": {
+    "determinisme": true,
+    "permutation": {
+     "graine": 0,
+     "ppl": 1424.9383,
+     "seuil": 100.0,
+     "sensible": true
+    },
+    "test_superieur_val": false,
+    "reference": null
+   },
+   "avertissements": [
+    "test (3,6001) ≤ val (3,6374) : vérifier le split"
+   ]
+  },
+  "val_appariee": {
+   "reference_active_rope": {
+    "val-litt": {
+     "L512": 31.4907,
+     "L1024": 30.686
+    },
+    "val-wiki": {
+     "L512": 9.6726,
+     "L1024": 9.2688
+    },
+    "val-mix": {
+     "L512": 19.3353,
+     "L1024": 18.5614
+    }
+   },
+   "large_mixte": {
+    "val-litt": {
+     "L512": 3.232,
+     "L1024": 3.1746
+    },
+    "val-wiki": {
+     "L512": 2.7688,
+     "L1024": 2.6982
+    },
+    "val-mix": {
+     "L512": 3.1005,
+     "L1024": 3.0026
+    }
+   },
+   "3mo_seed1": {
+    "val-litt": {
+     "L512": 3.9193,
+     "L1024": 3.8841
+    },
+    "val-wiki": {
+     "L512": 3.794,
+     "L1024": 3.6316
+    },
+    "val-mix": {
+     "L512": 3.989,
+     "L1024": 3.8818
+    }
+   },
+   "3mo_seed2": {
+    "val-litt": {
+     "L512": 3.97,
+     "L1024": 3.9273
+    },
+    "val-wiki": {
+     "L512": 3.8337,
+     "L1024": 3.6914
+    },
+    "val-mix": {
+     "L512": 4.0917,
+     "L1024": 3.9727
+    }
+   }
+  },
+  "courbe_seed1": {
+   "fichier": "142m_3mo_8k.pt",
+   "val": "data/corpus_propre",
+   "positions": "rope",
+   "L128": 3.9363,
+   "L256": 3.7265,
+   "L512": 3.6321,
+   "L1024": 3.5783
+  }
+ },
+ "controles": {
+  "determinisme_seed2": true,
+  "permutation_seed2": {
+   "graine": 0,
+   "ppl": 1424.9383,
+   "seuil": 100.0,
+   "sensible": true
+  },
+  "test_superieur_val_seed2": false,
+  "avertissement_split": "test 3,6001 <= val 3,6374 (et seed1 3,5716 <= 3,5783) : split dépôt, signalé par porte-n2",
+  "meme_corpus_meme_hyperparams_sauf_graine": true,
+  "val_appariee_controle": "3 validations indépendantes 180 224 o (litt, wiki, mix) + canal ; seed1/seed2/large/réf évalués sur les mêmes fichiers"
+ },
+ "limites": [
+  "deux graines seulement",
+  "sous-corpus 3mo = 3,24 Mo, val/test dépôt 11,16 % du mélange",
+  "PPL ≠ lecture ; pas de gold humain",
+  "pas de nouveau mélange/architecture testé ici",
+  "val appariée construite par échantillon des val litt/wiki, pas un gold de domaine dédié"
+ ],
+ "conclusion": "Graine 2 reproduit le négatif (val 3,6374, test 3,6001, test<=val) ; sur val appariée litt/wiki/mix L1024, 3mo seed1 = 3,8841/3,6316/3,8818 et seed2 = 3,9273/3,6914/3,9727, tous deux pires que large (3,1746/2,6982/3,0026) et très au-dessus de la porte 2,5 ; le sur-apprentissage du sous-corpus n'est pas un accident de graine ni un pur artefact de split dépôt.",
+ "prochaine_action": "payer la dette de domaine (mélange réel, sous-corpus plus grand ou curriculum) avant de re-tester la porte propre < 2,5 ; ne pas relancer 3mo."
+}

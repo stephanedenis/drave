@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-19",
+  "dispositif": {
+    "cpu_uniquement": true,
+    "profil_matriciel": "numpy.matmul dense float64 sur poids f32",
+    "profil_natif": "listes valuées creuses [indice, valeur], accumulation par événement (numpy par événement)",
+    "graine_entree": 20261219,
+    "repetitions": 30
+  },
+  "source": {
+    "fichier": "work/n2h/base-propre.drvm",
+    "sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+    "modele": "drave-n0",
+    "bloc": "b0",
+    "prefixe": "blocks.0.ffn",
+    "tenseurs": {
+      "blocks.0.ffn.up.weight": {
+        "shape": [
+          2304,
+          224
+        ],
+        "dtype": "f32",
+        "nbytes": 2064384
+      },
+      "blocks.0.ffn.up.bias": {
+        "shape": [
+          2304
+        ],
+        "dtype": "f32",
+        "nbytes": 9216
+      },
+      "blocks.0.ffn.down.weight": {
+        "shape": [
+          224,
+          2304
+        ],
+        "dtype": "f32",
+        "nbytes": 2064384
+      },
+      "blocks.0.ffn.down.bias": {
+        "shape": [
+          224
+        ],
+        "dtype": "f32",
+        "nbytes": 896
+      }
+    },
+    "dimensions": [
+      224,
+      2304,
+      224
+    ],
+    "octets_poids": 4138880,
+    "types_poids": [
+      "f32"
+    ]
+  },
+  "bloc_fonctionnel": {
+    "surface": {
+      "entree": "surface",
+      "sortie": "rsn"
+    },
+    "profils": [
+      "matriciel",
+      "natif"
+    ],
+    "profil_actif": "matriciel",
+    "couches": [
+      {
+        "nom": "ffn_up",
+        "activation": "relu"
+      },
+      {
+        "nom": "ffn_down",
+        "activation": "identite"
+      }
+    ],
+    "surface_exposee": [
+      "surface_entree",
+      "surface_sortie"
+    ],
+    "trace": {
+      "surface": true,
+      "interne": false
+    },
+    "tolerance": 0.0001
+  },
+  "equivalence": {
+    "ecart_max": 3.1086244689504383e-15,
+    "tolerance": 0.0001,
+    "dimension_sortie": 224,
+    "ok": true
+  },
+  "temps_ms": {
+    "matriciel": {
+      "repetitions": 30,
+      "echauffement": 1,
+      "mediane_ms": 0.9914014954119921,
+      "min_ms": 0.9832240175455809,
+      "max_ms": 0.9978340240195394,
+      "p90_ms": 0.9933209512382746
+    },
+    "natif": {
+      "repetitions": 30,
+      "echauffement": 1,
+      "mediane_ms": 6.189059524331242,
+      "min_ms": 5.849256995134056,
+      "max_ms": 6.501199095509946,
+      "p90_ms": 6.27878203522414
+    },
+    "rapport_natif_sur_matriciel": 6.242737733373383
+  },
+  "activations": {
+    "matriciel": {
+      "valeurs": 2752,
+      "octets_4o_par_valeur": 11008
+    },
+    "natif": {
+      "evenements_par_etage": [
+        {
+          "couche": "entree",
+          "dimension": 224,
+          "evenements": 224
+        },
+        {
+          "couche": "ffn_up",
+          "dimension": 2304,
+          "evenements": 1091
+        },
+        {
+          "couche": "ffn_down",
+          "dimension": 224,
+          "evenements": 224
+        }
+      ],
+      "evenements_total": 1539,
+      "octets_8o_par_evenement": 12312
+    }
+  },
+  "controles_negatifs": {
+    "poids_modifies": {
+      "ecart_max_matriciel": 0.013369177584765524,
+      "ecart_max_natif": 0.013369177584766412,
+      "ok": true
+    },
+    "entree_modifiee": {
+      "ecart_max_matriciel": 0.3170810233073882,
+      "ecart_max_natif": 0.3170810233073883,
+      "ok": true
+    },
+    "dimension_dense": {
+      "refus": "ENTREE_DIMENSION:225!=224",
+      "ok": true
+    },
+    "evenement_hors_bornes": {
+      "refus": "EVENEMENT_HORS_BORNE:224",
+      "ok": true
+    },
+    "profil_inconnu_execution": {
+      "refus": "PROFIL_INCONNU:inconnu",
+      "ok": true
+    },
+    "profil_actif_inconnu_drvm": {
+      "refus": "bloc_fonctionnel.profil_actif hors profils : 'inconnu'",
+      "ok": true
+    },
+    "trace_interne_drvm": {
+      "refus": "bloc_fonctionnel.trace.interne doit être false (trace interne par défaut refusée)",
+      "ok": true
+    }
+  },
+  "ok": true,
+  "limites": [
+    "CPU uniquement, un seul MLP réel (FFN 224->2304->224 du bloc b0, pas le modèle complet)",
+    "profil natif mesuré en Python/numpy par événement, pas un noyau natif Rust/C",
+    "les deux profils partagent les mêmes poids f32 lus dans le DRVM ; seule l'activation est creuse en profil natif"
+  ]
+}

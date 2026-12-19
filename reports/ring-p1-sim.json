@@ -1,0 +1,259 @@
+{
+  "charge": {
+    "chemin": "work/flux-a6.2/test.drvf",
+    "densite": 0.9975062779017857,
+    "format": "DRVF v2",
+    "hidden": 896,
+    "n_actifs": 171603,
+    "n_layer": 24,
+    "n_listes": 192,
+    "octets": 517513,
+    "sha256": "5824b19645cf6cb3186ca665566bd72f793e695358af7bc02715b5542a215554"
+  },
+  "codec_liste_h": {
+    "compression_vs_drvf": 2.863760368765598,
+    "compression_vs_f32": 3.807892159304082,
+    "erreur_quantification_rms_rel": 0.15844187587587216,
+    "octets_apres_liste_h": 180711,
+    "octets_avant_drvf": 517513,
+    "octets_avant_f32": 688128,
+    "reduction_pourcent_vs_drvf": 65.08087719535548,
+    "seuil_hub": 1.0,
+    "sha256_liste_h": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+    "sha256_matrice_decodee": "6dd81a19fe7b52d4f162a62da395337bdffd0bbc98ae09b3c48248067c8f12a9",
+    "valeurs": "int8"
+  },
+  "controles_negatifs": {
+    "codec_inconnu": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "CODEC_INCONNU",
+      "refus_observe": "CODEC_INCONNU"
+    },
+    "crc_corrompu": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "CRC_INVALIDE",
+      "refus_observe": "CRC_INVALIDE"
+    },
+    "destination_inconnue": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "DESTINATION_INCONNUE",
+      "refus_observe": "DESTINATION_INCONNUE"
+    },
+    "doublon": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "DOULON",
+      "refus_observe": "DOULON"
+    },
+    "lien_coupe": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "LIEN_COUPE",
+      "refus_observe": "LIEN_COUPE"
+    },
+    "petite_charge_valide": {
+      "compte": 0,
+      "ok": true,
+      "refus_attendu": null,
+      "refus_observe": null
+    },
+    "profil_inconnu": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "PROFIL_INCONNU",
+      "refus_observe": "PROFIL_INCONNU"
+    },
+    "reordonnance": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "REORDONNANCE",
+      "refus_observe": "REORDONNANCE"
+    },
+    "ttl_expire_transit": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "TTL_EPUISE",
+      "refus_observe": "TTL_EPUISE"
+    },
+    "ttl_zero": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "TTL_EPUISE",
+      "refus_observe": "TTL_EPUISE"
+    },
+    "type_inconnu": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "TYPE_INCONNU",
+      "refus_observe": "TYPE_INCONNU"
+    },
+    "version_inconnue": {
+      "compte": 1,
+      "ok": true,
+      "refus_attendu": "VERSION_INCONNUE",
+      "refus_observe": "VERSION_INCONNUE"
+    }
+  },
+  "date": "2026-12-19",
+  "debit_simule": {
+    "debit_drvf_entree_mo_s": 1.4337705596633075,
+    "debit_ring_mo_s": 3.436715724694576,
+    "debit_utile_liste_h_mo_s": 0.5006601024656694,
+    "descriptif": true,
+    "formule_ring": "octets_transportes / temps_cpu_simulation",
+    "formule_utile": "octets_payload_egress / temps_cpu_simulation"
+  },
+  "determinisme": {
+    "meme_sha": true,
+    "rejeu_identique": true,
+    "rejeu_local_identique": true,
+    "sha_gen1": "c16b52354c8edd9ff001def6422d2e98ee1660ab6d0e1cacf508fa342914b325",
+    "sha_gen2": "c16b52354c8edd9ff001def6422d2e98ee1660ab6d0e1cacf508fa342914b325",
+    "sha_rejeu": "c16b52354c8edd9ff001def6422d2e98ee1660ab6d0e1cacf508fa342914b325"
+  },
+  "dispositif": {
+    "codecs_importes": [
+      "tools/flux_codec.py",
+      "tools/codec_listes.py",
+      "tools/rsn_codec.py"
+    ],
+    "crc": "zlib.crc32 sur en-tete immuable + payload",
+    "profil": "bus-v1",
+    "ring": "anneau 5 noeuds : hote(0) + SP-1..SP-4, 5 hops nominaux",
+    "roles": {
+      "SP-1": "ingress + codec liste-h",
+      "SP-2": "K1 L2 V14 + identite RSN",
+      "SP-3": "K2 Bellman-Ford 14 + dispersion",
+      "SP-4": "trace + rejeu + egress"
+    },
+    "trame": "magie RNG1, version/src/dst/type u8, seq/len u32, ttl/hop u8, crc32 u32, payload",
+    "ttl_defaut": 8
+  },
+  "invariants": {
+    "aucun_refus_nominal": true,
+    "chemin_payload_liste_h_identique": true,
+    "compteurs_coherents": true,
+    "controles_negatifs_ok": true,
+    "crc_verifie_chaque_hop": true,
+    "data_path_bit_exact_5_hops": true,
+    "decode_egress_egal_reference": true,
+    "deux_generations_meme_sha": true,
+    "rejeu_identique": true,
+    "routage_multihop_ok": true
+  },
+  "ligne": "P1 / plan-4-fpga-40g etage 3 (bus)",
+  "porte": {
+    "code": 0,
+    "echecs": [],
+    "ok": true
+  },
+  "ring": {
+    "crc_verifies": 5,
+    "hops_total": 5,
+    "journal_sha256": "a555f4ebdc2dd2a80f51a357272f5f20a4d8ec7980fa43727fca7693d8e9f054",
+    "noeud2_k1_identite": {
+      "identite_rsn": {
+        "atomes": {
+          "λ": 0,
+          "№": 2,
+          "↗": 10,
+          "∃": 14,
+          "∆": 2,
+          "∼": 15,
+          "≍": 30,
+          "≡": 8,
+          "⊕": 0,
+          "⊗": 2,
+          "⊙": 17,
+          "⊞": 23,
+          "◇": 20,
+          "⧖": 4
+        },
+        "produit_premiers": "749594853022369761891035263140081899119934828652826217858048331732588643748215451330356658916400364441648068417934412325281110883308461041662027667536903081731500000000000000",
+        "schema": "RSN-identite-hote-v1",
+        "sha256_payload": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4"
+      },
+      "k1_l2_v14": {
+        "distance_l2_uniforme": 0.021388171296783283,
+        "reference": "uniforme_1/14",
+        "signature:sha256": "139efdace30961a1abcaa12ad20cd22b69e0ae512ace986261186ae7bfdbb91f"
+      }
+    },
+    "noeud3_k2_dispersion": {
+      "dispersion": {
+        "n_shards": 4,
+        "par_shard": [
+          {
+            "n_lignes": 48,
+            "shard": 0,
+            "somme_normes_l2": 1627.1673614159092
+          },
+          {
+            "n_lignes": 48,
+            "shard": 1,
+            "somme_normes_l2": 1543.7721437207856
+          },
+          {
+            "n_lignes": 48,
+            "shard": 2,
+            "somme_normes_l2": 1855.8667833981506
+          },
+          {
+            "n_lignes": 48,
+            "shard": 3,
+            "somme_normes_l2": 2225.092357048906
+          }
+        ],
+        "total_lignes": 192
+      },
+      "k2_bellman_ford_14": {
+        "distances:sha256": "c0375eb7f0edd939571f8feb20cc8362c4427b45eff2a647f2ea661ad45c5c2c",
+        "graphe": "cycle_14_oriente",
+        "somme_distances": 0.8592736561480432
+      }
+    },
+    "noeud4_rejeu_sha256": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+    "noeud4_trace_sha256": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+    "octets_transportes": 1240467,
+    "payload_egress_sha256": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+    "payloads_etapes_sha256": {
+      "egress_payload": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+      "ingress_brut": "5824b19645cf6cb3186ca665566bd72f793e695358af7bc02715b5542a215554",
+      "sp1_sortie_liste_h": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+      "sp2_entree": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+      "sp2_sortie": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+      "sp3_entree": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+      "sp3_sortie": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+      "sp4_entree": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4",
+      "sp4_sortie": "4b300b6f61b30f8a0d8d72f27c4975f9fef2bfad255109cb762bd6fb66a532e4"
+    },
+    "recus_par_noeud": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1
+    },
+    "refus_nominal": {},
+    "trames_livrees": 5,
+    "trames_transmises": 0,
+    "transit_par_noeud": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "schema": "drave.ring-p1-sim",
+  "temps_cpu_s": {
+    "chargement_drvf": 0.233107148,
+    "decodage_liste_h_reference": 0.028302521000000025,
+    "encodage_liste_h_reference": 0.06195777600000002,
+    "encodage_noeud1": 0.05240441699999998,
+    "simulation_ring_5_hops": 0.360945478,
+    "total_processus": 1.460326145
+  },
+  "version": 1
+}

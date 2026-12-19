@@ -7,12 +7,12 @@
 | Identifiant | `74cd6664-694b-4447-a079-0a2995824089` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 15:52 |
-| Durée | 0.7 h |
-| Tours | 2 |
-| Messages | 104 |
-| Appels d'outils | 146 |
-| Fichiers touchés | 12 |
-| Commandes | 104 |
+| Durée | 1.4 h |
+| Tours | 3 |
+| Messages | 126 |
+| Appels d'outils | 170 |
+| Fichiers touchés | 15 |
+| Commandes | 119 |
 | Sous-agents | 0 |
 | Commits | 4 |
 | Compactages de contexte | 0 |
@@ -22,6 +22,8 @@
 **Tour 1** — Évalue la possibilité de faire un modèle neuronal à poids fixe multicouche sur fpga
 
 **Tour 2** — go
+
+**Tour 3** — continue
 
 ## 2. Déroulé, étape par étape
 
@@ -66,7 +68,7 @@
 
 ### Tour 2 — go
 
-*72 appels d'outils.* Actions notables :
+*76 appels d'outils.* Actions notables :
 
 - bash — Inspecter le dépôt FPGA voisin
 - bash — Vérifier Quartus, iverilog, licence et machine
@@ -82,11 +84,64 @@
 - write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_tile.sv`
 - write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.sdc`
 - write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/mlp_tile.qpf`
-- … et 53 autres
+- … et 55 autres
 
 **Synthèse produite :**
 
-⏵ Raccourcissement de la puce d'état puis commit Qtrinet
+⏵ Tuile MLP FPGA implémentée, simulée bit-exacte et synthétisée : M2/M3 validés et commités
+
+**Fait** — la tuile dense int8 `mlp_tile` (P=40 voies, 8 bancs M20K de 40 bits = 5 poids/mot, 1 DSP 18×18 par voie, accumulateur int32, pipeline 1 entrée/cycle) est écrite, vérifiée et synthétisée.
+
+**M2 — simulation iverilog 13.0**
+
+| couche | NIN | cycles/passage | divergences | contrôle négatif |
+|---|---:|---:|---:|---|
+| up | 224 | 227 | **0** / 80 | `acc[0]+1` → 2 divergences, rc=1 ✅ |
+| down | 2 304 | 2 307 | **0** / 80 | `acc[0]+1` → 2 divergences, rc=1 ✅ |
+
+2 passages par couche (redémarrage/remise à zéro vérifiés), poids int8 par tenseur, activations `ln2` réelles, `max |acc|` = 29 679 / 84 512 (int32 OK).
+
+**M3 — Quartus 21.1.1, 5SGSMD5K1F40C1**
+
+| config | ALM | regs | DSP | M20K | fmax cœur (reg→reg) | fmax global (E/S) | hold |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| up (NIN=224) | **1 115** | 1 329 | **40** | **9** | **≈ 224,5 MHz** | 138,22 MHz | +0,187 ns |
+| down (NIN=2304) | **1 119** | 1 336 | **40** | **66** | **≈ 220,8 MHz** | 124,53 MHz | +0,178 ns |
+
+Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, broches non affectées) ; le cœur passe 200 MHz avec ~0,5 ns de marge. Piège Quartus corrigé au passage : un tableau mémoire dans un bloc `generate` n'était pas inféré en M20K (99 989 cellules logiques) ; le sous-module `mlp_weight_bank` rétablit les 9 M20K.
+
+**Extrapolation MLP complet (calculée, non synthétisée)** : 58+6 tuiles → **851 M20K (42,3 % de 2 014)** au layout mesuré, **707 M20K (35,1 %)** avec bancs down compactés, minimum brut 404 M20K (20,1 %) ; 39 tuiles = 1 560 DSP (98,1 %) et 43 641 ALM (25,3 %) ; latence simple 2 752 cycles ≈ 13,8 µs à 200 MHz (12,3 µs à 224 MHz).
+
+**Artefacts et commits**
+- Dépôt `FPGA-Stratix-V` : commit **`0b84cb5`** — `rtl/mlp_tile.sv`, `tb/tb_mlp_tile.sv`, `tools/run_mlp_tile.sh`, `sim/mlp_tile/{up,down}/`, `syn/mlp_tile*`, `docs/rapport-tuile-mlp-fpga.md`.
+- Dépôt `Qtrinet` : commit **`f1e6c3e3f`** — `tools/gen_tuile_mlp_fpga.py`, [rapport-tuile-mlp-fpga.md](reports/rapport-tuile-mlp-fpga.md), [tuile-mlp-fpga.json](reports/tuile-mlp-fpga.json), mise à jour de [rapport-modele-poids-fixe-fpga.md](reports/rapport-modele-poids-fixe-fpga.md) et d'`en-cours`.
+
+**Reste / suites** : v0 sans biais, ReLU, requantification ni réduction multi-tuiles ; pas de carte ni d'énergie mesurées ; licence Quartus à renouveler avant le 2026-12-24 ; le lien hôte reste bloqué (PCIe rig non énuméré, NIC 0
+… [349 caractères tronqués]
+
+### Tour 3 — continue
+
+*20 appels d'outils.* Actions notables :
+
+- bash — Choisir M/S et vérifier la requantification fixe
+- bash — Vérifier l'erreur de bout en bout du chemin fixe
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_block.sv`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/gen_mlp_complet_fpga.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_full.sv`
+- bash — Générer les vecteurs et compiler le banc complet
+- bash — Simuler la chaîne MLP complète (valide)
+- bash — Exécuter le contrôle négatif de la chaîne complète
+- bash — Créer le script M2b et compiler mlp_block dans Quartus
+- bash — Vérifier l'avancement de la compilation de mlp_block
+- bash — Tester le script de rejeu M2b complet
+- job_output
+- bash — Lire les résultats Quartus de mlp_block
+- bash — Rapports de timing internes et E/S du bloc
+- … et 4 autres
+
+**Synthèse produite :**
+
+⏵ Attente de la synthèse `mlp_block` pipeline
 
 ## 3. Travail accompli
 
@@ -106,6 +161,9 @@
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/run_mlp_tile.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-tuile-mlp-fpga.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/rapport-tuile-mlp-fpga.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_block.sv` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/gen_mlp_complet_fpga.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_mlp_full.sv` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -149,7 +207,7 @@
 - **T1** Vérifier la date système et le corpus de validation
 - **T1** Corriger et exécuter l'outil de mesure
 - **T1** Relancer l'outil et inspecter les estimations
-- … et 64 autres
+- … et 79 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -277,7 +335,7 @@
 
 ## 5. Erreurs rencontrées
 
-10 sorties en erreur ou divergentes. Les premières :
+13 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : __pycache__/ *.pyc .venv/ *.egg-info/ /build/ /dist/ reports/*.tmp models/ data/ qtrinet-core/target/  # Traces de session : la copie brute reste sur disque (volumineuse, binaire), # le digest markdow
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/poids-fixe-fpga/mesure_quant.py", line 8, in <module>     from tools import drvm ModuleNotFound
@@ -289,6 +347,9 @@
 - **T2** : 59:    logic [31:0]        attendu [0:P-1]; 61:    string fweights, fx, fexpect; 120:            if (got !== attendu[k]) begin 122:                    $display("  DIVERGENT acc[%0d] = %0d (0x%08x), at
 - **T2** : valid rc=0 tuile : P=40 NIN=224 NB=8 AW=8 fichiers : sim/mlp_tile/up/weights.hex | sim/mlp_tile/up/x.hex | sim/mlp_tile/up/expect.hex cycles cumulés (2 passages) : 454 RESULTAT : OK — P=40 NIN=224, 2 
 - **T2** : valid rc=0 tuile : P=40 NIN=2304 NB=8 AW=12 fichiers : sim/mlp_tile/down/weights.hex | sim/mlp_tile/down/x.hex | sim/mlp_tile/down/expect.hex cycles cumulés (2 passages) : 4614 RESULTAT : OK — P=40 NI
+- **T3** : sx 0.02220876385846476 sh 0.04871063658669719 s_up 0.0016578309179291011 ratio 0.0007558590475001989 M 793 S 20 B max abs 2902951 int32 max 2147483647 acc1 max 92564 qh diff count 9 of 2304 max diff 1
+- **T3** : rc=1   DIVERGENT hidden[0] = 17, attendu 18   DIVERGENT acc_down[0] = 12180 (0x00002f94), attendu 12181 (0x00002f95) cycles up : 17864 (58 groupes), down : 14328 (6 groupes) comparaisons : 2320 sortie
+- **T3** : neg rc=1 cycles up : 24824 (58 groupes), down : 15048 (6 groupes) comparaisons : 2320 sorties up + 240 accumulateurs down RESULTAT : ECHEC — 2 divergence(s) FATAL: tb/tb_mlp_full.sv:284: divergence ML
 
 ## 6. Commits
 

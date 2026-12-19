@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 31.2 h |
+| Durée | 31.9 h |
 | Tours | 9 |
-| Messages | 1343 |
-| Appels d'outils | 1469 |
-| Fichiers touchés | 84 |
-| Commandes | 1103 |
+| Messages | 1383 |
+| Appels d'outils | 1533 |
+| Fichiers touchés | 87 |
+| Commandes | 1141 |
 | Sous-agents | 75 |
-| Commits | 44 |
+| Commits | 45 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -381,7 +381,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ### Tour 9 — fais tout "4. Suite immédiate"
 
-*137 appels d'outils.* Actions notables :
+*201 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check state, sessions, resources, GPU and FPGA artifacts
@@ -397,11 +397,11 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - bash — Inspect N1 corpus generation and next-action options
 - bash — Inspect N2 corpora/diagnostic and R31 failure details
 - bash — Inspect N2 eval, corpora and A6.2 30B resources
-- … et 119 autres
+- … et 178 autres
 
 **Synthèse produite :**
 
-⏵ Je mesure le contrôle de déterminisme CPU N1 (3 exemples, deux passes) et collecte les SHA
+⏵ Je mets à jour le plan de session et je committe les suites immédiates
 
 ## 3. Travail accompli
 
@@ -409,15 +409,15 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 3 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-b-intelligence.md` | 3 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 3 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 3 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 6 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 3 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -473,7 +473,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
@@ -483,7 +483,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 4 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-3mo-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_seed2.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x.md` | 2 | 0 |
@@ -491,8 +491,11 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_20x_train.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/prereg-etape0-maxoctets.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_gpu1.sh` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 8 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_cpu.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-3mo-seed2.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -614,7 +617,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1063 autres
+- … et 1101 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -742,7 +745,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ## 5. Erreurs rencontrées
 
-73 sorties en erreur ou divergentes. Les premières :
+74 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -806,4 +809,5 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - Journal — digest de session des suites Sophontic" | tail -4; echo RC:${PIPESTATUS[0]}; git status -sb | head -5; git push origin s/v7 2>&1 | tail -2
 - REFONTE DOCS — en-cours/manques/roadmap courts et référencés, archive détaillée du 19/12, capacités réelles, blocs fonctionnels surface/matriciel (POC + plan FP
 - REFONTE DOCS — horodatage en-cours corrigé (13 h 55 HNE)" | tail -3; echo RC:${PIPESTATUS[0]}; git push origin s/v7 2>&1 | tail -2; git status -sb | head -4; gi
+- SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3m
 

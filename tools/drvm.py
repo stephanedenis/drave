@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import mmap
 import os
 import struct
@@ -44,7 +45,20 @@ SECTIONS = ("model", "graph", "tensors", "execution")
 # moteur Rust (le moteur numpy, lui, refuse les routes).
 CLES_RACINE = frozenset({"format", "version", *SECTIONS, "rsn"})
 CLES_GRAPHE = frozenset({"blocks", "regions", "routes", "heads", "thought", "bridge"})
-CLES_BLOC = frozenset({"id", "kind", "inputs", "outputs", "impl", "contrat"})
+CLES_BLOC = frozenset({"id", "kind", "inputs", "outputs", "impl", "contrat",
+                       "bloc_fonctionnel"})
+# Champ OPTIONNEL `bloc_fonctionnel` d'un bloc (P0, docs/theorie/blocs-fonctionnels.md).
+# Absent : rien ne change. Présent : validé strictement, clés fermées, aucun profil
+# ni aucune couche exposée hors surface, trace interne refusée par défaut.
+CLES_BLOC_FONCTIONNEL = frozenset({
+    "surface", "profils", "profil_actif", "couches", "surface_exposee",
+    "trace", "tolerance",
+})
+CLES_BF_SURFACE = frozenset({"entree", "sortie"})
+CLES_BF_COUCHE = frozenset({"nom", "activation"})
+CLES_BF_TRACE = frozenset({"surface", "interne"})
+PROFILS_BF = frozenset({"matriciel", "natif"})
+SURFACES_BF = frozenset({"surface_entree", "surface_sortie"})
 CLES_EXECUTION = frozenset({"activation", "placement", "cache", "replay", "import"})
 CLES_THOUGHT = frozenset({"steps"})
 CLES_REGION = frozenset({"id", "blocks"})
@@ -191,6 +205,68 @@ def _valide_rsn(rsn: Any) -> None:
             raise DRVMError(f"kind de bloc rsn inconnu : {kind}")
 
 
+def valide_bloc_fonctionnel(bf: Any, ou: str = "bloc_fonctionnel") -> None:
+    """Valide le champ optionnel `bloc_fonctionnel` (clés fermées, valeurs strictes)."""
+    _objet(ou, bf)
+    _cles_fermees(ou, bf, CLES_BLOC_FONCTIONNEL)
+    for cle in CLES_BLOC_FONCTIONNEL:
+        _cle_absente(ou, bf, cle)
+    surface = _objet(f"{ou}.surface", bf["surface"])
+    _cles_fermees(f"{ou}.surface", surface, CLES_BF_SURFACE)
+    for cle in ("entree", "sortie"):
+        v = _cle_absente(f"{ou}.surface", surface, cle)
+        if not isinstance(v, str) or not v:
+            raise DRVMError(f"{ou}.surface.{cle} invalide : {v!r}")
+    profils = bf["profils"]
+    if not isinstance(profils, list) or not profils:
+        raise DRVMError(f"{ou}.profils doit être une liste non vide")
+    vus = set()
+    for p in profils:
+        if not isinstance(p, str) or p not in PROFILS_BF:
+            raise DRVMError(f"profil inconnu dans {ou}.profils : {p!r}")
+        if p in vus:
+            raise DRVMError(f"profil dupliqué dans {ou}.profils : {p}")
+        vus.add(p)
+    actif = bf["profil_actif"]
+    if not isinstance(actif, str) or actif not in vus:
+        raise DRVMError(f"{ou}.profil_actif hors profils : {actif!r}")
+    couches = bf["couches"]
+    if not isinstance(couches, list) or not couches:
+        raise DRVMError(f"{ou}.couches doit être une liste non vide")
+    for i, c in enumerate(couches):
+        _objet(f"une couche de {ou}", c)
+        _cles_fermees(f"une couche de {ou}", c, CLES_BF_COUCHE)
+        nom = _cle_absente(f"une couche de {ou}", c, "nom")
+        if not isinstance(nom, str) or not nom:
+            raise DRVMError(f"{ou}.couches[{i}].nom invalide : {nom!r}")
+        if "activation" in c:
+            a = c["activation"]
+            if not isinstance(a, str) or not a:
+                raise DRVMError(f"{ou}.couches[{i}].activation invalide : {a!r}")
+    exposee = bf["surface_exposee"]
+    if not isinstance(exposee, list) or not all(isinstance(x, str) for x in exposee):
+        raise DRVMError(f"{ou}.surface_exposee doit être une liste de chaînes")
+    vus_s = set()
+    for x in exposee:
+        if x not in SURFACES_BF:
+            raise DRVMError(f"couche exposée hors surface dans {ou} : {x}")
+        if x in vus_s:
+            raise DRVMError(f"surface exposée dupliquée dans {ou} : {x}")
+        vus_s.add(x)
+    trace = _objet(f"{ou}.trace", bf["trace"])
+    _cles_fermees(f"{ou}.trace", trace, CLES_BF_TRACE)
+    for cle in ("surface", "interne"):
+        _cle_absente(f"{ou}.trace", trace, cle)
+    if not isinstance(trace["surface"], bool) or trace["surface"] is not True:
+        raise DRVMError(f"{ou}.trace.surface doit être true")
+    if not isinstance(trace["interne"], bool) or trace["interne"] is not False:
+        raise DRVMError(f"{ou}.trace.interne doit être false (trace interne par défaut refusée)")
+    tol = bf["tolerance"]
+    if (not isinstance(tol, (int, float)) or isinstance(tol, bool)
+            or not math.isfinite(tol) or not tol > 0):
+        raise DRVMError(f"tolerance de {ou} invalide : {tol!r}")
+
+
 def _valide(manifest: dict[str, Any]) -> None:
     """Refuse ce que le lecteur ne sait pas exécuter — il ne l'ignore jamais."""
     _objet("le manifeste", manifest)
@@ -248,6 +324,9 @@ def _valide(manifest: dict[str, Any]) -> None:
             if (not isinstance(tolerance, (int, float)) or isinstance(tolerance, bool)
                     or not tolerance >= 0):
                 raise DRVMError(f"contrat.tolerance invalide : {tolerance!r} (bloc {b['id']})")
+        if "bloc_fonctionnel" in b:
+            valide_bloc_fonctionnel(b["bloc_fonctionnel"],
+                                    f"bloc_fonctionnel du bloc {b['id']}")
         for port in ("inputs", "outputs"):
             _chaines(f"{port} du bloc {b['id']}", _cle_absente("bloc", b, port))
     regions = graphe["regions"]

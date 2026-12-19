@@ -13,18 +13,18 @@
 
 | programme | acquis (détail → [`capacites.md`](capacites.md)) | reste / prochaine action | page |
 |---|---|---|---|
-| **A — le moteur** | bus, DRVM/DRVF, trace/rejeu, ordonnanceur opt-in, A1–A8 mesurés ; A5.4 4/4 JTAG, 4 cartes, 8/8 cages | **A5.4** lien 40G/optique/DAC-CDR ; **A6.2** robustesse, calibration, 30B ; **A3.4** runtime Colab (compte fourni) ; **A8.3e** défaut/opt-in ; **plan FPGA** | [A](roadmap-a-moteur.md) |
+| **A — le moteur** | bus, DRVM/DRVF, trace/rejeu, ordonnanceur opt-in, A1–A8 mesurés ; P0 DRVM/bloc fonctionnel validé, A/B MLP réel ×6,24 ; P1 ring simulé 5 hops bit-exact ; A5.4 horloge 312,5 MHz, loopback 4/4, 3 liens DAC, P2-lite MLP int8 413 M20K (21 %) | **A5.4** NIC/AOC, 0/2 liens, design 2 ports, RTL dense/ring réel ; **A6.2** robustesse, 30B (politique quantifiée +0,006 PPL dans le bruit) ; **A3.4** runtime Colab ; **A8.3e** ; **P0** exposer `Bloc`/moteur | [A](roadmap-a-moteur.md) |
 | **B — l'intelligence** | étage 1 : R0.7 398 langues 0,9687, B1–B12, I01–I13/Interlingua ; B13 : 183/183 portes internes, gold neuronal | **B10.3** encodeur ; **B13** T15/T132/T133 ; **B1.5** corpus ; **J4** 41 désaccords | [B](roadmap-b-intelligence.md) |
-| **N — le natif** | DRVM N0, `drave-n0` 11,47 M, N3 couvert, N1 classique défaut, N6.6f preuve 42/42, N6.7 clos, N4 règles couvertes | **N1/N2/N4** seuils ; **R31** SFT ; **N6.6f** intégration ; **N6.3** V14 ; **N5** gelé | [N](roadmap-n-natif.md) |
-| **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R1.2-1024 2,6256 ; R4.1–R4.3 ; R21/R22/R31 prototypes synthétiques | **R31** SFT ≥ 80 %/contrôles ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
+| **N — le natif** | DRVM N0, `drave-n0` 11,47 M, N3 couvert, N1 classique défaut, **N1 neural 20× 16/61 F1 0,5225**, N6.6f preuve 42/42, N6.7 clos, N4 règles couvertes | **N1** second seed/16k ; **N2** 3mo 2 graines négatives + val appariée pire que large → dette de domaine, ne pas relancer 3mo ; **N4** zéro-shot ; **N6.6f** intégration ; **N6.3** V14 ; **N5** gelé | [N](roadmap-n-natif.md) |
+| **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R1.2-1024 2,6256 ; R4.1–R4.3 ; R21/R22/R31 prototypes synthétiques ; R31 diagnostic fait | **R31** éval `max_octets` 112/variante gelée, ≥ 80 %/contrôles ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 | **I — les interactions** | I01–I13 mesurés/clos ; Interlingua 713 tests, `porte-interlingua` 128 tests | aucune — clôturé le 18/12 | [I](programme-i.md) |
 | **S / L / D** | S v7 61/61 types ; L R0.7 398 langues ; D inventaire, 3/3 DE Panini | **S** référents/rétro-traduction ; **L** signature V14 21 langues ; **D** Dracula FR, diff Panini, Les Misérables/Vingt mille lieues | [backlog](backlog/index.md) |
 
 ## Priorités maintenant (19/12)
 
-1. **P0 — blocs fonctionnels** : contrat surface native/intérieur multicouche natif ou matriciel, prototype et tests P1–P6 ([`blocs-fonctionnels.md`](../theorie/blocs-fonctionnels.md)).
-2. **FPGA — P1 puis modèle** : fiabiliser le lien 40G (A5.4), puis bus/ring (`liste-h`, DRVF), ensuite bloc dense 11 M et FFN creux ([`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md)).
-3. **Qualité N/R** : N2 val appariée/second seed, N1 corpus/contrastif, R31 diagnostic des contrôles, R22/R21 sur corpus réel ; `porte-perturbation` comme définition du fini.
+1. **P0 — blocs fonctionnels, fait 19/12** : champ DRVM validé Rust/Python, A/B réel MLP 224→2304→224 (écart 3,1e-15, 0,991 ms matriciel vs 6,189 ms natif, ×6,24) ; reste exposer `Bloc`/moteur et étendre l'A/B ([`blocs-fonctionnels.md`](../theorie/blocs-fonctionnels.md)).
+2. **FPGA — P1 simulé, matériel A5.4** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; banc hôte P1 (DRVF→`liste-h` ×2,86, 5 hops bit-exact, 12/12 négatifs) ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; reste isoler NIC/AOC, RTL dense/ring réel ([`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md)).
+3. **Qualité N/R** : N1 20× positif mais second seed/16k à confirmer ; N2 3mo seed2 négatif + val appariée pire que large → dette de domaine, ne pas relancer 3mo ; R31 diagnostic fait, éval 112 corrige le format `resumer` mais pas 8/24/contrôles → variante gelée `repondre→inconnu` ; A6.2 politique quantifiée +0,006 PPL dans le bruit, 30B non relancé ; R22/R21 sur corpus réel.
 4. **Décisions humaines** : J4, Panini, R4.4, T15/B13, A3.4 Colab.
 5. **Entretien** : `capacites.md` (acquis), `manques.md` (écarts), `en-cours.md` (maintenant) ; ne dupliquer aucun détail dans la roadmap.
 

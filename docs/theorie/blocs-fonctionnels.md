@@ -75,12 +75,12 @@ Règles :
 
 La porte shell `porte-bloc-fonctionnel.sh` reste à créer (voir [`roadmap.md`](../pilotage/roadmap.md) « Priorités ») ; en attendant, les tests unitaires du prototype doivent couvrir P1–P6.
 
-## 6. Premier pas
+## 6. Premier pas (mis à jour 19/12)
 
-1. **Prototype POC livré** : [`tools/bloc_fonctionnel.py`](../../tools/bloc_fonctionnel.py) et [`tools/tests/test_bloc_fonctionnel.py`](../../tools/tests/test_bloc_fonctionnel.py) (pile 2 couches, profils `matriciel` et `natif`, surface exposée, trace/rejeu de surface, contrôles P1–P6 ; 6 tests verts, `--porte` code 0).
-2. **À faire** : ajouter le champ optionnel `bloc_fonctionnel` au manifeste DRVM et le vérifier dans le chargeur (`drave-core/src/drvm.rs` ou équivalent) sans modifier les blocs existants.
-3. **À faire** : mesurer un **A/B** sur un petit bloc réel (par exemple le MLP du modèle 11 M ou un encodeur de format) et écrire la fiche.
-4. Alors seulement, brancher le plan FPGA des blocs fonctionnels ([`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md)).
+1. **POC livré** : [`tools/bloc_fonctionnel.py`](../../tools/bloc_fonctionnel.py) et [`tools/tests/test_bloc_fonctionnel.py`](../../tools/tests/test_bloc_fonctionnel.py) (pile 2 couches, profils `matriciel` et `natif`, surface exposée, trace/rejeu de surface, contrôles P1–P6 ; 6 tests verts, `--porte` code 0).
+2. **DRVM — fait** : champ optionnel `bloc_fonctionnel` validé strictement dans `drave-core/src/drvm.rs` et `tools/drvm.py` (clés fermées, 10 refus nommés, anciens manifestes inchangés ; `cargo test --release` 175 verts, pytest 14 + 30 sous-tests) ; le chargeur lit `work/n2h/base-propre.drvm` (19 blocs, 126 tenseurs, 47 259 392 o) sans changement. **Reste** : exposer le champ dans `Bloc` et le brancher au moteur (surface seule, trace/rejeu DRVF de surface, refus des couches internes).
+3. **A/B réel — fait** : MLP 224→2304→224 du bloc `b0` de `base-propre.drvm` (SHA-256 `4577eb03…ffe880`) : écart max **3,1086e-15** ≤ 1e-4, médian **0,9914 ms** matriciel vs **6,1891 ms** natif (×6,24), **1 539 événements / 12 312 o** vs **2 752 valeurs / 11 008 o**, poids/entrée/dimension/profil modifiés refusés ([rapport](../../reports/rapport-bloc-fonctionnel-drvm.md)). **Limite** : un seul FFN f32 CPU, natif Python/numpy, pas le moteur complet ni GPU/FPGA.
+4. **À faire** : étendre l'A/B à l'attention/modèle complet et brancher le plan FPGA ([`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md)).
 
 ## Voir aussi
 

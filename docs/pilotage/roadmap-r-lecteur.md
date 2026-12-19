@@ -9,7 +9,7 @@
 | **R1.1–R1.2** | fenêtre native, curriculum de contexte, tokenisation | 🔬 | R1.2-1024 = 2,6256 (point isolé) ; viser 1 000 octets stable ; R13 octets décidé |
 | **R2.1** | mémoire de travail/gist : table d'entités, concurrents, gist appris | 🔬 | 2 graines table 30/30, gist 93,3 %, gist160 46,7 %, 32 sections OOM ; à éprouver sur corpus réel |
 | **R2.2** | mémoire épisodique/relecture : store, éviction, relecture | 🔬 | 2 graines relecture 29–30/30 (122 j) sur synthétique ; retrieval non scopé/bruité à tester |
-| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24, SFT court 8/24 mais contrôles 62–70/72 ; viser ≥ 80 % tenu à l'écart ; R3.2 après |
+| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24, SFT court 8/24, contrôles 62–70/72 ; diagnostic fait ; **éval 112** : format `resumer` 6/6 mais 8/24 et contrôles inchangés → variante gelée `repondre→inconnu` + checkpoints intermédiaires ; viser ≥ 80 % tenu à l'écart ; R3.2 après ([diagnostic](../../reports/rapport-r31-diagnostic-sft.md) · [éval 112](../../reports/rapport-r31-eval-maxoctets.md)) |
 | **R4.1–R4.4** | tableaux, code, maths, vision/OCR | ✅ / 🔬 | R4.1–R4.3 mesurés ; **R4.4** : 10 pages scannées réelles avec vérité humaine manquent |
 | **R5.1–R5.2** | lecture croisée multi-documents, lecture en traduction | ⏳ | après R3 et B10.3 ; chrF > 39,6 |
 

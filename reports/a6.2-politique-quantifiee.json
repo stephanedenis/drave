@@ -1,0 +1,1712 @@
+{
+ "schema": "drave.a6.2-politique-quantifiee",
+ "version": 1,
+ "ligne": "A6.2",
+ "date": "2026-12-19T20:48:03+00:00",
+ "duree_mesure_s": 109.091,
+ "dispositif": {
+  "modele": {
+   "chemin": "work/n2h/base-propre.drvm",
+   "octets_fichier": 47278428,
+   "sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+   "n_blocks": 6,
+   "n_experts": 8,
+   "top_k_oracle": 2,
+   "d_model": 224,
+   "expert_hidden": 288,
+   "parametres_experts_par_expert_et_par_bloc": [
+    194112,
+    194112,
+    194112,
+    194112,
+    194112,
+    194112
+   ],
+   "tenseurs_experts_quantifies": [
+    "ffn.gate.weight",
+    "ffn.gate.bias",
+    "ffn.up.weight",
+    "ffn.up.bias",
+    "ffn.down.weight"
+   ],
+   "tenseurs_partages_non_quantifies": [
+    "router.weight",
+    "router.bias",
+    "down.bias"
+   ]
+  },
+  "formats": {
+   "naif": "int4 symétrique G=32, échelle f32 = max(|groupe|)/7",
+   "clipping_mse": "int4 symétrique G=32, échelle = alpha*max(|groupe|)/7, alpha choisi par groupe sur la MSE de reconstruction",
+   "asymetrique_sans_zero": "int4 G=32, niveaux signés -8..7, sans zéro-point, échelle = max(max/7, -min/8)"
+  },
+  "politique": {
+   "type_features": "etat",
+   "selection": "top-1 appris (k=1)",
+   "reentrainement": "sur chaque modèle quantifié : collecte train/dev/test en routage oracle du modèle quantifié, sélection L2 sur dev, évaluation boucle fermée sur test",
+   "seed": 20261218,
+   "epochs": 250,
+   "lr": 0.05,
+   "l2_candidats": [
+    0.0001,
+    0.01
+   ]
+  },
+  "bits": 4,
+  "G": 32,
+  "alphas": [
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   1.0
+  ],
+  "methode_principale": "naif",
+  "methode_naif_reference": "identique à tools/a62_flux_int6.quantifier_modele_groupes",
+  "preregistrement": {
+   "chemin": "work/a62-politique-q/preregistrement.md",
+   "sha256_avant": "24368005d069230f282c8fb64850df1b55b70278d02803f7645c6708e2d4ef57",
+   "sha256_apres": "24368005d069230f282c8fb64850df1b55b70278d02803f7645c6708e2d4ef57",
+   "identique_avant_apres": true
+  },
+  "appareil": {
+   "device": "cpu",
+   "torch": "2.11.0+cu130",
+   "numpy": "2.4.4",
+   "nb_threads_torch": 1,
+   "n_boot": 1000
+  }
+ },
+ "resultats_corpus": {
+  "en": {
+   "corpus": {
+    "nom": "en",
+    "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_en_val.txt",
+    "octets_fichier": 2032162,
+    "seq": 128,
+    "n_train_jetons": 2048,
+    "n_dev_jetons": 512,
+    "n_test_jetons": 1024,
+    "offsets_octets": {
+     "train": [
+      0,
+      2048
+     ],
+     "dev": [
+      10000,
+      10512
+     ],
+     "test": [
+      20000,
+      21024
+     ]
+    },
+    "tailles_octets": {
+     "train": 2048,
+     "dev": 512,
+     "test": 1024
+    },
+    "fuite_octets": 0,
+    "sha256": {
+     "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+     "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+     "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+    }
+   },
+   "politique_f32": {
+    "type_features": "etat",
+    "selection": "top-1 appris (k=1)",
+    "l2_candidats": [
+     0.0001,
+     0.01
+    ],
+    "l2_choisi": 0.0001,
+    "score_dev": 0.9954,
+    "epochs": 250,
+    "lr": 0.05,
+    "seed": 20261218,
+    "norme_max_train": 16.863073,
+    "fidelite_apprise_test": {
+     "exactitude_top1": 0.993,
+     "recouvrement_top2": 0.4998,
+     "exactitude_ensemble_top2": null
+    }
+   },
+   "politiques_reentrainees": {
+    "naif": {
+     "type_features": "etat",
+     "selection": "top-1 appris (k=1)",
+     "l2_candidats": [
+      0.0001,
+      0.01
+     ],
+     "l2_choisi": 0.0001,
+     "score_dev": 0.9941,
+     "epochs": 250,
+     "lr": 0.05,
+     "seed": 20261218,
+     "norme_max_train": 16.860636,
+     "fidelite_apprise_test": {
+      "exactitude_top1": 0.9932,
+      "recouvrement_top2": 0.4998,
+      "exactitude_ensemble_top2": null
+     }
+    },
+    "clipping_mse": {
+     "type_features": "etat",
+     "selection": "top-1 appris (k=1)",
+     "l2_candidats": [
+      0.0001,
+      0.01
+     ],
+     "l2_choisi": 0.0001,
+     "score_dev": 0.9961,
+     "epochs": 250,
+     "lr": 0.05,
+     "seed": 20261218,
+     "norme_max_train": 16.853949,
+     "fidelite_apprise_test": {
+      "exactitude_top1": 0.9937,
+      "recouvrement_top2": 0.4998,
+      "exactitude_ensemble_top2": null
+     }
+    },
+    "asymetrique_sans_zero": {
+     "type_features": "etat",
+     "selection": "top-1 appris (k=1)",
+     "l2_candidats": [
+      0.0001,
+      0.01
+     ],
+     "l2_choisi": 0.0001,
+     "score_dev": 0.9967,
+     "epochs": 250,
+     "lr": 0.05,
+     "seed": 20261218,
+     "norme_max_train": 16.859885,
+     "fidelite_apprise_test": {
+      "exactitude_top1": 0.993,
+      "recouvrement_top2": 0.4998,
+      "exactitude_ensemble_top2": null
+     }
+    }
+   },
+   "flux_f32": {
+    "flux_top1_par_jeton": 4658688,
+    "flux_top2_par_jeton": 9317376,
+    "flux_dense_par_jeton": 37269504
+   },
+   "resultats": {
+    "f32_pol_f32": {
+     "description": "référence f32, politique apprise f32 top-1 k=1",
+     "modele_base": "f32",
+     "politique_source": "f32",
+     "bits_par_parametre": 32,
+     "G": null,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 4658688,
+     "flux_constant_attendu": null,
+     "flux_constant_ok": null,
+     "perplexite_test": 32.2952,
+     "nll_moyen_test": 3.47492,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.0,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.0,
+      "ic95_bas": 0.0,
+      "ic95_haut": 0.0
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "naif_pol_f32": {
+     "description": "naif int4 G=32, politique apprise f32 top-1 k=1",
+     "modele_base": "naif",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 32.4768,
+     "nll_moyen_test": 3.48053,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.005623,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.00561,
+      "ic95_bas": -0.01641,
+      "ic95_haut": 0.02867
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "clipping_mse_pol_f32": {
+     "description": "clipping_mse int4 G=32, politique apprise f32 top-1 k=1",
+     "modele_base": "clipping_mse",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 31.8228,
+     "nll_moyen_test": 3.46018,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": -0.014628,
+     "delta_nll_vs_f32": {
+      "delta_moyen": -0.01474,
+      "ic95_bas": -0.03657,
+      "ic95_haut": 0.01058
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "asymetrique_sans_zero_pol_f32": {
+     "description": "asymetrique_sans_zero int4 G=32, politique apprise f32 top-1 k=1",
+     "modele_base": "asymetrique_sans_zero",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 32.6215,
+     "nll_moyen_test": 3.48497,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.010104,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.01005,
+      "ic95_bas": -0.01216,
+      "ic95_haut": 0.03268
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "alpha1_pol_f32": {
+     "description": "contrôle alpha=1 (clipping_mse ALPHAS=(1.0,)), politique f32",
+     "modele_base": "clipping_mse_alpha1",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 32.4768,
+     "nll_moyen_test": 3.48053,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.005623,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.00561,
+      "ic95_bas": -0.01606,
+      "ic95_haut": 0.02811
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "naif_pol_quant": {
+     "description": "naif int4 G=32, politique RÉENTRAÎNÉE sur ce modèle quantifié, top-1 k=1",
+     "modele_base": "naif",
+     "politique_source": "quant:naif",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 32.4704,
+     "nll_moyen_test": 3.48033,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.005425,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.00541,
+      "ic95_bas": -0.01676,
+      "ic95_haut": 0.02944
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "clipping_mse_pol_quant": {
+     "description": "clipping_mse int4 G=32, politique RÉENTRAÎNÉE sur ce modèle quantifié, top-1 k=1",
+     "modele_base": "clipping_mse",
+     "politique_source": "quant:clipping_mse",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 31.796,
+     "nll_moyen_test": 3.45934,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": -0.015457,
+     "delta_nll_vs_f32": {
+      "delta_moyen": -0.01558,
+      "ic95_bas": -0.03981,
+      "ic95_haut": 0.00717
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "asymetrique_sans_zero_pol_quant": {
+     "description": "asymetrique_sans_zero int4 G=32, politique RÉENTRAÎNÉE sur ce modèle quantifié, top-1 k=1",
+     "modele_base": "asymetrique_sans_zero",
+     "politique_source": "quant:asymetrique_sans_zero",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 32.6496,
+     "nll_moyen_test": 3.48583,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.010974,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.01091,
+      "ic95_bas": -0.01093,
+      "ic95_haut": 0.0345
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "poids_aleatoires_pol_f32": {
+     "description": "contrôle négatif : poids d'experts aléatoires, politique f32",
+     "modele_base": "poids_aleatoires",
+     "politique_source": "f32",
+     "bits_par_parametre": 32,
+     "G": null,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 4658688,
+     "flux_constant_attendu": null,
+     "flux_constant_ok": null,
+     "perplexite_test": 62.6681,
+     "nll_moyen_test": 4.13785,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.940477,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.66293,
+      "ic95_bas": 0.54082,
+      "ic95_haut": 0.77138
+     },
+     "reference_f32_du_run": 32.2952
+    },
+    "poids_aleatoires_pol_quant": {
+     "description": "contrôle négatif renforcé : poids d'experts aléatoires, politique réentraînée sur ce modèle corrompu",
+     "modele_base": "poids_aleatoires",
+     "politique_source": "poids_aleatoires",
+     "bits_par_parametre": 32,
+     "G": null,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 4658688,
+     "flux_constant_attendu": null,
+     "flux_constant_ok": null,
+     "perplexite_test": 62.848,
+     "nll_moyen_test": 4.14072,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.946048,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.6658,
+      "ic95_bas": 0.55306,
+      "ic95_haut": 0.77201
+     },
+     "reference_f32_du_run": 32.2952
+    }
+   },
+   "stats_quantifications": {
+    "naif": {
+     "schema": "int4_g32_naif",
+     "methode": "naif",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "alphas": null,
+     "n_tenseurs_experts": 30,
+     "n_echelles": 291168,
+     "alpha_counts": null,
+     "echelle_min": 0.00394272,
+     "echelle_max": 0.04229904,
+     "echelle_moyenne": 0.01756236,
+     "erreur_abs_max": 0.02014132,
+     "erreur_rel_max": 0.07119207,
+     "erreur_rel_moyenne": 0.0693692
+    },
+    "clipping_mse": {
+     "schema": "int4_g32_clipping_mse",
+     "methode": "clipping_mse",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "alphas": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+     ],
+     "n_tenseurs_experts": 30,
+     "n_echelles": 291168,
+     "alpha_counts": {
+      "0.70": 0,
+      "0.75": 0,
+      "0.80": 19,
+      "0.85": 6639,
+      "0.90": 69978,
+      "0.95": 128802,
+      "1.00": 85730
+     },
+     "echelle_min": 0.00354844,
+     "echelle_max": 0.04018409,
+     "echelle_moyenne": 0.01668746,
+     "erreur_abs_max": 0.03669725,
+     "erreur_rel_max": 0.13642944,
+     "erreur_rel_moyenne": 0.11795842
+    },
+    "asymetrique_sans_zero": {
+     "schema": "int4_g32_asymetrique_sans_zero",
+     "methode": "asymetrique_sans_zero",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "alphas": null,
+     "n_tenseurs_experts": 30,
+     "n_echelles": 291168,
+     "alpha_counts": null,
+     "echelle_min": 0.00349056,
+     "echelle_max": 0.03880249,
+     "echelle_moyenne": 0.01661969,
+     "erreur_abs_max": 0.01922363,
+     "erreur_rel_max": 0.07115743,
+     "erreur_rel_moyenne": 0.06419452
+    }
+   },
+   "controles": {
+    "split": {
+     "offsets_octets": {
+      "train": [
+       0,
+       2048
+      ],
+      "dev": [
+       10000,
+       10512
+      ],
+      "test": [
+       20000,
+       21024
+      ]
+     },
+     "tailles_octets": {
+      "train": 2048,
+      "dev": 512,
+      "test": 1024
+     },
+     "fuite_octets": 0,
+     "sha256": {
+      "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+      "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+      "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+     }
+    },
+    "reference_f32": {
+     "ppl_f32_attendue": 32.2952,
+     "ppl_f32_mesuree": 32.2952,
+     "f32_reproduite": true,
+     "ppl_naif_attendu": 32.4768,
+     "ppl_naif_mesuree": 32.4768,
+     "naif_reproduit": true,
+     "references_formats": {
+      "f32_pol_f32": {
+       "attendu": 32.2952,
+       "mesure": 32.2952,
+       "reproduit": true
+      },
+      "naif_pol_f32": {
+       "attendu": 32.4768,
+       "mesure": 32.4768,
+       "reproduit": true
+      },
+      "clipping_mse_pol_f32": {
+       "attendu": 31.8228,
+       "mesure": 31.8228,
+       "reproduit": true
+      },
+      "asymetrique_sans_zero_pol_f32": {
+       "attendu": 32.6215,
+       "mesure": 32.6215,
+       "reproduit": true
+      }
+     },
+     "calcule_sur_taille_reduite": false
+    },
+    "alpha1_naif": {
+     "methode": "clipping_mse ALPHAS=(1.0,)",
+     "ecart_max_tenseurs_vs_naif": 2.9802322387695312e-08,
+     "identique_bit_a_bit_vs_naif": false,
+     "n_echelles": 291168,
+     "ppl_mesuree": 32.4768,
+     "ppl_naif_attendu": 32.4768,
+     "ppl_naif_mesure": 32.4768,
+     "ppl_reproduite": true,
+     "note": "contrôle PPL : alpha=1 et naïf reproduisent la référence ; l'égalité bit-à-bit des tenseurs dépend de l'ordre des opérations flottantes (alpha/qmax vs max_abs/qmax)"
+    },
+    "determinisme": {
+     "naif": {
+      "quantification": {
+       "ecart_max_tenseurs_2_passes": 0.0,
+       "stats_identiques_2_passes": true,
+       "echelles_identiques_2_passes": true
+      },
+      "politique_reentrainee": {
+       "ecart_max_Ws_2_passes": 0.0,
+       "ecart_max_Bs_2_passes": 0.0,
+       "l2_choisi_passe1": 0.0001,
+       "l2_choisi_passe2": 0.0001,
+       "l2_identique": true,
+       "score_dev_passe1": 0.9941,
+       "score_dev_passe2": 0.9941
+      },
+      "evaluation": {
+       "ppl_passe1": 32.4704,
+       "ppl_passe2_meme_politique": 32.4704,
+       "ppl_passe2_politique_reentrainee": 32.4704,
+       "ecart_ppl_meme_politique": 0.0,
+       "ecart_ppl_politique_reentrainee": 0.0
+      },
+      "deterministe": true,
+      "l2_choisi": 0.0001,
+      "ppl_reference_passe1": 32.4704
+     },
+     "clipping_mse": {
+      "quantification": {
+       "ecart_max_tenseurs_2_passes": 0.0,
+       "stats_identiques_2_passes": true,
+       "echelles_identiques_2_passes": true
+      },
+      "politique_reentrainee": {
+       "ecart_max_Ws_2_passes": 0.0,
+       "ecart_max_Bs_2_passes": 0.0,
+       "l2_choisi_passe1": 0.0001,
+       "l2_choisi_passe2": 0.0001,
+       "l2_identique": true,
+       "score_dev_passe1": 0.9961,
+       "score_dev_passe2": 0.9961
+      },
+      "evaluation": {
+       "ppl_passe1": 31.796,
+       "ppl_passe2_meme_politique": 31.796,
+       "ppl_passe2_politique_reentrainee": 31.796,
+       "ecart_ppl_meme_politique": 0.0,
+       "ecart_ppl_politique_reentrainee": 0.0
+      },
+      "deterministe": true,
+      "l2_choisi": 0.0001,
+      "ppl_reference_passe1": 31.796
+     },
+     "asymetrique_sans_zero": {
+      "quantification": {
+       "ecart_max_tenseurs_2_passes": 0.0,
+       "stats_identiques_2_passes": true,
+       "echelles_identiques_2_passes": true
+      },
+      "politique_reentrainee": {
+       "ecart_max_Ws_2_passes": 0.0,
+       "ecart_max_Bs_2_passes": 0.0,
+       "l2_choisi_passe1": 0.0001,
+       "l2_choisi_passe2": 0.0001,
+       "l2_identique": true,
+       "score_dev_passe1": 0.9967,
+       "score_dev_passe2": 0.9967
+      },
+      "evaluation": {
+       "ppl_passe1": 32.6496,
+       "ppl_passe2_meme_politique": 32.6496,
+       "ppl_passe2_politique_reentrainee": 32.6496,
+       "ecart_ppl_meme_politique": 0.0,
+       "ecart_ppl_politique_reentrainee": 0.0
+      },
+      "deterministe": true,
+      "l2_choisi": 0.0001,
+      "ppl_reference_passe1": 32.6496
+     }
+    },
+    "deterministe": true,
+    "poids_aleatoires": {
+     "perplexite_pol_f32": 62.6681,
+     "perplexite_pol_reentrainee": 62.848,
+     "seuil_chute": 32.618152,
+     "critere": "PPL_poids_aleatoires > 32.618152 (1,01 × PPL f32 32.2952)",
+     "chute_pol_f32": true,
+     "chute_pol_reentrainee": true,
+     "chute_confirmee": true,
+     "stats": {
+      "seed": 424242,
+      "facteur": 1.0,
+      "erreur_abs_max": 0.336507,
+      "description": "poids d'experts réinitialisés aléatoirement (même moyenne/écart-type)"
+     }
+    },
+    "naif_identique_a_a62_flux_int6": {
+     "ecart_max_vs_a62_flux_int6": 0.0,
+     "identique_a_a62_flux_int6": true,
+     "n_echelles_a62_flux_int6": 291168
+    },
+    "flux_constant": {
+     "attendu": 727920,
+     "mesure": 727920,
+     "ok": true,
+     "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))",
+     "octets_donnees_par_jeton": 582336,
+     "octets_echelles_par_jeton": 145584,
+     "reference_top1_f32_par_jeton": 4658688,
+     "reference_top2_f32_par_jeton": 9317376,
+     "reference_dense_f32_par_jeton": 37269504
+    }
+   },
+   "duree_mesure_s": 54.77
+  },
+  "fr": {
+   "corpus": {
+    "nom": "fr",
+    "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_val.txt",
+    "octets_fichier": 231694,
+    "seq": 128,
+    "n_train_jetons": 2048,
+    "n_dev_jetons": 512,
+    "n_test_jetons": 1024,
+    "offsets_octets": {
+     "train": [
+      0,
+      2048
+     ],
+     "dev": [
+      10000,
+      10512
+     ],
+     "test": [
+      20000,
+      21024
+     ]
+    },
+    "tailles_octets": {
+     "train": 2048,
+     "dev": 512,
+     "test": 1024
+    },
+    "fuite_octets": 0,
+    "sha256": {
+     "train": "5f438d9ddb2a715f8957a0586e2f471a88621b353c9ae86adb80585d0434679c",
+     "dev": "a79ed46216641c893a59c8c9c2e56a062ad9a8a20c24944078547fbf3e425f86",
+     "test": "ba51d5bc42e67fcfed29efcf8c02b7246e2be8b5d66675fbdee2d5bf8056b510"
+    }
+   },
+   "politique_f32": {
+    "type_features": "etat",
+    "selection": "top-1 appris (k=1)",
+    "l2_candidats": [
+     0.0001,
+     0.01
+    ],
+    "l2_choisi": 0.0001,
+    "score_dev": 0.9948,
+    "epochs": 250,
+    "lr": 0.05,
+    "seed": 20261218,
+    "norme_max_train": 16.762376,
+    "fidelite_apprise_test": {
+     "exactitude_top1": 0.9904,
+     "recouvrement_top2": 0.4996,
+     "exactitude_ensemble_top2": null
+    }
+   },
+   "politiques_reentrainees": {
+    "naif": {
+     "type_features": "etat",
+     "selection": "top-1 appris (k=1)",
+     "l2_candidats": [
+      0.0001,
+      0.01
+     ],
+     "l2_choisi": 0.0001,
+     "score_dev": 0.9932,
+     "epochs": 250,
+     "lr": 0.05,
+     "seed": 20261218,
+     "norme_max_train": 16.761483,
+     "fidelite_apprise_test": {
+      "exactitude_top1": 0.9884,
+      "recouvrement_top2": 0.4995,
+      "exactitude_ensemble_top2": null
+     }
+    },
+    "clipping_mse": {
+     "type_features": "etat",
+     "selection": "top-1 appris (k=1)",
+     "l2_candidats": [
+      0.0001,
+      0.01
+     ],
+     "l2_choisi": 0.0001,
+     "score_dev": 0.9941,
+     "epochs": 250,
+     "lr": 0.05,
+     "seed": 20261218,
+     "norme_max_train": 16.764805,
+     "fidelite_apprise_test": {
+      "exactitude_top1": 0.9915,
+      "recouvrement_top2": 0.4997,
+      "exactitude_ensemble_top2": null
+     }
+    },
+    "asymetrique_sans_zero": {
+     "type_features": "etat",
+     "selection": "top-1 appris (k=1)",
+     "l2_candidats": [
+      0.0001,
+      0.01
+     ],
+     "l2_choisi": 0.0001,
+     "score_dev": 0.9893,
+     "epochs": 250,
+     "lr": 0.05,
+     "seed": 20261218,
+     "norme_max_train": 16.759916,
+     "fidelite_apprise_test": {
+      "exactitude_top1": 0.9865,
+      "recouvrement_top2": 0.4994,
+      "exactitude_ensemble_top2": null
+     }
+    }
+   },
+   "flux_f32": {
+    "flux_top1_par_jeton": 4658688,
+    "flux_top2_par_jeton": 9317376,
+    "flux_dense_par_jeton": 37269504
+   },
+   "resultats": {
+    "f32_pol_f32": {
+     "description": "référence f32, politique apprise f32 top-1 k=1",
+     "modele_base": "f32",
+     "politique_source": "f32",
+     "bits_par_parametre": 32,
+     "G": null,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 4658688,
+     "flux_constant_attendu": null,
+     "flux_constant_ok": null,
+     "perplexite_test": 3.9254,
+     "nll_moyen_test": 1.36747,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.0,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.0,
+      "ic95_bas": 0.0,
+      "ic95_haut": 0.0
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "naif_pol_f32": {
+     "description": "naif int4 G=32, politique apprise f32 top-1 k=1",
+     "modele_base": "naif",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 3.9899,
+     "nll_moyen_test": 1.38378,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.016431,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.01631,
+      "ic95_bas": -0.00057,
+      "ic95_haut": 0.03563
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "clipping_mse_pol_f32": {
+     "description": "clipping_mse int4 G=32, politique apprise f32 top-1 k=1",
+     "modele_base": "clipping_mse",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 4.0371,
+     "nll_moyen_test": 1.39551,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.028456,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.02805,
+      "ic95_bas": 0.01221,
+      "ic95_haut": 0.04229
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "asymetrique_sans_zero_pol_f32": {
+     "description": "asymetrique_sans_zero int4 G=32, politique apprise f32 top-1 k=1",
+     "modele_base": "asymetrique_sans_zero",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 3.9698,
+     "nll_moyen_test": 1.37871,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.011311,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.01124,
+      "ic95_bas": -0.00548,
+      "ic95_haut": 0.02925
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "alpha1_pol_f32": {
+     "description": "contrôle alpha=1 (clipping_mse ALPHAS=(1.0,)), politique f32",
+     "modele_base": "clipping_mse_alpha1",
+     "politique_source": "f32",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 3.9899,
+     "nll_moyen_test": 1.38378,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.016431,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.01631,
+      "ic95_bas": 8e-05,
+      "ic95_haut": 0.03446
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "naif_pol_quant": {
+     "description": "naif int4 G=32, politique RÉENTRAÎNÉE sur ce modèle quantifié, top-1 k=1",
+     "modele_base": "naif",
+     "politique_source": "quant:naif",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 3.9837,
+     "nll_moyen_test": 1.38221,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.014852,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.01474,
+      "ic95_bas": -0.00266,
+      "ic95_haut": 0.03483
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "clipping_mse_pol_quant": {
+     "description": "clipping_mse int4 G=32, politique RÉENTRAÎNÉE sur ce modèle quantifié, top-1 k=1",
+     "modele_base": "clipping_mse",
+     "politique_source": "quant:clipping_mse",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 4.0253,
+     "nll_moyen_test": 1.39259,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.02545,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.02512,
+      "ic95_bas": 0.011,
+      "ic95_haut": 0.03971
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "asymetrique_sans_zero_pol_quant": {
+     "description": "asymetrique_sans_zero int4 G=32, politique RÉENTRAÎNÉE sur ce modèle quantifié, top-1 k=1",
+     "modele_base": "asymetrique_sans_zero",
+     "politique_source": "quant:asymetrique_sans_zero",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 727920,
+     "flux_constant_attendu": 727920,
+     "flux_constant_ok": true,
+     "perplexite_test": 3.9676,
+     "nll_moyen_test": 1.37817,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 0.01075,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 0.0107,
+      "ic95_bas": -0.00744,
+      "ic95_haut": 0.03003
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "poids_aleatoires_pol_f32": {
+     "description": "contrôle négatif : poids d'experts aléatoires, politique f32",
+     "modele_base": "poids_aleatoires",
+     "politique_source": "f32",
+     "bits_par_parametre": 32,
+     "G": null,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 4658688,
+     "flux_constant_attendu": null,
+     "flux_constant_ok": null,
+     "perplexite_test": 26.0807,
+     "nll_moyen_test": 3.2612,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 5.644087,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 1.89373,
+      "ic95_bas": 1.79702,
+      "ic95_haut": 1.99043
+     },
+     "reference_f32_du_run": 3.9254
+    },
+    "poids_aleatoires_pol_quant": {
+     "description": "contrôle négatif renforcé : poids d'experts aléatoires, politique réentraînée sur ce modèle corrompu",
+     "modele_base": "poids_aleatoires",
+     "politique_source": "poids_aleatoires",
+     "bits_par_parametre": 32,
+     "G": null,
+     "mode_politique": "appris",
+     "k_experts_par_jeton_par_bloc": 1,
+     "experts_par_jeton_total": 6,
+     "octets_experts_par_jeton": 4658688,
+     "flux_constant_attendu": null,
+     "flux_constant_ok": null,
+     "perplexite_test": 26.1415,
+     "nll_moyen_test": 3.26353,
+     "tokens_test": 1016,
+     "ecart_relatif_ppl_vs_f32": 5.659576,
+     "delta_nll_vs_f32": {
+      "delta_moyen": 1.89606,
+      "ic95_bas": 1.79925,
+      "ic95_haut": 1.9927
+     },
+     "reference_f32_du_run": 3.9254
+    }
+   },
+   "stats_quantifications": {
+    "naif": {
+     "schema": "int4_g32_naif",
+     "methode": "naif",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "alphas": null,
+     "n_tenseurs_experts": 30,
+     "n_echelles": 291168,
+     "alpha_counts": null,
+     "echelle_min": 0.00394272,
+     "echelle_max": 0.04229904,
+     "echelle_moyenne": 0.01756236,
+     "erreur_abs_max": 0.02014132,
+     "erreur_rel_max": 0.07119207,
+     "erreur_rel_moyenne": 0.0693692
+    },
+    "clipping_mse": {
+     "schema": "int4_g32_clipping_mse",
+     "methode": "clipping_mse",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "alphas": [
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+     ],
+     "n_tenseurs_experts": 30,
+     "n_echelles": 291168,
+     "alpha_counts": {
+      "0.70": 0,
+      "0.75": 0,
+      "0.80": 19,
+      "0.85": 6639,
+      "0.90": 69978,
+      "0.95": 128802,
+      "1.00": 85730
+     },
+     "echelle_min": 0.00354844,
+     "echelle_max": 0.04018409,
+     "echelle_moyenne": 0.01668746,
+     "erreur_abs_max": 0.03669725,
+     "erreur_rel_max": 0.13642944,
+     "erreur_rel_moyenne": 0.11795842
+    },
+    "asymetrique_sans_zero": {
+     "schema": "int4_g32_asymetrique_sans_zero",
+     "methode": "asymetrique_sans_zero",
+     "bits_par_parametre": 4,
+     "G": 32,
+     "alphas": null,
+     "n_tenseurs_experts": 30,
+     "n_echelles": 291168,
+     "alpha_counts": null,
+     "echelle_min": 0.00349056,
+     "echelle_max": 0.03880249,
+     "echelle_moyenne": 0.01661969,
+     "erreur_abs_max": 0.01922363,
+     "erreur_rel_max": 0.07115743,
+     "erreur_rel_moyenne": 0.06419452
+    }
+   },
+   "controles": {
+    "split": {
+     "offsets_octets": {
+      "train": [
+       0,
+       2048
+      ],
+      "dev": [
+       10000,
+       10512
+      ],
+      "test": [
+       20000,
+       21024
+      ]
+     },
+     "tailles_octets": {
+      "train": 2048,
+      "dev": 512,
+      "test": 1024
+     },
+     "fuite_octets": 0,
+     "sha256": {
+      "train": "5f438d9ddb2a715f8957a0586e2f471a88621b353c9ae86adb80585d0434679c",
+      "dev": "a79ed46216641c893a59c8c9c2e56a062ad9a8a20c24944078547fbf3e425f86",
+      "test": "ba51d5bc42e67fcfed29efcf8c02b7246e2be8b5d66675fbdee2d5bf8056b510"
+     }
+    },
+    "reference_f32": {
+     "ppl_f32_attendue": 3.9254,
+     "ppl_f32_mesuree": 3.9254,
+     "f32_reproduite": true,
+     "ppl_naif_attendu": 3.9899,
+     "ppl_naif_mesuree": 3.9899,
+     "naif_reproduit": true,
+     "references_formats": {
+      "f32_pol_f32": {
+       "attendu": 3.9254,
+       "mesure": 3.9254,
+       "reproduit": true
+      },
+      "naif_pol_f32": {
+       "attendu": 3.9899,
+       "mesure": 3.9899,
+       "reproduit": true
+      },
+      "clipping_mse_pol_f32": {
+       "attendu": 4.0371,
+       "mesure": 4.0371,
+       "reproduit": true
+      },
+      "asymetrique_sans_zero_pol_f32": {
+       "attendu": 3.9698,
+       "mesure": 3.9698,
+       "reproduit": true
+      }
+     },
+     "calcule_sur_taille_reduite": false
+    },
+    "alpha1_naif": {
+     "methode": "clipping_mse ALPHAS=(1.0,)",
+     "ecart_max_tenseurs_vs_naif": 2.9802322387695312e-08,
+     "identique_bit_a_bit_vs_naif": false,
+     "n_echelles": 291168,
+     "ppl_mesuree": 3.9899,
+     "ppl_naif_attendu": 3.9899,
+     "ppl_naif_mesure": 3.9899,
+     "ppl_reproduite": true,
+     "note": "contrôle PPL : alpha=1 et naïf reproduisent la référence ; l'égalité bit-à-bit des tenseurs dépend de l'ordre des opérations flottantes (alpha/qmax vs max_abs/qmax)"
+    },
+    "determinisme": {
+     "naif": {
+      "quantification": {
+       "ecart_max_tenseurs_2_passes": 0.0,
+       "stats_identiques_2_passes": true,
+       "echelles_identiques_2_passes": true
+      },
+      "politique_reentrainee": {
+       "ecart_max_Ws_2_passes": 0.0,
+       "ecart_max_Bs_2_passes": 0.0,
+       "l2_choisi_passe1": 0.0001,
+       "l2_choisi_passe2": 0.0001,
+       "l2_identique": true,
+       "score_dev_passe1": 0.9932,
+       "score_dev_passe2": 0.9932
+      },
+      "evaluation": {
+       "ppl_passe1": 3.9837,
+       "ppl_passe2_meme_politique": 3.9837,
+       "ppl_passe2_politique_reentrainee": 3.9837,
+       "ecart_ppl_meme_politique": 0.0,
+       "ecart_ppl_politique_reentrainee": 0.0
+      },
+      "deterministe": true,
+      "l2_choisi": 0.0001,
+      "ppl_reference_passe1": 3.9837
+     },
+     "clipping_mse": {
+      "quantification": {
+       "ecart_max_tenseurs_2_passes": 0.0,
+       "stats_identiques_2_passes": true,
+       "echelles_identiques_2_passes": true
+      },
+      "politique_reentrainee": {
+       "ecart_max_Ws_2_passes": 0.0,
+       "ecart_max_Bs_2_passes": 0.0,
+       "l2_choisi_passe1": 0.0001,
+       "l2_choisi_passe2": 0.0001,
+       "l2_identique": true,
+       "score_dev_passe1": 0.9941,
+       "score_dev_passe2": 0.9941
+      },
+      "evaluation": {
+       "ppl_passe1": 4.0253,
+       "ppl_passe2_meme_politique": 4.0253,
+       "ppl_passe2_politique_reentrainee": 4.0253,
+       "ecart_ppl_meme_politique": 0.0,
+       "ecart_ppl_politique_reentrainee": 0.0
+      },
+      "deterministe": true,
+      "l2_choisi": 0.0001,
+      "ppl_reference_passe1": 4.0253
+     },
+     "asymetrique_sans_zero": {
+      "quantification": {
+       "ecart_max_tenseurs_2_passes": 0.0,
+       "stats_identiques_2_passes": true,
+       "echelles_identiques_2_passes": true
+      },
+      "politique_reentrainee": {
+       "ecart_max_Ws_2_passes": 0.0,
+       "ecart_max_Bs_2_passes": 0.0,
+       "l2_choisi_passe1": 0.0001,
+       "l2_choisi_passe2": 0.0001,
+       "l2_identique": true,
+       "score_dev_passe1": 0.9893,
+       "score_dev_passe2": 0.9893
+      },
+      "evaluation": {
+       "ppl_passe1": 3.9676,
+       "ppl_passe2_meme_politique": 3.9676,
+       "ppl_passe2_politique_reentrainee": 3.9676,
+       "ecart_ppl_meme_politique": 0.0,
+       "ecart_ppl_politique_reentrainee": 0.0
+      },
+      "deterministe": true,
+      "l2_choisi": 0.0001,
+      "ppl_reference_passe1": 3.9676
+     }
+    },
+    "deterministe": true,
+    "poids_aleatoires": {
+     "perplexite_pol_f32": 26.0807,
+     "perplexite_pol_reentrainee": 26.1415,
+     "seuil_chute": 3.964654,
+     "critere": "PPL_poids_aleatoires > 3.964654 (1,01 × PPL f32 3.9254)",
+     "chute_pol_f32": true,
+     "chute_pol_reentrainee": true,
+     "chute_confirmee": true,
+     "stats": {
+      "seed": 424242,
+      "facteur": 1.0,
+      "erreur_abs_max": 0.336507,
+      "description": "poids d'experts réinitialisés aléatoirement (même moyenne/écart-type)"
+     }
+    },
+    "naif_identique_a_a62_flux_int6": {
+     "ecart_max_vs_a62_flux_int6": 0.0,
+     "identique_a_a62_flux_int6": true,
+     "n_echelles_a62_flux_int6": 291168
+    },
+    "flux_constant": {
+     "attendu": 727920,
+     "mesure": 727920,
+     "ok": true,
+     "formule": "flux = k * somme_blocs(somme_tenseurs(ceil(n_exp*bits/8) + ceil(n_exp/G)*4))",
+     "octets_donnees_par_jeton": 582336,
+     "octets_echelles_par_jeton": 145584,
+     "reference_top1_f32_par_jeton": 4658688,
+     "reference_top2_f32_par_jeton": 9317376,
+     "reference_dense_f32_par_jeton": 37269504
+    }
+   },
+   "duree_mesure_s": 53.961
+  }
+ },
+ "verdict": {
+  "code": "POSITIF_POLITIQUE_QUANTIFIEE_EN_ET_FR",
+  "positif": true,
+  "positif_principal": true,
+  "positif_secondaire": false,
+  "methode_principale": "naif",
+  "candidats_positifs": [
+   "naif"
+  ],
+  "secondaires_positifs": [],
+  "critere": "PPL test EN <= 32.4768 ET PPL test FR <= 3.9899 (références naïf, politique f32)",
+  "seuils": {
+   "EN_max": 32.4768,
+   "FR_max": 3.9899
+  },
+  "tableau_reentrainees": {
+   "naif": {
+    "cle": "naif_pol_quant",
+    "perplexite_en": 32.4704,
+    "perplexite_fr": 3.9837,
+    "en_ok": true,
+    "fr_ok": true,
+    "positif_conjoint": true,
+    "gain_abs_vs_naif_en": 0.0064,
+    "gain_abs_vs_naif_fr": 0.0062,
+    "gain_relatif_vs_naif_en": 0.000197,
+    "gain_relatif_vs_naif_fr": 0.001554,
+    "naif_mesure_en": 32.4768,
+    "naif_mesure_fr": 3.9899,
+    "seuils_manques": []
+   },
+   "clipping_mse": {
+    "cle": "clipping_mse_pol_quant",
+    "perplexite_en": 31.796,
+    "perplexite_fr": 4.0253,
+    "en_ok": true,
+    "fr_ok": false,
+    "positif_conjoint": false,
+    "gain_abs_vs_naif_en": 0.6808,
+    "gain_abs_vs_naif_fr": -0.0354,
+    "gain_relatif_vs_naif_en": 0.020963,
+    "gain_relatif_vs_naif_fr": -0.008872,
+    "naif_mesure_en": 32.4768,
+    "naif_mesure_fr": 3.9899,
+    "seuils_manques": [
+     "fr>3.9899"
+    ]
+   },
+   "asymetrique_sans_zero": {
+    "cle": "asymetrique_sans_zero_pol_quant",
+    "perplexite_en": 32.6496,
+    "perplexite_fr": 3.9676,
+    "en_ok": false,
+    "fr_ok": true,
+    "positif_conjoint": false,
+    "gain_abs_vs_naif_en": -0.1728,
+    "gain_abs_vs_naif_fr": 0.0223,
+    "gain_relatif_vs_naif_en": -0.005321,
+    "gain_relatif_vs_naif_fr": 0.005589,
+    "naif_mesure_en": 32.4768,
+    "naif_mesure_fr": 3.9899,
+    "seuils_manques": [
+     "en>32.4768"
+    ]
+   }
+  },
+  "note": "le verdict principal porte sur naif_pol_quant ; les formats clipping_mse et asymetrique_sans_zero sont exploratoires et jugés sur le même critère conjoint"
+ },
+ "controles": {
+  "reference_f32": {
+   "en": {
+    "ppl_f32_attendue": 32.2952,
+    "ppl_f32_mesuree": 32.2952,
+    "f32_reproduite": true,
+    "ppl_naif_attendu": 32.4768,
+    "ppl_naif_mesuree": 32.4768,
+    "naif_reproduit": true,
+    "references_formats": {
+     "f32_pol_f32": {
+      "attendu": 32.2952,
+      "mesure": 32.2952,
+      "reproduit": true
+     },
+     "naif_pol_f32": {
+      "attendu": 32.4768,
+      "mesure": 32.4768,
+      "reproduit": true
+     },
+     "clipping_mse_pol_f32": {
+      "attendu": 31.8228,
+      "mesure": 31.8228,
+      "reproduit": true
+     },
+     "asymetrique_sans_zero_pol_f32": {
+      "attendu": 32.6215,
+      "mesure": 32.6215,
+      "reproduit": true
+     }
+    },
+    "calcule_sur_taille_reduite": false
+   },
+   "fr": {
+    "ppl_f32_attendue": 3.9254,
+    "ppl_f32_mesuree": 3.9254,
+    "f32_reproduite": true,
+    "ppl_naif_attendu": 3.9899,
+    "ppl_naif_mesuree": 3.9899,
+    "naif_reproduit": true,
+    "references_formats": {
+     "f32_pol_f32": {
+      "attendu": 3.9254,
+      "mesure": 3.9254,
+      "reproduit": true
+     },
+     "naif_pol_f32": {
+      "attendu": 3.9899,
+      "mesure": 3.9899,
+      "reproduit": true
+     },
+     "clipping_mse_pol_f32": {
+      "attendu": 4.0371,
+      "mesure": 4.0371,
+      "reproduit": true
+     },
+     "asymetrique_sans_zero_pol_f32": {
+      "attendu": 3.9698,
+      "mesure": 3.9698,
+      "reproduit": true
+     }
+    },
+    "calcule_sur_taille_reduite": false
+   }
+  },
+  "alpha1_naif": {
+   "en": {
+    "methode": "clipping_mse ALPHAS=(1.0,)",
+    "ecart_max_tenseurs_vs_naif": 2.9802322387695312e-08,
+    "identique_bit_a_bit_vs_naif": false,
+    "n_echelles": 291168,
+    "ppl_mesuree": 32.4768,
+    "ppl_naif_attendu": 32.4768,
+    "ppl_naif_mesure": 32.4768,
+    "ppl_reproduite": true,
+    "note": "contrôle PPL : alpha=1 et naïf reproduisent la référence ; l'égalité bit-à-bit des tenseurs dépend de l'ordre des opérations flottantes (alpha/qmax vs max_abs/qmax)"
+   },
+   "fr": {
+    "methode": "clipping_mse ALPHAS=(1.0,)",
+    "ecart_max_tenseurs_vs_naif": 2.9802322387695312e-08,
+    "identique_bit_a_bit_vs_naif": false,
+    "n_echelles": 291168,
+    "ppl_mesuree": 3.9899,
+    "ppl_naif_attendu": 3.9899,
+    "ppl_naif_mesure": 3.9899,
+    "ppl_reproduite": true,
+    "note": "contrôle PPL : alpha=1 et naïf reproduisent la référence ; l'égalité bit-à-bit des tenseurs dépend de l'ordre des opérations flottantes (alpha/qmax vs max_abs/qmax)"
+   }
+  },
+  "determinisme": {
+   "en": {
+    "naif": {
+     "quantification": {
+      "ecart_max_tenseurs_2_passes": 0.0,
+      "stats_identiques_2_passes": true,
+      "echelles_identiques_2_passes": true
+     },
+     "politique_reentrainee": {
+      "ecart_max_Ws_2_passes": 0.0,
+      "ecart_max_Bs_2_passes": 0.0,
+      "l2_choisi_passe1": 0.0001,
+      "l2_choisi_passe2": 0.0001,
+      "l2_identique": true,
+      "score_dev_passe1": 0.9941,
+      "score_dev_passe2": 0.9941
+     },
+     "evaluation": {
+      "ppl_passe1": 32.4704,
+      "ppl_passe2_meme_politique": 32.4704,
+      "ppl_passe2_politique_reentrainee": 32.4704,
+      "ecart_ppl_meme_politique": 0.0,
+      "ecart_ppl_politique_reentrainee": 0.0
+     },
+     "deterministe": true,
+     "l2_choisi": 0.0001,
+     "ppl_reference_passe1": 32.4704
+    },
+    "clipping_mse": {
+     "quantification": {
+      "ecart_max_tenseurs_2_passes": 0.0,
+      "stats_identiques_2_passes": true,
+      "echelles_identiques_2_passes": true
+     },
+     "politique_reentrainee": {
+      "ecart_max_Ws_2_passes": 0.0,
+      "ecart_max_Bs_2_passes": 0.0,
+      "l2_choisi_passe1": 0.0001,
+      "l2_choisi_passe2": 0.0001,
+      "l2_identique": true,
+      "score_dev_passe1": 0.9961,
+      "score_dev_passe2": 0.9961
+     },
+     "evaluation": {
+      "ppl_passe1": 31.796,
+      "ppl_passe2_meme_politique": 31.796,
+      "ppl_passe2_politique_reentrainee": 31.796,
+      "ecart_ppl_meme_politique": 0.0,
+      "ecart_ppl_politique_reentrainee": 0.0
+     },
+     "deterministe": true,
+     "l2_choisi": 0.0001,
+     "ppl_reference_passe1": 31.796
+    },
+    "asymetrique_sans_zero": {
+     "quantification": {
+      "ecart_max_tenseurs_2_passes": 0.0,
+      "stats_identiques_2_passes": true,
+      "echelles_identiques_2_passes": true
+     },
+     "politique_reentrainee": {
+      "ecart_max_Ws_2_passes": 0.0,
+      "ecart_max_Bs_2_passes": 0.0,
+      "l2_choisi_passe1": 0.0001,
+      "l2_choisi_passe2": 0.0001,
+      "l2_identique": true,
+      "score_dev_passe1": 0.9967,
+      "score_dev_passe2": 0.9967
+     },
+     "evaluation": {
+      "ppl_passe1": 32.6496,
+      "ppl_passe2_meme_politique": 32.6496,
+      "ppl_passe2_politique_reentrainee": 32.6496,
+      "ecart_ppl_meme_politique": 0.0,
+      "ecart_ppl_politique_reentrainee": 0.0
+     },
+     "deterministe": true,
+     "l2_choisi": 0.0001,
+     "ppl_reference_passe1": 32.6496
+    }
+   },
+   "fr": {
+    "naif": {
+     "quantification": {
+      "ecart_max_tenseurs_2_passes": 0.0,
+      "stats_identiques_2_passes": true,
+      "echelles_identiques_2_passes": true
+     },
+     "politique_reentrainee": {
+      "ecart_max_Ws_2_passes": 0.0,
+      "ecart_max_Bs_2_passes": 0.0,
+      "l2_choisi_passe1": 0.0001,
+      "l2_choisi_passe2": 0.0001,
+      "l2_identique": true,
+      "score_dev_passe1": 0.9932,
+      "score_dev_passe2": 0.9932
+     },
+     "evaluation": {
+      "ppl_passe1": 3.9837,
+      "ppl_passe2_meme_politique": 3.9837,
+      "ppl_passe2_politique_reentrainee": 3.9837,
+      "ecart_ppl_meme_politique": 0.0,
+      "ecart_ppl_politique_reentrainee": 0.0
+     },
+     "deterministe": true,
+     "l2_choisi": 0.0001,
+     "ppl_reference_passe1": 3.9837
+    },
+    "clipping_mse": {
+     "quantification": {
+      "ecart_max_tenseurs_2_passes": 0.0,
+      "stats_identiques_2_passes": true,
+      "echelles_identiques_2_passes": true
+     },
+     "politique_reentrainee": {
+      "ecart_max_Ws_2_passes": 0.0,
+      "ecart_max_Bs_2_passes": 0.0,
+      "l2_choisi_passe1": 0.0001,
+      "l2_choisi_passe2": 0.0001,
+      "l2_identique": true,
+      "score_dev_passe1": 0.9941,
+      "score_dev_passe2": 0.9941
+     },
+     "evaluation": {
+      "ppl_passe1": 4.0253,
+      "ppl_passe2_meme_politique": 4.0253,
+      "ppl_passe2_politique_reentrainee": 4.0253,
+      "ecart_ppl_meme_politique": 0.0,
+      "ecart_ppl_politique_reentrainee": 0.0
+     },
+     "deterministe": true,
+     "l2_choisi": 0.0001,
+     "ppl_reference_passe1": 4.0253
+    },
+    "asymetrique_sans_zero": {
+     "quantification": {
+      "ecart_max_tenseurs_2_passes": 0.0,
+      "stats_identiques_2_passes": true,
+      "echelles_identiques_2_passes": true
+     },
+     "politique_reentrainee": {
+      "ecart_max_Ws_2_passes": 0.0,
+      "ecart_max_Bs_2_passes": 0.0,
+      "l2_choisi_passe1": 0.0001,
+      "l2_choisi_passe2": 0.0001,
+      "l2_identique": true,
+      "score_dev_passe1": 0.9893,
+      "score_dev_passe2": 0.9893
+     },
+     "evaluation": {
+      "ppl_passe1": 3.9676,
+      "ppl_passe2_meme_politique": 3.9676,
+      "ppl_passe2_politique_reentrainee": 3.9676,
+      "ecart_ppl_meme_politique": 0.0,
+      "ecart_ppl_politique_reentrainee": 0.0
+     },
+     "deterministe": true,
+     "l2_choisi": 0.0001,
+     "ppl_reference_passe1": 3.9676
+    }
+   }
+  },
+  "deterministe": true,
+  "poids_aleatoires": {
+   "en": {
+    "perplexite_pol_f32": 62.6681,
+    "perplexite_pol_reentrainee": 62.848,
+    "seuil_chute": 32.618152,
+    "critere": "PPL_poids_aleatoires > 32.618152 (1,01 × PPL f32 32.2952)",
+    "chute_pol_f32": true,
+    "chute_pol_reentrainee": true,
+    "chute_confirmee": true
+   },
+   "fr": {
+    "perplexite_pol_f32": 26.0807,
+    "perplexite_pol_reentrainee": 26.1415,
+    "seuil_chute": 3.964654,
+    "critere": "PPL_poids_aleatoires > 3.964654 (1,01 × PPL f32 3.9254)",
+    "chute_pol_f32": true,
+    "chute_pol_reentrainee": true,
+    "chute_confirmee": true
+   }
+  },
+  "poids_aleatoires_chute_confirmee": true,
+  "naif_identique_a_a62_flux_int6": {
+   "en": {
+    "ecart_max_vs_a62_flux_int6": 0.0,
+    "identique_a_a62_flux_int6": true,
+    "n_echelles_a62_flux_int6": 291168
+   },
+   "fr": {
+    "ecart_max_vs_a62_flux_int6": 0.0,
+    "identique_a_a62_flux_int6": true,
+    "n_echelles_a62_flux_int6": 291168
+   }
+  },
+  "flux_constant": {
+   "attendu": 727920,
+   "mesures": {
+    "en": 727920,
+    "fr": 727920
+   },
+   "ok": true
+  },
+  "modele_original_intact": true,
+  "modele_original_sha256_avant": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "modele_original_sha256_apres": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "modele_original_sha256_identique": true,
+  "modele_original_sha256_attendu": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "modele_original_sha256_attendu_ok": true,
+  "script_a62_flux_int6_sha256_avant": "b1fdae549c3bd46ee0cc3a9f5fe97546f8c63ed3b2238c7924beb6ddef19638c",
+  "script_a62_flux_int6_sha256_apres": "b1fdae549c3bd46ee0cc3a9f5fe97546f8c63ed3b2238c7924beb6ddef19638c",
+  "script_a62_flux_int6_intact": true,
+  "refus": {
+   "methode_invalide": {
+    "statut": "METHODE_INVALIDE"
+   },
+   "alphas_vide": {
+    "statut": "ALPHAS_INVALIDE"
+   },
+   "alphas_zero": {
+    "statut": "ALPHAS_INVALIDE"
+   },
+   "alphas_sup1": {
+    "statut": "ALPHAS_INVALIDE"
+   },
+   "alphas_nan": {
+    "statut": "ALPHAS_INVALIDE"
+   },
+   "bits_invalide_5": {
+    "statut": "BITS_INVALIDE"
+   },
+   "groupe_24": {
+    "statut": "GROUPE_INVALIDE"
+   },
+   "tenseur_nan": {
+    "statut": "VALEUR_NON_FINIE"
+   },
+   "tenseur_inf": {
+    "statut": "VALEUR_NON_FINIE"
+   },
+   "tenseur_vide": {
+    "statut": "TENSEUR_VIDE"
+   },
+   "ne_zero": {
+    "statut": "NE_INVALIDE"
+   },
+   "divisibilite_expert": {
+    "statut": "DIVISIBILITE_EXPERT"
+   },
+   "axe_expert_inconnu": {
+    "statut": "AXE_EXPERT_INCONNU"
+   }
+  },
+  "refus_tous_nommes": true,
+  "json_strict": {
+   "nan_rejete": true,
+   "inf_rejete": true,
+   "serialisation_stricte": true
+  },
+  "dispositif_complet": true
+ },
+ "limites": [
+  "petit modèle local 11,8 M paramètres (6 blocs, 8 experts, top-2), pas le 30B",
+  "1 024 jetons de test par corpus (8 séquences de 128), un seul corpus EN et un FR court",
+  "une seule graine ; politique réentraînée sur train/dev du modèle quantifié, risque de sur-ajustement au petit corpus",
+  "PTQ sans réentraînement des poids ; politique linéaire par bloc (features d'état)",
+  "le flux 727 920 o/jeton est un compte d'octets (données + échelles f32), pas une mesure matérielle"
+ ]
+}

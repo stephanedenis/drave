@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1203 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1212 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -47,6 +47,7 @@
 | [rapport-a6.2-int4-robustesse-en2.md](rapport-a6.2-int4-robustesse-en2.md) | A6.2 — robustesse int4 groupé G=32 : NÉGATIF qualité sur `wikitext2_test.txt` et `corpus_en.txt` |
 | [rapport-a6.2-int4-robustesse.md](rapport-a6.2-int4-robustesse.md) | A6.2 — robustesse de int4 groupé G=32 : porte tenue sur A (graine 7), négatif nommé sur B (corpus FR) |
 | [rapport-a6.2-latence.md](rapport-a6.2-latence.md) | A6.2 — latence réelle des régimes de flux (petit MoE, CPU) : le flux d'octets n'est pas corrélé au temps ici |
+| [rapport-a6.2-politique-quantifiee.md](rapport-a6.2-politique-quantifiee.md) | A6.2 — Politique apprise top-1 réentraînée sur modèle quantifié int4 G=32 : positif conjoint EN+FR (gain faible) |
 | [rapport-a6.2-residence.md](rapport-a6.2-residence.md) | A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures |
 | [rapport-a6.2-routage-appris.md](rapport-a6.2-routage-appris.md) | A6.2 — routage appris avec le coût de flux : ÷2 d'experts routés au mieux sur le petit MoE local, pas de run 30B |
 | [rapport-a80-audit-final.md](rapport-a80-audit-final.md) | A8.0 — audit final : 19/33, les 14 restantes classées |
@@ -139,6 +140,7 @@
 | [rapport-bilan-natif.md](rapport-bilan-natif.md) | Le bilan du 16/11 — le natif : le diagnostic est tranché |
 | [rapport-bilan-nuit.md](rapport-bilan-nuit.md) | Le bilan de la nuit du 14 au 15/11 — le tagger, la base honnête, la phase C/B |
 | [rapport-bilan-semaine.md](rapport-bilan-semaine.md) | Le bilan de la semaine (07 → 15/11) — le produit gagne 3,7 points, Panini est borné, le harnais tient |
+| [rapport-bloc-fonctionnel-drvm.md](rapport-bloc-fonctionnel-drvm.md) | rapport bloc fonctionnel drvm |
 | [rapport-bloc-linguistique.md](rapport-bloc-linguistique.md) | Le bloc linguistique — 398 langues au niveau langue, un contrat pour l'heuristique et le neuronal |
 | [rapport-bloc-preuve.md](rapport-bloc-preuve.md) | Le bloc `preuve` — le monde mathématique a son contrat |
 | [rapport-boucle-raisonnement.md](rapport-boucle-raisonnement.md) | 27 h dans deux pas de raisonnement — la boucle se paie en délai, pas en jetons |
@@ -496,6 +498,7 @@
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
 | [rapport-modele-moteur.md](rapport-modele-moteur.md) | Le modèle produit ici tourne dans Drave — et se découpe |
 | [rapport-modele-natif-3-niveaux.md](rapport-modele-natif-3-niveaux.md) | N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 12/12 + miroir 12/12 & 20/20 + questions 24/24, N2 RSN 5/5 + noyau 18/18, N3 pensée 29/29 dont 4 chaînes multi-sauts, sans surface |
+| [rapport-modele-poids-fixe-fpga.md](rapport-modele-poids-fixe-fpga.md) | Modèle neuronal à poids fixe multicouche sur FPGA — faisabilité, budget et conditions |
 | [rapport-modele-reel.md](rapport-modele-reel.md) | Drave — le modèle réel expose-t-il ses grappes ? |
 | [rapport-module-fpga.md](rapport-module-fpga.md) | Cage QSFP1 du FPGA : un module présent, mais pas un module 40G optique |
 | [rapport-module-nic.md](rapport-module-nic.md) | Les modules NIC sont des **QSFP-40G-SR4** : ils émettent, mais ne reçoivent rien |
@@ -505,6 +508,7 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-40k-20x.md](rapport-n1-40k-20x.md) | N1 neural 40k sur corpus naturel plus grand (60 948) — positif pré-enregistré, seuil global non atteint |
 | [rapport-n1-40k-48k.md](rapport-n1-40k-48k.md) | N1 neural nat10 — continuation 40k/48k : 14/61 exact réel à 40k, 45/300 littérature à 48k |
 | [rapport-n1-40k-seed2.md](rapport-n1-40k-seed2.md) | N1 nat10 40k graine 2 — réplication : 13/61 exact réel, 44/300 littérature, 36/500 externe |
 | [rapport-n1-40k-seed3.md](rapport-n1-40k-seed3.md) | N1 nat10 40k graine 3 — réplication à 3 graines : 16/61 exact réel, 45/300 littérature, 39/500 externe |
@@ -522,6 +526,7 @@
 | [rapport-n1-surface.md](rapport-n1-surface.md) | N1 — la surface réelle : encodeur 64/64 déterministe, décodeur 61/64, miroir exact **28/64** (négatif nommé) ; la fuite de surface reste |
 | [rapport-n2-200k.md](rapport-n2-200k.md) | N2.ae — 200 000 pas sur le mélange 1 Go : −0,33 en domaine, −1,06 en largeur, et la porte 2,5 à un million de pas |
 | [rapport-n2-34m-distille.md](rapport-n2-34m-distille.md) | N2.r — Le 34,3 M distillé : **3,69**, le meilleur modèle de la nuit, et la courbe plate |
+| [rapport-n2-3mo-seed2.md](rapport-n2-3mo-seed2.md) | N2 3mo graine 2 + validation appariée — le négatif se reproduit, le split n'explique pas tout |
 | [rapport-n2-3mo.md](rapport-n2-3mo.md) | N2 142 M sur sous-corpus apparié 3,24 Mo — négatif nommé, encore plus mauvais |
 | [rapport-n2-anglais-34m.md](rapport-n2-anglais-34m.md) | N2.w — L'anglais à 34,3 M distillé : 3,77, et 4,18 à 512 octets |
 | [rapport-n2-anglais-distille.md](rapport-n2-anglais-distille.md) | N2.n — La distillation anglaise : 4,42 → 3,94, la chaîne complète sur 204 Mo |
@@ -1027,6 +1032,8 @@
 | [rapport-r22-store.md](rapport-r22-store.md) | R2.2 — mémoire épisodique bornée et relecture : préparation et pré-enregistrement |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
+| [rapport-r31-diagnostic-sft.md](rapport-r31-diagnostic-sft.md) | Rapport de diagnostic — SFT R31 courts (graines 1 et 2) |
+| [rapport-r31-eval-maxoctets.md](rapport-r31-eval-maxoctets.md) | R31 — étape 0 : `max_octets=112` corrige le format de `resumer`, pas l'exact ni les contrôles |
 | [rapport-r31-jeux-bornes.md](rapport-r31-jeux-bornes.md) | R31 — Jeux de restitution SFT bornés (étape 1b) |
 | [rapport-r31-jeux-courts.md](rapport-r31-jeux-courts.md) | Rapport — variante R31 courte (gist seul, prompt ≤ 1 024 octets) |
 | [rapport-r31-jeux-difficiles.md](rapport-r31-jeux-difficiles.md) | Rapport — variante difficile des jeux R31 bornés (reprise bornée) |
@@ -1083,6 +1090,7 @@
 | [rapport-ring-chan-l4.md](rapport-ring-chan-l4.md) | Le `ring_chan` correspond **exactement** au `l4` du MAC — intégration directe |
 | [rapport-ring-forwarding-sim.md](rapport-ring-forwarding-sim.md) | Le nœud de ring passe 9/9 en simulation — forwarding, TTL, destination et congestion |
 | [rapport-ring-node-dec.md](rapport-ring-node-dec.md) | Logique de décision de `ring_node` : champs et priorités |
+| [rapport-ring-p1-sim.md](rapport-ring-p1-sim.md) | Rapport — ring P1 : bus/ring 4 nœuds + hôte, codec DRVF / liste-h (19/12/2026) |
 | [rapport-ring5-bilan.md](rapport-ring5-bilan.md) | Bilan ring 5 nœuds : les 5 contrôles passent en simulation |
 | [rapport-ring5-decouverte.md](rapport-ring5-decouverte.md) | Découverte : le paquet de type 1 traverse les 5 nœuds |
 | [rapport-ring5-pass.md](rapport-ring5-pass.md) | Ring 5 nœuds : **PASS** (forwarding, TTL, mauvaise destination) |
@@ -1171,6 +1179,7 @@
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |
 | [rapport-triplet-partage.md](rapport-triplet-partage.md) | 2 ports : **deux blocages fondamentaux** — refclk HSSI et triplet partagé |
+| [rapport-tuile-mlp-fpga.md](rapport-tuile-mlp-fpga.md) | Tuile MLP dense int8 sur Stratix V — M2 bit-exact, M3 synthèse (ALM, DSP, M20K, fmax) |
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
 | [rapport-uif-ctrl-rd.md](rapport-uif-ctrl-rd.md) | Le STATUS renvoie `uif_ctrl_rd` — le `0x104` reflète notre propre contrôle, pas le PMA |
 | [rapport-uif-ctrl.md](rapport-uif-ctrl.md) | DÉBLOCAGE : `uif_ctrl = 1` (GO `0x3A=0x6`) — les registres PMA répondent `0x104` |

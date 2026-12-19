@@ -63,7 +63,20 @@ const CLES_RACINE: &[&str] = &[
 /// `rsn` reste valide comme avant ; une section `rsn` présente est lue et validée.
 const SECTIONS_REQUISES: &[&str] = &["format", "version", "model", "graph", "tensors", "execution"];
 const CLES_GRAPHE: &[&str] = &["blocks", "regions", "routes", "heads", "thought", "bridge"];
-const CLES_BLOC: &[&str] = &["id", "kind", "inputs", "outputs", "impl", "contrat"];
+const CLES_BLOC: &[&str] = &["id", "kind", "inputs", "outputs", "impl", "contrat",
+                              "bloc_fonctionnel"];
+/// Champ OPTIONNEL `bloc_fonctionnel` d'un bloc (P0, docs/theorie/blocs-fonctionnels.md).
+/// Absent : rien ne change. Présent : clés fermées, profils connus, couches exposées
+/// dans la surface seulement, trace interne refusée par défaut, tolérance > 0.
+const CLES_BLOC_FONCTIONNEL: &[&str] = &[
+    "surface", "profils", "profil_actif", "couches", "surface_exposee",
+    "trace", "tolerance",
+];
+const CLES_BF_SURFACE: &[&str] = &["entree", "sortie"];
+const CLES_BF_COUCHE: &[&str] = &["nom", "activation"];
+const CLES_BF_TRACE: &[&str] = &["surface", "interne"];
+const PROFILS_BF: &[&str] = &["matriciel", "natif"];
+const SURFACES_BF: &[&str] = &["surface_entree", "surface_sortie"];
 const CLES_EXECUTION: &[&str] = &["activation", "placement", "cache", "replay", "import"];
 const CLES_THOUGHT: &[&str] = &["steps"];
 const CLES_REGION: &[&str] = &["id", "blocks"];
@@ -131,6 +144,91 @@ fn verifie_rsn(rsn: &Json) -> Result<(), ErreurDrvm> {
         if !RSN_KINDS.contains(&kind) {
             return Err(ErreurDrvm(format!("kind de bloc rsn inconnu : {kind}")));
         }
+    }
+    Ok(())
+}
+
+fn verifie_bloc_fonctionnel(bf: &Json, id: &str) -> Result<(), ErreurDrvm> {
+    let ou = format!("bloc_fonctionnel du bloc {id}");
+    cles_fermees(&ou, bf, CLES_BLOC_FONCTIONNEL)?;
+    for c in CLES_BLOC_FONCTIONNEL {
+        if bf.get(c).is_none() {
+            return Err(ErreurDrvm(format!("clé absente : {ou}.{c}")));
+        }
+    }
+    let surface = bf.get("surface").unwrap();
+    cles_fermees(&format!("{ou}.surface"), surface, CLES_BF_SURFACE)?;
+    for c in CLES_BF_SURFACE {
+        if surface.get(c).and_then(Json::as_str).filter(|s| !s.is_empty()).is_none() {
+            return Err(ErreurDrvm(format!("{ou}.surface.{c} invalide")));
+        }
+    }
+    let profils = bf.get("profils").and_then(Json::as_array)
+        .ok_or_else(|| ErreurDrvm(format!("{ou}.profils doit être une liste")))?;
+    if profils.is_empty() {
+        return Err(ErreurDrvm(format!("{ou}.profils doit être une liste non vide")));
+    }
+    let mut vus = BTreeSet::new();
+    for p in profils {
+        let s = p.as_str().ok_or_else(|| ErreurDrvm(format!("{ou}.profils mal typé")))?;
+        if !PROFILS_BF.contains(&s) {
+            return Err(ErreurDrvm(format!("profil inconnu dans {ou} : {s}")));
+        }
+        if !vus.insert(s.to_string()) {
+            return Err(ErreurDrvm(format!("profil dupliqué dans {ou} : {s}")));
+        }
+    }
+    let actif = bf.get("profil_actif").and_then(Json::as_str)
+        .ok_or_else(|| ErreurDrvm(format!("{ou}.profil_actif invalide")))?;
+    if !vus.contains(actif) {
+        return Err(ErreurDrvm(format!("{ou}.profil_actif hors profils : {actif}")));
+    }
+    let couches = bf.get("couches").and_then(Json::as_array)
+        .ok_or_else(|| ErreurDrvm(format!("{ou}.couches doit être une liste")))?;
+    if couches.is_empty() {
+        return Err(ErreurDrvm(format!("{ou}.couches doit être une liste non vide")));
+    }
+    for c in couches {
+        cles_fermees(&format!("une couche de {ou}"), c, CLES_BF_COUCHE)?;
+        if c.get("nom").and_then(Json::as_str).filter(|s| !s.is_empty()).is_none() {
+            return Err(ErreurDrvm(format!("{ou}.couches[].nom invalide")));
+        }
+        if let Some(a) = c.get("activation") {
+            if a.as_str().filter(|s| !s.is_empty()).is_none() {
+                return Err(ErreurDrvm(format!("{ou}.couches[].activation invalide")));
+            }
+        }
+    }
+    let exposee = bf.get("surface_exposee").and_then(Json::as_array)
+        .ok_or_else(|| ErreurDrvm(format!("{ou}.surface_exposee doit être une liste")))?;
+    let mut vus_s = BTreeSet::new();
+    for x in exposee {
+        let s = x.as_str().ok_or_else(|| ErreurDrvm(format!("{ou}.surface_exposee mal typée")))?;
+        if !SURFACES_BF.contains(&s) {
+            return Err(ErreurDrvm(format!("couche exposée hors surface dans {ou} : {s}")));
+        }
+        if !vus_s.insert(s.to_string()) {
+            return Err(ErreurDrvm(format!("surface exposée dupliquée dans {ou} : {s}")));
+        }
+    }
+    let trace = bf.get("trace").ok_or_else(|| ErreurDrvm(format!("clé absente : {ou}.trace")))?;
+    cles_fermees(&format!("{ou}.trace"), trace, CLES_BF_TRACE)?;
+    for c in CLES_BF_TRACE {
+        if trace.get(c).is_none() {
+            return Err(ErreurDrvm(format!("clé absente : {ou}.trace.{c}")));
+        }
+    }
+    if !matches!(trace.get("surface"), Some(Json::Bool(true))) {
+        return Err(ErreurDrvm(format!("{ou}.trace.surface doit être true")));
+    }
+    if !matches!(trace.get("interne"), Some(Json::Bool(false))) {
+        return Err(ErreurDrvm(format!(
+            "{ou}.trace.interne doit être false (trace interne par défaut refusée)")));
+    }
+    let tol = bf.get("tolerance").and_then(Json::as_f64)
+        .ok_or_else(|| ErreurDrvm(format!("tolerance de {ou} invalide")))?;
+    if !tol.is_finite() || !(tol > 0.0) {
+        return Err(ErreurDrvm(format!("tolerance de {ou} invalide : {tol}")));
     }
     Ok(())
 }
@@ -535,6 +633,9 @@ impl Drvm {
                     }
                 }
             }
+            if let Some(bf) = x.get("bloc_fonctionnel") {
+                verifie_bloc_fonctionnel(bf, id)?;
+            }
             for port in ["inputs", "outputs"] {
                 let p = x.get(port).and_then(Json::as_array)
                     .ok_or_else(|| ErreurDrvm(format!("clé absente : bloc.{port}")))?;
@@ -814,6 +915,66 @@ mod tests {
             r#""version":0"#, r#""version":1"#)), "contrat.version non supportée");
         refuse("contrat_tolerance", &manifeste_graphe(&g.replace(
             r#""tolerance":1e-4"#, r#""tolerance":-1"#)), "contrat.tolerance invalide");
+    }
+
+    fn graphe_bf(bf: &str) -> String {
+        format!(
+            r#"{{"blocks":[{{"id":"b0","kind":"local_mixer","inputs":[],"outputs":[],"bloc_fonctionnel":{bf}}}],"regions":[{{"id":"r0","blocks":["b0"]}}],"routes":[],"heads":[],"thought":null,"bridge":null}}"#
+        )
+    }
+
+    /// Le champ `bloc_fonctionnel` est OPTIONNEL : absent, les manifestes restent
+    /// valides comme avant ; présent, il est validé strictement et tout écart est
+    /// refusé en nommant la cause.
+    #[test]
+    fn le_champ_bloc_fonctionnel_est_optionnel_et_valide() {
+        let d = std::env::temp_dir().join("drave_drvm_bf_ok.bin");
+        let bf_ok = r#"{"surface":{"entree":"surface","sortie":"rsn"},"profils":["matriciel","natif"],"profil_actif":"matriciel","couches":[{"nom":"h0","activation":"relu"},{"nom":"h1"}],"surface_exposee":["surface_entree","surface_sortie"],"trace":{"surface":true,"interne":false},"tolerance":0.0001}"#;
+        std::fs::write(&d, entete(VERSION, &manifeste_graphe(&graphe_bf(bf_ok)))).unwrap();
+        Drvm::open(&d).expect("bloc_fonctionnel valide accepté");
+        let _ = std::fs::remove_file(&d);
+
+        // ancien manifeste sans champ : inchangé et accepté
+        let d2 = std::env::temp_dir().join("drave_drvm_bf_absent.bin");
+        std::fs::write(&d2, entete(VERSION, &manifeste_graphe(&graphe_valide("input")))).unwrap();
+        Drvm::open(&d2).expect("manifeste sans bloc_fonctionnel");
+        let _ = std::fs::remove_file(&d2);
+
+        let g = graphe_bf(bf_ok);
+        refuse("bf_cle", &manifeste_graphe(&g.replace(
+            r#""tolerance":0.0001"#, r#""tolerance":0.0001,"extra":1"#)),
+            "clé inconnue dans bloc_fonctionnel du bloc b0 : extra");
+        refuse("bf_profil_inconnu", &manifeste_graphe(&g.replace(
+            r#""profils":["matriciel","natif"]"#, r#""profils":["matriciel","magique"]"#)),
+            "profil inconnu dans bloc_fonctionnel du bloc b0 : magique");
+        refuse("bf_profil_actif", &manifeste_graphe(&g.replace(
+            r#""profil_actif":"matriciel""#, r#""profil_actif":"inconnu""#)),
+            "profil_actif hors profils : inconnu");
+        refuse("bf_exposee", &manifeste_graphe(&g.replace(
+            r#""surface_exposee":["surface_entree","surface_sortie"]"#,
+            r#""surface_exposee":["couche_interne"]"#)),
+            "couche exposée hors surface");
+        refuse("bf_trace_interne", &manifeste_graphe(&g.replace(
+            r#""trace":{"surface":true,"interne":false}"#,
+            r#""trace":{"surface":true,"interne":true}"#)),
+            "trace.interne doit être false");
+        refuse("bf_tolerance", &manifeste_graphe(&g.replace(
+            r#""tolerance":0.0001"#, r#""tolerance":0"#)),
+            "tolerance de bloc_fonctionnel du bloc b0 invalide");
+        refuse("bf_profils_vides", &manifeste_graphe(&g.replace(
+            r#""profils":["matriciel","natif"]"#, r#""profils":[]"#)),
+            "profils doit être une liste non vide");
+        refuse("bf_couches_vides", &manifeste_graphe(&g.replace(
+            r#""couches":[{"nom":"h0","activation":"relu"},{"nom":"h1"}]"#,
+            r#""couches":[]"#)),
+            "couches doit être une liste non vide");
+        refuse("bf_surface_cle", &manifeste_graphe(&g.replace(
+            r#""surface":{"entree":"surface","sortie":"rsn"}"#,
+            r#""surface":{"entree":"surface","sortie":"rsn","x":1}"#)),
+            "clé inconnue dans bloc_fonctionnel du bloc b0.surface : x");
+        refuse("bf_absent_cle", &manifeste_graphe(&g.replace(
+            r#","trace":{"surface":true,"interne":false}"#, "")),
+            "clé absente : bloc_fonctionnel du bloc b0.trace");
     }
 }
 

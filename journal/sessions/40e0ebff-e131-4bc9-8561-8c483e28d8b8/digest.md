@@ -34006,3 +34006,1144 @@ started background job bash-5002
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,re\n# contrôle de fuite simple : phrases du test réel dans le train 20x (texte brut)\ntr=pathlib.Path('work/n1-naturel-20x/train.jsonl').read_text()\nreel=[json.loads(l) for l in pathlib.Path('work/n1-neural/test_reel_64.jsonl').read_text().splitlin … [543 caractères tronqués]`
+
+  ```
+test_reel dans train20x: 0 / 61
+--- R31 progress
+évaluation finale...
+évaluation finale...
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mesure le contrôle de déterminisme CPU N1 (3 exemples, deux passes) et collecte les SHA
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && export PYTHONPATH=. && for i in 1 2; do OMP_NUM_THREADS=4 ~/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_40k_20x.pt --data work/n1-neural/test_reel_64.jsonl --limite 3 --max-octets 320 --device  … [926 caractères tronqués]`
+
+  ```
+run1 rc=0 16:37:19
+run2 rc=0 16:38:38
+clés ['modele', 'data', 'parametres', 'n', 'exact', 'exact_taux', 'parse', 'parse_taux', 'faits_tp', 'faits_fp']
+sha1 9695d37436b3d764 sha2 9695d37436b3d764 identique True
+291e45d682d5bbcb1bc9379a0bc55dee6f7060f064432f710e5b246f596298e4  work/nuit-1218
+c8d59f42747557db19c665dec2e5f7be09aed9e83fe057f15d6cfe5e4f867585  work/n1-nature
+f28a1adc9bfba36da0e9d5c6a7e5ffd8f7ec8c66c37bc0ab7c913f60fe826c4f  work/nuit-1218
+24ef36a7044415784d1743141fc39ded9c838d1d6689ba29c57abbcf85d97f1f  work/nuit-1218
+  ```
+
+### 🤖 Assistant
+
+⏵ Je compile les résultats N1 20× vs 3 graines et j'écris la fiche + JSON
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,statistics,pathlib\nbase=pathlib.Path('work/nuit-1218/n1')\nsets={'reel64':('reel64','reel64'),'naturel':('naturel','naturel'),'externe':('externe','externe'),'template_random':('template_random','template_random'),'template_lexical':('template_lexical','te … [1958 caractères tronqués]`
+
+  ```
+{
+ "seed1": {
+  "reel64": {
+   "n": 61,
+   "exact": 14,
+   "exact_taux": 0.2295,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4909
+  },
+  "naturel": {
+   "n": 300,
+   "exact": 42,
+   "exact_taux": 0.14,
+   "parse": 300,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4267
+  },
+  "externe": {
+   "n": 500,
+   "exact": 32,
+   "exact_taux": 0.064,
+   "parse": 499,
+   "parse_taux": 0.998,
+   "f1_faits": 0.362
+  },
+  "template_random": {
+   "n": 200,
+   "exact": 200,
+   "exact_taux": 1.0,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 1.0
+  },
+  "template_lexical": {
+   "n": 200,
+   "exact": 192,
+   "exact_taux": 0.96,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.972
+  }
+ },
+ "seed2": {
+  "reel64": {
+   "n": 61,
+   "exact": 13,
+   "exact_taux": 0.2131,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4834
+  },
+  "naturel": {
+   "n": 300,
+   "exact": 44,
+   "exact_taux": 0.1467,
+   "parse": 300,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4157
+  },
+  "externe": {
+   "n": 500,
+   "exact": 36,
+   "exact_taux": 0.072,
+   "parse": 500,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3738
+  },
+  "template_random": {
+   "n": 200,
+   "exact": 199,
+   "exact_taux": 0.995,
+   "parse": 2
+… [1888 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je crée la fiche et le JSON stricts N1 20× (positif pré-enregistré, seuil 50 % exact non atteint)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib,statistics\nbase=pathlib.Path('work/nuit-1218/n1')\nnames={\n 'seed1':{'reel64':'q28_nat10_40k_reel64.json','naturel':'q28_nat10_40k_naturel.json','externe':'q28_nat10_40k_externe.json','template_random':'q28_nat10_40k_template_random.json', … [4295 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 29, in <module>
+KeyError: 'parametres'
+[exit code: 1]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md", "content": "# N1 neural 40k sur corpus naturel plus grand (60 948) — positif pré-enregistré, seuil global non atteint\n\n**Ligne N1** · **Verdict** : ✅ **positif pré-enregistré** (exact réel 16/61 et litté … [5023 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige le JSON N1 (paramètres dans l'éval) et le valide strict
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib,statistics\nbase=pathlib.Path('work/nuit-1218/n1')\nnames={\n 'seed1':{'reel64':'q28_nat10_40k_reel64.json','naturel':'q28_nat10_40k_naturel.json','externe':'q28_nat10_40k_externe.json','template_random':'q28_nat10_40k_template_random.json', … [4527 caractères tronqués]`
+
+  ```
+écrit reports/n1-40k-20x.json 6129
+--- R31
+évaluation finale...
+--- N2
+pas   5550 · perte 1.1563 · PPL val 3.645 · 4161 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie si l'éval R31 GPU1 progresse et j'attends N2
+
+- **bash** `{"command": "date; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; ps -eo pid,etime,pcpu,cmd | grep r31_sft | grep -v grep | head -2; ls -lt work/r31-diagnostic/eval-maxoctets-*.json 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log; echo … [180 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 16:39:41 EST
+0, 7771 MiB, 100 %
+1, 14341 MiB, 100 %
+ 264279       03:55  101 /home/stephane/gpu-env/bin/python tools/r31_sft.py --eval-seulement --init work/r31-sft/q28-r31-court.pt --max-octets 112 --maxlen 1024 --device cuda --json work/r31-diagnostic/eval-maxoctets-g1-112.json
+--- N2
+pas   5550 · perte 1.1563 · PPL val 3.645 · 4161 s
+--- A5.4
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+total 0
+drwxr-xr-x. 1 stephane stephane  212 19 déc 16:36 e40vpol
+drwxr-xr-x. 1 stephane stephane  260 19 déc 16:29 e40vdef
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre N1 20× dans capacités, manques, roadmap N et reports/README
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Natif (N)** | DRVM N0 ; `drave-n0` 11,47 M (6 blocs, octets, attention locale, FFN creux) ; N3 opérations natives (22 portes) ; N1 **classique = défaut** (3 niveaux 22/22, porte 99, miroir  … [1168 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **N1 neural sous le seuil** : 40k 3 graines 14,33 ± 1,53 exact (13–16/61), F1 0,4935 ; 48k 12,67 ± 2,08 ; critère 50 %/F1 0,5 non atteint ; **N1 classique reste défaut** → [40k s3](../../report … [597 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md", "old_string": "| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ / 🔬 | classique = défaut (3 niveaux 22/22, miroir 28/64) ; neural 40k 14,33 ± 1,53, 48k 12,67 ± 2,08 : se … [529 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 — FPGA** — [`rapport-fpga-jtag-4-sur-4.md`](rapport-fpga-jtag-4-sur-4.md) · [`rapport-fpga-40g-horloge-loopback.md`](rapport-fpga-40g-horloge-loopback.md).\n- **19/12 — suites immédiates** — [ … [684 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le budget README et l'éval R31 GPU en cours
+
+- **bash** `{"command": "wc -w reports/README.md; date; ls -lt work/r31-diagnostic/eval-maxoctets-*.json 2>/dev/null; tail -2 work/r31-diagnostic/eval-maxoctets-g1-112.log 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep r31_sft | grep -v grep | head -2; echo '--- N2'; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_ … [268 caractères tronqués]`
+
+  ```
+2800 reports/README.md
+sam 19 déc 2026 16:40:00 EST
+évaluation finale...
+ 264279       04:14  101 /home/stephane/gpu-env/bin/python tools/r31_sft.py --eval-seulement --init work/r31-sft/q28-r31-court.pt --max-octets 112 --maxlen 1024 --device cuda --json work/r31-diagnostic/eval-maxoctets-g1-112.json
+--- N2
+pas   5600 · perte 1.1474 · PPL val 3.606 · 4197 s
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends le résultat R31 g1 112 en cours et je vérifie l'avancement N2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/r31-diagnostic/eval-maxoctets-g1-112.json'); t0=time.time()\nwhile time.time()-t0<170 and not p.exists(): time.sleep(5)\nprint('g1_112',p.exists())\nPY\ndate; ls -lt work/r31-diagnostic/eval-maxoctets-*.json 2>/dev/null; echo ' … [240 caractères tronqués]`
+
+  ```
+g1_112 False
+sam 19 déc 2026 16:42:59 EST
+--- N2
+pas   5850 · perte 1.1874 · PPL val 3.659 · 4373 s
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends R31 g1 112 (10 min possibles) et je surveille N2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/r31-diagnostic/eval-maxoctets-g1-112.json'); t0=time.time()\nwhile time.time()-t0<170 and not p.exists(): time.sleep(5)\nprint('g1_112',p.exists())\nPY\ndate; ls -lt work/r31-diagnostic/eval-maxoctets-*.json 2>/dev/null; ps -eo … [300 caractères tronqués]`
+
+  ```
+g1_112 False
+sam 19 déc 2026 16:46:02 EST
+ 264279       10:16  100 /home/stephane/gpu-env/bin/python tools/r31_sft.py --eval-seulement --init work/r31-sft/q28-r31-court.pt --max-octets 112 --maxlen 1024 --device cuda --json work/r31-diagnostic/eval-maxoctets-g1-112.json
+--- N2
+pas   6100 · perte 1.0735 · PPL val 3.647 · 4549 s
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends R31 g1 112 (déjà 10 min) ; je couperai les évals 128 pour garder le rythme
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/r31-diagnostic/eval-maxoctets-g1-112.json'); t0=time.time()\nwhile time.time()-t0<170 and not p.exists(): time.sleep(5)\nprint('g1_112',p.exists())\nPY\ndate; ls -lt work/r31-diagnostic/eval-maxoctets-*.json 2>/dev/null; tail - … [384 caractères tronqués]`
+
+  ```
+g1_112 True
+sam 19 déc 2026 16:47:50 EST
+-rw-r--r--. 1 stephane stephane 36646 19 déc 16:47 work/r31-diagnostic/eval-maxoctets-g1-112.json
+évaluation finale...
+{"json": "work/r31-diagnostic/eval-maxoctets-g1-112.json", "sortie": null, "test_exactitude": "0/24", "controles_inconnu": "35/72", "duree_s": 720.853}
+--- N2
+pas   6250 · perte 1.1503 · PPL val 3.785 · 4655 s
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultat R31 112 inattendu (0/24, 35/72) ; j'arrête les évals suivantes et j'analyse
+
+- **job_kill** `{"job_id": "bash-5002", "reason": "R31 g1 112 donne 0/24 et 35/72 ; analyser avant de continuer 128/g2"}`
+
+  ```
+requested cancellation of job bash-5002
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/r31-diagnostic/eval-maxoctets-g1-112.json'))\nprint('keys',list(d.keys()))\nprint('max_octets',d.get('max_octets'),'dispositif',d.get('dispositif'))\nfor k in ['test','controles','reference_96','resultats']:\n if k in d:\n  v=d[k]; p … [734 caractères tronqués]`
+
+  ```
+keys ['schema', 'version', 'outil', 'date', 'format', 'parametres', 'criteres_pre_enregistres', 'checkpoint', 'val', 'test', 'controles', 'comparaison_baseline', 'duree_s']
+max_octets None dispositif None
+test {'n': 24, 'exactitude': {'ok': 0, 'n': 24, 'taux': 0.0}, 'contenu': {'ok': 0, 'n': 24, 'taux': 0.0}, 'citation': {'ok': 1, 'n': 24, 'taux': 0.041667}, 'format': {'ok': 1, 'n': 24, 'taux': 0.041667}, 'refus_inconnu': {'ok': 0, 'n': 24, 'taux': 0.0}, 'codes_emis': 4, 'code_cible_emis': 0, 'par_tache': {'repondre': {'n': 6, 'exactitude': {'ok': 0, 'n': 6, 'taux': 0.0}, 'contenu': {'ok': 0, 'n': 6, 'taux': 0.0}, 'citation': {'ok': 0, 'n': 6, 'taux': 0.0}, 'format': {'ok': 0, 'n': 6, 'taux': 0.0}, 'refus_inconnu': {'ok': 0, 'n': 6, 'taux': 0.0}, 'codes_emis': 1, 'code_cible_emis': 0}, 'resumer': {'n': 6, 'exactitude': {'ok': 0, 'n': 6, 'taux': 0.0}, 'contenu': {'ok': 0, 'n': 6, 'taux': 0.0}, 'citation': {'ok': 1, 'n': 6, 'taux': 0.166667}, 'format': {'ok': 1, 'n': 6, 'taux': 0.166667}, 'refus_inconnu': {'ok': 0, 'n': 6, 'taux': 0.0}, 'codes_emis': 0, 'code_cible_emis': 0}, 'extraire': {'n': 6, 'exactitude': {'ok': 0, 'n': 6, 'taux': 0.0}, 'contenu': {'ok': 0, 'n': 6, 'taux': 0.0},
+… [3235 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je diagnostique l'éval R31 aberrante (sorties incohérentes) avant toute conclusion
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/r31-diagnostic/eval-maxoctets-g1-112.json','reports/r31-sft-court.json']:\n d=json.load(open(f)); print('---',f); \n for k in ['outil','date','format','parametres','checkpoint','duree_s','comparaison_baseline']:\n  if k in d: print(k, json. … [425 caractères tronqués]`
+
+  ```
+--- work/r31-diagnostic/eval-maxoctets-g1-112.json
+outil "tools/r31_sft.py"
+date "2026-12-19"
+format {"prompt": "Q: <instruction>\\n<entree>\\nR:", "cible": " <sortie>\\n", "perte": "uniquement sur la cible (prompt masque a -100)", "troncature_prompt": "moitie tete + moitie queue si prompt+cible > maxlen", "arret_generation": "greedy, arret sur \\n (octet 10 exclu)"}
+parametres {"init": "work/r31-sft/q28-r31-court.pt", "train": "work/r31-jeux-difficiles/train.jsonl", "val": "work/r31-jeux-difficiles/val.jsonl", "test": "work/r31-jeux-difficiles/test.jsonl", "controles": "work/r31-jeux-difficiles/controles_negatifs.jsonl", "pas": 800, "lot": 4, "lr": 0.0001, "maxlen": 1024, "max_pos": 2048, "seed": 1, "device": "cuda", "max_octets": 112, "lot_eval": 16, "limite": null, "eval_seulement": true, "parametres_modele": 141935400, "nb_paires_train": 0, "nb_paires_test": 24, "nb_controles": 72, "nb_paires_val": 24}
+checkpoint null
+duree_s 720.853
+comparaison_baseline {"baseline_exactitude": {"ok": 6, "n": 24, "taux": 0.25}, "critere": "exactitude stricte test > 6/24", "applicable": true, "sft_batte_baseline": false, "controles_ok": false}
+--- reports/r31-sft-court.json
+outil "tools/r31_sft.
+… [2779 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ L'éval R31 était sur `jeux-difficiles` par défaut ; je la relance corrigée sur `jeux-courts` (112 o, 2 graines)
+
+- **bash** `{"command": "mv work/r31-diagnostic/eval-maxoctets-g1-112.json work/r31-diagnostic/eval-invalide-difficiles-g1-112.json; cp work/r31-diagnostic/eval-maxoctets-g1-112.log work/r31-diagnostic/eval-invalide-difficiles-g1-112.log 2>/dev/null || true; cat > work/r31-diagnostic/lancer_eval_court_112.sh << … [1739 caractères tronqués]`
+
+  ```
+OK
+total 76
+-rw-r--r--. 1 stephane stephane 36646 19 déc 16:47 eval-invalide-difficiles-g1-112.json
+-rw-r--r--. 1 stephane stephane   174 19 déc 16:48 eval-invalide-difficiles-g1-112.log
+-rw-r--r--. 1 stephane stephane   174 19 déc 16:47 eval-maxoctets-g1-112.log
+-rw-r--r--. 1 stephane stephane    22 19 déc 16:47 eval-maxoctets-g1-128.log
+-rwx--x--x. 1 stephane stephane   676 19 déc 16:16 lancer_eval_112_cpu.sh
+-rwx--x--x. 1 stephane stephane   664 19 déc 16:03 lancer_eval_112_gpu1.sh
+-rwxr-xr-x. 1 stephane stephane   759 19 déc 16:48 lancer_eval_court_112.sh
+-rw-r--r--. 1 stephane stephane   657 19 déc 16:48 note-eval-invalide.md
+-rw-------. 1 stephane stephane  1471 19 déc 15:57 prereg-etape0-maxoctets.md
+-rw-r--r--. 1 stephane stephane  7017 19 déc 15:42 preregistrement.md
+  ```
+
+- **bash** `{"command": "bash work/r31-diagnostic/lancer_eval_court_112.sh", "description": "Run corrected R31 court eval at 112 on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-5016
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends R31 corrigé (g1 112) ou N2 graine 2 en surveillant les sorties
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-court-g1-112.json'); n2=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<215:\n    if r31.exists() or n2.exists(): break\n    time.sleep(5)\nprint('r31_g1',r31.exists … [577 caractères tronqués]`
+
+  ```
+r31_g1 False n2_done False
+sam 19 déc 2026 16:52:25 EST
+--- R31
+évaluation finale...
+--- N2
+pas   6650 · perte 1.1639 · PPL val 3.798 · 4935 s
+total 8
+-rw-r--r--. 1 stephane stephane 7627 19 déc 16:52 142m_3mo_s2.log
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends R31 g1 corrigé (5 min) et N2 graine 2 (≈17 min restantes)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-court-g1-112.json'); n2=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<170:\n    if r31.exists() or n2.exists(): break\n    time.sleep(5)\nprint('r31_g1',r31.exists … [356 caractères tronqués]`
+
+  ```
+r31_g1 False n2_done False
+sam 19 déc 2026 16:55:28 EST
+pas   6900 · perte 1.0869 · PPL val 3.925 · 5111 s
+évaluation finale...
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+total 0
+drwxr-xr-x. 1 stephane stephane  658 19 déc 16:45 i2cr00
+drwxr-xr-x. 1 stephane stephane  260 19 déc 16:43 e40vpol
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour la roadmap maître avec P0/P1/A6.2/R31/N1/P2-lite (N2 en attente)
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "| **A — le moteur** | bus, DRVM/DRVF, trace/rejeu, ordonnanceur opt-in, A1–A8 mesurés ; A5.4 4/4 JTAG, 4 cartes, 8/8 cages | **A5.4** lien 40G/optique/DAC-CDR ; **A6.2** robustesse, calibration,  … [2223 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "1. **P0 — blocs fonctionnels** : contrat surface native/intérieur multicouche natif ou matriciel, prototype et tests P1–P6 ([`blocs-fonctionnels.md`](../theorie/blocs-fonctionnels.md)).\n2. **FPG … [1724 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log; ls -lt work/r31-diagnostic/eval-court-*.json 2>/dev/null; tail -2 work/r31-diagnostic/eval-court-g1-112.log 2>/dev/null; echo '--- A5.4'; git log --oneline -1", "description": "Check README budget and job prog … [68 caractères tronqués]`
+
+  ```
+2800 reports/README.md
+pas   6950 · perte 1.1397 · PPL val 3.759 · 5146 s
+évaluation finale...
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie si reports/INDEX doit être régénéré pour les nouveaux rapports
+
+- **bash** `{"command": "grep -n \"n1-40k-20x\\|bloc-fonctionnel-drvm\\|ring-p1-sim\\|r31-diagnostic-sft\\|poids-fixe-fpga\" reports/INDEX.md | head -10; echo '--- index tool'; head -30 tools/index_reports.py; grep -n 'add_argument\\|__main__' tools/index_reports.py | head", "description": "Check reports INDEX  … [83 caractères tronqués]`
+
+  ```
+--- index tool
+#!/usr/bin/env python3
+"""index_reports.py — génère reports/INDEX.md à partir des en-têtes de fiches.
+
+L'index est **exhaustif** et **déterministe** : une ligne par fiche, triée par nom,
+avec son titre (premier `# `). Les fichiers d'infrastructure (`README.md`, `INDEX.md`
+et `historique-*`) sont exclus du tableau ; les compteurs de `docs/pilotage/en-cours.md`
+comptent, eux, tous les `.md` de `reports/`.
+
+Usage :
+    python3 tools/index_reports.py              # réécrit reports/INDEX.md
+    python3 tools/index_reports.py --verifier   # ne réécrit rien, sort 1 si périmé
+    python3 tools/index_reports.py --aide       # affiche l'aide (ne touche à rien)
+"""
+from __future__ import annotations
+
+import argparse
+import pathlib
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+
+
+def titre(p: pathlib.Path) -> str:
+    for ligne in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if ligne.startswith("# "):
+            return ligne[2:].strip().replace("|", "—")
+    return p.stem.replace("-", " ")
+
+
+def fiches() -> list[pathlib.Path]:
+    return sorted(
+54:    ap.add_argument("--verifier", action="store_true",
+56:    ap.add_argument("--aide", action="s
+… [72 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date; tail -1 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log; ls -lt work/r31-diagnostic/eval-court-*.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'r31_sft|entrainer_rope' | grep -v grep | head -3", "description": "Check N2/R31 progress", "workdir": "/home/stephane/Data13TB/stepha … [19 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 16:55:48 EST
+pas   6950 · perte 1.1397 · PPL val 3.759 · 5146 s
+ 187004    01:26:04  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large_3mo/train.txt --canal data/corpus_propre_large_3mo/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 2 --dim 896 --expert-hidden 896 --init work/nuit-26-11/q28.pt --pas 8000 --sortie work/nuit-1218/n2-3mo-seed2/142m_3mo_s2_8k.pt --drvm work/nuit-1218/n2-3mo-seed2/142m_3mo_s2_8k.drvm
+ 291174       07:14  101 /home/stephane/gpu-env/bin/python tools/r31_sft.py --eval-seulement --init work/r31-sft/q28-r31-court.pt --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --max-octets 112 --maxlen 1024 --device cuda --json work/r31-diagnostic/eval-court-g1-112.json
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de R31 g1 corrigé (8 min) et de N2 (≈10 min)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-court-g1-112.json'); n2=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<170:\n    if r31.exists() or n2.exists(): break\n    time.sleep(5)\nprint('r31_g1',r31.exists … [326 caractères tronqués]`
+
+  ```
+r31_g1 True n2_done False
+sam 19 déc 2026 16:57:07 EST
+pas   7050 · perte 1.1225 · PPL val 3.879 · 5215 s
+évaluation finale...
+{"json": "work/r31-diagnostic/eval-court-g1-112.json", "sortie": null, "test_exactitude": "8/24", "controles_inconnu": "62/72", "duree_s": 511.039}
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 g1 112 reproduit 8/24 et 62/72 ; j'inspecte ce que change le plafond 112
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/r31-diagnostic/eval-court-g1-112.json'))\nt=d['test']; c=d['controles']\nprint('test',t['n'],t['exactitude']['taux'],'par_tache', {k:(v['exactitude']['ok'],v['exactitude']['n'],v['format']['ok'],v['par_tache'] if 'par_tache' in v els … [560 caractères tronqués]`
+
+  ```
+test 24 0.333333 par_tache {'repondre': (0, 6, 6, None), 'resumer': (0, 6, 6, None), 'extraire': (2, 6, 2, None), 'refuser': (6, 6, 6, None)}
+controles {'ok': 62, 'n': 72, 'taux': 0.861111} {'ok': 72, 'n': 72, 'taux': 1.0} codes 10 3
+echecs test 16
+doc000-repondre repondre nb 63 format True arret True | Le sceau de la maison Dorval porte le code TA-738. (section 9)
+doc000-resumer resumer nb 103 format True arret True | Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code TA-730. (section 1)
+doc000-extraire extraire nb 51 format False arret True | Le sceau de la maison Dorval porte le code TF-932.
+doc001-repondre repondre nb 64 format True arret True | Le sceau de la maison Brissac porte le code MA-508. (section 1)
+doc001-resumer resumer nb 103 format True arret True | Le document évoque plusieurs récits ; le sceau de la maison Giraud porte le code TA-730. (section 1)
+doc002-repondre repondre nb 62 format True arret True | Le sceau de la maison Duvel porte le code LA-306. (section 2)
+doc002-resumer resumer nb 102 format True arret True | Le document évoque plusieurs récits ; le sceau de la maison Duvil porte le code LE-633. (section 2)
+doc002-extraire ext
+… [146 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends R31 g2 112 et N2 graine 2 (≈10 min) pour finaliser les fiches
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-court-g2-112.json'); n2=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<170:\n    if r31.exists() or n2.exists(): break\n    time.sleep(5)\nprint('r31_g2',r31.exists … [427 caractères tronqués]`
+
+  ```
+r31_g2 False n2_done False
+sam 19 déc 2026 17:00:14 EST
+pas   7300 · perte 1.0730 · PPL val 4.000 · 5393 s
+évaluation finale...
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends R31 g2 112 (≈5 min) et N2 graine 2 (≈10 min)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-court-g2-112.json'); n2=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<170:\n    if r31.exists() or n2.exists(): break\n    time.sleep(5)\nprint('r31_g2',r31.exists … [326 caractères tronqués]`
+
+  ```
+r31_g2 False n2_done False
+sam 19 déc 2026 17:03:11 EST
+pas   7550 · perte 1.1012 · PPL val 4.034 · 5569 s
+évaluation finale...
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de R31 g2 112 et l'écriture du checkpoint N2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); r31=pathlib.Path('work/r31-diagnostic/eval-court-g2-112.json'); done=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<170:\n    if r31.exists() or done.exists(): break\n    time.sleep(5)\nprint('r31_g2',r31.ex … [380 caractères tronqués]`
+
+  ```
+r31_g2 True n2_done False
+sam 19 déc 2026 17:03:22 EST
+total 12
+-rw-r--r--. 1 stephane stephane 8653 19 déc 17:03 142m_3mo_s2.log
+pas   7500 · perte 1.1006 · PPL val 4.024 · 5534 s
+pas   7550 · perte 1.1012 · PPL val 4.034 · 5569 s
+pas   7600 · perte 1.0338 · PPL val 4.012 · 5604 s
+évaluation finale...
+{"json": "work/r31-diagnostic/eval-court-g2-112.json", "sortie": null, "test_exactitude": "8/24", "controles_inconnu": "70/72", "duree_s": 372.681}
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5016 (bash: bash work/r31-diagnostic/lancer_eval_court_112.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ R31 112 : 8/24 et 62–70/72 inchangés ; j'inspecte le format resumer puis j'écris la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor g in ('g1','g2'):\n d=json.load(open(f'work/r31-diagnostic/eval-court-{g}-112.json'))\n old=json.load(open('reports/r31-sft-court.json' if g=='g1' else 'reports/r31-sft-court-seed2.json'))\n print('===',g,'nouveau 112')\n t=d['test']; c=d['controles']\ … [947 caractères tronqués]`
+
+  ```
+=== g1 nouveau 112
+ test {'ok': 8, 'n': 24, 'taux': 0.333333} format {'ok': 20, 'n': 24, 'taux': 0.833333} par_tache {'repondre': (0, 6, 2), 'resumer': (0, 6, 3), 'extraire': (2, 2, 2), 'refuser': (6, 6, 6)}
+ ctrl {'ok': 62, 'n': 72, 'taux': 0.861111} format {'ok': 72, 'n': 72, 'taux': 1.0} codes 10 3
+ resumer echecs [('doc000-resumer', 103, True, True), ('doc001-resumer', 103, True, True), ('doc002-resumer', 102, True, True), ('doc009-resumer', 103, True, True), ('doc034-resumer', 104, True, True), ('doc035-resumer', 103, True, True)]
+=== g1 ancien 96
+ test {'ok': 8, 'n': 24, 'taux': 0.333333} format {'ok': 14, 'n': 24, 'taux': 0.583333} ctrl {'ok': 62, 'n': 72, 'taux': 0.861111} codes 10 3
+=== g2 nouveau 112
+ test {'ok': 8, 'n': 24, 'taux': 0.333333} format {'ok': 18, 'n': 24, 'taux': 0.75} par_tache {'repondre': (2, 6, 3), 'resumer': (0, 6, 3), 'extraire': (0, 0, 0), 'refuser': (6, 6, 6)}
+ ctrl {'ok': 70, 'n': 72, 'taux': 0.972222} format {'ok': 72, 'n': 72, 'taux': 1.0} codes 2 1
+ resumer echecs [('doc000-resumer', 103, True, True), ('doc001-resumer', 103, True, True), ('doc002-resumer', 103, True, True), ('doc009-resumer', 103, True, True), ('doc034-resumer', 106, True, True),
+… [433 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les compteurs par tâche du rapport R31 112 (contradiction apparente format)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor g in ('g1','g2'):\n d=json.load(open(f'work/r31-diagnostic/eval-court-{g}-112.json'))\n print(g, json.dumps(d['test']['par_tache']['resumer'],ensure_ascii=False)[:900])\n print(g, 'format total',d['test']['format'],'echecs format resumer',[(e['id'],e[' … [230 caractères tronqués]`
+
+  ```
+g1 {"n": 6, "exactitude": {"ok": 0, "n": 6, "taux": 0.0}, "contenu": {"ok": 0, "n": 6, "taux": 0.0}, "citation": {"ok": 3, "n": 6, "taux": 0.5}, "format": {"ok": 6, "n": 6, "taux": 1.0}, "refus_inconnu": {"ok": 0, "n": 6, "taux": 0.0}, "codes_emis": 6, "code_cible_emis": 0}
+g1 format total {'ok': 20, 'n': 24, 'taux': 0.833333} echecs format resumer [('doc000-resumer', True, 103, True), ('doc001-resumer', True, 103, True), ('doc002-resumer', True, 102, True), ('doc009-resumer', True, 103, True), ('doc034-resumer', True, 104, True), ('doc035-resumer', True, 103, True)]
+g2 {"n": 6, "exactitude": {"ok": 0, "n": 6, "taux": 0.0}, "contenu": {"ok": 0, "n": 6, "taux": 0.0}, "citation": {"ok": 3, "n": 6, "taux": 0.5}, "format": {"ok": 6, "n": 6, "taux": 1.0}, "refus_inconnu": {"ok": 0, "n": 6, "taux": 0.0}, "codes_emis": 6, "code_cible_emis": 0}
+g2 format total {'ok': 18, 'n': 24, 'taux': 0.75} echecs format resumer [('doc000-resumer', True, 103, True), ('doc001-resumer', True, 103, True), ('doc002-resumer', True, 103, True), ('doc009-resumer', True, 103, True), ('doc034-resumer', True, 106, True), ('doc035-resumer', True, 103, True)]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris la fiche/JSON R31 `max_octets=112` (format corrigé, exact/contrôles inchangés)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ndef extrait(d):\n t=d['test']; c=d['controles']; r=t['par_tache']['resumer']\n return {'test':{'n':t['n'],'exact':t['exactitude']['ok'],'exact_taux':t['exactitude']['ta … [3360 caractères tronqués]`
+
+  ```
+écrit 5819
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md", "content": "# R31 — étape 0 : `max_octets=112` corrige le format de `resumer`, pas l'exact ni les contrôles\n\n**Ligne R31** · **Verdict** : ❌ **négatif sur l'exact et les contrôles** — à 112 octet … [3633 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre R31 112 dans manques/roadmap R et reports/README (budget ajusté)
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **R31 — SFT de lecture sous le seuil** : baseline 6/24 difficile, SFT court 8/24 mais contrôles inconnu 62–70/72 et 1 code cible émis ; critère ≥ 80 % tenu à l'écart non atteint ; diagnostic :  … [1056 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md", "old_string": "| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24, SFT court 8/24, contrôles 62–70/72 ; diagnostic fait (troncature `resumer` 96 o vs cibles 101 … [706 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 — veille et portes** — [`veille`](rapport-veille-sophontic.md) · [`porte-perturbation`](rapport-porte-perturbation.md) · [`QSD`](rapport-inspection-qsd.md).\n- **19/12 — FPGA** — [`rapport-fpg … [1127 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; date; tail -4 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log; ls -lt work/nuit-1218/n2-3mo-seed2/ | head -8; echo '--- A5.4'; git log --oneline -1; ls -lt ~/fpga-work | head -3", "description": "Check README budget and N2/A5.4 progress", "workdir": "/home/stephane/ … [34 caractères tronqués]`
+
+  ```
+2797 reports/README.md
+sam 19 déc 2026 17:04:14 EST
+pas   7500 · perte 1.1006 · PPL val 4.024 · 5534 s
+pas   7550 · perte 1.1012 · PPL val 4.034 · 5569 s
+pas   7600 · perte 1.0338 · PPL val 4.012 · 5604 s
+pas   7650 · perte 1.0860 · PPL val 4.087 · 5639 s
+total 12
+-rw-r--r--. 1 stephane stephane 8707 19 déc 17:03 142m_3mo_s2.log
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+total 0
+drwxr-xr-x. 1 stephane stephane  610 19 déc 17:03 i2cr56
+drwxr-xr-x. 1 stephane stephane  658 19 déc 16:45 i2cr00
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de N2 graine 2 (≈4 min) pour mesurer la validation appariée et rédiger la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); d=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<220 and not d.exists(): time.sleep(5)\nprint('n2_done',d.exists())\nPY\ndate; tail -5 work/nuit-1218/n2-3mo-seed2/142m_3mo_s2.log; ls -lt work/nuit-1218/n2-3m … [300 caractères tronqués]`
+
+  ```
+n2_done False
+sam 19 déc 2026 17:08:06 EST
+ "tetes": true,
+ "drvm": "work/nuit-1218/n2-3mo-seed2/142m_3mo_s2_8k.drvm",
+ "sha256_drvm": "22751fa352cd0e5e047cb9dc2d573b4c48814beb3d189b6846511e6e6a2c88e6",
+ "duree_s": 5891.897471189499
+}
+total 1108952
+-rw-r--r--. 1 stephane stephane       551 19 déc 17:08 142m_3mo_s2_8k.pt.json
+-rw-r--r--. 1 stephane stephane      9636 19 déc 17:08 142m_3mo_s2.log
+-rw-r--r--. 1 stephane stephane 567761628 19 déc 17:08 142m_3mo_s2_8k.drvm
+-rw-r--r--. 1 stephane stephane 567785444 19 déc 17:08 142m_3mo_s2_8k.pt
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 graine 2 entraîné (98 min) ; j'attends mesure/courbe puis validation appariée
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\nt0=time.time(); d=pathlib.Path('work/nuit-1218/n2-3mo-seed2/.done')\nwhile time.time()-t0<160 and not d.exists(): time.sleep(5)\nprint('n2_done',d.exists())\nPY\ndate; cat work/nuit-1218/n2-3mo-seed2/.done 2>/dev/null; ls -lt work/nuit-1218/n2-3mo- … [328 caractères tronqués]`
+
+  ```
+n2_done True
+sam 19 déc 2026 17:09:31 EST
+rc=0 fin=2026-12-19 17:09:27
+total 1108972
+-rw-r--r--. 1 stephane stephane       255 19 déc 17:09 courbe-3mo-s2.log
+-rw-r--r--. 1 stephane stephane       154 19 déc 17:09 courbe-3mo-s2.json
+-rw-r--r--. 1 stephane stephane      1105 19 déc 17:09 mesure-3mo-s2.log
+-rw-r--r--. 1 stephane stephane      4263 19 déc 17:09 mesure-3mo-s2.json
+-rw-r--r--. 1 stephane stephane      9689 19 déc 17:08 142m_3mo_s2.log
+-rw-r--r--. 1 stephane stephane       551 19 déc 17:08 142m_3mo_s2_8k.pt.json
+-rw-r--r--. 1 stephane stephane 567761628 19 déc 17:08 142m_3mo_s2_8k.drvm
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ⚠️  test (3,6001) ≤ val (3,6374) : vérifier le split
+  ✅ porte-n2 : mesure établie : PPL 3,6374 ; aucun seuil appliqué
+  json         : work/nuit-1218/n2-3mo-seed2/mesure-3mo-s2.json
+=== mesure finie code 0 2026-12-19 17:09:05 ===
+  L512 : 3.7071
+  L1024 : 3.6374
+{"fichier": "142m_3mo_s2_8k.pt", "val": "data/corpus_propre", "positions": "rope", "L128": 3.9833, "L256": 3.8, "L512": 3.7071, "L1024": 3.6374}
+=== courbe finie code 0 2026-12-19 17:09:27 ===
+--- A5.4
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / dow
+… [69 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4823 (bash: bash work/nuit-1218/lancer_n2_3mo_seed2.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ N2 graine 2 terminé (val 3,6374) ; je mesure la validation appariée et compile la comparaison
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && export PYTHONPATH=. CUDA_VISIBLE_DEVICES=0 && for v in val-litt val-wiki val-mix; do ~/gpu-env/bin/python work/n2ac/eval_longueurs.py work/nuit-1218/n2-3mo-seed2/142m_3mo_s2_8k.pt --longueurs 512,1024 --rope --val \"work/nuit-1218/n2 … [656 caractères tronqués]`
+
+  ```
+L1024 : 3.9273
+{"fichier": "142m_3mo_s2_8k.pt", "val": "work/nuit-1218/n2-3mo/val-litt", "positions": "rope", "L512": 3.97, "L1024": 3.9273}
+  L1024 : 3.6914
+{"fichier": "142m_3mo_s2_8k.pt", "val": "work/nuit-1218/n2-3mo/val-wiki", "positions": "rope", "L512": 3.8337, "L1024": 3.6914}
+  L1024 : 3.9727
+{"fichier": "142m_3mo_s2_8k.pt", "val": "work/nuit-1218/n2-3mo/val-mix", "positions": "rope", "L512": 4.0917, "L1024": 3.9727}
+--- mesure s2
+--- work/nuit-1218/n2-3mo-seed2/mesure-3mo-s2.json
+seuils/verdict {'code': 0, 'seuils_appliques': False, 'non_regression': None, 'marge_non_regression': None, 'porte_chantier_atteinte': None, 'manque_chantier': None, 'anomalies': [], 'avertissements': ['test (3,6001) ≤ val (3,6374) : vérifier le split']} {'non_regression': 2.8, 'chantier': 2.5}
+mesures {"val": 3.6374, "val_bis": 3.6374, "test": 3.6001, "permute": 1424.9383}
+controles {"determinisme": true, "permutation": {"graine": 0, "ppl": 1424.9383, "seuil": 100.0, "sensible": true}, "test_superieur_val": false, "reference": null}
+--- work/nuit-1218/n2-3mo/mesure-3mo.json
+seuils/verdict {'code': 0, 'seuils_appliques': False, 'non_regression': None, 'marge_non_regression': None, 'porte_chantier
+… [416 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je crée la fiche et le JSON N2 graine 2 (négatif confirmé, val appariée) puis j'intègre aux docs
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ns1=json.load(open('work/nuit-1218/n2-3mo/mesure-3mo.json'))\ns2=json.load(open('work/nuit-1218/n2-3mo-seed2/mesure-3mo-s2.json'))\ndef simple(d): return {'val':d['mesur … [4064 caractères tronqués]`
+
+  ```
+écrit 4050
+{
+ "reference_active_rope": {},
+ "large_mixte": {},
+ "3mo_seed1": {
+  "val-litt": {
+   "L512": 3.9193,
+   "L1024": 3.8841
+  },
+  "val-wiki": {
+   "L512": 3.794,
+   "L1024": 3.6316
+  },
+  "val-mix": {
+   "L512": 3.989,
+   "L1024": 3.8818
+  }
+ },
+ "3mo_seed2": {
+  "val-litt": {
+   "L512": 3.97,
+   "L1024": 3.9273
+  },
+  "val-wiki": {
+   "L512": 3.8337,
+   "L1024": 3.6914
+  },
+  "val-mix": {
+   "L512": 4.0917,
+   "L1024": 3.9727
+  }
+ }
+}
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-3mo-seed2.md", "content": "# N2 3mo graine 2 + validation appariée — le négatif se reproduit, le split n'explique pas tout\n\n**Ligne N2** · **Verdict** : ❌ **négatif confirmé** — le run 3mo graine 2 donne **val 3,6374 … [3798 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-3mo-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige les entrées référence/large de la val appariée dans le JSON N2
+
+- **bash** `{"command": "ls work/nuit-1218/n2-3mo/val-apparie-*.json; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/n2-3mo-seed2.json'); d=json.loads(p.read_text())\ndef load(fn): return {k:json.loads(pathlib.Path(fn).read_text())[k] for k in ('L512','L1024')}\nmatched={}\nmatched['reference_ac … [875 caractères tronqués]`
+
+  ```
+work/nuit-1218/n2-3mo/val-apparie-large-val-litt.json
+work/nuit-1218/n2-3mo/val-apparie-large-val-mix.json
+work/nuit-1218/n2-3mo/val-apparie-large-val-wiki.json
+work/nuit-1218/n2-3mo/val-apparie-ref-val-litt.json
+work/nuit-1218/n2-3mo/val-apparie-ref-val-mix.json
+work/nuit-1218/n2-3mo/val-apparie-ref-val-wiki.json
+work/nuit-1218/n2-3mo/val-apparie-val-litt.json
+work/nuit-1218/n2-3mo/val-apparie-val-mix.json
+work/nuit-1218/n2-3mo/val-apparie-val-wiki.json
+{"reference_active_rope": {"val-litt": {"L512": 31.4907, "L1024": 30.686}, "val-wiki": {"L512": 9.6726, "L1024": 9.2688}, "val-mix": {"L512": 19.3353, "L1024": 18.5614}}, "large_mixte": {"val-litt": {"L512": 3.232, "L1024": 3.1746}, "val-wiki": {"L512": 2.7688, "L1024": 2.6982}, "val-mix": {"L512": 3.1005, "L1024": 3.0026}}, "3mo_seed1": {"val-litt": {"L512": 3.9193, "L1024": 3.8841}, "val-wiki": {"L512": 3.794, "L1024": 3.6316}, "val-mix": {"L512": 3.989, "L1024": 3.8818}}, "3mo_seed2": {"val-litt": {"L512": 3.97, "L1024": 3.9273}, "val-wiki": {"L512": 3.8337, "L1024": 3.6914}, "val-mix": {"L512": 4.0917, "L1024": 3.9727}}}
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre N2 graine 2 et la val appariée dans manques/roadmap N/README, puis je compte les résultats
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **N2 — porte < 2,5 non atteinte** : 5 graines 2,6864 ± 0,0039 (manque 0,1835) ; corpus large 29,06 Mo négatif 3,0255 ; sous-corpus apparié 3,24 Mo négatif 3,5783 ; palier 1 v4 non validé → [see … [668 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md", "old_string": "| **N2** | distillation : corpus, professeur, curriculum | 🔬 | 5 graines 2,6864 ± 0,0039, 0/5 < 2,5 (manque 0,1835) ; corpus large 3,0255 et 3mo 3,5783 négatifs ; palier 1 v4 non validé | … [491 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "| **N — le natif** | DRVM N0, `drave-n0` 11,47 M, N3 couvert, N1 classique défaut, **N1 neural 20× 16/61 F1 0,5225**, N6.6f preuve 42/42, N6.7 clos, N4 règles couvertes | **N1** second seed/16k ; … [547 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "3. **Qualité N/R** : N1 20× positif mais second seed/16k à confirmer ; N2 graine 2 3mo en cours + val appariée ; R31 diagnostic fait (troncature 96, refus conditionné, codes train), éval `max_oct … [518 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 — suites immédiates** — [`DRVM`](rapport-bloc-fonctionnel-drvm.md) · [`P1`](rapport-ring-p1-sim.md) · [`A6.2`](rapport-a6.2-politique-quantifiee.md) · [`R31`](rapport-r31-diagnostic-sft.md) ·  … [430 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint('counts', 'fiches',r.compte_fiches(),'json',r.compte_json(),'docs',r.compte_docs(),'portes',r.compte_portes(),'chapitres',r.compte_chapitres())\nPY\necho '--- git lo … [193 caractères tronqués]`
+
+  ```
+2797 reports/README.md
+counts fiches 1215 json 1692 docs 165 portes 113 chapitres 8
+--- git log/status
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+ M docs/implantation/plan-blocs-fpga.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/pilotage/roadmap-r-lecteur.md
+ M docs/pilotage/roadmap.md
+ M docs/theorie/blocs-fonctionnels.md
+ M drave-core/src/drvm.rs
+ M reports/README.md
+ M tools/bloc_fonctionnel.py
+ M tools/drvm.py
+ M tools/tests/test_bloc_fonctionnel.py
+?? reports/a6.2-politique-quantifiee.json
+?? reports/bloc-fonctionnel-drvm.json
+?? reports/n1-40k-20x.json
+?? reports/n2-3mo-seed2.json
+?? reports/r31-diagnostic-sft.json
+?? reports/r31-eval-maxoctets.json
+?? reports/rapport-a6.2-politique-quantifiee.md
+?? reports/rapport-bloc-fonctionnel-drvm.md
+?? reports/rapport-n1-40k-20x.md
+?? reports/rapport-n2-3mo-seed2.md
+?? reports/rapport-r31-diagnostic-sft.md
+?? reports/rapport-r31-eval-maxoctets.md
+?? reports/rapport-ring
+… [167 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis en-cours et roadmap A à jour pour intégrer les compteurs et A6.2/N2 sans écraser A5.4
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 100}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md", "limit": 30}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-19, 15 h 20 HNE (A5.4 : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2)**
+4: 
+5: > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+6: 
+7: ## Sessions en cours
+8: 
+9: ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(active)*
+10: 
+11: - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+12: - **Rôle** : FPGA (A5.4), 40G/ring.
+13: - **Plan** : retest 4 JTAG, VJTAG/I2C, lien 40G.
+14: - **Ambition** : lien 40G.
+15: - **Stratégie** : mesurer, consigner, isoler.
+16: - **Objectif final** : lien NIC mesuré.
+17: - **Ce qu'elle fait** : **horloge MAC/PCS 312,5 MHz** corrigée, **4/4 loopback** `0xA5A503E3`, **3 liens DAC** carte↔carte, **NIC 
+… [6507 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md</path>
+<type>file</type>
+<content>
+1: # Roadmap — programme A, le moteur (la drave, les flux)
+2: 
+3: > **Résumé.** Le moteur est **mature** sur A1–A8 (bus, DRVM/DRVF, trace/rejeu, placement, grappe) ; les lignes ouvertes sont **A5.4** (lien NIC/AOC, design 2 ports), **A6.2** (robustesse/30B), **A3.4** (runtime Colab, compte fourni) et **A8.3e** (défaut/opt-in). Les détails et mesures complètes sont dans [`archive/etat-detail-2026-12-19.md`](../archive/etat-detail-2026-12-19.md) et [`reports/`](../../reports/README.md) ; les capacités acquises dans [`capacites.md`](capacites.md). **Plan FPGA** : [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
+4: 
+5: | # | chantier | état | prochaine action |
+6: |---|---|---|---|
+7: | **A1** | observer et régler : trace v3, diff par couche, profilage | ✅ | aucune |
+8: | **A2** | placer sur une machine : KV paginé, GPU, top-k, ordonnanceur | ✅ / ⚠️ | A2.6 clos ; tête 4 bits refusée → [bilan](../../reports/rapport-a26-bilan.md) |
+9: | **A3** | répartir : protocole v5, granularité, seuil, Colab | ✅ / 🧱 | A3.2/A3.3 mesurées ; **A3.4** : compte Colab fourni
+… [1470 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare l'état final : en-cours, roadmap A, capacités, README, INDEX et compteurs 1215/1692
+
+- **bash** `{"command": "ls -l reports/rapport-tuile-mlp-fpga.md reports/tuile-mlp-fpga.json 2>/dev/null; grep -n \"tuile\\|rapport-tuile\" reports/README.md | head; echo '--- counts'; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint(r.compte_fiches(), r.compte_js … [257 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 10445 19 déc 16:34 reports/rapport-tuile-mlp-fpga.md
+-rw-r--r--. 1 stephane stephane  4837 19 déc 16:34 reports/tuile-mlp-fpga.json
+--- counts
+1215 1692 165 113 8
+--- git
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+ M docs/implantation/plan-blocs-fpga.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/pilotage/roadmap-r-lecteur.md
+ M docs/pilotage/roadmap.md
+ M docs/theorie/blocs-fonctionnels.md
+ M drave-core/src/drvm.rs
+ M reports/README.md
+ M tools/bloc_fonctionnel.py
+ M tools/drvm.py
+ M tools/tests/test_bloc_fonctionnel.py
+?? reports/a6.2-politique-quantifiee.json
+?? reports/bloc-fonctionnel-drvm.json
+?? reports/n1-40k-20x.json
+?? reports/n2-3mo-seed2.json
+?? reports/r31-diagnostic-sft.json
+?? reports/r31-eval-maxoctets.json
+?? reports/rapport-a6.2-politique-quantifiee.md
+?? reports/rapport-bloc-fonctionnel-drvm.md
+?? reports/rapport-n1-40k-20x.md
+?? reports/rapport-n2-3mo-seed2.md
+?? reports/rapport-r31-diagnostic-sft.md
+?? reports/rapport-r31-eval-maxoctets.md
+?? reports/rapport-ring-p1-sim.md
+?? reports/ring-p1-
+… [327 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je réécris en-cours (compteurs 1215/1692), mets à jour roadmap A/capacités/README et je régénère INDEX
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "content": "# En ce moment\n\n**Mis à jour : 2026-12-19, 17 h 10 HNE (suites immédiates P0/P1/A6.2/R31/N1/N2 ; A5.4 P2-lite/M2-M3 ; 1 215 fiches / 1 692 JSON)**\n\n> **État courant, pas histoire.** Une page co … [7573 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md", "old_string": "| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4** : horloge MAC/PCS **312,5 MHz** corrigée ; 4/4 loopback, **3 liens DAC** carte↔carte ; NIC **0/2** (`Disab … [1612 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **FPGA poids fixe (P2-lite)** | MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 %, ternaire PTQ 83,5 % ; lien/RTL restent à faire | [rapport](../../reports/rappo … [427 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12** — [`rapport-fpga-jtag-4-sur-4.md`](rapport-fpga-jtag-4-sur-4.md) · [`rapport-fpga-40g-horloge-loopback.md`](rapport-fpga-40g-horloge-loopback.md) · [`poids fixe`](rapport-modele-poids-fixe-f … [277 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py; echo INDEX:${PIPESTATUS[0]}; wc -w reports/README.md; python3 tools/verifie_en_cours.py; echo '--- revue'; python3 tools/revue_documentation.py 2>&1 | tail -8; echo '--- taille'; python3 tools/taille_documents.py 2>&1 | tail -5; echo '--- tableaux'; bash  … [186 caractères tronqués]`
+
+  ```
+1212 fiches → reports/INDEX.md
+INDEX:0
+2799 reports/README.md
+  en-cours · 1031 mots · 7 sections · 2 session(s) · 4 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+--- revue
+  revue de documentation · 1215 fiche(s) · 1692 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+--- taille
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+--- tableaux
+  ✅ 2525 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7005 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-19)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance les validateurs restants et les portes DRVM/flux/RSN pertinentes avant le commit
+
+- **bash** `{"command": "ls tools/porte-*.sh | grep -iE 'drvm|flux|list|rsn|natif|doc|bloc|sessions' | head -30; echo '--- validators'; python3 tools/verifie_backlog.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifier_schemas.py 2>&1 | tail -2; python3 tools/verifie_etat_a … [674 caractères tronqués]`
+
+  ```
+tools/porte-bloc-code.sh
+tools/porte-bloc-linguistique.sh
+tools/porte-bloc-maths.sh
+tools/porte-bloc-tableaux.sh
+tools/porte-codec-listes.sh
+tools/porte-document.sh
+tools/porte-drvm-listes.sh
+tools/porte-flux.sh
+tools/porte-miroir-blocs.sh
+tools/porte-natif-multisurface.sh
+tools/porte-rsn.sh
+tools/porte-sessions.sh
+--- validators
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  journal · 77 jour(s) · 520 session(s) · 5182 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ index : aucun fait stagé sans état
+--- JSON stricts
+ok reports/a6.2-politique-quantifiee.json
+ok reports/bloc-fonctionnel-drvm.json
+ok reports/n1-40k-20x.json
+ok reports/n2-3mo-seed2.json
+ok reports/r31-diagnostic-sft.json
+ok reports/r31-eval-maxoctets.json
+ok reports/ring-p1-sim.json
+  ```
+
+- **bash** `{"command": "git log --oneline -2; git status --short | head -50; echo '--- A5.4 plan'; grep -E 'Heartbeat|Prochaine action|État' journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md", "description": "Check active session and worktree before commit", "workdir": "/home/stephane/Data13TB/step … [21 caractères tronqués]`
+
+  ```
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+b4a6387af POIDS FIXE FPGA — MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 % ; ternaire PTQ 83,5 %
+ M docs/implantation/plan-blocs-fpga.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/pilotage/roadmap-r-lecteur.md
+ M docs/pilotage/roadmap.md
+ M docs/theorie/blocs-fonctionnels.md
+ M drave-core/src/drvm.rs
+ M reports/INDEX.md
+ M reports/README.md
+ M tools/bloc_fonctionnel.py
+ M tools/drvm.py
+ M tools/tests/test_bloc_fonctionnel.py
+?? reports/a6.2-politique-quantifiee.json
+?? reports/bloc-fonctionnel-drvm.json
+?? reports/n1-40k-20x.json
+?? reports/n2-3mo-seed2.json
+?? reports/r31-diagnostic-sft.json
+?? reports/r31-eval-maxoctets.json
+?? reports/rapport-a6.2-politique-quantifiee.md
+?? reports/rapport-bloc-fonctionnel-drvm.md
+?? reports/rapport-n1-40k-20x.md
+?? reports/rapport-n2-3mo-seed2.md
+?? reports/rapport-r31-diagnostic-sft.md
+?? reports/rapport-r31-eval-maxoctets.md
+?? reports/rapport-ring-p1-sim.md
+?? rep
+… [550 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance les portes ciblées (DRVM, flux, RSN, codec listes, sessions)
+
+- **bash** `{"command": "for g in porte-drvm-listes porte-flux porte-rsn porte-codec-listes porte-sessions; do echo \"=== $g\"; timeout 240 bash tools/$g.sh > /tmp/$g.log 2>&1; rc=$?; echo \"rc=$rc\"; tail -4 /tmp/$g.log; done", "description": "Run targeted Drave gates for changed code", "timeoutMs": 300000, "w … [59 caractères tronqués]`
+
+  ```
+=== porte-drvm-listes
+rc=0
+  Rust : refuse une quant inconnue (code 3, quant nommée)
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+=== porte-flux
+rc=0
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+=== porte-rsn
+rc=0
+  ✅ Rust --rsn-preuve : valide accepte, altérée rejetée, malformée PREUVE_ENTREE, clé PREUVE_CLE (parité Python)
+  ✅ Rust composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié (parité Python)
+  ✅ Rust : manifeste rsn avec preuve accepté ; --rsn-preuve et composition exécutés (parité Python) ; preuve manquante RSN_ENTREE
+PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste, exécute les blocs en Rust (parité octet pour octet) et exécute le bloc preuve en Python ET en Rust (noyau CIC por
+… [850 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour le plan, puis je committe explicitement les suites immédiates et pousse
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "limit": 30}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+1: # Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+2: 
+3: > **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+4: > et passe `État : terminé` quand la session se retire.
+5: 
+6: - **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
+7: - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire et suites immédiates
+8: - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/README, docs/theorie, docs/archive, tools P0/P1, reports des suites ; A5.4 suivi via session `a1801d4d` (ne pas piloter le matériel en parallèle)
+9: - **Fichiers réservés** : `docs/pilotage/`, `docs/archive/`, `docs/theorie/carte.md`, `docs/theorie/blocs-fonctionnels.md`, `docs/implantation/plan-blocs-fpga.md`, `docs/README.md`, `tools/bloc_fonctionnel.py`, `tools/bloc_fonctionnel_ab.py`, `tools/ring_p1_sim.py`, `tools/a62_politique_quantifiee.py`, `tools/r31_diagnostic.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`
+10: - **Heartbeat*
+… [301 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour le plan de session et je committe les suites immédiates
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "content": "# Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8\n\n> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,\n> et pass … [1084 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "python3 /tmp/refresh_hb_40e0ebff.py; git add docs/implantation/plan-blocs-fpga.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap-a-moteur.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/roadmap.md  … [1440 caractères tronqués]`

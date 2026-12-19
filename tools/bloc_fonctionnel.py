@@ -104,6 +104,19 @@ class BlocFonctionnel:
             "tolerance": {"sortie": self.tolerance},
         }
 
+    def manifeste_drvm(self) -> dict[str, Any]:
+        """Champ `bloc_fonctionnel` embarquable dans un bloc DRVM (clés fermées)."""
+        return {
+            "surface": {"entree": self.surface_entree, "sortie": self.surface_sortie},
+            "profils": list(self.PROFILS),
+            "profil_actif": self.profil,
+            "couches": [{"nom": c["nom"], "activation": c["activation"]}
+                        for c in self.couches],
+            "surface_exposee": list(self.surface_exposee),
+            "trace": {"surface": True, "interne": False},
+            "tolerance": float(self.tolerance),
+        }
+
     def _matvec_dense(self, poids: list[list[float]], biais: list[float],
                       x: list[float]) -> list[float]:
         if len(x) != len(poids[0]):

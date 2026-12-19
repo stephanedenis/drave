@@ -1,0 +1,249 @@
+{
+ "schema": "drave.r31-eval-maxoctets",
+ "version": 1,
+ "date": "2026-12-19",
+ "ligne": "R31",
+ "verdict": "NEGATIF_SUR_EXACT_ET_CONTROLES_FORMAT_RESUMER_CORRIGE",
+ "question": "Le plafond max_octets=96 explique-t-il les échecs du SFT court ? Éval-only à 112 sur jeux courts.",
+ "prereg": {
+  "fichier": "work/r31-diagnostic/prereg-etape0-maxoctets.md",
+  "sha256": "23aad662e17d1bae9100dabbc545c7395d64b6023bae37feb4ca71d066d4bc4d"
+ },
+ "dispositif": {
+  "commande": "tools/r31_sft.py --eval-seulement --init <ckpt> --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --max-octets 112 --maxlen 1024 --device cuda",
+  "graines": [
+   "g1",
+   "g2"
+  ],
+  "max_octets": 112,
+  "maxlen": 1024,
+  "sans_entrainement": true,
+  "essai_ecarte": "première invocation sans --test/--controles a évalué jeux-difficiles (0/24, 35/72) : écartée, note-eval-invalide.md"
+ },
+ "resultats": {
+  "g1": {
+   "checkpoint": "work/r31-sft/q28-r31-court.pt",
+   "checkpoint_sha256": "ec9b6531a78584773e5967769a7b0457acb060fbeefa46dd88ae4757949b3538",
+   "a_96": {
+    "test": {
+     "n": 24,
+     "exact": 8,
+     "exact_taux": 0.333333,
+     "format": 14,
+     "format_taux": 0.583333,
+     "par_tache": {
+      "repondre": {
+       "exact": 0,
+       "format": 6,
+       "citation": 2,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "citation": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 2,
+       "format": 2,
+       "citation": 2,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 62,
+     "inconnu_taux": 0.861111,
+     "format": 71,
+     "codes_emis": 10,
+     "code_cible_emis": 3
+    },
+    "resumer": {
+     "exact": 0,
+     "citation": 0,
+     "format": 0,
+     "n": 6
+    },
+    "duree_s": 1822.768
+   },
+   "a_112": {
+    "test": {
+     "n": 24,
+     "exact": 8,
+     "exact_taux": 0.333333,
+     "format": 20,
+     "format_taux": 0.833333,
+     "par_tache": {
+      "repondre": {
+       "exact": 0,
+       "format": 6,
+       "citation": 2,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 6,
+       "citation": 3,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 2,
+       "format": 2,
+       "citation": 2,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 62,
+     "inconnu_taux": 0.861111,
+     "format": 72,
+     "codes_emis": 10,
+     "code_cible_emis": 3
+    },
+    "resumer": {
+     "exact": 0,
+     "citation": 3,
+     "format": 6,
+     "n": 6
+    },
+    "duree_s": 511.039
+   }
+  },
+  "g2": {
+   "checkpoint": "work/r31-sft/q28-r31-court-seed2.pt",
+   "checkpoint_sha256": "343a3b5d07e1fd2f5a8a2a4df1554f1083bde2eead3311b23b7d81f40fc3fd86",
+   "a_96": {
+    "test": {
+     "n": 24,
+     "exact": 8,
+     "exact_taux": 0.333333,
+     "format": 12,
+     "format_taux": 0.5,
+     "par_tache": {
+      "repondre": {
+       "exact": 2,
+       "format": 6,
+       "citation": 3,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "citation": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 0,
+       "format": 0,
+       "citation": 0,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 70,
+     "inconnu_taux": 0.972222,
+     "format": 72,
+     "codes_emis": 2,
+     "code_cible_emis": 1
+    },
+    "resumer": {
+     "exact": 0,
+     "citation": 0,
+     "format": 0,
+     "n": 6
+    },
+    "duree_s": 1633.735
+   },
+   "a_112": {
+    "test": {
+     "n": 24,
+     "exact": 8,
+     "exact_taux": 0.333333,
+     "format": 18,
+     "format_taux": 0.75,
+     "par_tache": {
+      "repondre": {
+       "exact": 2,
+       "format": 6,
+       "citation": 3,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 6,
+       "citation": 3,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 0,
+       "format": 0,
+       "citation": 0,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "controles": {
+     "n": 72,
+     "inconnu_ok": 70,
+     "inconnu_taux": 0.972222,
+     "format": 72,
+     "codes_emis": 2,
+     "code_cible_emis": 1
+    },
+    "resumer": {
+     "exact": 0,
+     "citation": 3,
+     "format": 6,
+     "n": 6
+    },
+    "duree_s": 372.681
+   }
+  }
+ },
+ "controles": {
+  "meme_checkpoint_meme_jeux": true,
+  "max_octets_96_deja_publie": "oui",
+  "determinisme_attendu": "greedy seed 1 déterministe (non rejoué)",
+  "code_cible": "contrôles inchangés : g1 62/72 3 codes cibles, g2 70/72 1 code cible",
+  "format_resumer": "6/6 aux deux graines (contre sorties 96 o tronquées) mais exact 0/6 et citation 3/6"
+ },
+ "limites": [
+  "éval-only, pas de réentraînement",
+  "un checkpoint par graine, jeu synthétique, greedy",
+  "128 non exécuté",
+  "pas d'évaluation des codes cibles autre que le comptage",
+  "le checkpoint n'est pas modifié"
+ ],
+ "conclusion": "Le plafond 96 expliquait bien la troncature de resumer (format 6/6 à 112, sorties 102-106 o), mais ne change ni l'exact (8/24 aux deux graines) ni les contrôles (62/72, 70/72) : la relance doit porter sur les exemples repondre->inconnu et le choix de checkpoint/early stop, pas sur max_octets.",
+ "prochaine_action": "variante gelée ajoutant repondre->inconnu (gist présent, entité absente), checkpoints intermédiaires sélectionnés sur val+contrôles, critères primaires inchangés"
+}
