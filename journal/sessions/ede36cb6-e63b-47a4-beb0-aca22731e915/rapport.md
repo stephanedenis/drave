@@ -9,10 +9,10 @@
 | Début | 2026-12-18 19:17 |
 | Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 28 |
-| Appels d'outils | 62 |
-| Fichiers touchés | 2 |
-| Commandes | 49 |
+| Messages | 35 |
+| Appels d'outils | 70 |
+| Fichiers touchés | 3 |
+| Commandes | 54 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **45 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80  … [3024 caractères tronqués]
 
-*62 appels d'outils.* Actions notables :
+*70 appels d'outils.* Actions notables :
 
 - bash — List relevant tools and data files
 - bash — Grep function and argument definitions in corpus tools
@@ -41,11 +41,20 @@
 - bash — Find reports and tools referencing corpus_litt_propre
 - bash — Read dedup_blocs header docstring
 - bash — Read dedup_blocs execute start
-- … et 48 autres
+- … et 56 autres
 
 **Synthèse produite :**
 
-⏵ Rebuilding corpus with strict zero on both tool metrics
+⏵ 1. fait — `data/corpus_propre_large/train.txt` 29 057 860 o (29,06 Mo), 297 715 passages (8,95× les 3,24 Mo), 21 lignes exclues (1 692 o), contamination 0/2 814 val et 0/2 814 test ; `train.canal` 29 057 860 o, sha train `45385a22…`, canal `d80bc6ae…`.
+2. fichiers — `tools/corpus_propre_large.py`, `tools/tests/test_corpus_propre_large.py`, `data/corpus_propre_large/{train.txt,train.canal}`, `reports/corpus-propre-large.json`, `reports/rapport-corpus-propre-large.md`, `work/corpus-propre-large/verification.json` ; aucun fichier existant modifié.
+3. mesure — `python3 tools/verifie_contamination.py --train data/corpus_propre_large/train.txt --val data/corpus_propre/val.txt --test data/corpus_propre/test.txt --eval …val.txt --eval …test.txt --fenetre 128 --pas 64 --echantillon 0` → val 0/2 814, test 0/2 814, doublons lignes 0/1 617 et 0/1 641 ; `pytest -q tools/tests/test_corpus_propre_large.py` → 6 passed.
+4. contrôle négatif — 220 o de la référence injectés dans une source synthétique → 93 fenêtres détectées, 1 ligne exclue, fenêtre absente après ; `recouvrement` brut > 0 / filtré 0 ; le script échoue si contamination ou doublon de ligne résiduel.
+5. ce qui pourrait le rendre faux — contrôle exact seulement (paraphrase ou fragment < 128 o hors ligne retirée) ; wiki échantillonné 10 Mio en 5 blocs de 2 Mio sur 186 Mo ; probe brut `corpus_fr_litterature.txt` largement vu (probe tenu à l'écart : `corpus_litt_propre/val.txt`, non revérifié ici) ; mélange 52,8 % littérature / 36,1 % wiki / 11,2 % dépôt confond volume, propreté et domaine.
+6. limites — non testé : entraînement N2 (CPU uniquement), probes OOD anglais/wikitext2, contamination de `corpus_litt_propre/val.txt` par l'ajout wiki ; canal reproduit celui de `corpus_propre/train` à l'octet près.
+7. prochaine action — entraîner N2 (142m_rope, 8 000 pas, prior q28) sur `data/corpus_propre_large/train.txt` + `train.canal`, évaluer sur `data/corpus_propre/{val,test}` et `data/corpus_litt_propre/val.txt` inchangés, comparer au 2,6835.
+8. diff d'état — ligne pour en-cours (≤ 60 mots) : « N2 : corpus propre élargi `data/corpus_propre_large/` construit (29,06 Mo, 297 715 passages, canal), contamination 0/2 814 val et 0/2 814 test, doublons lignes 0 ; outil `tools/corpus_propre_large.py`, fiche et JSON ; prochaine action : entraîner N2 dessus contre le 2,6835. »
+9. commit — aucun ; pas de git add.
+10. blocage — aucun.
 
 ## 3. Travail accompli
 
@@ -55,6 +64,7 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-corpus-propre-large.md` | 1 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -98,7 +108,7 @@
 - **T1** Check source file endings
 - **T1** Run new unit tests with pytest
 - **T1** Run tests and compile check
-- … et 9 autres
+- … et 14 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -169,6 +179,10 @@
 - **T1** `87 ['data/corpus_propre/train.txt'] b'44:10 %. Le chiffre se lit dans le rapport \xc3\xa0 pleine densit\xc3\xa9 : le pull traite 4,7 fois'`
 - **T1** `"il ne couvre pas les 186 Mo de wiki_fr/propre",`
 - **T1** `......                                                                   [100%]`
+- **T1** `1	# N2 — corpus propre élargi : 29,06 Mo, contamination 0/2 814 en val et en test`
+- **T1** `3	> **Ligne de roadmap** : N2 (levier § 5 du rapport 142m) · **Date** : 2026-12-18 · **Verdict** : `data/corpus_propre_large/train.txt` fait **29 057 860 o (29,06 Mo)**, **297 715 passages** (lignes n`
+- **T1** `6	> **Dispositif** : `tools/corpus_propre_large.py` assemble 3 sources en flux (11,2 % dépôt, 52,8 % littérature propre, 36,1 % wiki FR échantillonné 10 Mio en 5 blocs) et retire toute ligne touchée p`
+- **T1** `8	> **Ce qui pourrait le rendre faux** : contrôle exact seulement (paraphrase, fragment < 128 o hors ligne retirée) ; wiki échantillonné en 5 blocs de 2 Mio sur 186 Mo ; le probe brut `corpus_fr_litte`
 
 ## 5. Erreurs rencontrées
 

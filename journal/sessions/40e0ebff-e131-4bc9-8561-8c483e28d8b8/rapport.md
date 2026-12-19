@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 10.1 h |
+| Durée | 10.4 h |
 | Tours | 3 |
-| Messages | 740 |
-| Appels d'outils | 823 |
+| Messages | 759 |
+| Appels d'outils | 836 |
 | Fichiers touchés | 20 |
-| Commandes | 681 |
-| Sous-agents | 35 |
-| Commits | 14 |
+| Commandes | 691 |
+| Sous-agents | 37 |
+| Commits | 15 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*87 appels d'outils.* Actions notables :
+*100 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 68 autres
+- … et 80 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit vague 2 et de la vague 3
+⏵ Attente de la vague 4 et de la fin des évaluations N1 40k
 
 ## 3. Travail accompli
 
@@ -217,6 +217,8 @@ Les décisions restantes (run 30B
 - tour 3 — N2 corpus propre large
 - tour 3 — R31 baseline classique borné
 - tour 3 — R21 table d'entités outil
+- tour 3 — R31 jeux difficiles
+- tour 3 — R21 concurrents séparés outil
 
 ### Commandes exécutées (échantillon)
 
@@ -260,7 +262,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 641 autres
+- … et 651 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -422,4 +424,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON" | 
 - Nuit 18/12 vague 2 — N4.18 variante 1354 négative (72/80), R31 bornés (≤877 jetons, −87,4 %) ; 1 170 fiches / 1 648 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Nuit 18/12 vague 3 — corpus propre large N2 (29,06 Mo, 0 contamination), R31 baseline 24/24 plafond, R21 table d'entités prépa ; 1 173 fiches / 1 650 JSON" | ta
 

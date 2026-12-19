@@ -18441,3 +18441,381 @@ pas   3050 · perte 1.0728 · PPL val 3.293 · 2052 s
 ⏵ Je committe les résultats de la vague 2 déjà rendus (N4.18, R31 bornés)
 
 - **bash** `{"command": "python3 /tmp/refresh_hb_40e0ebff.py; git add docs/pilotage/en-cours.md docs/pilotage/backlog/N4-usage-sft.md docs/pilotage/backlog/R31-restitution-sft.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap.md reports/INDEX.md reports/README.md reports/rapport … [593 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3577]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je cherche une 3e tâche locale légère pour la vague 3 (S référents, v14, A6.2 QAT)
+
+- **bash** `{"command": "grep -rn \"référent\\|referent\" docs/pilotage/roadmap*.md docs/pilotage/manques.md reports/README.md 2>/dev/null | head -30; echo '---'; ls tools | grep -Ei 'referent|structure|retro|coloration|role' | head -40; echo '--- v14 next'; tail -40 reports/rapport-proxy-v14-chef.md | head -40 … [118 caractères tronqués]`
+
+  ```
+docs/pilotage/roadmap.md:58:| **S — les structures** | coloration, rôles, validation, banque | ✅ **v7** : 61/61 types, 56 tests ; 19/19 verdicts `/paragraphes` ; migration `/` faite (324/369 à profondeur) ; rétro-traduction 9/9 | les **référents** ; l'alignement de la rétro-traduction |
+docs/pilotage/roadmap.md:87:5. **S / L / D** : les **référents** et l'alignement de la rétro-traduction ; **L** : la signature
+docs/pilotage/roadmap.md:105:  **N4** (consigne courte) ; **A8.3** (défaut ou opt-in) ; **S** (référents, rétro-traduction) ;
+---
+canal_structure.py
+controle_capacite.py
+lecteur_controleur.py
+n1_decodage_roles.py
+or_roles_adjudication.py
+or_roles_second.py
+protocole_or_roles.py
+roles_gp.py
+roles_vocabulaire.py
+structures
+table_14_7_controle.py
+verifie_structures_secours.py
+--- v14 next
+## 2. Résultats — le chef face au lexique
+
+| article | couverture | inconnu | confiance chef | confiance lexique | statut Ł3 chef | statut Ł3 lexique | divergence |
+|---|---:|---:|---:|---:|---|---|---|
+| art. 1 | 0,9412 | 0,0588 | 0,2645 | 0,2451 | 10 vrai / 4 inconnu / 0 faux | 11 / 3 / 0 | `№` : inconnu vs vrai |
+| art. 2 | 0,6415 | 0,3585 | 0,1808 | 0,1638 | 11 / 3 / 0 | 11 / 3 / 0 | aucun
+… [3097 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 3 : outil table d'entités R21 (CPU, prêt pour run GPU)
+
+- **subagent** `{"description": "R21 table d'entités outil", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **35 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. **CPU unique … [2406 caractères tronqués]`
+
+  ```
+started subagent 31dd16bb-a03d-41e4-9502-9b9b619fd3db
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le commit vague 2 puis j'attends les retours de vague 3
+
+- **job_output** `{"job_id": "bash-3577", "wait": false}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "git log --oneline -3; git status --short | head -10; date; tail -3 work/nuit-1218/n1/status.log; tail -1 work/nuit-1218/n2/142m_seed2.log", "description": "Check commit and current progress", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+37e2bb853 Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON
+d9cf573f8 Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés
+0cc0a6ab8 Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165 fiches / 1 643 JSON
+M  docs/pilotage/backlog/N4-usage-sft.md
+M  docs/pilotage/backlog/R31-restitution-sft.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/manques.md
+M  docs/pilotage/roadmap-n-natif.md
+M  docs/pilotage/roadmap.md
+ M journal/sessions/1f489064-e132-49fb-ac9d-c473c963974b/digest.md
+ M journal/sessions/1f489064-e132-49fb-ac9d-c473c963974b/rapport.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+ven 18 déc 2026 19:32:36 EST
+[2026-12-18 18:55:44] N1 40k : début
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+pas   3250 · perte 1.0911 · PPL val 3.346 · 2187 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit vague 2 et de la vague 3
+
+- **bash** `{"command": "sleep 180; date; git log --oneline -2; echo '--- N1'; tail -3 work/nuit-1218/n1/status.log; echo '--- wave3'; ls -l reports/rapport-r31-baseline.md reports/rapport-corpus-propre-large.md reports/rapport-r21-table-entites.md tools/r21_entites.py 2>/dev/null; echo '--- N2'; tail -1 work/n … [166 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:35:44 EST
+2dd59ce88 Nuit 18/12 vague 2 — N4.18 variante 1354 négative (72/80), R31 bornés (≤877 jetons, −87,4 %) ; 1 170 fiches / 1 648 JSON
+37e2bb853 Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON
+--- N1
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+[2026-12-18 19:33:59] eval q28_nat10_40k_naturel rc=0 }
+--- wave3
+-rw-------. 1 stephane stephane 16654 18 déc 19:35 tools/r21_entites.py
+--- N2
+pas   3550 · perte 1.0294 · PPL val 3.231 · 2389 s
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3577 (bash: python3 /tmp/refresh_hb_40e0ebff.py; git add docs/pilotage/en-cours.md docs/pilotage/backlog/N4-usage-sft.md docs/pilotage/backlog/R31-restitution-sft.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap.md reports/INDEX.md reports/README.md reports/rapport-n4-18-variante-1354.md reports/resultats-n4-18-variante-1354.json reports/rapport-r31-jeux-bornes.md reports/r31-jeux-bornes.json tools/n4_diacritiques3.py tools/tests/test_n4_diacritiques3.py tools/r31_jeux_bornes.py tools/tests/test_r31_jeux_bornes.py
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 2 — N4.18 variante 1354 négative (72/80), R31 bornés (≤877 jetons, −87,4 %) ; 1 170 fiches / 1 648 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ J'examine l'outillage SFT natif pour préparer R31 entraînement
+
+- **bash** `{"command": "sed -n '1,140p' tools/sft_natif.py; echo '--- n1_neural_rsn sft data format ---'; grep -n \"def cmd_sft\\|def sft\\|json.loads\\|prompt\\|completion\\|texte\\|maxlen\" tools/n1_neural_rsn.py | head -60", "description": "Inspect native SFT script and data format", "workdir": "/home/steph … [38 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""sft_natif.py — SFT minimal de `drave-n0` sur des paires instruction/réponse.
+
+Les réponses sont apprises par cœur ; l'évaluation mesure l'exactitude sur les
+paires vues et sur quatre paires tenues à l'écart. Ce n'est pas un alignement
+général : c'est un test de format.
+
+N4.9 : `--terminateur` ajoute un `\n` à la fin de la cible (apprendre l'arrêt ;
+l'évaluation coupe déjà sur l'octet 10). Sans lui, le modèle écrit la bonne
+réponse puis continue à répéter (exact 0/40).
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, torch
+import torch.nn.functional as F
+from tools.native_model import NativeConfig, NativeModel
+
+
+def paires(chemin):
+    return [json.loads(l) for l in pathlib.Path(chemin).read_text().splitlines() if l.strip()]
+
+
+def exemple(p, maxlen=128, terminateur=False):
+    q = ("Q: " + p["q"] + "\nR:").encode()
+    r = (" " + p["r"] + ("\n" if terminateur else "")).encode()
+    ids = (q + r)[:maxlen]
+    # On ne calcule la perte que sur la réponse.
+    n_q = min(len(q), len(ids))
+    return list(ids), n_q
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--init", default="/tmp/drave-n0-prof20k-5.pt")
+  
+… [6245 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la longueur de contexte du modèle q28 pour R31 SFT
+
+- **bash** `{"command": "ls work/nuit-26-11 | head; python3 - <<'PY'\nimport torch, pathlib, json\np=pathlib.Path('work/nuit-26-11/q28.pt')\nck=torch.load(p,map_location='cpu',weights_only=False)\ncfg=ck.get('config',{})\nprint({k:cfg.get(k) for k in ('max_pos','d_model','n_layers','window','positions','seq')}) … [161 caractères tronqués]`
+
+  ```
+eval-q11.json
+eval-q12.json
+eval-q13.json
+eval-q14.json
+eval-q15.json
+eval-q16.json
+eval-q17.json
+eval-q18.json
+eval-q21.json
+eval-q22.json
+{'max_pos': 2048, 'd_model': 896, 'n_layers': None, 'window': 256, 'positions': None, 'seq': None}
+keys ['vocab', 'd_model', 'n_blocks', 'n_heads', 'expert_hidden', 'n_experts', 'top_k', 'kwta', 'window', 'max_pos', 'thought_steps', 'early_blocks', 'rsn_dim']
+  ```
+
+### 🤖 Assistant
+
+⏵ Je regarde les évaluations N1 40k déjà achevées
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,glob,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*40k*.json')):\n d=json.load(open(f))\n print(pathlib.Path(f).name, {k:d.get(k) for k in ('n','exact','exact_taux','parse','f1_faits')})\nPY\ndate; tail -3 work/nuit-1218/n1/status.log", "descriptio … [109 caractères tronqués]`
+
+  ```
+q28_nat10_40k_naturel.json {'n': 300, 'exact': 42, 'exact_taux': 0.14, 'parse': 300, 'f1_faits': 0.4267}
+q28_nat10_40k_reel64.json {'n': 61, 'exact': 14, 'exact_taux': 0.2295, 'parse': 61, 'f1_faits': 0.4909}
+ven 18 déc 2026 19:36:29 EST
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+[2026-12-18 19:33:59] eval q28_nat10_40k_naturel rc=0 }
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des retours de vague 3 (baseline R31, corpus large, R21 entités)
+
+- **bash** `{"command": "sleep 420; date; echo '--- N1'; tail -3 work/nuit-1218/n1/status.log; echo '--- N2'; tail -1 work/nuit-1218/n2/142m_seed2.log; echo '--- wave3'; ls -l reports/rapport-r31-baseline.md reports/rapport-corpus-propre-large.md reports/rapport-r21-table-entites.md 2>/dev/null; ps -eo pid,etim … [219 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 19:43:51 EST
+--- N1
+[2026-12-18 19:22:37] sft 40k rc=0
+[2026-12-18 19:24:19] eval q28_nat10_40k_reel64 rc=0 }
+[2026-12-18 19:33:59] eval q28_nat10_40k_naturel rc=0 }
+--- N2
+pas   4250 · perte 1.0447 · PPL val 3.255 · 2861 s
+--- wave3
+-rw-------. 1 stephane stephane 8204 18 déc 19:37 reports/rapport-corpus-propre-large.md
+-rw-------. 1 stephane stephane 5120 18 déc 19:38 reports/rapport-r21-table-entites.md
+-rw-------. 1 stephane stephane 7535 18 déc 19:40 reports/rapport-r31-baseline.md
+2699631       48:07 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.p
+2731987       09:51 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eva
+  ```
+
+### 👤 Utilisateur
+
+Agent ede36cb6-e63b-47a4-beb0-aca22731e915 sent a message: 
+Rapport corpus propre élargi (N2) — auto-porteur :
+1. fait — data/corpus_propre_large/train.txt = 29 057 860 o (29,06 Mo), 297 715 passages (lignes non vides), 375 275 lignes, 8,95× les 3,24 Mo de corpus_propre ; 21 lignes exclues (1 692 o) ; contamination 0/2814 val et 0/2814 test, doublons lignes 0/1617 val et 0/1641 test ; sha train 45385a22f6da2000bb85b8233fc5af577594ceaba9c1c4abd348d75178121d51 ; train.canal 29 057 860 o, sha d80bc6ae71f598c78a03221d45eaaf3a3a26a34ca8c30da043565fc19b30a46a (tools/canal_structure.py sans --frontieres, qui reproduit à l'identique data/corpus_propre/train.canal sha a7ecc843…).
+2. fichiers — créés seuls : tools/corpus_propre_large.py, tools/tests/test_corpus_propre_large.py, data/corpus_propre_large/{train.txt,train.canal}, reports/corpus-propre-large.json (JSON strict), reports/rapport-corpus-propre-large.md (10 premières lignes : chiffre, mesure, dispositif, contrôle négatif, ce qui pourrait le rendre faux), work/corpus-propre-large/verification.json. Aucun fichier existant modifié (data/corpus_propre/{val,test}.{txt,canal} inchangés, sha val d9ffb0bb…, test 566d467e…), pas de git add, pas de commit, en-cours/roadmap/AGENTS/journal non touchés.
+3. mesure — python3 tools/verifie_contamination.py --train data/corpus_propre_large/train.txt --val data/corpus_propre/val.txt --test data/corpus_propre/test.txt --eval …val.txt --eval …test.txt --fenetre 128 --pas 64 --echantillon 0 → val 0/2814, test 0/2814, doublons lignes 0/1617 et 0/1641 ; python3 -m pytest -q tools/tests/test_corpus_propre_large.py → 6 passed.
+4. contrôle négatif — injection de 220 o de la référence dans une source synthétique : 93 fenêtres détectées, 1 ligne exclue, fenêtre absente après ; avec verifie_contamination.recouvrement, brut >0 / filtré 0 ; le script échoue si contamination ou doublon de ligne résiduel.
+5. ce qui pourrait le rendre faux — contrôle exact seulement (paraphrase, fragment <128 o hors ligne retirée) ; wiki échantillonné 10 Mio en 5 blocs de 2 Mio sur 186 Mo (5,6 %) ; probe brut data/corpus_fr_litterature.txt largement vu (probe tenu à l'écart : data/corpus_litt_propre/val.txt, non revérifié ici) ; mélange 52,8 % littérature / 36,1 % wiki / 11,2 % dépôt : un gain N2 confondrait volume, propreté et domaine.
+6. limites — non testé : entraînement N2 (CPU seulement), probes OOD anglais/wikitext2, contamination de corpus_litt_propre/val.txt par l'ajout wiki.
+7. prochaine action — entraîner N2 (142m_rope, 8 000 pas, prior q28) sur data/corpus_propre_large/train.txt + train.canal, évaluer sur data/corpus_propre/{val,test} et data/corpus_litt_propre/val.txt inchangés, comparer au 2,6835.
+8. diff d'état (ligne en-cours ≤60 mots) — "N2 : corpus propre élargi data/corpus_propre_large/ construit (29,06 Mo, 297 715 passages, canal), contamination 0/2 814 val et 0/2 814 test, doublons lignes 0 ; outil tools/corpus_propre_large.py, fiche et JSON ; prochaine action : entraîner N2 dessus contre le 2,6835."
+9. commit — aucun.
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Background subagent ede36cb6-e63b-47a4-beb0-aca22731e915 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — `data/corpus_propre_large/train.txt` 29 057 860 o (29,06 Mo), 297 715 passages (8,95× les 3,24 Mo), 21 lignes exclues (1 692 o), contamination 0/2 814 val et 0/2 814 test ; `train.canal` 29 057 860 o, sha train `45385a22…`, canal `d80bc6ae…`.
+2. fichiers — `tools/corpus_propre_large.py`, `tools/tests/test_corpus_propre_large.py`, `data/corpus_propre_large/{train.txt,train.canal}`, `reports/corpus-propre-large.json`, `reports/rapport-corpus-propre-large.md`, `work/corpus-propre-large/verification.json` ; aucun fichier existant modifié.
+3. mesure — `python3 tools/verifie_contamination.py --train data/corpus_propre_large/train.txt --val data/corpus_propre/val.txt --test data/corpus_propre/test.txt --eval …val.txt --eval …test.txt --fenetre 128 --pas 64 --echantillon 0` → val 0/2 814, test 0/2 814, doublons lignes 0/1 617 et 0/1 641 ; `pytest -q tools/tests/test_corpus_propre_large.py` → 6 passed.
+4. contrôle négatif — 220 o de la référence injectés dans une source synthétique → 93 fenêtres détectées, 1 ligne exclue, fenêtre absente après ; `recouvrement` brut > 0 / filtré 0 ; le script échoue si contamination ou doublon de ligne résiduel.
+5. ce qui pourrait le rendre faux — contrôle exact seulement (paraphrase ou fragment < 128 o hors ligne retirée) ; wiki échantillonné 10 Mio en 5 blocs de 2 Mio sur 186 Mo ; probe brut `corpus_fr_litterature.txt` largement vu (probe tenu à l'écart : `corpus_litt_propre/val.txt`, non revérifié ici) ; mélange 52,8 % littérature / 36,1 % wiki / 11,2 % dépôt confond volume, propreté et domaine.
+6. limites — non testé : entraînement N2 (CPU uniquement), probes OOD anglais/wikitext2, contamination de `corpus_litt_propre/val.txt` par l'ajout wiki ; canal reproduit celui de `corpus_propre/train` à l'octet près.
+7. prochaine action — entraîner N2 (142m_rope, 8 000 pas, prior q28) sur `data/corpus_propre_large/train.txt` + `train.canal`, évaluer sur `data/corpus_propre/{val,test}` et `data/corpus_litt_propre/val.txt` inchangés, comparer au 2,6835.
+8. diff d'état — ligne pour en-cours (≤ 60 mots) : « N2 : corpus propre élargi `data/corpus_propre_large/` construit (29,06 Mo, 297 715 passages, canal), contamination 0/2 814 val et 0/2 814 test, doublons lignes 0 ; outil `tools/corpus_propre_large.py`, fiche et JSON ; prochaine action : entraîner N2 dessus contre le 2,6835. »
+9. commit — aucun ; pas de git add.
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Agent 31dd16bb-a03d-41e4-9502-9b9b619fd3db sent a message: 
+R2.1 suite n° 2 (table d'entités) — préparation CPU terminée, mesure GPU NON lancée.
+
+Fichiers créés (aucun fichier existant modifié, aucun commit/git add, en-cours/roadmap/AGENTS/journal intacts) :
+- tools/r21_entites.py (367 l.) : extrait une table compacte « Entité | Attribut | Valeur | Section » (6 faits/doc : 3 registre, sceau de la maison s2, sceau voisin s5, ancien sceau s7), construit les bras table, table_plus_derniere, gist, full2, closed_book, wrong_table (table d'un autre doc) ; gist/full2 strictement identiques à r21_gist.py ; --unite sans torch/transformers, --mesure Qwen2.5-3B bf16 greedy 64 jetons JSON strict.
+- tools/tests/test_r21_entites.py (145 l., 7 tests CPU verts en 0,9 s).
+- reports/rapport-r21-table-entites.md (fiche pré-enregistrement/préparation, 55 l., aucun chiffre modèle inventé).
+- work/r21-entites/preregistrement.md (+ copie pre-registration.md, 10 premières lignes = question, mesure prévue, dispositif, contrôle négatif, ce qui pourrait rendre faux).
+- Aucun reports/r21-entites.json (réservé à --mesure).
+
+Vérifié en --unite sur 30/30 docs : table 6 lignes, code cible présent dans table et table_plus_derniere, ABSENT de closed_book et wrong_table, wrong_table != table, JSON strict. Tailles CPU estimées (car./4, sans tokenizer) : table 83,0 mots / 96,0 ; table_plus_derniere 297,0 / 414,6 ; gist 291,3 / 425,9 ; full2 2785,9 / 4149,1 ; ratio table/full2 ≈ 0,023.
+
+Commande GPU exacte prête (à lancer par toi, GPU1 occupé) :
+CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites.py --mesure --documents 30 --sections 12 --json reports/r21-entites.json
+
+Contrôle négatif : closed_book et wrong_table doivent être ~0 % corrects (wrong_table surtout des codes inventés de l'autre doc). Limites : aucun run GPU/modèle effectué ; un seul corpus/question/modèle prévu ; table extractive oracle ; citation wrong_table attendue section 0 donc toujours fausse (comme wrong_gist). Prochaine action : lancer la commande GPU, lire le JSON, puis suite n° 3. Blocage : aucun.
+
+### 👤 Utilisateur
+
+Background subagent 31dd16bb-a03d-41e4-9502-9b9b619fd3db finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Préparation R2.1 table d'entités terminée, tests CPU verts, GPU non lancé.
+
+1. **Fait** — `tools/r21_entites.py` construit la table compacte (6 faits/doc), les 6 bras (`table`, `table_plus_derniere`, `gist`, `full2`, `closed_book`, `wrong_table`) et les modes `--unite` (CPU, sans torch/transformers) et `--mesure` (Qwen2.5-3B, bf16, greedy 64 jetons, JSON strict).
+2. **Fichiers** — `tools/r21_entites.py`, `tools/tests/test_r21_entites.py`, `reports/rapport-r21-table-entites.md`, `work/r21-entites/preregistrement.md`, `work/r21-entites/pre-registration.md` ; aucun fichier existant modifié.
+3. **Mesure** — `python3 tools/r21_entites.py --unite` : 30/30 documents, 6 lignes/table, contrôles tous verts ; tailles estimées (car./4, sans tokenizer) table 96,0 vs full2 4149,1 (ratio ≈ 0,023) ; `python3 -m unittest tools.tests.test_r21_entites` : 7 tests verts (0,9 s) ; commande GPU prête : `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites.py --mesure --documents 30 --sections 12 --json reports/r21-entites.json` (non lancée).
+4. **Contrôle négatif** — code cible absent de `closed_book` et `wrong_table` sur 30/30 (vérifié) ; attendu quasi 0 % de bonnes réponses, `wrong_table` produisant surtout des codes inventés.
+5. **Ce qui pourrait le rendre faux** — documents synthétiques/table extractive oracle, format de table inconnu du modèle, n = 30 un seul modèle/graine, quasi-appariements échouant sur l'entité plutôt que le format, jetons estimés ≠ jetons réels.
+6. **Limites** — aucun run GPU ni chargement de modèle effectué ici ; un seul corpus, une seule question, modèle 3B prévu ; citation `wrong_table` notée attendue section 0 (toujours fausse, comme `wrong_gist`).
+7. **Prochaine action** — lancer la commande GPU quand GPU1 est libre, lire `reports/r21-entites.json`, comparer table/gist/full2 et contrôles négatifs, puis suite n° 3.
+8. **Diff d'état (pour en-cours, ≤ 60 mots)** — « R2.1 suite n° 2 : table d'entités pré-enregistrée (`work/r21-entites/preregistrement.md`), outil `tools/r21_entites.py` et 7 tests CPU verts (`--unite` 30/30, contrôles négatifs OK) ; mesure GPU Qwen2.5-3B non lancée, commande prête vers `reports/r21-entites.json`. »
+9. **Commit** — aucun (ni `git add`).
+10. **Blocage** — aucun.
+
+### 👤 Utilisateur
+
+Agent 654ac23f-03a9-4f74-b189-87291a43cea2 sent a message: 
+Résultat R31 baseline (fichiers autorisés uniquement, aucun commit/git add) :
+1. fait — Baseline classique sans modèle R31 bornée : test 24/24 exactitude/format/citation/contenu (repondre/resumer/extraire/refuser 6/6 chacun), contrôles fournis 72/72 « inconnu » (closed-book 36/36, wrong-gist 36/36, 0 code émis), ablations entrée fermée 6/24 et entrée mélangée 6/24 (−0,75).
+2. fichiers — tools/r31_baseline.py, tools/tests/test_r31_baseline.py, reports/rapport-r31-baseline.md, reports/r31-baseline.json, work/r31-baseline/predictions_{test,controles_negatifs,ablations}.jsonl.
+3. mesure — `python3 tools/r31_baseline.py --date 2026-12-18` → exit 0, criteres_ok=True, JSON strict relu ; `python3 -m unittest tools.tests.test_r31_baseline -v` → 4/4 OK (~0,9 s).
+4. contrôle négatif — 72/72 « inconnu » et 0 code sur closed-book/wrong-gist ; entrée fermée et mélange cyclique des 6 contextes font chuter l'exactitude de 24/24 à 6/24 (0 cible dans contexte échangé).
+5. ce qui pourrait le rendre faux — gabarit synthétique unique (« Le sceau de la maison X porte le code XX-999. ») et maison nommée dans l'instruction/question : la surface suffit par construction ; échouerait sur paraphrases, pronoms, plusieurs faits/maison, autre format de code ou indices multi-sections ; gabarit de résumé fixe ; n=6 docs test.
+6. limites — non testé sur train/val, formulations naturelles ou distracteurs proches ; aucun modèle/SFT évalué, pas de tokenizer réel, CPU seulement ; mélange cyclique déterministe, pas permutation aléatoire.
+7. prochaine action — utiliser 24/24 et 72/72 comme plancher descriptif avant SFT sur train.jsonl, sélection val.jsonl, évaluation test.jsonl + controles_negatifs.jsonl avec mêmes métriques.
+8. diff d'état — R31 baseline : ajout tools/r31_baseline.py, test 4/4 vert, fiche+JSON reports/rapport-r31-baseline.md et reports/r31-baseline.json ; test 24/24, contrôles 72/72 « inconnu », ablations 6/24 (−0,75).
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Background subagent 654ac23f-03a9-4f74-b189-87291a43cea2 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — Baseline classique sans modèle R31 bornée : test 24/24 exactitude/format/citation/contenu (repondre/resumer/extraire/refuser 6/6 chacun), contrôles fournis 72/72 « inconnu » (closed-book 36/36, wrong-gist 36/36, 0 code émis), ablations entrée fermée 6/24 et entrée mélangée 6/24 (−0,75).
+2. fichiers — tools/r31_baseline.py, tools/tests/test_r31_baseline.py, reports/rapport-r31-baseline.md, reports/r31-baseline.json, work/r31-baseline/predictions_{test,controles_negatifs,ablations}.jsonl.
+3. mesure — `python3 tools/r31_baseline.py --date 2026-12-18` → exit 0, criteres_ok=True, JSON strict relu ; `python3 -m unittest tools.tests.test_r31_baseline -v` → 4/4 OK (~0,9 s).
+4. contrôle négatif — 72/72 « inconnu » et 0 code sur closed-book/wrong-gist ; entrée fermée et mélange cyclique des 6 contextes font chuter l'exactitude de 24/24 à 6/24 (0 cible dans le contexte échangé).
+5. ce qui pourrait le rendre faux — gabarit synthétique unique (« Le sceau de la maison X porte le code XX-999. ») et maison nommée dans l'instruction/question : la surface suffit par construction ; échouerait sur paraphrases, pronoms, plusieurs faits par maison, autre format de code ou indices multi-sections ; gabarit de résumé fixe ; n=6 docs test.
+6. limites — non testé sur train/val, formulations naturelles ou distracteurs proches ; aucun modèle/SFT évalué, pas de tokenizer réel, CPU seulement ; mélange cyclique déterministe, pas permutation aléatoire.
+7. prochaine action — utiliser 24/24 et 72/72 comme plancher descriptif avant SFT sur train.jsonl, sélection val.jsonl, évaluation test.jsonl + controles_negatifs.jsonl avec mêmes métriques.
+8. diff d'état — R31 baseline : ajout `tools/r31_baseline.py`, test 4/4 vert, fiche+JSON `reports/rapport-r31-baseline.md` et `reports/r31-baseline.json` ; test 24/24, contrôles 72/72 « inconnu », ablations 6/24 (−0,75).
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Vague 4 : jeux R31 plus difficiles (paraphrases, pronoms, multi-faits) CPU
+
+- **subagent** `{"description": "R31 jeux difficiles", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **45 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. CPU uniquement (GP … [2302 caractères tronqués]`
+
+  ```
+started subagent 3a4bea65-006d-4e2f-80fb-0f12a081d9f8
+  ```
+
+### 🤖 Assistant
+
+⏵ Je valide les résultats de vague 3 et calcule les compteurs
+
+- **bash** `{"command": "set +e\npython3 -m pytest -q tools/tests/test_corpus_propre_large.py 2>&1 | tail -2; echo \"corpus:$?\"\npython3 -m unittest tools.tests.test_r31_baseline 2>&1 | tail -2; echo \"baseline:$?\"\npython3 -m unittest tools.tests.test_r21_entites 2>&1 | tail -2; echo \"entites:$?\"\npython3  … [218 caractères tronqués]`
+
+  ```
+......                                                                   [100%]
+6 passed in 0.24s
+corpus:0
+
+OK
+baseline:0
+
+OK
+entites:0
+  1170 fiches → reports/INDEX.md
+  revue de documentation · 1173 fiche(s) · 1650 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1170 fichiers, le disque en a 1173
+     · compteurs : en-cours.md dit 1648 JSON, le disque en a 1650
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre la vague 3 dans l'état, N2/R31 et reports/README
+
+- **bash** `{"command": "sed -n '42,58p' docs/pilotage/en-cours.md; echo '--- N2 fiche prochaine'; grep -n \"Prochaine action\" -A8 docs/pilotage/backlog/N2-distillation.md; echo '--- R31 fiche'; sed -n '1,55p' docs/pilotage/backlog/R31-restitution-sft.md | head -25", "description": "Read current en-cours bulle … [86 caractères tronqués]`
+
+  ```
+- **A6.2 — flux, routage, quantification, latence (17–19/12).** Flux 16,6 Mo = 3,12 % ; routage ÷2 top-2 ; **int4 G=32 : PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 → porte ÷10 atteinte sur le corpus de référence** ; **graine réelle 3/3** ; **robustesse hors corpus négative** (FR, wikitext2, corpus_en) ; **latence CPU** : flux ×51,2 → temps ×1,045 seulement (Pearson −0,06, n=5) ; 30B non relancé ([int6](../../reports/rapport-a6.2-flux-int6.md) · [graine](../../reports/rapport-a6.2-int4-graine-reelle.md) · [latence](../../reports/rapport-a6.2-latence.md)).
+- **N1 neural — naturel 10× (17/12).** 45 000 paires, 1 000 val/test, 500 externes ; **24k : 13/61 (21,31 %), F1 0,474** ; 32k : 11/61, **F1 0,505**, littérature 10,67 %, externe 6,6 % ; gabarits 96–99 % ; **critère 50 %/F1 0,5 non atteint**, **N1 classique reste défaut** ([fiche](../../reports/rapport-n1-neural-naturel-10x.md)).
+- **N1 surface, adaptateur, décodages (17–18/12).** Projection neutre : fuite **2 438 → 0**, 171/171 prédications ; `N1Neural` + repli 8/8 ; **rôles 8/61 F1 0,3730**, **sous-chaînes 8/61 F1 0,3718** et **beam l4 8/61 F1 0,3733** vs standard 9/61 F1 0,4308 (négatifs) ([surface](../../reports/
+… [6289 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de la vague 3 (corpus propre large, R31 baseline, R21 entités)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [6970 caractères tronqués]`
+
+  ```
+1170 fiches → reports/INDEX.md
+  revue de documentation · 1173 fiche(s) · 1650 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1775 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2808 reports/README.md
+  ❌ 1 violation(s) :
+     · reports/README.md : 2808 mots > budget 2800 (T1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je compacte reports/README et committe la vague 3
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nfor a,b in [(\"(int4 groupé : porte ÷10 atteinte sur le corpus EN de référence)\",\"(int4 ÷10, corpus EN)\"),(\"(checkpoint sérialisé, sous lexique)\",\"(sous lexique)\"),(\"(150 vs 146 tokens, 4 en  … [1178 caractères tronqués]`

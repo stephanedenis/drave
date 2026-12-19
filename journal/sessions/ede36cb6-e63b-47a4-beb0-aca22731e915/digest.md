@@ -1255,3 +1255,508 @@ compile-ok
 ⏵ Building the enlarged clean corpus, canal, and manifest
 
 - **bash** `{"command": "time python3 tools/corpus_propre_large.py --source data/corpus_propre/train.txt --source data/corpus_litt_propre/train.txt --source data/wiki_fr/propre/train.txt:10485760 --sortie data/corpus_propre_large/train.txt --canal --manifeste reports/corpus-propre-large.json --verification-json … [156 caractères tronqués]`
+
+  ```
+"sortie": "data/corpus_propre_large/train.txt",
+ "octets": 29059552,
+ "passages": 297736,
+ "sha256": "474f7c2f99eaeb96fd2d57af70a3818b36f96ac8001c31bc41fed931e157cff2",
+ "contamination": {
+  "outil": "tools/verifie_contamination.py",
+  "commande": "/usr/bin/python3 tools/verifie_contamination.py --train /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large/train.txt --val /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --test /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --fenetre 128 --pas 64 --echantillon 0 --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/corpus-propre-large/verification.json",
+  "fenetre": 128,
+  "pas": 64,
+  "echantillon": 0,
+  "val": {
+   "fenetre": 128,
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  },
+  "test": {
+   "fenetre": 128,
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  },
+  "doublons_lignes_entre_splits": {
+   "train_troncons": 202789,
+   "par_split": {
+    "val.txt": {
+     "
+… [236 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspecting the 13+6 line-level matches with reference val/test
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\nval=pathlib.Path('data/corpus_propre/val.txt').read_bytes()\ntest=pathlib.Path('data/corpus_propre/test.txt').read_bytes()\nsrc=pathlib.Path('data/corpus_propre_large/train.txt').read_bytes()\ntr=pathlib.Path('data/corpus_propre/train.txt').read_bytes( … [673 caractères tronqués]`
+
+  ```
+=== val dans large 11 dans corpus_propre/train 11
+77 ['data/corpus_propre/train.txt'] b'2. la sensibilit\xc3\xa9 au format \xe2\x80\x94 gpt-oss est entra\xc3\xaen\xc3\xa9 sur son propre format'
+70 ['data/corpus_propre/train.txt'] b"20: \xc3\xa9chelle f32 \xc2\xb7 et le contrat d'activation (niveaux, seuil, top-k,"
+92 ['data/corpus_propre/train.txt'] b"25c42c3 Deux silences de plus, relev\xc3\xa9s par l'audit : trace en inf\xc3\xa9rence, modes concurrents"
+91 ['data/corpus_propre/train.txt'] b'4c15570 V4-Flash tourne en ENTIER \xc2\xb7 glossaire de r\xc3\xa9f\xc3\xa9rence \xc2\xb7 trois points doc corrig\xc3\xa9s'
+81 ['data/corpus_propre/train.txt'] b'Engagement de fin : d\xc3\xa9p\xc3\xb4t vert (tests + portes), machine rendue, tout commit\xc3\xa9.'
+86 ['data/corpus_propre/train.txt'] b"ae2e9ac P2/P3 : le harnais de comparaison \xc3\xa9tage par \xc3\xa9tage, et le bug qu'il a trouv\xc3\xa9"
+73 ['data/corpus_propre/train.txt'] b'ae85043 DRVF v3 : \xe2\x88\x9266 % de trace au total, pour +0,074 % de perplexit\xc3\xa9'
+75 ['data/corpus_propre/train.txt'] b'bit pr\xc3\xa8s, et le relais qui circule entre deux n\xc5\x93uds fait 142 ko par saut.'
+76 ['data/corpus_propre/train.txt'] b'pri
+… [1270 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/corpus-propre-large.json | head -120", "description": "Inspect manifest first part"}`
+
+  ```
+{
+ "schema": "corpus-propre-large/v1",
+ "sortie": "data/corpus_propre_large/train.txt",
+ "split": {
+  "train": "data/corpus_propre_large/train.txt",
+  "val": "data/corpus_propre/val.txt (référence, non copiée)",
+  "test": "data/corpus_propre/test.txt (référence, non copiée)",
+  "note": "val/test de référence inchangés ; seule la partition train est écrite"
+ },
+ "octets": 29059552,
+ "sha256": "474f7c2f99eaeb96fd2d57af70a3818b36f96ac8001c31bc41fed931e157cff2",
+ "passages": 297736,
+ "unite_passage": "ligne non vide (texte hors séparateurs)",
+ "lignes_vides": 77560,
+ "sources": [
+  {
+   "chemin": "data/corpus_propre/train.txt",
+   "sha256_source": "8a1856022ed5eb58e773652fb2fcba827cb9d30958a39c3f2cf05c69efb73a71",
+   "octets_source": 3244858,
+   "plafond_octets": null,
+   "echantillonnage": "fichier entier",
+   "blocs_echantillonnes": [
+    {
+     "offset": 0,
+     "octets": 3244858
+    }
+   ],
+   "sha256_retenu": "cdac1adab81b0ea7caa4d6ba689dfab0f26fcde32ac64a9dcebde09b77951043",
+   "octets_retenus": 3244859,
+   "passages": 35753,
+   "lignes_vides": 539,
+   "lignes_exclues": 0,
+   "octets_exclus": 0,
+   "fenetres_reference_detectees": 0,
+   "octets_separateur_ajoute": 1
+  },
+  {
+   "c
+… [2948 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_contamination.py --train data/corpus_propre/train.txt --val data/corpus_propre/val.txt --test data/corpus_propre/test.txt --eval data/corpus_propre/val.txt --eval data/corpus_propre/test.txt --fenetre 128 --pas 64 --echantillon 0 2>&1 | tail -40", "description": "B … [53 caractères tronqués]`
+
+  ```
+{
+ "train": "data/corpus_propre/train.txt",
+ "doublons_entre_splits": {
+  "train_troncons": 29371,
+  "par_split": {
+   "val.txt": {
+    "troncons": 1617,
+    "doublons": 13,
+    "taux": 0.00804
+   },
+   "test.txt": {
+    "troncons": 1641,
+    "doublons": 6,
+    "taux": 0.003656
+   }
+  }
+ },
+ "recouvrement_eval": [
+  {
+   "fichier": "val.txt",
+   "fenetre": 128,
+   "fenetres": 2814,
+   "trouvees": 0,
+   "taux": 0.0
+  },
+  {
+   "fichier": "test.txt",
+   "fenetre": 128,
+   "fenetres": 2814,
+   "trouvees": 0,
+   "taux": 0.0
+  }
+ ]
+}
+  ```
+
+- **bash** `{"command": "ls -la data/corpus_propre_large/; sha256sum data/corpus_propre_large/train.txt data/corpus_propre_large/train.canal; wc -c data/corpus_propre_large/train.txt data/corpus_propre_large/train.canal; python3 - <<'EOF'\nimport pathlib, collections\nc=pathlib.Path('data/corpus_propre_large/tr … [172 caractères tronqués]`
+
+  ```
+total 56760
+drwxr-xr-x. 1 stephane stephane       40 18 déc 19:30 .
+drwxr-xr-x. 1 stephane stephane     2822 18 déc 19:30 ..
+-rw-r--r--. 1 stephane stephane 29059552 18 déc 19:30 train.canal
+-rw-r--r--. 1 stephane stephane 29059552 18 déc 19:30 train.txt
+474f7c2f99eaeb96fd2d57af70a3818b36f96ac8001c31bc41fed931e157cff2  data/corpus_propre_large/train.txt
+56f3ba9a275f72a4ec98d0aa6d9b93a0e15a4093d1193da944267d6401a5e9e9  data/corpus_propre_large/train.canal
+29059552 data/corpus_propre_large/train.txt
+29059552 data/corpus_propre_large/train.canal
+58119104 total
+canal hist Counter({0: 16855749, 1: 6090943, 2: 4913346, 3: 858208, 4: 341306})
+classes [0, 1, 2, 3, 4]
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding exact line-level exclusion to eliminate residual 13+6 matches
+
+- **bash** `{"command": "grep -n \"def filtre_contamination\\|for cle in\\|ref_lignes\\|doublons\\|exclusion_contamination\\|contamination\" tools/corpus_propre_large.py | head -40", "description": "Locate script sections to edit"}`
+
+  ```
+20:- Vérification finale par l'outil existant `tools/verifie_contamination.py` (CLI, fenêtre 128,
+93:def filtre_contamination(lignes, blobs: list[bytes], fenetre: int = FENETRE,
+102:    for cle in ("fenetres_trouvees", "lignes_exclues", "octets_exclus"):
+211:    sortie = b"".join(filtre_contamination(source.splitlines(keepends=True), [ref],
+270:            for ligne in filtre_contamination(lignes, blobs, W, vus, stats):
+332:    commande = [sys.executable, "tools/verifie_contamination.py",
+352:            raise RuntimeError(f"contamination résiduelle {nom} : {r['trouvees']}/{r['fenetres']}")
+381:        "exclusion_contamination": {
+389:        "contamination": {
+390:            "outil": "tools/verifie_contamination.py",
+397:            "doublons_lignes_entre_splits": verif["doublons_entre_splits"],
+404:            "contamination plus courte passe",
+434:                      ("sortie", "octets", "passages", "sha256", "contamination")},
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "- Filtre en flux avec contexte des `fenetre - 1` derniers octets : une fenêtre coupée par un\n  saut de ligne ou par un bloc est vue ; toute ligne touchée par une fenêtre de référence est\n   … [586 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "def filtre_contamination(lignes, blobs: list[bytes], fenetre: int = FENETRE,\n                         vus: set[int] | None = None, stats: dict | None = None):\n    \"\"\"Générateur : rend le … [2288 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "    blobs = [val_b, test_b]\n    W = args.fenetre\n    vus, n_fenetres_ref = index_reference(blobs, W)", "new_string": "    blobs = [val_b, test_b]\n    W = args.fenetre\n    vus, n_fenetres_ … [148 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "            stats = {\"fenetres_trouvees\": 0, \"lignes_exclues\": 0, \"octets_exclus\": 0}", "new_string": "            stats = {\"fenetres_trouvees\": 0, \"lignes_exclues\": 0, \"octets_exc … [81 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "            for ligne in filtre_contamination(lignes, blobs, W, vus, stats):", "new_string": "            for ligne in filtre_contamination(lignes, blobs, W, vus, stats, ref_lignes):"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "                \"lignes_exclues\": stats[\"lignes_exclues\"],\n                \"octets_exclus\": stats[\"octets_exclus\"],\n                \"fenetres_reference_detectees\": stats[\"fenetre … [387 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "sed -n '300,430p' tools/corpus_propre_large.py", "description": "Read script manifest and verification section"}`
+
+  ```
+f_out.write(b"\n")
+                h_contrib.update(b"\n")
+                h_sortie.update(b"\n")
+                octets_contrib += 1
+                octets_sortie += 1
+                separateur = 1
+            sources.append({
+                "chemin": rel(chemin),
+                "sha256_source": sha256_fichier(chemin),
+                "octets_source": meta.get("octets_source", 0),
+                "plafond_octets": cap,
+                "echantillonnage": meta.get("echantillonnage"),
+                "blocs_echantillonnes": meta.get("blocs", []),
+                "sha256_retenu": h_contrib.hexdigest(),
+                "octets_retenus": octets_contrib,
+                "passages": passages_gardes,
+                "lignes_vides": lignes_vides,
+                "lignes_exclues": stats["lignes_exclues"],
+                "octets_exclus": stats["octets_exclus"],
+                "lignes_doublons_exactes": stats["lignes_doublons"],
+                "octets_doublons_exactes": stats["octets_doublons"],
+                "fenetres_reference_detectees": stats["fenetres_trouvees"],
+                "octets_separateur_ajoute": separateur,
+            })
+    if tmp.stat().st_size != octets_sortie:
+    
+… [4877 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "    exclus_total = sum(s[\"lignes_exclues\"] for s in sources)\n    octets_exclus_total = sum(s[\"octets_exclus\"] for s in sources)\n    fenetres_detectees = sum(s[\"fenetres_reference_detec … [418 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "        if r[\"trouvees\"] != 0:\n            raise RuntimeError(f\"contamination résiduelle {nom} : {r['trouvees']}/{r['fenetres']}\")\n\n    controle = autocontrole(W)", "new_string": "     … [384 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py", "old_string": "        \"exclusion_contamination\": {\n            \"methode\": \"fenêtres exactes de 128 o (toutes positions) de val+test ; \"\n                       \"toute ligne touchée est retirée ; co … [1033 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/corpus_propre_large.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py", "old_string": "    def test_controle_negatif_outil_existant(self):", "new_string": "    def test_ligne_courte_exacte_de_reference_exclue(self):\n        ref = b\"phrase de reference assez longue  … [573 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_corpus_propre_large.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Running tests after adding line-level exclusion
+
+- **bash** `{"command": "python3 -m pytest -q tools/tests/test_corpus_propre_large.py 2>&1 | tail -15; python3 -m py_compile tools/corpus_propre_large.py && echo compile-ok", "description": "Run unit tests after line-level filter update"}`
+
+  ```
+......                                                                   [100%]
+6 passed in 0.28s
+compile-ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Rebuilding corpus with strict zero on both tool metrics
+
+- **bash** `{"command": "time python3 tools/corpus_propre_large.py --source data/corpus_propre/train.txt --source data/corpus_litt_propre/train.txt --source data/wiki_fr/propre/train.txt:10485760 --sortie data/corpus_propre_large/train.txt --canal --manifeste reports/corpus-propre-large.json --verification-json … [163 caractères tronqués]`
+
+  ```
+{
+ "sortie": "data/corpus_propre_large/train.txt",
+ "octets": 29057860,
+ "passages": 297715,
+ "sha256": "45385a22f6da2000bb85b8233fc5af577594ceaba9c1c4abd348d75178121d51",
+ "contamination": {
+  "outil": "tools/verifie_contamination.py",
+  "commande": "/usr/bin/python3 tools/verifie_contamination.py --train /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large/train.txt --val /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --test /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --fenetre 128 --pas 64 --echantillon 0 --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/corpus-propre-large/verification.json",
+  "fenetre": 128,
+  "pas": 64,
+  "echantillon": 0,
+  "val": {
+   "fenetre": 128,
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  },
+  "test": {
+   "fenetre": 128,
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  },
+  "doublons_lignes_entre_splits": {
+   "train_troncons": 202768,
+   "par_split": {
+    "val.txt": {
+   
+… [229 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Verifying manifest, hashes, canal parity, and reference integrity
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json, pathlib, hashlib\np=pathlib.Path('reports/corpus-propre-large.json')\nm=json.loads(p.read_text(), parse_constant=lambda s:(_ for _ in ()).throw(ValueError(s)))\nprint('CLES', list(m.keys()))\nprint('octets', m['octets'], 'passages', m['passages'], 'lignes … [1154 caractères tronqués]`
+
+  ```
+CLES ['schema', 'sortie', 'split', 'octets', 'sha256', 'passages', 'unite_passage', 'lignes_vides', 'sources', 'reference', 'exclusion_contamination', 'contamination', 'canal', 'controle_negatif', 'limites']
+octets 29057860 passages 297715 lignes_vides 77560
+sha 45385a22f6da2000bb85b8233fc5af577594ceaba9c1c4abd348d75178121d51
+sources:
+  data/corpus_propre/train.txt retenus 3243167 passages 35732 exclus 21 dont_doublons 21 fen 0
+  data/corpus_litt_propre/train.txt retenus 15332927 passages 249513 exclus 0 dont_doublons 0 fen 0
+  data/wiki_fr/propre/train.txt retenus 10481766 passages 12470 exclus 0 dont_doublons 0 fen 0
+exclusion {'methode': 'fenêtres exactes de 128 o (toutes positions) de val+test ; toute ligne touchée est retirée ; toute ligne exacte ≥ 64 o (.strip()) de val+test est aussi retirée (unité de doublons_entre_splits) ; contexte fenetre-1 en flux', 'fenetres_reference': 360194, 'fenetres_detectees_dans_sources': 0, 'lignes_doublons_exactes_exclues': 21, 'octets_doublons_exactes_exclus': 1692, 'lignes_exclues': 21, 'octets_exclus': 1692}
+contam val/test {'fenetre': 128, 'fenetres': 2814, 'contaminees': 0, 'taux': 0.0} {'fenetre': 128, 'fenetres': 2814, 'contaminees': 0,
+… [863 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la data/corpus_propre_large/ work/corpus-propre-large/; echo ---; cat work/corpus-propre-large/verification.json | head -80; echo ---; git status --short | grep -v \"journal/sessions\" | head -30", "description": "List deliverables and check git status"}`
+
+  ```
+data/corpus_propre_large/:
+total 56760
+drwxr-xr-x. 1 stephane stephane       40 18 déc 19:33 .
+drwxr-xr-x. 1 stephane stephane     2822 18 déc 19:30 ..
+-rw-r--r--. 1 stephane stephane 29057860 18 déc 19:34 train.canal
+-rw-r--r--. 1 stephane stephane 29057860 18 déc 19:33 train.txt
+
+work/corpus-propre-large/:
+total 48224
+drwxr-xr-x. 1 stephane stephane      146 18 déc 19:31 .
+drwxr-xr-x. 1 stephane stephane     8866 18 déc 19:24 ..
+-rw-r--r--. 1 stephane stephane  3244858 18 déc 19:24 test_canal_propre.canal
+-rw-r--r--. 1 stephane stephane      580 18 déc 19:35 verification.json
+-rw-r--r--. 1 stephane stephane 20971091 18 déc 19:19 wiki_slice.txt
+-rw-r--r--. 1 stephane stephane 25154584 18 déc 19:20 wiki_spread_24m.txt
+---
+{
+ "train": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large/train.txt",
+ "doublons_entre_splits": {
+  "train_troncons": 202768,
+  "par_split": {
+   "val.txt": {
+    "troncons": 1617,
+    "doublons": 0,
+    "taux": 0.0
+   },
+   "test.txt": {
+    "troncons": 1641,
+    "doublons": 0,
+    "taux": 0.0
+   }
+  }
+ },
+ "recouvrement_eval": [
+  {
+   "fichier": "val.txt",
+   "fenetre": 128,
+   "fenetres": 2814,
+   "trouvees": 0,
+   "taux": 0.0
+  },
+
+… [250 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cleaning cache and computing final figures for the report
+
+- **bash** `{"command": "rm -f /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/corpus-propre-large/wiki_slice.txt /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/corpus-propre-large/wiki_spread_24m.txt /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/corpus-propre-large/test_canal_propre.canal\nls … [764 caractères tronqués]`
+
+  ```
+total 4
+drwxr-xr-x. 1 stephane stephane   34 18 déc 19:36 .
+drwxr-xr-x. 1 stephane stephane 8866 18 déc 19:24 ..
+-rw-r--r--. 1 stephane stephane  580 18 déc 19:35 verification.json
+---
+Mo decimal 29.06 Mio 27.71
+lignes totales 375275
+part chaque source [11.2, 52.8, 36.1]
+canal hist {0: 16854760, 1: 6090687, 2: 4913042, 3: 858143, 4: 341228}
+---
+......                                                                   [100%]
+6 passed in 0.23s
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the short report fiche
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-corpus-propre-large.md", "content": "# N2 — corpus propre élargi : 29,06 Mo, contamination 0/2 814 en val et en test\n\n> **Ligne de roadmap** : N2 (levier § 5 du rapport 142m) · **Date** : 2026-12-18 · **Verdict** : `dat … [7927 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-corpus-propre-large.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking exact retained source hashes for the report table
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json, pathlib\nm=json.loads(pathlib.Path('reports/corpus-propre-large.json').read_text())\nfor s in m['sources']:\n    print(s['chemin'], s['sha256_retenu'], s['octets_retenus'], s['passages'], s['lignes_exclues'])\nEOF\nhead -n 10 reports/rapport-corpus-propre … [93 caractères tronqués]`
+
+  ```
+data/corpus_propre/train.txt 618708de74f6474a1ae15af77ea3eb6977e723a72877f2099c21c49d467caa11 3243167 35732 21
+data/corpus_litt_propre/train.txt 303e5f1a91d9c046f84a2a227fbd465e07858b2ad51ec27ea00988c02d76d42a 15332927 249513 0
+data/wiki_fr/propre/train.txt eca7a45a62fba6088bbfd244aca3b1b5ce592112d26cdce8be62ddef1f615152 10481766 12470 0
+     1	# N2 — corpus propre élargi : 29,06 Mo, contamination 0/2 814 en val et en test
+     2	
+     3	> **Ligne de roadmap** : N2 (levier § 5 du rapport 142m) · **Date** : 2026-12-18 · **Verdict** : `data/corpus_propre_large/train.txt` fait **29 057 860 o (29,06 Mo)**, **297 715 passages** (lignes non vides), soit **8,95×** les 3,24 Mo de `data/corpus_propre/train.txt`.
+     4	> **Chiffre** : 29 057 860 o · 297 715 passages · 375 275 lignes · canal 29 057 860 o · 21 lignes exclues (1 692 o) · **0** contamination.
+     5	> **Mesure** : `python3 tools/verifie_contamination.py --train data/corpus_propre_large/train.txt --val data/corpus_propre/val.txt --test data/corpus_propre/test.txt --eval data/corpus_propre/val.txt --eval data/corpus_propre/test.txt --fenetre 128 --pas 64 --echantillon 0` → val **0/2 814**, test **0/2 814**, doublons de lignes **0
+… [1377 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correcting report hash and running final checks
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-corpus-propre-large.md", "old_string": "| `data/corpus_propre/train.txt` | 3 244 858 | 3 243 167 | 35 732 | 21 (1 692 o) | `cdac1ada…` |", "new_string": "| `data/corpus_propre/train.txt` | 3 244 858 | 3 243 167 | 35 732 | … [31 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-corpus-propre-large.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m pytest -q tools/tests/test_corpus_propre_large.py 2>&1 | tail -3; echo ---; python3 - <<'EOF'\nimport json, pathlib, hashlib\np=pathlib.Path('reports/corpus-propre-large.json')\nm=json.loads(p.read_text(), parse_constant=lambda s:(_ for _ in ()).throw(ValueError(s)))\nassert  … [909 caractères tronqués]`
+
+  ```
+......                                                                   [100%]
+6 passed in 0.25s
+---
+manifest-ok 29057860 297715 45385a22f6da2000
+---
+?? reports/corpus-propre-large.json
+?? reports/rapport-corpus-propre-large.md
+?? tools/corpus_propre_large.py
+?? tools/r21_entites.py
+?? tools/r31_baseline.py
+?? tools/tests/test_corpus_propre_large.py
+?? tools/tests/test_r21_entites.py
+---
+-rw-r--r--. 1 stephane stephane  6124 18 déc 19:35 reports/corpus-propre-large.json
+-rw-------. 1 stephane stephane  8204 18 déc 19:37 reports/rapport-corpus-propre-large.md
+-rw-------. 1 stephane stephane 20314 18 déc 19:33 tools/corpus_propre_large.py
+-rw-------. 1 stephane stephane  6775 18 déc 19:33 tools/tests/test_corpus_propre_large.py
+
+data/corpus_propre_large/:
+total 56760
+drwxr-xr-x. 1 stephane stephane       40 18 déc 19:33 .
+drwxr-xr-x. 1 stephane stephane     2822 18 déc 19:30 ..
+-rw-r--r--. 1 stephane stephane 29057860 18 déc 19:34 train.canal
+-rw-r--r--. 1 stephane stephane 29057860 18 déc 19:33 train.txt
+
+work/corpus-propre-large/:
+total 4
+drwxr-xr-x. 1 stephane stephane   34 18 déc 19:36 .
+drwxr-xr-x. 1 stephane stephane 8888 18 déc 19:37 ..
+-rw-r--r--. 1 stephane stephane  580 18
+… [28 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sending the final report to the parent agent
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "Rapport corpus propre élargi (N2) — auto-porteur :\n1. fait — data/corpus_propre_large/train.txt = 29 057 860 o (29,06 Mo), 297 715 passages (lignes non vides), 375 275 lignes, 8,95× les 3,24 Mo de corpus_propre ; 21 lignes exclues (1  … [2782 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+⏵ 1. fait — `data/corpus_propre_large/train.txt` 29 057 860 o (29,06 Mo), 297 715 passages (8,95× les 3,24 Mo), 21 lignes exclues (1 692 o), contamination 0/2 814 val et 0/2 814 test ; `train.canal` 29 057 860 o, sha train `45385a22…`, canal `d80bc6ae…`.
+2. fichiers — `tools/corpus_propre_large.py`, `tools/tests/test_corpus_propre_large.py`, `data/corpus_propre_large/{train.txt,train.canal}`, `reports/corpus-propre-large.json`, `reports/rapport-corpus-propre-large.md`, `work/corpus-propre-large/verification.json` ; aucun fichier existant modifié.
+3. mesure — `python3 tools/verifie_contamination.py --train data/corpus_propre_large/train.txt --val data/corpus_propre/val.txt --test data/corpus_propre/test.txt --eval …val.txt --eval …test.txt --fenetre 128 --pas 64 --echantillon 0` → val 0/2 814, test 0/2 814, doublons lignes 0/1 617 et 0/1 641 ; `pytest -q tools/tests/test_corpus_propre_large.py` → 6 passed.
+4. contrôle négatif — 220 o de la référence injectés dans une source synthétique → 93 fenêtres détectées, 1 ligne exclue, fenêtre absente après ; `recouvrement` brut > 0 / filtré 0 ; le script échoue si contamination ou doublon de ligne résiduel.
+5. ce qui pourrait le rendre faux — contrôle exact seulement (paraphrase ou fragment < 128 o hors ligne retirée) ; wiki échantillonné 10 Mio en 5 blocs de 2 Mio sur 186 Mo ; probe brut `corpus_fr_litterature.txt` largement vu (probe tenu à l'écart : `corpus_litt_propre/val.txt`, non revérifié ici) ; mélange 52,8 % littérature / 36,1 % wiki / 11,2 % dépôt confond volume, propreté et domaine.
+6. limites — non testé : entraînement N2 (CPU uniquement), probes OOD anglais/wikitext2, contamination de `corpus_litt_propre/val.txt` par l'ajout wiki ; canal reproduit celui de `corpus_propre/train` à l'octet près.
+7. prochaine action — entraîner N2 (142m_rope, 8 000 pas, prior q28) sur `data/corpus_propre_large/train.txt` + `train.canal`, évaluer sur `data/corpus_propre/{val,test}` et `data/corpus_litt_propre/val.txt` inchangés, comparer au 2,6835.
+8. diff d'état — ligne pour en-cours (≤ 60 mots) : « N2 : corpus propre élargi `data/corpus_propre_large/` construit (29,06 Mo, 297 715 passages, canal), contamination 0/2 814 val et 0/2 814 test, doublons lignes 0 ; outil `tools/corpus_propre_large.py`, fiche et JSON ; prochaine action : entraîner N2 dessus contre le 2,6835. »
+9. commit — aucun ; pas de git add.
+10. blocage — aucun.
+

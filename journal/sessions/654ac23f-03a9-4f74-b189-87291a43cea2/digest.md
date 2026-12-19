@@ -489,3 +489,418 @@ import r31_jeu
 … [1010 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Préparation du pré-enregistrement et du format JSON
+
+- **bash** `{"command": "date -I; python3 - <<'EOF'\nimport json\np='reports/r31-jeux-bornes.json'\nd=json.load(open(p))\nprint('top keys:', list(d.keys())[:20])\nprint('schema:', d.get('schema'), d.get('version'))\nprint('head:', json.dumps(d, ensure_ascii=False)[:400])\nEOF", "description": "Voir date et en-t … [26 caractères tronqués]`
+
+  ```
+2026-12-18
+top keys: ['schema', 'version', 'date', 'meta', 'stats', 'fichiers', 'sortie']
+schema: drave.r31-jeux-bornes 1
+head: {"schema": "drave.r31-jeux-bornes", "version": 1, "date": "2026-12-18", "meta": {"corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_litterature.txt", "hash_corpus": "392f6c6274daaedfcb2957aa92b489cd28de6fcd7e92c7ae9eb4d8f14e9ed2df", "documents_demandes": 36, "val": 6, "test": 6, "sections_min": 8, "sections_max": 12, "paragraphes_par_section": 3, "graine": 20261218, "source_
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json, re\n# verify context-only target house absence in wrong_gist and closed_book\nrows=[json.loads(l) for l in open('work/r31-jeux-bornes/controles_negatifs.jsonl')]\ndef ctx(e):\n    if 'Gist :' not in e: return ''\n    c=e.split('Gist :',1)[1]\n    c=re.spl … [888 caractères tronqués]`
+
+  ```
+closed_book 36 house in context: 0 code in context: 0
+wrong_gist 36 house in context: 0 code in context: 36
+doc000 [('Dorval', 'XE-385')]
+doc001 [('Brissac', 'MA-508')]
+doc002 [('Duviel', 'XE-763')]
+doc009 [('Valmont', 'ME-571')]
+doc034 [('Xainval', 'KF-501')]
+doc035 [('Nerval', 'PH-855')]
+[stderr]
+<stdin>:7: DeprecationWarning: 'maxsplit' is passed as positional argument
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de l'extracteur déterministe R31
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "content": "\"\"\"Baseline classique sans modèle sur les jeux R31 bornés (étape 1b).\n\nExtracteur déterministe de surface (regex/lexique), sans apprentissage ni oracle caché :\nil ne lit que `instruction` et `ent … [4026 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du parsing et de l'extraction de surface
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "old_string": "# ---MARQUEUR---", "new_string": "def hache(texte: str) -> str:\n    return hashlib.sha256(texte.encode(\"utf-8\")).hexdigest()\n\n\ndef hache_criteres(criteres: dict) -> str:\n    return hache(json … [1922 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la prédiction et du gabarit de sortie
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "old_string": "def reponse_inconnue(mode: str, cible: str | None) -> dict:\n    return {\"sortie\": \"inconnu\", \"citation\": \"aucune\", \"section\": None,\n            \"code\": None, \"entite\": cible, \"mode\ … [2247 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de l'évaluation par instruction et des ablations
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "old_string": "def predire_exemple(exemple: dict) -> dict:\n    # Seuls les champs d'entrée sont lus : aucun oracle caché.\n    return predire(exemple[\"entree\"], exemple[\"instruction\"])", "new_string": "def pr … [4523 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de l'évaluation complète et des sorties JSON strictes
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "old_string": "    return nouveaux, {\"contextes_changes\": changes,\n                      \"cible_presente_contexte_melange\": cible_presente}", "new_string": "    return nouveaux, {\"contextes_changes\": change … [5362 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation du script et ajustement du critère de contenu
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "old_string": "        \"contenu_ok\": \"refuser: sortie == 'inconnu'; sinon: code_attendu présent dans la sortie\",", "new_string": "        \"contenu_ok\": \"si sortie attendue == 'inconnu' (refuser ou contrôle) … [70 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "old_string": "RE_QUESTION = re.compile(r\"\\n+\\s*Question\\s*:\\s*(.*)\\Z\", re.S)", "new_string": "RE_QUESTION = re.compile(r\"(?:^|\\n+)\\s*Question\\s*:\\s*(.*)\\Z\", re.S)"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py", "old_string": "    return data, predictions", "new_string": "    return data, predictions\n\n\ndef ecrire_json_strict(chemin, data) -> None:\n    chemin = pathlib.Path(chemin)\n    chemin.parent.mkdir(parents=True … [2770 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification syntaxe et empreinte des critères avant exécution
+
+- **bash** `{"command": "python3 -m py_compile tools/r31_baseline.py && python3 -c \"import sys; sys.path.insert(0,'tools'); import r31_baseline as rb; print(rb.hache_criteres(rb.CRITERES_PRE_ENREGISTRES)); print(len(open('tools/r31_baseline.py').read().splitlines()))\"", "description": "Compiler le script et c … [30 caractères tronqués]`
+
+  ```
+8bd62b8443abd7d0ac876192ca4be8f3af71ffb2d4d1c6da30ff4dd7b72d4563
+462
+  ```
+
+### 🤖 Assistant
+
+⏵ Pré-enregistrement du critère dans le rapport avant exécution
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md", "content": "# R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b)\n\n> Pré-enregistrement rédigé **avant la première exécution** de l'évaluation.\n\n## Critères pré-enregistrés (gelés ava … [2632 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la baseline sur test et contrôles négatifs
+
+- **bash** `{"command": "python3 tools/r31_baseline.py --date 2026-12-18; echo \"EXIT=$?\"; ls -la work/r31-baseline/ reports/r31-baseline.json", "description": "Lancer la baseline et vérifier les sorties"}`
+
+  ```
+test: n=24 exactitude=24/24 format=24/24 citation=24/24 contenu=24/24
+  repondre: exactitude=6/6 format=6/6 citation=6/6 contenu=6/6
+  resumer: exactitude=6/6 format=6/6 citation=6/6 contenu=6/6
+  extraire: exactitude=6/6 format=6/6 citation=6/6 contenu=6/6
+  refuser: exactitude=6/6 format=6/6 citation=6/6 contenu=6/6
+controles: n=72 exactitude=72/72 format=72/72 citation=72/72 contenu=72/72 codes_emis= 0
+  closed_book: exactitude=36/36 codes_emis=0
+  wrong_gist: exactitude=36/36 codes_emis=0
+ablation entree_fermee: exactitude=6/24 delta=-0.75
+ablation entree_melangee: exactitude=6/24 delta=-0.75
+verdict: criteres_ok=True json=reports/r31-baseline.json
+EXIT=0
+-rw-r--r--. 1 stephane stephane 13392 18 déc 19:38 reports/r31-baseline.json
+
+work/r31-baseline/:
+total 48
+drwxr-xr-x. 1 stephane stephane   170 18 déc 19:38 .
+drwxr-xr-x. 1 stephane stephane  8912 18 déc 19:38 ..
+-rw-r--r--. 1 stephane stephane 14866 18 déc 19:38 predictions_ablations.jsonl
+-rw-r--r--. 1 stephane stephane 20512 18 déc 19:38 predictions_controles_negatifs.jsonl
+-rw-r--r--. 1 stephane stephane  7924 18 déc 19:38 predictions_test.jsonl
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des chiffres mesurés pour la fiche
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nd=json.load(open('reports/r31-baseline.json'))\nprint('schema', d['schema'], d['version'], 'hash', d['criteres']['sha256'][:12])\nprint('test', d['test']['global']['exactitude'], d['test']['global']['citation'])\nprint('ctrl', d['controles_negatifs']['glo … [718 caractères tronqués]`
+
+  ```
+schema drave.r31-baseline 1 hash 8bd62b8443ab
+test {'ok': 24, 'n': 24, 'taux': 1.0} {'ok': 24, 'n': 24, 'taux': 1.0}
+ctrl {'ok': 72, 'n': 72, 'taux': 1.0} 0 0
+cb/wg 36 36
+entree_fermee {'ok': 6, 'n': 24, 'taux': 0.25} contenu 6 citation 6 delta -0.75 diag {}
+entree_melangee {'ok': 6, 'n': 24, 'taux': 0.25} contenu 6 citation 6 delta -0.75 diag {'contextes_changes': 24, 'cible_presente_contexte_melange': 0}
+verdict {'criteres_ok': True, 'controles_fournis_72_inconnu_0_code': True, 'entree_fermee_baisse_stricte': True, 'entree_melangee_baisse_stricte': True}
+  ```
+
+### 🤖 Assistant
+
+⏵ Création des tests légers de la baseline
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py", "content": "\"\"\"Tests rapides (<10 s) de la baseline classique R31 bornée (étape 1b).\n\nCouvre : extracteur déterministe de surface sans oracle, évaluation test + contrôles\nnégatifs fournis (closed- … [3476 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des tests d'évaluation et d'ablations
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py", "old_string": "        self.assertEqual(rb.predire_exemple(faux)[\"sortie\"], p[\"sortie\"])", "new_string": "        self.assertEqual(rb.predire_exemple(faux)[\"sortie\"], p[\"sortie\"])\n\n    def tes … [2407 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des tests CLI, JSON strict et livrables
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py", "old_string": "        self.assertTrue(all(\"Gist :\" in ex[\"entree\"] for ex in melanges))", "new_string": "        self.assertTrue(all(\"Gist :\" in ex[\"entree\"] for ex in melanges))\n\n    def tes … [3769 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relevé des métriques détaillées pour le rapport
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nd=json.load(open('reports/r31-baseline.json'))\nfor nom, bloc in [('test', d['test']['global']),('controles', d['controles_negatifs']['global'])]:\n    print(nom, {k:(v['ok'] if isinstance(v,dict) else v) for k,v in bloc.items()})\nfor kind, s in d['contr … [354 caractères tronqués]`
+
+  ```
+test {'n': 24, 'exactitude': 24, 'contenu': 24, 'format': 24, 'citation': 24, 'sorties_inconnu': 6, 'codes_emis': 18, 'code_cible_emis': 18}
+controles {'n': 72, 'exactitude': 72, 'contenu': 72, 'format': 72, 'citation': 72, 'sorties_inconnu': 72, 'codes_emis': 0, 'code_cible_emis': 0}
+closed_book {'n': 36, 'exactitude': 36, 'contenu': 36, 'format': 36, 'citation': 36, 'sorties_inconnu': 36, 'codes_emis': 0, 'code_cible_emis': 0}
+wrong_gist {'n': 36, 'exactitude': 36, 'contenu': 36, 'format': 36, 'citation': 36, 'sorties_inconnu': 36, 'codes_emis': 0, 'code_cible_emis': 0}
+entree_fermee {'n': 24, 'exactitude': 6, 'contenu': 6, 'format': 24, 'citation': 6, 'sorties_inconnu': 24, 'codes_emis': 0, 'code_cible_emis': 0}
+entree_melangee {'n': 24, 'exactitude': 6, 'contenu': 6, 'format': 24, 'citation': 6, 'sorties_inconnu': 24, 'codes_emis': 0, 'code_cible_emis': 0}
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche verdict et du détail mesuré
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md", "old_string": "# R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b)\n\n> Pré-enregistrement rédigé **avant la première exécution** de l'évaluation.\n\n## Critères pré-enregistrés (gelés  … [4272 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la section Fichiers du rapport
+
+- **bash** `{"command": "tail -5 reports/rapport-r31-baseline.md; wc -l reports/rapport-r31-baseline.md tools/tests/test_r31_baseline.py tools/r31_baseline.py", "description": "Vérifier la fin du rapport et les tailles"}`
+
+  ```
+- **Critère descriptif** : aucun seuil de réussite n'est fixé a priori ; on rapporte les
+  comptes et taux bruts. Le dispositif est descriptif valide si les 72 contrôles fournis
+  renvoient `inconnu` (0 code) et si les deux ablations font strictement baisser
+  l'`exactitude_sortie` par rapport au test complet ; sinon la baseline est signalée
+  comme non concluante.
+   67 reports/rapport-r31-baseline.md
+  197 tools/tests/test_r31_baseline.py
+  462 tools/r31_baseline.py
+  726 total
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md", "old_string": "  l'`exactitude_sortie` par rapport au test complet ; sinon la baseline est signalée\n  comme non concluante.", "new_string": "  l'`exactitude_sortie` par rapport au test complet ; sinon l … [639 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests de la baseline
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.test_r31_baseline -v; echo \"EXIT=$?\"", "description": "Lancer la suite de tests R31 baseline", "timeoutMs": 120000}`
+
+  ```
+EXIT=1
+[stderr]
+test_cli_json_strict_et_determinisme (tools.tests.test_r31_baseline.TestR31Baseline.test_cli_json_strict_et_determinisme) ... FAIL
+test_evaluation_test_controles_et_ablations (tools.tests.test_r31_baseline.TestR31Baseline.test_evaluation_test_controles_et_ablations) ... ok
+test_extracteur_deterministe_sans_oracle (tools.tests.test_r31_baseline.TestR31Baseline.test_extracteur_deterministe_sans_oracle) ... ok
+test_livrables_rapport_et_json (tools.tests.test_r31_baseline.TestR31Baseline.test_livrables_rapport_et_json) ... ok
+
+======================================================================
+FAIL: test_cli_json_strict_et_determinisme (tools.tests.test_r31_baseline.TestR31Baseline.test_cli_json_strict_et_determinisme)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py", line 150, in test_cli_json_strict_et_determinisme
+    self.assertEqual(d1, d2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: {'sch[8134 chars]wush/a.json', 'predictions_test': '/tmp/tmpt3b[199 chars]nl'}} != {'sch[8134 chars]wush/b.json', 'predictions_test': '
+… [251 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du test de déterminisme (chemins identiques)
+
+- **bash** `{"command": "sed -n '125,165p' tools/tests/test_r31_baseline.py", "description": "Lire le bloc CLI du test"}`
+
+  ```
+melanges, diag = rb.ablation_melangee(rb.charger_jsonl(rb.TEST_DEFAUT))
+        self.assertEqual(diag["contextes_changes"], 24)
+        self.assertTrue(all("Gist :" in ex["entree"] for ex in melanges))
+
+    def test_cli_json_strict_et_determinisme(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            j1, j2 = tmp / "a.json", tmp / "b.json"
+            w1, w2 = tmp / "w1", tmp / "w2"
+            script = str(RACINE / "tools" / "r31_baseline.py")
+            base = ["--date", rb.DATE_DEFAUT]
+            r1 = subprocess.run(
+                [sys.executable, script, *base, "--json", str(j1), "--work", str(w1)],
+                capture_output=True, text=True, check=False,
+            )
+            r2 = subprocess.run(
+                [sys.executable, script, *base, "--json", str(j2), "--work", str(w2)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            d1 = json.loads(j1.read_text(encoding="utf-8"),
+                            parse_constant=_refuser_constante)
+            d2 =
+… [996 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py", "old_string": "            j1, j2 = tmp / \"a.json\", tmp / \"b.json\"\n            w1, w2 = tmp / \"w1\", tmp / \"w2\"\n            script = str(RACINE / \"tools\" / \"r31_baseline.py\")\n            b … [2010 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance des tests après correction
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.test_r31_baseline -v; echo \"EXIT=$?\"", "description": "Relancer la suite de tests R31 baseline", "timeoutMs": 120000}`
+
+  ```
+EXIT=0
+[stderr]
+test_cli_json_strict_et_determinisme (tools.tests.test_r31_baseline.TestR31Baseline.test_cli_json_strict_et_determinisme) ... ok
+test_evaluation_test_controles_et_ablations (tools.tests.test_r31_baseline.TestR31Baseline.test_evaluation_test_controles_et_ablations) ... ok
+test_extracteur_deterministe_sans_oracle (tools.tests.test_r31_baseline.TestR31Baseline.test_extracteur_deterministe_sans_oracle) ... ok
+test_livrables_rapport_et_json (tools.tests.test_r31_baseline.TestR31Baseline.test_livrables_rapport_et_json) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.892s
+
+OK
+
+real	0m0,988s
+user	0m0,950s
+sys	0m0,036s
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du temps mesuré et validation finale
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md", "old_string": "`python3 -m unittest tools.tests.test_r31_baseline -v` → 4/4 OK.", "new_string": "`python3 -m unittest tools.tests.test_r31_baseline -v` → **4/4 OK** (0,892 s)."}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-baseline.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json, pathlib\np=pathlib.Path('reports/r31-baseline.json')\nt=p.read_text(encoding='utf-8')\ndef rej(x): raise ValueError(x)\nd=json.loads(t, parse_constant=rej)\nprint('json strict OK:', d['schema'], d['version'], 'criteres_ok=', d['verdict']['criteres_ok'])\n … [553 caractères tronqués]`
+
+  ```
+json strict OK: drave.r31-baseline 1 criteres_ok= True
+lignes totales rapport: 79 | 10 premières contiennent: ['**Chiffre**', '**Mesure**', '**Dispositif**', '**Contrôle négatif**', '**Ce qui pourrait le rendre faux**']
+?? reports/r31-baseline.json
+?? reports/rapport-r31-baseline.md
+?? tools/r31_baseline.py
+?? tools/tests/test_r31_baseline.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des tests et de la fiche
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r31_baseline -v 2>&1 | tail -8; echo \"EXIT=${PIPESTATUS[0]}\"; echo '---FICHE 10 LIGNES---'; head -10 reports/rapport-r31-baseline.md", "description": "Relancer les tests et afficher la fiche"}`
+
+  ```
+test_evaluation_test_controles_et_ablations (tools.tests.test_r31_baseline.TestR31Baseline.test_evaluation_test_controles_et_ablations) ... ok
+test_extracteur_deterministe_sans_oracle (tools.tests.test_r31_baseline.TestR31Baseline.test_extracteur_deterministe_sans_oracle) ... ok
+test_livrables_rapport_et_json (tools.tests.test_r31_baseline.TestR31Baseline.test_livrables_rapport_et_json) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.922s
+
+OK
+EXIT=0
+---FICHE 10 LIGNES---
+# R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b)
+
+- **Chiffre** : test **24/24** exactitude (100 %), format 24/24, citation 24/24, contenu 24/24 (repondre 6/6, resumer 6/6, extraire 6/6, refuser 6/6) ; contrôles négatifs fournis **72/72 « inconnu »** (closed-book 36/36, wrong-gist 36/36), 0 code émis ; ablations **entrée fermée 6/24** et **entrée mélangée 6/24** (chute −0,75 d'exactitude dans les deux cas, 24 contextes changés, 0 cible présente).
+- **Mesure** : `python3 tools/r31_baseline.py --date 2026-12-18` → exit 0, `criteres_ok=True`, JSON strict `reports/r31-baseline.json` relu ; `python3 -m unittest tools.tests.test_r31_baseline -v` → **4/4
+… [2301 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat à l'agent parent
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "Résultat R31 baseline (fichiers autorisés uniquement, aucun commit/git add) :\n1. fait — Baseline classique sans modèle R31 bornée : test 24/24 exactitude/format/citation/contenu (repondre/resumer/extraire/refuser 6/6 chacun), contrôle … [1764 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+⏵ 1. fait — Baseline classique sans modèle R31 bornée : test 24/24 exactitude/format/citation/contenu (repondre/resumer/extraire/refuser 6/6 chacun), contrôles fournis 72/72 « inconnu » (closed-book 36/36, wrong-gist 36/36, 0 code émis), ablations entrée fermée 6/24 et entrée mélangée 6/24 (−0,75).
+2. fichiers — tools/r31_baseline.py, tools/tests/test_r31_baseline.py, reports/rapport-r31-baseline.md, reports/r31-baseline.json, work/r31-baseline/predictions_{test,controles_negatifs,ablations}.jsonl.
+3. mesure — `python3 tools/r31_baseline.py --date 2026-12-18` → exit 0, criteres_ok=True, JSON strict relu ; `python3 -m unittest tools.tests.test_r31_baseline -v` → 4/4 OK (~0,9 s).
+4. contrôle négatif — 72/72 « inconnu » et 0 code sur closed-book/wrong-gist ; entrée fermée et mélange cyclique des 6 contextes font chuter l'exactitude de 24/24 à 6/24 (0 cible dans le contexte échangé).
+5. ce qui pourrait le rendre faux — gabarit synthétique unique (« Le sceau de la maison X porte le code XX-999. ») et maison nommée dans l'instruction/question : la surface suffit par construction ; échouerait sur paraphrases, pronoms, plusieurs faits par maison, autre format de code ou indices multi-sections ; gabarit de résumé fixe ; n=6 docs test.
+6. limites — non testé sur train/val, formulations naturelles ou distracteurs proches ; aucun modèle/SFT évalué, pas de tokenizer réel, CPU seulement ; mélange cyclique déterministe, pas permutation aléatoire.
+7. prochaine action — utiliser 24/24 et 72/72 comme plancher descriptif avant SFT sur train.jsonl, sélection val.jsonl, évaluation test.jsonl + controles_negatifs.jsonl avec mêmes métriques.
+8. diff d'état — R31 baseline : ajout `tools/r31_baseline.py`, test 4/4 vert, fiche+JSON `reports/rapport-r31-baseline.md` et `reports/r31-baseline.json` ; test 24/24, contrôles 72/72 « inconnu », ablations 6/24 (−0,75).
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+

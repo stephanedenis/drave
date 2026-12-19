@@ -1,0 +1,184 @@
+{
+ "schema": "corpus-propre-large/v1",
+ "sortie": "data/corpus_propre_large/train.txt",
+ "split": {
+  "train": "data/corpus_propre_large/train.txt",
+  "val": "data/corpus_propre/val.txt (référence, non copiée)",
+  "test": "data/corpus_propre/test.txt (référence, non copiée)",
+  "note": "val/test de référence inchangés ; seule la partition train est écrite"
+ },
+ "octets": 29057860,
+ "sha256": "45385a22f6da2000bb85b8233fc5af577594ceaba9c1c4abd348d75178121d51",
+ "passages": 297715,
+ "unite_passage": "ligne non vide (texte hors séparateurs)",
+ "lignes_vides": 77560,
+ "sources": [
+  {
+   "chemin": "data/corpus_propre/train.txt",
+   "sha256_source": "8a1856022ed5eb58e773652fb2fcba827cb9d30958a39c3f2cf05c69efb73a71",
+   "octets_source": 3244858,
+   "plafond_octets": null,
+   "echantillonnage": "fichier entier",
+   "blocs_echantillonnes": [
+    {
+     "offset": 0,
+     "octets": 3244858
+    }
+   ],
+   "sha256_retenu": "618708de74f6474a1ae15af77ea3eb6977e723a72877f2099c21c49d467caa11",
+   "octets_retenus": 3243167,
+   "passages": 35732,
+   "lignes_vides": 539,
+   "lignes_exclues": 21,
+   "octets_exclus": 1692,
+   "lignes_doublons_exactes": 21,
+   "octets_doublons_exactes": 1692,
+   "fenetres_reference_detectees": 0,
+   "octets_separateur_ajoute": 1
+  },
+  {
+   "chemin": "data/corpus_litt_propre/train.txt",
+   "sha256_source": "739111aa83251c0bcf528f110651b04422d2f56c5da552115e4ae55933619a9a",
+   "octets_source": 15332926,
+   "plafond_octets": null,
+   "echantillonnage": "fichier entier",
+   "blocs_echantillonnes": [
+    {
+     "offset": 0,
+     "octets": 15332926
+    }
+   ],
+   "sha256_retenu": "303e5f1a91d9c046f84a2a227fbd465e07858b2ad51ec27ea00988c02d76d42a",
+   "octets_retenus": 15332927,
+   "passages": 249513,
+   "lignes_vides": 66016,
+   "lignes_exclues": 0,
+   "octets_exclus": 0,
+   "lignes_doublons_exactes": 0,
+   "octets_doublons_exactes": 0,
+   "fenetres_reference_detectees": 0,
+   "octets_separateur_ajoute": 1
+  },
+  {
+   "chemin": "data/wiki_fr/propre/train.txt",
+   "sha256_source": "29d1e432960bc6d477d0dd824e7d507f7565f85badc8e45612a4d2cdcfbbceb7",
+   "octets_source": 186089472,
+   "plafond_octets": 10485760,
+   "echantillonnage": "5 blocs de 2097152 o répartis (offsets linéaires, coupés à la fin de ligne)",
+   "blocs_echantillonnes": [
+    {
+     "offset": 0,
+     "octets": 2095814
+    },
+    {
+     "offset": 45998364,
+     "octets": 2096745
+    },
+    {
+     "offset": 91998062,
+     "octets": 2097056
+    },
+    {
+     "offset": 137994328,
+     "octets": 2096976
+    },
+    {
+     "offset": 183992373,
+     "octets": 2095175
+    }
+   ],
+   "sha256_retenu": "eca7a45a62fba6088bbfd244aca3b1b5ce592112d26cdce8be62ddef1f615152",
+   "octets_retenus": 10481766,
+   "passages": 12470,
+   "lignes_vides": 11005,
+   "lignes_exclues": 0,
+   "octets_exclus": 0,
+   "lignes_doublons_exactes": 0,
+   "octets_doublons_exactes": 0,
+   "fenetres_reference_detectees": 0,
+   "octets_separateur_ajoute": 0
+  }
+ ],
+ "reference": {
+  "repertoire": "data/corpus_propre",
+  "val": {
+   "chemin": "data/corpus_propre/val.txt",
+   "octets": 180224,
+   "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57"
+  },
+  "test": {
+   "chemin": "data/corpus_propre/test.txt",
+   "octets": 180224,
+   "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531"
+  },
+  "fenetre_octets": 128,
+  "fenetres_analysees": 360194
+ },
+ "exclusion_contamination": {
+  "methode": "fenêtres exactes de 128 o (toutes positions) de val+test ; toute ligne touchée est retirée ; toute ligne exacte ≥ 64 o (.strip()) de val+test est aussi retirée (unité de doublons_entre_splits) ; contexte fenetre-1 en flux",
+  "fenetres_reference": 360194,
+  "fenetres_detectees_dans_sources": 0,
+  "lignes_doublons_exactes_exclues": 21,
+  "octets_doublons_exactes_exclus": 1692,
+  "lignes_exclues": 21,
+  "octets_exclus": 1692
+ },
+ "contamination": {
+  "outil": "tools/verifie_contamination.py",
+  "commande": "/usr/bin/python3 tools/verifie_contamination.py --train /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large/train.txt --val /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --test /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --fenetre 128 --pas 64 --echantillon 0 --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/corpus-propre-large/verification.json",
+  "fenetre": 128,
+  "pas": 64,
+  "echantillon": 0,
+  "val": {
+   "fenetre": 128,
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  },
+  "test": {
+   "fenetre": 128,
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  },
+  "doublons_lignes_entre_splits": {
+   "train_troncons": 202768,
+   "par_split": {
+    "val.txt": {
+     "troncons": 1617,
+     "doublons": 0,
+     "taux": 0.0
+    },
+    "test.txt": {
+     "troncons": 1641,
+     "doublons": 0,
+     "taux": 0.0
+    }
+   }
+  },
+  "taux": 0.0
+ },
+ "canal": {
+  "chemin": "data/corpus_propre_large/train.canal",
+  "outil": "tools/canal_structure.py",
+  "frontieres": false,
+  "octets": 29057860,
+  "sha256": "d80bc6ae71f598c78a03221d45eaaf3a3a26a34ca8c30da043565fc19b30a46a"
+ },
+ "controle_negatif": {
+  "description": "source synthétique : 1 ligne contient 220 o de la référence, fenêtre de 128 o",
+  "lignes_source": 3,
+  "lignes_exclues": 1,
+  "fenetres_detectees": 93,
+  "fenetre_presente_avant_exclusion": true,
+  "fenetre_presente_apres_exclusion": false,
+  "lignes_propres_conservees": true,
+  "passe": true
+ },
+ "limites": [
+  "le contrôle est exact (fenêtres de 128 o) : une paraphrase ou une contamination plus courte passe",
+  "l'échantillon wiki est borné à 10 Mio répartis en 5 blocs de 2 Mio : il ne couvre pas les 186 Mo de wiki_fr/propre",
+  "le corpus littérature laisse le probe brut data/corpus_fr_litterature.txt partiellement vu ; le probe tenu à l'écart est corpus_litt_propre/val.txt",
+  "autres probes OOD (anglais, wikitext2) non revérifiés ici"
+ ]
+}

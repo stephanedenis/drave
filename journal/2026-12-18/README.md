@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **41 session(s)** · **7 thème(s)**
+**17 commits** · **43 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 3 | [distribue.md](distribue.md) |
 | docs | 5 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 2 | [mesures.md](mesures.md) |
+| mesures | 3 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 | portes | 1 | [portes.md](portes.md) |
@@ -33,17 +33,18 @@
 | `29e7ccdd-8f25-4ccd-8dde-663579064504` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 18:57 | 0.3 h | [rapport](../sessions/29e7ccdd-8f25-4ccd-8dde-663579064504/rapport.md) · [digest](../sessions/29e7ccdd-8f25-4ccd-8dde-663579064504/digest.md) |
 | `2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:14 | 0.4 h | [rapport](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/rapport.md) · [digest](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/digest.md) |
 | `2f085528-fc64-48ed-9622-da9ee605dfad` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:52 | 0.1 h | [rapport](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/rapport.md) · [digest](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/digest.md) |
-| `31dd16bb-a03d-41e4-9502-9b9b619fd3db` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:32 | 0.0 h | [rapport](../sessions/31dd16bb-a03d-41e4-9502-9b9b619fd3db/rapport.md) · [digest](../sessions/31dd16bb-a03d-41e4-9502-9b9b619fd3db/digest.md) |
+| `31dd16bb-a03d-41e4-9502-9b9b619fd3db` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:32 | 0.1 h | [rapport](../sessions/31dd16bb-a03d-41e4-9502-9b9b619fd3db/rapport.md) · [digest](../sessions/31dd16bb-a03d-41e4-9502-9b9b619fd3db/digest.md) |
 | `341a4f95-b88c-4a2a-9913-cca324a3d27b` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:01 | 0.1 h | [rapport](../sessions/341a4f95-b88c-4a2a-9913-cca324a3d27b/rapport.md) · [digest](../sessions/341a4f95-b88c-4a2a-9913-cca324a3d27b/digest.md) |
+| `3a4bea65-006d-4e2f-80fb-0f12a081d9f8` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:44 | 0.0 h | [rapport](../sessions/3a4bea65-006d-4e2f-80fb-0f12a081d9f8/rapport.md) · [digest](../sessions/3a4bea65-006d-4e2f-80fb-0f12a081d9f8/digest.md) |
 | `3c7676a7-7e44-4f6e-a8e1-d1b667700b6d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:28 | 0.2 h | [rapport](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/rapport.md) · [digest](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 10.1 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 10.4 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `412fbc00-0c63-45a4-80a8-224bc199174a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | [rapport](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) · [digest](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/digest.md) |
 | `425aee4a-285a-40d5-b8f4-5cf6bdc334a7` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:24 | 0.2 h | [rapport](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/rapport.md) · [digest](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/digest.md) |
 | `43dfce04-2a40-42f9-a4d6-febe5840ee03` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:01 | 0.1 h | [rapport](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md) · [digest](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/digest.md) |
 | `4d47d0b0-17d9-41f5-a045-508e97833420` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:40 | 0.2 h | [rapport](../sessions/4d47d0b0-17d9-41f5-a045-508e97833420/rapport.md) · [digest](../sessions/4d47d0b0-17d9-41f5-a045-508e97833420/digest.md) |
 | `535c9590-ca9e-4b67-a625-241768482dea` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-18 08:21 | 0.5 h | [rapport](../sessions/535c9590-ca9e-4b67-a625-241768482dea/rapport.md) · [digest](../sessions/535c9590-ca9e-4b67-a625-241768482dea/digest.md) |
 | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 87.9 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
-| `654ac23f-03a9-4f74-b189-87291a43cea2` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:29 | 0.1 h | [rapport](../sessions/654ac23f-03a9-4f74-b189-87291a43cea2/rapport.md) · [digest](../sessions/654ac23f-03a9-4f74-b189-87291a43cea2/digest.md) |
+| `654ac23f-03a9-4f74-b189-87291a43cea2` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:29 | 0.2 h | [rapport](../sessions/654ac23f-03a9-4f74-b189-87291a43cea2/rapport.md) · [digest](../sessions/654ac23f-03a9-4f74-b189-87291a43cea2/digest.md) |
 | `71aa6ae0-afc6-463b-9861-b2c5d8c73521` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:41 | 0.2 h | [rapport](../sessions/71aa6ae0-afc6-463b-9861-b2c5d8c73521/rapport.md) · [digest](../sessions/71aa6ae0-afc6-463b-9861-b2c5d8c73521/digest.md) |
 | `721fddf8-5b28-4d01-bb12-3cea7d856a8e` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:21 | 0.1 h | [rapport](../sessions/721fddf8-5b28-4d01-bb12-3cea7d856a8e/rapport.md) · [digest](../sessions/721fddf8-5b28-4d01-bb12-3cea7d856a8e/digest.md) |
 | `778e3881-ad18-4228-9a49-dc9ad5c4a5c9` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:39 | 0.2 h | [rapport](../sessions/778e3881-ad18-4228-9a49-dc9ad5c4a5c9/rapport.md) · [digest](../sessions/778e3881-ad18-4228-9a49-dc9ad5c4a5c9/digest.md) |
@@ -55,6 +56,7 @@
 | `a619f656-2491-44a5-ac0a-d1fb07c00e6a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:39 | 0.2 h | [rapport](../sessions/a619f656-2491-44a5-ac0a-d1fb07c00e6a/rapport.md) · [digest](../sessions/a619f656-2491-44a5-ac0a-d1fb07c00e6a/digest.md) |
 | `aed44b73-d356-401f-9360-1e682d58433f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:45 | 0.3 h | [rapport](../sessions/aed44b73-d356-401f-9360-1e682d58433f/rapport.md) · [digest](../sessions/aed44b73-d356-401f-9360-1e682d58433f/digest.md) |
 | `c0ba5e11-7a78-494e-8a6d-53c85a3414f0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:25 | 0.2 h | [rapport](../sessions/c0ba5e11-7a78-494e-8a6d-53c85a3414f0/rapport.md) · [digest](../sessions/c0ba5e11-7a78-494e-8a6d-53c85a3414f0/digest.md) |
+| `c396ef8d-6147-4444-b8c1-5e89a355c3ee` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:46 | 0.0 h | [rapport](../sessions/c396ef8d-6147-4444-b8c1-5e89a355c3ee/rapport.md) · [digest](../sessions/c396ef8d-6147-4444-b8c1-5e89a355c3ee/digest.md) |
 | `c51131e3-6562-4279-8e48-21c2705d2d55` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 19:17 | 0.2 h | [rapport](../sessions/c51131e3-6562-4279-8e48-21c2705d2d55/rapport.md) · [digest](../sessions/c51131e3-6562-4279-8e48-21c2705d2d55/digest.md) |
 | `cccb0923-cac0-4717-9f4c-3e76b60b3c0a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:27 | 0.1 h | [rapport](../sessions/cccb0923-cac0-4717-9f4c-3e76b60b3c0a/rapport.md) · [digest](../sessions/cccb0923-cac0-4717-9f4c-3e76b60b3c0a/digest.md) |
 | `d330a428-21cc-4b69-90f9-c4c9ee34e9fd` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 18:57 | 0.2 h | [rapport](../sessions/d330a428-21cc-4b69-90f9-c4c9ee34e9fd/rapport.md) · [digest](../sessions/d330a428-21cc-4b69-90f9-c4c9ee34e9fd/digest.md) |
@@ -85,6 +87,7 @@
 | 16:03 | `0cc0a6ab8` | Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165 fiches / 1 643 JSON |
 | 18:56 | `d9cf573f8` | Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés |
 | 19:19 | `37e2bb853` | Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON |
+| 19:30 | `2dd59ce88` | Nuit 18/12 vague 2 — N4.18 variante 1354 négative (72/80), R31 bornés (≤877 jetons, −87,4 %) ; 1 170 fiches / 1 648 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

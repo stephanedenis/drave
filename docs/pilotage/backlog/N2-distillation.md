@@ -45,8 +45,7 @@ corpus propre (**0,29** de la porte) et **2,4759 / 2,4373** au grand corpus — 
 test (référence 2,7856 ; **−0,1021**, 36 % de l'écart comblé) ; contrôles : **142 M aléatoire
 2,9612**, **142 M lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M init palier 1
 2,9303 — le **prior q28 + lr 1e-4** porte le gain, pas la taille seule ([fiche](../../../reports/rapport-n2-porte-propre-142m.md)).
-Prochaine action : **corpus propre plus large** (3,24 Mo ≈ 10 époques ; la règle d'arrêt ≤ 2,65 n'a
-pas déclenché de run 12 k pas), puis **R1.2 à 1 024** entraînée et **N4**.
+Corpus propre plus large : **construit le 18/12** (`data/corpus_propre_large/train.txt` 29,06 Mo, 297 715 passages, canal, **contamination 0/2 814 val et 0/2 814 test**, doublons lignes 0 ; outil `tools/corpus_propre_large.py`, [fiche](../../../reports/rapport-corpus-propre-large.md)). Prochaine action : **entraîner le 142 M q28 8 000 pas sur ce corpus** (GPU local) et comparer au 2,6835 sur val/test inchangés ; puis **R1.2 à 1 024** entraînée et **N4**.
 
 ## Voir aussi
 

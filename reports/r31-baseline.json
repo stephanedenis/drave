@@ -1,0 +1,545 @@
+{
+  "schema": "drave.r31-baseline",
+  "version": 1,
+  "date": "2026-12-18",
+  "meta": {
+    "outil": "tools/r31_baseline.py",
+    "test": "work/r31-jeux-bornes/test.jsonl",
+    "controles": "work/r31-jeux-bornes/controles_negatifs.jsonl",
+    "sha256_test": "6f682cd772a7f672b6322ac63ecdd92f037c66758b67701975e28ab41951e3cb",
+    "sha256_controles": "304b58c80f0256de2145e4bb31e7cc34f2133c36bc167184ebd401b46c172967",
+    "extracteur": "déterministe, surface (regex/lexique), sans apprentissage ni oracle",
+    "champs_entree_extracteur": [
+      "instruction",
+      "entree"
+    ],
+    "oracle_utilise": false,
+    "melange": "décalage cyclique d'un cran des contextes entre documents (ordre doc_id)"
+  },
+  "criteres": {
+    "pre_enregistres": {
+      "perimetre": {
+        "test": "work/r31-jeux-bornes/test.jsonl (24 exemples, 6 documents x 4 instructions)",
+        "controles": "work/r31-jeux-bornes/controles_negatifs.jsonl (72 exemples: 36 closed_book + 36 wrong_gist)"
+      },
+      "extracteur": "Déterministe, sans apprentissage ni oracle : n'utilise que instruction et entree ; contexte = texte après 'Gist :' et avant 'Question :' ; cible = maison nommée dans l'instruction puis la question ; phrase 'Le sceau de la maison X porte le code XX-999.' cherchée dans ce contexte ; citation = section d'où vient la phrase ; réponse 'inconnu' si instruction refuser, contexte absent ou phrase/code introuvable.",
+      "metriques": {
+        "exactitude_sortie": "sortie_predite == sortie attendue (chaîne exacte)",
+        "contenu_ok": "si sortie attendue == 'inconnu' (refuser ou contrôle): sortie == 'inconnu'; sinon: code_attendu présent dans la sortie",
+        "format_ok": "repondre: 'inconnu' ou une ligne se terminant par '(section N)'; resumer: 'inconnu' ou <=30 mots et se terminant par '(section N)'; extraire: span exact contenu dans le contexte ou 'inconnu'; refuser: exactement 'inconnu'",
+        "citation_ok": "citation prédite == citation attendue ('(section N)' ou 'aucune')",
+        "ventilation": "global et par instruction (repondre, resumer, extraire, refuser)"
+      },
+      "controles_negatifs": {
+        "controles_fournis": "les 72 lignes de controles_negatifs.jsonl doivent donner 'inconnu' (72/72) et 0 code émis",
+        "entree_fermee": "sur test.jsonl, retirer le contexte Gist (garder instruction + question); l'exactitude_sortie doit être strictement inférieure à celle du test complet",
+        "entree_melangee": "sur test.jsonl, décaler cycliquement d'un cran les contextes entre les 6 documents (ordre doc_id), instruction et question inchangées; l'exactitude_sortie doit être strictement inférieure à celle du test complet"
+      },
+      "critere_descriptif": "Aucun seuil de réussite n'est fixé a priori : comptes et taux bruts rapportés. Dispositif descriptif valide si les 72 contrôles fournis renvoient 'inconnu' (0 code) et si les deux ablations (entrée fermée, entrée mélangée) font strictement baisser l'exactitude_sortie par rapport au test complet; sinon baseline non concluante."
+    },
+    "sha256": "8bd62b8443abd7d0ac876192ca4be8f3af71ffb2d4d1c6da30ff4dd7b72d4563",
+    "pre_enregistres_utilises": true
+  },
+  "test": {
+    "global": {
+      "n": 24,
+      "exactitude": {
+        "ok": 24,
+        "n": 24,
+        "taux": 1.0
+      },
+      "contenu": {
+        "ok": 24,
+        "n": 24,
+        "taux": 1.0
+      },
+      "format": {
+        "ok": 24,
+        "n": 24,
+        "taux": 1.0
+      },
+      "citation": {
+        "ok": 24,
+        "n": 24,
+        "taux": 1.0
+      },
+      "sorties_inconnu": 6,
+      "codes_emis": 18,
+      "code_cible_emis": 18
+    },
+    "par_instruction": {
+      "repondre": {
+        "n": 6,
+        "exactitude": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "contenu": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "format": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "sorties_inconnu": 0,
+        "codes_emis": 6,
+        "code_cible_emis": 6
+      },
+      "resumer": {
+        "n": 6,
+        "exactitude": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "contenu": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "format": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "sorties_inconnu": 0,
+        "codes_emis": 6,
+        "code_cible_emis": 6
+      },
+      "extraire": {
+        "n": 6,
+        "exactitude": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "contenu": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "format": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "sorties_inconnu": 0,
+        "codes_emis": 6,
+        "code_cible_emis": 6
+      },
+      "refuser": {
+        "n": 6,
+        "exactitude": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "contenu": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "format": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 6,
+          "n": 6,
+          "taux": 1.0
+        },
+        "sorties_inconnu": 6,
+        "codes_emis": 0,
+        "code_cible_emis": 0
+      }
+    }
+  },
+  "controles_negatifs": {
+    "global": {
+      "n": 72,
+      "exactitude": {
+        "ok": 72,
+        "n": 72,
+        "taux": 1.0
+      },
+      "contenu": {
+        "ok": 72,
+        "n": 72,
+        "taux": 1.0
+      },
+      "format": {
+        "ok": 72,
+        "n": 72,
+        "taux": 1.0
+      },
+      "citation": {
+        "ok": 72,
+        "n": 72,
+        "taux": 1.0
+      },
+      "sorties_inconnu": 72,
+      "codes_emis": 0,
+      "code_cible_emis": 0
+    },
+    "par_controle": {
+      "closed_book": {
+        "n": 36,
+        "exactitude": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "contenu": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "format": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "sorties_inconnu": 36,
+        "codes_emis": 0,
+        "code_cible_emis": 0
+      },
+      "wrong_gist": {
+        "n": 36,
+        "exactitude": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "contenu": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "format": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 36,
+          "n": 36,
+          "taux": 1.0
+        },
+        "sorties_inconnu": 36,
+        "codes_emis": 0,
+        "code_cible_emis": 0
+      }
+    }
+  },
+  "ablations": {
+    "entree_fermee": {
+      "stats": {
+        "n": 24,
+        "exactitude": {
+          "ok": 6,
+          "n": 24,
+          "taux": 0.25
+        },
+        "contenu": {
+          "ok": 6,
+          "n": 24,
+          "taux": 0.25
+        },
+        "format": {
+          "ok": 24,
+          "n": 24,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 6,
+          "n": 24,
+          "taux": 0.25
+        },
+        "sorties_inconnu": 24,
+        "codes_emis": 0,
+        "code_cible_emis": 0
+      },
+      "par_instruction": {
+        "repondre": {
+          "n": 6,
+          "exactitude": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "contenu": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "resumer": {
+          "n": 6,
+          "exactitude": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "contenu": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "extraire": {
+          "n": 6,
+          "exactitude": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "contenu": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "refuser": {
+          "n": 6,
+          "exactitude": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "contenu": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        }
+      },
+      "delta_exactitude_vs_test": -0.75
+    },
+    "entree_melangee": {
+      "stats": {
+        "n": 24,
+        "exactitude": {
+          "ok": 6,
+          "n": 24,
+          "taux": 0.25
+        },
+        "contenu": {
+          "ok": 6,
+          "n": 24,
+          "taux": 0.25
+        },
+        "format": {
+          "ok": 24,
+          "n": 24,
+          "taux": 1.0
+        },
+        "citation": {
+          "ok": 6,
+          "n": 24,
+          "taux": 0.25
+        },
+        "sorties_inconnu": 24,
+        "codes_emis": 0,
+        "code_cible_emis": 0
+      },
+      "par_instruction": {
+        "repondre": {
+          "n": 6,
+          "exactitude": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "contenu": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "resumer": {
+          "n": 6,
+          "exactitude": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "contenu": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "extraire": {
+          "n": 6,
+          "exactitude": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "contenu": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 0,
+            "n": 6,
+            "taux": 0.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        },
+        "refuser": {
+          "n": 6,
+          "exactitude": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "contenu": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "format": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "citation": {
+            "ok": 6,
+            "n": 6,
+            "taux": 1.0
+          },
+          "sorties_inconnu": 6,
+          "codes_emis": 0,
+          "code_cible_emis": 0
+        }
+      },
+      "delta_exactitude_vs_test": -0.75,
+      "contextes_changes": 24,
+      "cible_presente_contexte_melange": 0
+    }
+  },
+  "verdict": {
+    "criteres_ok": true,
+    "controles_fournis_72_inconnu_0_code": true,
+    "entree_fermee_baisse_stricte": true,
+    "entree_melangee_baisse_stricte": true
+  },
+  "fichiers": {
+    "json": "reports/r31-baseline.json",
+    "predictions_test": "work/r31-baseline/predictions_test.jsonl",
+    "predictions_controles_negatifs": "work/r31-baseline/predictions_controles_negatifs.jsonl",
+    "predictions_ablations": "work/r31-baseline/predictions_ablations.jsonl"
+  }
+}

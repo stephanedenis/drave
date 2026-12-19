@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1167 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1170 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -223,6 +223,7 @@
 | [rapport-corpus-gele.md](rapport-corpus-gele.md) | Le corpus gelé — la dérive des bancs est close |
 | [rapport-corpus-palier1.md](rapport-corpus-palier1.md) | Le corpus du palier 1 : les résumés Wikipédia, 3,69 Go à 753 o/ligne |
 | [rapport-corpus-pdf.md](rapport-corpus-pdf.md) | Le corpus PDF local — les livres et les cours |
+| [rapport-corpus-propre-large.md](rapport-corpus-propre-large.md) | N2 — corpus propre élargi : 29,06 Mo, contamination 0/2 814 en val et en test |
 | [rapport-corpus-v2.md](rapport-corpus-v2.md) | Le corpus v2 est promu et épinglé : 6,90 Go dans `data/`, manifeste `9861fb39…` |
 | [rapport-corpus-wiki-texte.md](rapport-corpus-wiki-texte.md) | Le texte intégral de Wikipédia — les dix langues |
 | [rapport-corpus-wikipedia.md](rapport-corpus-wikipedia.md) | Les corpus Wikipédia par langue |
@@ -996,7 +997,9 @@
 | [rapport-r13.3-anglais.md](rapport-r13.3-anglais.md) | R13.3 — anglais 100 Mo : le BPE perd encore à octets égaux |
 | [rapport-r13.4-graines.md](rapport-r13.4-graines.md) | R13.4 — deux graines : le BPE 512 est dans le bruit, le 1024 perd |
 | [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait |
+| [rapport-r21-table-entites.md](rapport-r21-table-entites.md) | R2.1 suite n° 2 — table d'entités et de faits (fiche de pré-enregistrement et de préparation) |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
+| [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
 | [rapport-r31-jeux-bornes.md](rapport-r31-jeux-bornes.md) | R31 — Jeux de restitution SFT bornés (étape 1b) |
 | [rapport-r31-jeux.md](rapport-r31-jeux.md) | R31 — Jeux de restitution SFT (étape 1) |
 | [rapport-r41-bloc-tableaux.md](rapport-r41-bloc-tableaux.md) | R4.1 — le bloc tableaux : 996 cellules, 802 exactes à leur place, le texte plat rate 3/3 |
