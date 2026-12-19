@@ -1,0 +1,456 @@
+{
+  "schema": "drave.modele-poids-fixe-fpga",
+  "version": 1,
+  "date": "2026-12-19",
+  "ligne_roadmap": "P2 / P0 — candidat P2-lite (bloc MLP dense à poids fixes)",
+  "statut": "mesure CPU + estimations calculées ; aucun RTL, aucune carte",
+  "commande": "python3 tools/modele_poids_fixe_fpga.py --sortie-json reports/poids-fixe-fpga.json",
+  "dispositif": {
+    "drvm": "work/n2h/base-propre.drvm",
+    "drvm_sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+    "modele": "drave-n0",
+    "bloc": "b0 — FFN up/down (ReLU), convention P0",
+    "dimensions": [
+      224,
+      2304,
+      224
+    ],
+    "poids_matriciels": 1032192,
+    "mac_par_inference": 1032192,
+    "octets_poids_et_biais_f32": 4138880,
+    "graine_gaussienne": 20261219,
+    "n_cal_gaussien": 128,
+    "n_test_gaussien": 64,
+    "activations_reelles": {
+      "fichier": "data/wiki_mix/propre/val.txt",
+      "sha256_corpus": "fbddef918166f1d659b6647a8d45aa8e88528ee7808d388990a88bce52b22ef5",
+      "octets_lus": 1024,
+      "fenetre": 256,
+      "blocs": 4,
+      "lignes_extraites": 1024,
+      "lignes_calibration": 256,
+      "lignes_test": 64,
+      "std_activation": 0.631290416814735,
+      "max_abs_activation": 3.5460433959960938,
+      "note": "entrées ln2 du FFN du bloc b0 ; le MLP évalué est up/down+ReLU (convention P0)"
+    },
+    "precision": "numpy float64, poids f32 d'origine ; chemin entier simulé en int64",
+    "limites": [
+      "MLP à deux couches up/down+ReLU (convention P0), pas le FFN complet (gate/up/SiLU/k-WTA/routeur) ni le modèle complet",
+      "entrées gaussiennes et ln2 réelles du bloc b0, pas la métrique de bout en bout (bpb)",
+      "pas de mesure RTL, Quartus, carte, énergie ni latence murale"
+    ]
+  },
+  "references_depot": {
+    "cpu_numpy_float64_mlp_ms": 0.9914,
+    "cpu_numpy_float64_mlp_source": "reports/rapport-bloc-fonctionnel-drvm.md",
+    "cpu_natif_evenementiel_mlp_ms": 6.1891,
+    "cpu_natif_source": "reports/rapport-bloc-fonctionnel-drvm.md",
+    "mlp_p0_poids_f32_octets": 4138880,
+    "mlp_toy_float_accuracy": 0.7607,
+    "mlp_toy_int8_accuracy": 0.7627,
+    "mlp_toy_int4_accuracy": 0.7412,
+    "mlp_toy_ternaire_ptq_accuracy": 0.4971,
+    "mlp_toy_4plans_ternaires_accuracy": 0.7598,
+    "mlp_toy_source": "reports/rapport-minimal.md"
+  },
+  "entrees_materielles": {
+    "nom": "Stratix V GS D5 (Storey Peak, 5SGSMD5K1F40C1)",
+    "alm": 172600,
+    "m20k_blocs_fiche": 1963,
+    "m20k_blocs_quartus": 2014,
+    "m20k_octets_par_bloc": 2500,
+    "m20k_octets_total": 4907500,
+    "m20k_utile_90": 4416750,
+    "dsp_18x18": 1590,
+    "ddr3_go_s_lecture": 9.66,
+    "pcie_x8_gen3_go_s": 6.5,
+    "qsfp_40g_go_s_utile": 4.8,
+    "pe_evenementiel_alm": 176,
+    "pe_evenementiel_dsp": 0,
+    "pe_evenementiel_m20k": 5,
+    "pe_evenementiel_mhz": 112.5,
+    "banc_32_pe_alm": 6498,
+    "banc_32_pe_m20k": 384,
+    "banc_32_pe_dsp": 0,
+    "banc_32_pe_mhz": 177.0,
+    "lecteur_ddr3_alm": 1202,
+    "lecteur_ddr3_m20k": 4,
+    "lecteur_ddr3_efficacite": 0.86,
+    "lecteur_ddr3_mhz": 109.9,
+    "gpu_bw_go_s": 380.0,
+    "gpu_evt_s": 29370000000.0,
+    "source": "docs/implantation/strategies-fpga.md ; ../FPGA-Stratix-V/docs/carte-storey-peak.md ; ../FPGA-Stratix-V/docs/rapport-pe-evenementiel.md ; ../FPGA-Stratix-V/docs/journal-bringup.md"
+  },
+  "estimations": {
+    "mlp": {
+      "poids_matriciels": 1032192,
+      "mac_par_inference": 1032192,
+      "formats": {
+        "f32": {
+          "bits_par_poids": 32.0,
+          "octets_poids": 4128768.0,
+          "blocs_m20k": 1652,
+          "pct_m20k_total": 84.13179826795721,
+          "pct_m20k_utile_90": 93.47977585328579
+        },
+        "int8": {
+          "bits_par_poids": 8.0,
+          "octets_poids": 1032192.0,
+          "blocs_m20k": 413,
+          "pct_m20k_total": 21.032949566989302,
+          "pct_m20k_utile_90": 23.369943963321447
+        },
+        "int4": {
+          "bits_par_poids": 4.0,
+          "octets_poids": 516096.0,
+          "blocs_m20k": 207,
+          "pct_m20k_total": 10.516474783494651,
+          "pct_m20k_utile_90": 11.684971981660723
+        },
+        "ternaire_2b_dense": {
+          "bits_par_poids": 2.0,
+          "octets_poids": 258048.0,
+          "blocs_m20k": 104,
+          "pct_m20k_total": 5.2582373917473255,
+          "pct_m20k_utile_90": 5.842485990830362
+        },
+        "binaire_1b": {
+          "bits_par_poids": 1.0,
+          "octets_poids": 129024.0,
+          "blocs_m20k": 52,
+          "pct_m20k_total": 2.6291186958736628,
+          "pct_m20k_utile_90": 2.921242995415181
+        }
+      }
+    },
+    "capacite_sur_puce": {
+      "hypothese": "90 % des 4,91 Mo utiles − 0,20 Mo de réserve (activations, échelles, contrôle)",
+      "formats": {
+        "f32": {
+          "bits_par_poids": 32.0,
+          "poids_max_sur_puce": 1054187,
+          "octets_poids_max": 4216750
+        },
+        "int8": {
+          "bits_par_poids": 8.0,
+          "poids_max_sur_puce": 4216750,
+          "octets_poids_max": 4216750
+        },
+        "int4": {
+          "bits_par_poids": 4.0,
+          "poids_max_sur_puce": 8433500,
+          "octets_poids_max": 4216750
+        },
+        "ternaire_2b_dense": {
+          "bits_par_poids": 2.0,
+          "poids_max_sur_puce": 16867000,
+          "octets_poids_max": 4216750
+        },
+        "binaire_1b": {
+          "bits_par_poids": 1.0,
+          "poids_max_sur_puce": 33734000,
+          "octets_poids_max": 4216750
+        }
+      }
+    },
+    "debit_dsp": {
+      "200": {
+        "gmac_s_1_mac_dsp_cycle": 318.0,
+        "utilisations": {
+          "1.0": {
+            "latence_us": 3.24588679245283,
+            "inferences_par_s": 308082.2172619048
+          },
+          "0.5": {
+            "latence_us": 6.49177358490566,
+            "inferences_par_s": 154041.1086309524
+          },
+          "0.25": {
+            "latence_us": 12.98354716981132,
+            "inferences_par_s": 77020.5543154762
+          }
+        }
+      },
+      "110": {
+        "gmac_s_1_mac_dsp_cycle": 174.9,
+        "utilisations": {
+          "1.0": {
+            "latence_us": 5.901612349914236,
+            "inferences_par_s": 169445.21949404763
+          },
+          "0.5": {
+            "latence_us": 11.803224699828473,
+            "inferences_par_s": 84722.60974702382
+          },
+          "0.25": {
+            "latence_us": 23.606449399656945,
+            "inferences_par_s": 42361.30487351191
+          }
+        }
+      }
+    },
+    "bande_passante_m20k_go_s": {
+      "200MHz_20b": 981.5,
+      "200MHz_40b": 1963.0,
+      "110MHz_20b": 539.825,
+      "110MHz_40b": 1079.65
+    },
+    "bande_passante_requise_int8_go_s": 318.00000000000006,
+    "chemin_evenementiel": {
+      "pe_banc_32": {
+        "evenements_s": 4871040000.0,
+        "latence_us_pour_tous_les_poids": 211.9038234134805,
+        "latence_us_a_13_9_pct_evenements": 29.45463145447379
+      }
+    },
+    "cpu": {
+      "numpy_mesure_ms": 0.9914,
+      "rapport_fpga_100pct_200mhz_sur_numpy": 305.4327101934524,
+      "note": "référence P0 (numpy float64, Python) ; un noyau C/Rust/GPU int8 serait plus rapide"
+    },
+    "gpu": {
+      "borne_memoire_int8_us": 2.7162947368421055,
+      "borne_memoire_f32_us": 10.865178947368422,
+      "note": "borne de lecture des poids en VRAM, hors lancement de noyau et hors overhead"
+    }
+  },
+  "quantification": {
+    "gaussien": {
+      "activations": {
+        "sparsite_apres_relu": 0.5012003580729166,
+        "max_abs_cache": 3.6365130000398396,
+        "max_abs_sortie": 9.291448567282337
+      },
+      "variantes": {
+        "int8_par_tenseur": {
+          "rel_l2_median_test": 0.006335681676641256,
+          "rel_l2_max_test": 0.007583201038932521,
+          "cos_median_test": 0.99998019395236,
+          "err_poids_up_rel_l2": 0.009552900552828173,
+          "err_poids_down_rel_l2": 0.011714839946256606,
+          "zeros_up": 0.012166341145833334,
+          "zeros_down": 0.016522119915674604
+        },
+        "int8_par_ligne": {
+          "rel_l2_median_test": 0.0045882950724548816,
+          "rel_l2_max_test": 0.0053668433512860676,
+          "cos_median_test": 0.9999895668371609,
+          "err_poids_up_rel_l2": 0.006256450914440241,
+          "err_poids_down_rel_l2": 0.0085263425173068,
+          "zeros_up": 0.00789581783234127,
+          "zeros_down": 0.011980329241071428
+        },
+        "int4_par_tenseur": {
+          "rel_l2_median_test": 0.1151406189450884,
+          "rel_l2_max_test": 0.1405090278804588,
+          "cos_median_test": 0.9936825676209832,
+          "err_poids_up_rel_l2": 0.17354277828190057,
+          "err_poids_down_rel_l2": 0.2124674552064823,
+          "zeros_up": 0.22211759052579366,
+          "zeros_down": 0.2906610398065476
+        },
+        "int4_par_ligne": {
+          "rel_l2_median_test": 0.08366560458172942,
+          "rel_l2_max_test": 0.09943422249761494,
+          "cos_median_test": 0.9966155684956504,
+          "err_poids_up_rel_l2": 0.11352242775720753,
+          "err_poids_down_rel_l2": 0.154936319270203,
+          "zeros_up": 0.14445374503968253,
+          "zeros_down": 0.21250503782242064
+        },
+        "ternaire_twn": {
+          "bps_poids": 2.0,
+          "rel_l2_median_test": 0.8319936984954269,
+          "rel_l2_max_test": 0.8417970698693883,
+          "cos_median_test": 0.9586882337876046,
+          "err_poids_up_rel_l2": 0.6314904002600469,
+          "err_poids_down_rel_l2": 0.6501309211013965,
+          "zeros_up": 0.40932113405257936,
+          "zeros_down": 0.42686244419642855
+        },
+        "chemin_entier_int8_par_tenseur": {
+          "bits_poids": 8,
+          "bits_activations": 8,
+          "par_ligne": false,
+          "rel_l2_median_test": 0.009285097721296995,
+          "rel_l2_max_test": 0.018895037147875764,
+          "cos_median_test": 0.9999578884762101,
+          "err_vs_float_quantifie": 9.562791235132469e-16,
+          "diff_sim_max": 2.042810365310288e-14,
+          "max_abs_acc_couche1": 73191,
+          "max_abs_acc_couche2": 207256,
+          "int32_ok": true,
+          "saturation_entree": 0.00013950892857142856,
+          "saturation_cachee": 1.3563368055555555e-05,
+          "zeros_poids_up": 0.012166341145833334,
+          "zeros_poids_down": 0.016522119915674604,
+          "poids_quantifies_octets": 1032192
+        },
+        "chemin_entier_int8_par_ligne": {
+          "bits_poids": 8,
+          "bits_activations": 8,
+          "par_ligne": true,
+          "rel_l2_median_test": 0.008181211861149694,
+          "rel_l2_max_test": 0.01873168558127691,
+          "cos_median_test": 0.9999673169995578,
+          "err_vs_float_quantifie": 9.455867227889547e-16,
+          "diff_sim_max": 1.7763568394002505e-14,
+          "max_abs_acc_couche1": 103958,
+          "max_abs_acc_couche2": 302108,
+          "int32_ok": true,
+          "saturation_entree": 0.00013950892857142856,
+          "saturation_cachee": 1.3563368055555555e-05,
+          "zeros_poids_up": 0.00789581783234127,
+          "zeros_poids_down": 0.011980329241071428,
+          "poids_quantifies_octets": 1032192
+        },
+        "chemin_entier_int4_par_ligne": {
+          "bits_poids": 4,
+          "bits_activations": 8,
+          "par_ligne": true,
+          "rel_l2_median_test": 0.08426487496114243,
+          "rel_l2_max_test": 0.09902230361987263,
+          "cos_median_test": 0.9965918525136563,
+          "err_vs_float_quantifie": 8.823589583260255e-16,
+          "diff_sim_max": 2.842170943040401e-14,
+          "max_abs_acc_couche1": 5795,
+          "max_abs_acc_couche2": 16841,
+          "int32_ok": true,
+          "saturation_entree": 0.00013950892857142856,
+          "saturation_cachee": 1.3563368055555555e-05,
+          "zeros_poids_up": 0.14445374503968253,
+          "zeros_poids_down": 0.21250503782242064,
+          "poids_quantifies_octets": 1032192
+        }
+      }
+    },
+    "reel": {
+      "activations": {
+        "sparsite_apres_relu": 0.5559895833333334,
+        "max_abs_cache": 5.374105684407161,
+        "max_abs_sortie": 7.076743166899407
+      },
+      "variantes": {
+        "int8_par_tenseur": {
+          "rel_l2_median_test": 0.0063038207127870975,
+          "rel_l2_max_test": 0.007186026303857715,
+          "cos_median_test": 0.9999802010093359,
+          "err_poids_up_rel_l2": 0.009552900552828173,
+          "err_poids_down_rel_l2": 0.011714839946256606,
+          "zeros_up": 0.012166341145833334,
+          "zeros_down": 0.016522119915674604
+        },
+        "int8_par_ligne": {
+          "rel_l2_median_test": 0.004571298520615483,
+          "rel_l2_max_test": 0.005369212048728774,
+          "cos_median_test": 0.9999896151160312,
+          "err_poids_up_rel_l2": 0.006256450914440241,
+          "err_poids_down_rel_l2": 0.0085263425173068,
+          "zeros_up": 0.00789581783234127,
+          "zeros_down": 0.011980329241071428
+        },
+        "int4_par_tenseur": {
+          "rel_l2_median_test": 0.1165327379288345,
+          "rel_l2_max_test": 0.13828836285427804,
+          "cos_median_test": 0.9934218273541655,
+          "err_poids_up_rel_l2": 0.17354277828190057,
+          "err_poids_down_rel_l2": 0.2124674552064823,
+          "zeros_up": 0.22211759052579366,
+          "zeros_down": 0.2906610398065476
+        },
+        "int4_par_ligne": {
+          "rel_l2_median_test": 0.08076829229154592,
+          "rel_l2_max_test": 0.10298635787014244,
+          "cos_median_test": 0.9967927218845081,
+          "err_poids_up_rel_l2": 0.11352242775720753,
+          "err_poids_down_rel_l2": 0.154936319270203,
+          "zeros_up": 0.14445374503968253,
+          "zeros_down": 0.21250503782242064
+        },
+        "ternaire_twn": {
+          "bps_poids": 2.0,
+          "rel_l2_median_test": 0.8347993638454125,
+          "rel_l2_max_test": 0.844997989387234,
+          "cos_median_test": 0.9533265322059066,
+          "err_poids_up_rel_l2": 0.6314904002600469,
+          "err_poids_down_rel_l2": 0.6501309211013965,
+          "zeros_up": 0.40932113405257936,
+          "zeros_down": 0.42686244419642855
+        },
+        "chemin_entier_int8_par_tenseur": {
+          "bits_poids": 8,
+          "bits_activations": 8,
+          "par_ligne": false,
+          "rel_l2_median_test": 0.013259324101743665,
+          "rel_l2_max_test": 0.020776470292536056,
+          "cos_median_test": 0.9999123265369039,
+          "err_vs_float_quantifie": 8.512329521424453e-16,
+          "diff_sim_max": 1.3322676295501878e-14,
+          "max_abs_acc_couche1": 145118,
+          "max_abs_acc_couche2": 87725,
+          "int32_ok": true,
+          "saturation_entree": 0.0,
+          "saturation_cachee": 0.0,
+          "zeros_poids_up": 0.012166341145833334,
+          "zeros_poids_down": 0.016522119915674604,
+          "poids_quantifies_octets": 1032192
+        },
+        "chemin_entier_int8_par_ligne": {
+          "bits_poids": 8,
+          "bits_activations": 8,
+          "par_ligne": true,
+          "rel_l2_median_test": 0.01255951963524075,
+          "rel_l2_max_test": 0.017310965702374153,
+          "cos_median_test": 0.99992381276063,
+          "err_vs_float_quantifie": 8.960982868999747e-16,
+          "diff_sim_max": 1.865174681370263e-14,
+          "max_abs_acc_couche1": 176593,
+          "max_abs_acc_couche2": 123790,
+          "int32_ok": true,
+          "saturation_entree": 0.0,
+          "saturation_cachee": 0.0,
+          "zeros_poids_up": 0.00789581783234127,
+          "zeros_poids_down": 0.011980329241071428,
+          "poids_quantifies_octets": 1032192
+        },
+        "chemin_entier_int4_par_ligne": {
+          "bits_poids": 4,
+          "bits_activations": 8,
+          "par_ligne": true,
+          "rel_l2_median_test": 0.08119935834564579,
+          "rel_l2_max_test": 0.10510494888634513,
+          "cos_median_test": 0.9967300835226991,
+          "err_vs_float_quantifie": 8.366448217471652e-16,
+          "diff_sim_max": 1.4210854715202004e-14,
+          "max_abs_acc_couche1": 9822,
+          "max_abs_acc_couche2": 6913,
+          "int32_ok": true,
+          "saturation_entree": 0.0,
+          "saturation_cachee": 0.0,
+          "zeros_poids_up": 0.14445374503968253,
+          "zeros_poids_down": 0.21250503782242064,
+          "poids_quantifies_octets": 1032192
+        }
+      }
+    }
+  },
+  "controles_negatifs": {
+    "gaussien": {
+      "permutation_lignes_rel_l2_median": 1.3485451335777325,
+      "permutation_lignes_cos_median": 0.045186916093707626,
+      "melange_poids_rel_l2_median": 1.0751786746022685,
+      "melange_poids_cos_median": 0.02190382201360711,
+      "entree_plus_bruit_rel_l2_median": 0.005493617837319425,
+      "reference_recalculee_max_abs": 0.0
+    },
+    "reel": {
+      "permutation_lignes_rel_l2_median": 1.32693629289389,
+      "permutation_lignes_cos_median": 0.04349916322584352,
+      "melange_poids_rel_l2_median": 1.054823201790244,
+      "melange_poids_cos_median": 0.04971859599879194,
+      "entree_plus_bruit_rel_l2_median": 0.0070052294505877685,
+      "reference_recalculee_max_abs": 0.0
+    }
+  }
+}

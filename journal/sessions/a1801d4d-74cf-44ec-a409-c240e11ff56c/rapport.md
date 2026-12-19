@@ -7,21 +7,27 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 3.1 h |
-| Tours | 2 |
-| Messages | 258 |
-| Appels d'outils | 490 |
+| Durée | 3.8 h |
+| Tours | 3 |
+| Messages | 318 |
+| Appels d'outils | 568 |
 | Fichiers touchés | 10 |
-| Commandes | 391 |
+| Commandes | 443 |
 | Sous-agents | 0 |
 | Commits | 6 |
 | Compactages de contexte | 1 |
+
+## Objectifs déclarés
+
+- **create** — Résoudre complètement le lien 40G A5.4 : diagnostiquer et corriger le lien NIC/AOC, obtenir les liens 40G mesurés (NIC 2/2 et/ou ring 4 cartes), consigner fiche/JSON/journal, mettre à jour en-cours/roadmap/backlog, passer les portes et pousser les commits.
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — on reprends les chantiers fpga. les cartes ont été rapprochées du cpu et ul y a un nouveau hub usb et 4 fils neufs pour la programmation.
 
 **Tour 2** — les lumières des connecteurs optiques clignotent bien à chaque bout. il faut trouver le problème ailleurs que dans la liaison physique
+
+**Tour 3** — continue jusqu'à résolution complète
 
 ## 2. Déroulé, étape par étape
 
@@ -63,7 +69,7 @@
 
 ### Tour 2 — les lumières des connecteurs optiques clignotent bien à chaque bout. il faut trouver le problème ailleurs que dans la li … [14 caractères tronqués]
 
-*309 appels d'outils.* Actions notables :
+*310 appels d'outils.* Actions notables :
 
 - bash — Read 40G synthesis and refclk reports
 - bash — Inspect constraints, QSF, and Qsys clocks
@@ -79,11 +85,53 @@
 - bash — Check fit report for clock and PLL details
 - bash — Read Intel 40G example top-level clocking
 - bash — Read Stratix IV 40G example clock setup
-- … et 255 autres
+- … et 256 autres
 
 **Synthèse produite :**
 
-⏵ Attente de l'amend (hooks journal)
+⏵ Rédaction de la synthèse finale des mesures FPGA et du commit poussé
+
+⏵ Synthèse : bug d'horloge MAC/PCS trouvé et corrigé, liens DAC 40G validés, NIC encore à isoler
+
+Oui — le problème n’était pas la liaison physique : **l’horloge MAC/PCS de l’IP 40G était à 125 MHz au lieu de ≥ 312,5 MHz**.
+
+**Corrigé et mesuré :**
+- PLL `clkgen` **125 → 312,5 MHz** (`clk_txmac`/`clk_rxmac`), reset tenu jusqu’à `pll_locked`.
+- **4/4 cartes** en loopback PMA : statut `0xA5A503E3` (`lanes_deskewed=1`, `local_fault=0`, `rx_is_lockedtodata=0xF`) — la chaîne MAC/PCS/PMA 40G fonctionne.
+- **3 liens DAC externes carte↔carte** montent à `0xA5A503E3` : `1-3.1 QSFP1 ↔ 1-3.2 QSFP0`, `1-3.2 QSFP1 ↔ 1-3.4 QSFP0`, `1-3.4 QSFP1 ↔ 1-3.3 QSFP0`. Les broches, polarités et la PCS sont donc bonnes.
+- **Ring B identifié** : `NIC p6p1 ↔ 1-3.1 QSFP0`, puis `1-3.1↔1-3.2↔1-3.4↔1-3.3`, et `1-3.3 QSFP1 ↔ NIC p6p2`.
+
+**Ce qui reste :**
+- NIC **0/2** (`phys_state Disabled`), mais lumière présente **dans les deux sens** (OMA NIC 4/4 ; puissance reçue côté FPGA non nulle sur les cages NIC).
+- Le design actuel ne pilote que QSFP1 : `NIC p6p1` est sur **QSFP0** de `1-3.1` → il faut un design **deux ports QSFP0+QSFP1**.
+- `p6p2` (1-3.3 QSFP1) ne monte pas malgré le signal ; test d’inversion des voies négatif. Piste restante : compatibilité réelle AOC/NIC 40G ou configuration/état du port NIC.
+- Correction I2C au passage : `0x22` = puissance reçue, `0x2A` = bias TX (l’ancienne lecture « RX » était en fait le bias).
+
+Les 4 cartes sont restaurées sur le design propre corrigé (`0xA5A503E6`). Fiche : [`reports/rapport-fpga-40g-horloge-loopback.md`](reports/rapport-fpga-40g-horloge-loopback.md). Portes/revue documentaire vertes, commit `2e8f720af` poussé sur `s/v7`.
+
+### Tour 3 — continue jusqu'à résolution complète
+
+*77 appels d'outils.* Actions notables :
+
+- bash — Search reports for optical cabling topology details
+- bash — List FPGA work directories and existing designs
+- get_goal
+- create_goal
+- bash — Inspect lightweight I2C design for EEPROM reads
+- bash — Review NIC module and optical link reports
+- bash — Read connector and cabling reports
+- bash — Check recent journal notes about optical hardware
+- bash — Build lightweight I2C EEPROM reader for page 0
+- web_search
+- job_output
+- bash — Program page-0 EEPROM reader on all cards and read modules
+- bash — Find i2cr build outputs
+- bash — Program compact i2cr and read page 0 bytes of all cages
+- … et 42 autres
+
+**Synthèse produite :**
+
+⏵ Attente de la mesure DDM Tx power côté FPGA
 
 ## 3. Travail accompli
 
@@ -144,7 +192,7 @@
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 351 autres
+- … et 403 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -272,7 +320,7 @@
 
 ## 5. Erreurs rencontrées
 
-14 sorties en erreur ou divergentes. Les premières :
+15 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
 - **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 
@@ -288,6 +336,7 @@
 - **T2** : 29:Error (10170): Verilog HDL syntax error at ring_top.v(180) near text: ")"; mismatched closing parenthesis . Check for and fix any syntax errors that appear immediately before or at the specified ke
 - **T2** : wire   [31:0] pma_bridge_phy_mgmt_writedata;      // pma_bridge:phy_mgmt_writedata -> gx:phy_mgmt_writedata 	wire    [8:0] pma_bridge_phy_mgmt_address;        // pma_bridge:phy_mgmt_address -> gx:phy_
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+- **T3** : 3:set_global_assignment -name TOP_LEVEL_ENTITY ring_top 4:set_global_assignment -name VERILOG_FILE ring_top.v 8:set_location_assignment PIN_M23 -to CLK_125M 9:set_instance_assignment -name IO_STANDARD
 
 ## 6. Commits
 

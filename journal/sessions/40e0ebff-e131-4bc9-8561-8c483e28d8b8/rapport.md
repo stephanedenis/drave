@@ -7,15 +7,15 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 28.6 h |
-| Tours | 8 |
-| Messages | 1243 |
-| Appels d'outils | 1332 |
-| Fichiers touchés | 75 |
-| Commandes | 1009 |
-| Sous-agents | 71 |
+| Durée | 30.7 h |
+| Tours | 9 |
+| Messages | 1307 |
+| Appels d'outils | 1423 |
+| Fichiers touchés | 81 |
+| Commandes | 1069 |
+| Sous-agents | 75 |
 | Commits | 44 |
-| Compactages de contexte | 2 |
+| Compactages de contexte | 3 |
 
 ## Objectifs déclarés
 
@@ -37,6 +37,8 @@
 … [69 caractères tronqués]
 - **complete** — Simplifier en-cours, manques et roadmaps (références plutôt que duplication, archivage des détails complétés, capacités réelles vs reste à faire) ; concevoir les blocs multicouches exposant seulement la surface en natif Drave avec version matricielle interne ; utiliser Drave et ses portes ; commence
 … [69 caractères tronqués]
+- **create** — Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, d
+… [29 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -55,6 +57,8 @@
 **Tour 7** — vérifie l'état du projet vs vision et roadmap. Pourrait-on commencer à utiliser Drave pour faire évoluer Drave?
 
 **Tour 8** — simplifie les fichiers en-cours.md, manques.md et les fichiers roadmap pour que l'entretien devienne trivial. référencer au lieu de dupliquer les états non-finaux. résumer les blocs en archivant les détails des parties complétées afin de clarifier le rester à faire vs capacités réelles. Permettre d'optimiser les blocs multicouches en n'exposant que les couches de surface en natif drave et avoir un … [222 caractères tronqués]
+
+**Tour 9** — fais tout "4. Suite immédiate"
 
 ## 2. Déroulé, étape par étape
 
@@ -375,6 +379,30 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **POC livré** : [`tools/bloc_fonctionnel.py`](tools/bloc_fonctionnel.py) + [`tools/tests/test_bloc_fonctionnel.py`](tools/tests/test_bloc_fonctionnel.py) — p
 … [1448 caractères tronqués]
 
+### Tour 9 — fais tout "4. Suite immédiate"
+
+*91 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Check state, sessions, resources, GPU and FPGA artifacts
+- bash — Inspect active FPGA session plan, A5.4 status and scripts
+- bash — Locate DRVM loader code for P0 integration
+- bash — Locate ring/DRVF/liste-h tools and P1 gate requirements
+- bash — Inspect DRVM schema/loaders and locate DRVM models
+- bash — Inspect liste-h/DRVF codecs and ring simulation assets
+- bash — Inspect A6.2/N1/N2/R31 next-action assets and options
+- sous-agent — P0 DRVM bloc fonctionnel
+- sous-agent — P1 ring DRVF liste-h simulation
+- bash — Check A6.2 30B/QAT options and model availability
+- bash — Inspect N1 corpus generation and next-action options
+- bash — Inspect N2 corpora/diagnostic and R31 failure details
+- bash — Inspect N2 eval, corpora and A6.2 30B resources
+- … et 76 autres
+
+**Synthèse produite :**
+
+⏵ Je vérifie que GPU0 est libéré et que N1 passe en évaluation
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -387,7 +415,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 3 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
@@ -445,9 +473,9 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 2 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 8 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md` | 0 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/carte.md` | 0 | 2 |
@@ -455,7 +483,13 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-3mo-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_seed2.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x.md` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_20x.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_20x_train.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/prereg-etape0-maxoctets.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -530,6 +564,10 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - tour 4 — Rapport SFT court seed2
 - tour 6 — Porte-perturbation R31/R21
 - tour 6 — Inspection locale QSD
+- tour 9 — P0 DRVM bloc fonctionnel
+- tour 9 — P1 ring DRVF liste-h simulation
+- tour 9 — A6.2 politique quantifiée QAT
+- tour 9 — R31 diagnostic SFT contrôles
 
 ### Commandes exécutées (échantillon)
 
@@ -573,7 +611,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 969 autres
+- … et 1029 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -701,7 +739,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ## 5. Erreurs rencontrées
 
-71 sorties en erreur ou divergentes. Les premières :
+73 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4

@@ -37,6 +37,7 @@
 ## Ce qui est en cours
 
 - **Maintenant** : contrat [`bloc fonctionnel`](../theorie/blocs-fonctionnels.md) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md) ; A5.4 horloge corrigée, 3 liens DAC, NIC 0/2 ; les portes restent la référence ([references](references-non-regression.md)).
+- **Poids fixe FPGA (candidat P2-lite / P0)** : fiche [`rapport-modele-poids-fixe-fpga.md`](../../reports/rapport-modele-poids-fixe-fpga.md) — MLP réel 224→2304→224 : int8 = 413 M20K (21,0 %), 3,25 µs théoriques (1 590 DSP × 200 MHz, borne), erreur chemin entier 1,26–1,33 % sur activations réelles ; ternaire PTQ 83,5 % ; lien hôte PCIe/NIC bloquant, licence Quartus jusqu'au 2026-12-24 ; prochaine action : tuile DSP M2/M3.
 - **Chantiers** : **C1**, **C2**, **C3**, **C4**, **C5**, **C6**, **C7** clos ou hors graphe — détails archivés ([archive](../archive/etat-detail-2026-12-19.md)), capacités résumées dans [`capacites.md`](capacites.md).
 - **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; 113 portes, 111 vertes / 2 rouges tolérées à la dernière passe.
 
@@ -46,7 +47,7 @@
 |---|---|---|
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1206** / **1683** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1211** / **1688** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **165** | `docs/**/*.md` |
 | dernière passe complète | **19/12 11 h 17** : 113 portes, 111 vertes, 2 rouges (`indice`, `melange`) | `work/portes/matin-1219/registre.txt` (local) |
 
