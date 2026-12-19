@@ -7,12 +7,12 @@
 | Identifiant | `74cd6664-694b-4447-a079-0a2995824089` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 15:52 |
-| Durée | 1.5 h |
+| Durée | 1.6 h |
 | Tours | 3 |
-| Messages | 136 |
-| Appels d'outils | 185 |
+| Messages | 139 |
+| Appels d'outils | 187 |
 | Fichiers touchés | 15 |
-| Commandes | 130 |
+| Commandes | 131 |
 | Sous-agents | 0 |
 | Commits | 6 |
 | Compactages de contexte | 0 |
@@ -121,7 +121,7 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 
 ### Tour 3 — continue
 
-*35 appels d'outils.* Actions notables :
+*37 appels d'outils.* Actions notables :
 
 - bash — Choisir M/S et vérifier la requantification fixe
 - bash — Vérifier l'erreur de bout en bout du chemin fixe
@@ -137,11 +137,36 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 - job_output
 - bash — Lire les résultats Quartus de mlp_block
 - bash — Rapports de timing internes et E/S du bloc
-- … et 18 autres
+- … et 19 autres
 
 **Synthèse produite :**
 
-⏵ Commit Qtrinet de la chaîne complète et du bloc post-traité
+⏵ Chaîne MLP complète et bloc post-traité validés en simulation et synthèse : M2b/M3b commités
+
+**Fait** — j'ai poursuivi jusqu'à l'étage complet (biais + ReLU + requantification int8) et la **chaîne 224→2304→224 de bout en bout**.
+
+**M2b — chaîne complète en simulation (iverilog)**
+- `mlp_block` = tuile + biais `B[i]` + requantification fixe `q = clamp((acc*M + B + 2^(S-1)) >>> S, 0, 127)` avec **M=793, S=20** (B max absolu 2 902 951, int32 OK), pipeline 5 états.
+- Un bloc de 40 voies réutilisé sur **58 groupes up** (2 320 sorties int8 avec 16 de padding) puis **6 groupes down** (240 accumulateurs int32 avec 16 de padding) : **2 560 comparaisons, 0 divergence**.
+- Contrôle négatif (`hidden[0] ±1`, `down[0] +1`) : **2 divergences**, rc=1 ✅.
+- Erreur bout en bout de ce vecteur vs float : **1,10 %** L2 ; `max |acc|` = 92 564 (up) / 84 810 (down).
+
+**M3b — synthèse Quartus du bloc (`5SGSMD5K1F40C1`)**
+
+| configuration | ALM | regs | DSP | M20K | fmax cœur | fmax global (E/S) | hold |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tuile up | 1 115 | 1 329 | 40 | 9 | ≈ 224,5 MHz | 138,22 MHz | +0,187 ns |
+| tuile down | 1 119 | 1 336 | 40 | 66 | ≈ 220,8 MHz | 124,53 MHz | +0,178 ns |
+| **bloc up + post** | **1 469** | 1 896 | **41** | **10** | **≈ 214,5 MHz** | 135,76 MHz | +0,128 ns |
+
+Surcoût du post-traitement : +354 ALM, +1 DSP, +1 M20K, 5 cycles/voie. Le premier jet combinatoire avait 8,3 ns de chemin interne ; le pipeline en 5 états le fait passer sous 5 ns. Extrapolation MLP complet mise à jour : **855 M20K (42,5 %)** avec xmem/biais partagés, 982 (48,8 %) par bloc, 711 (35,3 %) avec bancs down compactés ; **38 blocs = 1 558 DSP (98,0 %) et 55 822 ALM (32,3 %)**.
+
+**Scripts et artefacts**
+- Dépôt `FPGA-Stratix-V`, commit **`1b640b3`** : `rtl/mlp_block.sv`, `tb/tb_mlp_full.sv`, `tools/run_mlp_full.sh`, `syn/mlp_block.{qpf,qsf}`, fiche `docs/rapport-tuile-mlp-fpga.md` mise à jour.
+- Dépôt `Qtrinet`, commit **`e27a60d4c`** : `tools/gen_mlp_complet_fpga.py`, fiche [rapport-tuile-mlp-fpga.md](reports/rapport-tuile-mlp-fpga.md) et [tuile-mlp-fpga.json](reports/tuile-mlp-fpga.json) mis à jour, ligne d'état dans `en-cours`.
+- `revue_documentation.py`, `porte-tableaux.sh`, `verifie_en_cours.py` : verts.
+
+**Reste** : stockage résident des 64 groupes + réduction multi-tuiles (la simulation recharge les poids par groupe), synthèse du MLP complet, puis M4 carte JTAG et M5 latence/énergie ; licence Quartus à renouveler avant le 2026-12-24.
 
 ## 3. Travail accompli
 
@@ -207,7 +232,7 @@ Le fmax global est bridé par le chemin registre de sortie → broche (DDIO, bro
 - **T1** Vérifier la date système et le corpus de validation
 - **T1** Corriger et exécuter l'outil de mesure
 - **T1** Relancer l'outil et inspecter les estimations
-- … et 90 autres
+- … et 91 autres
 
 ## 4. Mesures et résultats marquants
 

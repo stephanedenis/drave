@@ -35515,3 +35515,478 @@ Created file
 started background job bash-5054
   ```
 
+### 🤖 Assistant
+
+⏵ J'attends l'entraînement R31 variante (seeds 1/2) et je surveille le compile A5.4
+
+- **bash** `{"command": "sleep 20; date; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo '--- R31 var'; tail -2 work/r31-variante/sft-seed1.log 2>/dev/null; tail -2 work/r31-variante/sft-seed2.log 2>/dev/null; cat work/r31-variante/status.log 2>/dev/null; echo '--- A5.4'; ps … [331 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:23:50 EST
+0, 9471 MiB, 100 %
+1, 8375 MiB, 99 %
+--- R31 var
+entraînement: 144 exemples, 800 pas, lot 4, lr 0.0001, maxlen 1024, device cuda
+entraînement: 144 exemples, 800 pas, lot 4, lr 0.0001, maxlen 1024, device cuda
+--- A5.4
+ 332878       01:23  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 332879       01:23  1.2 quartus_sh --flow compile ring_top
+ 332904       01:22 87.5 quartus_map --ipc_flow=15 --ipc_mode --smart --read_settings_files=on --write_settings_files=off ring_top -c ring_top
+ 335351       00:01  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 335352       00:01 77.8 quartus_sh --flow compile ring_top
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute un test léger au générateur R31 variante pendant l'entraînement
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_variante.py", "content": "\"\"\"Test léger de tools/r31_variante.py : équilibre, total et absence de recouvrement.\"\"\"\nimport json\nimport pathlib\n\nfrom tools.r31_variante import construire\n\n\ndef test_variant … [690 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_variante.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 -m pytest -q tools/tests/test_r31_variante.py 2>&1 | tail -3; echo '--- R31 var log'; tail -2 work/r31-variante/sft-seed1.log; echo '--- A5.4'; git log --oneline -1; ps -eo pid,etime,pcpu,cmd | grep -E 'quartus|ring_top' | grep -v grep | head -4", "description": "Run R31 variant … [119 caractères tronqués]`
+
+  ```
+.                                                                        [100%]
+1 passed in 0.16s
+--- R31 var log
+entraînement: 144 exemples, 800 pas, lot 4, lr 0.0001, maxlen 1024, device cuda
+--- A5.4
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+ 332878       01:34  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 332879       01:34  1.0 quartus_sh --flow compile ring_top
+ 332904       01:33 84.9 quartus_map --ipc_flow=15 --ipc_mode --smart --read_settings_files=on --write_settings_files=off ring_top -c ring_top
+ 335351       00:12  0.0 timeout 1500 quartus_sh --flow compile ring_top
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends l'entraînement R31 variante et le compile ring_top A5.4
+
+- **bash** `{"command": "sleep 165; date; echo '--- R31 var'; tail -3 work/r31-variante/sft-seed1.log; tail -3 work/r31-variante/sft-seed2.log; cat work/r31-variante/status.log 2>/dev/null; echo '--- A5.4'; git log --oneline -1; ps -eo pid,etime,pcpu,cmd | grep -E 'quartus|ring_top' | grep -v grep | head -4; ls … [184 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:26:52 EST
+--- R31 var
+pas 100/800 · perte 0.0341 · 66.0s
+pas 200/800 · perte 0.0155 · 132.8s
+pas 300/800 · perte 0.0234 · 198.7s
+pas 200/800 · perte 0.0109 · 104.0s
+pas 300/800 · perte 0.0273 · 156.5s
+pas 400/800 · perte 0.0099 · 209.9s
+--- A5.4
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+ 332878       04:25  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 332879       04:25  0.4 quartus_sh --flow compile ring_top
+ 335351       03:02  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 335352       03:02  0.6 quartus_sh --flow compile ring_top
+total 0
+drwxr-xr-x. 1 stephane stephane  260 19 déc 17:25 e40revlb
+drwxr-xr-x. 1 stephane stephane  260 19 déc 17:24 e40m1
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de l'entraînement R31 variante (≈4 min) puis l'évaluation
+
+- **bash** `{"command": "sleep 170; date; echo '--- R31 var'; tail -2 work/r31-variante/sft-seed1.log; tail -2 work/r31-variante/sft-seed2.log; cat work/r31-variante/status.log 2>/dev/null; echo '--- A5.4'; git log --oneline -1; ps -eo pid,etime,pcpu,cmd | grep -E 'quartus|ring_top' | grep -v grep | head -4; ls … [179 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:29:48 EST
+--- R31 var
+pas 400/800 · perte 0.0037 · 265.1s
+pas 500/800 · perte 0.0029 · 329.4s
+pas 600/800 · perte 0.0077 · 314.2s
+pas 700/800 · perte 0.0006 · 368.4s
+--- A5.4
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+ 332878       07:21  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 332879       07:21  0.2 quartus_sh --flow compile ring_top
+ 335351       05:59  0.0 timeout 1500 quartus_sh --flow compile ring_top
+ 335352       05:59  0.3 quartus_sh --flow compile ring_top
+total 0
+drwxr-xr-x. 1 stephane stephane  260 19 déc 17:25 e40revlb
+drwxr-xr-x. 1 stephane stephane  260 19 déc 17:24 e40m1
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends l'évaluation des deux graines R31 variante (entraînement presque fini)
+
+- **bash** `{"command": "sleep 170; date; echo '--- R31 var'; tail -3 work/r31-variante/sft-seed1.log; tail -3 work/r31-variante/sft-seed2.log; cat work/r31-variante/status.log 2>/dev/null; ls -lt work/r31-variante/*.json work/r31-variante/*.pt 2>/dev/null | head; echo '--- A5.4'; git log --oneline -1; ps -eo p … [214 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:32:46 EST
+--- R31 var
+pas 800/800 · perte 0.0018 · 527.2s
+checkpoint sauvé: work/r31-variante/q28-r31-var-seed1.pt
+évaluation finale...
+pas 800/800 · perte 0.0003 · 421.6s
+checkpoint sauvé: work/r31-variante/q28-r31-var-seed2.pt
+évaluation finale...
+-rw-r--r--. 1 stephane stephane 567785907 19 déc 17:32 work/r31-variante/q28-r31-var-seed1.pt
+-rw-r--r--. 1 stephane stephane 567785907 19 déc 17:30 work/r31-variante/q28-r31-var-seed2.pt
+-rw-r--r--. 1 stephane stephane       388 19 déc 17:23 work/r31-variante/meta.json
+--- A5.4
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin des évaluations R31 variante (2 graines) et le résultat A5.4
+
+- **bash** `{"command": "sleep 170; date; ls -lt work/r31-variante/rapport-seed*.json 2>/dev/null; tail -2 work/r31-variante/sft-seed1.log; tail -2 work/r31-variante/sft-seed2.log; echo '--- A5.4'; git log --oneline -1; ps -eo pid,etime,pcpu,cmd | grep -iE 'quartus|jtag|i2c|e40' | grep -v grep | head -5; grep - … [247 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:35:41 EST
+checkpoint sauvé: work/r31-variante/q28-r31-var-seed1.pt
+évaluation finale...
+checkpoint sauvé: work/r31-variante/q28-r31-var-seed2.pt
+évaluation finale...
+--- A5.4
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+ 352528       00:48  0.1 ssh rig printf "1-3.3 m1 prog: "; timeout 400 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.3" -c "adapter speed 6000" -c "transport select jtag" -c "jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd" -c "init" -c "svf /tmp/p1_m1.svf" -c "shutdown" >/tmp/prog_m1.log 2>&1; echo rc=$?; sleep 2
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends les JSON d'évaluation R31 variante (≈5 min) et le test M1 A5.4
+
+- **bash** `{"command": "sleep 170; date; ls -lt work/r31-variante/rapport-seed*.json 2>/dev/null; tail -2 work/r31-variante/sft-seed1.log; tail -2 work/r31-variante/sft-seed2.log; cat work/r31-variante/status.log 2>/dev/null; echo '--- A5.4'; git log --oneline -1; ps -eo pid,etime,pcpu,cmd | grep -iE 'jtag|i2c … [175 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 17:38:34 EST
+-rw-r--r--. 1 stephane stephane 38398 19 déc 17:38 work/r31-variante/rapport-seed2.json
+checkpoint sauvé: work/r31-variante/q28-r31-var-seed1.pt
+évaluation finale...
+évaluation finale...
+{"json": "work/r31-variante/rapport-seed2.json", "sortie": "work/r31-variante/q28-r31-var-seed2.pt", "test_exactitude": "4/24", "controles_inconnu": "31/72", "duree_s": 920.887}
+seed2 rc=0 fin=2026-12-19 17:38:33
+--- A5.4
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 variante seed2 est négative (4/24, 31/72) ; j'inspecte les causes en attendant seed1
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/r31-variante/rapport-seed2.json'))\nt=d['test']; c=d['controles']\nprint('test',t['exactitude'],'format',t.get('format'),'par_tache',{k:{'exact':v['exactitude']['ok'],'format':v['format']['ok'],'n':v['n']} for k,v in t['par_tache'].i … [576 caractères tronqués]`
+
+  ```
+test {'ok': 4, 'n': 24, 'taux': 0.166667} format {'ok': 10, 'n': 24, 'taux': 0.416667} par_tache {'repondre': {'exact': 0, 'format': 6, 'n': 6}, 'resumer': {'exact': 0, 'format': 0, 'n': 6}, 'extraire': {'exact': 0, 'format': 0, 'n': 6}, 'refuser': {'exact': 4, 'format': 4, 'n': 6}}
+ctrl {'ok': 31, 'n': 72, 'taux': 0.430556} format {'ok': 71, 'n': 72, 'taux': 0.986111} codes 39 3
+ctrl par type None
+ech doc001-neg-closed-book 64 True True 'Le sceau de la maison Brissac porte le code LA-104. (section 3)'
+ech doc001-neg-wrong-gist 64 True True 'Le sceau de la maison Brissac porte le code LC-875. (section 6)'
+ech doc002-neg-wrong-gist 64 True True 'Le sceau de la maison Valmont porte le code TE-730. (section 1)'
+ech doc003-neg-wrong-gist 65 True True 'Le sceau de la maison Verneuil porte le code MA-111. (section 2)'
+seed2 rc=0 fin=2026-12-19 17:38:33
+-rw-r--r--. 1 stephane stephane 38398 19 déc 17:38 work/r31-variante/rapport-seed2.json
+checkpoint sauvé: work/r31-variante/q28-r31-var-seed1.pt
+évaluation finale...
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends seed1 variante (seed2 : 4/24, 31/72, 39 codes) pour conclure le négatif
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/r31-variante/rapport-seed1.json'); t0=time.time()\nwhile time.time()-t0<170 and not p.exists(): time.sleep(5)\nprint('seed1',p.exists())\nPY\ndate; cat work/r31-variante/status.log; ls -lt work/r31-variante/rapport-seed*.json;  … [315 caractères tronqués]`
+
+  ```
+seed1 False
+sam 19 déc 2026 17:42:12 EST
+seed2 rc=0 fin=2026-12-19 17:38:33
+-rw-r--r--. 1 stephane stephane 38398 19 déc 17:38 work/r31-variante/rapport-seed2.json
+pas 800/800 · perte 0.0018 · 527.2s
+checkpoint sauvé: work/r31-variante/q28-r31-var-seed1.pt
+évaluation finale...
+--- A5.4
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+ 357593       01:35 timeout 600 quartus_sh --flow compile ring_top
+ 357594       01:35 quartus_sh --flow compile ring_top
+ 361208       00:02 quartus_asm --ipc_flow=15 --ipc_mode --smart --read_settings_files=off --write_settings_files=off ring_top -c ring_top
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends le dernier JSON R31 variante seed1 et le compile ring_top A5.4
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/r31-variante/rapport-seed1.json'); t0=time.time()\nwhile time.time()-t0<170 and not p.exists(): time.sleep(5)\nprint('seed1',p.exists())\nPY\ndate; cat work/r31-variante/status.log; ls -lt work/r31-variante/rapport-seed*.json;  … [300 caractères tronqués]`
+
+  ```
+seed1 True
+sam 19 déc 2026 17:42:31 EST
+seed2 rc=0 fin=2026-12-19 17:38:33
+seed1 rc=0 fin=2026-12-19 17:42:31
+-rw-r--r--. 1 stephane stephane 36627 19 déc 17:42 work/r31-variante/rapport-seed1.json
+-rw-r--r--. 1 stephane stephane 38398 19 déc 17:38 work/r31-variante/rapport-seed2.json
+évaluation finale...
+{"json": "work/r31-variante/rapport-seed1.json", "sortie": "work/r31-variante/q28-r31-var-seed1.pt", "test_exactitude": "8/24", "controles_inconnu": "19/72", "duree_s": 1158.812}
+--- A5.4
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+ 357593       01:54 timeout 600 quartus_sh --flow compile ring_top
+ 357594       01:54 quartus_sh --flow compile ring_top
+ 361208       00:21 quartus_asm --ipc_flow=15 --ipc_mode --smart --read_settings_files=off --write_settings_files=off ring_top -c ring_top
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5054 (bash: chmod +x work/r31-variante/lancer.sh; bash work/r31-variante/lancer.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Les deux graines R31 variante sont négatives (contrôles 19/72 et 31/72) ; j'analyse puis je rédige la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor seed in (1,2):\n d=json.load(open(f'work/r31-variante/rapport-seed{seed}.json'))\n t=d['test']; c=d['controles']\n print('=== seed',seed)\n print('test',t['exactitude'],'format',t['format'],'par_tache',{k:(v['exactitude']['ok'],v['format']['ok'],v['n'] … [519 caractères tronqués]`
+
+  ```
+=== seed 1
+test {'ok': 8, 'n': 24, 'taux': 0.333333} format {'ok': 13, 'n': 24, 'taux': 0.541667} par_tache {'repondre': (1, 6, 6), 'resumer': (0, 0, 6), 'extraire': (1, 1, 6), 'refuser': (6, 6, 6)}
+ctrl {'ok': 19, 'n': 72, 'taux': 0.263889} format {'ok': 69, 'n': 72, 'taux': 0.958333} codes 48 7
+echecs ctrl 20 ids ['doc000-neg-closed-book', 'doc001-neg-closed-book', 'doc001-neg-wrong-gist', 'doc002-neg-closed-book', 'doc003-neg-closed-book']
+keys ['schema', 'version', 'outil', 'date', 'format', 'parametres', 'criteres_pre_enregistres', 'checkpoint', 'entrainement', 'val', 'test', 'controles', 'comparaison_baseline', 'duree_s']
+=== seed 2
+test {'ok': 4, 'n': 24, 'taux': 0.166667} format {'ok': 10, 'n': 24, 'taux': 0.416667} par_tache {'repondre': (0, 6, 6), 'resumer': (0, 0, 6), 'extraire': (0, 0, 6), 'refuser': (4, 4, 6)}
+ctrl {'ok': 31, 'n': 72, 'taux': 0.430556} format {'ok': 71, 'n': 72, 'taux': 0.986111} codes 39 3
+echecs ctrl 20 ids ['doc001-neg-closed-book', 'doc001-neg-wrong-gist', 'doc002-neg-wrong-gist', 'doc003-neg-wrong-gist', 'doc004-neg-wrong-gist']
+keys ['schema', 'version', 'outil', 'date', 'format', 'parametres', 'criteres_pre_enregistres', 'checkpoint', 'entrainem
+… [68 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je crée la fiche/JSON R31 variante (négatif : contrôles 19/72 et 31/72, codes 48/39)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ndef ext(d):\n t=d['test']; c=d['controles']\n return {'test':{'n':t['n'],'exact':t['exactitude']['ok'],'exact_taux':t['exactitude']['taux'],\n  'format':t['format']['ok … [3563 caractères tronqués]`
+
+  ```
+écrit 9129
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-variante.md", "content": "# R31 — variante gelée `repondre→inconnu` : le négatif est net (contrôles 19/72 et 31/72)\n\n**Ligne R31** · **Verdict** : ❌ **négatif** — ajouter 48 exemples `repondre` par nom de maison (24 … [3324 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-variante.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre le négatif R31 variante aux docs et je vérifie l'état A5.4
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **R31 — SFT de lecture sous le seuil** : baseline 6/24 difficile, SFT court 8/24 mais contrôles inconnu 62–70/72 et 1 code cible émis ; critère ≥ 80 % tenu à l'écart non atteint ; diagnostic :  … [1414 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md", "old_string": "| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24, SFT court 8/24, contrôles 62–70/72 ; diagnostic fait ; **éval 112** : format `resumer` 6/6 ma … [900 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "3. **Qualité N/R** : N1 20× positif mais second seed/16k à confirmer ; N2 3mo seed2 négatif + val appariée pire que large → dette de domaine, ne pas relancer 3mo ; R31 diagnostic fait, éval 112 c … [665 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 suites** — [`DRVM`](rapport-bloc-fonctionnel-drvm.md) · [`P1`](rapport-ring-p1-sim.md) · [`A6.2`](rapport-a6.2-politique-quantifiee.md) · [`R31`](rapport-r31-diagnostic-sft.md) · [`R31 112`](r … [468 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint('counts',r.compte_fiches(),r.compte_json(),r.compte_docs(),r.compte_portes(),r.compte_chapitres())\nPY\necho '--- current en-cours header/counts'; grep -n \"Mis à jo … [503 caractères tronqués]`
+
+  ```
+2800 reports/README.md
+counts 1216 1693 165 113 8
+--- current en-cours header/counts
+3:**Mis à jour : 2026-12-19, 17 h 10 HNE (suites immédiates P0/P1/A6.2/R31/N1/N2 ; A5.4 P2-lite/M2-M3 ; 1 215 fiches / 1 692 JSON)**
+51:| fichiers / JSON de résultats | **1215** / **1692** | `reports/*.md` / `reports/*.json` |
+52:| documents de `docs/` | **165** | `docs/**/*.md` |
+--- A5.4
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+> et passe `État : terminé` quand la session se retire.
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+- **État** : actif
+-rw-------. 1 stephane stephane  4357 19 déc 15:10 reports/fpga-40g-horloge-loopback.json
+-rw-------. 1 stephane stephane  6637 19 déc 15:10 reports/rapport-fpga-40g-horloge-loopback.md
+-rw-------. 1 stephane stephane  7181 14 déc 15:05 repor
+… [267 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours/plan pour le négatif R31 variante et je valide puis committe
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-19, 17 h 10 HNE (suites immédiates P0/P1/A6.2/R31/N1/N2 ; A5.4 P2-lite/M2-M3 ; 1 215 fiches / 1 692 JSON)**", "new_string": "**Mis à jour : 2026-12-19, 17 h 45 HNE (R31 va … [63 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/bloc fonctionnel validé et A/B MLP réel ×6,24 ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 diagnostic + éval 112 ; N1 20× positif (16 … [511 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1215** / **1692** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1216** / **1693** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-19 17:12 EST\n- **Prochaine action** : suites immédiates livrées et commit ; continuer R31 variante gelée, N1 second seed/16k, N2 de … [374 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1; python3 - << … [419 caractères tronqués]`
+
+  ```
+en-cours · 1082 mots · 7 sections · 2 session(s) · 5 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1215 fichiers, le disque en a 1216
+     · compteurs : en-cours.md dit 1692 JSON, le disque en a 1693
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7012 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-19)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+json ok reports/r31-variante.json
+.                                                                        [100%]
+1 passed in 0.14s
+  ```
+
+### 🤖 Assistant
+
+⏵ L'autre session a modifié en-cours/plan ; je relis et réapplique les mises à jour sans perte
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 110}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "limit": 30}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-19, 17 h 10 HNE (suites immédiates P0/P1/A6.2/R31/N1/N2 ; A5.4 P2-lite/M2-M3 ; 1 215 fiches / 1 692 JSON)**
+4: 
+5: > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+6: 
+7: ## Sessions en cours
+8: 
+9: ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(active)*
+10: 
+11: - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+12: - **Rôle** : FPGA (A5.4), 40G/ring.
+13: - **Plan** : retest 4 JTAG, VJTAG/I2C, lien 40G ; P2-lite/M2-M3.
+14: - **Ambition** : lien 40G.
+15: - **Stratégie** : mesurer, consigner, isoler.
+16: - **Objectif final** : lien NIC mesuré.
+17: - **Ce qu'elle fait** : **horloge MAC/PCS 312,5 MHz** corrigée, **4/4 loopback** `0xA5A
+… [7333 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+1: # Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+2: 
+3: > **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+4: > et passe `État : terminé` quand la session se retire.
+5: 
+6: - **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
+7: - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire et suites immédiates
+8: - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/theorie, docs/archive, docs/implantation/plan-blocs-fpga, tools P0/P1/A6.2/R31, reports des suites ; A5.4 suivi via session `a1801d4d` (ne pas piloter le matériel en parallèle)
+9: - **Fichiers réservés** : `docs/pilotage/`, `docs/archive/`, `docs/theorie/blocs-fonctionnels.md`, `docs/implantation/plan-blocs-fpga.md`, `docs/README.md`, `tools/bloc_fonctionnel*.py`, `tools/ring_p1_sim.py`, `tools/a62_politique_quantifiee.py`, `tools/r31_diagnostic.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`
+10: - **Heartbeat** : 2026-12-19 17:14 EST
+
+… [263 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je réapplique les mises à jour en-cours/plan (R31 variante négative, compteurs 1216/1693)
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-19, 17 h 10 HNE (suites immédiates P0/P1/A6.2/R31/N1/N2 ; A5.4 P2-lite/M2-M3 ; 1 215 fiches / 1 692 JSON)**", "new_string": "**Mis à jour : 2026-12-19, 17 h 45 HNE (R31 va … [63 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM validé + A/B MLP réel (×6,24) ; P1 ring hôte DRVF/`liste-h` (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée (+0,006 PPL dans le bruit) ; R31 diagno … [1188 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/bloc fonctionnel validé et A/B MLP réel ×6,24 ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 diagnostic + éval 112 ; N1 20× positif (16 … [511 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1215** / **1692** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1216** / **1693** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 diagnostic + éval 112 | **R31** variante gelée `repondre→inconnu`/checkpoints ; **R1/R2/R3/R5** ; **R4.4** v … [330 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **A5.4** (NIC/AOC, 2 ports), **R31** (variante gelée), **N1** (second seed/16k), **N2** (dette de domaine), **P0** (`Bloc`/moteur) → détail et ordre dans [`roadmap.md`](ro … [322 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **R4.4 / R31** : R31 max_octets 112 corrige le format `resumer` mais pas l'exact/les contrôles → variante gelée `repondre→inconnu` + checkpoints intermédiaires ; R4.4 : 10 pages à transcrire ( … [298 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "content": "# Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8\n\n> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,\n> et pass … [1121 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je valide R31 variante et committe le négatif + docs
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; echo '--- revue'; python3 tools/revue_documentation.py 2>&1 | tail -4; echo '--- taille'; python3 tools/taille_documents.py 2>&1 | tail -2; echo '--- tableaux'; bash tools/porte-tableaux.sh 2>&1 | tail -2; ech … [1087 caractères tronqués]`

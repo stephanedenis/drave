@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1212 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1213 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1041,6 +1041,7 @@
 | [rapport-r31-sft-court-seed2.md](rapport-r31-sft-court-seed2.md) | Rapport — R31 SFT court graine 2 (réplication, 800 pas, maxlen 1 024) : run GPU |
 | [rapport-r31-sft-court.md](rapport-r31-sft-court.md) | Rapport — SFT R31 court (jeux ≤ 1 024 octets, maxlen 1 024) : résultat du run GPU |
 | [rapport-r31-sft.md](rapport-r31-sft.md) | Rapport — SFT natif R31 (étape 1/1b/difficile) : résultat du run GPU |
+| [rapport-r31-variante.md](rapport-r31-variante.md) | R31 — variante gelée `repondre→inconnu` : le négatif est net (contrôles 19/72 et 31/72) |
 | [rapport-r41-bloc-tableaux.md](rapport-r41-bloc-tableaux.md) | R4.1 — le bloc tableaux : 996 cellules, 802 exactes à leur place, le texte plat rate 3/3 |
 | [rapport-r42-bloc-code.md](rapport-r42-bloc-code.md) | R4.2 — le bloc code : 294 fichiers, 453 038 nœuds, 24/24 extraits exécutés |
 | [rapport-r43-bloc-maths.md](rapport-r43-bloc-maths.md) | R4.3 — le bloc maths : 32 formules exactes, 10/10 dérivées, l'oracle sympy d'accord |
@@ -1179,7 +1180,7 @@
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |
 | [rapport-triplet-partage.md](rapport-triplet-partage.md) | 2 ports : **deux blocages fondamentaux** — refclk HSSI et triplet partagé |
-| [rapport-tuile-mlp-fpga.md](rapport-tuile-mlp-fpga.md) | Tuile MLP dense int8 sur Stratix V — M2 bit-exact, M3 synthèse (ALM, DSP, M20K, fmax) |
+| [rapport-tuile-mlp-fpga.md](rapport-tuile-mlp-fpga.md) | Tuile MLP dense int8 sur Stratix V — M2/M2b bit-exact, M3/M3b synthèse (tuile et bloc post-traité) |
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
 | [rapport-uif-ctrl-rd.md](rapport-uif-ctrl-rd.md) | Le STATUS renvoie `uif_ctrl_rd` — le `0x104` reflète notre propre contrôle, pas le PMA |
 | [rapport-uif-ctrl.md](rapport-uif-ctrl.md) | DÉBLOCAGE : `uif_ctrl = 1` (GO `0x3A=0x6`) — les registres PMA répondent `0x104` |

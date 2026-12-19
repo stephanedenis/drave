@@ -4501,3 +4501,78 @@ revue=0
 ⏵ Commit Qtrinet de la chaîne complète et du bloc post-traité
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/gen_mlp_complet_fpga.py reports/rapport-tuile-mlp-fpga.md reports/tuile-mlp-fpga.json docs/pilotage/en-cours.md && git status --short | grep -E \"^[AM]\" | head -10 && git commit -m \"MLP FPGA M2b/M3b — chaîne complète  … [987 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  reports/rapport-tuile-mlp-fpga.md
+M  reports/tuile-mlp-fpga.json
+A  tools/gen_mlp_complet_fpga.py
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 180000ms; moved to background job bash-130]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit Qtrinet (hook de journalisation)
+
+- **job_output** `{"job_id": "bash-130", "wait": true, "timeout_ms": 240000}`
+
+  ```
+[s/v7 e27a60d4c] MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+ 20 files changed, 1953 insertions(+), 154 deletions(-)
+ create mode 100644 tools/gen_mlp_complet_fpga.py
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale après le commit M2b/M3b
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py; echo \"revue=$?\"; git status --short | head -20; git log --oneline -3; echo \"--- FPGA ---\"; cd ../FPGA-Stratix-V && git status --short | grep -E \"mlp_|rapport-tuile|run_mlp\" || true; git log … [78 caractères tronqués]`
+
+  ```
+revue de documentation · 1215 fiche(s) · 1692 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+?? tools/r31_variante.py
+?? tools/tests/test_r31_variante.py
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+--- FPGA ---
+1b640b3 MLP bloc + chaîne complète — M2b bit-exact 224→2304→224 (2560 comparaisons, 0 divergence), M3b Quartus : 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+0b84cb5 MLP tuile dense int8 — M2 bit-exact (up 224, down 2304), M3 Quartus : 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+  ```
+
+### 🤖 Assistant
+
+⏵ Chaîne MLP complète et bloc post-traité validés en simulation et synthèse : M2b/M3b commités
+
+**Fait** — j'ai poursuivi jusqu'à l'étage complet (biais + ReLU + requantification int8) et la **chaîne 224→2304→224 de bout en bout**.
+
+**M2b — chaîne complète en simulation (iverilog)**
+- `mlp_block` = tuile + biais `B[i]` + requantification fixe `q = clamp((acc*M + B + 2^(S-1)) >>> S, 0, 127)` avec **M=793, S=20** (B max absolu 2 902 951, int32 OK), pipeline 5 états.
+- Un bloc de 40 voies réutilisé sur **58 groupes up** (2 320 sorties int8 avec 16 de padding) puis **6 groupes down** (240 accumulateurs int32 avec 16 de padding) : **2 560 comparaisons, 0 divergence**.
+- Contrôle négatif (`hidden[0] ±1`, `down[0] +1`) : **2 divergences**, rc=1 ✅.
+- Erreur bout en bout de ce vecteur vs float : **1,10 %** L2 ; `max |acc|` = 92 564 (up) / 84 810 (down).
+
+**M3b — synthèse Quartus du bloc (`5SGSMD5K1F40C1`)**
+
+| configuration | ALM | regs | DSP | M20K | fmax cœur | fmax global (E/S) | hold |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tuile up | 1 115 | 1 329 | 40 | 9 | ≈ 224,5 MHz | 138,22 MHz | +0,187 ns |
+| tuile down | 1 119 | 1 336 | 40 | 66 | ≈ 220,8 MHz | 124,53 MHz | +0,178 ns |
+| **bloc up + post** | **1 469** | 1 896 | **41** | **10** | **≈ 214,5 MHz** | 135,76 MHz | +0,128 ns |
+
+Surcoût du post-traitement : +354 ALM, +1 DSP, +1 M20K, 5 cycles/voie. Le premier jet combinatoire avait 8,3 ns de chemin interne ; le pipeline en 5 états le fait passer sous 5 ns. Extrapolation MLP complet mise à jour : **855 M20K (42,5 %)** avec xmem/biais partagés, 982 (48,8 %) par bloc, 711 (35,3 %) avec bancs down compactés ; **38 blocs = 1 558 DSP (98,0 %) et 55 822 ALM (32,3 %)**.
+
+**Scripts et artefacts**
+- Dépôt `FPGA-Stratix-V`, commit **`1b640b3`** : `rtl/mlp_block.sv`, `tb/tb_mlp_full.sv`, `tools/run_mlp_full.sh`, `syn/mlp_block.{qpf,qsf}`, fiche `docs/rapport-tuile-mlp-fpga.md` mise à jour.
+- Dépôt `Qtrinet`, commit **`e27a60d4c`** : `tools/gen_mlp_complet_fpga.py`, fiche [rapport-tuile-mlp-fpga.md](reports/rapport-tuile-mlp-fpga.md) et [tuile-mlp-fpga.json](reports/tuile-mlp-fpga.json) mis à jour, ligne d'état dans `en-cours`.
+- `revue_documentation.py`, `porte-tableaux.sh`, `verifie_en_cours.py` : verts.
+
+**Reste** : stockage résident des 64 groupes + réduction multi-tuiles (la simulation recharge les poids par groupe), synthèse du MLP complet, puis M4 carte JTAG et M5 latence/énergie ; licence Quartus à renouveler avant le 2026-12-24.
+
