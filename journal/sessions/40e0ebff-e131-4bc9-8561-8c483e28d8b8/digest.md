@@ -24071,3 +24071,30 @@ Its closing message:
 ⏵ J'intègre le SFT R31 court (8/24, contrôles 62/72) et committe
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [2922 caractères tronqués]`
+
+  ```
+en-cours · 1841 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **R / D / décisions (17–19/12).** **R31** difficile 6/24, co
+2794 reports/README.md
+  1188 fiches → reports/INDEX.md
+  revue de documentation · 1191 fiche(s) · 1668 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+ 16 files changed, 3605 insertions(+), 29 deletions(-)
+ create mode 100644 journal/sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/digest.md
+ create mode 100644 journal/sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/rapport.md
+ create mode 100644 reports/r31-sft-court.json
+ create mode 100644 reports/rapport-r31-sft-court.md
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je raccourcis la puce R (budget 80 mots) et corrige le commit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **R / D / décisions'); e=t.index('\\n',s)\nnew=\"- **R / D / décisions (17–19/12).** **R31** difficile 6/24, courts, **SFT long 1/24, court 8/24 (contrôles 62/72)** ; **R21** tab … [1115 caractères tronqués]`

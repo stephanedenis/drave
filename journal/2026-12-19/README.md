@@ -5,19 +5,19 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**2 commits** · **9 session(s)** · **1 thème(s)**
+**3 commits** · **9 session(s)** · **1 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| mesures | 2 | [mesures.md](mesures.md) |
+| mesures | 3 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 16.3 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 16.4 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 00:48 | 0.1 h | [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md) |
 | `74d2f4c9-098e-4f99-876c-250380a7557e` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 01:15 | 0.2 h | [rapport](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/rapport.md) · [digest](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/digest.md) |
 | `970d00a0-eeb5-47e7-b147-8a89ff8f0e44` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:45 | 0.4 h | [rapport](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/rapport.md) · [digest](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/digest.md) |
@@ -33,6 +33,7 @@
 |---|---|---|
 | 00:12 | `822e39cc9` | Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON |
 | 01:27 | `3762a5566` | Nuit 19/12 vague 13 — N2 n=5 (2,6864 ± 0,0039), R21 16 s/filtre/bruitée/gist160 ; 1 190 fiches / 1 667 JSON |
+| 01:43 | `f8cfb2538` | Nuit 19/12 vague 14 — SFT R31 court 8/24 (>6/24) mais contrôles 62/72 (3 codes cibles) → négatif partiel ; 1 191 fiches / 1 668 JSON |
 
 ## Le récit de la journée (écrit à la main)
 
