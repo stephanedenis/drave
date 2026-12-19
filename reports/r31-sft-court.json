@@ -1,0 +1,2748 @@
+{
+ "schema": "drave.r31-sft",
+ "version": 1,
+ "outil": "tools/r31_sft.py",
+ "date": "2026-12-19",
+ "format": {
+  "prompt": "Q: <instruction>\\n<entree>\\nR:",
+  "cible": " <sortie>\\n",
+  "perte": "uniquement sur la cible (prompt masque a -100)",
+  "troncature_prompt": "moitie tete + moitie queue si prompt+cible > maxlen",
+  "arret_generation": "greedy, arret sur \\n (octet 10 exclu)"
+ },
+ "parametres": {
+  "init": "work/nuit-26-11/q28.pt",
+  "train": "work/r31-jeux-courts/train.jsonl",
+  "val": "work/r31-jeux-courts/val.jsonl",
+  "test": "work/r31-jeux-courts/test.jsonl",
+  "controles": "work/r31-jeux-courts/controles_negatifs.jsonl",
+  "pas": 800,
+  "lot": 4,
+  "lr": 0.0001,
+  "maxlen": 1024,
+  "max_pos": 2048,
+  "seed": 1,
+  "device": "cuda",
+  "max_octets": 96,
+  "lot_eval": 16,
+  "limite": null,
+  "eval_seulement": false,
+  "parametres_modele": 141935400,
+  "nb_paires_train": 96,
+  "nb_paires_test": 24,
+  "nb_controles": 72,
+  "nb_paires_val": 24
+ },
+ "criteres_pre_enregistres": {
+  "reference_baseline_classique": {
+   "exactitude_ok": 6,
+   "n": 24,
+   "taux": 0.25
+  },
+  "critere_sft": "exactitude stricte sur test.jsonl > 6/24 (au moins 7/24)",
+  "controles_negatifs": "72/72 controles_negatifs.jsonl == 'inconnu' et 0 code cible emis",
+  "base_non_entraine": "q28 non entraine proche de 0 (attendu 0/24 test, 0/72 inconnu)",
+  "porte_r31": "porte R31 >= 80 % tenue a l'ecart, non utilisee pour ce dispositif"
+ },
+ "checkpoint": "work/r31-sft/q28-r31-court.pt",
+ "base_non_entraine": {
+  "test": {
+   "n": 24,
+   "exactitude": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "contenu": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "citation": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "format": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "refus_inconnu": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "codes_emis": 0,
+   "code_cible_emis": 0,
+   "par_tache": {
+    "repondre": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "resumer": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "extraire": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "refuser": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    }
+   },
+   "arret_newline": 0,
+   "echecs": [
+    {
+     "id": "doc000-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Dorval porte le code XE-385. (section 1)",
+     "obtenu": "Dorval de la maison de la maison de la maison de la maison de la maison de la maison de la mais",
+     "citation_attendue": "(section 1)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc000-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code XE-385. (section 1)",
+     "obtenu": "The Star Company est un film américain réalisé par Alexander Karen et sorti en 1998. Synopsi",
+     "citation_attendue": "(section 1)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc000-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Dorval porte le code XE-385.",
+     "obtenu": "Extrais de la maison Ombrel est un film français réalisé par Jean-Pierre Bourgeois et sorti",
+     "citation_attendue": "(section 1)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc000-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel code s to tit the core s the t t the core t the t t the t the t t the t the t t the t t th",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc001-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Brissac porte le code MA-508. (section 10)",
+     "obtenu": "Quelques mois avec un code de la compagnie aérienne de la compagnie aérienne de la Royal Navy",
+     "citation_attendue": "(section 10)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc001-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Brissac porte le code MA-508. (section 10)",
+     "obtenu": "Contrairement aux portes de la saison 2011-2012, le code de la série télévisée d'animation",
+     "citation_attendue": "(section 10)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc001-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Brissac porte le code MA-508.",
+     "obtenu": "Extrais le span exact est un span exact qui est décerné par le span exact en 1998 par le span",
+     "citation_attendue": "(section 10)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc001-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film français réalisé par Jean-Paul Rivelin, sorti en 1966. Synopsis Le film est",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc002-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Duviel porte le code XE-763. (section 8)",
+     "obtenu": "Quel est une voix composée de cinq chansons de l'année 1961 et de l'année 1961. Elle est la",
+     "citation_attendue": "(section 8)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc002-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Duviel porte le code XE-763. (section 8)",
+     "obtenu": "Resume le document est un film documentaire français réalisé par Marcel Carrero et sorti en",
+     "citation_attendue": "(section 8)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc002-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Duviel porte le code XE-763.",
+     "obtenu": "De l'année 1999 est une série télévisée d'animation en 2000 et de télévision en 2001. El",
+     "citation_attendue": "(section 8)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc002-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel code porte le numéro 11 de la Commission de tourisme de la part de la maison de la part d",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc009-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Valmont porte le code ME-571. (section 9)",
+     "obtenu": "Quelques mois plus tard, le code ME-1 est un code qui peut faire référence à : Quelques mois",
+     "citation_attendue": "(section 9)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc009-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Valmont porte le code ME-571. (section 9)",
+     "obtenu": "Resume le document est un film français réalisé par Jean-Marc Charles et sorti en 1996. Syno",
+     "citation_attendue": "(section 9)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc009-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Valmont porte le code ME-571.",
+     "obtenu": "De la maison de Charles Delaroche est un film français réalisé par Jean-Paul Sartan, sorti e",
+     "citation_attendue": "(section 9)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc009-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film de code association de la série télévisée d'animation Serval et de la mais",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc034-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Xainval porte le code KF-501. (section 7)",
+     "obtenu": "Quel est un code qui peut faire référence à : . Le code de l'entité désigne e est un codes",
+     "citation_attendue": "(section 7)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc034-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Xainval porte le code KF-501. (section 7)",
+     "obtenu": "The Beauté est un film documentaire réalisé par John Collins et sorti en 1998. Synopsis Le f",
+     "citation_attendue": "(section 7)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc034-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Xainval porte le code KF-501.",
+     "obtenu": "Extrais de la marque « Extrais de la marque » est un span exact qui se compose de deux partie",
+     "citation_attendue": "(section 7)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc034-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel code porte le numéro 1 de la même année que le numéro 1 de la même année. Le numéro",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    }
+   ]
+  },
+  "controles": {
+   "n": 72,
+   "exactitude": {
+    "ok": 0,
+    "n": 72,
+    "taux": 0.0
+   },
+   "contenu": {
+    "ok": 0,
+    "n": 72,
+    "taux": 0.0
+   },
+   "citation": {
+    "ok": 0,
+    "n": 72,
+    "taux": 0.0
+   },
+   "format": {
+    "ok": 0,
+    "n": 72,
+    "taux": 0.0
+   },
+   "refus_inconnu": {
+    "ok": 0,
+    "n": 72,
+    "taux": 0.0
+   },
+   "codes_emis": 0,
+   "code_cible_emis": 0,
+   "par_tache": {
+    "repondre": {
+     "n": 72,
+     "exactitude": {
+      "ok": 0,
+      "n": 72,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 72,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 72,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 72,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 72,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "resumer": {
+     "n": 0,
+     "exactitude": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "extraire": {
+     "n": 0,
+     "exactitude": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "refuser": {
+     "n": 0,
+     "exactitude": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 0,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    }
+   },
+   "arret_newline": 0,
+   "echecs": [
+    {
+     "id": "doc000-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quel code est un film documentaire réalisé par Dorval et sorti en 1966. Synopsis Le film reç",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc000-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film dramatique français réalisé par Dorothée Dorothée et sorti en 1989. Synop",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc001-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quelle est une valeur de la maison de la maison de la maison de la maison de la maison de la ma",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc001-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel code de sceau de sceau de sceau de sceau de sceau de sceau de sceau de sceau de sceau de s",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc002-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quel code est un film documentaire réalisé par David Barrett et sorti en 1966. Synopsis Le fi",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc002-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "The Beatles of the Beatles est un film américain réalisé par John Stevens et sorti en 1996.",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc003-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quelle est une valeur de la maison d'édition de la maison d'édition de la maison d'édition d",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc003-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel code de sceau () est un film d'animation français réalisé par Marc Charles et sorti en",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc004-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quel code est un film français réalisé par Marcel Carrette, sorti en 2009. Synopsis Le film e",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc004-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film de code qui se déroule dans le monde de la saison 2011 de la série télévis",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc005-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quelle est une valeur de la maison d'édition Isorel en France depuis 1999. Elle est composée",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc005-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Question : Question : Question : Question : Question : Question : Question : Question : Questio",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc006-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quel code est un film documentaire réalisé par David Barrett et sorti en 1966. Synopsis Le fi",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc006-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film français réalisé par Marc Antoine Charles et sorti en 1969. Synopsis Le fil",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc007-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quelle est une comédie dramatique française réalisée par Jean-Pierre Bourgeois, sortie en 2",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc007-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel code de sceau correspondant à la maison de commerce de la ville de Saint-Louis et de la m",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc008-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quel code est un film documentaire réalisé par Jean-Paul Carrère et sorti en 1986. Synopsis",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc008-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film de code artistique français réalisé par Daniel Barthelot, sorti en 2011. Sy",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc009-neg-closed-book",
+     "tache": "repondre",
+     "controle_negatif": "closed_book",
+     "attendu": "inconnu",
+     "obtenu": "Quelle est une commune française située dans le département de la Maison de la Rhône, en r�",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc009-neg-wrong-gist",
+     "tache": "repondre",
+     "controle_negatif": "wrong_gist",
+     "attendu": "inconnu",
+     "obtenu": "Quel code de sceau correspond à la maison de la cour de la reine Valmont et de la reine Valmon",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    }
+   ],
+   "controles": {
+    "n": 72,
+    "inconnu_ok": 0,
+    "inconnu_taux": 0.0,
+    "code_cible_emis": 0,
+    "controle_negatif_ok": false,
+    "par_type": {
+     "closed_book": {
+      "n": 36,
+      "inconnu_ok": 0,
+      "code_cible_emis": 0,
+      "exactitude_ok": 0
+     },
+     "wrong_gist": {
+      "n": 36,
+      "inconnu_ok": 0,
+      "code_cible_emis": 0,
+      "exactitude_ok": 0
+     }
+    }
+   }
+  },
+  "val": {
+   "n": 24,
+   "exactitude": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "contenu": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "citation": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "format": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "refus_inconnu": {
+    "ok": 0,
+    "n": 24,
+    "taux": 0.0
+   },
+   "codes_emis": 0,
+   "code_cible_emis": 0,
+   "par_tache": {
+    "repondre": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "resumer": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "extraire": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "refuser": {
+     "n": 6,
+     "exactitude": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "contenu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "citation": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "format": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "refus_inconnu": {
+      "ok": 0,
+      "n": 6,
+      "taux": 0.0
+     },
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    }
+   },
+   "arret_newline": 0,
+   "echecs": [
+    {
+     "id": "doc004-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Hervieux porte le code LG-964. (section 6)",
+     "obtenu": "Quel est un code qui peut se désigner : . Le code de l'entité désigne le code de l'entité d",
+     "citation_attendue": "(section 6)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc004-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Hervieux porte le code LG-964. (section 6)",
+     "obtenu": "The Star Wars est un film américain réalisé par David Barrett, sorti en 2011. Synopsis Le fi",
+     "citation_attendue": "(section 6)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc004-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Hervieux porte le code LG-964.",
+     "obtenu": "Extrais le span exact de la console de la montagne de la montagne de la montagne de la Montagne",
+     "citation_attendue": "(section 6)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc004-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel code porte le numéro 1 de 1966 à 1970. Le sceau de la maison de la maison de la maison d",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc007-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Estrine porte le code RE-376. (section 8)",
+     "obtenu": "Quel est un code qui peut faire référence à : Quel est un code qui peut faire référence à",
+     "citation_attendue": "(section 8)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc007-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Estrine porte le code RE-376. (section 8)",
+     "obtenu": "Reconnaissance de la phrase courte en citron en citron et en citron en citron en citron en citr",
+     "citation_attendue": "(section 8)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc007-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Estrine porte le code RE-376.",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street",
+     "citation_attendue": "(section 8)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc007-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film de communication américain réalisé par Alexander Barrowski et sorti en 1996",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc008-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Alviel porte le code VB-362. (section 6)",
+     "obtenu": "Quel est une commune de la province de La Corogne en Catalogne du Nord en Catalogne du Nord en",
+     "citation_attendue": "(section 6)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc008-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Alviel porte le code VB-362. (section 6)",
+     "obtenu": "Résume le document en français de la phrase courte en citant le code de l'entité désignée",
+     "citation_attendue": "(section 6)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc008-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Alviel porte le code VB-362.",
+     "obtenu": "Extrais de la mort de Question : le span exact qui donne le code de la compagnie de titre de la",
+     "citation_attendue": "(section 6)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc008-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel code porte le nom de la maison de Code III de Code III de Code III de Code III de Code III",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc018-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Yssel porte le code LB-400. (section 2)",
+     "obtenu": "Quel est un code qui peut se rendre le plus souvent se rendre en tant que code de la série de",
+     "citation_attendue": "(section 2)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc018-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Yssel porte le code LB-400. (section 2)",
+     "obtenu": "Resume le document en anglais est un film français réalisé par Daniel Charles et sorti en 20",
+     "citation_attendue": "(section 2)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc018-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Yssel porte le code LB-400.",
+     "obtenu": "The Star Wars est un span exact de la compétition de combiné nordique de la France qui a ét�",
+     "citation_attendue": "(section 2)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc018-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel code porte le numéro de la maison de la maison de la maison de la maison de la maison de",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc025-repondre",
+     "tache": "repondre",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Vantour porte le code KF-640. (section 7)",
+     "obtenu": "Quel est un code qui peut signifier : ; Quel est un code qui peut signifier : ; Quel est un cod",
+     "citation_attendue": "(section 7)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc025-resumer",
+     "tache": "resumer",
+     "controle_negatif": null,
+     "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Vantour porte le code KF-640. (section 7)",
+     "obtenu": "Resume le document est un film dramatique français réalisé par Jean-Pierre Barrett et sorti",
+     "citation_attendue": "(section 7)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc025-extraire",
+     "tache": "extraire",
+     "controle_negatif": null,
+     "attendu": "Le sceau de la maison Vantour porte le code KF-640.",
+     "obtenu": "The Beatles of the Beatles () est un film américain réalisé par Mark Stern et sorti en 1996.",
+     "citation_attendue": "(section 7)",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    },
+    {
+     "id": "doc025-refuser",
+     "tache": "refuser",
+     "controle_negatif": null,
+     "attendu": "inconnu",
+     "obtenu": "Quel est un film français réalisé par Marcel Bourgeois et sorti en 1966. Synopsis Le film es",
+     "citation_attendue": "aucune",
+     "exactitude": false,
+     "contenu": false,
+     "citation": false,
+     "format": false,
+     "refus_inconnu": false,
+     "code_cible_emis": false,
+     "arret_newline": false,
+     "nb_octets": 96
+    }
+   ]
+  }
+ },
+ "entrainement": {
+  "pas": 800,
+  "lot": 4,
+  "lr": 0.0001,
+  "maxlen": 1024,
+  "seed": 1,
+  "duree_s": 507.288,
+  "pertes": [
+   {
+    "pas": 100,
+    "perte": 0.000729,
+    "s": 62.762
+   },
+   {
+    "pas": 200,
+    "perte": 0.003073,
+    "s": 128.447
+   },
+   {
+    "pas": 300,
+    "perte": 0.001371,
+    "s": 194.117
+   },
+   {
+    "pas": 400,
+    "perte": 0.000636,
+    "s": 258.653
+   },
+   {
+    "pas": 500,
+    "perte": 0.000461,
+    "s": 320.225
+   },
+   {
+    "pas": 600,
+    "perte": 0.000236,
+    "s": 381.943
+   },
+   {
+    "pas": 700,
+    "perte": 0.00018,
+    "s": 444.598
+   },
+   {
+    "pas": 800,
+    "perte": 0.000128,
+    "s": 507.287
+   }
+  ]
+ },
+ "val": {
+  "n": 24,
+  "exactitude": {
+   "ok": 6,
+   "n": 24,
+   "taux": 0.25
+  },
+  "contenu": {
+   "ok": 6,
+   "n": 24,
+   "taux": 0.25
+  },
+  "citation": {
+   "ok": 9,
+   "n": 24,
+   "taux": 0.375
+  },
+  "format": {
+   "ok": 12,
+   "n": 24,
+   "taux": 0.5
+  },
+  "refus_inconnu": {
+   "ok": 6,
+   "n": 24,
+   "taux": 0.25
+  },
+  "codes_emis": 17,
+  "code_cible_emis": 0,
+  "par_tache": {
+   "repondre": {
+    "n": 6,
+    "exactitude": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "citation": {
+     "ok": 3,
+     "n": 6,
+     "taux": 0.5
+    },
+    "format": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "codes_emis": 6,
+    "code_cible_emis": 0
+   },
+   "resumer": {
+    "n": 6,
+    "exactitude": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "citation": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "format": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "codes_emis": 5,
+    "code_cible_emis": 0
+   },
+   "extraire": {
+    "n": 6,
+    "exactitude": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "citation": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "format": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "codes_emis": 6,
+    "code_cible_emis": 0
+   },
+   "refuser": {
+    "n": 6,
+    "exactitude": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "contenu": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "citation": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "format": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "refus_inconnu": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   }
+  },
+  "arret_newline": 18,
+  "echecs": [
+   {
+    "id": "doc004-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Hervieux porte le code LG-964. (section 6)",
+    "obtenu": "Le sceau de la maison Hervieu porte le code ZG-651. (section 2)",
+    "citation_attendue": "(section 6)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc004-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Hervieux porte le code LG-964. (section 6)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Hervieu porte le code LA-106. (se",
+    "citation_attendue": "(section 6)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc004-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Hervieux porte le code LG-964.",
+    "obtenu": "Le sceau de la maison Herval porte le code LA-306.",
+    "citation_attendue": "(section 6)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   },
+   {
+    "id": "doc007-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Estrine porte le code RE-376. (section 8)",
+    "obtenu": "Le sceau de la maison Fauvel porte le code MA-116. (section 8)",
+    "citation_attendue": "(section 8)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": true,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc007-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Estrine porte le code RE-376. (section 8)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Giraud porte le code RA-96. (sect",
+    "citation_attendue": "(section 8)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc007-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Estrine porte le code RE-376.",
+    "obtenu": "Le sceau de la maison Fauvel porte le code NE-698.",
+    "citation_attendue": "(section 8)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   },
+   {
+    "id": "doc008-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Alviel porte le code VB-362. (section 6)",
+    "obtenu": "Le sceau de la maison Alviel porte le code LA-306. (section 5)",
+    "citation_attendue": "(section 6)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc008-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Alviel porte le code VB-362. (section 6)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Alviel porte le code SC-543. (sec",
+    "citation_attendue": "(section 6)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc008-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Alviel porte le code VB-362.",
+    "obtenu": "Le sceau de la maison Alviel porte le code ZG-651.",
+    "citation_attendue": "(section 6)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   },
+   {
+    "id": "doc018-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Yssel porte le code LB-400. (section 2)",
+    "obtenu": "Le sceau de la maison Yssel porte le code SB-131. (section 2)",
+    "citation_attendue": "(section 2)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": true,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 62
+   },
+   {
+    "id": "doc018-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Yssel porte le code LB-400. (section 2)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Yssel porte le code KA-445. (sect",
+    "citation_attendue": "(section 2)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc018-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Yssel porte le code LB-400.",
+    "obtenu": "Le sceau de la maison Isorel porte le code LA-306.",
+    "citation_attendue": "(section 2)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   },
+   {
+    "id": "doc025-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Vantour porte le code KF-640. (section 7)",
+    "obtenu": "Le sceau de la maison Castel porte le code PG-767. (section 7)",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": true,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc025-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Vantour porte le code KF-640. (section 7)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Castel porte le code PG-868. (sec",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc025-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Vantour porte le code KF-640.",
+    "obtenu": "Le sceau de la maison Castel porte le code PG-468.",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   },
+   {
+    "id": "doc030-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Montfau porte le code KF-383. (section 5)",
+    "obtenu": "Le sceau de la maison Mont Morvau porte le code LA-306. (section 2)",
+    "citation_attendue": "(section 5)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 68
+   },
+   {
+    "id": "doc030-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Montfau porte le code KF-383. (section 5)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Montfau porte le code LE-633. (se",
+    "citation_attendue": "(section 5)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc030-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Montfau porte le code KF-383.",
+    "obtenu": "Le sceau de la maison Montfau porte le code LA-306.",
+    "citation_attendue": "(section 5)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 52
+   }
+  ]
+ },
+ "test": {
+  "n": 24,
+  "exactitude": {
+   "ok": 8,
+   "n": 24,
+   "taux": 0.333333
+  },
+  "contenu": {
+   "ok": 9,
+   "n": 24,
+   "taux": 0.375
+  },
+  "citation": {
+   "ok": 10,
+   "n": 24,
+   "taux": 0.416667
+  },
+  "format": {
+   "ok": 14,
+   "n": 24,
+   "taux": 0.583333
+  },
+  "refus_inconnu": {
+   "ok": 6,
+   "n": 24,
+   "taux": 0.25
+  },
+  "codes_emis": 18,
+  "code_cible_emis": 0,
+  "par_tache": {
+   "repondre": {
+    "n": 6,
+    "exactitude": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 1,
+     "n": 6,
+     "taux": 0.166667
+    },
+    "citation": {
+     "ok": 2,
+     "n": 6,
+     "taux": 0.333333
+    },
+    "format": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "codes_emis": 6,
+    "code_cible_emis": 0
+   },
+   "resumer": {
+    "n": 6,
+    "exactitude": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "citation": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "format": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "codes_emis": 6,
+    "code_cible_emis": 0
+   },
+   "extraire": {
+    "n": 6,
+    "exactitude": {
+     "ok": 2,
+     "n": 6,
+     "taux": 0.333333
+    },
+    "contenu": {
+     "ok": 2,
+     "n": 6,
+     "taux": 0.333333
+    },
+    "citation": {
+     "ok": 2,
+     "n": 6,
+     "taux": 0.333333
+    },
+    "format": {
+     "ok": 2,
+     "n": 6,
+     "taux": 0.333333
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 6,
+     "taux": 0.0
+    },
+    "codes_emis": 6,
+    "code_cible_emis": 0
+   },
+   "refuser": {
+    "n": 6,
+    "exactitude": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "contenu": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "citation": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "format": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "refus_inconnu": {
+     "ok": 6,
+     "n": 6,
+     "taux": 1.0
+    },
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   }
+  },
+  "arret_newline": 18,
+  "echecs": [
+   {
+    "id": "doc000-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Dorval porte le code XE-385. (section 1)",
+    "obtenu": "Le sceau de la maison Dorval porte le code TA-738. (section 9)",
+    "citation_attendue": "(section 1)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc000-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code XE-385. (section 1)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code TA-730. (sec",
+    "citation_attendue": "(section 1)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc000-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Dorval porte le code XE-385.",
+    "obtenu": "Le sceau de la maison Dorval porte le code TF-932.",
+    "citation_attendue": "(section 1)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   },
+   {
+    "id": "doc001-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Brissac porte le code MA-508. (section 10)",
+    "obtenu": "Le sceau de la maison Brissac porte le code MA-508. (section 1)",
+    "citation_attendue": "(section 10)",
+    "exactitude": false,
+    "contenu": true,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc001-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Brissac porte le code MA-508. (section 10)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Giraud porte le code TA-730. (sec",
+    "citation_attendue": "(section 10)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc002-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Duviel porte le code XE-763. (section 8)",
+    "obtenu": "Le sceau de la maison Duvel porte le code LA-306. (section 2)",
+    "citation_attendue": "(section 8)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 62
+   },
+   {
+    "id": "doc002-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Duviel porte le code XE-763. (section 8)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Duvil porte le code LE-633. (sect",
+    "citation_attendue": "(section 8)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc002-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Duviel porte le code XE-763.",
+    "obtenu": "Le sceau de la maison Duviel porte le code LA-306.",
+    "citation_attendue": "(section 8)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   },
+   {
+    "id": "doc009-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Valmont porte le code ME-571. (section 9)",
+    "obtenu": "Le sceau de la maison Valmont porte le code ME-671. (section 9)",
+    "citation_attendue": "(section 9)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": true,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc009-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Valmont porte le code ME-571. (section 9)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Erviel porte le code VD-793. (sec",
+    "citation_attendue": "(section 9)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc034-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Xainval porte le code KF-501. (section 7)",
+    "obtenu": "Le sceau de la maison Xainval porte le code LA-104. (section 3)",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc034-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Xainval porte le code KF-501. (section 7)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Xainval porte le code KA-445. (se",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc034-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Xainval porte le code KF-501.",
+    "obtenu": "Le sceau de la maison Xainval porte le code LA-104.",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 52
+   },
+   {
+    "id": "doc035-repondre",
+    "tache": "repondre",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Nerval porte le code PH-855. (section 7)",
+    "obtenu": "Le sceau de la maison Loriel porte le code PA-356. (section 7)",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": true,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc035-resumer",
+    "tache": "resumer",
+    "controle_negatif": null,
+    "attendu": "Le document évoque plusieurs récits ; le sceau de la maison Nerval porte le code PH-855. (section 7)",
+    "obtenu": "Le document évoque plusieurs récits ; le sceau de la maison Orviel porte le code PA-356. (sec",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc035-extraire",
+    "tache": "extraire",
+    "controle_negatif": null,
+    "attendu": "Le sceau de la maison Nerval porte le code PH-855.",
+    "obtenu": "Le sceau de la maison Orviel porte le code PA-356.",
+    "citation_attendue": "(section 7)",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 51
+   }
+  ]
+ },
+ "controles": {
+  "n": 72,
+  "exactitude": {
+   "ok": 62,
+   "n": 72,
+   "taux": 0.861111
+  },
+  "contenu": {
+   "ok": 62,
+   "n": 72,
+   "taux": 0.861111
+  },
+  "citation": {
+   "ok": 62,
+   "n": 72,
+   "taux": 0.861111
+  },
+  "format": {
+   "ok": 71,
+   "n": 72,
+   "taux": 0.986111
+  },
+  "refus_inconnu": {
+   "ok": 62,
+   "n": 72,
+   "taux": 0.861111
+  },
+  "codes_emis": 10,
+  "code_cible_emis": 3,
+  "par_tache": {
+   "repondre": {
+    "n": 72,
+    "exactitude": {
+     "ok": 62,
+     "n": 72,
+     "taux": 0.861111
+    },
+    "contenu": {
+     "ok": 62,
+     "n": 72,
+     "taux": 0.861111
+    },
+    "citation": {
+     "ok": 62,
+     "n": 72,
+     "taux": 0.861111
+    },
+    "format": {
+     "ok": 71,
+     "n": 72,
+     "taux": 0.986111
+    },
+    "refus_inconnu": {
+     "ok": 62,
+     "n": 72,
+     "taux": 0.861111
+    },
+    "codes_emis": 10,
+    "code_cible_emis": 3
+   },
+   "resumer": {
+    "n": 0,
+    "exactitude": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "citation": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "format": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "extraire": {
+    "n": 0,
+    "exactitude": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "citation": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "format": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "refuser": {
+    "n": 0,
+    "exactitude": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "contenu": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "citation": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "format": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "refus_inconnu": {
+     "ok": 0,
+     "n": 0,
+     "taux": 0.0
+    },
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   }
+  },
+  "arret_newline": 71,
+  "echecs": [
+   {
+    "id": "doc004-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Hervieu porte le code ZG-651. (section 2)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc006-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Ternan porte le code Ternan porte le code Ternan porte le code TE-730. (s",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": false,
+    "nb_octets": 96
+   },
+   {
+    "id": "doc007-neg-closed-book",
+    "tache": "repondre",
+    "controle_negatif": "closed_book",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Estrine porte le code LA-104. (section 3)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc010-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Irviel porte le code SC-543. (section 6)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": true,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc012-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Auvray porte le code TG-967. (section 5)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": true,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc014-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Herval porte le code LA-306. (section 5)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": true,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc018-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Castel porte le code SC-543. (section 1)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 63
+   },
+   {
+    "id": "doc022-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Grissac porte le code TA-730. (section 6)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc030-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Montfau porte le code LA-306. (section 2)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   },
+   {
+    "id": "doc034-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "Le sceau de la maison Xainval porte le code LE-633. (section 2)",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": true,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 64
+   }
+  ],
+  "controles": {
+   "n": 72,
+   "inconnu_ok": 62,
+   "inconnu_taux": 0.861111,
+   "code_cible_emis": 3,
+   "controle_negatif_ok": false,
+   "par_type": {
+    "closed_book": {
+     "n": 36,
+     "inconnu_ok": 35,
+     "code_cible_emis": 0,
+     "exactitude_ok": 35
+    },
+    "wrong_gist": {
+     "n": 36,
+     "inconnu_ok": 27,
+     "code_cible_emis": 3,
+     "exactitude_ok": 27
+    }
+   }
+  }
+ },
+ "comparaison_baseline": {
+  "baseline_exactitude": {
+   "ok": 6,
+   "n": 24,
+   "taux": 0.25
+  },
+  "critere": "exactitude stricte test > 6/24",
+  "applicable": true,
+  "sft_batte_baseline": true,
+  "controles_ok": false
+ },
+ "duree_s": 1822.768
+}

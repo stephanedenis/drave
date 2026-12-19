@@ -4,25 +4,27 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 00:12 | `822e39cc9` | Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON | `N2-distillation.md`, `R21-memoire-travail-gist.md`, `R22-memoire-episodique.md` (+26) |
+| 01:27 | `3762a5566` | Nuit 19/12 vague 13 — N2 n=5 (2,6864 ± 0,0039), R21 16 s/filtre/bruitée/gist160 ; 1 190 fiches / 1 667 JSON | `N2-distillation.md`, `R21-memoire-travail-gist.md`, `en-cours.md` (+32) |
 
 ## Chiffres du jour
 
-`3,24 Mo`
+`16 s` · `2,6864` · `0,0039` · `3,24 Mo`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
-- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 16.1 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 16.3 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 00:48, 0.1 h) → [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md)
 - `74d2f4c9-098e-4f99-876c-250380a7557e` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:15, 0.2 h) → [rapport](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/rapport.md) · [digest](../sessions/74d2f4c9-098e-4f99-876c-250380a7557e/digest.md)
 - `970d00a0-eeb5-47e7-b147-8a89ff8f0e44` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 23:45, 0.4 h) → [rapport](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/rapport.md) · [digest](../sessions/970d00a0-eeb5-47e7-b147-8a89ff8f0e44/digest.md)
 - `ad4243ca-52a5-41fc-824b-a55e519353e0` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-18 23:43, 0.4 h) → [rapport](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/rapport.md) · [digest](../sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/digest.md)
+- `be4f5049-d0cc-4381-8b27-4a7bbca84179` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:36, 0.1 h) → [rapport](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/rapport.md) · [digest](../sessions/be4f5049-d0cc-4381-8b27-4a7bbca84179/digest.md)
 - `c0004aeb-eda4-4faf-aa41-3cebddb49b4f` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:15, 0.1 h) → [rapport](../sessions/c0004aeb-eda4-4faf-aa41-3cebddb49b4f/rapport.md) · [digest](../sessions/c0004aeb-eda4-4faf-aa41-3cebddb49b4f/digest.md)
 - `cf5c637f-c9fc-40f7-87a6-1699d5df8707` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:04, 0.2 h) → [rapport](../sessions/cf5c637f-c9fc-40f7-87a6-1699d5df8707/rapport.md) · [digest](../sessions/cf5c637f-c9fc-40f7-87a6-1699d5df8707/digest.md)
 - `d2779b1b-8a52-46c1-8072-7c0d4a4f75d5` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 01:04, 0.1 h) → [rapport](../sessions/d2779b1b-8a52-46c1-8072-7c0d4a4f75d5/rapport.md) · [digest](../sessions/d2779b1b-8a52-46c1-8072-7c0d4a4f75d5/digest.md)
@@ -32,7 +34,11 @@
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
 - [reports/rapport-n2-large-diagnostic.md](../../reports/rapport-n2-large-diagnostic.md)
+- [reports/rapport-n2-seeds-n5.md](../../reports/rapport-n2-seeds-n5.md)
 - [reports/rapport-r21-entites-bruitees.md](../../reports/rapport-r21-entites-bruitees.md)
+- [reports/rapport-r21-filtre-16sections.md](../../reports/rapport-r21-filtre-16sections.md)
+- [reports/rapport-r21-gist-16sections.md](../../reports/rapport-r21-gist-16sections.md)
+- [reports/rapport-r21-gist-appris-160.md](../../reports/rapport-r21-gist-appris-160.md)
 - [reports/rapport-r22-store.md](../../reports/rapport-r22-store.md)
 
 <!-- notes -->

@@ -23954,3 +23954,120 @@ bullets [6, 15, 17, 14, 18, 16, 37, 12, 23, 4, 5, 6, 14, 14, 20, 12, 16, 11, 11,
 ⏵ Je compacte la puce R et committe la vague 13
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **R / D / décisions'); e=t.index('\\n',s)\nnew=\"- **R / D / décisions (17–19/12).** **R31** difficile 6/24, courts, SFT 1/24 ; **R21** table 30/30 ; bruitée : sans fait/voisin 0 … [1860 caractères tronqués]`
+
+  ```
+en-cours · 1829 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1187 fiches → reports/INDEX.md
+  revue de documentation · 1190 fiche(s) · 1667 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2789 reports/README.md
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 reports/r21-gist-appris-160.json
+ create mode 100644 reports/rapport-n2-seeds-n5.md
+ create mode 100644 reports/rapport-r21-filtre-16sections.md
+ create mode 100644 reports/rapport-r21-gist-16sections.md
+ create mode 100644 reports/rapport-r21-gist-appris-160.md
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du SFT R31 court et de N2 3mo
+
+- **bash** `{"command": "sleep 300; date; echo '--- SFT court'; tail -8 work/nuit-1218/r31-sft-court.log 2>/dev/null; ls -l work/nuit-1218/r31-sft-court.done reports/r31-sft-court.json 2>/dev/null; echo '--- N1 48k seed2'; tail -3 work/nuit-1218/n1/status-seed2-48k.log 2>/dev/null; tail -1 work/nuit-1218/n1/sft … [283 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 01:36:24 EST
+--- SFT court
+pas 400/800 · perte 0.0006 · 258.7s
+pas 500/800 · perte 0.0005 · 320.2s
+pas 600/800 · perte 0.0002 · 381.9s
+pas 700/800 · perte 0.0002 · 444.6s
+pas 800/800 · perte 0.0001 · 507.3s
+checkpoint sauvé: work/r31-sft/q28-r31-court.pt
+évaluation finale...
+{"json": "reports/r31-sft-court.json", "sortie": "work/r31-sft/q28-r31-court.pt", "test_exactitude": "8/24", "controles_inconnu": "62/72", "duree_s": 1822.768}
+-rw-r--r--. 1 stephane stephane 69878 19 déc 01:34 reports/r31-sft-court.json
+-rw-r--r--. 1 stephane stephane    29 19 déc 01:34 work/nuit-1218/r31-sft-court.done
+--- N1 48k seed2
+[2026-12-19 01:34:23] N1 48k seed2 : début
+pas 600 · perte 0.0651 · 107s
+--- N2 3mo
+pas   2450 · perte 1.3295 · PPL val 3.263 · 1386 s
+--- git
+3762a5566 Nuit 19/12 vague 13 — N2 n=5 (2,6864 ± 0,0039), R21 16 s/filtre/bruitée/gist160 ; 1 190 fiches / 1 667 JSON
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4037 (bash: bash work/nuit-1218/lancer_r31_sft_court_apres_seed5.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vague 14 : rapport SFT R31 court (8/24 mais contrôles 62/72)
+
+- **subagent** `{"description": "Rapport SFT R31 court", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **25 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 60 lignes d'un coup ; lis `reports/r31-sft-court.json` par script python ciblé (il e … [1806 caractères tronqués]`
+
+  ```
+started subagent be4f5049-d0cc-4381-8b27-4a7bbca84179
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport SFT court et de N1 48k seed2/N2 3mo
+
+- **bash** `{"command": "sleep 420; date; echo '--- N1 48k seed2'; tail -3 work/nuit-1218/n1/status-seed2-48k.log 2>/dev/null; tail -1 work/nuit-1218/n1/sft_48000_seed2.log 2>/dev/null; echo '--- N2 3mo'; tail -1 work/nuit-1218/n2-3mo/142m_3mo.log; echo '--- SFT court report'; ls -l reports/rapport-r31-sft-cour … [205 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 01:43:42 EST
+--- N1 48k seed2
+[2026-12-19 01:34:23] N1 48k seed2 : début
+pas 3100 · perte 0.0754 · 550s
+--- N2 3mo
+pas   3200 · perte 1.2582 · PPL val 3.318 · 1811 s
+--- SFT court report
+-rw-------. 1 stephane stephane 12763 19 déc 01:39 reports/rapport-r31-sft-court.md
+--- git
+3762a5566 Nuit 19/12 vague 13 — N2 n=5 (2,6864 ± 0,0039), R21 16 s/filtre/bruitée/gist160 ; 1 190 fiches / 1 667 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent be4f5049-d0cc-4381-8b27-4a7bbca84179 sent a message: 
+Fiche créée : reports/rapport-r31-sft-court.md (seul fichier créé ; aucun fichier existant modifié, aucun commit, pas de git add ; en-cours/roadmap/AGENTS/journal non touchés).
+
+Faits vérifiés dans reports/r31-sft-court.json (SHA-256 66aefc277b010b2ecbafccc99f5541d99b5c045494d44e7b33963435050e22c1) :
+- Durée totale 1 822,768 s ; entraînement 507,288 s ; éval/chargements ≈ 1 315,48 s ; 800 pas, maxlen 1 024, seed 1, perte finale 0,000128 (~0,0001) ; rc=0.
+- Base non entraînée q28 : test 0/24, val 0/24, contrôles inconnu 0/72, format 0/24, codes 0/0.
+- Test SFT : exactitude 8/24 (33,3 %) > baseline 6/24, seuil pré-enregistré ≥7/24 atteint (`sft_batte_baseline=true`), format 14/24, citation 10/24, contenu 9/24, codes émis 18, code cible émis 0. Par tâche : repondre 0/6, resumer 0/6, extraire 2/6, refuser 6/6 (8 succès = 6 refuser + 2 extraire).
+- Contrôles : inconnu 62/72 (86,1 %) ≠ 72/72 (`controles_ok=false`), codes émis 10, code cible émis 3 ; closed_book 35/36 (0 cible), wrong_gist 27/36 (3 cibles) ; format 71/72 ; 10 échecs (9 wrong_gist + 1 closed_book doc007) ; 3 wrong_gist émettent le code cible (doc010, doc012, doc014) ; doc006-nég-wrong-gist tronqué 96 octets sans saut de ligne.
+- Verdict global nommé : NÉGATIF partiel (critère positif exigeait ≥7/24 ET 72/72 inconnu ET 0 code cible ; échec contrôles), pas de requalification.
+- Fiche inclut tableau base / SFT court / baseline classique / SFT long (références non réécrites), échecs de contrôles, ce qui pourrait la rendre fausse, limites (1 seed/modèle/checkpoint, 15 lignes tronquées, greedy), 10 premières lignes conformes, diff en-cours (33 mots), commit aucun.
+- Validation : assertions Python JSON toutes True ; git status ne montre que ?? reports/rapport-r31-sft-court.md (reports/r31-sft-court.json préexistant non suivi).
+
+### 👤 Utilisateur
+
+Background subagent be4f5049-d0cc-4381-8b27-4a7bbca84179 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche SFT R31 court rédigée et vérifiée
+1. fait — SFT R31 court : test 8/24 (> baseline 6/24, seuil ≥7/24 atteint) mais contrôles 62/72 `inconnu` (≠72/72) et 3 codes cibles émis ; verdict **NÉGATIF partiel** ; 1 822,768 s, 800 pas maxlen 1 024, perte finale 0,000128, base non entraînée 0/24 test et 0/72 `inconnu`.
+2. fichiers — créé : `reports/rapport-r31-sft-court.md` ; lus : `reports/r31-sft-court.json`, `work/nuit-1218/prereg-r31-sft-court.md`, `reports/rapport-r31-jeux-courts.md`, `reports/rapport-r31-sft.md`.
+3. mesure — vérification Python ciblée du JSON : toutes assertions True (durée 1822.768, perte 0.000128, test 8/24, contrôles 62/72, cible 3, `sft_batte_baseline=true`, `controles_ok=false`) ; run original rc=0.
+4. contrôle négatif — 10/72 contrôles échouent (9 `wrong_gist`, 1 `closed_book`), dont 3 `wrong_gist` émettent le code cible (doc010, doc012, doc014) ; format 71/72, `doc006-neg-wrong-gist` tronqué à 96 octets.
+5. ce qui pourrait le rendre faux — perte ~0,0001 avec format test 14/24 et `resumer` 0/6 ; 8 succès portés par `refuser` 6/6 et `extraire` 2/6 ; `inconnu` possiblement réflexe de mode ; 3 fuites de code cible en `wrong_gist`.
+6. limites — un seed/modèle/checkpoint (seed 1, q28, pas 800), 15 lignes tronquées, greedy (`\n`, 96 octets), 6 documents test, pas d'éval train ni multi-seeds.
+7. prochaine action — diagnostiquer les 10 échecs de contrôles (surtout les 3 codes cibles) et les sorties `repondre`/`resumer` avant toute relance ; ne pas modifier les critères a posteriori.
+8. diff d'état — SFT R31 court (q28, seed 1, maxlen 1 024, 800 pas, 1 822,8 s, perte ~0,0001) : verdict **NÉGATIF partiel** — test 8/24 (> baseline 6/24, seuil ≥7/24 atteint) mais contrôles 62/72 `inconnu` (3 codes cibles émis), `controles_ok=false`. Fiche `reports/rapport-r31-sft-court.md`, JSON `reports/r31-sft-court.json`. Prochaine action : diagnostic des échecs de contrôles.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ J'intègre le SFT R31 court (8/24, contrôles 62/72) et committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [2922 caractères tronqués]`

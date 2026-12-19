@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 16.1 h |
+| Durée | 16.3 h |
 | Tours | 3 |
-| Messages | 999 |
-| Appels d'outils | 1050 |
+| Messages | 1006 |
+| Appels d'outils | 1054 |
 | Fichiers touchés | 54 |
-| Commandes | 845 |
-| Sous-agents | 58 |
-| Commits | 30 |
+| Commandes | 848 |
+| Sous-agents | 59 |
+| Commits | 31 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*314 appels d'outils.* Actions notables :
+*318 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 288 autres
+- … et 292 autres
 
 **Synthèse produite :**
 
-⏵ Je compacte la puce R et committe la vague 13
+⏵ J'intègre le SFT R31 court (8/24, contrôles 62/72) et committe
 
 ## 3. Travail accompli
 
@@ -274,6 +274,7 @@ Les décisions restantes (run 30B
 - tour 3 — Rapport R21 16 sections
 - tour 3 — Rapport R21 filtre 16 sections
 - tour 3 — Rapport R21 table bruitée
+- tour 3 — Rapport SFT R31 court
 
 ### Commandes exécutées (échantillon)
 
@@ -317,7 +318,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 805 autres
+- … et 808 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -495,4 +496,5 @@ Les décisions restantes (run 30B
 - Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON"
 - Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON" | tail -6; echo RC:${
 - Nuit 19/12 vague 13 — N2 n=5 (2,6864 ± 0,0039), R21 16 s/filtre/bruitée/gist160 ; 1 190 fiches / 1 667 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
+- Nuit 19/12 vague 14 — SFT R31 court 8/24 (>6/24) mais contrôles 62/72 (3 codes cibles) → négatif partiel ; 1 191 fiches / 1 668 JSON" | tail -5; echo "RC:${PIPE
 
