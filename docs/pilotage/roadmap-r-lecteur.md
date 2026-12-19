@@ -77,7 +77,7 @@ entraînement de mémoire.
 
 | # | fonctionnalité | état | porte |
 |---|---|---|---|
-| **R3.1** | **SFT de lecture** : réponse, résumé, extraction, refus ; jeux tenus à l'écart | ⏳ | **≥ 80 %** des instructions tenues à l'écart ; le contrôle 24/24 vus ne compte pas |
+| **R3.1** | **SFT de lecture** : réponse, résumé, extraction, refus ; jeux tenus à l'écart | 🔬 jeux étape 1, baseline 24/24 → 6/24 difficile | **≥ 80 %** des instructions tenues à l'écart ; le contrôle 24/24 vus ne compte pas |
 | **R3.2** | **citations et provenance** : chaque réponse cite la région et l'offset | ⏳ | exactitude de citation ; le contrôle sans citation est plus bas |
 
 **Ce qui bloque** : N4.6 est **24/24 vus, 0/4 tenus** ; le décodeur sémantique est **sous le

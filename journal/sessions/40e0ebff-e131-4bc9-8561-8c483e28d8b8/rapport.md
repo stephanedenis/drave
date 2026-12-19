@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 10.4 h |
+| Durée | 11.0 h |
 | Tours | 3 |
-| Messages | 759 |
-| Appels d'outils | 836 |
-| Fichiers touchés | 20 |
-| Commandes | 691 |
-| Sous-agents | 37 |
-| Commits | 15 |
+| Messages | 793 |
+| Appels d'outils | 866 |
+| Fichiers touchés | 24 |
+| Commandes | 711 |
+| Sous-agents | 40 |
+| Commits | 16 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*100 appels d'outils.* Actions notables :
+*130 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 80 autres
+- … et 108 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la vague 4 et de la fin des évaluations N1 40k
+⏵ Attente de la fin de N1 48k, N2 seed2 et de la file R21
 
 ## 3. Travail accompli
 
@@ -179,6 +179,10 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_32sections.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/suivi.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1218.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-large.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_large.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_suite.sh` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_large_apres_seeds.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -219,6 +223,9 @@ Les décisions restantes (run 30B
 - tour 3 — R21 table d'entités outil
 - tour 3 — R31 jeux difficiles
 - tour 3 — R21 concurrents séparés outil
+- tour 3 — R21 gist appris outil
+- tour 3 — R31 difficiles reprise étroite
+- tour 3 — R31 SFT outil préparation
 
 ### Commandes exécutées (échantillon)
 
@@ -262,7 +269,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 651 autres
+- … et 671 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -390,7 +397,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-39 sorties en erreur ou divergentes. Les premières :
+41 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -425,4 +432,5 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 1 — A6.2 latence (flux ×51,2, temps ×1,045), N4.17 négatif (72,20/80 ±6,98), R31 jeux étape 1 (36 docs/144 ex.) ; 1 168 fiches / 1 646 JSON" | 
 - Nuit 18/12 vague 2 — N4.18 variante 1354 négative (72/80), R31 bornés (≤877 jetons, −87,4 %) ; 1 170 fiches / 1 648 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 3 — corpus propre large N2 (29,06 Mo, 0 contamination), R31 baseline 24/24 plafond, R21 table d'entités prépa ; 1 173 fiches / 1 650 JSON" | ta
+- Nuit 18/12 vague 4/5 — R31 difficile (baseline 24/24→6/24), prépa R21 table/concurrents/gist appris ; 1 176 fiches / 1 651 JSON" | tail -4; echo "RC:${PIPESTATU
 

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-18, 19 h 45 HNE (nuit : N2 seeds 2–3 et N1 40k/48k en cours ; vagues 1–3 : A6.2 latence, N4.17/18 négatifs, R31 jeux/baseline, R21 entités prépa, corpus propre large ; **1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
+**Mis à jour : 2026-12-18, 20 h 30 HNE (nuit : N1 48k/N2 seed2 en fin, file GPU R21 prête ; R31 difficile baseline 6/24 ; prépa R21 table/concurrents/gist appris ; **1 176 f. / 1 651 JSON**)**1 173 f. / 1 650 JSON**)**1 170 f. / 1 648 JSON**)**1 168 f. / 1 646 JSON**)**1 165 f. / 1 643 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -16,9 +16,9 @@
 - **Ambition** : des heures locales pleines, des résultats mesurés et reprenables au réveil.
 - **Stratégie** : jobs locaux longs en fond, sous-agents 2–3 par vague (10–45 min), intégration/commit par le principal.
 - **Objectif final** : résultats mesurés/écrits/committés/poussés avant 08:00 ; passe complète verte ; bilan de nuit.
-- **Ce qu'elle fait** : jobs N2 142M seeds 2–3 (GPU0) et N1 nat10 40k/48k (GPU1) en cours ; **vagues 1–3 rendues** (A6.2 latence, N4.17/18 négatifs, R31 jeux/bornés/baseline, R21 entités prépa, corpus propre large) ; **vague 4** (R31 difficiles) en cours.
+- **Ce qu'elle fait** : N1 48k et N2 seed2 en fin ; file GPU R21 (entités, 32 sections, concurrents, gist appris) prête ; **vagues 1–5 rendues** (A6.2 latence, N4.17/18 négatifs, R31 jeux/bornés/baseline/difficile, R21 prépa, corpus propre large) ; **SFT R31** en préparation.
 - **Ce que font les autres** : session Coût en pause (Windows).
-- **Prochaine action** : lancer R21 table d'entités et 32 sections dès GPU1 libre, puis vague 4 et rapports N1/N2.
+- **Prochaine action** : lancer la file GPU R21 dès N1 fini, N2 large à 22 h, puis rapports N1/N2 et SFT R31.
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
 
@@ -46,7 +46,7 @@
 - **N4 / N6 / N6.7 (15–18/12).** N4.9 inédites 9/20 exact, N4.10 casse 0/20 ; **N6.6f preuve Python+Rust 42/42**, `porte-rsn` 12 cas, cargo 174 ; **N6.7 clos** : OCR FR 0,477, **pont brut 0,4753 vs 0,1520** (75 textes), **campagne brut 75/76** (1 refus `OCR_VIDE` diagnostiqué PDF vectoriel sans texte) ([N4.9](../../reports/rapport-n4-9-regles-analogues.md) · [preuve](../../reports/rapport-rsn-preuve.md) · [campagne](../../reports/rapport-n6-7-ocr-brut-campagne.md) · [pont brut](../../reports/rapport-n6-7-pont-campagne-brut.md) · [diagnostic](../../reports/rapport-n6-7-ocr-vide-diagnostic.md)).
 - **N4.11–N4.18 — consignes courtes (18–19/12).** **N4.11 73/80**, **N4.12 robuste** (66/80, 70/80), **N4.13 78/80**, **N4.14 seed2 73/80**, **N4.15 5 seeds 75,00 ± 2,55**, **N4.16 76/80 (négatif)**, **N4.17 multi-seed 72,20 ± 6,98 (négatif)**, **N4.18 variante 1354 paires 72/80 (négatif)** ; contrôles 0/80, fuite 0 ; zéro-shot **0/98** ([N4.11](../../reports/rapport-n4-11-couverture-regles.md) · [N4.15](../../reports/rapport-n4-15-multiseed.md) · [N4.16](../../reports/rapport-n4-16-diacritiques-ile.md) · [N4.17](../../reports/rapport-n4-17-multiseed.md) · [N4.18](../../reports/rapport-n4-18-variante-1354.md)).
 - **N6.6f v14 — pièces 1–4 (18/12).** Checkpoint MLP torch rejoué (MRR 0,0209 vs lexique 0,0262 ; rechargement 1,5e-7) ; adaptateur fins-de-mots (150 vs 146 tokens, 4 en trop, 1,351 %, 18 tests) ; calibration (couverture 0,8053, inconnu 0,1947, 33/9/0) ; **proxy** 3 articles/53 paires (corr. centrée 0,0745, MRR 0,1262) ; **chef sous le lexique, non intégré** ([checkpoint](../../reports/rapport-chef-v14-checkpoint.md) · [adaptateur](../../reports/rapport-adaptateur-v14-mots.md) · [calibration](../../reports/rapport-calibration-v14.md) · [proxy](../../reports/rapport-proxy-v14-chef.md)).
-- **R / D / décisions (17–19/12).** J4 41/46 désaccords, Panini 26 signatures/21 langues, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossier-decisions-2026-12-17.md)) ; **R31 jeux** étape 1/bornée (36 docs, 144 ex., ≤877 jetons, 0 fuite), **baseline classique 24/24** (plafond de surface) ([jeux](../../reports/rapport-r31-jeux.md) · [bornés](../../reports/rapport-r31-jeux-bornes.md) · [baseline](../../reports/rapport-r31-baseline.md)) ; **R21 table d'entités** prépa CPU 30/30 ([table](../../reports/rapport-r21-table-entites.md)) ; **D** : 3/3 traductions DE intégrées dans Panini (non committé là-bas), Dracula FR bloquée ; R0.1–R0.3, R0.6, R0.7 (398 langues 0,9687) et R4.1–R4.3 mesurés ([D](../../reports/rapport-integration-traductions-de.md)).
+- **R / D / décisions (17–19/12).** J4 41/46, Panini 26 signatures/21 langues, R4.4 30 pages/10 prêtes ([dossier](../../reports/dossier-decisions-2026-12-17.md)) ; **R31** jeux étape 1/bornée, baseline 24/24 → 6/24 difficile ([bornés](../../reports/rapport-r31-jeux-bornes.md) · [baseline](../../reports/rapport-r31-baseline.md) · [difficile](../../reports/rapport-r31-jeux-difficiles.md)) ; **R21 prépa** table/concurrents/gist appris ([table](../../reports/rapport-r21-table-entites.md) · [concurrents](../../reports/rapport-r21-concurrents.md) · [gist appris](../../reports/rapport-r21-gist-appris.md)) ; **D** : 3/3 DE Panini, Dracula FR bloquée ; R0.1–R0.3, R0.6, R0.7 (0,9687) et R4.1–R4.3 mesurés ([D](../../reports/rapport-integration-traductions-de.md)).
 - **Pilotage (18/12).** Roadmap A/B/N/R, backlog 50/68/3, manques et références à jour ; **passe 113 portes : 110 vertes / 3 rouges (2 tolérées, `lecteur` corrigée/rejouée verte)** ; **mode nuit 18/12** : N2 seeds 2–3 et N1 40k/48k en cours, file sous-agents préparée.
 
 ## Les chiffres de l'état
@@ -55,7 +55,7 @@
 |---|---|---|
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1173** / **1650** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1176** / **1651** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **162** (hors archive, README et cartes) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | dernière passe complète | **18/12 16 h 00** : **113 portes, 110 vertes, 3 rouges** — `indice` (863 s) et `melange` (109 s) tolérées ; `lecteur` corrigée/rejouée verte ; `interlingua` verte (44 s) | `work/portes/18-12-autonomie/registre.txt` (local) |
@@ -76,7 +76,7 @@
 ## Ce qui reste
 
 **A** : A6.2 int4 atteint ÷10 vs top-2 sur le corpus de référence (graine 3/3) mais robustesse négative FR/EN2 ; calibration/QAT, latence et run 30B à décider ; A5.4 `ring_phy` + DAC/CDR ; A3.4 bloqué (Colab) ; A8.3e défaut à trancher.
-**N** : N1 neural corpus/contrastif (seuil 50 %/F1 0,5 non atteint) ; N2 porte propre 2,6835 et palier 1 v4 (34 M RoPE évalué, refusé R2) ; **N4.11 73/80**, **N4.12 robuste** (34 M 66/80 ; 1 200 pas 70/80), **N4.13 78/80**, **N4.14 seed2 73/80**, **N4.15 5 seeds 75,00 ± 2,55**, **N4.16 76/80 (négatif)**, **N4.17 72,20 ± 6,98 (négatif)**, **N4.18 72/80 (négatif)** ; zéro-shot 0/98 ; prochaine : R31 ; N6.6f v14 pièces 1–4 mesurées (proxy inclus), intégration restante ; rôles/tokenisation, kind v14, golden ; **N6.7 clos** (brut 75/76, pont 0,4753, refus PDF vectoriel non textuel) ; N5 gelé.
+**N** : N1 neural corpus/contrastif (seuil 50 %/F1 0,5 non atteint) ; N2 porte propre 2,6835 et palier 1 v4 (34 M RoPE évalué, refusé R2) ; **N4.11 73/80**, **N4.12 robuste** (34 M 66/80 ; 1 200 pas 70/80), **N4.13 78/80**, **N4.14 seed2 73/80**, **N4.15 5 seeds 75,00 ± 2,55**, **N4.16 76/80 (négatif)**, **N4.17 72,20 ± 6,98 (négatif)**, **N4.18 72/80 (négatif)** ; zéro-shot 0/98 ; prochaine : R31 (SFT) ; N6.6f v14 pièces 1–4 mesurées (proxy inclus), intégration restante ; rôles/tokenisation, kind v14, golden ; **N6.7 clos** (brut 75/76, pont 0,4753, refus PDF vectoriel non textuel) ; N5 gelé.
 **B** : B13 gold de pensée (T15), T132/T133 ; B10.3 bloqué par l'encodeur ; B1.5 corpus ; J4 41 désaccords.
 **R** : J4 ; Panini 26 signatures/21 langues ; R4.4 10 pages à transcrire ; R2/R3 attendent N5/N4.
 **D** : 3/3 DE intégrées dans Panini (non committé là-bas) ; Dracula FR bloquée ; Les Misérables / Vingt mille lieues à faire.

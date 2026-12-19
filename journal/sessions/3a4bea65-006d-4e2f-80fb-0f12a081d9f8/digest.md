@@ -492,3 +492,285 @@ Counter({'repondre': 72})
 … [2606 caractères tronqués]
   ```
 
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py", "limit": 90}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_baseline.py</path>
+<type>file</type>
+<content>
+1: """Tests rapides (<10 s) de la baseline classique R31 bornée (étape 1b).
+2: 
+3: Couvre : extracteur déterministe de surface sans oracle, évaluation test + contrôles
+4: négatifs fournis (closed-book / wrong-gist) + ablations entrée fermée / entrée mélangée,
+5: métriques exactitude / format / citation par instruction, JSON strict, CLI et
+6: déterminisme, intégrité des livrables. Aucun GPU, aucun fichier existant modifié.
+7: """
+8: from __future__ import annotations
+9: 
+10: import json
+11: import pathlib
+12: import subprocess
+13: import sys
+14: import tempfile
+15: import unittest
+16: 
+17: RACINE = pathlib.Path(__file__).resolve().parents[2]
+18: for _p in (RACINE, RACINE / "tools"):
+19:     if str(_p) not in sys.path:
+20:         sys.path.insert(0, str(_p))
+21: 
+22: import r31_baseline as rb  # noqa: E402
+23: 
+24: INSTR_REPONDRE = (
+25:     "Réponds à la question en une phrase courte, en te fondant uniquement sur le document. "
+26:     "Termine ta réponse par « (section N) » où N est le numéro de la section qui contient "
+27:     "l'information. Si l'information 
+… [3138 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' tools/r31_jeux.py", "description": "Read R31 base generator header"}`
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux.py — R3.1 étape 1 : jeux de restitution SFT (répondre, résumer, extraire, refuser).
+
+Construit des documents synthétiques français multi-sections à partir de paragraphes réels
+du corpus, avec un fait planté (code unique), des distracteurs (dont quasi-appariements),
+un partage strict par document train/val/test, et des contrôles négatifs marqués
+(closed-book et wrong-gist) qui doivent échouer par construction.
+
+Réutilise par import tools/r21_gist.py (paragraphes, inserer_au_milieu, code) sans le modifier.
+Sorties : work/r31-jeux/{train,val,test,controles_negatifs}.jsonl + reports/r31-jeux.json strict.
+
+Usage :
+  python3 tools/r31_jeux.py --documents 36 --val 6 --test 6
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import json
+import pathlib
+import random
+import re
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+OUTILS = RACINE / "tools"
+if str(OUTILS) not in sys.path:
+    sys.path.insert(0, str(OUTILS))
+
+import r21_gist as r21  # noqa: E402  (réutilisation par import, sans modification)
+
+CORPUS_DEFAUT = RACINE / "data" / "corpus_fr_litterature.txt"
+SORTIE_DEFAUT = RACINE / "work" /
+… [3393 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n 'def \\|CORPUS_DEFAUT\\|CHAMPS_EXEMPLE\\|INSTRUCTIONS\\|RE_' tools/r31_jeux.py | head -80", "description": "Outline R31 base generator"}`
+
+  ```
+33:CORPUS_DEFAUT = RACINE / "data" / "corpus_fr_litterature.txt"
+38:CHAMPS_EXEMPLE = (
+44:INSTRUCTIONS = {
+74:def hache(texte: str) -> str:
+78:def texte_document(sections: list[str]) -> str:
+84:def gist_extractif(doc: dict, max_chars: int = 900) -> str:
+94:def code_unique(rng: random.Random, vus: set[str]) -> str:
+102:def nom_unique(rng: random.Random, interdits: set[str], textes: list[str]) -> str:
+113:def construire_document(paras: list[str], i: int, rng: random.Random, pps: int,
+161:def instruction_pour(tache: str, nom: str) -> str:
+162:    return INSTRUCTIONS[tache].replace("la maison demandée", f"la maison {nom}")
+165:def question_doc(doc: dict) -> str:
+169:def construire_exemples(doc: dict) -> list[dict]:
+182:    def exemple(tache: str, question: str, question_entree: str, sortie: str,
+191:        return {k: e[k] for k in CHAMPS_EXEMPLE}
+220:def construire_negatifs(docs: list[dict]) -> list[dict]:
+258:def generer(corpus: str | pathlib.Path = CORPUS_DEFAUT, documents: int = 36,
+313:def mesurer(docs: list[dict], exemples: list[dict], negatifs: list[dict]) -> dict:
+375:        all(set(CHAMPS_EXEMPLE) <= set(e) for e in exemples)
+376:        and all(k in CHAMPS_EXEMPLE for k in c
+… [307 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux.py", "offset": 113, "limit": 80}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux.py", "offset": 193, "limit": 75}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux.py</path>
+<type>file</type>
+<content>
+113: def construire_document(paras: list[str], i: int, rng: random.Random, pps: int,
+114:                         sec_min: int, sec_max: int, vus_codes: set[str],
+115:                         noms_utilises: set[str]) -> dict:
+116:     n = rng.randint(sec_min, sec_max)
+117:     besoin = n * pps
+118:     debut = i * (sec_max * pps)
+119:     blocs = list(paras[debut:debut + besoin])
+120:     if len(blocs) < besoin:
+121:         raise ValueError(
+122:             f"corpus trop court : {len(blocs)} paragraphes pour le document {i}, "
+123:             f"il en faut {besoin} (index de départ {debut})"
+124:         )
+125:     textes_sources = list(blocs)
+126:     nom = nom_unique(rng, noms_utilises, [" ".join(blocs)])
+127:     noms_utilises.add(nom)
+128:     fait = code_unique(rng, vus_codes)
+129:     phrase_fait = f"Le sceau de la maison {nom} porte le code {fait}."
+130:     section_fait = rng.randint(1, n)
+131:     idx_fait = (section_fait - 1) * pps + (pps // 2)
+132:     blocs[idx_fait] = r21.inserer_au_milieu(blocs[idx_fait], phrase_fait)
+133: 
+134:     libres = [k for k in range(1
+… [2830 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux.py</path>
+<type>file</type>
+<content>
+193:     return [
+194:         exemple(
+195:             "repondre", q_code, q_code,
+196:             f"Le sceau de la maison {nom} porte le code {fait}. {citation}",
+197:             citation, fait,
+198:         ),
+199:         exemple(
+200:             "resumer", "Résume le document en une phrase courte avec le code du sceau.",
+201:             f"Résume le document en une phrase courte en incluant le code du sceau "
+202:             f"de la maison {nom}.",
+203:             f"Le document évoque plusieurs récits ; le sceau de la maison {nom} "
+204:             f"porte le code {fait}. {citation}",
+205:             citation, fait,
+206:         ),
+207:         exemple(
+208:             "extraire", f"Extrais le span exact qui donne le code du sceau de la maison {nom}.",
+209:             f"Extrais le span exact du document qui donne le code du sceau de la maison {nom}.",
+210:             doc["phrase_fait"], citation, fait,
+211:         ),
+212:         exemple(
+213:             "refuser", f"Quel est le code du sceau de la maison {doc['nom_absent']} ?",
+214:             f"Quel est le
+… [3007 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n 'def ' tools/r21_gist.py | head -40; ls -la data/corpus_fr_litterature.txt; python3 -c \"print(open('data/corpus_fr_litterature.txt').read()[:300])\"", "description": "Inspect corpus and r21 helpers"}`
+
+  ```
+59:def paragraphes(chemin: pathlib.Path, minimum: int = 200) -> list[str]:
+79:def code(rng: random.Random) -> str:
+83:def inserer_au_milieu(paragraphe: str, phrase: str) -> str:
+91:def construire_document(paras: list[str], i: int, rng: random.Random,
+118:def deplacer(doc: dict, cible: int) -> list[str]:
+127:def gist(doc: dict) -> str:
+137:def prompt_document(sections: list[str]) -> str:
+142:def phrase_voisine(doc: dict, mot: str) -> str:
+151:def construire_bras(doc: dict, autre: dict, noms: list[str]) -> dict:
+178:def section_du_fait(nom: str, n: int) -> int:
+183:def noter(sortie: str, doc: dict, nom: str, n: int) -> dict:
+199:def main() -> int:
+-rw-r--r--. 1 stephane stephane 17031747 17 oct 18:26 data/corpus_fr_litterature.txt
+Au lecteur
+
+  Cette version électronique reproduit dans son intégralité
+  la version originale.
+
+  La ponctuation n'a pas été modifiée hormis quelques corrections
+  mineures.
+
+  L'orthographe a été conservée. Seuls quelques mots ont été modifiés.
+  La liste des modifications se trouve à la fin du te
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux.py", "offset": 268, "limit": 55}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux.py</path>
+<type>file</type>
+<content>
+268:     if len(paras) < besoin_max:
+269:         raise ValueError(f"corpus trop court : {len(paras)} paragraphes < {besoin_max} requis")
+270: 
+271:     rng_split = random.Random(graine + 1)
+272:     indices = list(range(documents))
+273:     rng_split.shuffle(indices)
+274:     split_de = {}
+275:     for k, i in enumerate(indices):
+276:         split_de[i] = "test" if k < test else ("val" if k < test + val else "train")
+277: 
+278:     rng = random.Random(graine)
+279:     vus_codes: set[str] = set()
+280:     noms_utilises: set[str] = set()
+281:     docs = []
+282:     for i in range(documents):
+283:         doc = construire_document(paras, i, rng, pps, sec_min, sec_max,
+284:                                   vus_codes, noms_utilises)
+285:         doc["split"] = split_de[i]
+286:         doc_texte = texte_document(doc["sections"])
+287:         if doc["phrase_fait"] not in doc_texte:
+288:             raise AssertionError(f"span du fait absent du document {doc['id']}")
+289:         if doc["nom_absent"].lower() in doc_texte.lower():
+290:             raise AssertionError(f"entité absen
+… [1667 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,80p' tools/r21_gist.py; sed -n '80,105p' tools/r21_gist.py", "description": "Read paragraph and code helpers"}`
+
+  ```
+#!/usr/bin/env python3
+"""r21_gist.py — R2.1 : une mémoire de travail (gist) bat-elle le contexte long ?
+
+LA QUESTION. La porte de R2.1 est : « réponse dont l'indice est en section 2 après lecture de la
+section N, avec citation ; closed-book échoue ». Autrement dit : un document long garde-t-il
+l'information assez loin, et une **mémoire de travail** compressée (le gist de la section qui porte
+l'indice) la garde-t-elle **mieux ou aussi bien à moindre coût** ?
+
+LE DISPOSITIF (synthétique, déclaré). Des documents français de N sections (~5 500 jetons),
+construits par juxtaposition de paragraphes réels du corpus. Un **fait planté** est posé dans la
+section 2 : « Le sceau de la maison porte le code KX-482. » Cinq **distracteurs** portent d'autres
+codes, dont deux **quasi-appariements** (« le sceau de la maison voisine », « l'ancien sceau de la
+maison ») : une lecture de surface peut se tromper d'entité. La question ne dit pas la section.
+
+LES BRAS.
+  · `full2`      : le document entier, le fait en section 2 (la porte) ;
+  · `full6`      : le fait déplacé en section 6 (contrôle de distance) ;
+  · `full_last`  : le fait déplacé dans la dernière section (contrôle de position) ;
+  · `gist` 
+… [3811 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,110p' tools/r31_jeux_bornes.py", "description": "Read bornes criteria and helpers"}`
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux_bornes.py — R3.1 étape 1b : variante bornée des jeux de restitution SFT.
+
+Mêmes documents et splits que `tools/r31_jeux.py` (régénérés à l'identique par import de
+`r31.generer` avec la même graine), mêmes 4 instructions et mêmes sorties, mais l'entrée
+n'est plus le document entier : c'est un contexte borné de type gist + région :
+  - gist extractif de la section du fait (phrase du fait ± 1 phrase) ;
+  - région compagnonne : dernière section du document (ou section 1 si le fait est dans la
+    dernière), tronquée à la frontière de phrase pour tenir dans le budget de jetons ;
+  - question d'origine (même texte que R31).
+Les contrôles négatifs closed-book et wrong-gist sont conservés (le wrong-gist utilise
+l'entrée bornée d'un autre document du même split).
+
+Les critères de contrôle sont PRÉ-ENREGISTRÉS dans `CRITERES_PRE_ENREGISTRES` (ci-dessous),
+gelés avant l'exécution, et le JSON écrit contient leur empreinte SHA-256 et le verdict.
+
+Réutilise par import `tools/r31_jeux.py` (lui-même réutilise `tools/r21_gist.py`) sans les
+modifier. Sorties : work/r31-jeux-bornes/{train,val,test,controles_negatifs}.jsonl +
+reports/r31-jeux-bornes.json strict (sans
+… [3340 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport sys, statistics\nsys.path.insert(0,'tools')\nimport r21_gist as r21, r31_jeux_bornes as rb\nparas=r21.paragraphes(rb.RACINE/'data'/'corpus_fr_litterature.txt')\nprint(\"n paras\",len(paras))\nlens=[len(p) for p in paras[:2000]]\nprint(\"chars min/med/max\",min( … [183 caractères tronqués]`
+
+  ```
+n paras 20293
+chars min/med/max 200 423.5 6813
+tokens median 104.0
+  ```
+

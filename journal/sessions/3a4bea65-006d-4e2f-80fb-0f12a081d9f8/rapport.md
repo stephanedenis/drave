@@ -7,12 +7,12 @@
 | Identifiant | `3a4bea65-006d-4e2f-80fb-0f12a081d9f8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 19:44 |
-| Durée | 0.0 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 12 |
-| Appels d'outils | 22 |
+| Messages | 14 |
+| Appels d'outils | 23 |
 | Fichiers touchés | 0 |
-| Commandes | 13 |
+| Commandes | 14 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **45 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80  … [2883 caractères tronqués]
 
-*22 appels d'outils.* Actions notables :
+*23 appels d'outils.* Actions notables :
 
 - bash — List R31 baseline files
 - bash — Count lines of R31 files
@@ -41,6 +41,7 @@
 - bash — Inspect corpus and r21 helpers
 - bash — Read paragraph and code helpers
 - bash — Read bornes criteria and helpers
+- … et 1 autres
 
 **Synthèse produite :**
 
@@ -68,4 +69,5 @@
 - **T1** Inspect corpus and r21 helpers
 - **T1** Read paragraph and code helpers
 - **T1** Read bornes criteria and helpers
+- **T1** Measure corpus paragraph size
 
