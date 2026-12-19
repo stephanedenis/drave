@@ -221,7 +221,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3eff10a6` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:35 | 0.2 h | 1 | 38 | 4 | 0 | [rapport](sessions/3eff10a6-0572-417c-8241-66bdf0d72f33/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
-| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 18.3 h | 3 | 1103 | 57 | 36 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
+| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 19.1 h | 3 | 1119 | 57 | 37 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
 | `412fbc00` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | 1 | 11 | 0 | 0 | [rapport](sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
 | `4236535e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | 1 | 25 | 0 | 0 | [rapport](sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) |
@@ -270,6 +270,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `5bfd42e1` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 87.9 h | 11 | 1273 | 21 | 51 | [rapport](sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) |
 | `5c1bbea7` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 52 | 0 | 0 | [rapport](sessions/5c1bbea7-1d14-47b6-a48c-fea15f2b857e/rapport.md) |
 | `5c5afa17` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:05 | 0.1 h | 1 | 23 | 1 | 0 | [rapport](sessions/5c5afa17-316b-4d7f-bed5-bc70e07b9f07/rapport.md) |
+| `5c71fcf0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 04:17 | 0.1 h | 1 | 26 | 0 | 0 | [rapport](sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/rapport.md) |
 | `5ce3f080` | Tu es relecteur ADVERSARIAL dans | 2026-09-30 15:32 | 0.3 h | 1 | 77 | 9 | 0 | [rapport](sessions/5ce3f080-2d3d-467a-8ee1-df697f3f3e68/rapport.md) |
 | `5d2f8d8e` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:06 | 0.2 h | 1 | 34 | 3 | 0 | [rapport](sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/rapport.md) |
 | `5fc55d93` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:58 | 0.0 h | 1 | 10 | 2 | 0 | [rapport](sessions/5fc55d93-42d3-4b27-85b1-e61458a0fd31/rapport.md) |

@@ -1,0 +1,1269 @@
+{
+  "schema": "drave.n1-48k-seed3",
+  "version": 1,
+  "date": "2026-12-19",
+  "ligne": "N — N1 neural nat10 48k graine 3 (réplication, 3 graines)",
+  "prereg": {
+    "chemin": "work/nuit-1218/prereg-n1-48k-seed3.md",
+    "horodatage": "2026-12-19 00:25 EST (écrit avant lancement)",
+    "critere": {
+      "exact_reel": ">= 11/61",
+      "litterature": "> 32/300",
+      "gabarits": "random et lexical >= 90 %",
+      "parse_reel": "61/61",
+      "regle": "positif de réplication si exact réel >= 11/61 et littérature > 32/300 avec gabarits >= 90 % et parse 61/61 ; sinon négatif nommé",
+      "pas_de_reglage_sur_les_tests": true
+    },
+    "reference": "pré-enregistrement référencé sans réécriture"
+  },
+  "dispositif": {
+    "modele": "q28 142 M (141 935 400 paramètres)",
+    "corpus": "work/n1-naturel-10x/train_mix10.jsonl (44 000 paires)",
+    "entrainement_seed3_48k": {
+      "init": "work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed3.pt",
+      "train": "work/n1-naturel-10x/train_mix10.jsonl",
+      "pas": 8000,
+      "lot": 4,
+      "lr": 5e-06,
+      "maxlen": 300,
+      "seed": 3,
+      "paires": 44000,
+      "duree_s": 1216.0,
+      "device": "cuda (GPU1, CUDA_VISIBLE_DEVICES=1)",
+      "lancement": "work/nuit-1218/lancer_n1_seed3_48k.sh",
+      "checkpoint": "work/nuit-1218/n1/q28_nat10_continue_mix_48000_seed3.pt",
+      "note": "première tentative 2026-12-19 02:30 rc=1, relance réussie 03:25–04:15 rc=0"
+    },
+    "reference_seed1_48k": {
+      "init": "work/nuit-1218/n1/q28_nat10_continue_mix_40000.pt",
+      "train": "work/n1-naturel-10x/train_mix10.jsonl",
+      "pas": 8000,
+      "lot": 4,
+      "lr": 5e-06,
+      "maxlen": 300,
+      "seed": 1,
+      "paires": 44000,
+      "duree_s": 1209.9
+    },
+    "reference_seed2_48k": {
+      "init": "work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed2.pt",
+      "train": "work/n1-naturel-10x/train_mix10.jsonl",
+      "pas": 8000,
+      "lot": 4,
+      "lr": 5e-06,
+      "maxlen": 300,
+      "seed": 2,
+      "paires": 44000,
+      "duree_s": 1448.4
+    },
+    "reference_40k_seed3": {
+      "init": "work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt",
+      "train": "work/n1-naturel-10x/train_mix10.jsonl",
+      "pas": 8000,
+      "lot": 4,
+      "lr": 1e-05,
+      "maxlen": 300,
+      "seed": 3,
+      "paires": 44000,
+      "duree_s": 1214.7
+    },
+    "eval": "tools/n1_neural_rsn.py eval, greedy 0-shot, --max-octets 320 ; script de lancement work/nuit-1218/lancer_n1_seed3_48k.sh",
+    "jeux": {
+      "reel64": {
+        "data": "work/n1-neural/test_reel_64.jsonl",
+        "n": 61
+      },
+      "naturel": {
+        "data": "work/n1-neural/corpus_naturel/test.jsonl",
+        "n": 300
+      },
+      "externe": {
+        "data": "work/n1-naturel-10x/test_externe.jsonl",
+        "n": 500
+      },
+      "template_random": {
+        "data": "work/n1-neural/corpus_grand/test_random.jsonl",
+        "n": 200,
+        "limite": 200
+      },
+      "template_lexical": {
+        "data": "work/n1-neural/corpus_grand/test_lexical.jsonl",
+        "n": 200,
+        "limite": 200
+      }
+    }
+  },
+  "resultats": {
+    "32k": {
+      "role": "référence 32k (non réévaluée)",
+      "source": "work/n1-neural/evals/q28_nat10_32k_*.json",
+      "jeux": {
+        "reel64": {
+          "n": 61,
+          "exact": 11,
+          "exact_taux": 0.1803,
+          "parse": 61,
+          "parse_taux": 1.0,
+          "f1_faits": 0.5046,
+          "faits_tp": 83,
+          "faits_fp": 74,
+          "faits_fn": 89,
+          "source_json": "work/n1-neural/evals/q28_nat10_32k_reel64.json"
+        },
+        "naturel": {
+          "n": 300,
+          "exact": 32,
+          "exact_taux": 0.1067,
+          "parse": 300,
+          "parse_taux": 1.0,
+          "f1_faits": 0.3796,
+          "faits_tp": 380,
+          "faits_fp": 630,
+          "faits_fn": 612,
+          "source_json": "work/n1-neural/evals/q28_nat10_32k_naturel.json"
+        },
+        "externe": {
+          "n": 500,
+          "exact": 33,
+          "exact_taux": 0.066,
+          "parse": 498,
+          "parse_taux": 0.996,
+          "f1_faits": 0.3544,
+          "faits_tp": 676,
+          "faits_fp": 1180,
+          "faits_fn": 1283,
+          "source_json": "work/n1-neural/evals/q28_nat10_32k_externe.json"
+        },
+        "template_random": {
+          "n": 200,
+          "exact": 198,
+          "exact_taux": 0.99,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9973,
+          "faits_tp": 544,
+          "faits_fp": 2,
+          "faits_fn": 1,
+          "source_json": "work/n1-neural/evals/q28_nat10_32k_template_random.json"
+        },
+        "template_lexical": {
+          "n": 200,
+          "exact": 193,
+          "exact_taux": 0.965,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.979,
+          "faits_tp": 559,
+          "faits_fp": 11,
+          "faits_fn": 13,
+          "source_json": "work/n1-neural/evals/q28_nat10_32k_template_lexical.json"
+        }
+      }
+    },
+    "40k_seed1": {
+      "role": "référence 40k graine 1 (rapport rapport-n1-40k-48k.md, non réévaluée)",
+      "source": "work/nuit-1218/n1/q28_nat10_40k_*.json",
+      "jeux": {
+        "reel64": {
+          "n": 61,
+          "exact": 14,
+          "exact_taux": 0.2295,
+          "parse": 61,
+          "parse_taux": 1.0,
+          "f1_faits": 0.4909,
+          "faits_tp": 81,
+          "faits_fp": 77,
+          "faits_fn": 91,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_reel64.json"
+        },
+        "naturel": {
+          "n": 300,
+          "exact": 42,
+          "exact_taux": 0.14,
+          "parse": 300,
+          "parse_taux": 1.0,
+          "f1_faits": 0.4267,
+          "faits_tp": 422,
+          "faits_fp": 564,
+          "faits_fn": 570,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_naturel.json"
+        },
+        "externe": {
+          "n": 500,
+          "exact": 32,
+          "exact_taux": 0.064,
+          "parse": 499,
+          "parse_taux": 0.998,
+          "f1_faits": 0.362,
+          "faits_tp": 683,
+          "faits_fp": 1132,
+          "faits_fn": 1276,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_externe.json"
+        },
+        "template_random": {
+          "n": 200,
+          "exact": 200,
+          "exact_taux": 1.0,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 1.0,
+          "faits_tp": 545,
+          "faits_fp": 0,
+          "faits_fn": 0,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_template_random.json"
+        },
+        "template_lexical": {
+          "n": 200,
+          "exact": 192,
+          "exact_taux": 0.96,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.972,
+          "faits_tp": 556,
+          "faits_fp": 16,
+          "faits_fn": 16,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_template_lexical.json"
+        }
+      }
+    },
+    "40k_seed2": {
+      "role": "référence 40k graine 2 (rapport rapport-n1-40k-seed2.md, non réévaluée)",
+      "source": "work/nuit-1218/n1/q28_nat10_40k_seed2_*.json",
+      "jeux": {
+        "reel64": {
+          "n": 61,
+          "exact": 13,
+          "exact_taux": 0.2131,
+          "parse": 61,
+          "parse_taux": 1.0,
+          "f1_faits": 0.4834,
+          "faits_tp": 80,
+          "faits_fp": 79,
+          "faits_fn": 92,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed2_reel64.json"
+        },
+        "naturel": {
+          "n": 300,
+          "exact": 44,
+          "exact_taux": 0.1467,
+          "parse": 300,
+          "parse_taux": 1.0,
+          "f1_faits": 0.4157,
+          "faits_tp": 407,
+          "faits_fp": 559,
+          "faits_fn": 585,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed2_naturel.json"
+        },
+        "externe": {
+          "n": 500,
+          "exact": 36,
+          "exact_taux": 0.072,
+          "parse": 500,
+          "parse_taux": 1.0,
+          "f1_faits": 0.3738,
+          "faits_tp": 709,
+          "faits_fp": 1125,
+          "faits_fn": 1250,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed2_externe.json"
+        },
+        "template_random": {
+          "n": 200,
+          "exact": 199,
+          "exact_taux": 0.995,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9982,
+          "faits_tp": 544,
+          "faits_fp": 1,
+          "faits_fn": 1,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed2_template_random.json"
+        },
+        "template_lexical": {
+          "n": 200,
+          "exact": 194,
+          "exact_taux": 0.97,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9808,
+          "faits_tp": 561,
+          "faits_fp": 11,
+          "faits_fn": 11,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed2_template_lexical.json"
+        }
+      }
+    },
+    "40k_seed3": {
+      "role": "référence 40k graine 3 (rapport rapport-n1-40k-seed3.md, non réévaluée)",
+      "source": "work/nuit-1218/n1/q28_nat10_40k_seed3_*.json",
+      "jeux": {
+        "reel64": {
+          "n": 61,
+          "exact": 16,
+          "exact_taux": 0.2623,
+          "parse": 61,
+          "parse_taux": 1.0,
+          "f1_faits": 0.5061,
+          "faits_tp": 83,
+          "faits_fp": 73,
+          "faits_fn": 89,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed3_reel64.json"
+        },
+        "naturel": {
+          "n": 300,
+          "exact": 45,
+          "exact_taux": 0.15,
+          "parse": 299,
+          "parse_taux": 0.9967,
+          "f1_faits": 0.4275,
+          "faits_tp": 420,
+          "faits_fp": 553,
+          "faits_fn": 572,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed3_naturel.json"
+        },
+        "externe": {
+          "n": 500,
+          "exact": 39,
+          "exact_taux": 0.078,
+          "parse": 496,
+          "parse_taux": 0.992,
+          "f1_faits": 0.36,
+          "faits_tp": 685,
+          "faits_fp": 1162,
+          "faits_fn": 1274,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed3_externe.json"
+        },
+        "template_random": {
+          "n": 200,
+          "exact": 199,
+          "exact_taux": 0.995,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9945,
+          "faits_tp": 542,
+          "faits_fp": 3,
+          "faits_fn": 3,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed3_template_random.json"
+        },
+        "template_lexical": {
+          "n": 200,
+          "exact": 192,
+          "exact_taux": 0.96,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.972,
+          "faits_tp": 556,
+          "faits_fp": 16,
+          "faits_fn": 16,
+          "source_json": "work/nuit-1218/n1/q28_nat10_40k_seed3_template_lexical.json"
+        }
+      }
+    },
+    "48k_seed1": {
+      "role": "référence 48k graine 1 (rapport rapport-n1-40k-48k.md, non réévaluée)",
+      "source": "work/nuit-1218/n1/q28_nat10_48k_*.json",
+      "jeux": {
+        "reel64": {
+          "n": 61,
+          "exact": 11,
+          "exact_taux": 0.1803,
+          "parse": 61,
+          "parse_taux": 1.0,
+          "f1_faits": 0.4724,
+          "faits_tp": 77,
+          "faits_fp": 77,
+          "faits_fn": 95,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_reel64.json"
+        },
+        "naturel": {
+          "n": 300,
+          "exact": 45,
+          "exact_taux": 0.15,
+          "parse": 299,
+          "parse_taux": 0.9967,
+          "f1_faits": 0.4336,
+          "faits_tp": 428,
+          "faits_fp": 554,
+          "faits_fn": 564,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_naturel.json"
+        },
+        "externe": {
+          "n": 500,
+          "exact": 27,
+          "exact_taux": 0.054,
+          "parse": 498,
+          "parse_taux": 0.996,
+          "f1_faits": 0.3632,
+          "faits_tp": 688,
+          "faits_fp": 1142,
+          "faits_fn": 1271,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_externe.json"
+        },
+        "template_random": {
+          "n": 200,
+          "exact": 199,
+          "exact_taux": 0.995,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9991,
+          "faits_tp": 545,
+          "faits_fp": 1,
+          "faits_fn": 0,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_template_random.json"
+        },
+        "template_lexical": {
+          "n": 200,
+          "exact": 195,
+          "exact_taux": 0.975,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9843,
+          "faits_tp": 563,
+          "faits_fp": 9,
+          "faits_fn": 9,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_template_lexical.json"
+        }
+      }
+    },
+    "48k_seed2": {
+      "role": "référence 48k graine 2 (rapport rapport-n1-48k-seed2.md, non réévaluée)",
+      "source": "work/nuit-1218/n1/q28_nat10_48k_seed2_*.json",
+      "jeux": {
+        "reel64": {
+          "n": 61,
+          "exact": 12,
+          "exact_taux": 0.1967,
+          "parse": 61,
+          "parse_taux": 1.0,
+          "f1_faits": 0.4939,
+          "faits_tp": 81,
+          "faits_fp": 75,
+          "faits_fn": 91,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed2_reel64.json"
+        },
+        "naturel": {
+          "n": 300,
+          "exact": 47,
+          "exact_taux": 0.1567,
+          "parse": 297,
+          "parse_taux": 0.99,
+          "f1_faits": 0.4262,
+          "faits_tp": 417,
+          "faits_fp": 548,
+          "faits_fn": 575,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed2_naturel.json"
+        },
+        "externe": {
+          "n": 500,
+          "exact": 29,
+          "exact_taux": 0.058,
+          "parse": 499,
+          "parse_taux": 0.998,
+          "f1_faits": 0.359,
+          "faits_tp": 681,
+          "faits_fp": 1154,
+          "faits_fn": 1278,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed2_externe.json"
+        },
+        "template_random": {
+          "n": 200,
+          "exact": 198,
+          "exact_taux": 0.99,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9963,
+          "faits_tp": 543,
+          "faits_fp": 2,
+          "faits_fn": 2,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed2_template_random.json"
+        },
+        "template_lexical": {
+          "n": 200,
+          "exact": 197,
+          "exact_taux": 0.985,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9913,
+          "faits_tp": 567,
+          "faits_fp": 5,
+          "faits_fn": 5,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed2_template_lexical.json"
+        }
+      }
+    },
+    "48k_seed3": {
+      "role": "modèle évalué (réplication 48k graine 3)",
+      "source": "work/nuit-1218/n1/q28_nat10_48k_seed3_*.json",
+      "jeux": {
+        "reel64": {
+          "n": 61,
+          "exact": 15,
+          "exact_taux": 0.2459,
+          "parse": 61,
+          "parse_taux": 1.0,
+          "f1_faits": 0.5046,
+          "faits_tp": 82,
+          "faits_fp": 71,
+          "faits_fn": 90,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json"
+        },
+        "naturel": {
+          "n": 300,
+          "exact": 43,
+          "exact_taux": 0.1433,
+          "parse": 299,
+          "parse_taux": 0.9967,
+          "f1_faits": 0.4237,
+          "faits_tp": 418,
+          "faits_fp": 563,
+          "faits_fn": 574,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json"
+        },
+        "externe": {
+          "n": 500,
+          "exact": 37,
+          "exact_taux": 0.074,
+          "parse": 498,
+          "parse_taux": 0.996,
+          "f1_faits": 0.3592,
+          "faits_tp": 681,
+          "faits_fp": 1152,
+          "faits_fn": 1278,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed3_externe.json"
+        },
+        "template_random": {
+          "n": 200,
+          "exact": 198,
+          "exact_taux": 0.99,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9927,
+          "faits_tp": 541,
+          "faits_fp": 4,
+          "faits_fn": 4,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed3_template_random.json"
+        },
+        "template_lexical": {
+          "n": 200,
+          "exact": 193,
+          "exact_taux": 0.965,
+          "parse": 200,
+          "parse_taux": 1.0,
+          "f1_faits": 0.9763,
+          "faits_tp": 557,
+          "faits_fp": 12,
+          "faits_fn": 15,
+          "source_json": "work/nuit-1218/n1/q28_nat10_48k_seed3_template_lexical.json"
+        }
+      },
+      "par_template": {
+        "template_random": {
+          "est_lieu": {
+            "n": 54,
+            "exact": 54,
+            "parse": 54,
+            "exact_taux": 1.0,
+            "parse_taux": 1.0
+          },
+          "trans": {
+            "n": 46,
+            "exact": 44,
+            "parse": 46,
+            "exact_taux": 0.9565,
+            "parse_taux": 1.0
+          },
+          "intr": {
+            "n": 55,
+            "exact": 55,
+            "parse": 55,
+            "exact_taux": 1.0,
+            "parse_taux": 1.0
+          },
+          "intr_lieu": {
+            "n": 45,
+            "exact": 45,
+            "parse": 45,
+            "exact_taux": 1.0,
+            "parse_taux": 1.0
+          }
+        },
+        "template_lexical": {
+          "intr_lieu": {
+            "n": 57,
+            "exact": 54,
+            "parse": 57,
+            "exact_taux": 0.9474,
+            "parse_taux": 1.0
+          },
+          "trans": {
+            "n": 64,
+            "exact": 61,
+            "parse": 64,
+            "exact_taux": 0.9531,
+            "parse_taux": 1.0
+          },
+          "est_lieu": {
+            "n": 51,
+            "exact": 50,
+            "parse": 51,
+            "exact_taux": 0.9804,
+            "parse_taux": 1.0
+          },
+          "intr": {
+            "n": 28,
+            "exact": 28,
+            "parse": 28,
+            "exact_taux": 1.0,
+            "parse_taux": 1.0
+          }
+        }
+      },
+      "echecs_resume": {
+        "reel64": {
+          "n_echecs": 12
+        },
+        "naturel": {
+          "n_echecs": 12
+        },
+        "externe": {
+          "n_echecs": 12
+        },
+        "template_random": {
+          "n_echecs": 2
+        },
+        "template_lexical": {
+          "n_echecs": 7
+        }
+      }
+    }
+  },
+  "comparaison": {
+    "48k_seed3_vs_40k_seed3": {
+      "reel64": {
+        "exact_items": -1,
+        "exact_points": -1.64,
+        "parse_items": 0,
+        "f1": -0.0015
+      },
+      "naturel": {
+        "exact_items": -2,
+        "exact_points": -0.67,
+        "parse_items": 0,
+        "f1": -0.0038
+      },
+      "externe": {
+        "exact_items": -2,
+        "exact_points": -0.4,
+        "parse_items": 2,
+        "f1": -0.0008
+      },
+      "template_random": {
+        "exact_items": -1,
+        "exact_points": -0.5,
+        "parse_items": 0,
+        "f1": -0.0018
+      },
+      "template_lexical": {
+        "exact_items": 1,
+        "exact_points": 0.5,
+        "parse_items": 0,
+        "f1": 0.0043
+      }
+    },
+    "48k_seed3_vs_48k_seed2": {
+      "reel64": {
+        "exact_items": 3,
+        "exact_points": 4.92,
+        "parse_items": 0,
+        "f1": 0.0107
+      },
+      "naturel": {
+        "exact_items": -4,
+        "exact_points": -1.33,
+        "parse_items": 2,
+        "f1": -0.0025
+      },
+      "externe": {
+        "exact_items": 8,
+        "exact_points": 1.6,
+        "parse_items": -1,
+        "f1": 0.0002
+      },
+      "template_random": {
+        "exact_items": 0,
+        "exact_points": 0.0,
+        "parse_items": 0,
+        "f1": -0.0036
+      },
+      "template_lexical": {
+        "exact_items": -4,
+        "exact_points": -2.0,
+        "parse_items": 0,
+        "f1": -0.015
+      }
+    },
+    "48k_seed3_vs_48k_seed1": {
+      "reel64": {
+        "exact_items": 4,
+        "exact_points": 6.56,
+        "parse_items": 0,
+        "f1": 0.0322
+      },
+      "naturel": {
+        "exact_items": -2,
+        "exact_points": -0.67,
+        "parse_items": 0,
+        "f1": -0.0099
+      },
+      "externe": {
+        "exact_items": 10,
+        "exact_points": 2.0,
+        "parse_items": 0,
+        "f1": -0.004
+      },
+      "template_random": {
+        "exact_items": -1,
+        "exact_points": -0.5,
+        "parse_items": 0,
+        "f1": -0.0064
+      },
+      "template_lexical": {
+        "exact_items": -2,
+        "exact_points": -1.0,
+        "parse_items": 0,
+        "f1": -0.008
+      }
+    },
+    "48k_seed3_vs_32k": {
+      "reel64": {
+        "exact_items": 4,
+        "exact_points": 6.56,
+        "parse_items": 0,
+        "f1": 0.0
+      },
+      "naturel": {
+        "exact_items": 11,
+        "exact_points": 3.67,
+        "parse_items": -1,
+        "f1": 0.0441
+      },
+      "externe": {
+        "exact_items": 4,
+        "exact_points": 0.8,
+        "parse_items": 0,
+        "f1": 0.0048
+      },
+      "template_random": {
+        "exact_items": 0,
+        "exact_points": 0.0,
+        "parse_items": 0,
+        "f1": -0.0046
+      },
+      "template_lexical": {
+        "exact_items": 0,
+        "exact_points": 0.0,
+        "parse_items": 0,
+        "f1": -0.0027
+      }
+    },
+    "48k_vs_40k_par_graine": {
+      "seed1": {
+        "reel64": {
+          "exact_items": -3,
+          "exact_points": -4.92,
+          "parse_items": 0,
+          "f1": -0.0185
+        },
+        "naturel": {
+          "exact_items": 3,
+          "exact_points": 1.0,
+          "parse_items": -1,
+          "f1": 0.0069
+        },
+        "externe": {
+          "exact_items": -5,
+          "exact_points": -1.0,
+          "parse_items": -1,
+          "f1": 0.0012
+        }
+      },
+      "seed2": {
+        "reel64": {
+          "exact_items": -1,
+          "exact_points": -1.64,
+          "parse_items": 0,
+          "f1": 0.0105
+        },
+        "naturel": {
+          "exact_items": 3,
+          "exact_points": 1.0,
+          "parse_items": -3,
+          "f1": 0.0105
+        },
+        "externe": {
+          "exact_items": -7,
+          "exact_points": -1.4,
+          "parse_items": -1,
+          "f1": -0.0148
+        }
+      },
+      "seed3": {
+        "reel64": {
+          "exact_items": -1,
+          "exact_points": -1.64,
+          "parse_items": 0,
+          "f1": -0.0015
+        },
+        "naturel": {
+          "exact_items": -2,
+          "exact_points": -0.67,
+          "parse_items": 0,
+          "f1": -0.0038
+        },
+        "externe": {
+          "exact_items": -2,
+          "exact_points": -0.4,
+          "parse_items": 2,
+          "f1": -0.0008
+        }
+      },
+      "lecture": "48k vs 40k est cohérent sur exact réel (−3/−1/−1 items) et externe (−5/−7/−2) au profit de 40k ; en littérature la direction s'inverse à la graine 3 (+3/+3/−2), moyenne +1,33 item non robuste ; en F1 réel, graine 3 48k 0,5046 au-dessus de la moyenne 40k 0,4935 mais sous 40k graine 3 0,5061."
+    }
+  },
+  "variabilite_inter_graines": {
+    "nombre_graines_par_palier": 3,
+    "48k": {
+      "reel64": {
+        "exact_min_max": [
+          11,
+          15
+        ],
+        "exact_moyenne": 12.6667,
+        "exact_ecart_type_ddof1": 2.0817,
+        "ecart_exact_items": 4,
+        "ecart_exact_points": 6.56,
+        "f1_min_max": [
+          0.4724,
+          0.5046
+        ],
+        "f1_moyenne": 0.4903,
+        "f1_ecart_type_ddof1": 0.0164,
+        "ecart_f1": 0.0322,
+        "parse_min_max": [
+          61,
+          61
+        ]
+      },
+      "naturel": {
+        "exact_min_max": [
+          43,
+          47
+        ],
+        "exact_moyenne": 45,
+        "exact_ecart_type_ddof1": 2.0,
+        "ecart_exact_items": 4,
+        "ecart_exact_points": 1.33,
+        "f1_min_max": [
+          0.4237,
+          0.4336
+        ],
+        "f1_moyenne": 0.4278,
+        "f1_ecart_type_ddof1": 0.0051,
+        "ecart_f1": 0.0099,
+        "parse_min_max": [
+          297,
+          299
+        ]
+      },
+      "externe": {
+        "exact_min_max": [
+          27,
+          37
+        ],
+        "exact_moyenne": 31,
+        "exact_ecart_type_ddof1": 5.2915,
+        "ecart_exact_items": 10,
+        "ecart_exact_points": 2.0,
+        "f1_min_max": [
+          0.359,
+          0.3632
+        ],
+        "f1_moyenne": 0.3605,
+        "f1_ecart_type_ddof1": 0.0024,
+        "ecart_f1": 0.0042,
+        "parse_min_max": [
+          498,
+          499
+        ]
+      },
+      "template_random": {
+        "exact_min_max": [
+          198,
+          199
+        ],
+        "exact_moyenne": 198.3333,
+        "exact_ecart_type_ddof1": 0.5774,
+        "ecart_exact_items": 1,
+        "ecart_exact_points": 0.5,
+        "f1_min_max": [
+          0.9927,
+          0.9991
+        ],
+        "f1_moyenne": 0.996,
+        "f1_ecart_type_ddof1": 0.0032,
+        "ecart_f1": 0.0064,
+        "parse_min_max": [
+          200,
+          200
+        ]
+      },
+      "template_lexical": {
+        "exact_min_max": [
+          193,
+          197
+        ],
+        "exact_moyenne": 195,
+        "exact_ecart_type_ddof1": 2.0,
+        "ecart_exact_items": 4,
+        "ecart_exact_points": 2.0,
+        "f1_min_max": [
+          0.9763,
+          0.9913
+        ],
+        "f1_moyenne": 0.984,
+        "f1_ecart_type_ddof1": 0.0075,
+        "ecart_f1": 0.015,
+        "parse_min_max": [
+          200,
+          200
+        ]
+      }
+    },
+    "40k": {
+      "reel64": {
+        "exact_min_max": [
+          13,
+          16
+        ],
+        "exact_moyenne": 14.3333,
+        "exact_ecart_type_ddof1": 1.5275,
+        "ecart_exact_items": 3,
+        "ecart_exact_points": 4.92,
+        "f1_min_max": [
+          0.4834,
+          0.5061
+        ],
+        "f1_moyenne": 0.4935,
+        "f1_ecart_type_ddof1": 0.0116,
+        "ecart_f1": 0.0227,
+        "parse_min_max": [
+          61,
+          61
+        ]
+      },
+      "naturel": {
+        "exact_min_max": [
+          42,
+          45
+        ],
+        "exact_moyenne": 43.6667,
+        "exact_ecart_type_ddof1": 1.5275,
+        "ecart_exact_items": 3,
+        "ecart_exact_points": 1.0,
+        "f1_min_max": [
+          0.4157,
+          0.4275
+        ],
+        "f1_moyenne": 0.4233,
+        "f1_ecart_type_ddof1": 0.0066,
+        "ecart_f1": 0.0118,
+        "parse_min_max": [
+          299,
+          300
+        ]
+      },
+      "externe": {
+        "exact_min_max": [
+          32,
+          39
+        ],
+        "exact_moyenne": 35.6667,
+        "exact_ecart_type_ddof1": 3.5119,
+        "ecart_exact_items": 7,
+        "ecart_exact_points": 1.4,
+        "f1_min_max": [
+          0.36,
+          0.3738
+        ],
+        "f1_moyenne": 0.3653,
+        "f1_ecart_type_ddof1": 0.0075,
+        "ecart_f1": 0.0138,
+        "parse_min_max": [
+          496,
+          500
+        ]
+      },
+      "template_random": {
+        "exact_min_max": [
+          199,
+          200
+        ],
+        "exact_moyenne": 199.3333,
+        "exact_ecart_type_ddof1": 0.5774,
+        "ecart_exact_items": 1,
+        "ecart_exact_points": 0.5,
+        "f1_min_max": [
+          0.9945,
+          1.0
+        ],
+        "f1_moyenne": 0.9976,
+        "f1_ecart_type_ddof1": 0.0028,
+        "ecart_f1": 0.0055,
+        "parse_min_max": [
+          200,
+          200
+        ]
+      },
+      "template_lexical": {
+        "exact_min_max": [
+          192,
+          194
+        ],
+        "exact_moyenne": 192.6667,
+        "exact_ecart_type_ddof1": 1.1547,
+        "ecart_exact_items": 2,
+        "ecart_exact_points": 1.0,
+        "f1_min_max": [
+          0.972,
+          0.9808
+        ],
+        "f1_moyenne": 0.9749,
+        "f1_ecart_type_ddof1": 0.0051,
+        "ecart_f1": 0.0088,
+        "parse_min_max": [
+          200,
+          200
+        ]
+      }
+    },
+    "lecture": "À 48k, variabilité inter-graines : réel 11–15/61 (4 items, 6,56 pt ; F1 0,4724–0,5046), littérature 43–47/300 (4 items, 1,33 pt ; F1 0,4237–0,4336), externe 27–37/500 (10 items, 2,00 pt ; F1 0,3590–0,3632), gabarits 198–199/200 (1 item) et 193–197/200 (4 items, 2,0 pt). À 40k : réel 13–16/61 (3), littérature 42–45/300 (3), externe 32–39/500 (7), gabarits 199–200 et 192–194. Écarts de 1–10 items, majoritairement compatibles avec du bruit ; aucun effet graine robuste."
+  },
+  "verdict": {
+    "statut_global": "positif",
+    "modele_evalue": "48k_seed3",
+    "criteres": {
+      "exact_reel_ge_11_61": {
+        "atteint": true,
+        "valeur": "15/61 (24,59 %, +4 items au-dessus du seuil)"
+      },
+      "litterature_gt_32_300": {
+        "atteint": true,
+        "valeur": "43/300 (14,33 %, +11 items)"
+      },
+      "gabarits_ge_90_pct": {
+        "atteint": true,
+        "valeur": "random 198/200 = 99,0 % ; lexical 193/200 = 96,5 %"
+      },
+      "parse_reel_61_61": {
+        "atteint": true,
+        "valeur": "61/61"
+      }
+    },
+    "atteint": [
+      "exact réel ≥ 11/61 (15/61)",
+      "littérature > 32/300 (43/300)",
+      "gabarits ≥ 90 % (99,0 % et 96,5 %)",
+      "parse réel 61/61"
+    ],
+    "non_atteint": [],
+    "negatif_nomme": "aucun critère pré-enregistré échoue ; le négatif nommé n'est pas retenu",
+    "lecture": "Réplication positive au sens du pré-enregistrement (les quatre critères sont atteints). La réplication est contrastée : la graine 3 est la meilleure des 48k en exact réel (15/61) et en externe (37/500) mais la moins bonne en littérature (43/300) et en gabarit lexical (193/200). Arbitrage 40k vs 48k sur 3 graines : 40k meilleur en exact réel (14,33 vs 12,67) et externe (35,67 vs 31,00), directions cohérentes sur les 3 graines ; 48k meilleur en littérature en moyenne (45,00 vs 43,67 ; F1 0,4278 vs 0,4233) mais direction inversée à la graine 3 (−2/300 vs 40k graine 3) ; en F1 réel, la graine 3 48k signe 0,5046 (meilleur F1 48k, au-dessus de la moyenne 40k 0,4935) mais reste 0,0015 sous 40k graine 3 (0,5061) et la moyenne 48k (0,4903) est sous celle de 40k (0,4935). La variabilité inter-graines à 48k atteint 4 items sur le réel et la littérature, 10 sur l'externe, 1–4 sur les gabarits, ce qui interdit de lire les écarts de 1–4 items comme un effet robuste."
+  },
+  "controles": {
+    "gabarits_seuil_90_pct": {
+      "exige": "random et lexical >= 90 %",
+      "seed3_48k": {
+        "random_exact": 198,
+        "random_n": 200,
+        "random_taux": 0.99,
+        "lexical_exact": 193,
+        "lexical_n": 200,
+        "lexical_taux": 0.965,
+        "ok": true,
+        "detail": "random : est_lieu 54/54, trans 44/46, intr 55/55, intr_lieu 45/45 ; lexical : intr_lieu 54/57, trans 61/64, est_lieu 50/51, intr 28/28"
+      },
+      "seed2_48k": {
+        "random_exact": 198,
+        "random_taux": 0.99,
+        "lexical_exact": 197,
+        "lexical_taux": 0.985,
+        "ok": true
+      },
+      "seed1_48k": {
+        "random_exact": 199,
+        "random_taux": 0.995,
+        "lexical_exact": 195,
+        "lexical_taux": 0.975,
+        "ok": true
+      },
+      "40k_seed3": {
+        "random_exact": 199,
+        "random_taux": 0.995,
+        "lexical_exact": 192,
+        "lexical_taux": 0.96,
+        "ok": true
+      },
+      "32k_reference": {
+        "random_exact": 198,
+        "random_taux": 0.99,
+        "lexical_exact": 193,
+        "lexical_taux": 0.965,
+        "ok": true
+      }
+    },
+    "parse": {
+      "seed3_48k": {
+        "reel64": "61/61",
+        "naturel": "299/300 (99,67 %)",
+        "externe": "498/500 (99,6 %)",
+        "template_random": "200/200",
+        "template_lexical": "200/200"
+      },
+      "seed2_48k": {
+        "reel64": "61/61",
+        "naturel": "297/300 (99,0 %)",
+        "externe": "499/500 (99,8 %)",
+        "template_random": "200/200",
+        "template_lexical": "200/200"
+      },
+      "seed1_48k": {
+        "reel64": "61/61",
+        "naturel": "299/300 (99,67 %)",
+        "externe": "498/500 (99,6 %)",
+        "template_random": "200/200",
+        "template_lexical": "200/200"
+      },
+      "40k_seed3": {
+        "reel64": "61/61",
+        "naturel": "299/300 (99,67 %)",
+        "externe": "496/500 (99,2 %)",
+        "template_random": "200/200",
+        "template_lexical": "200/200"
+      }
+    },
+    "fuite_61_reelles": {
+      "mesure": true,
+      "resultat": "0/61 phrase réelle retrouvée dans work/n1-naturel-10x/train_mix10.jsonl",
+      "methode": "lecture des 61 textes de test_reel_64.jsonl et des 44 000 textes de train_mix10.jsonl, normalisation NFC + minuscules + espaces, égalité et sous-chaîne > 25 car.",
+      "detail": "0 égalité normalisée et 0 sous-chaîne > 25 car. ; vérifiée dans cette passe le 2026-12-19"
+    },
+    "determinisme": {
+      "present": true,
+      "eval_reproductible": true,
+      "reexecution_evaluation_cpu": {
+        "perimetre": "2 premiers items réels (sous-ensemble /tmp dérivé de work/n1-neural/test_reel_64.jsonl)",
+        "resultat": "identique champ pour champ entre deux passages CPU (a == b vraie)",
+        "n": 2,
+        "exact": 0,
+        "parse": 2,
+        "f1_faits": 0.2857,
+        "commande": "PYTHONPATH=. ~/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1/q28_nat10_continue_mix_48000_seed3.pt --data /tmp/reel2_seed3.jsonl --json /tmp/seed3_det_{a,b}.json --max-octets 320 --device cpu"
+      },
+      "reexecution_complete_61": {
+        "resultat": "non exécutée dans le délai de la fiche (contrôle sur 2 items seulement)",
+        "comparaison_au_json_enregistre": "non conclue"
+      },
+      "entrainement_graine": "torch.manual_seed(seed) dans tools/n1_neural_rsn.py ; graine 3 enregistrée dans le .pt.json ; hyperparamètres identiques aux graines 1/2 sauf seed, mais déterminisme de l'entraînement non rejoué (un seul run par graine)",
+      "evaluation": "décodage greedy (argmax), sans échantillonnage",
+      "note": "reproductibilité d'évaluation vérifiée sur 2 items (deux passages identiques champ pour champ) ; déterminisme d'entraînement non testé"
+    },
+    "controle_negatif": {
+      "ce_qui_echoue": [
+        "48k graine 3 inférieur à 40k graine 3 : exact réel 15 vs 16/61, littérature 43 vs 45/300, externe 37 vs 39/500, gabarit random 198 vs 199 ; seul le gabarit lexical gagne (193 vs 192)",
+        "48k graine 3 inférieur à 48k graine 2 en littérature (43 vs 47/300), gabarit lexical (193 vs 197) et gabarit random égal (198 vs 198), malgré un meilleur exact réel (15 vs 12/61) et externe (37 vs 29/500)",
+        "F1 réel 0,5046 sous 40k graine 3 (0,5061) et égal à 32k (0,5046) ; moyenne 48k 0,4903 sous moyenne 40k 0,4935",
+        "exact réel 15/61 = 24,59 % (46 échecs), littérature 14,33 % (257 échecs), externe 7,40 % (463 échecs) en absolu",
+        "parse non parfait sur littérature 299/300 (1 non parsé) et externe 498/500 (2 non parsés)"
+      ],
+      "references_non_rejouees": {
+        "q28_sans_sft": "0/61 réel et 0/100 naturel (référence 10×, non rejoué ici)",
+        "sans_melange_synthetique": "gabarits oubliés à 10–13,5 % (nuit 16/12, référence, non rejoué ici)"
+      }
+    }
+  },
+  "limites": [
+    "Trois graines par palier (seed 1, 2, 3) : écart-type ddof=1 calculé mais pas d'intervalle de confiance ni de test ; à 48k les écarts inter-graines vont de 1 à 4 items (réel, littérature, gabarits) à 10 items en externe (27–37/500), compatibles avec du bruit.",
+    "Même mélange, même chaîne, même lr : train_mix10.jsonl (44 000 paires) continué depuis 40k graine 3, 8 000 pas, lr 5e-6 fixe, sans balayage ni sélection sur validation ; les trois graines partagent init/mix/lr.",
+    "Cible = sorties du N1 classique, pas de gold humain : l'exact strict et le F1 sont sensibles aux variantes de forme.",
+    "48k ne domine pas 40k : sur 3 graines, 40k meilleur en exact réel (14,33 vs 12,67) et externe (35,67 vs 31,00) ; 48k meilleur en littérature en moyenne (45,00 vs 43,67 ; F1 0,4278 vs 0,4233) mais perd à la graine 3 (43 vs 45/300) et direction inter-graines incohérente (+3/+3/−2).",
+    "F1 réel 48k graine 3 0,5046 : meilleur F1 48k et au-dessus de la moyenne 40k (0,4935), mais 0,0015 sous 40k graine 3 (0,5061) ; F1 réel moyen 48k 0,4903 < 40k 0,4935 ; litterature F1 moyen 48k 0,4278 > 40k 0,4233.",
+    "Graine 3 48k meilleure en exact réel (15/61) et externe (37/500) des 48k, mais la moins bonne en littérature (43/300) et en gabarit lexical (193/200) : profil en tension, pas de dominance d'une graine sur tous les jeux.",
+    "Marges : exact réel 15/61 (+4 items au-dessus du seuil ≥ 11/61) ; littérature 43/300 (+11 items au-dessus de 32/300) ; gabarits 198/200 et 193/200 dans le bruit de 1–4 items ; externe 37/500 (7,40 %) bas en absolu.",
+    "Non testé : déterminisme de l'entraînement (un run par graine) ; réexécution d'évaluation complète des 61 items sur CPU (contrôle sur 2 items seulement) ; base 32k non réévaluée ; contrôles négatifs de référence (q28 sans SFT, sans mélange synthétique) non rejoués ; critère global 50 % exact / F1 0,5 toujours non atteint."
+  ],
+  "fichiers": {
+    "rapport": "reports/rapport-n1-48k-seed3.md",
+    "json": "reports/n1-48k-seed3.json",
+    "prereg": "work/nuit-1218/prereg-n1-48k-seed3.md",
+    "rapports_reference": [
+      "reports/rapport-n1-40k-48k.md",
+      "reports/rapport-n1-40k-seed3.md",
+      "reports/rapport-n1-48k-seed2.md"
+    ],
+    "evals_seed3_48k": [
+      "work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed3_externe.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed3_template_random.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed3_template_lexical.json"
+    ],
+    "evals_seed1_48k": [
+      "work/nuit-1218/n1/q28_nat10_48k_reel64.json",
+      "work/nuit-1218/n1/q28_nat10_48k_naturel.json",
+      "work/nuit-1218/n1/q28_nat10_48k_externe.json",
+      "work/nuit-1218/n1/q28_nat10_48k_template_random.json",
+      "work/nuit-1218/n1/q28_nat10_48k_template_lexical.json"
+    ],
+    "evals_seed2_48k": [
+      "work/nuit-1218/n1/q28_nat10_48k_seed2_reel64.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed2_naturel.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed2_externe.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed2_template_random.json",
+      "work/nuit-1218/n1/q28_nat10_48k_seed2_template_lexical.json"
+    ],
+    "evals_40k_seed3": [
+      "work/nuit-1218/n1/q28_nat10_40k_seed3_reel64.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed3_naturel.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed3_externe.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed3_template_random.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed3_template_lexical.json"
+    ],
+    "evals_40k_seed1": [
+      "work/nuit-1218/n1/q28_nat10_40k_reel64.json",
+      "work/nuit-1218/n1/q28_nat10_40k_naturel.json",
+      "work/nuit-1218/n1/q28_nat10_40k_externe.json",
+      "work/nuit-1218/n1/q28_nat10_40k_template_random.json",
+      "work/nuit-1218/n1/q28_nat10_40k_template_lexical.json"
+    ],
+    "evals_40k_seed2": [
+      "work/nuit-1218/n1/q28_nat10_40k_seed2_reel64.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed2_naturel.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed2_externe.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed2_template_random.json",
+      "work/nuit-1218/n1/q28_nat10_40k_seed2_template_lexical.json"
+    ],
+    "evals_32k_reference": [
+      "work/n1-neural/evals/q28_nat10_32k_reel64.json",
+      "work/n1-neural/evals/q28_nat10_32k_naturel.json",
+      "work/n1-neural/evals/q28_nat10_32k_externe.json",
+      "work/n1-neural/evals/q28_nat10_32k_template_random.json",
+      "work/n1-neural/evals/q28_nat10_32k_template_lexical.json"
+    ],
+    "checkpoints": [
+      "work/nuit-1218/n1/q28_nat10_continue_mix_48000_seed3.pt",
+      "work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed3.pt"
+    ],
+    "lancement": "work/nuit-1218/lancer_n1_seed3_48k.sh",
+    "commande_eval": "PYTHONPATH=. ~/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele <ckpt> --data <jeu> --json <sortie> --max-octets 320 --device cuda (gabarits avec --limite 200)"
+  },
+  "commit": "aucun"
+}

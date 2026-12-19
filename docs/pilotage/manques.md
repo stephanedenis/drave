@@ -37,7 +37,7 @@
 
 ## 2. Natif (N)
 
-- **N1 neural sous le seuil.** Naturel 10× : 40k **14/61 (22,95 %)** F1 0,4909, littérature 42/300 ; 40k 3 graines 14,33 ± 1,53 (13–16), F1 0,4935, littérature 43,67, externe 35,67 ± 3,51 ; 48k s1 11/61, litt. 45/300 ; 48k s2 12/61, litt. 47/300 ; 24k **13/61** ; 32k F1 0,505,
+- **N1 neural sous le seuil.** Naturel 10× : 40k **14/61 (22,95 %)** F1 0,4909, littérature 42/300 ; 40k 3 graines 14,33 ± 1,53 (13–16), F1 0,4935, littérature 43,67, externe 35,67 ± 3,51 ; 48k 3 graines 12,67 ± 2,08, F1 0,4903, littérature 45,00, externe 31,00 ± 5,29 ; 24k **13/61** ; 32k F1 0,505,
   littérature 10,67 %, externe 6,6 %) ; critère 50 % / F1 0,5 non atteint ; **N1 classique reste
   défaut** ; décodages par rôles, sous-chaînes et beam l4 **négatifs** (8/61 F1 0,3730 / 0,3718 / 0,3733 vs standard 9/61 F1 0,4308) ([naturel](../../reports/rapport-n1-neural-naturel-10x.md) · [rôles](../../reports/rapport-n1-decodage-roles.md) · [sous-chaînes](../../reports/rapport-n1-decodage-souschaines.md) · [beam](../../reports/rapport-n1-decodage-beam.md)).
 - **N2 — porte propre à 2,6835** (manque 0,1835), **palier 1 v4 non validé**, **corpus propre large 29,06 Mo** (0 contamination), **run 8k négatif** (val 3,0255, test≤val, ~1,1 époque) ; **5 graines** val 2,6864 ± 0,0039, test 2,7346 ± 0,0092, 0/5 < 2,5 ; **3mo négatif 3,5783** (sur-apprentissage) (aucun candidat ne

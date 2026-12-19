@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1194 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1195 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -506,6 +506,7 @@
 | [rapport-n1-40k-seed2.md](rapport-n1-40k-seed2.md) | N1 nat10 40k graine 2 — réplication : 13/61 exact réel, 44/300 littérature, 36/500 externe |
 | [rapport-n1-40k-seed3.md](rapport-n1-40k-seed3.md) | N1 nat10 40k graine 3 — réplication à 3 graines : 16/61 exact réel, 45/300 littérature, 39/500 externe |
 | [rapport-n1-48k-seed2.md](rapport-n1-48k-seed2.md) | N1 nat10 48k graine 2 — réplication : 12/61 exact réel, 47/300 littérature, 29/500 externe |
+| [rapport-n1-48k-seed3.md](rapport-n1-48k-seed3.md) | N1 nat10 48k graine 3 — réplication à 3 graines : 15/61 exact réel, 43/300 littérature, 37/500 externe |
 | [rapport-n1-decodage-beam.md](rapport-n1-decodage-beam.md) | Rapport — N1 neural : décodage par beam search RSN1 (largeur 4) |
 | [rapport-n1-decodage-roles.md](rapport-n1-decodage-roles.md) | N1 neural — restreindre le décodage aux rôles connus ne gagne pas |
 | [rapport-n1-decodage-souschaines.md](rapport-n1-decodage-souschaines.md) | N1 neural — décodage contraint par les sous-chaînes exactes de l'entrée : négatif nommé |

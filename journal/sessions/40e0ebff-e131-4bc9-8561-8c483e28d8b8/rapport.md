@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 18.3 h |
+| Durée | 19.1 h |
 | Tours | 3 |
-| Messages | 1067 |
-| Appels d'outils | 1103 |
+| Messages | 1085 |
+| Appels d'outils | 1119 |
 | Fichiers touchés | 57 |
-| Commandes | 885 |
-| Sous-agents | 65 |
-| Commits | 36 |
+| Commandes | 899 |
+| Sous-agents | 66 |
+| Commits | 37 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*367 appels d'outils.* Actions notables :
+*383 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 340 autres
+- … et 355 autres
 
 **Synthèse produite :**
 
-⏵ Je mets l'état à l'heure et committe la correction budget README
+⏵ Je compacte README, committe la vague 17 et pousse
 
 ## 3. Travail accompli
 
@@ -284,6 +284,7 @@ Les décisions restantes (run 30B
 - tour 3 — Rapport R22 store résultat
 - tour 3 — Rapport filtre 16 s seed2
 - tour 3 — Rapport N1 40k seed3
+- tour 3 — Rapport N1 48k seed3
 
 ### Commandes exécutées (échantillon)
 
@@ -327,7 +328,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 845 autres
+- … et 859 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -511,4 +512,5 @@ Les décisions restantes (run 30B
 - Nuit 19/12 vague 16 — N1 40k seed3 16/61 (3 graines 14,33 ± 1,53), filtre 16 s seed2 83,3 % ; 1 197 fiches / 1 674 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
 - Nuit 19/12 — correction budget reports/README (≤2 800 mots)" | tail -4; echo RC:${PIPESTATUS[0]}; date; tail -3 work/nuit-1218/n1/sft_48000_seed3.log; tail -3 w
 - Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour" | tail -4; echo RC:${PIPESTATUS[0]}
+- Nuit 19/12 vague 17 — N1 48k seed3 15/61 (48k 3 graines 12,67 ± 2,08 ; 40k 14,33 ± 1,53), tous runs GPU finis ; 1 198 fiches / 1 675 JSON" | tail -5 && git push
 

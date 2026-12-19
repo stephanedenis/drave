@@ -25194,3 +25194,337 @@ pas 5600 · perte 0.0210 · 850s
 ⏵ Je mets l'état à l'heure et committe la correction budget README
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-19, [^*]+\\*\\*', '**Mis à jour : 2026-12-19, 03 h 42 HNE (nuit : N1 48k s3 en cours, 40k s3 16/61 et filtre 16 s2 intégrés ; **1 197 f. / 1 674 JSON* … [555 caractères tronqués]`
+
+  ```
+en-cours · 1841 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1197 fiche(s) · 1674 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2800 reports/README.md
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+[s/v7 c09dbe05c] Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour
+ 10 files changed, 85 insertions(+), 21 deletions(-)
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je pousse l'état actuel et relis le lanceur de la passe complète
+
+- **bash** `{"command": "git push origin s/v7 2>&1 | tail -5; echo RC:${PIPESTATUS[0]}; git status -sb | head -3", "description": "Push current night commits to origin", "timeoutMs": 120000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   0cc0a6ab8..c09dbe05c  s/v7 -> s/v7
+RC:0
+## s/v7...origin/s/v7
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_nuit_1218.sh"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_nuit_1218.sh</path>
+<type>file</type>
+<content>
+1: #!/bin/bash
+2: set -u
+3: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+4: mkdir -p work/portes/nuit-1218
+5: ( while true; do python3 /tmp/refresh_hb_40e0ebff.py >/dev/null 2>&1 || true; sleep 300; done ) &
+6: HB=$!
+7: JOURNAUX=work/portes/nuit-1218 bash tools/toutes-les-portes.sh > work/portes/nuit-1218.log 2>&1
+8: RC=$?
+9: kill $HB 2>/dev/null || true
+10: python3 /tmp/refresh_hb_40e0ebff.py >/dev/null 2>&1 || true
+11: echo "rc=$RC fin=$(date '+%F %T')" > work/portes/nuit-1218.done
+12: echo "passe nuit terminée rc=$RC $(date '+%F %T')"
+
+(End of file - total 12 lines)
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin d'entraînement de N1 48k seed 3 puis de ses évaluations
+
+- **bash** `{"command": "sleep 300; date; echo '--- N1 48k seed3'; tail -2 work/nuit-1218/n1/sft_48000_seed3.log; tail -6 work/nuit-1218/n1/status-seed3-48k.log; ls -l work/nuit-1218/n1/*48k_seed3*.json 2>/dev/null; echo '--- git'; git log --oneline -1", "description": "Wait 5 min and check N1 48k seed3 evals", … [83 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:48:32 EST
+--- N1 48k seed3
+pas 8000 · perte 0.0486 · 1216s
+{"sortie": "work/nuit-1218/n1/q28_nat10_continue_mix_48000_seed3.pt", "pas": 8000, "lr": 5e-06, "duree_s": 1216.0}
+[2026-12-19 02:30:14] eval q28_nat10_48k_seed3_template_random rc=1
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+[2026-12-19 03:45:25] sft 48k seed3 rc=0
+[2026-12-19 03:46:42] eval q28_nat10_48k_seed3_reel64 rc=0
+-rw-r--r--. 1 stephane stephane 4082 19 déc 03:46 work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json
+--- git
+c09dbe05c Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des évaluations N1 48k seed 3 (nature puis externe)
+
+- **bash** `{"command": "sleep 420; date; tail -5 work/nuit-1218/n1/status-seed3-48k.log; ls -l work/nuit-1218/n1/*48k_seed3*.json 2>/dev/null; python3 - <<'PY'\nimport glob,json,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*48k_seed3*.json')):\n d=json.load(open(f)); print(pathlib.Path(f).name, {k:d.g … [209 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:55:38 EST
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+[2026-12-19 03:45:25] sft 48k seed3 rc=0
+[2026-12-19 03:46:42] eval q28_nat10_48k_seed3_reel64 rc=0
+[2026-12-19 03:55:30] eval q28_nat10_48k_seed3_naturel rc=0
+-rw-r--r--. 1 stephane stephane 5313 19 déc 03:55 work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4082 19 déc 03:46 work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json
+q28_nat10_48k_seed3_naturel.json {'n': 300, 'exact': 43, 'exact_taux': 0.1433, 'parse': 299, 'f1_faits': 0.4237}
+q28_nat10_48k_seed3_reel64.json {'n': 61, 'exact': 15, 'exact_taux': 0.2459, 'parse': 61, 'f1_faits': 0.5046}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'évaluation externe de N1 48k seed 3
+
+- **bash** `{"command": "sleep 420; date; tail -5 work/nuit-1218/n1/status-seed3-48k.log; ls -l work/nuit-1218/n1/*48k_seed3*.json 2>/dev/null; ls -l work/nuit-1218/n1/.done-seed3-48k 2>/dev/null", "description": "Wait 7 min and check N1 48k seed3 externe eval", "timeoutMs": 440000, "workdir": "/home/stephane/D … [33 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:02:46 EST
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+[2026-12-19 03:45:25] sft 48k seed3 rc=0
+[2026-12-19 03:46:42] eval q28_nat10_48k_seed3_reel64 rc=0
+[2026-12-19 03:55:30] eval q28_nat10_48k_seed3_naturel rc=0
+-rw-r--r--. 1 stephane stephane 5313 19 déc 03:55 work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4082 19 déc 03:46 work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json
+-rw-r--r--. 1 stephane stephane 0 19 déc 02:30 work/nuit-1218/n1/.done-seed3-48k
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin des évaluations N1 48k seed 3
+
+- **bash** `{"command": "sleep 480; date; tail -6 work/nuit-1218/n1/status-seed3-48k.log; ls -l work/nuit-1218/n1/*48k_seed3*.json 2>/dev/null; python3 - <<'PY'\nimport glob,json,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*48k_seed3*.json')):\n d=json.load(open(f)); print(pathlib.Path(f).name, {k:d.g … [214 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:10:50 EST
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+[2026-12-19 03:45:25] sft 48k seed3 rc=0
+[2026-12-19 03:46:42] eval q28_nat10_48k_seed3_reel64 rc=0
+[2026-12-19 03:55:30] eval q28_nat10_48k_seed3_naturel rc=0
+-rw-r--r--. 1 stephane stephane 5313 19 déc 03:55 work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4082 19 déc 03:46 work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json
+q28_nat10_48k_seed3_naturel.json {'n': 300, 'exact': 43, 'exact_taux': 0.1433, 'parse': 299, 'f1_faits': 0.4237}
+q28_nat10_48k_seed3_reel64.json {'n': 61, 'exact': 15, 'exact_taux': 0.2459, 'parse': 61, 'f1_faits': 0.5046}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de la fin de l'évaluation externe et des gabarits N1 48k s3
+
+- **bash** `{"command": "sleep 180; date; tail -5 work/nuit-1218/n1/status-seed3-48k.log; ls -l work/nuit-1218/n1/*48k_seed3*.json 2>/dev/null; ls -l work/nuit-1218/n1/.done-seed3-48k 2>/dev/null", "description": "Wait 3 min for N1 48k seed3 completion", "timeoutMs": 200000, "workdir": "/home/stephane/Data13TB/ … [25 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:13:53 EST
+[2026-12-19 03:25:03] N1 48k seed3 : début
+[2026-12-19 03:45:25] sft 48k seed3 rc=0
+[2026-12-19 03:46:42] eval q28_nat10_48k_seed3_reel64 rc=0
+[2026-12-19 03:55:30] eval q28_nat10_48k_seed3_naturel rc=0
+[2026-12-19 04:13:09] eval q28_nat10_48k_seed3_externe rc=0
+-rw-r--r--. 1 stephane stephane 5367 19 déc 04:13 work/nuit-1218/n1/q28_nat10_48k_seed3_externe.json
+-rw-r--r--. 1 stephane stephane 5313 19 déc 03:55 work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4082 19 déc 03:46 work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json
+-rw-r--r--. 1 stephane stephane 0 19 déc 02:30 work/nuit-1218/n1/.done-seed3-48k
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des gabarits N1 48k seed 3 puis lancement de son rapport
+
+- **bash** `{"command": "sleep 180; date; tail -5 work/nuit-1218/n1/status-seed3-48k.log; ls -l work/nuit-1218/n1/.done-seed3-48k work/nuit-1218/n1/*48k_seed3*.json 2>/dev/null; python3 - <<'PY'\nimport glob,json,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*48k_seed3*.json')):\n d=json.load(open(f));  … [259 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:16:56 EST
+[2026-12-19 03:55:30] eval q28_nat10_48k_seed3_naturel rc=0
+[2026-12-19 04:13:09] eval q28_nat10_48k_seed3_externe rc=0
+[2026-12-19 04:14:26] eval q28_nat10_48k_seed3_template_random rc=0
+[2026-12-19 04:15:51] eval q28_nat10_48k_seed3_template_lexical rc=0
+[2026-12-19 04:15:51] N1 48k seed3 : fin
+-rw-r--r--. 1 stephane stephane    0 19 déc 04:15 work/nuit-1218/n1/.done-seed3-48k
+-rw-r--r--. 1 stephane stephane 5367 19 déc 04:13 work/nuit-1218/n1/q28_nat10_48k_seed3_externe.json
+-rw-r--r--. 1 stephane stephane 5313 19 déc 03:55 work/nuit-1218/n1/q28_nat10_48k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4082 19 déc 03:46 work/nuit-1218/n1/q28_nat10_48k_seed3_reel64.json
+-rw-r--r--. 1 stephane stephane 2863 19 déc 04:15 work/nuit-1218/n1/q28_nat10_48k_seed3_template_lexical.json
+-rw-r--r--. 1 stephane stephane 1361 19 déc 04:14 work/nuit-1218/n1/q28_nat10_48k_seed3_template_random.json
+q28_nat10_48k_seed3_externe.json {'n': 500, 'exact': 37, 'exact_taux': 0.074, 'parse': 498, 'f1_faits': 0.3592}
+q28_nat10_48k_seed3_naturel.json {'n': 300, 'exact': 43, 'exact_taux': 0.1433, 'parse': 299, 'f1_faits': 0.4237}
+q28_nat10_48k_seed3_reel64.json {'n': 61, '
+… [308 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4375 (bash: chmod +x work/nuit-1218/lancer_n1_seed3_48k_apres_40k.sh; bash work/nuit-1218/lancer_n1_seed3_48k_apres_40k.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vague 17 : rapport N1 48k seed 3 (15/61, F1 0,5046, ext 37/500)
+
+- **subagent** `{"description": "Rapport N1 48k seed3", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **20 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis les JSON par script python ciblé. CPU uniquement.\n\nOBJECT … [2004 caractères tronqués]`
+
+  ```
+started subagent 5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1
+  ```
+
+### 🤖 Assistant
+
+⏵ Je libère les réservations GPU et vérifie qu'aucun job local ne tourne
+
+- **bash** `{"command": "date; python3 tools/ressources.py --status 2>&1 | tail -20; echo '--- processes'; ps -eo pid,etime,pcpu,cmd | grep -E 'entrainer_rope|n1_neural_rsn|r21_|r22_store|r31_sft|n2ac|eval_longueurs' | grep -v grep | cut -c1-110; echo '--- gpu'; nvidia-smi --query-gpu=index,memory.used,utilizat … [165 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:17:13 EST
+ressources · Hauru — registre /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ressources.json
+  ressource      type      capacité  utilisé    libre  détail
+  gpu0           gpu              1        1        0  16 Gio VRAM · NUMA 0
+  gpu1           gpu              1        1        0  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        0       16  réserve 4 fils
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  584 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1691 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Réservations actives :
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-seeds23 : gpu0=exclusive (prio 1, 190 min)
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / R21-entites : gpu1=shared (prio 2, 25 min)
+--- processes
+--- gpu
+0, 1107 MiB, 11 %
+1, 2 MiB, 0 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Je libère les deux réservations GPU de la session
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N2-seeds23 --res gpu0=exclusive 2>&1 | tail -3; python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job R21-entites --res gpu1=shared 2>&1 | tail -3; python3 too … [153 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-seeds23
+  ✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / R21-entites
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  584 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1691 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Aucune réservation active.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N1 48k seed 3 avant la dernière intégration et la passe complète
+
+- **bash** `{"command": "sleep 300; date; ls -l reports/rapport-n1-48k-seed3.md reports/n1-48k-seed3.json 2>/dev/null; echo '--- git'; git log --oneline -1; echo '--- status'; git status --short | head -10", "description": "Wait 5 min for 48k seed3 report", "timeoutMs": 320000, "workdir": "/home/stephane/Data13 … [28 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:22:24 EST
+--- git
+c09dbe05c Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour
+--- status
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N1 48k seed 3
+
+- **bash** `{"command": "sleep 420; date; ls -l reports/rapport-n1-48k-seed3.md reports/n1-48k-seed3.json 2>/dev/null; echo '--- N1 stats quick'; python3 - <<'PY'\nimport glob,json,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*48k_seed3*.json')):\n d=json.load(open(f)); print(pathlib.Path(f).name, {k:d … [225 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 04:29:48 EST
+-rw-r--r--. 1 stephane stephane 40390 19 déc 04:23 reports/n1-48k-seed3.json
+-rw-r--r--. 1 stephane stephane 17195 19 déc 04:23 reports/rapport-n1-48k-seed3.md
+--- N1 stats quick
+q28_nat10_48k_seed3_externe.json {'n': 500, 'exact': 37, 'exact_taux': 0.074, 'parse': 498, 'f1_faits': 0.3592}
+q28_nat10_48k_seed3_naturel.json {'n': 300, 'exact': 43, 'exact_taux': 0.1433, 'parse': 299, 'f1_faits': 0.4237}
+q28_nat10_48k_seed3_reel64.json {'n': 61, 'exact': 15, 'exact_taux': 0.2459, 'parse': 61, 'f1_faits': 0.5046}
+q28_nat10_48k_seed3_template_lexical.json {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse': 200, 'f1_faits': 0.9763}
+q28_nat10_48k_seed3_template_random.json {'n': 200, 'exact': 198, 'exact_taux': 0.99, 'parse': 200, 'f1_faits': 0.9927}
+c09dbe05c Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour
+  ```
+
+### 👤 Utilisateur
+
+Agent 5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1 sent a message: 
+Fiche seed3 48k terminée. Livrables créés (aucun fichier existant modifié, aucun commit/git add, en-cours/roadmap/AGENTS/journal non touchés par moi) : reports/rapport-n1-48k-seed3.md (95 lignes) et reports/n1-48k-seed3.json (40 390 o, strict, allow_nan=False, validé sans NaN/Infinity). Chiffres seed3 : réel 15/61 (24,59 %, F1 0,5046, parse 61/61), littérature 43/300 (14,33 %, F1 0,4237, parse 299/300), externe 37/500 (7,40 %, F1 0,3592, parse 498/500), gabarits 198/200 (99,0 %) et 193/200 (96,5 %), parse 200/200. 3 graines 48k : exact 12,67 ± 2,08 (11–15), F1 réel 0,4903 ± 0,0164, littérature 45,00 ± 2,00 (43–47, F1 0,4278 ± 0,0051), externe 31,00 ± 5,29 (27–37, F1 0,3605 ± 0,0024). 40k : exact 14,33 ± 1,53, littérature 43,67 ± 1,53, externe 35,67 ± 3,51. Verdict pré-enregistré positif (4 critères atteints). Arbitrage : 40k meilleur en exact (14,33 vs 12,67) et externe (35,67 vs 31,00), directions cohérentes −3/−1/−1 et −5/−7/−2 ; 48k meilleur en littérature en moyenne (45,00 vs 43,67, F1 0,4278 vs 0,4233) mais direction incohérente (+3/+3/−2, perd à la graine 3) ; F1 réel graine 3 48k 0,5046 = meilleur F1 48k et > moyenne 40k 0,4935, mais sous 40k graine 3 0,5061 (−0,0015) ; moyenne 48k 0,4903 < 40k 0,4935. Variabilité inter-graines 48k nommée : 4 items réel/littérature, 10 items externe, 1–4 gabarits. Contrôles : fuite 0/61 vérifiée (0 égalité, 0 sous-chaîne >25 car. sur 44 000 lignes train_mix10.jsonl) ; déterminisme d'évaluation CPU vérifié sur 2 premiers items réels (2 passages ~/gpu-env/bin/python, JSON identiques champ pour champ a==b True, 0/2 exact, parse 2/2, F1 0,2857) ; déterminisme entraînement non rejoué ; réexécution complète 61 items non faite ; échecs nommés : 48k s3 < 40k s3 en exact/littérature/externe/random, < 48k s2 en littérature/lexical, F1 réel sous 40k s3, parse non parfait 299/300 et 498/500. Liens du rapport vérifiés. Note : git status montre des modifs journal/README.md et journal/sessions/* apparues hors de mes actions (je n'ai pas touché journal/).
+
+### 👤 Utilisateur
+
+Background subagent 5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche seed3 48k et JSON strict créés, validés et transmis au parent
+
+1. **Fait** — 48k graine 3 : réel 15/61 (24,59 %, F1 0,5046, parse 61/61), littérature 43/300 (14,33 %, F1 0,4237, parse 299/300), externe 37/500 (7,40 %, F1 0,3592, parse 498/500), gabarits 198/200 et 193/200 ; verdict pré-enregistré positif ; 3 graines 48k : exact 12,67 ± 2,08, F1 0,4903 ± 0,0164, littérature 45,00 ± 2,00, externe 31,00 ± 5,29 ; 40k : exact 14,33 ± 1,53, littérature 43,67 ± 1,53, externe 35,67 ± 3,51 ; arbitrage : 40k meilleur en exact/externe, 48k meilleur en littérature moyenne, F1 réel s3 48k 0,5046 > moyenne 40k 0,4935 mais < 40k s3 0,5061 ; variabilité inter-graines 48k nommée (4 items réel/littérature, 10 externe).
+2. **Fichiers** — `reports/rapport-n1-48k-seed3.md` (95 lignes) et `reports/n1-48k-seed3.json` (40 390 o, strict `allow_nan=False`) ; aucun fichier existant modifié.
+3. **Mesure** — lecture JSON ciblée + calcul Python des moyennes/écarts-types ddof=1 ; fuite vérifiée sur `train_mix10.jsonl` : 0/61 égalité et sous-chaîne >25 car. ; déterminisme CPU sur 2 items réels : deux passages `~/gpu-env/bin/python tools/n1_neural_rsn.py eval ... --device cpu` donnent `a == b` vraie (0/2 exact, parse 2/2, F1 0,2857) ; JSON rechargeable sans NaN/Infinity ; liens du rapport tous résolus.
+4. **Contrôle négatif** — échoue : 48k s3 < 40k s3 en exact réel (15 vs 16), littérature (43 vs 45), externe (37 vs 39), gabarit random (198 vs 199) ; < 48k s2 en littérature (43 vs 47) et lexical (193 vs 197) ; F1 réel 0,5046 < 40k s3 0,5061 ; moyenne 48k < 40k en exact et externe ; parse non parfait (299/300, 498/500).
+5. **Ce qui pourrait le rendre faux** — faibles effectifs et variabilité inter-graines (10 items en externe, 4 sur réel/littérature), trois graines partageant init/mélange/lr, cibles N1 classique sans gold humain, direction littérature 48k vs 40k incohérente (+3/+3/−2), F1 réel sous 40k s3, externe bas en absolu (7,40 %).
+6. **Limites / non testé** — déterminisme de l'entraînement non rejoué, réexécution complète des 61 items non faite (contrôle sur 2 items), base 32k et contrôles négatifs de référence non réévalués, critère global 50 % exact / F1 0,5 non atteint.
+7. **Prochaine action** — intégrer la ligne d'état et l'arbitrage 3 graines dans `en-cours`/`roadmap` par l'agent parent, puis décider la suite N1 (le critère global 50 % reste non atteint).
+8. **Diff d'état (proposé pour en-cours, ≤ 60 mots)** — « N1 48k graine 3 : verdict pré-enregistré positif (réel 15/61, littérature 43/300, externe 37/500, gabarits 198/193 sur 200). Sur 3 graines : 40k meilleur en exact (14,33 vs 12,67) et externe (35,67 vs 31,00) ; 48k meilleur en littérature (45,00 vs 43,67), direction incohérente ; forte variabilité inter-graines (externe 27–37). Fiche `reports/rapport-n1-48k-seed3.md` + JSON. »
+9. **Commit** — aucun (pas de `git add`).
+10. **Blocage** — aucun.
+
+### 🤖 Assistant
+
+⏵ J'intègre la vague 17 (N1 48k seed 3), mets à jour l'état et committe
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4", "description": "Get counts for wave17", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+1195 fiches → reports/INDEX.md
+  revue de documentation · 1198 fiche(s) · 1675 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1197 fichiers, le disque en a 1198
+     · compteurs : en-cours.md dit 1674 JSON, le disque en a 1675
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour finale des documents (N1 48k 3 graines), commit et push
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [3658 caractères tronqués]`
+
+  ```
+en-cours · 1863 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2802 reports/README.md
+  1195 fiches → reports/INDEX.md
+  revue de documentation · 1198 fiche(s) · 1675 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 violation(s) :
+     · reports/README.md : 2802 mots > budget 2800 (T1)
+  ✅ la page vivante date du dernier commit (2026-12-19)
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je compacte README, committe la vague 17 et pousse
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('reports/README.md'); t=p.read_text()\nfor x in [\"(24/24)\",\"(6/24)\",\"(8/24, contrôles 62/72)\",\"(100 %, 122 j)\",\"(1/24)\",\" (2/30)\",\"(0/30)\",\"(FR)\"]:\n if len(t.split())<=2800: break\n if x in t: t=t.replace(x,\"\",1)\n#  … [1083 caractères tronqués]`
