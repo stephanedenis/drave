@@ -20241,3 +20241,65 @@ MISS README `N1Neural`, 9/61)
 ⏵ Je compacte A6.2/README et committe la vague 7
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **A6.2 — flux, routage, quantification, latence (17–19/12).**'); e=t.index('\\n',s)\nnew=\"- **A6.2 — flux, routage, quantification, latence (17–19/12).** Flux 16,6 Mo = 3,12 % ; … [1910 caractères tronqués]`
+
+  ```
+en-cours · 1802 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A6.2 — flux, routage, quantification, latence (17–19/12).*
+2802 reports/README.md
+  1176 fiches → reports/INDEX.md
+  revue de documentation · 1179 fiche(s) · 1655 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 violation(s) :
+     · reports/README.md : 2802 mots > budget 2800 (T1)
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3892]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-3713 (bash: bash work/nuit-1218/lancer_r21_suite.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Je collecte le commit vague 7 et je vérifie la fin de la suite R21
+
+- **job_output** `{"job_id": "bash-3892", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 reports/r21-concurrents.json
+ create mode 100644 reports/rapport-a6.2-int4-calibration.md
+ create mode 100644 tools/a62_int4_calibration.py
+ create mode 100644 tools/tests/test_a62_int4_calibration.py
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date; echo '--- R21'; tail -6 work/nuit-1218/r21/gist-appris.log 2>/dev/null; ls -l reports/r21-gist-appris.json work/nuit-1218/r21/gist-appris.done work/nuit-1218/r21/suite.done 2>/dev/null; echo '--- SFT'; tail -5 work/nuit-1218/r31-sft.log 2>/dev/null; ls -l work/nuit-1218/r31-sft.do … [215 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 21:24:29 EST
+--- R21
+| wrong_gist | 0.000 | 0.000 | 0.067 | 0.933 | 546 | 476 | 1022 |
+
+fidélité du résumé S2 au code du fait : 0.433
+perte gist_appris vs gist_extractif (exactitude) : 0.867
+
+JSON : reports/r21-gist-appris.json
+-rw-r--r--. 1 stephane stephane 73066 18 déc 21:21 reports/r21-gist-appris.json
+-rw-r--r--. 1 stephane stephane    29 18 déc 21:21 work/nuit-1218/r21/gist-appris.done
+-rw-r--r--. 1 stephane stephane     0 18 déc 21:21 work/nuit-1218/r21/suite.done
+--- SFT
+évaluation du checkpoint initial (base non entraînée)...
+--- N2
+pas   5050 · perte 0.9851 · PPL val 3.269 · 3415 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige les deux budgets (puce A6.2, README) après le commit vague 7
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n if l.startswith('- **A6.2 — flux, routage, quantification, latence'):\n  print('before',len(l.split())); lines[i]='- **A6.2 — flux, routage, … [1353 caractères tronqués]`
