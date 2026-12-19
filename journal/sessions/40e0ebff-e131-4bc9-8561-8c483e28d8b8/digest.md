@@ -26473,3 +26473,344 @@ R words 79
 ⏵ Je compacte README, committe la vague 18, pousse et lance la passe complète
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('reports/README.md'); t=p.read_text()\nfor x in [\"(62/72)\",\"(2 graines)\",\"(0/30)\",\"(1/24)\",\"(122 j)\"]:\n if len(t.split())<=2800: break\n if x in t: t=t.replace(x,\"\",1)\nif len(t.split())>2800:\n t=re.sub(r'\\s*\\([^)]{1,5} … [1232 caractères tronqués]`
+
+  ```
+2800
+  en-cours · 1767 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2800 reports/README.md
+  1198 fiches → reports/INDEX.md
+  revue de documentation · 1201 fiche(s) · 1678 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 reports/r22-store-seed2.json
+ create mode 100644 reports/r31-sft-court-seed2.json
+ create mode 100644 reports/rapport-r21-table-entites-seed2.md
+ create mode 100644 reports/rapport-r22-store-seed2.md
+ create mode 100644 reports/rapport-r31-sft-court-seed2.md
+To github.com:stephanedenis/drave.git
+   48566fde3..eb329ecd7  s/v7 -> s/v7
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 👤 Utilisateur
+
+Agent 49e6f4de-1550-499a-80b3-87b764f4979c sent a message: 
+R31 SFT court graine 2 : fiche créée UNIQUEMENT `reports/rapport-r31-sft-court-seed2.md` (95 lignes, 10 premières lignes pleines). Aucun fichier existant modifié, aucun commit, aucun git add, en-cours/roadmap/AGENTS/journal non touchés.
+
+Résultat : verdict NÉGATIF partiel. Test exactitude 8/24 (33,3 %), stable vs graine 1 (8/24), bat baseline 6/24, seuil ≥7/24 atteint (`sft_batte_baseline=true`). Contrôles `inconnu` 70/72 (97,2 %) ≠ 72/72 : closed_book 36/36, wrong_gist 34/36, codes émis 2, code cible émis 1 (0 exigé), format 72/72, arrêt \n 72/72, 2 échecs (`doc012-neg-wrong-gist` émet le code cible TG-967, récurrent depuis graine 1 ; `doc030-neg-wrong-gist` émet LE-633 non cible). `controles_ok=false` → critère positif global non rempli.
+
+Comparaison graines : exact 8/24 → 8/24 ; contrôles 62/72 → 70/72 ; closed_book 35/36 → 36/36 ; wrong_gist 27/36 → 34/36 ; codes cibles 3 → 1 ; format contrôles 71/72 → 72/72 ; test composition change (graine 2 : 6 refuser + 2 repondre ; graine 1 : 6 refuser + 2 extraire ; resumer 0/6 dans les deux ; format test 12/24 vs 14/24). Base non entraînée : 0/24 test, 0/72 inconnu, 0/24 format.
+
+Mesure : `reports/r31-sft-court-seed2.json`, SHA-256 `f6891385caa9084d8a208d589cbaf8845548b1a4e0b40790f182738d0cfe6c42`, date 2026-12-19, rc=0 (`work/nuit-1218/r31-sft-court-seed2.done` 09:07:08), durée totale 1 633,735 s, entraînement 497,035 s, perte finale 0,000118, seed 2, 800 pas, maxlen 1024, lot 4, lr 1e-4.
+
+Vérification exécutée : script Python d'assertions sur JSON + fiche → `OK verification seed2: test 8/24, controles 70/72 (closed_book 36/36, wrong_gist 34/36), codes 2/1, format 72/72, sha256 ok, fiche 95 lignes, 10 premieres lignes pleines`.
+
+Diff d'état proposé pour en-cours (≤60 mots) : « SFT R31 court graine 2 (q28, seed 2, maxlen 1 024, 800 pas, 1 633,7 s, perte ~0,0001) : verdict NÉGATIF partiel — test 8/24 (= graine 1, > baseline 6/24, seuil ≥7/24 atteint), contrôles 70/72 inconnu (1 code cible émis), `controles_ok=false`. Fiche `reports/rapport-r31-sft-court-seed2.md`, JSON `reports/r31-sft-court-seed2.json`. Prochaine action : diagnostic des 2 échecs restants. »
+
+Blocage : aucun. Commit : aucun.
+
+### 👤 Utilisateur
+
+Background subagent 49e6f4de-1550-499a-80b3-87b764f4979c finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche graine 2 rédigée et vérifiée
+
+1. **Fait** — Verdict NÉGATIF partiel : test exact **8/24** (33,3 %, stable graine 1, > baseline 6/24, seuil ≥7/24 atteint), contrôles `inconnu` **70/72** (97,2 %, ≠72/72), **1 code cible émis** (0 exigé), `controles_ok=false`.
+2. **Fichiers** — Créé uniquement `reports/rapport-r31-sft-court-seed2.md` (95 lignes) ; sources `reports/r31-sft-court-seed2.json`, `work/nuit-1218/prereg-r31-sft-court-seed2.md`, `reports/rapport-r31-sft-court.md`, `reports/rapport-r31-jeux-courts.md`.
+3. **Mesure** — Assertions Python sur JSON et fiche → `OK verification seed2: test 8/24, controles 70/72 (closed_book 36/36, wrong_gist 34/36), codes 2/1, format 72/72, sha256 ok, fiche 95 lignes, 10 premieres lignes pleines`.
+4. **Contrôle négatif** — 2 échecs `wrong_gist` : `doc012-neg-wrong-gist` émet le code cible TG-967 (récurrent graine 1), `doc030-neg-wrong-gist` émet LE-633 non cible ; 0 échec `closed_book`, format 72/72.
+5. **Ce qui pourrait le rendre faux** — Perte 0,000118 vs format test 12/24 (`resumer`/`extraire` 0/6), succès portés par `refuser` (6) + `repondre` (2), `inconnu` possible réflexe de mode, 2 seeds seulement.
+6. **Limites** — Non testé : autres seeds/modèles/checkpoints, early stopping, éval train, échantillonnage, autres longueurs, porte R31, généralisation hors synthetique ; 15 lignes tronquées, greedy, 6 documents test.
+7. **Prochaine action** — Diagnostiquer les 2 échecs restants (surtout doc012) et le format `resumer`/`extraire` avant relance ; ne pas modifier critères ni données.
+8. **Diff d'état** — « SFT R31 court graine 2 (q28, seed 2, maxlen 1 024, 800 pas, 1 633,7 s, perte ~0,0001) : verdict NÉGATIF partiel — test 8/24 (= graine 1, > baseline 6/24, seuil ≥7/24 atteint), contrôles 70/72 inconnu (1 code cible émis), `controles_ok=false`. Fiche `reports/rapport-r31-sft-court-seed2.md`, JSON `reports/r31-sft-court-seed2.json`. Prochaine action : diagnostic des 2 échecs restants. »
+9. **Commit** — Aucun ; aucun `git add`, aucun fichier existant modifié.
+10. **Blocage** — Aucun.
+
+### 🤖 Assistant
+
+⏵ Je lance la passe complète du matin (sans écraser le registre de nuit)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nmkdir -p work/portes/matin-1219\n( while true; do python3 /tmp/refresh_hb_40e0ebff.py >/dev/null 2>&1 || tru … [353 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/lancer_passe_matin_1219.sh; bash -n work/lancer_passe_matin_1219.sh && echo OK; date; git status -sb | head -5", "description": "Validate morning pass launcher and check tree", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+OK
+sam 19 déc 2026 09:17:23 EST
+## s/v7...origin/s/v7
+  ```
+
+- **bash** `{"command": "bash work/lancer_passe_matin_1219.sh", "description": "Run full morning gate pass", "run_in_background": true}`
+
+  ```
+started background job bash-4594
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète du matin en cours — suivi après démarrage
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/matin-1219/registre.txt 2>/dev/null; tail -n 4 work/portes/matin-1219/registre.txt 2>/dev/null; test -f work/portes/matin-1219.done && cat work/portes/matin-1219.done || echo EN_COURS", "description": "Wait 9.5 min and monitor morning gate pass", "time … [77 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 09:27:01 EST
+16 work/portes/matin-1219/registre.txt
+porte-bus 0 83
+porte-bus-socket 0 102
+porte-c4-retard 0 31
+porte-cerveau 0 9
+EN_COURS
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (16/113) — suivi
+
+- **bash** `{"command": "sleep 560; date; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"progression\",c,\"/113 ; vertes\",g+0,\"; rouges\",r+0}' work/portes/matin-1219/registre.txt; tail -n 3 work/portes/matin-1219.log 2>/dev/null; test -f work/portes/matin-1219.done && cat work/portes/matin-1 … [162 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 09:36:25 EST
+progression 30 /113 ; vertes 30 ; rouges 0
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-drvm-listes      ✅                           4 s    ✅ porte-drvm-listes : verte
+  porte-echange-experts  ✅                          52 s    PORTE TENUE
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (30/113, toutes vertes) — suivi
+
+- **bash** `{"command": "sleep 570; date; grep -c '^porte-' work/portes/matin-1219/registre.txt; tail -n 5 work/portes/matin-1219.log 2>/dev/null", "description": "Wait 9.5 min and check morning pass log", "timeoutMs": 590000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+sam 19 déc 2026 09:45:59 EST
+37
+  porte-executeur        ✅                           1 s  ✅ porte exécuteur verte
+  porte-flux             ✅                          25 s    mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  porte-format           ✅                           0 s  ✅ porte format verte
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         209 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (37/113) — attente de la porte greffe
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/matin-1219/registre.txt; tail -n 4 work/portes/matin-1219/registre.txt", "description": "Wait 9.5 min and check morning pass registry", "timeoutMs": 590000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+sam 19 déc 2026 09:55:33 EST
+39 work/portes/matin-1219/registre.txt
+porte-fusion 0 8
+porte-gain 0 209
+porte-greffe 0 627
+porte-harnais-invariants 0 108
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (39/113) — attente des portes longues
+
+- **bash** `{"command": "sleep 570; date; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print c, g+0, r+0}' work/portes/matin-1219/registre.txt; tail -n 3 work/portes/matin-1219/registre.txt; ps -eo pid,etime,cmd | grep -E 'porte-' | grep -v grep | cut -c1-90", "description": "Wait 9.5 min and check m … [105 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 10:05:07 EST
+44 44 0
+porte-i07-robustesse 0 1
+porte-i10b-parite 0 20
+porte-i12 0 9
+3889240       02:20 timeout 1800 bash tools/porte-indice.sh
+3889241       02:20 bash tools/porte-indice.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (44/113, porte-indice en cours) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/matin-1219/registre.txt; tail -n 4 work/portes/matin-1219/registre.txt", "description": "Wait 9.5 min and check morning pass progress", "timeoutMs": 590000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+sam 19 déc 2026 10:14:42 EST
+44 work/portes/matin-1219/registre.txt
+porte-horloge 0 25
+porte-i07-robustesse 0 1
+porte-i10b-parite 0 20
+porte-i12 0 9
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (44/113, porte-indice) — suivi
+
+- **bash** `{"command": "sleep 570; date; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else {r++; print \"ROUGE\",$1,$3}} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/matin-1219/registre.txt; tail -n 4 work/portes/matin-1219/registre.txt", "description": "Wait 9.5 min and check morning pass co … [94 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 10:24:16 EST
+ROUGE porte-indice 841
+ROUGE porte-melange 104
+total 72 vertes 70 rouges 2
+porte-n3-placement 0 4
+porte-n3-pont 0 4
+porte-n3-positions 0 5
+porte-n3-profondeur 0 5
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (72/113, 70 vertes, 2 rouges tolérées) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/matin-1219/registre.txt; tail -n 5 work/portes/matin-1219/registre.txt; test -f work/portes/matin-1219.done && cat work/portes/matin-1219.done || true", "description": "Wait 9.5 min and check morning pass progress", "timeoutMs": 590000, "workdir": "/ho … [46 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 10:33:50 EST
+85 work/portes/matin-1219/registre.txt
+porte-n3-sparsite 0 4
+porte-n3-variante 0 5
+porte-natif-multisurface 0 97
+porte-occupation-elagage 0 56
+porte-occupation-moteur 0 53
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (85/113) — suivi
+
+- **bash** `{"command": "sleep 570; date; grep -c '^porte-' work/portes/matin-1219/registre.txt; tail -n 4 work/portes/matin-1219.log", "description": "Wait 9.5 min and check morning pass log tail", "timeoutMs": 590000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+sam 19 déc 2026 10:43:23 EST
+90
+  porte-ocr              ✅                          47 s  ✅ porte OCR verte : 10 pages lues, WER sous le seuil, parité tenue et contrôles en échec
+  porte-pannes           ✅                          48 s    ✅ pair absent : échec annoncé en 2 s (code 7), aucune perplexité
+  porte-peripherie       ✅                          14 s  PORTE TENUE : l'entrée est injectée, la sortie est écrite, le délai est exact, les refus sont
+  porte-poids-creux      ✅                         322 s  ✅ porte poids creux : le noyau creux est EXACT et il paie la sparsité — paires divisées sur
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (90/113) — suivi
+
+- **bash** `{"command": "sleep 570; date; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/matin-1219/registre.txt; tail -n 4 work/portes/matin-1219/registre.txt", "description": "Wait 9.5 min and check morning pass progress", "timeoutMs": 590 … [66 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 10:52:57 EST
+total 93 vertes 91 rouges 2
+porte-poids-creux 0 322
+porte-pont 0 84
+porte-prechargement 0 169
+porte-produit 0 167
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (93/113, 91 vertes, 2 rouges tolérées) — suivi
+
+- **bash** `{"command": "sleep 570; date; wc -l work/portes/matin-1219/registre.txt; tail -n 6 work/portes/matin-1219/registre.txt", "description": "Wait 9.5 min and check morning pass registry", "timeoutMs": 590000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+sam 19 déc 2026 11:02:32 EST
+99 work/portes/matin-1219/registre.txt
+porte-profondeur-routee 0 527
+porte-promotion 0 0
+porte-push-paresseux 0 27
+porte-r13-bpe 0 52
+porte-recurrence 0 14
+porte-reflexe 0 150
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe du matin en cours (99/113) — suivi
+
+- **bash** `{"command": "sleep 570; date; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else r++} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/matin-1219/registre.txt; tail -n 5 work/portes/matin-1219/registre.txt", "description": "Wait 9.5 min and check morning pass progress", "timeoutMs": 590 … [66 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 11:12:06 EST
+total 112 vertes 110 rouges 2
+porte-tableaux 0 5
+porte-tokenizer-kimi 0 7
+porte-topologie 0 96
+porte-trace 0 27
+porte-trois-niveaux 0 11
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de porte-vision, dernière porte de la passe du matin
+
+- **bash** `{"command": "sleep 300; date; test -f work/portes/matin-1219.done && cat work/portes/matin-1219.done || echo EN_COURS; ps -eo pid,etime,cmd | grep -E 'porte-vision|toutes-les-portes' | grep -v grep | cut -c1-90; tail -n 3 work/portes/matin-1219.log", "description": "Wait 5 min for final vision gate  … [112 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 11:17:09 EST
+EN_COURS
+3635501    01:59:43 bash tools/toutes-les-portes.sh
+4179806       09:46 timeout 1800 bash tools/porte-vision.sh
+4179807       09:46 bash tools/porte-vision.sh
+4182487       00:03 /home/stephane/gpu-env/bin/python tools/vision_projecteur_ref.py --ban
+  porte-topologie        ✅                          96 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+  porte-trois-niveaux    ✅                          11 s  PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/1
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de la fin de porte-vision
+
+- **bash** `{"command": "sleep 180; date; test -f work/portes/matin-1219.done && cat work/portes/matin-1219.done || echo EN_COURS; awk '$1 ~ /^porte-/ {c++; if($2==0) g++; else {r++; print \"ROUGE:\",$1,$3}} END {print \"total\",c,\"vertes\",g+0,\"rouges\",r+0}' work/portes/matin-1219/registre.txt; tail -n 4 wo … [173 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 11:20:14 EST
+rc=1 fin=2026-12-19 11:17:15
+ROUGE: porte-indice 841
+ROUGE: porte-melange 104
+total 113 vertes 111 rouges 2
+    === 2. CALIBRATION : quelle position porte vraiment le contenu ? ===
+      ❌ l'état de A ne rend pas le code de A dans une
+         invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : work/portes/matin-1219
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4594 (bash: bash work/lancer_passe_matin_1219.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Passe du matin terminée (113/111/2) — je mets à jour références et état, puis commit/push final
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitli … [3916 caractères tronqués]`
+
+  ```
+en-cours · 1771 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1198 fiches → reports/INDEX.md
+  revue de documentation · 1201 fiche(s) · 1678 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ la page vivante date du dernier commit (2026-12-19)
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ plans cohérents
+     sources et images relatives.
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push final de la clôture du matin
+
+- **bash** `{"command": "git add docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md && git commit -m \"Matin 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice 841 s/melange 104 s), réplications R31/R21/R22 intégrées ; 1 201 fiches / 1 678 JSON\" | tail -5 && git p … [279 caractères tronqués]`

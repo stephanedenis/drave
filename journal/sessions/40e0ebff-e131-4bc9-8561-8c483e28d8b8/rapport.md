@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 23.8 h |
+| Durée | 25.9 h |
 | Tours | 4 |
-| Messages | 1137 |
-| Appels d'outils | 1167 |
-| Fichiers touchés | 61 |
-| Commandes | 936 |
+| Messages | 1158 |
+| Appels d'outils | 1186 |
+| Fichiers touchés | 62 |
+| Commandes | 954 |
 | Sous-agents | 69 |
-| Commits | 39 |
+| Commits | 40 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -174,7 +174,7 @@ Les décisions restantes (run 30B
 
 ### Tour 4 — continue jusqu'à midi
 
-*22 appels d'outils.* Actions notables :
+*41 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check date, git state and session status
@@ -190,11 +190,11 @@ Les décisions restantes (run 30B
 - bash — Wait 3 min for table seed2 completion
 - sous-agent — Rapport R21 table seed2
 - bash — Wait 5 min and check store seed2/SFT seed2
-- … et 8 autres
+- … et 22 autres
 
 **Synthèse produite :**
 
-⏵ Je compacte README, committe la vague 18, pousse et lance la passe complète
+⏵ Commit/push final de la clôture du matin
 
 ## 3. Travail accompli
 
@@ -263,6 +263,7 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-table-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r22-store-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_replic_12h.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -378,7 +379,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 896 autres
+- … et 914 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -565,4 +566,5 @@ Les décisions restantes (run 30B
 - Nuit 19/12 vague 17 — N1 48k seed3 15/61 (48k 3 graines 12,67 ± 2,08 ; 40k 14,33 ± 1,53), tous runs GPU finis ; 1 198 fiches / 1 675 JSON" | tail -5 && git push
 - Nuit 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice/melange), état et références à jour ; 17 vagues mesurées ; 1 198 fiches / 1
 - Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON" | tail -5 && git push orig
+- Matin 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice 841 s/melange 104 s), réplications R31/R21/R22 intégrées ; 1 201 fiches / 
 

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,17 +13,18 @@
 | 01:43 | `f8cfb2538` | Nuit 19/12 vague 14 — SFT R31 court 8/24 (>6/24) mais contrôles 62/72 (3 codes cibles) → négatif partiel ; 1 191 fiches / 1 668 JSON | `R31-restitution-sft.md`, `en-cours.md`, `README.md` (+13) |
 | 03:03 | `5a8025695` | Nuit 19/12 vague 15 — N1 48k s2 (12/61, litt. 47/300), N2 3mo négatif 3,5783, R22 relecture 100 % (122 j), filtre 12 s reconstitué ; 1 195 fiches / 1 673 JSON | `N2-distillation.md`, `R22-memoire-episodique.md`, `index.md` (+33) |
 | 03:35 | `90c6cdd69` | Nuit 19/12 vague 16 — N1 40k seed3 16/61 (3 graines 14,33 ± 1,53), filtre 16 s seed2 83,3 % ; 1 197 fiches / 1 674 JSON | `R21-memoire-travail-gist.md`, `en-cours.md`, `manques.md` (+20) |
+| 09:13 | `eb329ecd7` | Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON | `R21-memoire-travail-gist.md`, `R22-memoire-episodique.md`, `R31-restitution-sft.md` (+27) |
 
 ## Chiffres du jour
 
-`83,3 %` · `16 s` · `100 %` · `12 s` · `3,5783` · `2,6864` · `0,0039` · `3,24 Mo`
+`96,7 %` · `83,3 %` · `16 s` · `100 %` · `12 s` · `3,5783` · `2,6864` · `0,0039` · `3,24 Mo`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `0bc13247-f398-4cf4-be8d-c661ce4a2480` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 02:32, 0.1 h) → [rapport](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/rapport.md) · [digest](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/digest.md)
-- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 23.8 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 25.9 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `49e6f4de-1550-499a-80b3-87b764f4979c` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 09:09, 0.1 h) → [rapport](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/rapport.md) · [digest](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/digest.md)
 - `5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 04:17, 0.1 h) → [rapport](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/rapport.md) · [digest](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/digest.md)
 - `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` — Dépôt : /home/stephane/Data13TB/stepha (début 2026-12-19 00:48, 0.1 h) → [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md)
@@ -57,8 +58,11 @@
 - [reports/rapport-r21-filtre.md](../../reports/rapport-r21-filtre.md)
 - [reports/rapport-r21-gist-16sections.md](../../reports/rapport-r21-gist-16sections.md)
 - [reports/rapport-r21-gist-appris-160.md](../../reports/rapport-r21-gist-appris-160.md)
+- [reports/rapport-r21-table-entites-seed2.md](../../reports/rapport-r21-table-entites-seed2.md)
 - [reports/rapport-r22-memoire-episodique.md](../../reports/rapport-r22-memoire-episodique.md)
+- [reports/rapport-r22-store-seed2.md](../../reports/rapport-r22-store-seed2.md)
 - [reports/rapport-r22-store.md](../../reports/rapport-r22-store.md)
+- [reports/rapport-r31-sft-court-seed2.md](../../reports/rapport-r31-sft-court-seed2.md)
 - [reports/rapport-r31-sft-court.md](../../reports/rapport-r31-sft-court.md)
 
 <!-- notes -->

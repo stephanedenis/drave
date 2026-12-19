@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **19 session(s)** · **4 thème(s)**
+**10 commits** · **19 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 2 | [distribue.md](distribue.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 5 | [mesures.md](mesures.md) |
+| mesures | 6 | [mesures.md](mesures.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
@@ -21,7 +21,7 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `0bc13247-f398-4cf4-be8d-c661ce4a2480` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:32 | 0.1 h | [rapport](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/rapport.md) · [digest](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 23.8 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 25.9 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `49e6f4de-1550-499a-80b3-87b764f4979c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 09:09 | 0.1 h | [rapport](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/rapport.md) · [digest](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/digest.md) |
 | `5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 04:17 | 0.1 h | [rapport](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/rapport.md) · [digest](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/digest.md) |
 | `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 00:48 | 0.1 h | [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md) |
@@ -53,6 +53,7 @@
 | 03:39 | `c09dbe05c` | Nuit 19/12 — correction budget reports/README (≤2 800 mots), état à jour |
 | 04:30 | `9986ccc7e` | Nuit 19/12 vague 17 — N1 48k seed3 15/61 (48k 3 graines 12,67 ± 2,08 ; 40k 14,33 ± 1,53), tous runs GPU finis ; 1 198 fiches / 1 675 JSON |
 | 06:40 | `48566fde3` | Nuit 19/12 clôture — passe complète 113 portes (111 vertes, 2 rouges tolérées indice/melange), état et références à jour ; 17 vagues mesurées ; 1 198 fiches / 1 675 JSON |
+| 09:13 | `eb329ecd7` | Matin 19/12 vague 18 — réplications : R31 court s2 8/24 (70/72), R21 table s2 30/30, R22 store s2 96,7 % ; 1 201 fiches / 1 678 JSON |
 
 ## Le récit de la journée (écrit à la main)
 
