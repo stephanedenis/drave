@@ -13,7 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
-| **2026-12-19** | [2026-12-19/README.md](2026-12-19/README.md) | [mesures](2026-12-19/mesures.md) |
+| **2026-12-19** | [2026-12-19/README.md](2026-12-19/README.md) | [distribue](2026-12-19/distribue.md) · [mesures](2026-12-19/mesures.md) |
 | **2026-12-18** | [2026-12-18/README.md](2026-12-18/README.md) | [distribue](2026-12-18/distribue.md) · [docs](2026-12-18/docs.md) · [memoire](2026-12-18/memoire.md) · [mesures](2026-12-18/mesures.md) · [modele](2026-12-18/modele.md) · [moteur](2026-12-18/moteur.md) · [portes](2026-12-18/portes.md) |
 | **2026-12-17** | [2026-12-17/README.md](2026-12-17/README.md) | [attention](2026-12-17/attention.md) · [distribue](2026-12-17/distribue.md) · [docs](2026-12-17/docs.md) · [memoire](2026-12-17/memoire.md) · [mesures](2026-12-17/mesures.md) · [modele](2026-12-17/modele.md) · [moteur](2026-12-17/moteur.md) · [portes](2026-12-17/portes.md) |
 | **2026-12-16** | [2026-12-16/README.md](2026-12-16/README.md) | [distribue](2026-12-16/distribue.md) · [docs](2026-12-16/docs.md) · [memoire](2026-12-16/memoire.md) · [mesures](2026-12-16/mesures.md) · [modele](2026-12-16/modele.md) · [moteur](2026-12-16/moteur.md) · [portes](2026-12-16/portes.md) |
@@ -221,7 +221,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3eff10a6` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:35 | 0.2 h | 1 | 38 | 4 | 0 | [rapport](sessions/3eff10a6-0572-417c-8241-66bdf0d72f33/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
-| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 17.7 h | 3 | 1089 | 57 | 33 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
+| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 18.2 h | 3 | 1101 | 57 | 34 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
 | `412fbc00` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | 1 | 11 | 0 | 0 | [rapport](sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
 | `4236535e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | 1 | 25 | 0 | 0 | [rapport](sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) |
@@ -435,6 +435,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `c04338eb` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 15:25 | 0.1 h | 1 | 31 | 3 | 0 | [rapport](sessions/c04338eb-6543-4e58-ba47-bebcd6c24fec/rapport.md) |
 | `c0ba5e11` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:25 | 0.2 h | 1 | 42 | 2 | 0 | [rapport](sessions/c0ba5e11-7a78-494e-8a6d-53c85a3414f0/rapport.md) |
 | `c0ced085` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 21:52 | 0.2 h | 1 | 31 | 4 | 0 | [rapport](sessions/c0ced085-db23-4b22-882b-07eb761af2e5/rapport.md) |
+| `c1163036` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 03:25 | 0.1 h | 1 | 22 | 1 | 0 | [rapport](sessions/c1163036-a2e4-4f3c-b7c6-a24c57c2dd53/rapport.md) |
 | `c25f97d1` | Tu travailles dans le dépôt | 2026-09-30 11:47 | 0.2 h | 1 | 104 | 1 | 0 | [rapport](sessions/c25f97d1-9a4d-41da-b983-004f793afe43/rapport.md) |
 | `c27ff712` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 0.9 h | 1 | 67 | 3 | 0 | [rapport](sessions/c27ff712-ac49-4750-90d4-76f59bedb5ca/rapport.md) |
 | `c291af5e` | Tu es un sous-agent du | 2026-12-17 09:27 | 0.4 h | 1 | 61 | 3 | 0 | [rapport](sessions/c291af5e-c20f-4639-914a-f93b30f455f2/rapport.md) |
@@ -486,7 +487,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `dcaa24d6` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.0 h | 1 | 13 | 0 | 0 | [rapport](sessions/dcaa24d6-0017-4382-be21-8244c0fb9b7a/rapport.md) |
 | `dd47f605` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 21:32 | 0.0 h | 1 | 18 | 0 | 0 | [rapport](sessions/dd47f605-b2bc-4ea9-aa8c-c2ce44989180/rapport.md) |
 | `ddf8d740` | Tâche autonome de mesure, dans | 2026-10-22 08:28 | 0.1 h | 1 | 14 | 0 | 0 | [rapport](sessions/ddf8d740-9433-4f97-a5d8-38bd92bd45f6/rapport.md) |
-| `deb3259c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:56 | 0.1 h | 1 | 30 | 0 | 0 | [rapport](sessions/deb3259c-0de3-410f-a4d9-adea66d925cb/rapport.md) |
+| `deb3259c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:56 | 0.2 h | 1 | 35 | 1 | 0 | [rapport](sessions/deb3259c-0de3-410f-a4d9-adea66d925cb/rapport.md) |
 | `dee95cb2` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 15:25 | 0.1 h | 1 | 13 | 0 | 0 | [rapport](sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/rapport.md) |
 | `df1b1098` | Tu es relecteur visuel de | 2026-10-31 17:52 | 0.0 h | 1 | 0 | 0 | 0 | [rapport](sessions/df1b1098-d54e-4763-bfc2-2a8cc1498cec/rapport.md) |
 | `e00180d0` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.2 h | 1 | 28 | 1 | 0 | [rapport](sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md) |

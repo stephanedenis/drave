@@ -24832,3 +24832,307 @@ OVER 84 - **R / D / décisions (17–19/12).** **R31** difficile 6/24,
 ⏵ Je compacte la puce R et committe la vague 15
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\ns=t.index('- **R / D / décisions'); e=t.index('\\n',s)\nnew=\"- **R / D / décisions (17–19/12).** **R31** difficile 6/24, courts, **SFT long 1/24, court 8/24 (contrôles 62/72)** ; **R21** tab … [1794 caractères tronqués]`
+
+  ```
+R words 75
+  en-cours · 1846 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  1192 fiches → reports/INDEX.md
+  revue de documentation · 1195 fiche(s) · 1673 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+2797 reports/README.md
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 reports/r22-store.json
+ create mode 100644 reports/rapport-n1-48k-seed2.md
+ create mode 100644 reports/rapport-n2-3mo.md
+ create mode 100644 reports/rapport-r21-filtre.md
+ create mode 100644 reports/rapport-r22-memoire-episodique.md
+RC:0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie N1 40k seed3 (évals), le filtre seed2 et le rapport en cours
+
+- **bash** `{"command": "date; echo '--- N1 40k seed3'; tail -5 work/nuit-1218/n1/status-seed3.log; ls -l work/nuit-1218/n1/*40k_seed3*.json 2>/dev/null; echo '--- 48k seed3'; tail -2 work/nuit-1218/n1/status-seed3-48k.log 2>/dev/null; echo '--- report filtre2'; ls -l reports/rapport-r21-filtre-16sections-seed2 … [185 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:07:30 EST
+--- N1 40k seed3
+[2026-12-19 02:33:02] N1 40k seed3 : début
+[2026-12-19 02:53:23] sft 40k seed3 rc=0
+[2026-12-19 02:54:08] eval q28_nat10_40k_seed3_reel64 rc=0
+[2026-12-19 03:03:41] eval q28_nat10_40k_seed3_naturel rc=0
+-rw-r--r--. 1 stephane stephane 5252 19 déc 03:03 work/nuit-1218/n1/q28_nat10_40k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4210 19 déc 02:54 work/nuit-1218/n1/q28_nat10_40k_seed3_reel64.json
+--- 48k seed3
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+--- report filtre2
+-rw-------. 1 stephane stephane 24338 19 déc 03:07 reports/rapport-r21-filtre-16sections-seed2.md
+--- git
+5a8025695 Nuit 19/12 vague 15 — N1 48k s2 (12/61, litt. 47/300), N2 3mo négatif 3,5783, R22 relecture 100 % (122 j), filtre 12 s reconstitué ; 1 195 fiches / 1 673 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis les premiers résultats de N1 40k seed 3
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,glob,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*40k_seed3*.json')):\n d=json.load(open(f)); print(pathlib.Path(f).name, {k:d.get(k) for k in ('n','exact','exact_taux','parse','f1_faits')})\nPY", "description": "Read N1 40k seed3 partial metrics" … [63 caractères tronqués]`
+
+  ```
+q28_nat10_40k_seed3_naturel.json {'n': 300, 'exact': 45, 'exact_taux': 0.15, 'parse': 299, 'f1_faits': 0.4275}
+q28_nat10_40k_seed3_reel64.json {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse': 61, 'f1_faits': 0.5061}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de N1 40k seed3 (externe) et clôture du rapport filtre seed2
+
+- **bash** `{"command": "sleep 420; date; echo '--- N1 40k seed3'; tail -5 work/nuit-1218/n1/status-seed3.log; ls -l work/nuit-1218/n1/*40k_seed3*.json 2>/dev/null; echo '--- 48k seed3'; tail -3 work/nuit-1218/n1/status-seed3-48k.log 2>/dev/null; tail -1 work/nuit-1218/n1/sft_48000_seed3.log 2>/dev/null; echo ' … [186 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:14:48 EST
+--- N1 40k seed3
+[2026-12-19 02:33:02] N1 40k seed3 : début
+[2026-12-19 02:53:23] sft 40k seed3 rc=0
+[2026-12-19 02:54:08] eval q28_nat10_40k_seed3_reel64 rc=0
+[2026-12-19 03:03:41] eval q28_nat10_40k_seed3_naturel rc=0
+-rw-r--r--. 1 stephane stephane 5252 19 déc 03:03 work/nuit-1218/n1/q28_nat10_40k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4210 19 déc 02:54 work/nuit-1218/n1/q28_nat10_40k_seed3_reel64.json
+--- 48k seed3
+[2026-12-19 02:30:14] eval q28_nat10_48k_seed3_template_random rc=1
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+FileNotFoundError: [Errno 2] No such file or directory: 'work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed3.pt'
+--- git
+5a8025695 Nuit 19/12 vague 15 — N1 48k s2 (12/61, litt. 47/300), N2 3mo négatif 3,5783, R22 relecture 100 % (122 j), filtre 12 s reconstitué ; 1 195 fiches / 1 673 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent deb3259c-0de3-410f-a4d9-adea66d925cb sent a message: 
+Fiche créée : reports/rapport-r21-filtre-16sections-seed2.md (280 lignes, 10 premières lignes = chiffre/mesure/dispositif/contrôle négatif/ce qui pourrait le rendre faux). Seul fichier créé ; aucun fichier existant modifié, aucun git add, aucun commit. git status : ?? reports/r21-filtre-16sections-seed2.json et ?? reports/rapport-r21-filtre-16sections-seed2.md.
+
+Chiffres seed2 vérifiés depuis JSON (resume == détails recalculés) : filtre 83,3 % (25/30), citation_2 43,3 % (13/30), bm25 83,3 % (25/30), bm25_top3 96,7 % (29/30, code inventé 3,3 % 1/30, citation_2 0/30), filtre_section 83,3 % (25/30), full 16,7 % (5/30, code inventé 70,0 % 21/30), closed_book 0/30 et refus 100 % (30/30), instrument 30/30 précision 1,0 ; full 20/30 entrées à 6 144. Moyennes 2 graines 16 sections : filtre 88,3 % (53/60), bm25_top3 98,3 % (59/60), full 16,7 % stable (10/60), troncature 20/30 stable (40/60).
+
+Écarts/détails JSON identifiés et documentés : filtre == bm25 30/30 identiques (comme graine 1) ; échecs filtre seed2 doc04, doc11, doc12, doc18, doc22 disjoints de seed1 doc01/doc25 (7 docs changent, solde −3 cas) ; filtre_section mêmes 5 échecs doc00/06/13/14/15 que seed1, sortie « (section 16) » ; bm25_top3 seul échec doc26 invente KF-702 ; full bons = doc03 (4849, non tronqué), doc09 (6037, non tronqué), doc15/17/21 (tronqués), 4/30 abstentions doc19/24/28/29 non comptées par refus, 20/30 tronqués tous citation null ; date JSON codée en dur 2026-12-04 alors que run fini 2026-12-19 02:53:54 EST (rc=0, .done, prereg 02:34) ; JSON non suivi Git. Comparaison appariée 12→16 seed2 (r21-filtre-seed2.json) : full 6,7 % → 16,7 %, troncature 3/30 → 20/30, codes inventés 93,3 % → 70,0 %, bras locaux inchangés. 32 sections non mesuré (OOM côté gist).
+
+Rapport 10 lignes :
+⏵ Fiche R21 filtre 16 sections graine 20261204 rédigée et vérifiée
+1. fait — R21 filtre 16 sections graine 20261204 : filtre 83,3 % (25/30), bm25_top3 96,7 % (29/30), full 16,7 % (5/30), 20/30 tronqués ; moyenne 2 graines filtre 88,3 %, bm25_top3 98,3 %, full 16,7 % stable.
+2. fichiers — créé reports/rapport-r21-filtre-16sections-seed2.md ; sources reports/r21-filtre-16sections-seed2.json, work/nuit-1218/prereg-r21-filtre-16s-seed2.md, reports/rapport-r21-filtre-16sections.md, reports/rapport-r21-filtre.md.
+3. mesure — python3 JSON resume vs details recalculés : {'filtre': 25, 'filtre_section': 25, 'bm25': 25, 'bm25_top3': 29, 'full': 5, 'closed_book': 0}, full tronqué 20, instrument 30/30 ; rc=0, fin 2026-12-19 02:53:54 EST.
+4. contrôle négatif — closed_book 0/30, 30/30 refus, 0 code inventé ; full 21/30 codes inventés, 4/30 abstentions non comptées par refus ; filtre_section 5/30 sans code.
+5. ce qui pourrait le rendre faux — troncature non étiquetée (20/30 full), date JSON codée en dur 2026-12-04, métriques sous-chaîne/regex (refus rate 4 abstentions, citation_2 deviné), filtre=bm25 identiques 30/30, 2 graines n=30.
+6. limites — 32 sections OOM non mesuré, documents synthétiques, un modèle 3B bf16 greedy 64, une entité/question/lexique fixés à la main, autres graines/corpus/modèles non testés.
+7. prochaine action — acter R2.1 deux graines à 16 sections ; ajouter drapeau tronque, compteur d'abstentions et étiquette de section ; séparer filtre de bm25 ; 32 sections avec budget VRAM tenant.
+8. diff d'état (ligne pour en-cours, ≤ 60 mots) — R2.1 filtre 16 sections graine 20261204 mesuré : filtre 83,3 %, bm25_top3 96,7 %, full 16,7 %, 20/30 tronqués ; deux graines : filtre 88,3 %, bm25_top3 98,3 %, full 16,7 % stable ; fiche reports/rapport-r21-filtre-16sections-seed2.md ; prochaine action : instrumentation tronque/abstentions et 32 sections borné.
+9. commit — aucun (ni git add).
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+Background subagent deb3259c-0de3-410f-a4d9-adea66d925cb finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Fiche R21 16 sections graine 20261204 rédigée, vérifiée et transmise au parent
+1. fait — R21 filtre 16 sections graine 20261204 : filtre 83,3 % (25/30), bm25_top3 96,7 % (29/30), full 16,7 % (5/30), 20/30 tronqués ; moyenne deux graines filtre 88,3 %, bm25_top3 98,3 %, full 16,7 % stable.
+2. fichiers — créé reports/rapport-r21-filtre-16sections-seed2.md ; sources reports/r21-filtre-16sections-seed2.json, work/nuit-1218/prereg-r21-filtre-16s-seed2.md, reports/rapport-r21-filtre-16sections.md, reports/rapport-r21-filtre.md.
+3. mesure — python3 JSON resume vs details recalculés : {'filtre': 25, 'filtre_section': 25, 'bm25': 25, 'bm25_top3': 29, 'full': 5, 'closed_book': 0}, full tronqué 20, instrument 30/30 ; rc=0, fin 2026-12-19 02:53:54 EST.
+4. contrôle négatif — closed_book 0/30, 30/30 refus, 0 code inventé ; full 21/30 codes inventés, 4/30 abstentions non comptées par refus ; filtre_section 5/30 sans code.
+5. ce qui pourrait le rendre faux — troncature non étiquetée (20/30 full), date JSON codée en dur 2026-12-04, métriques sous-chaîne/regex (refus rate 4 abstentions, citation_2 deviné), filtre=bm25 identiques 30/30, 2 graines n=30.
+6. limites — 32 sections OOM non mesuré, documents synthétiques, un modèle 3B bf16 greedy 64, une entité/question/lexique fixés à la main, autres graines/corpus/modèles non testés.
+7. prochaine action — acter R2.1 deux graines à 16 sections ; ajouter drapeau tronque, compteur d'abstentions et étiquette de section ; séparer filtre de bm25 ; 32 sections avec budget VRAM tenant.
+8. diff d'état — R2.1 filtre 16 sections graine 20261204 mesuré : filtre 83,3 %, bm25_top3 96,7 %, full 16,7 %, 20/30 tronqués ; deux graines : filtre 88,3 %, bm25_top3 98,3 %, full 16,7 % stable ; fiche reports/rapport-r21-filtre-16sections-seed2.md ; prochaine action : instrumentation tronque/abstentions et 32 sections borné.
+9. commit — aucun (ni git add).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Attente de N1 40k seed3 (externe/templates) puis lancement de son rapport
+
+- **bash** `{"command": "sleep 300; date; echo '--- N1 40k seed3'; tail -5 work/nuit-1218/n1/status-seed3.log; ls -l work/nuit-1218/n1/.done-seed3-40k 2>/dev/null; echo '--- N1 48k seed3'; tail -3 work/nuit-1218/n1/status-seed3-48k.log 2>/dev/null; tail -1 work/nuit-1218/n1/sft_48000_seed3.log 2>/dev/null; echo … [260 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:19:53 EST
+--- N1 40k seed3
+[2026-12-19 02:33:02] N1 40k seed3 : début
+[2026-12-19 02:53:23] sft 40k seed3 rc=0
+[2026-12-19 02:54:08] eval q28_nat10_40k_seed3_reel64 rc=0
+[2026-12-19 03:03:41] eval q28_nat10_40k_seed3_naturel rc=0
+--- N1 48k seed3
+[2026-12-19 02:30:14] eval q28_nat10_48k_seed3_template_random rc=1
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+FileNotFoundError: [Errno 2] No such file or directory: 'work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed3.pt'
+--- gpu
+0, 1098 MiB, 5 %
+1, 6135 MiB, 98 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale de N1 40k seed3 et lancement du rapport
+
+- **bash** `{"command": "sleep 240; date; tail -6 work/nuit-1218/n1/status-seed3.log; ls -l work/nuit-1218/n1/.done-seed3-40k 2>/dev/null; ls -l work/nuit-1218/n1/*40k_seed3*.json 2>/dev/null; echo '--- 48k seed3'; tail -3 work/nuit-1218/n1/status-seed3-48k.log 2>/dev/null; tail -1 work/nuit-1218/n1/sft_48000_s … [162 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:23:56 EST
+[2026-12-19 02:33:02] N1 40k seed3 : début
+[2026-12-19 02:53:23] sft 40k seed3 rc=0
+[2026-12-19 02:54:08] eval q28_nat10_40k_seed3_reel64 rc=0
+[2026-12-19 03:03:41] eval q28_nat10_40k_seed3_naturel rc=0
+[2026-12-19 03:22:08] eval q28_nat10_40k_seed3_externe rc=0
+[2026-12-19 03:23:26] eval q28_nat10_40k_seed3_template_random rc=0
+-rw-r--r--. 1 stephane stephane 5619 19 déc 03:22 work/nuit-1218/n1/q28_nat10_40k_seed3_externe.json
+-rw-r--r--. 1 stephane stephane 5252 19 déc 03:03 work/nuit-1218/n1/q28_nat10_40k_seed3_naturel.json
+-rw-r--r--. 1 stephane stephane 4210 19 déc 02:54 work/nuit-1218/n1/q28_nat10_40k_seed3_reel64.json
+-rw-r--r--. 1 stephane stephane 1083 19 déc 03:23 work/nuit-1218/n1/q28_nat10_40k_seed3_template_random.json
+--- 48k seed3
+[2026-12-19 02:30:14] eval q28_nat10_48k_seed3_template_random rc=1
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+FileNotFoundError: [Errno 2] No such file or directory: 'work/nuit-1218/n1/q28_nat10_continue_mix_40000_seed3.pt'
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis les résultats complets de N1 40k seed 3 et attends le lancement 48k seed 3
+
+- **bash** `{"command": "sleep 90; date; tail -3 work/nuit-1218/n1/status-seed3.log; ls -l work/nuit-1218/n1/.done-seed3-40k 2>/dev/null; python3 - <<'PY'\nimport glob,json,pathlib\nfor f in sorted(glob.glob('work/nuit-1218/n1/*40k_seed3*.json')):\n d=json.load(open(f)); print(pathlib.Path(f).name, {k:d.get(k)  … [349 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:25:30 EST
+[2026-12-19 03:23:26] eval q28_nat10_40k_seed3_template_random rc=0
+[2026-12-19 03:24:53] eval q28_nat10_40k_seed3_template_lexical rc=0
+[2026-12-19 03:24:53] N1 40k seed3 : fin
+-rw-r--r--. 1 stephane stephane 0 19 déc 03:24 work/nuit-1218/n1/.done-seed3-40k
+q28_nat10_40k_seed3_externe.json {'n': 500, 'exact': 39, 'exact_taux': 0.078, 'parse': 496, 'f1_faits': 0.36}
+q28_nat10_40k_seed3_naturel.json {'n': 300, 'exact': 45, 'exact_taux': 0.15, 'parse': 299, 'f1_faits': 0.4275}
+q28_nat10_40k_seed3_reel64.json {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse': 61, 'f1_faits': 0.5061}
+q28_nat10_40k_seed3_template_lexical.json {'n': 200, 'exact': 192, 'exact_taux': 0.96, 'parse': 200, 'f1_faits': 0.972}
+q28_nat10_40k_seed3_template_random.json {'n': 200, 'exact': 199, 'exact_taux': 0.995, 'parse': 200, 'f1_faits': 0.9945}
+--- 48k seed3
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+pas 100 · perte 0.0206 · 15s
+  ```
+
+### 👤 Utilisateur
+
+background job bash-4374 (bash: bash work/nuit-1218/lancer_n1_seed3_40k.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vague 16 : rapport N1 40k seed 3 (16/61, F1 0,5061, ext 39/500)
+
+- **subagent** `{"description": "Rapport N1 40k seed3", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **22 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup ; lis les JSON par script python ciblé. CPU uniquement.\n\nOBJECT … [1960 caractères tronqués]`
+
+  ```
+started subagent c1163036-a2e4-4f3c-b7c6-a24c57c2dd53
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N1 40k seed 3 et de l'entraînement 48k seed 3
+
+- **bash** `{"command": "sleep 420; date; echo '--- N1 48k seed3'; tail -3 work/nuit-1218/n1/status-seed3-48k.log; tail -1 work/nuit-1218/n1/sft_48000_seed3.log; echo '--- report 40k s3'; ls -l reports/rapport-n1-40k-seed3.md reports/n1-40k-seed3.json 2>/dev/null; echo '--- git'; git log --oneline -1", "descrip … [143 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:32:46 EST
+--- N1 48k seed3
+[2026-12-19 02:30:16] eval q28_nat10_48k_seed3_template_lexical rc=1
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+pas 3000 · perte 0.0064 · 457s
+--- report 40k s3
+-rw-r--r--. 1 stephane stephane 25121 19 déc 03:31 reports/n1-40k-seed3.json
+--- git
+5a8025695 Nuit 19/12 vague 15 — N1 48k s2 (12/61, litt. 47/300), N2 3mo négatif 3,5783, R22 relecture 100 % (122 j), filtre 12 s reconstitué ; 1 195 fiches / 1 673 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fiche N1 40k seed 3
+
+- **bash** `{"command": "sleep 120; date; ls -l reports/rapport-n1-40k-seed3.md reports/n1-40k-seed3.json 2>/dev/null; tail -1 work/nuit-1218/n1/sft_48000_seed3.log; tail -2 work/nuit-1218/n1/status-seed3-48k.log", "description": "Wait 2 min for N1 40k seed3 report", "timeoutMs": 140000, "workdir": "/home/steph … [38 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 03:34:57 EST
+-rw-r--r--. 1 stephane stephane 25637 19 déc 03:33 reports/n1-40k-seed3.json
+-rw-------. 1 stephane stephane 13709 19 déc 03:33 reports/rapport-n1-40k-seed3.md
+pas 3800 · perte 0.0286 · 578s
+[2026-12-19 02:30:16] N1 48k seed3 : fin
+[2026-12-19 03:25:03] N1 48k seed3 : début
+  ```
+
+### 👤 Utilisateur
+
+Agent c1163036-a2e4-4f3c-b7c6-a24c57c2dd53 sent a message: 
+N1 nat10 40k graine 3 : livrables créés (aucun fichier existant modifié, aucun commit, aucun git add).
+- reports/rapport-n1-40k-seed3.md (91 lignes, 10 premières lignes = chiffre/mesure/dispositif/contrôle négatif/ce qui pourrait le rendre faux)
+- reports/n1-40k-seed3.json (822 lignes, JSON strict via json.dump allow_nan=False, schéma drave.n1-40k-seed3, relecture json.load OK)
+Chiffres seed3 : réel 16/61 (26,23 %, F1 0,5061, parse 61/61), littérature 45/300 (15,00 %, F1 0,4275, parse 299/300), externe 39/500 (7,80 %, F1 0,3600, parse 496/500), gabarits 199/200 (99,5 %) et 192/200 (96,0 %).
+Moyennes 3 graines 40k (ddof=1) : exact réel 14,33 ± 1,53 (13–16) ; F1 réel 0,4935 ± 0,0116 ; littérature 43,67 ± 1,53, F1 0,4233 ± 0,0066 ; externe 35,67 ± 3,51 (32–39), F1 0,3653 ± 0,0075 ; gabarits random 199,33 ± 0,58, lexical 192,67 ± 1,15.
+Verdict pré-enregistré positif : exact 16/61 ≥13/61, littérature 45/300 >32/300, gabarits ≥90 %, parse 61/61. Seed3 dépasse F1 32k (0,5061 > 0,5046) et externe 32k (39 > 33/500) ; externe moyen 3 graines 35,67/500 > 33/500. Fail : F1 externe le plus bas des 3 graines (0,3600), parse dégradé (299/300, 496/500), lexical stagnant 192/200, taux absolus bas.
+Contrôles : fuite 0/61 (aucune égalité ni sous-chaîne >25 car. ; 1 fragment court 13 car. « le grand lit. ») ; déterminisme évaluation vérifié par réexécution CPU des 61 items réels : identique champ pour champ (16/61, F1 0,5061, parse 61/61, a==b vrai) ; déterminisme entraînement non rejoué ; pré-enregistrement référencé sans réécriture. Blocage : aucun. Ligne en-cours suggérée (≤60 mots) : « N1 nat10 40k graine 3 (3e graine) : 16/61 exact réel (F1 0,5061), 45/300 littérature, 39/500 externe, gabarits 99,5/96,0 %, parse 61/61 → verdict pré-enregistré positif ; 3 graines : réel 14,33 ± 1,53, F1 0,4935 ± 0,0116, externe 35,67 ± 3,51 (32–39, moyen > 33/500 du 32k) ; fiches reports/rapport-n1-40k-seed3.md et reports/n1-40k-seed3.json. »
+
+### 👤 Utilisateur
+
+Background subagent c1163036-a2e4-4f3c-b7c6-a24c57c2dd53 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final de 10 lignes.
+
+1. **fait** — N1 nat10 40k graine 3 : réel 16/61 (26,23 %, F1 0,5061, parse 61/61), littérature 45/300 (15,00 %, F1 0,4275, parse 299/300), externe 39/500 (7,80 %, F1 0,3600, parse 496/500), gabarits 199/200 (99,5 %) et 192/200 (96,0 %) ; 3 graines : réel 14,33 ± 1,53 (13–16), F1 0,4935 ± 0,0116, littérature 43,67 ± 1,53, externe 35,67 ± 3,51 (32–39) ; verdict pré-enregistré positif, seed3 > F1 32k (0,5046) et > externe 32k (33/500), externe moyen 3 graines > 33/500.
+2. **fichiers** — `reports/rapport-n1-40k-seed3.md`, `reports/n1-40k-seed3.json`.
+3. **mesure** — `python3 /tmp/gen_seed3.py && python3 -c "import json; json.load(open('reports/n1-40k-seed3.json'))"` → JSON strict (`allow_nan=False`) valide, relecture OK ; réexécution CPU eval 61 items réels → identique champ pour champ (16/61, F1 0,5061, parse 61/61).
+4. **contrôle négatif** — échouent : F1 externe le plus bas des 3 graines (0,3600 vs 0,3738), parse le moins bon (299/300, 496/500), lexical stagnant 192/200, taux absolus bas (26,23 %, 15,00 %, 7,80 %) ; fuite 0/61 (1 fragment court de 13 car. « le grand lit. »).
+5. **ce qui pourrait le rendre faux** — effectifs faibles (1–7 items = bruit possible), 3 graines même init/mélange/lr, cibles N1 classique sans gold humain, parse dégradé, déterminisme de l'entraînement non rejoué.
+6. **limites** — non testé : déterminisme d'entraînement, réévaluation 32k, contrôles négatifs de référence (sans SFT, sans mélange), balayage lr, autres graines.
+7. **prochaine action** — intégrer la ligne en-cours et commiter fiche + JSON par l'agent parent (hors périmètre sous-agent).
+8. **diff d'état** — ligne en-cours proposée : « N1 nat10 40k graine 3 : 16/61 exact réel (F1 0,5061), 45/300 littérature, 39/500 externe, gabarits 99,5/96,0 %, parse 61/61 → verdict pré-enregistré positif ; 3 graines : réel 14,33 ± 1,53, F1 0,4935 ± 0,0116, externe 35,67 ± 3,51 (32–39, moyen > 33/500 du 32k). »
+9. **commit** — aucun (aucun `git add`, aucun fichier existant modifié).
+10. **blocage** — aucun.
+
+### 🤖 Assistant
+
+⏵ J'intègre la vague 16 (N1 40k seed 3 + filtre 16 s seed 2) et committe
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4", "description": "Get counts for wave16", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+1194 fiches → reports/INDEX.md
+  revue de documentation · 1197 fiche(s) · 1674 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1195 fichiers, le disque en a 1197
+     · compteurs : en-cours.md dit 1673 JSON, le disque en a 1674
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des documents pour N1 40k s3 et filtre 16 s2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [4668 caractères tronqués]`
+
+  ```
+MISS README · [`rapport-r21-filtre-16sections.md`](rapport-r21-filtre-16
+  en-cours · 1843 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2799 reports/README.md
+  1194 fiches → reports/INDEX.md
+  revue de documentation · 1197 fiche(s) · 1674 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute le lien filtre s2 au README et committe la vague 16
+
+- **bash** `{"command": "grep -o \"[^ ]*rapport-r21-filtre[^)]*\" reports/README.md | head -5; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\na=\"[`rapport-r21-filtre-16sections.md`](rapport-r21-filtre-16sections.md)\"\nb=\"[`rapport-r21-filtre-16sections.md`](rapport-r2 … [1173 caractères tronqués]`

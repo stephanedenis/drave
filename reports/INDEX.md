@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1192 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1194 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -504,6 +504,7 @@
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
 | [rapport-n1-40k-48k.md](rapport-n1-40k-48k.md) | N1 neural nat10 — continuation 40k/48k : 14/61 exact réel à 40k, 45/300 littérature à 48k |
 | [rapport-n1-40k-seed2.md](rapport-n1-40k-seed2.md) | N1 nat10 40k graine 2 — réplication : 13/61 exact réel, 44/300 littérature, 36/500 externe |
+| [rapport-n1-40k-seed3.md](rapport-n1-40k-seed3.md) | N1 nat10 40k graine 3 — réplication à 3 graines : 16/61 exact réel, 45/300 littérature, 39/500 externe |
 | [rapport-n1-48k-seed2.md](rapport-n1-48k-seed2.md) | N1 nat10 48k graine 2 — réplication : 12/61 exact réel, 47/300 littérature, 29/500 externe |
 | [rapport-n1-decodage-beam.md](rapport-n1-decodage-beam.md) | Rapport — N1 neural : décodage par beam search RSN1 (largeur 4) |
 | [rapport-n1-decodage-roles.md](rapport-n1-decodage-roles.md) | N1 neural — restreindre le décodage aux rôles connus ne gagne pas |
@@ -1007,6 +1008,7 @@
 | [rapport-r13.4-graines.md](rapport-r13.4-graines.md) | R13.4 — deux graines : le BPE 512 est dans le bruit, le 1024 perd |
 | [rapport-r21-concurrents.md](rapport-r21-concurrents.md) | R2.1 suite n° 3 — concurrents séparés à longueur constante : résultat mesuré |
 | [rapport-r21-entites-bruitees.md](rapport-r21-entites-bruitees.md) | R2.1 suite n° 3 — robustesse de la table d'entités sous dégradations (résultat mesuré) |
+| [rapport-r21-filtre-16sections-seed2.md](rapport-r21-filtre-16sections-seed2.md) | R2.1 — R21 filtre classique, 16 sections, graine 20261204 : filtre 83,3 %, bm25_top3 96,7 %, full 16,7 % et 20/30 entrées tronquées |
 | [rapport-r21-filtre-16sections.md](rapport-r21-filtre-16sections.md) | R2.1 — R21 filtre classique, fenêtre 16 sections bornée à 6 144 jetons : filtre 93,3 %, bm25_top3 100 %, full 16,7 % et 20/30 entrées tronquées |
 | [rapport-r21-filtre.md](rapport-r21-filtre.md) | R2.1 — R21 filtre classique, 12 sections : filtre 93,3 %, bm25_top3 100 %, full 13,3 % et 3/30 entrées tronquées |
 | [rapport-r21-gist-16sections.md](rapport-r21-gist-16sections.md) | R2.1 — R21 fenêtre 16 sections, entrée bornée à 6 144 jetons : gist extractif stable, plein bas, 32 sections non mesuré (OOM CUDA) |

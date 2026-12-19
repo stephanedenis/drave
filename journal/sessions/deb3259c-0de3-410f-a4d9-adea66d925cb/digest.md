@@ -786,3 +786,87 @@ filtre cites Counter({2: 13, 1: 13, 10: 1, None: 1, 3: 1, 4: 1})
 … [1634 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification de la provenance de l'outil puis rédaction de la fiche seed2
+
+- **bash** `{"command": "git status --short tools/r21_filtre.py work/nuit-1218/prereg-r21-filtre-16s-seed2.md 2>&1; git log --oneline -4 -- tools/r21_filtre.py 2>&1; python3 - <<'PY'\nimport json, os\np='reports/r21-filtre-16sections-seed2.json'\nd=json.load(open(p))\nprint('strict json & schema:', d['schema'], … [234 caractères tronqués]`
+
+  ```
+a5d94df3f R2.1 — le filtre est invariant à l'ordre : fait déplacé en dernière section, il le retrouve 30/30 (première mention 0/30, bm25 3/30) ; l'élision « L'ancien » corrigée
+2c50496be R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 % à 118 jetons sans oracle (document entier 13,3 %)
+strict json & schema: drave.r21-filtre 1 date 2026-12-04 sections 16 graine 20261204 n details {'filtre': 30, 'filtre_section': 30, 'bm25': 30, 'bm25_top3': 30, 'full': 30, 'closed_book': 30}
+  ```
+
+- **write** `{"file_path": "reports/rapport-r21-filtre-16sections-seed2.md", "content": "# R2.1 — R21 filtre classique, 16 sections, graine 20261204 : filtre 83,3 %, bm25_top3 96,7 %, full 16,7 % et 20/30 entrées tronquées\n> **Chiffre** : 30 documents, 16 sections, plafond 6 144 jetons, graine 20261204 — `filtr … [23798 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-filtre-16sections-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des 10 premières lignes, des chiffres et de l'état Git
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, os, re\np='reports/rapport-r21-filtre-16sections-seed2.md'\nlines=open(p, encoding='utf-8').read().splitlines()\nprint('lines total:', len(lines))\nfor i,l in enumerate(lines[:11],1): print(i, l[:90])\nprint('line10 ends:', lines[9][:60] if len(lines)>9 el … [1108 caractères tronqués]`
+
+  ```
+lines total: 280
+1 # R2.1 — R21 filtre classique, 16 sections, graine 20261204 : filtre 83,3 %, bm25_top3 96,
+2 > **Chiffre** : 30 documents, 16 sections, plafond 6 144 jetons, graine 20261204 — `filtre
+3 > **Mesure** : JSON strict [`reports/r21-filtre-16sections-seed2.json`](r21-filtre-16secti
+4 > **Dispositif** : Qwen2.5-3B-Instruct local (snapshot `aa8e72537993ba99e69dfaafa59ed015b1
+5 > **Contrôle négatif** : `closed_book` 0/30 exact, 30/30 refus (« (inconnu) (section 4) »)
+6 > **Ce qui pourrait le rendre faux** : troncature gauche à 6 144 non étiquetée dans le JSO
+7 > **Pré-enregistrement** : [`work/nuit-1218/prereg-r21-filtre-16s-seed2.md`](../work/nuit-
+8 > **Comparaison deux graines (16 sections)** : graine 20261203 ([`rapport-r21-filtre-16sec
+9 > **Références 12 sections** : [`rapport-r21-filtre.md`](rapport-r21-filtre.md) (fiche 12 
+10 > **Statut** : fiche écrite à partir du JSON mesuré, du pré-enregistrement et des fiches c
+11 
+line10 ends: > **Statut** : fiche écrite à partir du JSON mesuré, du pré- | line11 blank: True
+filtre (25, 13, 0, 0, 118.1) OK expected (25, 13, 0, 0, 118.1)
+filtre_section (25, 0, 0, 0, 545.4) OK expected (25, 0, 0, 0, 545.4)
+bm25 (25, 13, 0, 0, 1
+… [562 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "reports/rapport-r21-filtre-16sections-seed2.md", "old_string": "Aucun test statistique, aucune\n   intervalle de confiance ;", "new_string": "Aucun test statistique, aucun\n   intervalle de confiance ;"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-filtre-16sections-seed2.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\np='reports/r21-filtre-16sections-seed2.json'\nd=json.load(open(p))\nprint({k: round(v['correct']*30) for k,v in d['resume'].items() if 'correct' in v})\nprint('full tronque:', sum(r['entree_jetons']==6144 for r in d['details']['full']), 'instrument:', d['r … [236 caractères tronqués]`
+
+  ```
+{'filtre': 25, 'filtre_section': 25, 'bm25': 25, 'bm25_top3': 29, 'full': 5, 'closed_book': 0}
+full tronque: 20 instrument: {'phrases_exactes': 30, 'bonne_phrase': 30, 'n': 30, 'precision': 1.0}
+fiche lignes: 280
+?? reports/r21-filtre-16sections-seed2.json
+?? reports/rapport-r21-filtre-16sections-seed2.md
+  ```
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "Fiche créée : reports/rapport-r21-filtre-16sections-seed2.md (280 lignes, 10 premières lignes = chiffre/mesure/dispositif/contrôle négatif/ce qui pourrait le rendre faux). Seul fichier créé ; aucun fichier existant modifié, aucun git a … [3488 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche R21 16 sections graine 20261204 rédigée, vérifiée et transmise au parent
+1. fait — R21 filtre 16 sections graine 20261204 : filtre 83,3 % (25/30), bm25_top3 96,7 % (29/30), full 16,7 % (5/30), 20/30 tronqués ; moyenne deux graines filtre 88,3 %, bm25_top3 98,3 %, full 16,7 % stable.
+2. fichiers — créé reports/rapport-r21-filtre-16sections-seed2.md ; sources reports/r21-filtre-16sections-seed2.json, work/nuit-1218/prereg-r21-filtre-16s-seed2.md, reports/rapport-r21-filtre-16sections.md, reports/rapport-r21-filtre.md.
+3. mesure — python3 JSON resume vs details recalculés : {'filtre': 25, 'filtre_section': 25, 'bm25': 25, 'bm25_top3': 29, 'full': 5, 'closed_book': 0}, full tronqué 20, instrument 30/30 ; rc=0, fin 2026-12-19 02:53:54 EST.
+4. contrôle négatif — closed_book 0/30, 30/30 refus, 0 code inventé ; full 21/30 codes inventés, 4/30 abstentions non comptées par refus ; filtre_section 5/30 sans code.
+5. ce qui pourrait le rendre faux — troncature non étiquetée (20/30 full), date JSON codée en dur 2026-12-04, métriques sous-chaîne/regex (refus rate 4 abstentions, citation_2 deviné), filtre=bm25 identiques 30/30, 2 graines n=30.
+6. limites — 32 sections OOM non mesuré, documents synthétiques, un modèle 3B bf16 greedy 64, une entité/question/lexique fixés à la main, autres graines/corpus/modèles non testés.
+7. prochaine action — acter R2.1 deux graines à 16 sections ; ajouter drapeau tronque, compteur d'abstentions et étiquette de section ; séparer filtre de bm25 ; 32 sections avec budget VRAM tenant.
+8. diff d'état — R2.1 filtre 16 sections graine 20261204 mesuré : filtre 83,3 %, bm25_top3 96,7 %, full 16,7 %, 20/30 tronqués ; deux graines : filtre 88,3 %, bm25_top3 98,3 %, full 16,7 % stable ; fiche reports/rapport-r21-filtre-16sections-seed2.md ; prochaine action : instrumentation tronque/abstentions et 32 sections borné.
+9. commit — aucun (ni git add).
+10. blocage — aucun.
+
