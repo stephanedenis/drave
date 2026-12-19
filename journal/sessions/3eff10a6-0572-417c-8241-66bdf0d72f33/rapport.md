@@ -9,10 +9,10 @@
 | Début | 2026-12-18 23:35 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 27 |
-| Appels d'outils | 34 |
-| Fichiers touchés | 3 |
-| Commandes | 11 |
+| Messages | 31 |
+| Appels d'outils | 38 |
+| Fichiers touchés | 4 |
+| Commandes | 13 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **35 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80  … [2908 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*38 appels d'outils.* Actions notables :
 
 - bash — List R21 files and git status
 - bash — Inspect r21_entites.py definitions
@@ -41,11 +41,21 @@
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_entites_bruitees.py`
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_entites_bruitees.py`
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_entites_bruitees.py`
-- … et 13 autres
+- … et 17 autres
 
 **Synthèse produite :**
 
-⏵ Rédaction du pré-enregistrement avant tout run GPU
+⏵ Outil et tests CPU livrés, pré-enregistrement et fiche prêts, aucun GPU touché
+1. fait — outil `--unite` validé (30 documents, 12 sections, 7 bras, contrôles verts) et 8 tests CPU verts ; aucun run GPU ni chiffre modèle.
+2. fichiers — `tools/r21_entites_bruitees.py`, `tools/tests/test_r21_entites_bruitees.py`, `work/r21-entites-bruitees/preregistrement.md`, `reports/rapport-r21-entites-bruitees.md` ; aucun fichier existant modifié.
+3. mesure — non exécutée (CPU uniquement) ; commande prête : `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites_bruitees.py --mesure --documents 30 --sections 12 --json reports/r21-entites-bruitees.json` ; `--unite` 30 docs/12 sections/7 bras tous verts.
+4. contrôle négatif — code cible absent 30/30 de `closed_book`, `wrong_table`, `table_sans_fait` et `table_code_voisin` ; `wrong_table` ≠ `table_exacte` 30/30 ; un test injecte une fuite dans `closed_book` et fait passer `--unite` au rouge.
+5. ce qui pourrait le rendre faux — une seule dégradation à la fois, table oracle synthétique, voisin déterministe, décalage global des sections, n = 30, un modèle/graine/question, convention de citation attendue 0 pour les bras sans fait.
+6. limites — non testé : run GPU réel, taux/tokens réels, autres modèles/graines/corpus, autres bruits de table, significativité statistique.
+7. prochaine action — lancer la commande GPU1 ci-dessus, relire `reports/r21-entites-bruitees.json`, compléter la fiche sans modifier le pré-enregistrement.
+8. diff d'état — R2.1 : outil de robustesse de la table d'entités prêt (7 bras : exacte, sans fait, code voisin, section fausse, sans citation, closed_book, wrong_table) ; pré-enregistrement et fiche rédigés ; tests CPU verts ; mesure GPU1 à lancer (commande prête), aucun chiffre modèle, aucun commit.
+9. commit — aucun.
+10. blocage — aucun.
 
 ## 3. Travail accompli
 
@@ -56,6 +66,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_entites_bruitees.py` | 1 | 7 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r21_entites_bruitees.py` | 1 | 5 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r21-entites-bruitees/preregistrement.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-entites-bruitees.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -70,6 +81,8 @@
 - **T1** Run CPU dry-run and inspect output
 - **T1** Run new CPU unit tests
 - **T1** Re-run tests and check timestamp
+- **T1** Check line counts and git state
+- **T1** Run all CPU tests and strict JSON check
 
 ## 4. Mesures et résultats marquants
 

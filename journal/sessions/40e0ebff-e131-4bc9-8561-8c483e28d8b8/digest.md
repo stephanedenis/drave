@@ -22469,3 +22469,767 @@ en-cours · 1802 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
 ⏵ Commit de N2 large (négatif, test≤val)
 
 - **bash** `{"command": "python3 /tmp/refresh_hb_40e0ebff.py; git add docs/pilotage/en-cours.md docs/pilotage/backlog/N2-distillation.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md reports/INDEX.md reports/README.md reports/rapport-n2-large.md reports/n2-large.json\npython3 tools/verifie_etat_a_jo … [297 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-4111]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 10 (CPU, 3e) : prototype R22 magasin épisodique + relecture, prêt pour run GPU
+
+- **subagent** `{"description": "R22 magasin épisodique outil", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, exécute tôt, ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros JSON. **CPU uni … [2487 caractères tronqués]`
+
+  ```
+started subagent 970d00a0-eeb5-47e7-b147-8a89ff8f0e44
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des outils R21 bruité/R22 et du diagnostic N2 large
+
+- **bash** `{"command": "sleep 480; date; echo '--- N2 seed4'; tail -2 work/nuit-1218/n2/142m_seed4.log; echo '--- N2 seed5'; tail -1 work/nuit-1218/n2/142m_seed5.log; echo '--- subagents'; ls -l reports/rapport-r21-entites-bruitees.md reports/rapport-n2-large-diagnostic.md reports/rapport-r22-store.md 2>/dev/n … [187 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 23:54:06 EST
+--- N2 seed4
+pas   4150 · perte 1.0196 · PPL val 3.300 · 2351 s
+pas   4200 · perte 0.9785 · PPL val 3.297 · 2379 s
+--- N2 seed5
+pas   1950 · perte 1.1241 · PPL val 3.403 · 1331 s
+--- subagents
+-rw-------. 1 stephane stephane 8466 18 déc 23:46 reports/rapport-r21-entites-bruitees.md
+--- git
+a3ac9564d Nuit 18/12 vague 11 — N2 corpus large négatif (val 3,0255 / test 3,0011 vs 2,6835/2,7368) ; 1 183 fiches / 1 661 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent 3eff10a6-0572-417c-8241-66bdf0d72f33 sent a message: 
+R2.1 robustesse table d'entités — préparation CPU terminée, aucun GPU chargé, aucun run de mesure, aucun commit.
+
+Créés (aucun fichier existant modifié par cette tâche, pas de git add) :
+- tools/r21_entites_bruitees.py : importe r21_entites.py/r21_gist.py sans les modifier ; 7 bras (table_exacte, table_sans_fait, table_code_voisin [remplace le code du fait par docs[(i+1)%N]['fait']], table_section_fausse [décalage +1 cyclique], table_sans_citation [colonne Section retirée], closed_book, wrong_table) ; modes --unite (CPU sans torch/transformers) et --mesure (Qwen2.5-3B-Instruct bf16 greedy 64 jetons, max_entree=6144, mêmes docs/graine/consigne/question que r21_entites) ; notation héritée correct/citation_juste/code_invente/refus/entree_jetons ; JSON strict drave.r21-entites-bruitees v1.
+- tools/tests/test_r21_entites_bruitees.py : 8 tests CPU verts (~1 s), sans torch/transformers, rien écrit dans reports/.
+- work/r21-entites-bruitees/preregistrement.md : pré-enregistrement rédigé AVANT tout run GPU (question, 7 bras, dégradations, notation/sections attendues, attendu qualitatif, critère de lecture descriptif, risques, commande GPU exacte, garde-fous).
+- reports/rapport-r21-entites-bruitees.md : fiche de PRÉPARATION, aucun chiffre modèle inventé ; statue que le JSON de mesure n'existe pas encore.
+
+Vérifications CPU : `python3 tools/r21_entites_bruitees.py --unite` → 30 documents · 12 sections · 7 bras · contrôles tous verts. Présence code cible : table_exacte 30/30, table_sans_fait 0/30, table_code_voisin 0/30, table_section_fausse 30/30, table_sans_citation 30/30, closed_book 0/30, wrong_table 0/30 ; wrong_table ≠ table_exacte 30/30. Contrôle négatif testé : injection d'une fuite dans closed_book → --unite rouge. Tests : `python3 -m unittest tools.tests.test_r21_entites_bruitees tools.tests.test_r21_entites` → 15 tests verts. reports/r21-entites-bruitees.json absent (réservé à --mesure).
+
+Commande GPU1 exacte prête à lancer par vous (non lancée ici, GPU non touché) :
+CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites_bruitees.py --mesure --documents 30 --sections 12 --json reports/r21-entites-bruitees.json
+
+Prochaine action : lancer cette commande, relire le JSON, compléter la fiche avec les chiffres mesurés sans modifier le pré-enregistrement. Aucun blocage.
+
+### 👤 Utilisateur
+
+Background subagent 3eff10a6-0572-417c-8241-66bdf0d72f33 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Outil et tests CPU livrés, pré-enregistrement et fiche prêts, aucun GPU touché
+1. fait — outil `--unite` validé (30 documents, 12 sections, 7 bras, contrôles verts) et 8 tests CPU verts ; aucun run GPU ni chiffre modèle.
+2. fichiers — `tools/r21_entites_bruitees.py`, `tools/tests/test_r21_entites_bruitees.py`, `work/r21-entites-bruitees/preregistrement.md`, `reports/rapport-r21-entites-bruitees.md` ; aucun fichier existant modifié.
+3. mesure — non exécutée (CPU uniquement) ; commande prête : `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites_bruitees.py --mesure --documents 30 --sections 12 --json reports/r21-entites-bruitees.json` ; `--unite` 30 docs/12 sections/7 bras tous verts.
+4. contrôle négatif — code cible absent 30/30 de `closed_book`, `wrong_table`, `table_sans_fait` et `table_code_voisin` ; `wrong_table` ≠ `table_exacte` 30/30 ; un test injecte une fuite dans `closed_book` et fait passer `--unite` au rouge.
+5. ce qui pourrait le rendre faux — une seule dégradation à la fois, table oracle synthétique, voisin déterministe, décalage global des sections, n = 30, un modèle/graine/question, convention de citation attendue 0 pour les bras sans fait.
+6. limites — non testé : run GPU réel, taux/tokens réels, autres modèles/graines/corpus, autres bruits de table, significativité statistique.
+7. prochaine action — lancer la commande GPU1 ci-dessus, relire `reports/r21-entites-bruitees.json`, compléter la fiche sans modifier le pré-enregistrement.
+8. diff d'état — R2.1 : outil de robustesse de la table d'entités prêt (7 bras : exacte, sans fait, code voisin, section fausse, sans citation, closed_book, wrong_table) ; pré-enregistrement et fiche rédigés ; tests CPU verts ; mesure GPU1 à lancer (commande prête), aucun chiffre modèle, aucun commit.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 👤 Utilisateur
+
+background job bash-4111 (bash: python3 /tmp/refresh_hb_40e0ebff.py; git add docs/pilotage/en-cours.md docs/pilotage/backlog/N2-distillation.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md reports/INDEX.md reports/README.md reports/rapport-n2-large.md reports/n2-large.json
+python3 tools/verifie_etat_a_jour.py --index && git commit -m "Nuit 18/12 vague 11 — N2 corpus large négatif (val 3,0255 / test 3,0011 vs 2,6835/2,7368) ; 1 183 fiches / 1 661 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Je mets la mesure GPU R21 table bruitée en file après filtre 16 sections
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh", "content": "#!/bin/bash\n# Attend filtre 16 sections (GPU1) puis lance la mesure table d'entités bruitée.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nD=wor … [361 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh; bash -n work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh && echo OK", "description": "Validate table bruitée GPU queue wrapper", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+OK
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial day request (French): “vérifie l'état du projet vs vision et roadmap”.
+- Evolving request (verbatim): “met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au contexte avec un maximum d'efficacité. Asure-toi que tout est cohérent et à jour, puis enchaine avec des tâches en subagent (contextes légers) jusqu'à 17h en autonomie totale”.
+- Latest user request (verbatim): “Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. Fais ça toute la nuit, en utilisant les tâches qui dépendfent le plus des ressources locales et le moins de réfléxions profondes dsh. je serai de retour demain 8h. D'ici là soit autonome et rappelle-toi du mode carpe-diem qu'on a défini.”
+- Night objective: work autonomously from 2026-12-18 ~18:49 EST until 2026-12-19 08:00 EST, local GPU/CPU heavy tasks, light-context subagents, carpe-diem (never stop while measurable work exists, timeboxing, write state/commit/push).
+- Active goal created: id `goal-400b03dd-a434-4aa8-9546-d470b0754b5a`, revision 1, max_goal_rounds 1000, phase active. Previous day goal `goal-cda1d1b7-...` completed.
+
+## Key Technical Concepts
+- Drave repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`, synced/pushed to `origin/s/v7`; currently further night commits local (need push at end).
+- AGENTS.md rules: `docs/` method/theory/state; `reports/` measured results/JSON; `journal/` dated narrative; one writer for `en-cours`; commits via hook (`archive_sessions`, `journal_auto`, `git add journal`); explicit `git add`; subagents never touch `en-cours`, `roadmap`, `AGENTS`, `journal`, no commits; gates via `bash tools/toutes-les-portes.sh`, registry `awk '$1 ~ /^porte-/ && $1'` caveat: registry format `porte-name rc duration`, so verdict rows are `awk '$1 ~ /^porte-/' registre.txt` with `$2==0` green; doc review `python3 tools/revue_documentation.py`, budgets `python3 tools/taille_documents.py`, tables `bash tools/porte-tableaux.sh`, schemas `python3 tools/verifier_schemas.py`, state `python3 tools/verifie_en_cours.py`, backlog `python3 tools/verifie_backlog.py`, journal `python3 tools/verifie_journal.py`, `python3 tools/sessions.py --check`, `python3 tools/verifie_etat_a_jour.py`, `python3 tools/index_reports.py --verifier`.
+- Mode nuit: 19:30–11:30 full-price window = local GPU/CPU by prepared scripts, DSH minimum; discounted 11:30–19:30; night budget reference prior night $4.332; cap chosen $8 (`python3 tools/cout_api.py --seuil-nuit 8`); local jobs must be pre-registered, scripts tested, controls named, stop 08:00.
+- Carpe-diem: no waiting; take next roadmap line; consolidate human questions in `en-cours`; write state/commit/push continuously; time is floor not ceiling.
+- Resources: 2× RTX 5000 16GB; claim via `python3 tools/ressources.py --claim --session <id> --job <job> --res gpu0=exclusive --eta <min> --prio 1 --note "..."`; status `--status`; release at end.
+- Context budgets: `AGENTS.md`+`en-cours`+one task doc ≤4000 words; `en-cours` ≤2000 words, 10 bullets, each ≤80 words; `reports/README.md` ≤2800 words (currently exactly 2800 before next additions); T0 currently ~? last en-cours 1747 words, T0 under 4000.
+- Every assistant response must begin with exactly one standalone status line `⏵ ...` (≤20 words).
+- Session id `40e0ebff-e131-4bc9-8561-8c483e28d8b8`; plan `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md`; heartbeat refresh `/tmp/refresh_hb_40e0ebff.py`.
+- Local model envs: `~/gpu-env/bin/python` (torch/transformers), system `python3` (numpy, pytest, user site torch). Main day pass done at commit `0cc0a6ab8` (113 gates, 110 green, 3 red: indice 863s + melange 109s tolerated, lecteur fixed/replayed green).
+
+## Files and Code
+- Day commits pushed before night: `0cc0a6ab8` (final day pass), `a70e10202` (porte-codec-listes torch blocker), plus earlier day commits `db5a68d4f`, `418ee
+… [14423 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial day request (French): “vérifie l'état du projet vs vision et roadmap”.
+- Evolving request (verbatim): “met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au contexte avec un maximum d'efficacité. Asure-toi que tout est cohérent et à jour, puis enchaine avec des tâches en subagent (contextes légers) jusqu'à 17h en autonomie totale”.
+- Latest user request (verbatim): “Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. Fais ça toute la nuit, en utilisant les tâches qui dépendfent le plus des ressources locales et le moins de réfléxions profondes dsh. je serai de retour demain 8h. D'ici là soit autonome et rappelle-toi du mode carpe-diem qu'on a défini.”
+- Night objective: work autonomously from 2026-12-18 ~18:49 EST until 2026-12-19 08:00 EST, local GPU/CPU heavy tasks, light-context subagents, carpe-diem (never stop while measurable work exists, timeboxing, write state/commit/push).
+- Active goal created: id `goal-400b03dd-a434-4aa8-9546-d470b0754b5a`, revision 1, max_goal_rounds 1000, phase active. Previous day goal `goal-cda1d1b7-...` completed.
+
+## Key Technical Concepts
+- Drave repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`, synced/pushed to `origin/s/v7`; currently further night commits local (need push at end).
+- AGENTS.md rules: `docs/` method/theory/state; `reports/` measured results/JSON; `journal/` dated narrative; one writer for `en-cours`; commits via hook (`archive_sessions`, `journal_auto`, `git add journal`); explicit `git add`; subagents never touch `en-cours`, `roadmap`, `AGENTS`, `journal`, no commits; gates via `bash tools/toutes-les-portes.sh`, registry `awk '$1 ~ /^porte-/ && $1'` caveat: registry format `porte-name rc duration`, so verdict rows are `awk '$1 ~ /^porte-/' registre.txt` with `$2==0` green; doc review `python3 tools/revue_documentation.py`, budgets `python3 tools/taille_documents.py`, tables `bash tools/porte-tableaux.sh`, schemas `python3 tools/verifier_schemas.py`, state `python3 tools/verifie_en_cours.py`, backlog `python3 tools/verifie_backlog.py`, journal `python3 tools/verifie_journal.py`, `python3 tools/sessions.py --check`, `python3 tools/verifie_etat_a_jour.py`, `python3 tools/index_reports.py --verifier`.
+- Mode nuit: 19:30–11:30 full-price window = local GPU/CPU by prepared scripts, DSH minimum; discounted 11:30–19:30; night budget reference prior night $4.332; cap chosen $8 (`python3 tools/cout_api.py --seuil-nuit 8`); local jobs must be pre-registered, scripts tested, controls named, stop 08:00.
+- Carpe-diem: no waiting; take next roadmap line; consolidate human questions in `en-cours`; write state/commit/push continuously; time is floor not ceiling.
+- Resources: 2× RTX 5000 16GB; claim via `python3 tools/ressources.py --claim --session <id> --job <job> --res gpu0=exclusive --eta <min> --prio 1 --note "..."`; status `--status`; release at end.
+- Context budgets: `AGENTS.md`+`en-cours`+one task doc ≤4000 words; `en-cours` ≤2000 words, 10 bullets, each ≤80 words; `reports/README.md` ≤2800 words (currently exactly 2800 before next additions); T0 currently ~? last en-cours 1747 words, T0 under 4000.
+- Every assistant response must begin with exactly one standalone status line `⏵ ...` (≤20 words).
+- Session id `40e0ebff-e131-4bc9-8561-8c483e28d8b8`; plan `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md`; heartbeat refresh `/tmp/refresh_hb_40e0ebff.py`.
+- Local model envs: `~/gpu-env/bin/python` (torch/transformers), system `python3` (numpy, pytest, user site torch). Main day pass done at commit `0cc0a6ab8` (113 gates, 110 green, 3 red: indice 863s + melange 109s tolerated, lecteur fixed/replayed green).
+
+## Files and Code
+- Day commits pushed before night: `0cc0a6ab8` (final day pass), `a70e10202` (porte-codec-listes torch blocker), plus earlier day commits `db5a68d4f`, `418eeb944`, `a358b1d37`, `af628944c`, `d8bd4c802`, `59ec5f966`, `eace85a99`, `e003cfdb4`.
+- Night commits local (not yet pushed): `d9cf573f8` (night state/plan), `37e2bb853` (wave1: A6.2 latence, N4.17, R31 jeux), `2dd59ce88` (wave2 partial: N4.18, R31 bornés). Wave3 results/docs not committed yet.
+- Core docs: `docs/pilotage/roadmap.md` (~2355 words), pages `roadmap-a-moteur.md`, `roadmap-b-intelligence.md`, `roadmap-n-natif.md`, `roadmap-r-lecteur.md`; `docs/pilotage/en-cours.md` currently ~1747 words (needs counter update to 1173/1650); `docs/pilotage/manques.md`, `references-non-regression.md` (last pass 18/12 113/110/3), backlog 50/68/3.
+- Night prep files (gitignored under `work/`):
+  - `work/nuit-1218-plan.md` — night plan/checklist, local queue, wave schedule, stop 05:00 full pass.
+  - `work/nuit-1218/suivi.md`, `work/bilan-nuit-1218.md` (skeleton to fill).
+  - `work/nuit-1218/prereg-n2-seeds.md`, `prereg-n1-40k-48k.md`, `prereg-r21-32sections.md`.
+  - `work/nuit-1218/lancer_n2_seeds23.sh` (GPU0, N2 142M seeds 2/3 8000 steps, eval porte-n2 + courbe; output `work/nuit-1218/n2/`).
+  - `work/nuit-1218/lancer_n1_40k_48k.sh` (GPU1, N1 nat10 continuation 8k steps lr 1e-5 → 40k, then 8k lr 5e-6 → 48k, eval 5 sets each; output `work/nuit-1218/n1/`).
+  - `work/nuit-1218/lancer_r21_32sections.sh` (prepared, not launched: `r21_gist.py --documents 30 --sections 32 --conditions full2,full_last,gist,closed_book,wrong_gist --jetons 64 --max-entree 16384 --graine 20261203 --json reports/r21-gist-32sections.json`, GPU1).
+  - `work/lancer_passe_nuit_1218.sh` — full pass launcher with logs `work/portes/nuit-1218/` and heartbeat refresh.
+- Running local background jobs:
+  - `bash-3326`: N2 142M seed2 then seed3 on GPU0; started 18:56; seed1 ref val 2.6835/test 2.7368; seed2 at pas ~4250/8000 at 19:44, ETA seed2 ~20:26, seed3 ~22:00.
+  - `bash-3327`: N1 nat10 40k/48k on GPU1; 40k training done 19:22:37 (1606.7s), evals in progress; reel64 exact **14/61 (22.95%)**, F1 0.4909; nature 42/300 (14.0%), F1 0.4267; externe currently running (started ~19:34); then templates, then 48k train/evals; chain ETA ~20:45–21:00. GPU1 memory spikes ~13GB during eval; do not share GPU1 dangerously.
+  - Resource registry claims active: N2-seeds23 gpu0=exclusive; N1-40k-48k gpu1=exclusive.
+- Wave1 results (committed `37e2bb853`):
+  - `tools/a62_latence.py`, `tools/tests/test_a62_latence.py` (10 tests), `reports/rapport-a6.2-latence.md`, `reports/a62-latence.json`: CPU latency f32/top2/dense/int8/int4; flux ×51.2 int4 vs dense but time median ×1.0454 (0.6765–0.7072 s/pass, 1445–1510 tok/s), Pearson −0.06462/Spearman −0.1 n=5; random weights PPL 62.6681 vs 32.2952, latency unchanged; determinism bit-identical; limits CPU/small/overhead.
+  - `tools/n4_16_multiseed.py`, `tools/tests/test_n4_16_multiseed.py` (9 tests), `reports/rapport-n4-17-multiseed.md`, `reports/resultats-n4-17-multiseed.json`: N4.17 5 seeds N4.16 config E80 76/60/73/75/77 mean 72.20 ±6.98, E160 148.00 ±11.94, `NEGATIF_N4_17_SEED_SOUS_64` (seed2 60/80), base 0/80, leak 0.
+  - `tools/r31_jeux.py`, `tools/tests/test_r31_jeux.py` (5 tests), `reports/rapport-r31-jeux.md`, `reports/r31-jeux.json`, `work/r31-jeux/`: 36 docs (24/6/6), 144 examples 4 instructions, 72 negative controls, 0 leak; input=whole doc ~5500 tokens.
+- Wave2 results (committed `2dd59ce88`):
+  - `tools/n4_diacritiques3.py`, `tools/tests/test_n4_diacritiques3.py` (5 tests), `reports/rapport-n4-18-variante-1354.md`, `reports/resultats-n4-18-variante-1354.json`: N4.18 1354 pairs +3 forms/word; E80 **72/80**, E160 152/160, `NEGATIF_N4_18_BAISSE` vs N4.16 76/80 and N4.13 78/80; base 0/80, leak 0.
+  - `tools/r31_jeux_bornes.py`, `tools/tests/test_r31_jeux_bornes.py` (6 tests), `reports/rapport-r31-jeux-bornes.md`, `reports/r31-jeux-bornes.json`, `work/r31-jeux-bornes/`: same 36 docs/144 examples, bounded gist+region entries max 877 estimated tokens, mean 569.2 vs whole 4533.8 (−87.44%, ×7.97), 24/24 criteria, controls closed-book/wrong-gist 36/36 unknown, 0 leak; limitation token proxy ~1.2× under Qwen tokenizer.
+- Wave3 results (uncommitted; docs/README not yet updated for them; tests passed; counts now 1173 fiches / 1650 JSON):
+  - `tools/corpus_propre_large.py`, `tools/tests/test_corpus_propre_large.py` (6 tests), `data/corpus_propre_large/{train.txt,train.canal}`, `reports/rapport-corpus-propre-large.md`, `reports/corpus-propre-large.json`, `work/corpus-propre-large/verification.json`: train **29,057,860 o** (29.06 MB, 297,715 passages, 8.95×), canal same size, contamination 0/2814 val & 0/2814 test, line duplicates 0; sha train `45385a22…`, canal `d80bc6ae…`; val/test untouched; tool ready for N2 training next action.
+  - `tools/r21_entites.py`, `tools/tests/test_r21_entites.py` (7 tests), `reports/rapport-r21-table-entites.md` (pre-registration/prep, **no model result/JSON yet**), `work/r21-entites/preregistrement.md`; `--unite` 30/30 docs, table 6 rows, table 83 words/~96 tokens vs full2 4149 tokens; GPU command ready: `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites.py --mesure --documents 30 --sections 12 --json reports/r21-entites.json`; 6 arms table/table_plus_derniere/gist/full2/closed_book/wrong_table.
+  - `tools/r31_baseline.py`, `tools/tests/test_r31_baseline.py` (4 tests), `reports/rapport-r31-baseline.md`, `reports/r31-baseline.json`, `work/r31-baseline/`: classical baseline test **24/24**, controls 72/72 unknown, ablations closed/mixed 6/24 (−0.75); ceiling effect because synthetic template surface-solvable.
+- Wave4 active subagent:
+  - `3a4bea65-006d-4e2f-80fb-0f12a081d9f8` (R31 jeux difficiles, CPU): paraphrases/pronouns/multi-facts/varied code formats; allowed `tools/r31_jeux_difficiles.py`, tests, `reports/rapport-r31-jeux-difficiles.md`, `reports/r31-jeux-difficiles.json`, `work/r31-jeux-difficiles/`; deadline ~45min from ~19:46.
+- R31 docs state already updated: `docs/pilotage/backlog/R31-restitution-sft.md` status partiel, links jeux/bornés; `docs/pilotage/backlog/index.md` R31 partiel; still need baseline link maybe.
+- Docs updated for vague1/2: A6.2 fiche/manques/roadmap-a (latence), N4 fiche/manques/roadmap-n/roadmap (N4.17/N4.18), en-cours (header ~19h35, counts 1170/1648 before wave3), reports/README 2800/2800.
+- Wave3 doc changes still pending: update en-cours counters to 1173/1650 + N2 corpus large + R31 baseline/R21 entités prep lines; update N2 fiche/roadmap-n/manques; R31 fiche baseline link; reports/README add links (need trim to stay ≤2800, currently 2800); regenerate INDEX; run validators; commit wave3 results/tools/docs; maybe push periodic.
+- Night results expected later:
+  - N1 40k/48k report (positive already: exact 14/61 hits pre-reg criterion ≥14; F1 0.4909 <0.5046; literature 42/300 >32; need externe/template and 48k results).
+  - N2 seed2/seed3 report (val/test/courbe, inter-seed variance).
+  - R21 32 sections report (launch script after GPU1 free/N1 done or safely).
+  - R21 entités GPU measurement after N1 chain/GPU free.
+  - N2 large corpus training next action after corpus large ready; likely queue on GPU after N2 seeds 2/3 (~22:00) or GPU1 after N1/R21.
+  - R31 baseline/jeux difficiles/SFT next; full pass 113 gates ~05:00–07:30; final docs/commit/push/bilan before 08:00.
+
+## Errors and Fixes
+- `en-cours` header line repeatedly got concatenated by regex due nested bold markers; fixed by replacing the whole line matching `**Mis à jour :` with one clean line; after edits always run `verifie_en_cours.py` (words/bullets ≤80) and `taille_documents.py`.
+- `porte-codec-listes` red after torch installed in `~/.local/lib/python3.13/site-packages/torch` on 17/12 20:59; fixed `tools/porte-codec-listes.sh` to block torch via `sys.modules["torch"] = None`; passed and full day pass 18/12 completed 110 green/3 red (indice 863s, melange 109s tolerated; lecteur red fixed/replayed green).
+- `porte-lecteur` failed after roadmap split: gold indices missing in `docs/pilotage/roadmap.md` and random=1.0 due small master roadmap; fixed by adding golds to master (`2,6998`, `sous 2,5`, `N5 est gelé`, `51 pages`), making `N5 est gelé` unique in roadmap-n, and pointing `tools/tests/documents/bench-pilote.json` to split pages `roadmap-n-natif.md` (3 Qs) + `roadmap-r-lecteur.md` (1 Q); `bash tools/porte-lecteur.sh` green; references note red corrected/replayed green.
+- `tools/ressources.py --claim` syntax: needs `--session`, `--job`, `--res gpu0=exclusive` (not `1`, not bare `gpu0`).
+- `/tmp/refresh_hb_40e0ebff.py` updates plan heartbeat; needed to avoid stale mandate (`sessions.py` previously warned 166 min).
+- `reports/README.md` budget 2800: adding night reports exceeds; trim old rows/line 113 as needed.
+- N1 evaluation is slower than expected (~25 min per model; 300/500 examples greedy 320 bytes); N1 chain ETA ~20:45–21:00; don't interrupt; R21 GPU runs should wait for safe GPU memory (GPU1 eval spikes 13GB).
+- N4.17/N4.18 negative results show N4.16 selection unstable (seed2 60/80; mean 72.20 ±6.98); N4.13 78/80 and N4.15 mean 75.00 ±2.55 remain strongest N4 results.
+- R31 baseline 24/24 shows R31 initial jeux too easy (single synthetic template); wave4 jeux difficiles addresses this.
+
+## Pending Jobs
+- Local background `bash-3326`: N2 seeds 2–3 GPU0 (~20:26 / ~22:00).
+- Local background `bash-3327`: N1 40k evals + 48k train/evals GPU1 (ETA ~20:45–21:00).
+- Subagent `3a4bea65-006d-4e2f-80fb-0f12a081d9f8`: R31 jeux difficiles CPU (~45min from ~19:46).
+- R21 32 sections script prepared but NOT yet launched; launch when GPU1 safe/free (after N1 chain ~20:45 or during N1 48k training with monitoring, avoid eval OOM).
+- R21 entités GPU measurement prepared but NOT launched; command `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites.py --mesure --documents 30 --sections 12 --json reports/r21-entites.json`.
+- Integrate/commit wave3 results (corpus large, R21 entités prep, R31 baseline), then commit wave4 and future wave results.
+- Launch wave5+ tasks (N1 report, R21 32 sections report, N2 seed2 report, R21 entités, N2 large corpus training, R31 SFT/harder, possibly R21 concurrents/table, A6.2 sparse/QAT, N2 seed variance, etc.).
+- At ~05:00 freeze, run `bash work/lancer_passe_nuit_1218.sh` (113 gates ~2h), update `references-non-regression.md`, `en-cours`, reports, commit/push, fill `work/bilan-nuit-1218.md`, release resource claims, final answer ~08:00.
+- Periodic `git push origin s/v7` and state/write cadence through night.
+
+## Current Work
+- Just validated wave3 tests and regenerated index; revue reports counts mismatch: `en-cours.md` says 1170/1648, disk has **1173 fiches / 1650 JSON**. Wave3 docs not yet updated/committed. Current time ~19:47 EST.
+- Active: N2 seed2 ~>4500/8000, N1 externe eval; subagent R31 jeux difficiles active; R21 entités CPU tool ready; corpus large ready; R31 baseline done; N4.18/R31 bornés committed; wave1 committed.
+- Working tree has uncommitted new files: `tools/corpus_propre_large.py`, `tools/tests/test_corpus_propre_large.py`, `data/corpus_propre_large/` (check gitignored/status), `tools/r21_entites.py`, `tools/tests/test_r21_entites.py`, `tools/r31_baseline.py`, `tools/tests/test_r31_baseline.py`, `reports/rapport-corpus-propre-large.md`, `reports/corpus-propre-large.json`, `reports/rapport-r21-table-entites.md`, `reports/rapport-r31-baseline.md`, `reports/r31-baseline.json`, maybe work files; index already regenerated with wave3 reports; docs still old counts.
+
+## Next Step
+- Update `docs/pilotage/en-cours.md` (counts 1173/1650, header time, session wave3 summary, N2 corpus large, R31 baseline/R21 entités prep; keep 10 bullets ≤80 words), update N2/R31/roadmap docs and `reports/README.md` (trim to fit ≤2800), run validators, commit wave3 results with explicit `git add`; then monitor N1/N2 and launch R21 jobs when GPU1 safe / integrate wave4 when subagent returns.
+
+## Critical Context
+- Never touch repo files while full pass runs; freeze before 05:00 launcher. Full pass launcher script `work/lancer_passe_nuit_1218.sh` logs `work/portes/nuit-1218/` and refreshes plan heartbeat; use registry `awk '$1 ~ /^porte-/' work/portes/nuit-1218/registre.txt` (fields: name rc duration).
+- `en-cours` currently 7 sections/10 bullets/2 sessions; counts must match disk `reports` md excluding README/INDEX/historique? revue reported 1173 f. vs index_reports 1170 fiches (index excludes README/INDEX/historique); update both counts from `python3 tools/revue_documentation.py`.
+- `reports/README.md` is exactly 2800 words before wave3 additions; trim at least ~15–20 words when adding links (corpus large, r31 baseline, r21 table entites); night results will require more trims or new concise 19/12 line.
+- `data/corpus_propre_large/` 29.06MB; check whether `data/` is tracked/ignored; if tracked, decide commit; if ignored, mention manifest/report only and leave data on disk for N2 training. Earlier `data/corpus_propre` likely tracked? verify `git status` before staging.
+- `reports/rapport-r21-table-entites.md` is prep/pre-registration only, no GPU JSON; do not present as measured result. GPU command exact: `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites.py --mesure --documents 30 --sections 12 --json reports/r21-entites.json`.
+- R31 baseline 24/24 is a ceiling; wave4 `r31_jeux_difficiles` must make baseline fail/harder; report limits; next SFT still pending.
+- N1 40k result already hits pre-reg criterion by exact 14/61 and literature 42/300; 40k F1 reel 0.4909; 32k baseline was 11/61, F1 0.5046, literature 32/300, externe 33/500; wait for externe/template and 48k before writing final N1 report.
+- N2 seed1 reference: val 2.6835/test 2.7368, curve 128/256/512/1024 = 2.8610/2.7666/2.7323/2.6835; seeds 2/3 running; next large corpus train command should use `work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 --dim 896 --expert-hidden 896 --init work/nuit-26-11/q28.pt --pas 8000 --sortie ... --drvm ...` (adapt/eval on `data/corpus_propre/{val,test}` unchanged; compare 2.6835; note domain/volume confound).
+- Budget cap $8, previous night $4.33; maintain low DSH turns/short subagent briefs; each subagent returns 10-line report and never commits; principal integrates/commits/pushes; end at 08:00 with clean tree, pushed branch, goal complete, final short French report with measured numbers, negative results, limits, pass status.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `bash tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Lancement de la file GPU table d'entités bruitée (après filtre 16)
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh", "description": "Queue R21 table bruitée after filter16", "run_in_background": true}`
+
+  ```
+started background job bash-4163
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Attente de N2 seed4, du diagnostic N2 et de l'outil R22
+
+- **bash** `{"command": "sleep 500; date; echo '--- N2 seed4'; tail -2 work/nuit-1218/n2/142m_seed4.log; echo '--- N2 seed5'; tail -1 work/nuit-1218/n2/142m_seed5.log; echo '--- subagents'; ls -l reports/rapport-n2-large-diagnostic.md reports/n2-large-diagnostic.json reports/rapport-r22-store.md tools/r22_store … [196 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:04:26 EST
+--- N2 seed4
+pas   5250 · perte 0.9663 · PPL val 3.302 · 2974 s
+pas   5300 · perte 0.9324 · PPL val 3.294 · 3002 s
+--- N2 seed5
+pas   2850 · perte 1.0821 · PPL val 3.305 · 1936 s
+--- subagents
+-rw-r--r--. 1 stephane stephane 49925 19 déc 00:02 reports/n2-large-diagnostic.json
+-rw-------. 1 stephane stephane 40217 19 déc 00:04 tools/r22_store.py
+--- git
+a3ac9564d Nuit 18/12 vague 11 — N2 corpus large négatif (val 3,0255 / test 3,0011 vs 2,6835/2,7368) ; 1 183 fiches / 1 661 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des livrables diagnostic N2 large et R22 store
+
+- **bash** `{"command": "sleep 180; date; ls -l reports/rapport-n2-large-diagnostic.md reports/rapport-r22-store.md reports/rapport-r21-entites-bruitees.md 2>/dev/null; echo '--- N2 seed4'; tail -1 work/nuit-1218/n2/142m_seed4.log; echo '--- gist160'; ls -l work/nuit-1218/r21/gist-appris-160.log 2>/dev/null; ec … [175 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:07:33 EST
+-rw-------. 1 stephane stephane 14507 19 déc 00:05 reports/rapport-n2-large-diagnostic.md
+-rw-------. 1 stephane stephane  8466 18 déc 23:46 reports/rapport-r21-entites-bruitees.md
+-rw-r--r--. 1 stephane stephane  7860 19 déc 00:07 reports/rapport-r22-store.md
+--- N2 seed4
+pas   5600 · perte 0.9452 · PPL val 3.280 · 3172 s
+--- gist160
+--- git
+a3ac9564d Nuit 18/12 vague 11 — N2 corpus large négatif (val 3,0255 / test 3,0011 vs 2,6835/2,7368) ; 1 183 fiches / 1 661 JSON
+  ```
+
+### 👤 Utilisateur
+
+Agent ad4243ca-52a5-41fc-824b-a55e519353e0 sent a message: 
+N2 large diagnostic terminé (CPU, 60 s, aucun fichier existant modifié, aucun commit/git add).
+
+FAITS/CHIFFRES
+- Audit split data/corpus_propre : val=test=180 224 o (22 chunks de 8 192 o). Règle du manifeste : test i%20==18, val i%20==19 → chaque chunk test précède immédiatement le chunk val apparié dans la source ; les 128 fenêtres d'éval Van der Corput (8 lots×16) ont les mêmes offsets dans val et test, 22/22 chunks couverts, 0 fenêtre à cheval.
+- Contamination : outil existant 0/2 814 pour val↔test, test↔val, train→val, train→test ; lignes ≥64 o val↔test 0/1 617 et 0/1 641 ; MAIS train partage 13/1 617 lignes val (0,804 %) et 6/1 641 test (0,366 %) ≥64 o (<96 o), et shingles exhaustifs val↔test : k=16 6 052 (4,70 % pos), k=32 1 078 (0,665 %), k=64 172 (0,0955 %), k=96 0, k=128 0 ; LCS val↔test = 94 o ; train↔val/test 0 shingle à k=96/128, 4 431/4 574 à k=64. Donc exactement propre ≥96 o, pas « zéro » pour <96 o.
+- Distributions proches : H1 val 4,9516 vs test 4,9425 bits/o ; ASCII 92,43 vs 92,36 % ; ligne moyenne 90,62 vs 90,30, médiane 82/82, p95 173/171 ; UTF-8 invalide dans les deux (1 U+FFFD chacun, pos 65 535 / 114 688 ; train 5).
+- Métrique hors modèle (n-gramme octets ordre 4 α0,5 entraîné sur train) : fichiers val 2,284307 vs test 2,280139 bits/o (−0,004168, test un peu plus facile) ; 22 chunks appariés 11/22 test<val, p=1,0 ; fenêtres éval L1024 appariées val 2,275821 vs test 2,324941, diff moyenne +0,049120 (test plus difficile en moyenne), médiane −0,011196, 67/128 test<val (p=0,659), tiré par chunk 13 +1,279 / chunk 6 +0,499 ; entropies internes ordres 1..4 à signes opposés ; zlib9/bz2 test plus grands (plus difficile). Conclusion honnête : aucune preuve robuste que test soit intrinsèquement plus facile ; l'écart neural test≤val (−0,0244 PPL, −0,8 %) est du même ordre que l'hétérogénéité de contenu des chunks adjacents et compatible avec bruit/échantillonnage (1 run, 128 fenêtres), split propre ≥96 o.
+- Sous-corpus apparié data/corpus_propre_large_3mo/ : train.txt 3 244 855 o (−3 vs cible 3 244 858), 32 461 passages, sha256 d66aed6cf460cfc0c8adf1e4a9f7299497d115c9b5885da958ee69b3c85337e9 ; domaines dépôt 362 160 o (11,161 %), littérature 1 712 209 (52,770 %), wiki 1 170 486 (36,069 %), quotités pré-enregistrées ; train.canal 3 244 855 o sha256 6e7ac741e4979c380d864470ff98ad4b27ce249242e5cf12e76e9b53c8b6ebcb (classes 0–4, sans --frontieres). Contamination 0/2 814 val, 0/2 814 test, doublons lignes 0/1 617 et 0/1 641, exhaustif 128 = 0/0 ; génération 2 identique (déterminisme) ; segments source et sha sources inchangés.
+- Contrôles négatifs : permutation val CE 15,1339 vs 2,2843 bits/o (+12,85) ; injection 128 o trouvée 1/9 avant, 0/9 après ; déterminisme sous-corpus et sha sources.
+
+FICHIERS
+- tools/n2_large_diagnostic.py
+- tools/tests/test_n2_large_diagnostic.py (9 passed, 0,25 s)
+- reports/rapport-n2-large-diagnostic.md (10 premières lignes = chiffre, mesure, dispositif, contrôle négatif, ce qui pourrait le rendre faux)
+- reports/n2-large-diagnostic.json (JSON strict, 49 925 o, re-parsé sans NaN/Infinity)
+- data/corpus_propre_large_3mo/{train.txt,train.canal}
+- work/n2-large-diagnostic/preregistrement.md (sha256 22df0f8ccf0f1d2c053047d095f89d6a38c59fb9cffdc3ff16da1902eda1e58a)
+Commande GPU prête dans la fiche et le JSON (work/n2-large-diagnostic/run-3mo, 8 000 pas, 142 M q28, graine 1, init work/nuit-26-11/q28.pt, corpus/canal 3mo, puis porte-n2 --mode mesure et eval_longueurs.py).
+
+DIFF D'ÉTAT pour en-cours (≤60 mots) : « N2 large diagnostic : split val/test 0 contamination ≥96 o mais 172 shingles 64 o val↔test ; métriques hors modèle mixtes, test≤val non expliqué ; sous-corpus apparié 3,24 Mo (32 461 passages, canal, 0/2 814) prêt ; prochaine action : lancer run GPU 8k et comparer 2,6835/2,7368 et 3,0255/3,0011. »
+
+PROCHAINE ACTION : lancer la commande GPU pré-enregistrée sur data/corpus_propre_large_3mo/, comparer val/test/courbe à référence 2,6835/2,7368 et large 3,0255/3,0011, appliquer les règles pré-enregistrées (mélange/domaines vs époques/volume), noter si test≤val se reproduit (3e point).
+COMMIT : aucun. BLOCAGE : aucun.
+
+### 👤 Utilisateur
+
+Background subagent ad4243ca-52a5-41fc-824b-a55e519353e0 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final N2 large — audit split et sous-corpus apparié 3,24 Mo
+1. Fait — audit split : val=test=180 224 o (22 chunks de 8 192 o, paires adjacentes test→val), 0/2 814 contamination outil partout, LCS val↔test 94 o, 172 shingles partagés à 64 o mais 0 à 96/128 o ; métrique n-gramme hors modèle mixte (fichiers −0,0042 bit, fenêtres éval +0,0491 bit moyen, médiane −0,0112) → pas de preuve robuste de test intrinsèquement plus facile ; sous-corpus 3 244 855 o, 32 461 passages, proportions 11,16/52,77/36,07 %, 0/2 814 val et test.
+2. Fichiers — `tools/n2_large_diagnostic.py`, `tools/tests/test_n2_large_diagnostic.py`, `reports/rapport-n2-large-diagnostic.md`, `reports/n2-large-diagnostic.json` (strict, 49 925 o), `data/corpus_propre_large_3mo/{train.txt,train.canal}`, `work/n2-large-diagnostic/preregistrement.md` (sha `22df0f8c…`).
+3. Mesure — `python3 tools/n2_large_diagnostic.py tout` → exit 0 en 60 s CPU, JSON strict re-parsé sans NaN/Infinity ; `python3 -m pytest -q tools/tests/test_n2_large_diagnostic.py` → 9 passed (0,25 s) ; sous-corpus sha256 `d66aed6c…`, canal `6e7ac741…` (classes 0–4).
+4. Contrôle négatif — permutation des octets de val : CE 15,1339 vs 2,2843 bits/o (+12,85) → sensible ; injection d'une fenêtre exacte de 128 o : 1/9 trouvée avant retrait, 0/9 après ; seconde génération du sous-corpus : sha256 identique ; si l'injection n'était pas trouvée ou si la permutation ne faisait pas exploser la CE, le contrôle échouerait.
+5. Ce qui pourrait le rendre faux — n-gramme d'octets ≠ modèle neural (écarts minimes, signes opposés, chunk 13 outlier +1,279) ; contrôle exact seulement ≥96 o, fragments courts et paraphrases non couverts ; sous-corpus dédupliqué sans lignes vides, donc différent structurellement du large ; 8 000 pas n'isolent pas 29 Mo × 10 époques.
+6. Limites — aucun entraînement exécuté ; un seul seed/lr ; 128 fenêtres d'évaluation seulement ; `corpus_litt_propre/val.txt` et probes OOD non testés ; PPL ≠ lecture ; canal vérifié en longueur/classes mais split source non régénéré.
+7. Prochaine action — lancer la commande GPU pré-enregistrée (142 M q28, 8 000 pas, graine 1, `work/n2-large-diagnostic/run-3mo`), comparer val/test/courbe à la référence 2,6835/2,7368 et au large 3,0255/3,0011, appliquer les règles pré-enregistrées et voir si test ≤ val se reproduit.
+8. Diff d'état — « N2 large diagnostic : split val/test 0 contamination ≥96 o mais 172 shingles 64 o val↔test ; métriques hors modèle mixtes, test≤val non expliqué ; sous-corpus apparié 3,24 Mo (32 461 passages, canal, 0/2 814) prêt ; prochaine action : lancer run GPU 8k et comparer 2,6835/2,7368 et 3,0255/3,0011. »
+9. Commit — aucun (aucun `git add`, aucun fichier existant modifié).
+10. Blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Je mets le run N2 sous-corpus apparié 3,24 Mo en file GPU1 après table bruitée
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_apres_bruitees.sh", "content": "#!/bin/bash\n# Attend la table bruitée (GPU1) puis entraîne N2 142 M 8 000 pas sur le sous-corpus apparié 3,24 Mo.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet | … [1291 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_apres_bruitees.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_n2_3mo_apres_bruitees.sh; bash -n work/nuit-1218/lancer_n2_3mo_apres_bruitees.sh && echo OK", "description": "Validate N2 3mo queue wrapper", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la file N2 sous-corpus apparié 3,24 Mo
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n2_3mo_apres_bruitees.sh", "description": "Queue N2 3mo training after table bruitée", "run_in_background": true}`
+
+  ```
+started background job bash-4190
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport R22 store et de N2 seed4
+
+- **bash** `{"command": "sleep 120; date; ls -l reports/rapport-r22-store.md reports/r22-store.json tools/r22_store.py 2>/dev/null; echo '--- N2 seed4'; tail -2 work/nuit-1218/n2/142m_seed4.log; ls -l work/nuit-1218/n2/seed4.done 2>/dev/null; echo '--- N2 seed5'; tail -1 work/nuit-1218/n2/142m_seed5.log; echo ' … [194 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 00:10:04 EST
+-rw-r--r--. 1 stephane stephane  7860 19 déc 00:07 reports/rapport-r22-store.md
+-rw-------. 1 stephane stephane 47001 19 déc 00:04 tools/r22_store.py
+--- N2 seed4
+pas   5850 · perte 0.9267 · PPL val 3.245 · 3313 s
+pas   5900 · perte 0.9441 · PPL val 3.310 · 3342 s
+--- N2 seed5
+pas   3400 · perte 1.0369 · PPL val 3.297 · 2307 s
+--- git status
+?? reports/n2-large-diagnostic.json
+?? reports/rapport-n2-large-diagnostic.md
+?? reports/rapport-r21-entites-bruitees.md
+?? reports/rapport-r22-store.md
+?? tools/n2_large_diagnostic.py
+?? tools/r21_entites_bruitees.py
+?? tools/r22_store.py
+?? tools/tests/test_n2_large_diagnostic.py
+?? tools/tests/test_r21_entites_bruitees.py
+?? tools/tests/test_r22_store.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 970d00a0-eeb5-47e7-b147-8a89ff8f0e44 sent a message: 
+R2.2 livré (préparation + pré-enregistrement, AUCUN run GPU, aucun commit, aucun fichier existant modifié).
+
+FICHIERS CRÉÉS
+- tools/r22_store.py (magasin épisodique borné MagasinR22, mode --unite CPU sans torch/transformers, mode --mesure GPU1 prêt)
+- tools/tests/test_r22_store.py (11 tests CPU, OK en ~8,6 s)
+- reports/rapport-r22-store.md (fiche de préparation/pré-enregistrement, aucun chiffre modèle inventé)
+- work/r22-store/preregistrement.md (critères et seuils pré-enregistrés AVANT tout run GPU)
+
+MESURE CPU (`python3 tools/r22_store.py --unite`, rc=0, "contrôles : tous verts")
+- 30 documents R21 (tools/r21_gist.py importé sans modification), 12 sections, fait §2 30/30 ; 3910 régions phrases disjointes, couverture complète, empreintes SHA-256 valides.
+- 50 documents simulés dans un seul magasin borné (K=4 docs, N=640 régions, LRU) : max 4 docs / 630 régions, 46 évictions, 0 dépassement, doc courant relisible, doc évincé injoignable, aucun texte stocké (métadonnées + index inversé seulement ; offsets/empreintes + source hors magasin).
+- Éviction FIFO vs LRU vérifiée (FIFO évince doc0, LRU garde doc0 et évince doc1) ; borne N=200 testée séparément.
+- Récupération BM25 : 30/30 = 1,000 (seuil pré-enregistré X=0,80), requête scopée au doc_id courant.
+- Coûts proxy (caractères moyens) : relecture 116, sans_store 51, store_aleatoire 234, store_oracle 1364, full2 16595.
+- Contrôles négatifs : sans_store=closed_book (question seule, sans code) ; store_aleatoire 0/30 contient le fait ; oracle et full2 30/30 ; magasin vide refuse ; empreinte altérée refusée (ErreurEmpreinte) ; même région relue 2 fois identique ; journal des accès borné.
+- Tests : `python3 -m unittest tools.tests.test_r22_store -v` -> 11 tests OK (8,6 s), import sans torch/transformers vérifié.
+
+COMMANDE GPU EXACTE PRÊTE (non lancée ici, CPU only respecté)
+CUDA_VISIBLE_DEVICES=1 python3 tools/r22_store.py --mesure --json reports/r22-store.json
+(JSON strict allow_nan=False ; reports/r22-store.json non créé ici, réservé à --mesure.)
+
+CONTRÔLE NÉGATIF / CE QUI POURRAIT LE RENDRE FAUX
+- Négatif : sans_store/closed_book et store_aleatoire doivent échouer, oracle >= relecture ; contrôle de fuite testé (injection du code dans closed_book détectée).
+- Risques : documents synthétiques ; la phrase du fait est la plus courte des 3 mentions (BM25 longueur avantagé) ; retrieval purement lexical scopé doc_id ; région=phrase ; 1 graine/modèle 3B greedy 64 ; codes saillants [A-Z]{2}-\d{3}.
+- Limites : aucune mesure GPU donc aucun chiffre modèle ; 50 docs = simulation CPU de docs synthétiques R21 ; sans_store et closed_book ont un prompt identique ; fiche finale attendue par backlog = rapport-r22-memoire-episodique.md (créée après GPU).
+- Prochaine action : lancer la commande GPU1 ci-dessus, puis rédiger la fiche de résultat finale.
+- Ligne en-cours (<=60 mots) : "R2.2 : magasin épisodique borné + relecture implémentés (tools/r22_store.py), --unite CPU vert (30/30 récupération, bornes 50 docs OK, éviction FIFO/LRU, 11 tests CPU OK), pré-enregistrement et fiche de préparation écrits ; mesure GPU1 prête, non lancée."
+- Commit : aucun. Blocage : aucun.
+
+### 👤 Utilisateur
+
+Background subagent 970d00a0-eeb5-47e7-b147-8a89ff8f0e44 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livrables R22 prêts, tests CPU verts, mesure GPU non lancée.
+
+1. **Fait** — outil `tools/r22_store.py` (magasin borné K=4/N=640, LRU/FIFO, index BM25 sans texte stocké, offsets+SHA-256, 6 bras), mode `--unite` CPU vert, `--mesure` GPU1 prêt ; 11 tests CPU OK (~8,6 s).
+2. **Fichiers** — `tools/r22_store.py`, `tools/tests/test_r22_store.py`, `reports/rapport-r22-store.md`, `work/r22-store/preregistrement.md`.
+3. **Mesure** — `python3 tools/r22_store.py --unite` : 30 docs R21, 3910 régions disjointes, 50 docs simulés bornés (max 4 docs/630 régions, 46 évictions), récupération 30/30=1,000 (seuil 0,80), coûts caractères relecture 116 vs oracle 1364 vs full2 16595.
+4. **Contrôle négatif** — `sans_store`/`closed_book` sans code (prompts identiques), `store_aleatoire` 0/30, magasin vide refusé, empreinte altérée refusée, fuite injectée détectée.
+5. **Ce qui pourrait le rendre faux** — documents synthétiques, avantage de longueur BM25 sur la phrase exacte, retrieval lexical scopé `doc_id`, région=phrase, une graine/un modèle, codes saillants.
+6. **Limites** — aucune mesure GPU ni chiffre modèle ; 50 documents = simulation CPU synthétique ; `sans_store` et `closed_book` identiques ; fiche finale `rapport-r22-memoire-episodique.md` post-GPU.
+7. **Prochaine action** — lancer `CUDA_VISIBLE_DEVICES=1 python3 tools/r22_store.py --mesure --json reports/r22-store.json`, puis fiche de résultat.
+8. **Diff d'état (en-cours)** — « R2.2 : magasin épisodique borné + relecture implémentés (`tools/r22_store.py`), `--unite` CPU vert (30/30 récupération, bornes 50 docs OK, éviction FIFO/LRU, 11 tests CPU OK), pré-enregistrement et fiche de préparation écrits ; mesure GPU1 prête, non lancée. »
+9. **Commit** — aucun.
+10. **Blocage** — aucun.
+
+### 🤖 Assistant
+
+⏵ Je mets R22 store en file GPU0 après N1 48k seed2
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r22_store_apres_48k_seed2.sh", "content": "#!/bin/bash\n# Attend N1 48k seed2 (GPU0) puis lance la mesure R22 magasin/relecture.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f wo … [278 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r22_store_apres_48k_seed2.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_r22_store_apres_48k_seed2.sh; bash -n work/nuit-1218/lancer_r22_store_apres_48k_seed2.sh && echo OK", "description": "Validate R22 store GPU wrapper", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la file R22 store et comptage des nouveaux rapports
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_r22_store_apres_48k_seed2.sh", "description": "Queue R22 store after N1 48k seed2", "run_in_background": true}`
+
+  ```
+started background job bash-4194
+  ```
+
+- **bash** `{"command": "python3 -m pytest -q tools/tests/test_n2_large_diagnostic.py tools/tests/test_r21_entites_bruitees.py 2>&1 | tail -3; python3 -m unittest tools.tests.test_r22_store 2>&1 | tail -3; python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -4; git st … [141 caractères tronqués]`
+
+  ```
+.................                                                        [100%]
+17 passed in 1.30s
+Ran 11 tests in 8.664s
+
+OK
+  1183 fiches → reports/INDEX.md
+  revue de documentation · 1186 fiche(s) · 1662 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1183 fichiers, le disque en a 1186
+     · compteurs : en-cours.md dit 1661 JSON, le disque en a 1662
+ M reports/INDEX.md
+?? reports/n2-large-diagnostic.json
+?? reports/rapport-n2-large-diagnostic.md
+?? reports/rapport-r21-entites-bruitees.md
+?? reports/rapport-r22-store.md
+?? tools/n2_large_diagnostic.py
+?? tools/r21_entites_bruitees.py
+?? tools/r22_store.py
+?? tools/tests/test_n2_large_diagnostic.py
+?? tools/tests/test_r21_entites_bruitees.py
+?? tools/tests/test_r22_store.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des prépa R21 bruitée/R22 store et du diagnostic N2 large
+
+- **bash** `{"command": "head -8 docs/pilotage/backlog/R22-memoire-episodique.md; echo '--- R21 fiche'; head -8 docs/pilotage/backlog/R21-memoire-travail-gist.md; echo '--- N2 fiche next'; sed -n '41,56p' docs/pilotage/backlog/N2-distillation.md", "description": "Read R22/R21/N2 fiche headers for integration",  … [61 caractères tronqués]`
+
+  ```
+# R22 — Mémoire épisodique et relecture
+
+> **Statut** : spécifiée · **Priorité** : P2 · **Programme** : R · **Dépend de** : R01, R21
+> **Ligne de roadmap** : R2.2 · **Fiche de résultat attendue** : rapport-r22-memoire-episodique.md (à créer dans `reports/`)
+> **Résumé** : Stocker les régions, les offsets et les états pour pouvoir revenir sur un passage.
+> **Glossaire** : [gist](../../theorie/glossaire/entrees/gist.md) · [KV](../../theorie/glossaire/entrees/kv.md) · [retrieval](../../theorie/glossaire/entrees/retrieval.md).
+
+## Le besoin
+--- R21 fiche
+# R21 — Mémoire de travail et gist
+
+> **Statut** : partiel · **Priorité** : P1 · **Programme** : R · **Dépend de** : R01, R11 · **Contraint par** : la mémoire à 8 pas est négative (mesuré)
+> **Ligne de roadmap** : R2.1 · **Fiche de résultat** : [`rapport-r21-gist.md`](../../../reports/rapport-r21-gist.md) (mesuré 04/12 : gist extractif ; restent gist appris, table d'entités, 32 sections) ; **prépa 18/12** : [table d'entités](../../../reports/rapport-r21-table-entites.md) · [concurrents séparés](../../../reports/rapport-r21-concurrents.md) · [gist appris](../../../reports/rapport-r21-gist-appris.md)
+> **Résumé** : Tenir un état de résum
+… [1770 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des documents pour R22/R21 bruitée et diagnostic N2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r … [5419 caractères tronqués]`
+
+  ```
+MISS README  · [`rapport-r21-gist-appris.md`](rapport-r21-gist
+  en-cours · 1821 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2793 reports/README.md
+  1183 fiches → reports/INDEX.md
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-19, le dernier commit date du 2026-12-18
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige les liens README manquants et prépare le commit
+
+- **bash** `{"command": "grep -o \"[^ ]*rapport-r21-[^)]*)[^;]*\" reports/README.md | head -10; grep -n \"rapport-r22-store\\|entites-bruitees\\|r21-gist-appris\" reports/README.md", "description": "Inspect README R21 links for missing additions", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[`rapport-r21-gist.md`](rapport-r21-gist.md) | **R2.1** — séparation des concurrents : adjacents **100 %**, absents **94,4 %**, séparés **4,4 %** 
+[`rapport-r21-table-entites.md`](rapport-r21-table-entites.md) (**table 30/30, 226,7 j** vs gist 93,3 %/587 j) · [`rapport-r21-concurrents.md`](rapport-r21-concurrents.md) (adj. 53,3 % → 10–23 %) · [`rapport-r21-gist-appris.md`](rapport-r21-gist-appris.md)  
+113:- **18/12** — N4.11 [`rapport-n4-11-couverture-regles.md`](rapport-n4-11-couverture-regles.md) (73/80) ; N4.12 [`rapport-n4-12-robustesse.md`](rapport-n4-12-robustesse.md) (66/80, 70/80) · [`rapport-n4-13-diacritiques.md`](rapport-n4-13-diacritiques.md) (78/80, +5) · [`rapport-n4-14-seed2.md`](rapport-n4-14-seed2.md) (73/80) · [`rapport-n4-15-multiseed.md`](rapport-n4-15-multiseed.md)  · [`rapport-n4-16-diacritiques-ile.md`](rapport-n4-16-diacritiques-ile.md) (76/80) · [`rapport-n4-17-multiseed.md`](rapport-n4-17-multiseed.md) (72,20 ± 6,98) · [`rapport-n4-18-variante-1354.md`](rapport-n4-18-variante-1354.md) (72/80, négatif) · [`rapport-n1-decodage-beam.md`](rapport-n1-decodage-beam.md) (8/61) · [`rapport-n1-40k-48k.md`](rapport-n1-40k-48k.md) (14/61) · [`rapport-n1-40k-seed2.md
+… [2253 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je complète README et committe la vague 12 (prépas + diagnostic N2 large)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\na=\"[`rapport-r21-gist-appris.md`](rapport-r21-gist-appris.md)  ; I13\"\nb=\"[`rapport-r21-gist-appris.md`](rapport-r21-gist-appris.md) · [`rapport-r21-entites-bruitees.md`](rapport-r21-entites-bruit … [1420 caractères tronqués]`
+
+  ```
+en-cours · 1821 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2793 reports/README.md
+  1183 fiches → reports/INDEX.md
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-19, le dernier commit date du 2026-12-18
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[timed out after 60000ms]
+[killed by signal: SIGTERM]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état du commit vague 12 après le timeout
+
+- **bash** `{"command": "date; git log --oneline -3; git status --short | head -30; ps -eo pid,etime,pcpu,cmd | grep -E 'git commit|archive_sessions|journal_auto' | grep -v grep | cut -c1-120", "description": "Check git commit status after timeout", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+sam 19 déc 2026 00:12:02 EST
+a3ac9564d Nuit 18/12 vague 11 — N2 corpus large négatif (val 3,0255 / test 3,0011 vs 2,6835/2,7368) ; 1 183 fiches / 1 661 JSON
+8118f0fce Nuit 18/12 vague 10 — N1 40k seed2 réplique (13/61, litt. 44/300, ext. 36/500) ; 1 182 fiches / 1 660 JSON
+ef8236ac3 Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON
+M  docs/pilotage/backlog/N2-distillation.md
+M  docs/pilotage/backlog/R21-memoire-travail-gist.md
+M  docs/pilotage/backlog/R22-memoire-episodique.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap-n-natif.md
+ M journal/sessions/3eff10a6-0572-417c-8241-66bdf0d72f33/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/digest.md
+M  reports/INDEX.md
+M  reports/README.md
+A  reports/n2-large-diagnostic.json
+A  reports/rapport-n2-large-diagnostic.md
+A  reports/rapport-r21-entites-bruitees.md
+A  reports/rapport-r22-store.md
+A  tools/n2_large_diagnostic.py
+A  tools/r21_entites_bruitees.py
+A  tools/r22_store.py
+A  tools/tests/test_n2_
+… [163 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je relance le commit vague 12 en arrière-plan (hook long)
+
+- **bash** `{"command": "git commit -m \"Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON\"", "description": "Commit wave12 in background", "run_in_background": true, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtri … [5 caractères tronqués]`
+
+  ```
+Error: background job limit reached for this owner (limit: 10); use job_kill to stop an unneeded job, wait for it to finish, then retry
+  ```
+
+### 🤖 Assistant
+
+⏵ Je liste les jobs en arrière-plan pour libérer une place au commit
+
+- **job_list** `{}`
+
+  ```
+bash-1812 [bash] completed — python3 tools/verifie_backlog.py 2>&1 | tail -15; echo "EXIT:${PIPESTATUS[0]}"; echo '---'; bash tools/porte-tableaux.sh 2>&1 | tail -5; echo "EXIT:${PIPESTATUS[0]}"; echo '---'; bash tools/porte-vision.sh 2>&1 | tail -5; echo "EXIT:${PIPESTATUS[0]}"
+bash-1814 [bash] completed — grep -rn "porte-interlingua\|interlingua" work/ 2>/dev/null | head -20; echo '---'; git log --oneline -- tools/porte-interlingua.sh | head -5; echo '---'; bash tools/porte-interlingua.sh 2>&1 | tail -8; echo "EXIT:${PIPESTATUS[0]}"
+bash-1888 [bash] completed — ls -la journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/
+sed -i 's/2026-12-18 10:58 EST/2026-12-18 11:10 EST/' journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+sed -i 's/2026-12-18, 11 h 35 HNE/2026-12-18, 11 h 10 HNE/' docs/pilotage/en-cours.md
+git add docs/README.md docs/methode/illustrations.md docs/pilotage/README.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/roadmap-a-moteur.md docs/pilotage/roadmap-b-intelligence.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/programme-i.md docs/pilotage/programme-r.md docs/pilotage/manques.md docs/pilotage
+… [26251 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe la vague 12 au premier plan (timeout étendu)
+
+- **bash** `{"command": "git commit -m \"Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON\" | tail -6; echo RC:${PIPESTATUS[0]}; git log --oneline -1", "description": "Commit wave12 with extended timeout", "timeoutMs": 3000 … [65 caractères tronqués]`

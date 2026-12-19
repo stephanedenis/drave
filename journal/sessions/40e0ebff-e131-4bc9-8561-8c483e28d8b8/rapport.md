@@ -7,15 +7,15 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 14.4 h |
+| Durée | 14.8 h |
 | Tours | 3 |
-| Messages | 932 |
-| Appels d'outils | 997 |
-| Fichiers touchés | 45 |
-| Commandes | 807 |
+| Messages | 960 |
+| Appels d'outils | 1018 |
+| Fichiers touchés | 48 |
+| Commandes | 824 |
 | Sous-agents | 53 |
-| Commits | 25 |
-| Compactages de contexte | 1 |
+| Commits | 29 |
+| Compactages de contexte | 2 |
 
 ## Objectifs déclarés
 
@@ -131,7 +131,7 @@ Les décisions restantes (run 30B
 
 ### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
 
-*261 appels d'outils.* Actions notables :
+*282 appels d'outils.* Actions notables :
 
 - bash — Check current time and repo state
 - grep
@@ -147,11 +147,11 @@ Les décisions restantes (run 30B
 - bash — Locate 30B models and A6.2 30B references
 - bash — Inspect R21 gist results and R31/R22 tasks
 - bash — Read session plan, R21 next action and CLI options
-- … et 236 autres
+- … et 257 autres
 
 **Synthèse produite :**
 
-⏵ Attente des outils R21 bruité/R22 et du diagnostic N2 large
+⏵ Je committe la vague 12 au premier plan (timeout étendu)
 
 ## 3. Travail accompli
 
@@ -204,6 +204,9 @@ Les décisions restantes (run 30B
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2_48k_apres_sftcourt.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-r21-filtre-16sections.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_filtre_16sections_apres_gist16.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r21_bruitees_apres_filtre16.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_apres_bruitees.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_r22_store_apres_48k_seed2.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -303,7 +306,7 @@ Les décisions restantes (run 30B
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 767 autres
+- … et 784 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -431,7 +434,7 @@ Les décisions restantes (run 30B
 
 ## 5. Erreurs rencontrées
 
-48 sorties en erreur ou divergentes. Les premières :
+49 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -476,4 +479,8 @@ Les décisions restantes (run 30B
 - Nuit 18/12 vague 9 — R31 courts ≤1024 o (216/216 prompts, baseline 6/24) ; 1 181 fiches / 1 659 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 10 — N1 40k seed2 réplique (13/61, litt. 44/300, ext. 36/500) ; 1 182 fiches / 1 660 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Nuit 18/12 vague 11 — N2 corpus large négatif (val 3,0255 / test 3,0011 vs 2,6835/2,7368) ; 1 183 fiches / 1 661 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
+- Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON" | tail -4; echo "RC:$
+- date; git log --oneline -3; git status --short | head -30; ps -eo pid,etime,pcpu,cmd | grep -E 'git commit|archive_sessions|journal_auto' | grep -v grep | cut -
+- Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON"
+- Nuit 19/12 vague 12 — diagnostic N2 large (split + sous-corpus 3,24 Mo), prépa R21 table bruitée et R22 store ; 1 186 fiches / 1 662 JSON" | tail -6; echo RC:${
 

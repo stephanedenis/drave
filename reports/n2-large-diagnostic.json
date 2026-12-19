@@ -1,0 +1,2785 @@
+{
+ "schema": "n2-large-diagnostic/v1",
+ "preregistrement": {
+  "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2-large-diagnostic/preregistrement.md",
+  "sha256": "22df0f8ccf0f1d2c053047d095f89d6a38c59fb9cffdc3ff16da1902eda1e58a",
+  "ecrit_avant_generation": true
+ },
+ "audit_split": {
+  "stats_fichiers": {
+   "train": {
+    "octets": 3244858,
+    "sha256": "8a1856022ed5eb58e773652fb2fcba827cb9d30958a39c3f2cf05c69efb73a71",
+    "lignes": 36292,
+    "passages_non_vides": 35753,
+    "utf8_valide": false,
+    "caracteres_remplacement_utf8": 5,
+    "premiere_position_invalide": 1179648,
+    "entropie_octets_ordre1": 4.944788,
+    "octets_distincts": 163,
+    "ascii_pct": 92.597,
+    "espaces_pct": 16.07,
+    "sauts_ligne_pct": 1.118,
+    "longueur_ligne_moyenne": 88.41,
+    "longueur_ligne_mediane": 80.0,
+    "longueur_ligne_p95": 173,
+    "top_octets": [
+     {
+      "octet": 32,
+      "count": 521449
+     },
+     {
+      "octet": 101,
+      "count": 327291
+     },
+     {
+      "octet": 116,
+      "count": 174539
+     },
+     {
+      "octet": 115,
+      "count": 161785
+     },
+     {
+      "octet": 97,
+      "count": 152419
+     },
+     {
+      "octet": 114,
+      "count": 150222
+     },
+     {
+      "octet": 110,
+      "count": 148064
+     },
+     {
+      "octet": 105,
+      "count": 135640
+     },
+     {
+      "octet": 117,
+      "count": 125371
+     },
+     {
+      "octet": 111,
+      "count": 120580
+     }
+    ],
+    "top_caracteres": [
+     {
+      "caractere": " ",
+      "count": 521449
+     },
+     {
+      "caractere": "e",
+      "count": 327291
+     },
+     {
+      "caractere": "t",
+      "count": 174539
+     },
+     {
+      "caractere": "s",
+      "count": 161785
+     },
+     {
+      "caractere": "a",
+      "count": 152419
+     },
+     {
+      "caractere": "r",
+      "count": 150222
+     },
+     {
+      "caractere": "n",
+      "count": 148064
+     },
+     {
+      "caractere": "i",
+      "count": 135640
+     },
+     {
+      "caractere": "u",
+      "count": 125371
+     },
+     {
+      "caractere": "o",
+      "count": 120580
+     },
+     {
+      "caractere": "l",
+      "count": 119558
+     },
+     {
+      "caractere": "c",
+      "count": 91007
+     }
+    ],
+    "histogramme_octets": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     36291,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     521449,
+     155,
+     1780,
+     1360,
+     18,
+     3807,
+     106,
+     22551,
+     13922,
+     13651,
+     0,
+     2110,
+     35792,
+     10169,
+     25334,
+     3231,
+     16491,
+     19083,
+     15471,
+     11435,
+     11511,
+     9535,
+     8734,
+     6573,
+     8410,
+     7069,
+     19424,
+     3162,
+     166,
+     0,
+     560,
+     612,
+     72,
+     5157,
+     1411,
+     6576,
+     3456,
+     7232,
+     2007,
+     2815,
+     768,
+     3544,
+     1383,
+     1185,
+     10483,
+     4442,
+     3599,
+     2523,
+     4665,
+     1603,
+     5614,
+     4349,
+     5471,
+     4300,
+     2819,
+     354,
+     666,
+     257,
+     30,
+     697,
+     592,
+     697,
+     19,
+     0,
+     0,
+     152419,
+     15958,
+     91007,
+     82097,
+     327291,
+     26907,
+     23514,
+     20442,
+     135640,
+     8516,
+     2704,
+     119558,
+     57511,
+     148064,
+     120580,
+     75694,
+     20552,
+     150222,
+     161785,
+     174539,
+     125371,
+     21220,
+     1195,
+     15313,
+     4093,
+     890,
+     446,
+     1336,
+     350,
+     681,
+     0,
+     9519,
+     47,
+     32,
+     5,
+     5,
+     129,
+     1154,
+     87,
+     1014,
+     1616,
+     79,
+     1,
+     37,
+     2,
+     21,
+     2550,
+     26,
+     8,
+     1869,
+     2620,
+     8880,
+     0,
+     55,
+     2446,
+     0,
+     10,
+     90,
+     22,
+     2705,
+     37,
+     64,
+     17,
+     9090,
+     76,
+     363,
+     40,
+     60,
+     70,
+     285,
+     2115,
+     7363,
+     54020,
+     4678,
+     3037,
+     8,
+     0,
+     1366,
+     81,
+     41,
+     92,
+     101,
+     16,
+     1448,
+     2534,
+     6,
+     1470,
+     143,
+     792,
+     3,
+     4212,
+     6,
+     22,
+     0,
+     0,
+     0,
+     0,
+     8518,
+     84987,
+     2,
+     690,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     11,
+     0,
+     177,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     74,
+     16908,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     142,
+     14,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "val": {
+    "octets": 180224,
+    "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+    "lignes": 1967,
+    "passages_non_vides": 1940,
+    "utf8_valide": false,
+    "caracteres_remplacement_utf8": 1,
+    "premiere_position_invalide": 65535,
+    "entropie_octets_ordre1": 4.951552,
+    "octets_distincts": 146,
+    "ascii_pct": 92.429,
+    "espaces_pct": 16.003,
+    "sauts_ligne_pct": 1.091,
+    "longueur_ligne_moyenne": 90.62,
+    "longueur_ligne_mediane": 82,
+    "longueur_ligne_p95": 173,
+    "top_octets": [
+     {
+      "octet": 32,
+      "count": 28842
+     },
+     {
+      "octet": 101,
+      "count": 18172
+     },
+     {
+      "octet": 116,
+      "count": 9644
+     },
+     {
+      "octet": 115,
+      "count": 8886
+     },
+     {
+      "octet": 97,
+      "count": 8687
+     },
+     {
+      "octet": 110,
+      "count": 8389
+     },
+     {
+      "octet": 114,
+      "count": 8176
+     },
+     {
+      "octet": 105,
+      "count": 7368
+     },
+     {
+      "octet": 117,
+      "count": 6961
+     },
+     {
+      "octet": 108,
+      "count": 6718
+     }
+    ],
+    "top_caracteres": [
+     {
+      "caractere": " ",
+      "count": 28842
+     },
+     {
+      "caractere": "e",
+      "count": 18172
+     },
+     {
+      "caractere": "t",
+      "count": 9644
+     },
+     {
+      "caractere": "s",
+      "count": 8886
+     },
+     {
+      "caractere": "a",
+      "count": 8687
+     },
+     {
+      "caractere": "n",
+      "count": 8389
+     },
+     {
+      "caractere": "r",
+      "count": 8176
+     },
+     {
+      "caractere": "i",
+      "count": 7368
+     },
+     {
+      "caractere": "u",
+      "count": 6961
+     },
+     {
+      "caractere": "l",
+      "count": 6718
+     },
+     {
+      "caractere": "o",
+      "count": 6465
+     },
+     {
+      "caractere": "c",
+      "count": 5005
+     }
+    ],
+    "histogramme_octets": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1966,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     28842,
+     16,
+     93,
+     94,
+     0,
+     213,
+     4,
+     1361,
+     809,
+     788,
+     0,
+     133,
+     2011,
+     508,
+     1382,
+     161,
+     978,
+     1074,
+     992,
+     662,
+     660,
+     538,
+     474,
+     356,
+     479,
+     360,
+     1201,
+     173,
+     13,
+     0,
+     43,
+     39,
+     0,
+     291,
+     75,
+     391,
+     167,
+     439,
+     93,
+     113,
+     49,
+     170,
+     117,
+     35,
+     589,
+     222,
+     192,
+     130,
+     253,
+     96,
+     272,
+     222,
+     285,
+     220,
+     145,
+     12,
+     25,
+     8,
+     1,
+     32,
+     35,
+     31,
+     0,
+     0,
+     0,
+     8687,
+     875,
+     5005,
+     4522,
+     18172,
+     1360,
+     1396,
+     1073,
+     7368,
+     498,
+     147,
+     6718,
+     3109,
+     8389,
+     6465,
+     4167,
+     1092,
+     8176,
+     8886,
+     9644,
+     6961,
+     1214,
+     77,
+     929,
+     274,
+     34,
+     33,
+     103,
+     24,
+     48,
+     0,
+     614,
+     4,
+     2,
+     0,
+     3,
+     1,
+     104,
+     4,
+     89,
+     93,
+     4,
+     0,
+     2,
+     0,
+     4,
+     159,
+     0,
+     0,
+     167,
+     119,
+     569,
+     0,
+     0,
+     107,
+     0,
+     2,
+     3,
+     2,
+     92,
+     0,
+     1,
+     0,
+     473,
+     1,
+     12,
+     2,
+     2,
+     5,
+     25,
+     103,
+     383,
+     3083,
+     277,
+     146,
+     0,
+     0,
+     94,
+     6,
+     4,
+     1,
+     6,
+     4,
+     97,
+     160,
+     1,
+     53,
+     6,
+     40,
+     0,
+     217,
+     5,
+     1,
+     0,
+     0,
+     0,
+     0,
+     383,
+     4779,
+     0,
+     47,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     20,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     1051,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "test": {
+    "octets": 180224,
+    "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+    "lignes": 1974,
+    "passages_non_vides": 1949,
+    "utf8_valide": false,
+    "caracteres_remplacement_utf8": 1,
+    "premiere_position_invalide": 114688,
+    "entropie_octets_ordre1": 4.942461,
+    "octets_distincts": 143,
+    "ascii_pct": 92.358,
+    "espaces_pct": 15.884,
+    "sauts_ligne_pct": 1.095,
+    "longueur_ligne_moyenne": 90.3,
+    "longueur_ligne_mediane": 82.0,
+    "longueur_ligne_p95": 171,
+    "top_octets": [
+     {
+      "octet": 32,
+      "count": 28626
+     },
+     {
+      "octet": 101,
+      "count": 18593
+     },
+     {
+      "octet": 116,
+      "count": 9682
+     },
+     {
+      "octet": 115,
+      "count": 9103
+     },
+     {
+      "octet": 114,
+      "count": 8366
+     },
+     {
+      "octet": 110,
+      "count": 8237
+     },
+     {
+      "octet": 97,
+      "count": 8099
+     },
+     {
+      "octet": 105,
+      "count": 7464
+     },
+     {
+      "octet": 117,
+      "count": 6810
+     },
+     {
+      "octet": 111,
+      "count": 6606
+     }
+    ],
+    "top_caracteres": [
+     {
+      "caractere": " ",
+      "count": 28626
+     },
+     {
+      "caractere": "e",
+      "count": 18593
+     },
+     {
+      "caractere": "t",
+      "count": 9682
+     },
+     {
+      "caractere": "s",
+      "count": 9103
+     },
+     {
+      "caractere": "r",
+      "count": 8366
+     },
+     {
+      "caractere": "n",
+      "count": 8237
+     },
+     {
+      "caractere": "a",
+      "count": 8099
+     },
+     {
+      "caractere": "i",
+      "count": 7464
+     },
+     {
+      "caractere": "u",
+      "count": 6810
+     },
+     {
+      "caractere": "o",
+      "count": 6606
+     },
+     {
+      "caractere": "l",
+      "count": 6472
+     },
+     {
+      "caractere": "c",
+      "count": 5024
+     }
+    ],
+    "histogramme_octets": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1973,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     28626,
+     2,
+     128,
+     69,
+     0,
+     271,
+     3,
+     1243,
+     820,
+     808,
+     0,
+     133,
+     2077,
+     576,
+     1426,
+     197,
+     996,
+     1263,
+     933,
+     705,
+     661,
+     648,
+     481,
+     409,
+     479,
+     403,
+     1279,
+     220,
+     4,
+     0,
+     14,
+     35,
+     0,
+     259,
+     127,
+     344,
+     145,
+     296,
+     85,
+     139,
+     33,
+     139,
+     123,
+     45,
+     592,
+     253,
+     177,
+     102,
+     265,
+     100,
+     254,
+     187,
+     269,
+     185,
+     122,
+     20,
+     25,
+     9,
+     1,
+     33,
+     25,
+     30,
+     2,
+     0,
+     0,
+     8099,
+     841,
+     5024,
+     4611,
+     18593,
+     1450,
+     1255,
+     1104,
+     7464,
+     489,
+     162,
+     6472,
+     3202,
+     8237,
+     6606,
+     3989,
+     1132,
+     8366,
+     9103,
+     9682,
+     6810,
+     1185,
+     74,
+     820,
+     203,
+     60,
+     25,
+     64,
+     9,
+     52,
+     0,
+     538,
+     0,
+     3,
+     0,
+     0,
+     5,
+     91,
+     4,
+     64,
+     85,
+     2,
+     0,
+     0,
+     0,
+     4,
+     211,
+     0,
+     0,
+     141,
+     48,
+     482,
+     0,
+     8,
+     111,
+     0,
+     0,
+     2,
+     1,
+     5,
+     0,
+     1,
+     6,
+     490,
+     2,
+     9,
+     0,
+     7,
+     3,
+     22,
+     115,
+     442,
+     3252,
+     268,
+     155,
+     0,
+     0,
+     86,
+     2,
+     1,
+     7,
+     12,
+     0,
+     80,
+     209,
+     0,
+     99,
+     3,
+     37,
+     0,
+     228,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     449,
+     5028,
+     0,
+     38,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     900,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "split_chunks": {
+   "manifeste_corpus_propre": {
+    "methode": {
+     "deduplication": "shingles de Rabin-Karp (base 257, mod 2^61−1), première occurrence gardée, runs gardés ≥ 64 octets, joints par \\n",
+     "fenetre_shingle": 96,
+     "chunk_octets": 8192,
+     "split": "un chunk sur 20 en validation, le suivant sur 20 en test"
+    },
+    "chunks": {
+     "train": 397,
+     "val": 22,
+     "test": 22
+    },
+    "propre_octets": 3605306,
+    "source": "data/corpus_fr.txt",
+    "source_octets": 4633889,
+    "sha256": {
+     "train": "8a1856022ed5eb58e773652fb2fcba827cb9d30958a39c3f2cf05c69efb73a71",
+     "val": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+     "test": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531"
+    }
+   },
+   "chunks": {
+    "val": {
+     "octets": 180224,
+     "chunks_8192_entiers": 22,
+     "reste_octets": 0,
+     "val_indices_mod20": 19,
+     "test_indices_mod20": 18,
+     "adjacence_test_avant_val": true
+    },
+    "test": {
+     "octets": 180224,
+     "chunks_8192_entiers": 22,
+     "reste_octets": 0,
+     "val_indices_mod20": 19,
+     "test_indices_mod20": 18,
+     "adjacence_test_avant_val": true
+    },
+    "train": {
+     "octets": 3244858,
+     "chunks_8192_entiers": 396,
+     "reste_octets": 826
+    }
+   },
+   "regle": "test i%20==18, val i%20==19 : chaque chunk test précède immédiatement le chunk val apparié dans la source",
+   "chunks_val_test_adjacents": true
+  },
+  "contamination_outil_existant": {
+   "val_vers_test": {
+    "commande": "/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifie_contamination.py --train /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --fenetre 128 --pas 64 --echantillon 0 --test /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt",
+    "resultat": {
+     "train": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt",
+     "doublons_entre_splits": {
+      "train_troncons": 1617,
+      "par_split": {
+       "test.txt": {
+        "troncons": 1641,
+        "doublons": 0,
+        "taux": 0.0
+       }
+      }
+     },
+     "recouvrement_eval": [
+      {
+       "fichier": "test.txt",
+       "fenetre": 128,
+       "fenetres": 2814,
+       "trouvees": 0,
+       "taux": 0.0
+      }
+     ]
+    }
+   },
+   "test_vers_val": {
+    "commande": "/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifie_contamination.py --train /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --fenetre 128 --pas 64 --echantillon 0 --val /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt",
+    "resultat": {
+     "train": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt",
+     "doublons_entre_splits": {
+      "train_troncons": 1641,
+      "par_split": {
+       "val.txt": {
+        "troncons": 1617,
+        "doublons": 0,
+        "taux": 0.0
+       }
+      }
+     },
+     "recouvrement_eval": [
+      {
+       "fichier": "val.txt",
+       "fenetre": 128,
+       "fenetres": 2814,
+       "trouvees": 0,
+       "taux": 0.0
+      }
+     ]
+    }
+   },
+   "train_vers_val_test": {
+    "commande": "/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifie_contamination.py --train /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/train.txt --fenetre 128 --pas 64 --echantillon 0 --val /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --test /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt",
+    "resultat": {
+     "train": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/train.txt",
+     "doublons_entre_splits": {
+      "train_troncons": 29371,
+      "par_split": {
+       "val.txt": {
+        "troncons": 1617,
+        "doublons": 13,
+        "taux": 0.00804
+       },
+       "test.txt": {
+        "troncons": 1641,
+        "doublons": 6,
+        "taux": 0.003656
+       }
+      }
+     },
+     "recouvrement_eval": [
+      {
+       "fichier": "val.txt",
+       "fenetre": 128,
+       "fenetres": 2814,
+       "trouvees": 0,
+       "taux": 0.0
+      },
+      {
+       "fichier": "test.txt",
+       "fenetre": 128,
+       "fenetres": 2814,
+       "trouvees": 0,
+       "taux": 0.0
+      }
+     ]
+    }
+   }
+  },
+  "shingles_exhaustifs": {
+   "val_test": [
+    {
+     "k": 16,
+     "shingles_uniques_partages": 6052,
+     "positions_couvertes_dans_a": 8473,
+     "positions_totales_a": 180209,
+     "taux_positions_a": 0.047018
+    },
+    {
+     "k": 32,
+     "shingles_uniques_partages": 1078,
+     "positions_couvertes_dans_a": 1198,
+     "positions_totales_a": 180193,
+     "taux_positions_a": 0.006648
+    },
+    {
+     "k": 64,
+     "shingles_uniques_partages": 172,
+     "positions_couvertes_dans_a": 172,
+     "positions_totales_a": 180161,
+     "taux_positions_a": 0.000955
+    },
+    {
+     "k": 96,
+     "shingles_uniques_partages": 0,
+     "positions_couvertes_dans_a": 0,
+     "positions_totales_a": 180129,
+     "taux_positions_a": 0.0
+    },
+    {
+     "k": 128,
+     "shingles_uniques_partages": 0,
+     "positions_couvertes_dans_a": 0,
+     "positions_totales_a": 180097,
+     "taux_positions_a": 0.0
+    }
+   ],
+   "train_contre_val_test": [
+    {
+     "k": 32,
+     "par_eval": {
+      "val": {
+       "shingles_uniques_partages": 19185,
+       "positions_couvertes_dans_train": 27641,
+       "taux_positions_train": 0.008518
+      },
+      "test": {
+       "shingles_uniques_partages": 19302,
+       "positions_couvertes_dans_train": 27874,
+       "taux_positions_train": 0.00859
+      }
+     }
+    },
+    {
+     "k": 64,
+     "par_eval": {
+      "val": {
+       "shingles_uniques_partages": 4431,
+       "positions_couvertes_dans_train": 5594,
+       "taux_positions_train": 0.001724
+      },
+      "test": {
+       "shingles_uniques_partages": 4574,
+       "positions_couvertes_dans_train": 5679,
+       "taux_positions_train": 0.00175
+      }
+     }
+    },
+    {
+     "k": 96,
+     "par_eval": {
+      "val": {
+       "shingles_uniques_partages": 0,
+       "positions_couvertes_dans_train": 0,
+       "taux_positions_train": 0.0
+      },
+      "test": {
+       "shingles_uniques_partages": 0,
+       "positions_couvertes_dans_train": 0,
+       "taux_positions_train": 0.0
+      }
+     }
+    },
+    {
+     "k": 128,
+     "par_eval": {
+      "val": {
+       "shingles_uniques_partages": 0,
+       "positions_couvertes_dans_train": 0,
+       "taux_positions_train": 0.0
+      },
+      "test": {
+       "shingles_uniques_partages": 0,
+       "positions_couvertes_dans_train": 0,
+       "taux_positions_train": 0.0
+      }
+     }
+    }
+   ],
+   "plus_longue_sous_chaine_commune_val_test": {
+    "longueur": 94,
+    "position_a": 169523,
+    "position_b": 64291,
+    "echantillon": "Question (registre des manques, M8) : « le défaut de sauvegarde du variant log-normal — le"
+   }
+  },
+  "lignes_exactes": {
+   "val_test": {
+    "a_non_vides": 1940,
+    "a_uniques": 1914,
+    "b_non_vides": 1949,
+    "b_uniques": 1939,
+    "a_occurrences_dupliquees_internes": 26,
+    "b_occurrences_dupliquees_internes": 10,
+    "lignes_partagees_exactes": 6,
+    "lignes_partagees_ge_64_octets": 0
+   },
+   "val_train": {
+    "a_non_vides": 35753,
+    "a_uniques": 35156,
+    "b_non_vides": 1940,
+    "b_uniques": 1914,
+    "a_occurrences_dupliquees_internes": 597,
+    "b_occurrences_dupliquees_internes": 26,
+    "lignes_partagees_exactes": 28,
+    "lignes_partagees_ge_64_octets": 11
+   },
+   "test_train": {
+    "a_non_vides": 35753,
+    "a_uniques": 35156,
+    "b_non_vides": 1949,
+    "b_uniques": 1939,
+    "a_occurrences_dupliquees_internes": 597,
+    "b_occurrences_dupliquees_internes": 10,
+    "lignes_partagees_exactes": 24,
+    "lignes_partagees_ge_64_octets": 6
+   },
+   "internes": {
+    "train": {
+     "non_vides": 35753,
+     "uniques": 35156,
+     "occurrences_dupliquees_internes": 597
+    },
+    "val": {
+     "non_vides": 1940,
+     "uniques": 1914,
+     "occurrences_dupliquees_internes": 26
+    },
+    "test": {
+     "non_vides": 1949,
+     "uniques": 1939,
+     "occurrences_dupliquees_internes": 10
+    }
+   }
+  },
+  "fenetres_evaluation": {
+   "128": {
+    "n_fenetres": 128,
+    "chunks_distincts": 22,
+    "couverture_par_chunk": {
+     "0": 6,
+     "1": 6,
+     "2": 6,
+     "3": 6,
+     "4": 6,
+     "5": 5,
+     "6": 6,
+     "7": 6,
+     "8": 6,
+     "9": 6,
+     "10": 5,
+     "11": 6,
+     "12": 6,
+     "13": 6,
+     "14": 6,
+     "15": 6,
+     "16": 5,
+     "17": 6,
+     "18": 6,
+     "19": 6,
+     "20": 6,
+     "21": 5
+    },
+    "offsets_uniques": 128,
+    "fenetres_traversant_un_chunk": 0,
+    "memes_offsets_val_test": true,
+    "premiers_offsets": [
+     6090,
+     91164,
+     46043,
+     134139,
+     23482,
+     107044,
+     70115,
+     158211
+    ]
+   },
+   "256": {
+    "n_fenetres": 128,
+    "chunks_distincts": 22,
+    "couverture_par_chunk": {
+     "0": 6,
+     "1": 6,
+     "2": 6,
+     "3": 6,
+     "4": 6,
+     "5": 5,
+     "6": 6,
+     "7": 6,
+     "8": 6,
+     "9": 6,
+     "10": 5,
+     "11": 6,
+     "12": 6,
+     "13": 6,
+     "14": 6,
+     "15": 6,
+     "16": 5,
+     "17": 6,
+     "18": 6,
+     "19": 6,
+     "20": 6,
+     "21": 5
+    },
+    "offsets_uniques": 128,
+    "fenetres_traversant_un_chunk": 0,
+    "memes_offsets_val_test": true,
+    "premiers_offsets": [
+     5994,
+     91147,
+     45962,
+     134090,
+     23369,
+     107035,
+     70042,
+     158171
+    ]
+   },
+   "512": {
+    "n_fenetres": 128,
+    "chunks_distincts": 22,
+    "couverture_par_chunk": {
+     "0": 6,
+     "1": 6,
+     "2": 6,
+     "3": 6,
+     "4": 6,
+     "5": 5,
+     "6": 6,
+     "7": 6,
+     "8": 6,
+     "9": 6,
+     "10": 5,
+     "11": 6,
+     "12": 6,
+     "13": 6,
+     "14": 6,
+     "15": 6,
+     "16": 5,
+     "17": 6,
+     "18": 6,
+     "19": 6,
+     "20": 6,
+     "21": 5
+    },
+    "offsets_uniques": 128,
+    "fenetres_traversant_un_chunk": 0,
+    "memes_offsets_val_test": true,
+    "premiers_offsets": [
+     5800,
+     91114,
+     45801,
+     133993,
+     23144,
+     107018,
+     69897,
+     158089
+    ]
+   },
+   "1024": {
+    "n_fenetres": 128,
+    "chunks_distincts": 22,
+    "couverture_par_chunk": {
+     "0": 6,
+     "1": 6,
+     "2": 6,
+     "3": 6,
+     "4": 6,
+     "5": 5,
+     "6": 6,
+     "7": 6,
+     "8": 6,
+     "9": 6,
+     "10": 5,
+     "11": 6,
+     "12": 6,
+     "13": 6,
+     "14": 6,
+     "15": 6,
+     "16": 5,
+     "17": 6,
+     "18": 6,
+     "19": 6,
+     "20": 6,
+     "21": 5
+    },
+    "offsets_uniques": 128,
+    "fenetres_traversant_un_chunk": 0,
+    "memes_offsets_val_test": true,
+    "premiers_offsets": [
+     5413,
+     91047,
+     45478,
+     133798,
+     22693,
+     106983,
+     69606,
+     157926
+    ],
+    "offsets_L1024": [
+     {
+      "compteur": 0,
+      "chunk": 0,
+      "offset": 5413
+     },
+     {
+      "compteur": 1,
+      "chunk": 11,
+      "offset": 91047
+     },
+     {
+      "compteur": 2,
+      "chunk": 5,
+      "offset": 45478
+     },
+     {
+      "compteur": 3,
+      "chunk": 16,
+      "offset": 133798
+     },
+     {
+      "compteur": 4,
+      "chunk": 2,
+      "offset": 22693
+     },
+     {
+      "compteur": 5,
+      "chunk": 13,
+      "offset": 106983
+     },
+     {
+      "compteur": 6,
+      "chunk": 8,
+      "offset": 69606
+     },
+     {
+      "compteur": 7,
+      "chunk": 19,
+      "offset": 157926
+     },
+     {
+      "compteur": 8,
+      "chunk": 1,
+      "offset": 14053
+     },
+     {
+      "compteur": 9,
+      "chunk": 12,
+      "offset": 99687
+     },
+     {
+      "compteur": 10,
+      "chunk": 6,
+      "offset": 54118
+     },
+     {
+      "compteur": 11,
+      "chunk": 17,
+      "offset": 142438
+     },
+     {
+      "compteur": 12,
+      "chunk": 4,
+      "offset": 39525
+     },
+     {
+      "compteur": 13,
+      "chunk": 15,
+      "offset": 123143
+     },
+     {
+      "compteur": 14,
+      "chunk": 9,
+      "offset": 77574
+     },
+     {
+      "compteur": 15,
+      "chunk": 20,
+      "offset": 165894
+     },
+     {
+      "compteur": 16,
+      "chunk": 0,
+      "offset": 5637
+     },
+     {
+      "compteur": 17,
+      "chunk": 11,
+      "offset": 91271
+     },
+     {
+      "compteur": 18,
+      "chunk": 6,
+      "offset": 53894
+     },
+     {
+      "compteur": 19,
+      "chunk": 17,
+      "offset": 142214
+     },
+     {
+      "compteur": 20,
+      "chunk": 3,
+      "offset": 31109
+     },
+     {
+      "compteur": 21,
+      "chunk": 14,
+      "offset": 115399
+     },
+     {
+      "compteur": 22,
+      "chunk": 8,
+      "offset": 69830
+     },
+     {
+      "compteur": 23,
+      "chunk": 19,
+      "offset": 158150
+     },
+     {
+      "compteur": 24,
+      "chunk": 2,
+      "offset": 22469
+     },
+     {
+      "compteur": 25,
+      "chunk": 13,
+      "offset": 108103
+     },
+     {
+      "compteur": 26,
+      "chunk": 7,
+      "offset": 62534
+     },
+     {
+      "compteur": 27,
+      "chunk": 18,
+      "offset": 150854
+     },
+     {
+      "compteur": 28,
+      "chunk": 4,
+      "offset": 39749
+     },
+     {
+      "compteur": 29,
+      "chunk": 15,
+      "offset": 123031
+     },
+     {
+      "compteur": 30,
+      "chunk": 10,
+      "offset": 85654
+     },
+     {
+      "compteur": 31,
+      "chunk": 21,
+      "offset": 173974
+     },
+     {
+      "compteur": 32,
+      "chunk": 0,
+      "offset": 5525
+     },
+     {
+      "compteur": 33,
+      "chunk": 11,
+      "offset": 91159
+     },
+     {
+      "compteur": 34,
+      "chunk": 5,
+      "offset": 45590
+     },
+     {
+      "compteur": 35,
+      "chunk": 16,
+      "offset": 133910
+     },
+     {
+      "compteur": 36,
+      "chunk": 3,
+      "offset": 30997
+     },
+     {
+      "compteur": 37,
+      "chunk": 14,
+      "offset": 115287
+     },
+     {
+      "compteur": 38,
+      "chunk": 8,
+      "offset": 69718
+     },
+     {
+      "compteur": 39,
+      "chunk": 19,
+      "offset": 158038
+     },
+     {
+      "compteur": 40,
+      "chunk": 1,
+      "offset": 14165
+     },
+     {
+      "compteur": 41,
+      "chunk": 12,
+      "offset": 99799
+     },
+     {
+      "compteur": 42,
+      "chunk": 7,
+      "offset": 62422
+     },
+     {
+      "compteur": 43,
+      "chunk": 18,
+      "offset": 150742
+     },
+     {
+      "compteur": 44,
+      "chunk": 4,
+      "offset": 39637
+     },
+     {
+      "compteur": 45,
+      "chunk": 15,
+      "offset": 123255
+     },
+     {
+      "compteur": 46,
+      "chunk": 9,
+      "offset": 77686
+     },
+     {
+      "compteur": 47,
+      "chunk": 20,
+      "offset": 166006
+     },
+     {
+      "compteur": 48,
+      "chunk": 1,
+      "offset": 13941
+     },
+     {
+      "compteur": 49,
+      "chunk": 12,
+      "offset": 99575
+     },
+     {
+      "compteur": 50,
+      "chunk": 6,
+      "offset": 54006
+     },
+     {
+      "compteur": 51,
+      "chunk": 17,
+      "offset": 142326
+     },
+     {
+      "compteur": 52,
+      "chunk": 3,
+      "offset": 31221
+     },
+     {
+      "compteur": 53,
+      "chunk": 14,
+      "offset": 115511
+     },
+     {
+      "compteur": 54,
+      "chunk": 9,
+      "offset": 78134
+     },
+     {
+      "compteur": 55,
+      "chunk": 20,
+      "offset": 166454
+     },
+     {
+      "compteur": 56,
+      "chunk": 2,
+      "offset": 22581
+     },
+     {
+      "compteur": 57,
+      "chunk": 13,
+      "offset": 108215
+     },
+     {
+      "compteur": 58,
+      "chunk": 7,
+      "offset": 62646
+     },
+     {
+      "compteur": 59,
+      "chunk": 18,
+      "offset": 150966
+     },
+     {
+      "compteur": 60,
+      "chunk": 5,
+      "offset": 48053
+     },
+     {
+      "compteur": 61,
+      "chunk": 16,
+      "offset": 131167
+     },
+     {
+      "compteur": 62,
+      "chunk": 10,
+      "offset": 85598
+     },
+     {
+      "compteur": 63,
+      "chunk": 21,
+      "offset": 173918
+     },
+     {
+      "compteur": 64,
+      "chunk": 0,
+      "offset": 5469
+     },
+     {
+      "compteur": 65,
+      "chunk": 11,
+      "offset": 91103
+     },
+     {
+      "compteur": 66,
+      "chunk": 5,
+      "offset": 45534
+     },
+     {
+      "compteur": 67,
+      "chunk": 16,
+      "offset": 133854
+     },
+     {
+      "compteur": 68,
+      "chunk": 2,
+      "offset": 22749
+     },
+     {
+      "compteur": 69,
+      "chunk": 13,
+      "offset": 107039
+     },
+     {
+      "compteur": 70,
+      "chunk": 8,
+      "offset": 69662
+     },
+     {
+      "compteur": 71,
+      "chunk": 19,
+      "offset": 157982
+     },
+     {
+      "compteur": 72,
+      "chunk": 1,
+      "offset": 14109
+     },
+     {
+      "compteur": 73,
+      "chunk": 12,
+      "offset": 99743
+     },
+     {
+      "compteur": 74,
+      "chunk": 7,
+      "offset": 62366
+     },
+     {
+      "compteur": 75,
+      "chunk": 18,
+      "offset": 150686
+     },
+     {
+      "compteur": 76,
+      "chunk": 4,
+      "offset": 39581
+     },
+     {
+      "compteur": 77,
+      "chunk": 15,
+      "offset": 123199
+     },
+     {
+      "compteur": 78,
+      "chunk": 9,
+      "offset": 77630
+     },
+     {
+      "compteur": 79,
+      "chunk": 20,
+      "offset": 165950
+     },
+     {
+      "compteur": 80,
+      "chunk": 0,
+      "offset": 5693
+     },
+     {
+      "compteur": 81,
+      "chunk": 11,
+      "offset": 91327
+     },
+     {
+      "compteur": 82,
+      "chunk": 6,
+      "offset": 53950
+     },
+     {
+      "compteur": 83,
+      "chunk": 17,
+      "offset": 142270
+     },
+     {
+      "compteur": 84,
+      "chunk": 3,
+      "offset": 31165
+     },
+     {
+      "compteur": 85,
+      "chunk": 14,
+      "offset": 115455
+     },
+     {
+      "compteur": 86,
+      "chunk": 9,
+      "offset": 78078
+     },
+     {
+      "compteur": 87,
+      "chunk": 20,
+      "offset": 166398
+     },
+     {
+      "compteur": 88,
+      "chunk": 2,
+      "offset": 22525
+     },
+     {
+      "compteur": 89,
+      "chunk": 13,
+      "offset": 108159
+     },
+     {
+      "compteur": 90,
+      "chunk": 7,
+      "offset": 62590
+     },
+     {
+      "compteur": 91,
+      "chunk": 18,
+      "offset": 150910
+     },
+     {
+      "compteur": 92,
+      "chunk": 4,
+      "offset": 39805
+     },
+     {
+      "compteur": 93,
+      "chunk": 15,
+      "offset": 123087
+     },
+     {
+      "compteur": 94,
+      "chunk": 10,
+      "offset": 85710
+     },
+     {
+      "compteur": 95,
+      "chunk": 21,
+      "offset": 174030
+     },
+     {
+      "compteur": 96,
+      "chunk": 0,
+      "offset": 5581
+     },
+     {
+      "compteur": 97,
+      "chunk": 11,
+      "offset": 91215
+     },
+     {
+      "compteur": 98,
+      "chunk": 6,
+      "offset": 53838
+     },
+     {
+      "compteur": 99,
+      "chunk": 17,
+      "offset": 142158
+     },
+     {
+      "compteur": 100,
+      "chunk": 3,
+      "offset": 31053
+     },
+     {
+      "compteur": 101,
+      "chunk": 14,
+      "offset": 115343
+     },
+     {
+      "compteur": 102,
+      "chunk": 8,
+      "offset": 69774
+     },
+     {
+      "compteur": 103,
+      "chunk": 19,
+      "offset": 158094
+     },
+     {
+      "compteur": 104,
+      "chunk": 1,
+      "offset": 14221
+     },
+     {
+      "compteur": 105,
+      "chunk": 12,
+      "offset": 99855
+     },
+     {
+      "compteur": 106,
+      "chunk": 7,
+      "offset": 62478
+     },
+     {
+      "compteur": 107,
+      "chunk": 18,
+      "offset": 150798
+     },
+     {
+      "compteur": 108,
+      "chunk": 4,
+      "offset": 39693
+     },
+     {
+      "compteur": 109,
+      "chunk": 15,
+      "offset": 123311
+     },
+     {
+      "compteur": 110,
+      "chunk": 10,
+      "offset": 85934
+     },
+     {
+      "compteur": 111,
+      "chunk": 21,
+      "offset": 174254
+     },
+     {
+      "compteur": 112,
+      "chunk": 1,
+      "offset": 13997
+     },
+     {
+      "compteur": 113,
+      "chunk": 12,
+      "offset": 99631
+     },
+     {
+      "compteur": 114,
+      "chunk": 6,
+      "offset": 54062
+     },
+     {
+      "compteur": 115,
+      "chunk": 17,
+      "offset": 142382
+     },
+     {
+      "compteur": 116,
+      "chunk": 3,
+      "offset": 31277
+     },
+     {
+      "compteur": 117,
+      "chunk": 14,
+      "offset": 115567
+     },
+     {
+      "compteur": 118,
+      "chunk": 9,
+      "offset": 78190
+     },
+     {
+      "compteur": 119,
+      "chunk": 20,
+      "offset": 166510
+     },
+     {
+      "compteur": 120,
+      "chunk": 2,
+      "offset": 22637
+     },
+     {
+      "compteur": 121,
+      "chunk": 13,
+      "offset": 108270
+     },
+     {
+      "compteur": 122,
+      "chunk": 8,
+      "offset": 70893
+     },
+     {
+      "compteur": 123,
+      "chunk": 19,
+      "offset": 159214
+     },
+     {
+      "compteur": 124,
+      "chunk": 5,
+      "offset": 48109
+     },
+     {
+      "compteur": 125,
+      "chunk": 16,
+      "offset": 131097
+     },
+     {
+      "compteur": 126,
+      "chunk": 10,
+      "offset": 85528
+     },
+     {
+      "compteur": 127,
+      "chunk": 21,
+      "offset": 173848
+     }
+    ]
+   }
+  },
+  "metrique_hors_modele": {
+   "modele": "n-gramme d'octets ordre 4 interpolé (alpha=0,5), entraîné sur train.txt",
+   "fichiers": {
+    "val_bits_par_octet": 2.284307,
+    "val_ppl": 4.8713,
+    "test_bits_par_octet": 2.280139,
+    "test_ppl": 4.8572,
+    "diff_test_moins_val_bits": -0.004168
+   },
+   "chunks_8192_apparies": {
+    "n": 22,
+    "val_moy_bits": 2.281922,
+    "test_moy_bits": 2.277849,
+    "diff_moy_test_moins_val_bits": -0.004072,
+    "diff_mediane_bits": -0.001412,
+    "n_test_moins_val": 11,
+    "sign_test_p": 1.0,
+    "par_chunk": [
+     {
+      "chunk": 0,
+      "val_bits": 2.183631,
+      "test_bits": 2.127449,
+      "diff_bits": -0.056182
+     },
+     {
+      "chunk": 1,
+      "val_bits": 2.191999,
+      "test_bits": 2.229753,
+      "diff_bits": 0.037753
+     },
+     {
+      "chunk": 2,
+      "val_bits": 2.407423,
+      "test_bits": 2.262603,
+      "diff_bits": -0.14482
+     },
+     {
+      "chunk": 3,
+      "val_bits": 2.268462,
+      "test_bits": 2.209843,
+      "diff_bits": -0.058619
+     },
+     {
+      "chunk": 4,
+      "val_bits": 2.262864,
+      "test_bits": 2.249716,
+      "diff_bits": -0.013148
+     },
+     {
+      "chunk": 5,
+      "val_bits": 2.103557,
+      "test_bits": 2.16811,
+      "diff_bits": 0.064553
+     },
+     {
+      "chunk": 6,
+      "val_bits": 2.206586,
+      "test_bits": 2.331451,
+      "diff_bits": 0.124865
+     },
+     {
+      "chunk": 7,
+      "val_bits": 2.143903,
+      "test_bits": 2.207991,
+      "diff_bits": 0.064088
+     },
+     {
+      "chunk": 8,
+      "val_bits": 2.249026,
+      "test_bits": 2.23626,
+      "diff_bits": -0.012767
+     },
+     {
+      "chunk": 9,
+      "val_bits": 2.227318,
+      "test_bits": 2.137634,
+      "diff_bits": -0.089684
+     },
+     {
+      "chunk": 10,
+      "val_bits": 2.391203,
+      "test_bits": 2.307557,
+      "diff_bits": -0.083647
+     },
+     {
+      "chunk": 11,
+      "val_bits": 2.25861,
+      "test_bits": 2.218493,
+      "diff_bits": -0.040117
+     },
+     {
+      "chunk": 12,
+      "val_bits": 2.284485,
+      "test_bits": 2.320832,
+      "diff_bits": 0.036347
+     },
+     {
+      "chunk": 13,
+      "val_bits": 2.247302,
+      "test_bits": 2.588139,
+      "diff_bits": 0.340837
+     },
+     {
+      "chunk": 14,
+      "val_bits": 2.23649,
+      "test_bits": 2.344428,
+      "diff_bits": 0.107938
+     },
+     {
+      "chunk": 15,
+      "val_bits": 2.220653,
+      "test_bits": 2.306832,
+      "diff_bits": 0.086179
+     },
+     {
+      "chunk": 16,
+      "val_bits": 2.612311,
+      "test_bits": 2.278651,
+      "diff_bits": -0.33366
+     },
+     {
+      "chunk": 17,
+      "val_bits": 2.190613,
+      "test_bits": 2.200556,
+      "diff_bits": 0.009943
+     },
+     {
+      "chunk": 18,
+      "val_bits": 2.420007,
+      "test_bits": 2.242542,
+      "diff_bits": -0.177464
+     },
+     {
+      "chunk": 19,
+      "val_bits": 2.298744,
+      "test_bits": 2.394953,
+      "diff_bits": 0.096209
+     },
+     {
+      "chunk": 20,
+      "val_bits": 2.296548,
+      "test_bits": 2.193318,
+      "diff_bits": -0.103229
+     },
+     {
+      "chunk": 21,
+      "val_bits": 2.500541,
+      "test_bits": 2.555576,
+      "diff_bits": 0.055035
+     }
+    ]
+   },
+   "fenetres_eval_L1024_appariees": {
+    "n": 128,
+    "val_moy_bits": 2.275821,
+    "test_moy_bits": 2.324941,
+    "diff_moy_test_moins_val_bits": 0.04912,
+    "diff_mediane_bits": -0.011196,
+    "n_test_moins_val": 67,
+    "sign_test_p": 0.658701,
+    "par_chunk": {
+     "0": {
+      "n": 6,
+      "val_moy_bits": 2.214793,
+      "test_moy_bits": 2.178595,
+      "diff_moy_test_moins_val_bits": -0.036199
+     },
+     "1": {
+      "n": 6,
+      "val_moy_bits": 2.253583,
+      "test_moy_bits": 2.271083,
+      "diff_moy_test_moins_val_bits": 0.0175
+     },
+     "2": {
+      "n": 6,
+      "val_moy_bits": 2.410796,
+      "test_moy_bits": 2.143559,
+      "diff_moy_test_moins_val_bits": -0.267237
+     },
+     "3": {
+      "n": 6,
+      "val_moy_bits": 2.38109,
+      "test_moy_bits": 2.409821,
+      "diff_moy_test_moins_val_bits": 0.028731
+     },
+     "4": {
+      "n": 6,
+      "val_moy_bits": 2.216895,
+      "test_moy_bits": 2.155999,
+      "diff_moy_test_moins_val_bits": -0.060897
+     },
+     "5": {
+      "n": 5,
+      "val_moy_bits": 2.085585,
+      "test_moy_bits": 2.17245,
+      "diff_moy_test_moins_val_bits": 0.086866
+     },
+     "6": {
+      "n": 6,
+      "val_moy_bits": 2.102582,
+      "test_moy_bits": 2.601384,
+      "diff_moy_test_moins_val_bits": 0.498802
+     },
+     "7": {
+      "n": 6,
+      "val_moy_bits": 2.258781,
+      "test_moy_bits": 2.150384,
+      "diff_moy_test_moins_val_bits": -0.108397
+     },
+     "8": {
+      "n": 6,
+      "val_moy_bits": 2.193214,
+      "test_moy_bits": 2.246106,
+      "diff_moy_test_moins_val_bits": 0.052892
+     },
+     "9": {
+      "n": 6,
+      "val_moy_bits": 2.319693,
+      "test_moy_bits": 2.209066,
+      "diff_moy_test_moins_val_bits": -0.110628
+     },
+     "10": {
+      "n": 5,
+      "val_moy_bits": 2.490179,
+      "test_moy_bits": 2.296641,
+      "diff_moy_test_moins_val_bits": -0.193538
+     },
+     "11": {
+      "n": 6,
+      "val_moy_bits": 2.291814,
+      "test_moy_bits": 2.252472,
+      "diff_moy_test_moins_val_bits": -0.039342
+     },
+     "12": {
+      "n": 6,
+      "val_moy_bits": 2.027323,
+      "test_moy_bits": 2.259947,
+      "diff_moy_test_moins_val_bits": 0.232624
+     },
+     "13": {
+      "n": 6,
+      "val_moy_bits": 2.267806,
+      "test_moy_bits": 3.546593,
+      "diff_moy_test_moins_val_bits": 1.278787
+     },
+     "14": {
+      "n": 6,
+      "val_moy_bits": 2.193614,
+      "test_moy_bits": 2.134983,
+      "diff_moy_test_moins_val_bits": -0.058631
+     },
+     "15": {
+      "n": 6,
+      "val_moy_bits": 2.349146,
+      "test_moy_bits": 2.155409,
+      "diff_moy_test_moins_val_bits": -0.193738
+     },
+     "16": {
+      "n": 5,
+      "val_moy_bits": 2.377651,
+      "test_moy_bits": 2.216746,
+      "diff_moy_test_moins_val_bits": -0.160905
+     },
+     "17": {
+      "n": 6,
+      "val_moy_bits": 2.255552,
+      "test_moy_bits": 2.359071,
+      "diff_moy_test_moins_val_bits": 0.103519
+     },
+     "18": {
+      "n": 6,
+      "val_moy_bits": 2.249854,
+      "test_moy_bits": 2.230687,
+      "diff_moy_test_moins_val_bits": -0.019167
+     },
+     "19": {
+      "n": 6,
+      "val_moy_bits": 2.359916,
+      "test_moy_bits": 2.524795,
+      "diff_moy_test_moins_val_bits": 0.164879
+     },
+     "20": {
+      "n": 6,
+      "val_moy_bits": 2.362302,
+      "test_moy_bits": 2.138112,
+      "diff_moy_test_moins_val_bits": -0.22419
+     },
+     "21": {
+      "n": 5,
+      "val_moy_bits": 2.457102,
+      "test_moy_bits": 2.470969,
+      "diff_moy_test_moins_val_bits": 0.013867
+     }
+    },
+    "chunks_les_plus_ecartes": [
+     {
+      "chunk": "13",
+      "n": 6,
+      "val_moy_bits": 2.267806,
+      "test_moy_bits": 3.546593,
+      "diff_moy_test_moins_val_bits": 1.278787
+     },
+     {
+      "chunk": "6",
+      "n": 6,
+      "val_moy_bits": 2.102582,
+      "test_moy_bits": 2.601384,
+      "diff_moy_test_moins_val_bits": 0.498802
+     },
+     {
+      "chunk": "2",
+      "n": 6,
+      "val_moy_bits": 2.410796,
+      "test_moy_bits": 2.143559,
+      "diff_moy_test_moins_val_bits": -0.267237
+     }
+    ]
+   },
+   "entropies_internes_bits_par_octet": {
+    "train": {
+     "1": 4.944788,
+     "2": 3.553324,
+     "3": 2.761866,
+     "4": 2.102989
+    },
+    "val": {
+     "1": 4.951552,
+     "2": 3.519571,
+     "3": 2.640218,
+     "4": 1.856587
+    },
+    "test": {
+     "1": 4.942461,
+     "2": 3.505725,
+     "3": 2.644282,
+     "4": 1.864556
+    }
+   },
+   "compression": {
+    "val": {
+     "zlib9_octets": 68647,
+     "zlib9_ratio": 0.380898,
+     "bz2_9_octets": 57138,
+     "bz2_9_ratio": 0.317039
+    },
+    "test": {
+     "zlib9_octets": 69837,
+     "zlib9_ratio": 0.387501,
+     "bz2_9_octets": 57288,
+     "bz2_9_ratio": 0.317871
+    }
+   },
+   "controle_negatif_permutation_val": {
+    "graine": 0,
+    "val_permute_bits_par_octet": 15.133898,
+    "val_reel_bits_par_octet": 2.284307,
+    "perte_bits": 12.84959,
+    "sensible": true
+   }
+  },
+  "controle_negatif_contamination": {
+   "description": "fenêtre exacte de 128 o de la référence injectée dans un train synthétique",
+   "avant_injection": {
+    "fichier": "eval.txt",
+    "fenetre": 128,
+    "fenetres": 9,
+    "trouvees": 1,
+    "taux": 0.1111
+   },
+   "apres_retrait": {
+    "fichier": "eval.txt",
+    "fenetre": 128,
+    "fenetres": 9,
+    "trouvees": 0,
+    "taux": 0.0
+   },
+   "passe": true
+  }
+ },
+ "sous_corpus_3mo": {
+  "schema": "n2-large-diagnostic-sous-corpus/v1",
+  "source": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large/train.txt",
+  "source_sha256": "45385a22f6da2000bb85b8233fc5af577594ceaba9c1c4abd348d75178121d51",
+  "source_octets": 29057860,
+  "segments": [
+   {
+    "nom": "depot",
+    "chemin_source": "data/corpus_propre/train.txt",
+    "debut": 0,
+    "fin": 3243167,
+    "octets": 3243167,
+    "sha256_attendu": "618708de74f6474a1ae15af77ea3eb6977e723a72877f2099c21c49d467caa11",
+    "sha256_verifie": "618708de74f6474a1ae15af77ea3eb6977e723a72877f2099c21c49d467caa11",
+    "sha_ok": true
+   },
+   {
+    "nom": "litterature",
+    "chemin_source": "data/corpus_litt_propre/train.txt",
+    "debut": 3243167,
+    "fin": 18576094,
+    "octets": 15332927,
+    "sha256_attendu": "303e5f1a91d9c046f84a2a227fbd465e07858b2ad51ec27ea00988c02d76d42a",
+    "sha256_verifie": "303e5f1a91d9c046f84a2a227fbd465e07858b2ad51ec27ea00988c02d76d42a",
+    "sha_ok": true
+   },
+   {
+    "nom": "wiki",
+    "chemin_source": "data/wiki_fr/propre/train.txt",
+    "debut": 18576094,
+    "fin": 29057860,
+    "octets": 10481766,
+    "sha256_attendu": "eca7a45a62fba6088bbfd244aca3b1b5ce592112d26cdce8be62ddef1f615152",
+    "sha256_verifie": "eca7a45a62fba6088bbfd244aca3b1b5ce592112d26cdce8be62ddef1f615152",
+    "sha_ok": true
+   }
+  ],
+  "graine": "n2-large-diagnostic-3mo-v1",
+  "cible_octets": 3244858,
+  "quotas_octets": {
+   "depot": 362161,
+   "litterature": 1712210,
+   "wiki": 1170487
+  },
+  "domaines": [
+   {
+    "domaine": "depot",
+    "quota_octets": 362161,
+    "lignes_source": 36271,
+    "passages_non_vides": 35732,
+    "passages_uniques": 35142,
+    "passages_retenus": 3912,
+    "octets_disponibles_uniques": 3216007,
+    "octets_retenus": 362160,
+    "manque_octets": 1
+   },
+   {
+    "domaine": "litterature",
+    "quota_octets": 1712210,
+    "lignes_source": 315529,
+    "passages_non_vides": 249513,
+    "passages_uniques": 240543,
+    "passages_retenus": 27157,
+    "octets_disponibles_uniques": 15154589,
+    "octets_retenus": 1712209,
+    "manque_octets": 1
+   },
+   {
+    "domaine": "wiki",
+    "quota_octets": 1170487,
+    "lignes_source": 23475,
+    "passages_non_vides": 12470,
+    "passages_uniques": 12436,
+    "passages_retenus": 1392,
+    "octets_disponibles_uniques": 10470271,
+    "octets_retenus": 1170486,
+    "manque_octets": 1
+   }
+  ],
+  "fichiers": {
+   "train.txt": {
+    "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large_3mo/train.txt",
+    "octets": 3244855,
+    "sha256": "d66aed6cf460cfc0c8adf1e4a9f7299497d115c9b5885da958ee69b3c85337e9",
+    "passages": 32461
+   },
+   "train.canal": {
+    "chemin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large_3mo/train.canal",
+    "commande": "/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/canal_structure.py --entree /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large_3mo/train.txt --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large_3mo/train.canal",
+    "sortie": "3244855 octets de canal · /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large_3mo/train.canal",
+    "octets": 3244855,
+    "sha256": "6e7ac741e4979c380d864470ff98ad4b27ce249242e5cf12e76e9b53c8b6ebcb",
+    "classes": {
+     "0": 1881912,
+     "1": 689687,
+     "2": 541354,
+     "3": 94693,
+     "4": 37209
+    },
+    "classes_dans_0_4": true,
+    "frontieres": false
+   }
+  },
+  "method_echantillonnage": "passages = lignes non vides, dédupliquées exactement par domaine ; clé blake2b(graine|domaine|ligne,16), parcours trié, ajout si quota respecté ; réécriture dans l'ordre source, domaines concaténés dépôt→littérature→wiki",
+  "contamination": {
+   "outil": {
+    "commande": "/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifie_contamination.py --train /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large_3mo/train.txt --fenetre 128 --pas 64 --echantillon 0 --val /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --test /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/val.txt --eval /home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre/test.txt",
+    "resultat": {
+     "train": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_propre_large_3mo/train.txt",
+     "doublons_entre_splits": {
+      "train_troncons": 22815,
+      "par_split": {
+       "val.txt": {
+        "troncons": 1617,
+        "doublons": 0,
+        "taux": 0.0
+       },
+       "test.txt": {
+        "troncons": 1641,
+        "doublons": 0,
+        "taux": 0.0
+       }
+      }
+     },
+     "recouvrement_eval": [
+      {
+       "fichier": "val.txt",
+       "fenetre": 128,
+       "fenetres": 2814,
+       "trouvees": 0,
+       "taux": 0.0
+      },
+      {
+       "fichier": "test.txt",
+       "fenetre": 128,
+       "fenetres": 2814,
+       "trouvees": 0,
+       "taux": 0.0
+      }
+     ]
+    }
+   },
+   "exhaustif_128": {
+    "k": 128,
+    "par_eval": {
+     "val": {
+      "shingles_uniques_partages": 0,
+      "positions_couvertes_dans_train": 0,
+      "taux_positions_train": 0.0
+     },
+     "test": {
+      "shingles_uniques_partages": 0,
+      "positions_couvertes_dans_train": 0,
+      "taux_positions_train": 0.0
+     }
+    }
+   },
+   "val_0_sur_2814": true,
+   "test_0_sur_2814": true,
+   "passe": true
+  },
+  "controle_negatif": {
+   "determinisme_echantillonnage": true,
+   "sha_identique_seconde_generation": true,
+   "description": "seconde génération indépendante du sous-corpus avec la même graine"
+  }
+ },
+ "comparaison": {
+  "reference": {
+   "corpus": "data/corpus_propre",
+   "train_octets": 3244858,
+   "val_1k": 2.6835,
+   "test_1k": 2.7368,
+   "source": "reports/rapport-n2-large.md"
+  },
+  "large": {
+   "corpus": "data/corpus_propre_large",
+   "train_octets": 29057860,
+   "val_1k": 3.0255,
+   "test_1k": 3.0011,
+   "source": "reports/rapport-n2-large.md"
+  },
+  "sous_corpus_3mo": {
+   "attendu": "même volume/époques que référence (~10,1), même mélange de domaines que large"
+  },
+  "commande_gpu": "set -u; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=0\nD=work/n2-large-diagnostic/run-3mo; mkdir -p \"$D\"\n~/gpu-env/bin/python work/n2ac/entrainer_rope.py \\\n  --corpus data/corpus_propre_large_3mo/train.txt --canal data/corpus_propre_large_3mo/train.canal \\\n  --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 \\\n  --dim 896 --expert-hidden 896 --init work/nuit-26-11/q28.pt --pas 8000 \\\n  --sortie \"$D/142m_3mo_8k.pt\" --drvm \"$D/142m_3mo_8k.drvm\" > \"$D/142m_3mo.log\" 2>&1\nbash tools/porte-n2.sh \"$D/142m_3mo_8k.pt\" --mode mesure --json \"$D/mesure-3mo.json\"\n~/gpu-env/bin/python work/n2ac/eval_longueurs.py \"$D/142m_3mo_8k.pt\" \\\n  --longueurs 128,256,512,1024 --rope --val data/corpus_propre --sortie \"$D/courbe-3mo.json\"\n"
+ },
+ "fichiers_produits": [
+  "data/corpus_propre_large_3mo/train.txt",
+  "data/corpus_propre_large_3mo/train.canal",
+  "reports/n2-large-diagnostic.json",
+  "work/n2-large-diagnostic/preregistrement.md"
+ ]
+}

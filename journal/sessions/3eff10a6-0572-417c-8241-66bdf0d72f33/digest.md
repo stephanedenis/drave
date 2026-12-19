@@ -802,3 +802,168 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r21_en
 The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r21_entites_bruitees.py has been updated successfully.
   ```
 
+### 🤖 Assistant
+
+⏵ Exécution des tests CPU et vérification syntaxique
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.test_r21_entites_bruitees -v 2>&1 | tail -25; python3 -m py_compile tools/r21_entites_bruitees.py tools/tests/test_r21_entites_bruitees.py; echo compile=$?", "description": "Run new CPU unit tests"}`
+
+  ```
+test_cli_modes_et_bras_invalide (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_cli_modes_et_bras_invalide) ... ok
+test_cli_unite_json_strict_sans_torch (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_cli_unite_json_strict_sans_torch) ... ok
+test_degradations_deterministes_et_formes (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_degradations_deterministes_et_formes) ... ok
+test_notation_heritee_et_sections_attendues (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_notation_heritee_et_sections_attendues) ... ok
+test_presence_absence_et_controles_negatifs (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_presence_absence_et_controles_negatifs) ... ok
+test_table_exacte_identifiee_a_r21_entites (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_table_exacte_identifiee_a_r21_entites) ... ok
+test_unite_verte_et_json_strict (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_unite_verte_et_json_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.007s
+
+OK
+compile=0
+[stderr]
+
+real	0m1,129s
+user	0m0,940s
+sys	0m0,196s
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout d'un test de détection de fuite du contrôle négatif
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r21_entites_bruitees.py", "old_string": "import tempfile\nimport unittest", "new_string": "import tempfile\nimport unittest\nfrom unittest import mock"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r21_entites_bruitees.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r21_entites_bruitees.py", "old_string": "    def test_cli_unite_json_strict_sans_torch(self):", "new_string": "    def test_controle_negatif_detecte_une_fuite(self):\n        doc, autre = self.docs[0], self.docs[1]\n     … [583 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r21_entites_bruitees.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des 8 tests CPU après ajout du contrôle négatif
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r21_entites_bruitees -v 2>&1 | tail -8; date -Iseconds; test ! -e reports/r21-entites-bruitees.json && echo \"json_mesure_absent=ok\"", "description": "Re-run tests and check timestamp"}`
+
+  ```
+test_presence_absence_et_controles_negatifs (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_presence_absence_et_controles_negatifs) ... ok
+test_table_exacte_identifiee_a_r21_entites (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_table_exacte_identifiee_a_r21_entites) ... ok
+test_unite_verte_et_json_strict (tools.tests.test_r21_entites_bruitees.TestR21EntitesBruitees.test_unite_verte_et_json_strict) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.024s
+
+OK
+2026-12-18T23:44:59-05:00
+json_mesure_absent=ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du pré-enregistrement avant tout run GPU
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r21-entites-bruitees/preregistrement.md", "content": "# Pré-enregistrement — R2.1 : robustesse de la table d'entités sous dégradations\n\nRédigé le 2026-12-18 (23:45 EST) **avant tout run GPU**. Ce fichier est la référence de lectur … [9110 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r21-entites-bruitees/preregistrement.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de préparation (aucun chiffre modèle)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-entites-bruitees.md", "content": "# R2.1 — robustesse de la table d'entités sous dégradations (fiche de préparation)\n\n- **Statut** : **PRÉPARATION CPU — aucun run GPU effectué, aucun chiffre modèle mesuré ni inventé … [8213 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-entites-bruitees.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : tests, fichiers modifiés et absence de JSON mesuré
+
+- **bash** `{"command": "wc -l tools/r21_entites_bruitees.py tools/tests/test_r21_entites_bruitees.py reports/rapport-r21-entites-bruitees.md work/r21-entites-bruitees/preregistrement.md; echo ---; git status --short; echo ---; git diff --stat; test ! -e reports/r21-entites-bruitees.json && echo json_mesure_abs … [58 caractères tronqués]`
+
+  ```
+441 tools/r21_entites_bruitees.py
+  220 tools/tests/test_r21_entites_bruitees.py
+  121 reports/rapport-r21-entites-bruitees.md
+  117 work/r21-entites-bruitees/preregistrement.md
+  899 total
+---
+M  docs/pilotage/backlog/N2-distillation.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/manques.md
+M  docs/pilotage/roadmap-n-natif.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+M  reports/INDEX.md
+M  reports/README.md
+A  reports/n2-large.json
+A  reports/rapport-n2-large.md
+?? journal/sessions/3eff10a6-0572-417c-8241-66bdf0d72f33/
+?? journal/sessions/ad4243ca-52a5-41fc-824b-a55e519353e0/
+?? journal/sessions/c7f37175-3875-4864-9682-996603ae8985/
+?? reports/rapport-r21-entites-bruitees.md
+?? tools/r21_entites_bruitees.py
+?? tools/tests/test_r21_entites_bruitees.py
+---
+ journal/README.md                                  |   5 +-
+ .../40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md | 318 +++++++++++++++++++++
+ .../40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md   |   2 +-
+ .../rapport.md    
+… [178 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r21_entites_bruitees tools.tests.test_r21_entites 2>&1 | tail -6; python3 tools/r21_entites_bruitees.py --unite --json /tmp/r21_bruitees_unite.json >/dev/null && python3 -c \"import json; d=json.load(open('/tmp/r21_bruitees_unite.json'), parse_consta … [200 caractères tronqués]`
+
+  ```
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 1.885s
+
+OK
+drave.r21-entites-bruitees-unite 30 12 True 7
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat à l'agent parent et rapport final
+
+- **send_message** `{"agent_id": "40e0ebff-e131-4bc9-8561-8c483e28d8b8", "message": "R2.1 robustesse table d'entités — préparation CPU terminée, aucun GPU chargé, aucun run de mesure, aucun commit.\n\nCréés (aucun fichier existant modifié par cette tâche, pas de git add) :\n- tools/r21_entites_bruitees.py : importe r21 … [2076 caractères tronqués]`
+
+  ```
+message delivered to agent 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+  ```
+
+### 🤖 Assistant
+
+⏵ Outil et tests CPU livrés, pré-enregistrement et fiche prêts, aucun GPU touché
+1. fait — outil `--unite` validé (30 documents, 12 sections, 7 bras, contrôles verts) et 8 tests CPU verts ; aucun run GPU ni chiffre modèle.
+2. fichiers — `tools/r21_entites_bruitees.py`, `tools/tests/test_r21_entites_bruitees.py`, `work/r21-entites-bruitees/preregistrement.md`, `reports/rapport-r21-entites-bruitees.md` ; aucun fichier existant modifié.
+3. mesure — non exécutée (CPU uniquement) ; commande prête : `CUDA_VISIBLE_DEVICES=1 python3 tools/r21_entites_bruitees.py --mesure --documents 30 --sections 12 --json reports/r21-entites-bruitees.json` ; `--unite` 30 docs/12 sections/7 bras tous verts.
+4. contrôle négatif — code cible absent 30/30 de `closed_book`, `wrong_table`, `table_sans_fait` et `table_code_voisin` ; `wrong_table` ≠ `table_exacte` 30/30 ; un test injecte une fuite dans `closed_book` et fait passer `--unite` au rouge.
+5. ce qui pourrait le rendre faux — une seule dégradation à la fois, table oracle synthétique, voisin déterministe, décalage global des sections, n = 30, un modèle/graine/question, convention de citation attendue 0 pour les bras sans fait.
+6. limites — non testé : run GPU réel, taux/tokens réels, autres modèles/graines/corpus, autres bruits de table, significativité statistique.
+7. prochaine action — lancer la commande GPU1 ci-dessus, relire `reports/r21-entites-bruitees.json`, compléter la fiche sans modifier le pré-enregistrement.
+8. diff d'état — R2.1 : outil de robustesse de la table d'entités prêt (7 bras : exacte, sans fait, code voisin, section fausse, sans citation, closed_book, wrong_table) ; pré-enregistrement et fiche rédigés ; tests CPU verts ; mesure GPU1 à lancer (commande prête), aucun chiffre modèle, aucun commit.
+9. commit — aucun.
+10. blocage — aucun.
+
