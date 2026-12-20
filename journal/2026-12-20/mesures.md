@@ -1,0 +1,33 @@
+# 2026-12-20 — Campagnes et mesures
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 00:10 | `2688a1034` | N1 SEED2 / N2 1 ÉPOQUE / R31 ABLATION 2 GRAINES — N1 20× seed2 14/61 F1 0,5165 (réplication) ; N2 1 époque : large 3,03/3,00 bat la référence 3,17/3,17 à époque égale, réf. 10 époques 2,68 devant → large 16k en cours ; R31 neg seule 8/24, 72/72, 0 code confirmé seed2 ; 1 221 fiches / 1 698 JSON | `capacites.md`, `en-cours.md`, `manques.md` (+17) |
+
+## Chiffres du jour
+
+`0,5165`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
+
+## Sessions actives ce jour
+
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 39.1 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+
+## Mesures et rapports touchés
+
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/README.md](../../reports/README.md)
+- [reports/rapport-n1-40k-20x-seed2.md](../../reports/rapport-n1-40k-20x-seed2.md)
+- [reports/rapport-n2-ref-1ep.md](../../reports/rapport-n2-ref-1ep.md)
+- [reports/rapport-r31-ablation.md](../../reports/rapport-r31-ablation.md)
+
+<!-- notes -->
+
+<!-- /notes -->

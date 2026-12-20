@@ -1,0 +1,238 @@
+{
+ "schema": "drave.r31-ablation-112",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "R31",
+ "verdict": "PRIMAIRE_MAINTENU_2_GRAINES_FORMAT_RESUMER_CORRIGE_CONTENU_0_SUR_6",
+ "question": "Les checkpoints neg seuls conservent-ils le critère primaire à max_octets 112 et laissent-ils resumer produire sa phrase complète ?",
+ "prereg": {
+  "fichier": "work/r31-ablation/prereg-eval-112.md",
+  "sha256": "5cad5f2dfe1ee6228641f95e32f3c33207d1fd3010e11f75c47ce4e8449de6bc"
+ },
+ "dispositif": {
+  "commande": "tools/r31_sft.py --eval-seulement --init <ckpt> --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --max_octets 112 --maxlen 1024 --device cuda",
+  "graines": [
+   "g1",
+   "g2"
+  ],
+  "max_octets": 112,
+  "maxlen": 1024,
+  "eval_seulement": true
+ },
+ "resultats": {
+  "g1": {
+   "a_112": {
+    "test": {
+     "exact": 8,
+     "exact_n": 24,
+     "format": 20,
+     "format_n": 24,
+     "par_tache": {
+      "repondre": {
+       "exact": 0,
+       "format": 6,
+       "citation": 2,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 6,
+       "citation": 2,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 2,
+       "format": 2,
+       "citation": 2,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "resumer": {
+     "exact": 0,
+     "format": 6,
+     "citation": 2,
+     "n": 6
+    },
+    "controles": {
+     "inconnu": 72,
+     "n": 72,
+     "format": 72,
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "duree_s": 348.011
+   },
+   "a_96": {
+    "test": {
+     "exact": 8,
+     "exact_n": 24,
+     "format": 14,
+     "format_n": 24,
+     "par_tache": {
+      "repondre": {
+       "exact": 0,
+       "format": 6,
+       "citation": 2,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "citation": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 2,
+       "format": 2,
+       "citation": 2,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "resumer": {
+     "exact": 0,
+     "format": 0,
+     "citation": 0,
+     "n": 6
+    },
+    "controles": {
+     "inconnu": 72,
+     "n": 72,
+     "format": 72,
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "duree_s": 681.23
+   },
+   "checkpoint": "work/r31-ablation/q28-r31-ablation-neg.pt",
+   "checkpoint_sha256": "7652d63090a3b16e4263d6c9c71b584eef48ea30244d8488fd7f0b5a8e3c9c9d"
+  },
+  "g2": {
+   "a_112": {
+    "test": {
+     "exact": 8,
+     "exact_n": 24,
+     "format": 19,
+     "format_n": 24,
+     "par_tache": {
+      "repondre": {
+       "exact": 1,
+       "format": 6,
+       "citation": 3,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 6,
+       "citation": 2,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 1,
+       "format": 1,
+       "citation": 1,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "resumer": {
+     "exact": 0,
+     "format": 6,
+     "citation": 2,
+     "n": 6
+    },
+    "controles": {
+     "inconnu": 72,
+     "n": 72,
+     "format": 72,
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "duree_s": 347.79
+   },
+   "a_96": {
+    "test": {
+     "exact": 8,
+     "exact_n": 24,
+     "format": 13,
+     "format_n": 24,
+     "par_tache": {
+      "repondre": {
+       "exact": 1,
+       "format": 6,
+       "citation": 3,
+       "n": 6
+      },
+      "resumer": {
+       "exact": 0,
+       "format": 0,
+       "citation": 0,
+       "n": 6
+      },
+      "extraire": {
+       "exact": 1,
+       "format": 1,
+       "citation": 1,
+       "n": 6
+      },
+      "refuser": {
+       "exact": 6,
+       "format": 6,
+       "citation": 6,
+       "n": 6
+      }
+     }
+    },
+    "resumer": {
+     "exact": 0,
+     "format": 0,
+     "citation": 0,
+     "n": 6
+    },
+    "controles": {
+     "inconnu": 72,
+     "n": 72,
+     "format": 72,
+     "codes_emis": 0,
+     "code_cible_emis": 0
+    },
+    "duree_s": 680.568
+   },
+   "checkpoint": "work/r31-ablation/q28-r31-ablation-neg-seed2.pt",
+   "checkpoint_sha256": "83127366891ecfca079eaca81f568f9e020765dbec0be2b382827c69e7bf74b1"
+  }
+ },
+ "controles": {
+  "criteres_primaires": "test >=7/24 ET contrôles 72/72 inconnu ET 0 code/cible ; maintenus aux 2 graines",
+  "comparaison_96": "mêmes checkpoints à 96 o : 8/24, 72/72, 0/0 ; resumer 0/6 tronqué ; à 112 : test 8/24, 72/72, 0/0, format test 20/24 et 19/24, resumer format 6/6 mais exact 0/6 et citation 2/6",
+  "sft_court_112": "8/24, 62–70/72, 3/1 codes cibles (contrôle antérieur)",
+  "base_non_entrainee": "0/24 et 0/72 publiée"
+ },
+ "conclusion": "À 112 o, l'ablation neg seule garde le critère primaire (test 8/24, contrôles 72/72, 0 code) aux 2 graines et corrige la troncature de resumer (format 6/6) ; le contenu de resumer reste faux (0/6 exact, citation 2/6) et le test reste 8/24 : le plafond est le contenu/lecture, pas la longueur.",
+ "limites": [
+  "deux graines, jeu synthétique, greedy",
+  "eval-only sans réentraînement ni checkpoints intermédiaires",
+  "max_octets 112 unique",
+  "test 8/24 (33 %) loin de >=80 % ; ne pas déclarer R31 résolu"
+ ],
+ "prochaine_action": "travailler le contenu (cibles resumer plus courtes ou supervision ciblée, extraire/repondre) et checkpoints/early stop, avec critères primaires ; généraliser hors synthétique."
+}

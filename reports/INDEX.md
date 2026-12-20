@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1218 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1219 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1034,6 +1034,7 @@
 | [rapport-r22-store-seed2.md](rapport-r22-store-seed2.md) | R2.2 — Mémoire épisodique et relecture, 2e graine 20261204 : fiche de résultat |
 | [rapport-r22-store.md](rapport-r22-store.md) | R2.2 — mémoire épisodique bornée et relecture : préparation et pré-enregistrement |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
+| [rapport-r31-ablation-112.md](rapport-r31-ablation-112.md) | R31 — ablation neg seule à `max_octets=112` : critère primaire maintenu 2 graines, `resumer` format 6/6 mais contenu 0/6 |
 | [rapport-r31-ablation.md](rapport-r31-ablation.md) | R31 — ablation positives/négatifs : les négatifs seuls portent les contrôles à 72/72 (8/24 test, 0 code cible, répliqué 2 graines) |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
 | [rapport-r31-contraste.md](rapport-r31-contraste.md) | R31 — jeu contrastif apparié (lr 5e-5) : mitigé, contrôles encore sous l'ablation |

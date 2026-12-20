@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 38.8 h |
-| Tours | 13 |
-| Messages | 1498 |
-| Appels d'outils | 1745 |
-| Fichiers touchés | 109 |
-| Commandes | 1240 |
+| Durée | 39.1 h |
+| Tours | 14 |
+| Messages | 1512 |
+| Appels d'outils | 1774 |
+| Fichiers touchés | 111 |
+| Commandes | 1252 |
 | Sous-agents | 76 |
-| Commits | 50 |
+| Commits | 51 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -73,6 +73,8 @@
 **Tour 12** — <goal_round> Objective: "Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser." Round: 3/1000  Continue working toward the o … [499 caractères tronqués]
 
 **Tour 13** — reporte A5.4 et enchaîne les autres prochaines actions sans attendre le lien
+
+**Tour 14** — <goal_round> Objective: "A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser." Round: 4/1000  Con … [525 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -566,7 +568,53 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 **Synthèse produite :**
 
-⏵ Je mets à jour le plan et committe N1 seed2, N2 1 époque et R31 2 graines
+⏵ A5.4 reporté ; P0 moteur, R31 neg 2 graines, N1 seed2 et N2 1 époque livrés et poussés (`2688a1034`) ; N2 16k tourne encore
+
+\## Livré depuis la décision « reporte A5.4 »
+
+\### 1. P0 — moteur / `Bloc` (commit `04adc0e3b`)
+- `Bloc.bloc_fonctionnel: Option<BlocFonctionnel>` structuré (surface, profils, profil actif, couches, surface exposée, trace, tolérance) rempli par le parseur ; résumé lisible dans `Drvm::resume()`/`--drvm-inspect`.
+- `Native::open` et `Drvm::en_gguf` refusent **nommément** tout bloc fonctionnel surface seule non encore branché ; `trace.interne=true` refusé ; ancien manifeste inchangé (`base-propre.drvm` : 19 blocs, 126 tenseurs, diff inspect vide).
+- **176 tests Rust verts** (0 échec), DRVM réel inchangé ; rapport [`rapport-bloc-fonctionnel-moteur.md`](reports/rapport-bloc-fonctionnel-moteur.md). Reste : premier profil exécutable (matriciel surface + trace DRVF surface).
+
+\### 2. R31 — ablation négatifs seuls : critère primaire satisfait et répliqué 2 graines (commit `395a74651`)
+- **Négatifs seuls** (base 96 + 24 négatifs appariés, sans les positifs house-name) :
+  - seed1 : **test 8/24, contrôles 72/72 inconnu, 0 code émis / 0 code cible** ;
+  - seed2 : **test 8/24, contrôles 72/72, 0 code / 0 cible**.
+- **Positifs seuls** (seed1) : **1/72** contrôles, **66** codes émis (7 cibles), test 7/24 → c'est bien le raccourci maison→code créé par les positifs qui cassait les contrôles.
+- Ablation sans exemples : 62/72, codes 10/3 ; critère primaire pré-enregistré (`test ≥ 7/24 ET contrôles 72/72 ET 0 code cible`) **satisfait aux deux graines**.
+- **R31 n'est pas résolu** : test 8/24 (33 %, loin de ≥ 80 %), `resumer` 0/6 (tronqué à 96 o), `repondre` 0/6. Prochaine action : resumer 112/cible plus courte + checkpoints/early stop, généralisation hors jeu synthétique.
+- Fiches : [`rapport-r31-ablation.md`](reports/rapport-r31-ablation.md) · [`r31-ablation.json`](reports/r31-ablation.json) · outils `tools/r31_ablation.py` + test.
+
+\### 3. N1 — second seed 20× : réplication du critère pré-enregistré (commit `2688a1034`)
+- seed2 : **14/61 exact (22,95 %, F1 0,5165)** ; littérature **43/300 (F1 0,4391)** ; externe **38/500 (F1 0,3932)** ; gabarits **199/200 (99,5 %)** et **192/200 (96,0 %)** ; parse 61/61.
+- Critère pré-enregistré (exact ≥ 14/61 ou littérature > 42/300) **satisfait**, mais seed2 est sous seed1 (16/61, F1 0,5225) et la moyenne 2 graines 20× = **15/61** (24,6 %) reste très loin du seuil global 50 % exact ; **N1 classique reste défaut**.
+- 
+… [1868 caractères tronqués]
+
+### Tour 14 — <goal_round> Objective: "A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les procha … [805 caractères tronqués]
+
+*29 appels d'outils.* Actions notables :
+
+- bash — Inspect N2 large 16k progress and workspace status
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/prereg-eval-112.md`
+- bash — Prepare and claim GPU0 for R31 neg eval at 112
+- bash — Run R31 neg eval-only at max_octets 112 on GPU0
+- bash — Wait and check R31 eval 112 and N2 16k
+- bash — Wait for R31 neg eval 112 results
+- bash — Inspect R31 g1 112 and wait for g2
+- bash — Wait for R31 neg g2 eval 112 and summarize
+- bash — Wait for R31 neg g2 112 result
+- bash — Write strict R31 neg eval-112 JSON
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-ablation-112.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md`
+- … et 15 autres
+
+**Synthèse produite :**
+
+⏵ Je raccourcis la puce « Maintenant » puis je committe R31 112 ; N2 16k continue
 
 ## 3. Travail accompli
 
@@ -577,12 +625,12 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 3 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-b-intelligence.md` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 3 | 3 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 6 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 10 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 7 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 11 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 13 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 14 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 44 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 52 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -638,7 +686,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 8 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
@@ -648,7 +696,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-3mo-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_seed2.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x.md` | 2 | 0 |
@@ -656,7 +704,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_20x_train.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/prereg-etape0-maxoctets.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_gpu1.sh` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 16 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 18 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_cpu.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md` | 1 | 0 |
@@ -683,6 +731,8 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-ref-1ep.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-large-16k.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/prereg-eval-112.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-ablation-112.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -805,7 +855,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1200 autres
+- … et 1212 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1003,4 +1053,5 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - P0 MOTEUR — Bloc.bloc_fonctionnel structuré, résumé --drvm-inspect, garde Native::open/en_gguf (176 tests Rust) ; A5.4 reporté sur décision humaine ; 1 218 fich
 - R31 ABLATION — négatifs seuls : test 8/24, contrôles 72/72, 0 code cible (critère primaire seed1 satisfait) ; positifs seuls 1/72 (66 codes) ; 1 219 fiches / 1 
 - N1 SEED2 / N2 1 ÉPOQUE / R31 ABLATION 2 GRAINES — N1 20× seed2 14/61 F1 0,5165 (réplication) ; N2 1 époque : large 3,03/3,00 bat la référence 3,17/3,17 à époque
+- R31 NEG 112 — ablation neg seule à max_octets 112 : critère primaire maintenu 2 graines (8/24, 72/72, 0 code), resumer format 6/6 mais contenu 0/6 → travailler 
 
