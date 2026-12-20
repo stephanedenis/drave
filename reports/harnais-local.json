@@ -734,5 +734,22 @@
   "Qwen3-30B tourne sur 2 GPU sans passer par un service système ; un seul run par modèle",
   "tâches réelles dépendantes de docs vivants (titre/nombre lus à l’exécution)"
  ],
- "prochaine_action": "ajouter des tâches réelles plus variées (patchs, portes) et des contrôles de sortie ; mesurer le 30 B sous la porte ; brancher le natif Drave comme outil (routeur/extracteur/refus) ; W4 qualité native."
+ "prochaine_action": "ajouter des tâches réelles plus variées (patchs, portes) et des contrôles de sortie ; mesurer le 30 B sous la porte ; brancher le natif Drave comme outil (routeur/extracteur/refus) ; W4 qualité native.",
+ "offline_namespace_smoke": {
+  "schema": "drave.harnais-0.6b-offline",
+  "version": 1,
+  "namespace_network": "unshare -rn + lo up",
+  "backend": "llama-local (qwen3-0.6b, --llama-ngl 0)",
+  "rc": 0,
+  "externe_bloque": true,
+  "detail_externe": "OSError: [Errno 101] Network is unreachable",
+  "ok": true,
+  "final": "Le chat dort et la cle est bleue.",
+  "etapes": 2,
+  "outils": [
+   "lire"
+  ],
+  "trace_sha256": "a9201caae42861df25e251d5921433b9bd93b237328c9894888b7e61fe3d7a0a",
+  "date": "2026-12-20T12:44:49-0500"
+ }
 }

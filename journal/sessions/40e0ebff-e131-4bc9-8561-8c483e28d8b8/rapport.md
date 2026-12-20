@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 51.3 h |
-| Tours | 22 |
-| Messages | 1688 |
-| Appels d'outils | 2131 |
-| Fichiers touchés | 144 |
-| Commandes | 1426 |
+| Durée | 51.6 h |
+| Tours | 23 |
+| Messages | 1700 |
+| Appels d'outils | 2153 |
+| Fichiers touchés | 146 |
+| Commandes | 1441 |
 | Sous-agents | 76 |
-| Commits | 60 |
+| Commits | 61 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -95,6 +95,8 @@
 **Tour 21** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
 
 **Tour 22** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
+
+**Tour 23** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -923,7 +925,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 
 ### Tour 22 — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequ … [910 caractères tronqués]
 
-*87 appels d'outils.* Actions notables :
+*95 appels d'outils.* Actions notables :
 
 - bash — Wait and check R31 extra120 seed1 and N1 16k progress
 - bash — Inspect N1 16k real-set result and extra120 seed1 status
@@ -939,11 +941,50 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md`
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md`
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md`
-- … et 73 autres
+- … et 81 autres
 
 **Synthèse produite :**
 
-⏵ Je committe la preuve 30B hors-ligne et je lance R31 extra57 lr 1e-4 sur GPU0
+⏵ Round 4 : R31 extra120, N1 16k, banc 12 tâches et preuve 30B hors-ligne poussés ; N2 32k et R31 lr tournent
+
+- **R31 extra120 poussé — `ffca8a906`** (fiche [`rapport-r31-extra120.md`](reports/rapport-r31-extra120.md), JSON [`r31-extra120.json`](reports/r31-extra120.json)) :
+  - 127 documents synthétiques neufs (881 exemples, 1 exclu, 0 collision) ;
+  - **seed1 : 10/24 mais contrôles 71/72 + 1 code émis (échec primaire)** ; **seed2 : 9/24, 72/72, 0 code** ;
+  - verdict **mitigé/négatif sur la réplication** : plus de volume ne suffit pas et peut halluciner un code hors gist → priorité à la supervision de lecture et au refus conditionné.
+- **N1 16k poussé — `8cf1411eb`** (fiche [`rapport-n1-40k-20x-16k.md`](reports/rapport-n1-40k-20x-16k.md), JSON [`n1-40k-20x-16k.json`](reports/n1-40k-20x-16k.json)) :
+  - **réel 19/61 (31,15 %, F1 0,5358)** vs 16/61 et 14/61 aux 8k ; **externe 51/500 (F1 0,4058)** vs 43/38 ; **nature 48/300** ; gabarits **99,0/95,0 %** ; parse 61/61 ;
+  - critère pré-enregistré **positif**, mais **50 % exact toujours loin** et un seul seed 16k (gabarits légèrement sous 8k) → second seed 16k programmé.
+- **Banc W3 étendu à 12 tâches (dont 2 réelles)** — même commit `8cf1411eb` : oracle **12/12**, sans-outil **0/12**, Qwen3-0.6B **4/12** (CPU), **Qwen3-30B-A3B 11/12** (GPU, dont les 2 tâches réelles ; seul échec `editer_ajout`, édition infidèle du modèle) ; fiche/JSON [`rapport-harnais-local.md`](reports/rapport-harnais-local.md) mis à jour.
+- **Preuve 30B hors-ligne poussée — `41e82b763`** : Qwen3-30B-A3B sous `unshare -rn` — santé en 5 s, réponse `OK`, `1.1.1.1:80` → `Network is unreachable` ; ajoutée à [`rapport-hors-ligne-porte.md`](reports/rapport-hors-ligne-porte.md) et [`hors-ligne-porte.json`](reports/hors-ligne-porte.json).
+- **État** : **1 230 fiches / 1 707 JSON / 166 docs / 114 portes**, validateurs/docs/tests verts, arbre propre.
+- **En cours / programmé** :
+  - **N2 large 32k** (GPU1) : 500/8 000 pas au contrôle, fin estimée ≈ 13:55 ;
+  - **R31 extra57 lr 1e-4** (GPU0, 2 graines, 800 pas, 112 o) : en cours, fin ≈ 13:10 ;
+  - **N1 16k seed2** : watcher prêt à démarrer sur GPU0 dès la fin de R31 lr 1e-4, fin estimée ≈ 14:40.
+- **Prochain round** : collecter R31 lr 1e-4, N2 32k et N1 16k seed2 ; mettre à jour fiches/JSON/docs ; puis préparation de la passe de portes finale et clôture à **≥ 18:10 EST** (objectif actif).
+
+### Tour 23 — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequ … [910 caractères tronqués]
+
+*14 appels d'outils.* Actions notables :
+
+- bash — Check running jobs and estimate full gate pass duration
+- bash — Test full harness + 0.6B auto-start offline in namespace
+- bash — Add end-to-end offline harness proof to report/JSON
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md`
+- bash — Check running jobs after harness proof integration
+- bash — Wait and monitor R31 lr1e-4 and N2 32k
+- bash — Wait for R31 lr seed1 evaluation
+- bash — Collect R31 lr seed1 result
+- bash — Wait and collect R31 lr seed1 result
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md`
+- bash — Commit end-to-end offline harness proof
+
+**Synthèse produite :**
+
+⏵ R31 lr seed1 : 9/24, 72/72, 0 code (identique à 5e-5) ; je committe la preuve bout en bout hors-ligne en attendant seed2
 
 ## 3. Travail accompli
 
@@ -959,7 +1000,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 20 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 108 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 110 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -1015,7 +1056,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 16 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 17 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
@@ -1025,7 +1066,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 10 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 11 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-3mo-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_seed2.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x.md` | 2 | 0 |
@@ -1077,7 +1118,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_banc_harnais_local.py` | 1 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-hors-ligne-porte.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-harnais-local.md` | 2 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md` | 1 | 6 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md` | 1 | 7 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-24k.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py` | 1 | 4 |
@@ -1095,6 +1136,8 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-16k.md` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_30b_offline.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-32k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-r31-extra57-lr1e4.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n1-16k-seed2.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1217,7 +1260,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1386 autres
+- … et 1401 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1345,7 +1388,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 
 ## 5. Erreurs rencontrées
 
-94 sorties en erreur ou divergentes. Les premières :
+95 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -1425,4 +1468,5 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - R31 EXTRA120 — 127 documents synthétiques neufs : seed1 10/24 mais contrôles 71/72 + 1 code émis (échec primaire), seed2 9/24 72/72 0 code ; résultat mitigé, pl
 - N1 16K + BANC 12 TÂCHES — N1 20× contrôle 16k : reel 19/61 F1 0,5358, externe 51/500 F1 0,4058, nature 48/300, gabarits 99,0/95,0 % (positif pré-enregistré, 50 
 - HORS-LIGNE 30B — Qwen3-30B-A3B vérifié sous unshare -rn : santé 5 s, réponse OK, réseau externe Network is unreachable ; preuve ajoutée porte/notice ; N2 32k la
+- HORS-LIGNE BOUT EN BOUT — harnais + Qwen3-0.6B auto-démarré sous unshare -rn : lit note.md, réponse correcte, 2 étapes, trace SHA, réseau externe Network is unr
 
