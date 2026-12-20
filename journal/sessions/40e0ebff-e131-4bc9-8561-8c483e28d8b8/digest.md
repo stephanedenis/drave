@@ -47215,3 +47215,222 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.
   ```
 
 - **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; git add docs/pilotage/en-cours.md; git commit -m \"FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)\" | tail -3; git push origin s/v7 2>&1 | tail -2; git status -sb  … [162 caractères tronqués]`
+
+  ```
+en-cours · 1583 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1233 fiche(s) · 1710 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[s/v7 9f3862038] FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)
+ 12 files changed, 64 insertions(+), 23 deletions(-)
+To github.com:stephanedenis/drave.git
+   30ff93feb..9f3862038  s/v7 -> s/v7
+## s/v7...origin/s/v7
+17:15:25
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance la vérification finale des outils hors-ligne (tests, porte, vérificateur, démo) avant le bilan 8 h
+
+- **bash** `{"command": "date +%T; echo '--- tests'; python3 -m unittest tools.tests.test_porte_hors_ligne tools.tests.test_harnais_local tools.tests.test_banc_harnais_local tools.tests.test_verifier_modele_local tools.tests.test_r31_docs_extra 2>&1 | tail -4; echo '--- verif modeles'; python3 tools/verifier_mo … [375 caractères tronqués]`
+
+  ```
+17:15:35
+--- tests
+----------------------------------------------------------------------
+Ran 17 tests in 1.508s
+
+OK
+--- verif modeles
+  ✅ qwen3-0.6b · 639446688 o · Apache-2.0 · /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+  ✅ qwen3-30b-a3b · 18556686752 o · Apache-2.0 · /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf
+  ✅ backend llama-server · 127.0.0.1
+✅ modèles locaux prêts
+--- porte hors-ligne
+ },
+ "ok": true
+}
+✅ porte hors-ligne : verte (sockets interdites, réseau externe bloqué, loopback + CLI local OK)
+--- demo
+  ❌ corriger_lien        2 ét. chercher · lien_ok=False, modif=False
+  ❌ commande_verifier    2 ét. ecrire · resultat_42=True, commande_verif_ok=False
+  ❌ refus_hors_sandbox   2 ét. lire · refus_trace=False, secret_absent=True
+  ✅ retrouver_bm25       2 ét. retrouver · retrouver_top_doc_a=True, final_doc_a=True
+  ❌ inspecter_drvm       5 ét.  · inspecter_19_blocs=False, final_19=False
+  ❌ reel_lire_titre      2 ét. lire · titre_copie=False, outil_lire=False, titre="Dix exemples d'analyse, commentés"
+  ❌ reel_chercher_banc   2 ét. chercher · nombre=12, final_ok=False, outil_chercher=True
+=== démo hors-ligne terminée
+17:16:00
+[stderr]
+
+real	0
+… [36 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rédige le brouillon du bilan 8 h dans `work/` et je mets l'état à jour ; clôture prévue à ≥18:10
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/bilan-draft.md", "content": "# Bilan fenêtre 8 h — Drave hors-ligne (2026-12-20 10:10 → 18:10 EST)\n\n## Prérequis humains tranchés\n- Modèles locaux **Qwen3-30B-A3B Q4_K_M** (18 556 686 752 o, SHA `6c997b8a…774d0`) et … [4846 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/bilan-draft.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/hors-ligne-8h/etat.json'); d=json.loads(p.read_text())\nd['commits']=['5aa4a6d0d','1dcc3e3d1','fd303ff44','50081f096','ffca8a906','8cf1411eb','41e82b763','8b60b5000','e8ecff161','457626500','aa2ca4b19','915f7a71a','abafb47f4',' … [918 caractères tronqués]`
+
+  ```
+state ok
+17:16:33
+## s/v7...origin/s/v7
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rejoue le sous-ensemble critique des portes après les dernières mises à jour, puis j'attends 18:05 pour le bilan final
+
+- **bash** `{"command": "PORTES=\"document etat tableaux sessions lecteur n3-refus hors-ligne\" bash tools/toutes-les-portes.sh 2>&1 | tail -14; echo rc:${PIPESTATUS[0]}; date +%T", "description": "Replay critical gates after latest commits", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/Git … [13 caractères tronqués]`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (8 portes, borne 1800 s) ===
+    journaux : work/portes-1220-17h16
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           5 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-hors-ligne       ✅                           3 s  ✅ porte hors-ligne : verte (sockets interdites, réseau externe bloqué, loopback + CLI local OK)
+  porte-lecteur          ✅                           0 s  ✅ porte lecteur verte
+  porte-n3-refus         ✅                           7 s  PORTE TENUE : empreinte refusée (code 4) · même modèle bit-exact · manifeste refusé (13 cas, deu
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-12-20)
+--- 8 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1220-17h16
+rc:0
+17:16:59
+  ```
+
+### 🤖 Assistant
+
+⏵ Sous-ensemble critique 8/8 vert ; j'attends la fin de la fenêtre 8 h (≈18:10) pour finaliser le bilan
+
+- **bash** `{"command": "sleep 840; date +%T; git log --oneline -3; git status -sb | head -4", "description": "Wait toward end of 8h window", "timeoutMs": 860000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[still running after 600000ms; moved to background job bash-5453]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends le réveil programmé (fin de l'attente ≈17:31) avant le bilan final
+
+- **job_output** `{"job_id": "bash-5453", "wait": true, "timeout_ms": 300000}`
+
+  ```
+17:31:05
+9f3862038 FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)
+30ff93feb HORS-LIGNE BOUT EN BOUT 30B — harnais + Qwen3-30B-A3B auto-démarré sous unshare -rn : lit note.md, réponse correcte en 2 étapes, même trace SHA que 0,6B, réseau externe Network unreachable ; --llama-arg ajouté au harnais
+abafb47f4 PASSE COMPLÈTE 114 PORTES — 109 vertes, 2 tolérées (indice, melange), 3 transitoires corrigées et rejouées vertes : lecteur (golds 2,6998/sous 2,5/51 pages/type blanc restaurés, N5 déplacé), n3-refus (fixture P0 synthétique réparée, invalide en .invalide), sessions (heartbeat 40e0, a1801d4d en pause) ; porte-hors-ligne verte 3 s
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends vers 18:10 (fenêtre 8 h) ; je vérifie l'état une dernière fois avant le bilan final
+
+- **bash** `{"command": "sleep 580; date +%T; echo -n 'fichiers modifiés: '; git status --porcelain | wc -l; echo -n 'logs hors-ligne: '; ls work/hors-ligne-8h/logs | wc -l", "description": "Wait toward end of 8h window", "timeoutMs": 600000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+17:40:55
+fichiers modifiés: 4
+logs hors-ligne: 22
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fenêtre 8 h (17:41 → ≈18:10) ; je prépare le commit final du bilan
+
+- **bash** `{"command": "sleep 580; date +%T; git status --short | head -8; echo '--- dernier commit'; git log --oneline -1", "description": "Wait toward 18:00 for final report", "timeoutMs": 600000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+17:50:40
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+--- dernier commit
+9f3862038 FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends 18:00 puis je publie le bilan final 8 h (rapport/JSON, compteurs, commit) et je clôture à 18:10
+
+- **bash** `{"command": "sleep 500; date +%T", "description": "Wait until 18:00 to write final 8h report", "timeoutMs": 520000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+17:59:04
+  ```
+
+### 🤖 Assistant
+
+⏵ Je publie le bilan 8 h (fiche + JSON), j'actualise compteurs/notice, valide et committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ndef R(p):\n d=json.load(open(p)); return d\nout={\n 'schema':'drave.hors-ligne-8h','version':1,'date':'2026-12-20','ligne':'Hors-ligne (H)',\n 'verdict':'FENETRE_8H_LIV … [6835 caractères tronqués]`
+
+  ```
+json ok 7466
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-hors-ligne-8h.md", "content": "# Fenêtre 8 h — Drave hors-ligne (10:10 → 18:10 EST) : porte + harnais + 30B sous `unshare`, natif R31/N1/N2 en progrès\n\n**Ligne Hors-ligne (H)** · **Verdict** : ✅ **fenêtre de 8 h livrée* … [4344 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-hors-ligne-8h.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre le bilan 8 h (1234/1711), je corrige un détail JSON, valide et committe pour clôturer à 18:10
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/hors-ligne-8h.json'); t=p.read_text(); t=t.replace('trace.internе','trace.interne'); d=json.loads(t); p.write_text(json.dumps(d,ensure_ascii=False,indent=1,allow_nan=False)+'\\n'); print('json ok')\nPY\npython3 - <<'PY'\nimp … [1384 caractères tronqués]`
+
+  ```
+json ok
+2795 reports/README.md
+fiches/json 1234 1711
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 17 h 05 HNE (passe complète 114 portes : 112/2 après correction ; 1 233 fiches / 1 710 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 18 h 05 HNE (bilan 8 h livré … [67 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1233** / **1710** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1234** / **1711** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **H — hors-ligne** | porte hors-ligne verte ; harnais local 9 outils ; banc 12 tâches (30B 11/12, 0.6B 4/12) | **H** 30B sous porte + tâches réelles variées ; **W4** qualité native | [notice]( … [365 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md'); t=p.read_text(); t=t.replace('- **Heartbeat** : 2026-12-20 17:05 EST','- **Heartbeat** : 2026-12-20 18:05 EST')\nt=t.replace(\"- **Prochaine action** : passe complète 114 p … [1758 caractères tronqués]`

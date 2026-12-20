@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1230 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1231 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -354,6 +354,7 @@
 | [rapport-hc-permutation.md](rapport-hc-permutation.md) | Hyper-connexions de V4-Flash : les 16 connexions sont une PERMUTATION |
 | [rapport-hebbien-produits.md](rapport-hebbien-produits.md) | A6.1 — les produits hebbiens n'ajoutent presque rien : +0,0045 de R² |
 | [rapport-horloge-125m.md](rapport-horloge-125m.md) | L'horloge 125 MHz est morte : la PCS/MAC est tenue en reset |
+| [rapport-hors-ligne-8h.md](rapport-hors-ligne-8h.md) | Fenêtre 8 h — Drave hors-ligne (10:10 → 18:10 EST) : porte + harnais + 30B sous `unshare`, natif R31/N1/N2 en progrès |
 | [rapport-hors-ligne-porte.md](rapport-hors-ligne-porte.md) | Porte hors-ligne — preuve sans Internet : sockets interdites, réseau externe bloqué, CLI/Drave/harnais local + Qwen3-0.6B |
 | [rapport-hub-vjtag.md](rapport-hub-vjtag.md) | Le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3 = `00/01/04/08`) |
 | [rapport-hybride.md](rapport-hybride.md) | Rapport — hybride codec + mémoire, et le contexte |

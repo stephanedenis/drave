@@ -31476,3 +31476,396 @@ p6p2 carrier=0
 ⏵ Demande à l’utilisateur d’échanger AOC et DAC entre les deux cages sur chaque carte extrémité
 
 - **ask_user_question** `{"questions": [{"id": "swap_aoc_dac_on_end_cards", "header": "Test AOC sur l'autre cage de la même carte", "question": "Test décisif : sur chacune des DEUX cartes qui ont un câble AOC branché (les cartes aux extrémités de la grande boucle), peux-tu échanger les deux connecteurs QSFP entre les deux c … [506 caractères tronqués]`
+
+  ```
+{"answers":[{"id":"swap_aoc_dac_on_end_cards","selected":["C'est fait : AOC et DAC échangés sur les 2 cartes extrémité"]}]}
+  ```
+
+### 🤖 Assistant
+
+⏵ Test après échange AOC/DAC : programmation QSF1 sur 1-3.1 et QSF0 sur 1-3.3
+
+- **bash** `{"command": "ssh rig 'prog() { loc=$1; f=$2; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" -c \"init\" -c \"svf $f\" -c \"shutdown\" >/tmp/prog_swap.log  … [968 caractères tronqués]`
+
+  ```
+1-3.1 vdef(QSF1): 
+[still running after 60000ms; moved to background job bash-918]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente résultat test après échange de cages AOC
+
+- **job_output** `{"job_id": "bash-918", "wait": true, "timeout_ms": 180000}`
+
+  ```
+rc=0
+1-3.3 q0vdef(QSF0): rc=0
+1-3.1 stat: S 2 a5a503e6
+1-3.3 stat: S 2 a5a503e6
+1-3.1 q: V 34 : 0d000600 / 0d000600 V 35 : 0d0000f0 / 0d0000f0 
+1-3.3 q: V 34 : 0d0000f0 / 0d0000f0 V 35 : 0d000600 / 0d000600 
+p6p1 carrier=0
+	Speed: Unknown!
+	Link detected: no
+	Rx loss of signal                         : None
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0193 mW / -17.14 dBm
+p6p2 carrier=0
+	Speed: Unknown!
+	Link detected: no
+	Rx loss of signal                         : None
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0038 mW / -24.20 dBm
+	Receiver signal OMA (Channel 3)           : 0.0059 mW / -22.29 dBm
+	Receiver signal OMA (Channel 4)           : 0.0143 mW / -18.45 dBm
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture directe de la photo carte via l’outil image pour inspecter la zone QSFP
+
+- **read_image** `{"file_path": "/tmp/ppics/top_small.jpg"}`
+
+  ```
+Error: cannot read "/tmp/ppics/top_small.jpg" as an image: model "deepseek-flash" does not declare image input; switch to an image-capable model to read images
+  ```
+
+### 🤖 Assistant
+
+⏵ Décodage EEPROM NIC (temp/Vcc/biais) pour référence
+
+- **bash** `{"command": "timeout 30 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c '/usr/sbin/ethtool -m p6p1 raw on 2>/dev/null | od -An -tx1 -v | head -8' > /tmp/nic_p6p1_hex.txt 2>&1; cat /tmp/nic_p6p1_hex.txt; python3 - <<'EOF'\nimport re\nb=[]\nfor l in open('/tmp/ … [631 caractères tronqués]`
+
+  ```
+0d 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 24 00 00 2a 7f 00 00 00 00 00
+ 00 01 00 01 00 01 00 32 00 d3 0d 69 0e ef 0d b9
+ 0d 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 ff ff ff ff ff ff ff ff 00
+len 128
+temp raw 36 0 36.0
+vcc raw 127 0 3.2512000000000003 V
+bias L1-4 mA [343.3, 382.3, 351.3, 332.8]
+bytes22-33 [36, 0, 0, 42, 127, 0, 0, 0, 0, 0, 0, 1]
+bytes34-49 [0, 1, 0, 1, 0, 50, 0, 211, 13, 105, 14, 239, 13, 185, 13, 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture biais laser AOC côté carte (octets 42–45) pour vérifier alimentation TX
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; rm -rf i2cr2A; cp -a i2cr i2cr2A; rm -rf i2cr2A/db i2cr2A/incremental_db i2cr2A/ring_top.sof i2cr2A/ring_top.svf; sed -i \"s/sh<=8'h80;/sh<=8'h2A;/\" i2cr2A/i2c_qsfp.v; cd i2cr2A; source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_en … [977 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-920]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente lecture biais AOC carte
+
+- **job_output** `{"job_id": "bash-920", "wait": true, "timeout_ms": 120000}`
+
+  ```
+exit=0
+cpf=0
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente lecture biais AOC carte (suite)
+
+- **job_output** `{"job_id": "bash-920", "wait": true, "timeout_ms": 120000}`
+
+  ```
+1-3.1 (AOC Q1) bytes42-45:
+V 17 : 00000000
+V 18 : 0ff31003
+1-3.3 (AOC Q0) bytes42-45:
+V 17 : 113c1146
+V 18 : 00000000
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche du modèle GGUF vision pour analyse photo de la carte
+
+- **bash** `{"command": "find /home/stephane/IA /home/stephane/Data13TB -iname '*Qwen2.5-VL*' -o -iname '*vision*gguf' 2>/dev/null | head -20; ls -la /home/stephane/IA/modeles 2>/dev/null | head -20; find /home/stephane -maxdepth 4 -iname '*qwen*' 2>/dev/null | head -30", "description": "Locate local vision mod … [10 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-921]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ OCR de la photo carte pour localiser les cages QSFP (silkscreen XCVR1/2)
+
+- **bash** `{"command": "which tesseract; tesseract --list-langs 2>/dev/null | head; cd /tmp/ppics; timeout 60 tesseract board_top.jpeg stdout --psm 11 2>/dev/null | grep -iE \"qsfp|xcvr|jp1|u63|u64\" | head -30", "description": "OCR board photo to locate QSFP cage area"}`
+
+  ```
+[stderr]
+which: no tesseract in (/home/stephane/IA/outils:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/IA/outils:/home/stephane/.local/share/../bin:/home/stephane/.cargo/bin:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/.local/bin:/usr/local/bin:/usr/bin:/bin:/home/stephane/.dotnet/tools:/home/stephane/.lmstudio/bin:/home/stephane/.lmstudio/bin:/home/stephane/.lmstudio/bin)
+  ```
+
+### 🤖 Assistant
+
+⏵ Carte ASCII de la photo pour repérer les cages QSFP
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom PIL import Image, ImageOps\nfor f in ['board_top.jpeg','board_bottom.jpeg']:\n im=Image.open('/tmp/ppics/'+f).convert('L')\n w,h=im.size\n # crop? no; downsample width 120\n im2=im.resize((120, int(h*120/w*0.5)))\n print('===',f, im.size, 'chars',im2.size)\n char … [231 caractères tronqués]`
+
+  ```
+=== board_top.jpeg (3416, 1876) chars (120, 32)
+########################################################################################################################
+#########################################################################################%%%%%%%%%%%####################
+#################********************************###******************************************************##############
+###############+=-=-=-=-=-=------=-=-=-----=-==-+***=-=-------------=-=-============-====-------=-=-=-=-==##############
+##############--==============================::-==----========*###*##******##**#*#**####+==+=+=+=++=+=++++#%###########
+##############--======+=+==================+==-::::::--========*###+*#++***++***+*#++####+==+=+=++++++==+=::=###########
+##############=:========+==================+=+=++==============*###=+##############+=####++++++++++++++++*=..-*#########
+##############-:===========================+===+===================+===============++=+=+=+++=------------=++==#########
+##############=-======+++=+=+++=++++++++++++=++++++=-=+===============================+=+++++=........:...-*+-=#########
+##############-:=:::::::::::::::::::::::::::::::-:-:-::=+======
+… [6916 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des exigences de couplage AC hôte/module dans les datasheets QSFP SR4
+
+- **bash** `{"command": "cd /tmp; for f in sr4.pdf cqsfp-m-sr-mpo-850-330m-ddm_datasheet.pdf i-temp-40ge-qsfp-sr4-850nm-150m-transceiver.pdf; do echo ===$f; pdftotext -layout \"$f\" - 2>/dev/null | grep -iE -A3 -B3 \"AC coupl|0\\.1 ?uF|100 ?nF|capacitor|host board|interface circuit|common mode\" | head -80; don … [91 caractères tronqués]`
+
+  ```
+===sr4.pdf
+
+Note 1: GND is the symbol for signal and supply (power) common for the QSFP module. All are common within the
+        QSFP+ module and all module voltages are referenced to this potential unless otherwise noted. Connect these
+        directly to the host board signal-common ground plane.
+Note 2: Vcc Rx, Vcc1 and Vcc Tx are the receiver and transmitter power supplies and shall be applied concurrently.
+        Requirements defined for the host side of the Host Edge Card Connector are listed in Table. Recommended
+        host board power supply filtering is shown in Host board power supply circuit. Vcc Rx Vcc1 and Vcc Tx may
+        be internally connected within the QSFP+ module in any combination. The connector pins are each rated for a
+        maximum current of 500 mA.
+
+--
+                         850nm Links of up to 300/400m reach via OM3/OM4 fiber
+
+
+Host board power supply circuit
+
+
+
+--
+                        850nm Links of up to 300/400m reach via OM3/OM4 fiber
+
+
+Recommended Interface circuit
+
+
+
+===cqsfp-m-sr-mpo-850-330m-ddm_datasheet.pdf
+       38                       GND       Ground                                      1         1
+Note 1: GND is the symbol fo
+… [2102 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test ciblé : forcer Low Power (byte93=0x03) sur les AOC des cages actuelles puis vérifier Tx LOS et OMA NIC
+
+- **bash** `{"command": "ssh rig 'prog() { loc=$1; f=$2; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" -c \"init\" -c \"svf $f\" -c \"shutdown\" >/tmp/prog_lp.log 2> … [1105 caractères tronqués]`
+
+  ```
+write93 q1 1-3.1: 
+[still running after 60000ms; moved to background job bash-925]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-921", "wait": true, "timeout_ms": 1000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_kill** `{"job_id": "bash-921", "reason": "Recherche modèle trop longue"}`
+
+  ```
+requested cancellation of job bash-921
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation d’une variante common mode TX 0,80 V via le wrapper e40 (contournement du conflit QSF)
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/e40vdef; sed -n '375,460p' e40/synthesis/submodules/alt_e40_e4x10.v; sed -n '600,635p' e40/synthesis/submodules/alt_e40_e4x10.v", "description": "Inspect e40 wrapper common mode parameter check/instantiation"}`
+
+  ```
+begin
+			initial begin
+				$display("Generated module instantiated with wrong parameters");
+				$stop;
+			end
+			instantiated_with_wrong_parameters_error_see_comment_above
+					tx_preemp_tap_2_inv_check ( .error(1'b1) );
+		end
+		if (tx_vod_selection != 2)
+		begin
+			initial begin
+				$display("Generated module instantiated with wrong parameters");
+				$stop;
+			end
+			instantiated_with_wrong_parameters_error_see_comment_above
+					tx_vod_selection_check ( .error(1'b1) );
+		end
+		if (tx_common_mode != "0.65V")
+		begin
+			initial begin
+				$display("Generated module instantiated with wrong parameters");
+				$stop;
+			end
+			instantiated_with_wrong_parameters_error_see_comment_above
+					tx_common_mode_check ( .error(1'b1) );
+		end
+		if (rx_pll_lock_speed != "AUTO")
+		begin
+			initial begin
+				$display("Generated module instantiated with wrong parameters");
+				$stop;
+			end
+			instantiated_with_wrong_parameters_error_see_comment_above
+					rx_pll_lock_speed_check ( .error(1'b1) );
+		end
+		if (rx_common_mode != "0.82V")
+		begin
+			initial begin
+				$display("Generated module instantiated with wrong parameters");
+				$stop;
+			end
+			instantiated_with_wrong_parameters_error_see_commen
+… [2664 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du mapping des valeurs tx_common_mode dans le PHY généré
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/e40vdef; grep -RIn \"tx_common_mode\\|rx_common_mode\" e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv e40/synthesis/submodules/sv_xcvr_custom_native.sv 2>/dev/null | head -80", "description": "Che … [61 caractères tronqués]`
+
+  ```
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:60:    parameter tx_common_mode = "0.65V",
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:62:    parameter rx_common_mode = "0.82v",
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:337:            .tx_common_mode             (tx_common_mode),
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:339:            .rx_common_mode             (rx_common_mode),
+  ```
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/e40vdef; grep -n -i \"common_mode\\|common_mode_driver\\|RX_COMMON\\|TX_COMMON\" e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv e40/synthesis/submodules/sv_xcvr_custom_native.sv e40/synthesis/submodules/sv_xcvr_native.sv | head -80", "description": "Fi … [38 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/e40vdef; grep -RIn \"0\\.65V\\|0\\.82V\\|0p65v\\|0p80v\" e40/synthesis/submodules | head -60", "description": "Locate common mode parameter strings in e40 sources"}`
+
+  ```
+e40/synthesis/submodules/alt_e40_e4x10.v:40:		parameter tx_common_mode              = "0.65V",
+e40/synthesis/submodules/alt_e40_e4x10.v:42:		parameter rx_common_mode              = "0.82V",
+e40/synthesis/submodules/alt_e40_e4x10.v:392:		if (tx_common_mode != "0.65V")
+e40/synthesis/submodules/alt_e40_e4x10.v:410:		if (rx_common_mode != "0.82V")
+e40/synthesis/submodules/alt_e40_e4x10.v:617:		.tx_common_mode              ("0.65V"),
+e40/synthesis/submodules/alt_e40_e4x10.v:619:		.rx_common_mode              ("0.82V"),
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:60:    parameter tx_common_mode = "0.65V",
+  ```
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/e40vdef; sed -n '310,370p' e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv; echo ===; head -80 e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv", "description": "Inspect PHY wrapper parameter propagation"}`
+
+  ```
+.phase_comp_fifo_mode           (phase_comp_fifo_mode),
+            .serialization_factor           (serialization_factor),
+            .data_rate                      (data_rate),
+            .pll_input_frequency            (pll_refclk_freq),
+            
+            //additonal system parameters
+            .sys_clk_in_mhz         (mgmt_clk_in_mhz),
+            .number_pll_inclks      (pll_refclk_cnt),
+            .pll_inclk_select       (pll_inclk_select),
+            .pll_type               (pll_type),
+            .bonded_mode            (bonded_mode),
+            .starting_channel_number(starting_channel_number),
+            .support_reconfig       (1),
+            .rx_use_cruclk          ("FALSE"),
+            
+            //Stratix V specific parameter
+            //bonded_group_size = 1, //legal values: 1+
+            .loopback_mode          (loopback_mode),
+            
+            //stratix IV only parameters
+            //analog control
+            .gx_analog_power            (gxb_analog_power),
+            .pll_lock_speed             (pll_lock_speed),
+            .tx_analog_power            (tx_analog_power),
+            .tx_slew_rate               (tx_slew_rate),
+     
+… [5863 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente test Low Power AOC ciblé
+
+- **job_output** `{"job_id": "bash-925", "wait": true, "timeout_ms": 180000}`
+
+  ```
+rc=0
+write93 q0 1-3.3: rc=0
+1-3.1 vdef: rc=0
+1-3.3 q0vdef: rc=0
+1-3.1 stat: S 2 a5a503e6
+1-3.3 stat: S 2 a5a503e6
+1-3.1 q: V 34 : 0d000600 / 0d000600 V 35 : 0d0000f0 / 0d0000f0 
+1-3.3 q: V 34 : 0d0000f0 / 0d0000f0 V 35 : 0d000600 / 0d000600 
+p6p1 carrier=0
+	Power set                                 : On
+	Power override                            : On
+	Rx loss of signal                         : None
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0101 mW / -19.96 dBm
+p6p2 carrier=0
+	Power set                                 : On
+	Power override                            : On
+	Rx loss of signal                         : None
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0043 mW / -23.67 dBm
+	Receiver signal OMA (Channel 3)           : 0.0059 mW / -22.29 dBm
+	Receiver signal OMA (Channel 4)           : 0.0132 mW / -18.79 dBm
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test rapide du provider Hauru Vision en texte seul
+
+- **subagent** `{"description": "Test provider vision", "prompt": "Réponds simplement: OK", "provider": "hauru-vision", "model": "Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf", "run_in_background": false}`
+
+  ```
+Error: subagent run failed
+  ```
+
+### 🤖 Assistant
+
+⏵ Question matérielle ciblée : condensateurs de couplage AC, tensions de contrôle QSFP, JP1
+
+- **ask_user_question** `{"questions": [{"id": "qsfp_hw_check", "header": "Vérification hardware interface QSFP", "question": "Le câble AOC fonctionne entre les 2 ports NIC et le DAC fonctionne entre cartes, mais l'AOC échoue sur les cages des cartes (Tx LOS F0 côté module, pas de modulation optique). Peux-tu vérifier sur u … [765 caractères tronqués]`

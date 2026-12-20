@@ -99,4 +99,6 @@ sont déclarées dans un JSON `{"nom": ["exécutable", "arg", …]}` ; aucune co
 - Preuves : [`rapport-hors-ligne-porte.md`](../../reports/rapport-hors-ligne-porte.md) ·
   [`rapport-harnais-local.md`](../../reports/rapport-harnais-local.md) ·
   [`hors-ligne-porte.json`](../../reports/hors-ligne-porte.json) ·
-  [`harnais-local.json`](../../reports/harnais-local.json).
+  [`harnais-local.json`](../../reports/harnais-local.json) ·
+  [`rapport-hors-ligne-8h.md`](../../reports/rapport-hors-ligne-8h.md) ·
+  [`hors-ligne-8h.json`](../../reports/hors-ligne-8h.json).

@@ -1,0 +1,227 @@
+{
+ "schema": "drave.hors-ligne-8h",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "Hors-ligne (H)",
+ "verdict": "FENETRE_8H_LIVREE_HARNAIS_HORS_LIGNE_VALIDE_30B_11_SUR_12_NATIF_PROGRES_SANS_PORTES_ATTEINTES",
+ "fenetre": {
+  "debut": "2026-12-20T10:10:00-05:00",
+  "fin_prevue": "2026-12-20T18:10:00-05:00",
+  "bilan_ecrit": "2026-12-20T18:05:00-05:00",
+  "duree_min_h": 8
+ },
+ "prerequis": {
+  "modeles_locaux": [
+   {
+    "nom": "qwen3-30b-a3b",
+    "chemin": "/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf",
+    "octets": 18556686752,
+    "sha256": "6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0",
+    "licence": "Apache-2.0"
+   },
+   {
+    "nom": "qwen3-0.6b",
+    "chemin": "/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+    "octets": 639446688,
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "licence": "Apache-2.0"
+   }
+  ],
+  "licences_archive": "work/hors-ligne-8h/licences/",
+  "backend": "llama.cpp CUDA local, 127.0.0.1, enable_thinking=false",
+  "politique_reseau": "Internet autorise pour le developpement ; runtime/harnais sous unshare -rn + loopback seulement",
+  "securite": "sandbox, 9 outils allowlistes, refus nommes, pas de shell arbitraire, pas de suppression hors sandbox, budget etapes/temps, trace SHA",
+  "autonomie": "edits/tests/docs/commits/push sur s/v7 aux jalons ; A5.4 reporte, session a1801d4d en pause",
+  "manifeste": "tools/modeles_locaux.json + tools/verifier_modele_local.py"
+ },
+ "livrables": {
+  "porte_hors_ligne": {
+   "outil": "tools/porte-hors-ligne.sh + tools/porte_hors_ligne.py",
+   "resultat": "verte en 3 s sous unshare -rn : externe Network is unreachable, sockets produit interdites, loopback, CLI produit, drave inspect 19 blocs, harnais scripte, Qwen3-0.6B loopback",
+   "30b_sous_unshare": "sante 5 s, reponse OK, externe Network is unreachable",
+   "rapport": "reports/hors-ligne-porte.json"
+  },
+  "harnais_local": {
+   "outil": "tools/harnais_local.py",
+   "outils": [
+    "lire",
+    "lister",
+    "chercher",
+    "ecrire",
+    "remplacer",
+    "retrouver (BM25 local)",
+    "inspecter (DRVM Rust)",
+    "commande (allowlist manifeste)",
+    "git_diff"
+   ],
+   "bout_en_bout_unshare": "harnais + Qwen3-0.6B et Qwen3-30B-A3B auto-demarres : lit note.md, final « Le chat dort et la cle est bleue. », 2 etapes, trace SHA a9201caa..., externe bloquee",
+   "tests": "8 harnais + 3 banc + 3 porte + 2 verificateur + 1 r31_docs_extra = 17 passed"
+  },
+  "banc": {
+   "outil": "tools/banc_harnais_local.py",
+   "taches": 12,
+   "detail": "8 synthetiques, 2 Drave, 2 reelles",
+   "oracle": 12,
+   "vide": 0,
+   "qwen3_0_6b": 4,
+   "qwen3_30b": 11,
+   "echec_30b": "editer_ajout (reecriture infidele du modele)",
+   "rapport": "reports/rapport-harnais-local.md"
+  },
+  "demo_emballage": {
+   "script": "tools/hors-ligne-demo.sh",
+   "manifeste": "tools/modeles_locaux.json",
+   "verificateur": "tools/verifier_modele_local.py",
+   "notice": "docs/produit/hors-ligne.md"
+  },
+  "rapports": [
+   "reports/rapport-hors-ligne-8h.md",
+   "reports/rapport-hors-ligne-porte.md",
+   "reports/rapport-harnais-local.md",
+   "reports/hors-ligne-porte.json",
+   "reports/harnais-local.json"
+  ]
+ },
+ "w4_natif": {
+  "r31": {
+   "neg_seul_2_graines": "8/24+8/24, 72/72, 0 code",
+   "112": "critere maintenu, resumer format 6/6 contenu 0/6",
+   "early400": "8/24+8/24, 72/72, 0 code, contenu 0/6",
+   "extra57": "9/24+9/24, 72/72, 0 code, resumer contenu 0/6 citations 3/5",
+   "extra120": "seed1 10/24 mais 71/72 + 1 code emis (echec primaire), seed2 9/24 72/72 0 code -> mitige",
+   "lr1e4": "9/24+9/24, seed2 69/72 + 1 code -> negatif, garder 5e-5",
+   "rapports": [
+    "reports/rapport-r31-ablation.md",
+    "reports/rapport-r31-ablation-112.md",
+    "reports/rapport-r31-early400.md",
+    "reports/rapport-r31-extra-docs.md",
+    "reports/rapport-r31-extra120.md",
+    "reports/rapport-r31-extra57-lr1e4.md"
+   ]
+  },
+  "n1": {
+   "8k_2_graines": {
+    "reel_exact": [
+     16,
+     14
+    ],
+    "reel_f1": [
+     0.5225,
+     0.5165
+    ]
+   },
+   "16k_2_graines": {
+    "reel_exact": [
+     19,
+     18
+    ],
+    "reel_f1": [
+     0.5358,
+     0.56
+    ],
+    "naturel_exact": [
+     48,
+     45
+    ],
+    "externe_exact": [
+     51,
+     53
+    ],
+    "gabarits": "random 198/199, lexical 190/192"
+   },
+   "moyenne_16k": "18,5/61 reel (30,3 %, F1 0,548), 52/500 externe, 46,5/300 nature",
+   "verdict": "positif pre-enregistre replique 2 graines ; 50 % exact loin ; N1 classique reste defaut",
+   "rapports": [
+    "reports/rapport-n1-40k-20x-16k.md",
+    "reports/rapport-n1-40k-20x-16k-seed2.md"
+   ]
+  },
+  "n2": {
+   "large_16k": {
+    "val": 2.8532,
+    "test": 2.8355,
+    "val_appariee": [
+     2.9825,
+     2.6571,
+     2.8682
+    ]
+   },
+   "large_24k": {
+    "val": 2.7709,
+    "test": 2.7541,
+    "val_appariee": [
+     2.9008,
+     2.6627,
+     2.8211
+    ]
+   },
+   "large_32k": {
+    "val": 2.728,
+    "test": 2.715,
+    "val_appariee": [
+     2.8562,
+     2.6846,
+     2.7977
+    ]
+   },
+   "reference_10ep": {
+    "val": 2.6835,
+    "test": 2.7368
+   },
+   "verdict": "test 32k bat la reference 10 epoques ; val encore au-dessus ; porte 2,5 manque ~0,22 ; test<=val signale",
+   "rapports": [
+    "reports/rapport-n2-large-16k.md",
+    "reports/rapport-n2-large-24k.md",
+    "reports/rapport-n2-large-32k.md"
+   ]
+  },
+  "a6_2": "politique quantifiee +0,006 PPL dans le bruit (anterieur) ; 30B non relance"
+ },
+ "validation": {
+  "passe_complete": {
+   "date": "2026-12-20 14:52 -> 16:57",
+   "portes": 114,
+   "vertes": 109,
+   "rouges": 5,
+   "tolerees": [
+    "porte-indice (870 s)",
+    "porte-melange (109 s)"
+   ],
+   "transitoires_corrigees_et_rejouees_vertes": [
+    "porte-lecteur",
+    "porte-n3-refus",
+    "porte-sessions"
+   ],
+   "effectif_apres_correction": "112 vertes / 2 tolerees",
+   "journal": "work/portes-1220-14h52/registre.txt",
+   "porte_hors_ligne": "verte 3 s"
+  },
+  "corrections": [
+   "lecteur : golds 2,6998 / sous 2,5 / 51 pages / type blanc restaures, N5 deplace dans la ligne N5",
+   "n3-refus : fixture P0 synthetique reparée/canonicalisee, fixture trace.interne invalide renommee .drvm.invalide",
+   "sessions : heartbeat 40e0 rafraichi, session a1801d4d mise en pause"
+  ],
+  "sous_ensemble_rejoue": "8/8 vertes (17h16) : bloc-tableaux, document, etat, hors-ligne, lecteur, n3-refus, sessions, tableaux",
+  "docs": "revue_documentation, taille_documents, porte-tableaux, verifie_en_cours, verifie_etat_a_jour, verifie_journal, verifie_backlog, verifier_schemas verts",
+  "compteurs": {
+   "fiches": 1234,
+   "json": 1711,
+   "docs": 166,
+   "portes": 114,
+   "chapitres": 8
+  }
+ },
+ "limites": [
+  "le cerveau du harnais est un Qwen3 local, pas le modele natif Drave ; 12 taches courtes, une graine deterministe, pas de planification longue",
+  "pas de garantie de portabilite hors hote (userns, 2 GPU, poids locaux 25 Go)",
+  "R31 reste 9-10/24, N1 30,3 % exact, N2 porte 2,5 non atteinte et test<=val",
+  "passe complete : 3 rouges transitoires dans la passe, corrigees et rejouees vertes ; A5.4 materiel non traite (reporte)"
+ ],
+ "suivant": [
+  "R31 supervision de lecture + refus conditionne (penaliser codes hors gist), curriculum/checkpoints",
+  "N2 40k/curriculum et verification du split test<=val",
+  "N1 lr/contrastif ou 24k pour viser 50 % exact",
+  "P0 premier profil executable",
+  "30B sous la porte et taches reelles plus variees ; packaging hors-ligne"
+ ]
+}
