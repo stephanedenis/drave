@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1228 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1229 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -558,6 +558,7 @@
 | [rapport-n2-hierarchie.md](rapport-n2-hierarchie.md) | N2 — l'état de section ne paie pas : le contrôle étranger fait aussi bien |
 | [rapport-n2-large-16k.md](rapport-n2-large-16k.md) | N2 large 16k — net progrès vs 8k, meilleur hors dépôt que la référence, porte 2,5 non atteinte |
 | [rapport-n2-large-24k.md](rapport-n2-large-24k.md) | N2 large 24k — val 2,7709 / test 2,7541, progrès vs 16k, test proche de la référence 10 époques, porte 2,5 non atteinte |
+| [rapport-n2-large-32k.md](rapport-n2-large-32k.md) | N2 large 32k — val 2,7280 / test 2,7150 : le test bat la référence 10 époques, la val reste au-dessus, porte 2,5 non atteinte |
 | [rapport-n2-large-diagnostic.md](rapport-n2-large-diagnostic.md) | N2 large — audit du split val/test et sous-corpus apparié 3,24 Mo |
 | [rapport-n2-large.md](rapport-n2-large.md) | N2 142 M sur corpus propre élargi — verdict négatif nommé |
 | [rapport-n2-longueur-reelle.md](rapport-n2-longueur-reelle.md) | N2.j2 — Positions aléatoires sur 186 Mo : le verrou de longueur tombe encore (÷2,4 à 512) |

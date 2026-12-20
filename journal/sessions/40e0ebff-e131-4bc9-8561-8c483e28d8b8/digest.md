@@ -45089,3 +45089,295 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0eb
   ```
 
 - **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Pat … [1133 caractères tronqués]`
+
+  ```
+en-cours · 1541 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1231 fiche(s) · 1708 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7109 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+json ok
+  ✅ index : aucun fait stagé sans état
+ 22 files changed, 574 insertions(+), 41 deletions(-)
+ create mode 100644 journal/2026-12-20/distribue.md
+ create mode 100644 reports/r31-extra57-lr1e4.json
+ create mode 100644 reports/rapport-r31-extra57-lr1e4.md
+RC:0
+To github.com:stephanedenis/drave.git
+   8b60b5000..e8ecff161  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1231 fiche(s) · 1708 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+## s/v7...origin/s/v7
+--- jobs
+pas   4300 · perte 1.0220
+… [133 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 4300/8000 (≈35 min) ; N1 16k seed2 : 1400/16000 ; j'attends avant la passe de portes
+
+- **bash** `{"command": "sleep 280; date; tail -1 work/nuit-1218/n2-large-32k/train.log; tail -1 work/nuit-1218/n1-16k-seed2/sft.log; cat work/nuit-1218/n1-16k-seed2/status.log", "description": "Wait and monitor N2 32k and N1 seed2", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrin … [4 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 13:24:41 EST
+pas   4800 · perte 0.9976 · PPL val 2.948 · 2711 s
+pas 2900 · perte 0.0638 · 567s
+sft 16k seed2 2026-12-20 13:14:52
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance les validateurs rapides (schémas, journal, backlog, porte hors-ligne) pendant l'attente des GPU
+
+- **bash** `{"command": "python3 tools/verifier_schemas.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2; bash tools/porte-hors-ligne.sh >/dev/null 2>&1; echo porte_hors_ligne_rc:$?; python3 tools/sessions.py --check 2>&1 | tail -5; python3 tool … [400 caractères tronqués]`
+
+  ```
+✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  journal · 78 jour(s) · 521 session(s) · 5214 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+porte_hors_ligne_rc:0
+  ⚠ fichiers proches : docs/pilotage/ (40e0ebff-e131-4bc9-8561-8c483e28d8b8) / docs/pilotage/backlog/A5.4-fpga.md (a1801d4d-74cf-44ec-a409-c240e11ff56c)
+  ⚠ fichiers proches : docs/pilotage/ (40e0ebff-e131-4bc9-8561-8c483e28d8b8) / docs/pilotage/roadmap-a-moteur.md (a1801d4d-74cf-44ec-a409-c240e11ff56c)
+  ⚠ fichiers proches : docs/pilotage/ (40e0ebff-e131-4bc9-8561-8c483e28d8b8) / docs/pilotage/en-cours.md (a1801d4d-74cf-44ec-a409-c240e11ff56c)
+  ⚠ mandat périmé (1325 min) : a1801d4d-74cf-44ec-a409-c240e11ff56c — heartbeat à rafraîchir
+  revue de documentation · 1231 fiche(s) · 1708 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1541 mots · 7 sections 
+… [184 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 4850/8000 (≈28 min) ; N1 16k seed2 : 3000/16000 ; j'attends
+
+- **bash** `{"command": "sleep 280; date; tail -1 work/nuit-1218/n2-large-32k/train.log; tail -1 work/nuit-1218/n1-16k-seed2/sft.log", "description": "Wait and monitor N2 32k/N1 seed2", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+dim 20 déc 2026 13:29:43 EST
+pas   5350 · perte 0.9819 · PPL val 2.993 · 3022 s
+pas 4500 · perte 0.0851 · 879s
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 5350/8000 (≈25 min) ; N1 16k seed2 : 4500/16000 ; j'attends
+
+- **bash** `{"command": "sleep 280; date; tail -1 work/nuit-1218/n2-large-32k/train.log; tail -1 work/nuit-1218/n1-16k-seed2/sft.log", "description": "Wait for N2 32k / N1 seed2 progress", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+dim 20 déc 2026 13:34:29 EST
+pas   5850 · perte 0.9831 · PPL val 2.982 · 3304 s
+pas 6000 · perte 0.0505 · 1168s
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 5850/8000 (≈20 min) ; N1 16k seed2 : 6000/16000 ; j'attends
+
+- **bash** `{"command": "sleep 280; date; tail -1 work/nuit-1218/n2-large-32k/train.log; tail -1 work/nuit-1218/n1-16k-seed2/sft.log", "description": "Wait for N2 32k near completion", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+dim 20 déc 2026 13:39:14 EST
+pas   6350 · perte 1.1201 · PPL val 2.973 · 3587 s
+pas 7400 · perte 0.0464 · 1441s
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 6350/8000 (≈15 min) ; N1 16k seed2 : 7400/16000 ; j'attends le résultat N2
+
+- **bash** `{"command": "sleep 280; date; tail -1 work/nuit-1218/n2-large-32k/train.log; tail -1 work/nuit-1218/n1-16k-seed2/sft.log", "description": "Wait for N2 32k near completion", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+dim 20 déc 2026 13:43:58 EST
+pas   6850 · perte 1.0093 · PPL val 2.981 · 3869 s
+pas 8900 · perte 0.0496 · 1733s
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 6850/8000 (≈11 min train + éval) ; j'attends son résultat
+
+- **bash** `{"command": "sleep 280; date; tail -2 work/nuit-1218/n2-large-32k/train.log; cat work/nuit-1218/n2-large-32k/status.log; ls -lt work/nuit-1218/n2-large-32k/ | head -8", "description": "Wait for N2 32k training completion", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtri … [5 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 13:48:42 EST
+pas   7300 · perte 1.0531 · PPL val 3.006 · 4123 s
+pas   7350 · perte 1.1682 · PPL val 3.007 · 4152 s
+sft large 32k 2026-12-20 12:38:57
+total 16
+-rw-r--r--. 1 stephane stephane 8354 20 déc 13:48 train.log
+-rw-r--r--. 1 stephane stephane   34 20 déc 12:38 status.log
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 7350/8000, ≈6 min d'entraînement puis mesures ; j'attends le JSON
+
+- **bash** `{"command": "sleep 280; date; tail -2 work/nuit-1218/n2-large-32k/train.log; cat work/nuit-1218/n2-large-32k/status.log; ls -lt work/nuit-1218/n2-large-32k/ | head -10; python3 - <<'PY'\nimport json,pathlib\nfor f in ['work/nuit-1218/n2-large-32k/mesure.json','work/nuit-1218/n2-large-32k/courbe.json … [252 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 13:53:26 EST
+pas   7800 · perte 1.0094 · PPL val 2.979 · 4406 s
+pas   7850 · perte 1.0142 · PPL val 3.001 · 4434 s
+sft large 32k 2026-12-20 12:38:57
+total 16
+-rw-r--r--. 1 stephane stephane 8894 20 déc 13:52 train.log
+-rw-r--r--. 1 stephane stephane   34 20 déc 12:38 status.log
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 32k : 7850/8000, ≈1,5 min puis porte-n2 ; j'attends le résultat
+
+- **bash** `{"command": "sleep 220; date; cat work/nuit-1218/n2-large-32k/status.log; cat work/nuit-1218/n2-large-32k/.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nm=pathlib.Path('work/nuit-1218/n2-large-32k/mesure.json')\nif m.exists():\n d=json.load(open(m)); print('mesures',d['mesures'],'controle … [582 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 13:57:11 EST
+sft large 32k 2026-12-20 12:38:57
+train rc=0 2026-12-20 13:54:31
+mesure rc=0 13:55:21
+courbe rc=0 13:55:39
+val val-litt rc=0 13:55:55
+val val-wiki rc=0 13:56:10
+val val-mix rc=0 13:56:26
+rc=0 fin=2026-12-20 13:56:26
+mesures {'val': 2.728, 'val_bis': 2.728, 'test': 2.715, 'permute': 379.4006} controles {'determinisme': True, 'permutation': {'graine': 0, 'ppl': 379.4006, 'seuil': 100.0, 'sensible': True}, 'test_superieur_val': False, 'reference': None} avert ['test (2,7150) ≤ val (2,7280) : vérifier le split']
+courbe {'fichier': '142m_large_32k.pt', 'val': 'data/corpus_propre', 'positions': 'rope', 'L128': 3.0925, 'L256': 2.8887, 'L512': 2.7986, 'L1024': 2.728}
+val-litt {'fichier': '142m_large_32k.pt', 'val': 'work/nuit-1218/n2-3mo/val-litt', 'positions': 'rope', 'L512': 2.9083, 'L1024': 2.8562}
+val-wiki {'fichier': '142m_large_32k.pt', 'val': 'work/nuit-1218/n2-3mo/val-wiki', 'positions': 'rope', 'L512': 2.7537, 'L1024': 2.6846}
+val-mix {'fichier': '142m_large_32k.pt', 'val': 'work/nuit-1218/n2-3mo/val-mix', 'positions': 'rope', 'L512': 2.898, 'L1024': 2.7977}
+--- N1 seed2
+pas 13000 · perte 0.0481 · 2528s
+sft 16k seed2 2026-12-20 13:14:52
+dim 20 déc 2026
+… [13 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5349 (bash: bash work/hors-ligne-8h/lancer_n2_large_32k.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ N2 large 32k : val 2,7280 / test 2,7150 ; le test bat la référence 10 époques (2,7368) mais porte 2,5 non atteinte ; je crée la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\nm=json.load(open('work/nuit-1218/n2-large-32k/mesure.json'))\nside=json.load(open('work/nuit-1218/n2-large-32k/142m_large_32k.pt.json'))\ncourbe=json.load(open('work/nu … [3561 caractères tronqués]`
+
+  ```
+json ok 3877
+  ✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-large-32k
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-32k.md", "content": "# N2 large 32k — val 2,7280 / test 2,7150 : le test bat la référence 10 époques, la val reste au-dessus, porte 2,5 non atteinte\n\n**Ligne N2** · **Verdict** : ✅ **progrès continu** — le larg … [2823 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-32k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre N2 32k (1232/1709) aux docs et je committe en attendant N1 16k seed2
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **N2 — porte < 2,5 non atteinte** : 5 graines 2,6864 ± 0,0039 (manque 0,1835) ; large 8k 3,0255 ; **contrôle 1 époque** : large bat la référence à époque égale ; **large 16k : 2,8532/2,8355, va … [1378 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md", "old_string": "| **N2** | distillation : corpus, professeur, curriculum | 🔬 | 5 graines 2,6864 ± 0,0039, 0/5 < 2,5 (manque 0,1835) ; large 8k 3,0255 ; **contrôle 1 époque** ; **16k : 2,8532/2,8355** ; * … [1346 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "3. **Qualité N/R** : N1 20× **8k 2 graines** (16/61 F1 0,5225 ; 14/61 F1 0,5165) ; **contrôle 16k : réel 19/61 F1 0,5358, externe 51/500 F1 0,4058, nature 48/300, gabarits 99,0/95,0 %** — positif … [1688 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "[`N2 24k`](rapport-n2-large-24k.md), [`H-porte`](rapport-hors-ligne-porte.md)", "new_string": "[`N2 24k`](rapport-n2-large-24k.md), [`N2 32k`](rapport-n2-large-32k.md), [`H-porte`](rapport-hors-ligne-po … [9 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint(r.compte_fiches(),r.compte_json())\nPY\necho '--- N1 seed2'; cat work/nuit-1218/n1-16k-seed2/status.log; ls -lt work/nuit-1218/n1-16k-seed2/*.json 2>/dev/null | head … [171 caractères tronqués]`
+
+  ```
+2791 reports/README.md
+1232 1709
+--- N1 seed2
+sft 16k seed2 2026-12-20 13:14:52
+pas 13100 · perte 0.0172 · 2548s
+pas 13200 · perte 0.0379 · 2566s
+dim 20 déc 2026 13:57:50 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours/plan pour N2 32k (1232/1709), valide et committe en attendant N1 16k seed2
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 13 h 20 HNE (R31 lr 1e-4 négatif ; N2 32k/N1 16k seed2 en cours ; 1 231 fiches / 1 708 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 14 h 00 HNE (N2 32k test bat … [73 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seu … [2100 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/MLP ×6,24 + moteur Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 politique (+0,006 PPL) ; **R31 lr 1e-4 négatif (9/24+9/24, seed2 69/72+1 code)** ; **N1 16k … [684 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1231** / **1708** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1232** / **1709** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 20× 8k 2 graines (16/61 et 14/61) + **16k : reel 19/61 F1 0,5358, externe 51/500, nature 48/300, gabarits 99/95 %** ; ** … [797 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : collecter **N2 32k** ; **R31** lr/supervision + refus conditionné ; **N1** second seed 16k/contrastif ; **P0** premier profil exécutable ; **passe de portes** en fin de fe … [382 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **N1/N2** : N1 20× 8k 2 graines (16/61 et 14/61) + **16k positif : reel 19/61 F1 0,5358, externe 51/500, nature 48/300, gabarits 99/95 %**, mais 50 % exact loin (31,1 %) → second seed 16k/lr/c … [611 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-20 13:20 EST\n- **Prochaine action** : R31 lr 1e-4 négatif (9/24+9/24, seed2 69/72 + 1 code, garder 5e-5) ; N2 32k (~13:56) et N1 16 … [441 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Pat … [1150 caractères tronqués]`

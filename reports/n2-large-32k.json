@@ -1,0 +1,144 @@
+{
+ "schema": "drave.n2-large-32k",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "N2",
+ "verdict": "PROGRES_VS_24K_TEST_BAT_REF10_VAL_ENCORE_AU_DESSUS_PORTE_2_5_NON_ATTEINTE",
+ "question": "Poursuivre le large de 8 000 pas depuis le point 24k (total 32 000 ≈ 4,5 époques) approche-t-il la référence 10 époques / la porte 2,5 ?",
+ "prereg": {
+  "fichier": "work/hors-ligne-8h/prereg-n2-large-32k.md",
+  "sha256": "d509f64501dbacf68a9ed313cb9aeae331d2e57ffccf0321c7832a1345d0b59b"
+ },
+ "dispositif": {
+  "corpus": "data/corpus_propre_large/train.txt",
+  "canal": "data/corpus_propre_large/train.canal",
+  "modele": "142 M q28 RoPE",
+  "init": "work/nuit-1218/n2-large-24k/142m_large_24k.pt (poids seuls, optimiseur réinitialisé)",
+  "seq": 512,
+  "window": 512,
+  "lot": 8,
+  "lr": 0.0001,
+  "graine": 1,
+  "pas_supplementaires": 8000,
+  "pas_total_cumule": 32000,
+  "epochs_estimees_cumulees": 4.511,
+  "duree_s_supplementaire": 4524.969674825668,
+  "checkpoint": "work/nuit-1218/n2-large-32k/142m_large_32k.pt",
+  "checkpoint_sha256": "e9f98920c7ffe8498cf79eb39bf8e12dab1d253767b3becd6e7aac7882771e98"
+ },
+ "resultats": {
+  "mesures": {
+   "val": 2.728,
+   "val_bis": 2.728,
+   "test": 2.715,
+   "permute": 379.4006
+  },
+  "controles": {
+   "determinisme": true,
+   "permutation": {
+    "graine": 0,
+    "ppl": 379.4006,
+    "seuil": 100.0,
+    "sensible": true
+   },
+   "test_superieur_val": false,
+   "reference": null
+  },
+  "avertissements": [
+   "test (2,7150) ≤ val (2,7280) : vérifier le split"
+  ],
+  "courbe": {
+   "fichier": "142m_large_32k.pt",
+   "val": "data/corpus_propre",
+   "positions": "rope",
+   "L128": 3.0925,
+   "L256": 2.8887,
+   "L512": 2.7986,
+   "L1024": 2.728
+  },
+  "val_appariee": {
+   "val-litt": {
+    "L512": 2.9083,
+    "L1024": 2.8562
+   },
+   "val-wiki": {
+    "L512": 2.7537,
+    "L1024": 2.6846
+   },
+   "val-mix": {
+    "L512": 2.898,
+    "L1024": 2.7977
+   }
+  },
+  "comparaisons": {
+   "large_24k": {
+    "val": 2.7709,
+    "test": 2.7541,
+    "val_appariee": {
+     "val-litt": {
+      "L512": 2.9551,
+      "L1024": 2.9008
+     },
+     "val-wiki": {
+      "L512": 2.7347,
+      "L1024": 2.6627
+     },
+     "val-mix": {
+      "L512": 2.9188,
+      "L1024": 2.8211
+     }
+    }
+   },
+   "reference_10ep": {
+    "val": 2.6835,
+    "test": 2.7368,
+    "val_appariee": {
+     "litt": 30.686,
+     "wiki": 9.2688,
+     "mix": 18.5614
+    }
+   },
+   "large_16k": {
+    "val": 2.8532,
+    "test": 2.8355
+   },
+   "large_8k": {
+    "val": 3.0255,
+    "test": 3.0011
+   },
+   "reference_1ep": {
+    "val": 3.1656,
+    "test": 3.1683
+   },
+   "3mo_seed1_seed2": {
+    "val": [
+     3.5783,
+     3.6374
+    ],
+    "test": [
+     3.5716,
+     3.6001
+    ]
+   }
+  }
+ },
+ "controles": {
+  "determinisme": true,
+  "permutation": {
+   "graine": 0,
+   "ppl": 379.4006,
+   "seuil": 100.0,
+   "sensible": true
+  },
+  "test_superieur_val": false,
+  "avertissement_split": "test 2,7150 <= val 2,7280 (signalé)",
+  "meme_code/init/lr/graine_que_24k_seul_depart_change": true
+ },
+ "conclusion": "Le large 32k (2,7280/2,7150) progresse vs 24k (2,7709/2,7541 ; –0,043/–0,039) ; son test 2,7150 bat la référence 10 époques (2,7368) mais sa val 2,7280 reste au-dessus (2,6835). Val appariée : litt 2,8562 (vs 2,9008), mix 2,7977 (vs 2,8211), wiki 2,6846 (légèrement au-dessus de 2,6627) ; le large reste très supérieur hors dépôt (litt 2,86 vs 30,7 ; wiki 2,68 vs 9,27 ; mix 2,80 vs 18,6). Porte < 2,5 non atteinte (~0,215 manquant), test≤val signalé ; progression continue mais ralentit.",
+ "limites": [
+  "une graine, un lr, reprise poids sans optimiseur",
+  "val/test dépôt fixes ; test≤val signalé",
+  "pas de 40k/curriculum ; wiki apparié légèrement dégradé vs 24k ; PPL ≠ lecture"
+ ],
+ "prochaine_action": "poursuivre 40k ou curriculum pour viser val 2,6835 puis porte 2,5 ; vérifier le split test≤val ; évaluer sur val appariée et un gold de lecture."
+}
