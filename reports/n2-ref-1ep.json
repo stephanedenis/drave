@@ -1,0 +1,137 @@
+{
+ "schema": "drave.n2-ref-1ep",
+ "version": 1,
+ "date": "2026-12-19",
+ "ligne": "N2",
+ "verdict": "CONTROLE_EPOQUES_LARGE_BAT_REFERENCE_A_EPOQUE_EGALE_MAIS_REF10_DEVANT",
+ "question": "Le large (29,06 Mo, 8 000 pas ≈1,13 époque, val 3,0255/test 3,0011) est-il battu par la référence (3,24 Mo) à époque égale (~1) ?",
+ "prereg": {
+  "fichier": "work/nuit-1218/prereg-n2-ref-1ep.md",
+  "sha256": "3319922515755c639f83d7182f05cd84c79d7db658a23170583c147d66f6dc04"
+ },
+ "dispositif": {
+  "corpus": "data/corpus_propre/train.txt",
+  "canal": "data/corpus_propre/train.canal",
+  "modele": "142 M q28 RoPE",
+  "seq": 512,
+  "window": 512,
+  "lot": 8,
+  "lr": 0.0001,
+  "graine": 1,
+  "init": "work/nuit-26-11/q28.pt",
+  "pas": 800,
+  "epochs_estimees": 1.01,
+  "duree_s": 457.91913414001465,
+  "checkpoint": "work/nuit-1218/n2-ref-1ep/142m_ref_800.pt",
+  "checkpoint_sha256": "7a58cd8f0d8821b9d85bc045f3420881422872223db305bda70e38a09bc57b57"
+ },
+ "resultats": {
+  "ref_1ep": {
+   "val": 3.1656,
+   "test": 3.1683,
+   "permute": 362.5115,
+   "controles": {
+    "determinisme": true,
+    "permutation": {
+     "graine": 0,
+     "ppl": 362.5115,
+     "seuil": 100.0,
+     "sensible": true
+    },
+    "test_superieur_val": true,
+    "reference": null
+   },
+   "courbe": {
+    "fichier": "142m_ref_800.pt",
+    "val": "data/corpus_propre",
+    "positions": "rope",
+    "L128": 3.3619,
+    "L256": 3.2206,
+    "L512": 3.1903,
+    "L1024": 3.1656
+   },
+   "val_appariee": {
+    "val-litt": {
+     "L512": 13.8266,
+     "L1024": 13.7814
+    },
+    "val-wiki": {
+     "L512": 5.7916,
+     "L1024": 5.6584
+    },
+    "val-mix": {
+     "L512": 9.7656,
+     "L1024": 9.5759
+    }
+   }
+  },
+  "comparaisons": {
+   "ref_10ep": {
+    "val": 2.6835,
+    "test": 2.7368,
+    "val_appariee": {
+     "val-litt": {
+      "L512": 31.4907,
+      "L1024": 30.686
+     },
+     "val-wiki": {
+      "L512": 9.6726,
+      "L1024": 9.2688
+     },
+     "val-mix": {
+      "L512": 19.3353,
+      "L1024": 18.5614
+     }
+    }
+   },
+   "large_1_13ep": {
+    "val": 3.0255,
+    "test": 3.0011,
+    "val_appariee": {
+     "val-litt": {
+      "L512": 3.232,
+      "L1024": 3.1746
+     },
+     "val-wiki": {
+      "L512": 2.7688,
+      "L1024": 2.6982
+     },
+     "val-mix": {
+      "L512": 3.1005,
+      "L1024": 3.0026
+     }
+    }
+   },
+   "3mo_10ep": {
+    "seed1": {
+     "val": 3.5783,
+     "test": 3.5716
+    },
+    "seed2": {
+     "val": 3.6374,
+     "test": 3.6001
+    }
+   }
+  }
+ },
+ "controles": {
+  "determinisme": true,
+  "permutation": {
+   "graine": 0,
+   "ppl": 362.5115,
+   "seuil": 100.0,
+   "sensible": true
+  },
+  "test_superieur_val": true,
+  "meme_code_init_graine_lr_que_reference_et_large": true,
+  "contamination_inchangee": true
+ },
+ "conclusion": "À ~1 époque, la référence dépôt fait val 3,1656/test 3,1683 et val appariée 13,78/5,66/9,58, tandis que large (1,13 époque) fait 3,0255/3,0011 et 3,17/2,70/3,00 : le volume + mélange de domaines bat la référence à époque égale (surtout hors dépôt). Mais la référence à 10 époques (2,6835/2,7368) reste devant large : le négatif large est cohérent avec un sous-entraînement (~1,1 époque) et un décalage de domaine, pas une preuve que le volume nuit.",
+ "limites": [
+  "une graine, un lr, 800 pas ≈1,01 époque (792)",
+  "comparaison époque approximative",
+  "pas de nouveau mélange de domaines",
+  "PPL ≠ lecture ; pas de gold humain"
+ ],
+ "prochaine_action": "poursuivre le corpus large au-delà de 1 époque (16k/24k pas) ou curriculum, avec checkpoint sur val et contrôle négatif du sur-apprentissage ; garder val/test fixes et suivre val appariée."
+}

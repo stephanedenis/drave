@@ -3,7 +3,7 @@
  "version": 1,
  "date": "2026-12-19",
  "ligne": "R31",
- "verdict": "POSITIF_CRITERE_PRIMAIRE_SUR_ABLATION_NEG_SEULE",
+ "verdict": "POSITIF_CRITERE_PRIMAIRE_REPLIQUE_2_GRAINES",
  "question": "Quels exemples ajoutés du contraste apparié causent la dégradation des contrôles ? Ablation positives seules vs négatifs seuls.",
  "prereg": {
   "fichier": "work/r31-ablation/preregistrement.md",
@@ -200,6 +200,54 @@
     "controles_ok": false
    },
    "duree_s": 1822.768
+  },
+  "neg_seul_seed2": {
+   "test": {
+    "exact": 8,
+    "format": 13,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 0,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 1,
+      "format": 1,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "n": 6
+     }
+    }
+   },
+   "controles": {
+    "inconnu_ok": 72,
+    "format": 72,
+    "n": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "comparaison_baseline": {
+    "baseline_exactitude": {
+     "ok": 6,
+     "n": 24,
+     "taux": 0.25
+    },
+    "critere": "exactitude stricte test > 6/24",
+    "applicable": true,
+    "sft_batte_baseline": true,
+    "controles_ok": true
+   },
+   "duree_s": 680.568
   }
  },
  "controles": {
@@ -207,7 +255,8 @@
   "neg_seul": "test 8/24 (>=7), contrôles 72/72 inconnu, 0 code émis/cible -> SATISFAIT (1 graine)",
   "pos_seul": "test 7/24, contrôles 1/72 inconnu (66 codes émis, 7 cibles) -> ÉCHEC",
   "ablation_sans_exemples": "test 8/24, contrôles 62/72, codes 10/3",
-  "conclusion": "les positifs par nom de maison créent le raccourci maison->code qui détruit les contrôles ; les négatifs appariés (gist autre doc, maison absente, même question) suffisent à porter les contrôles à 72/72 et 0 code sans perdre le test (8/24)."
+  "conclusion": "sur 2 graines, négatifs seuls : test 8/24 + 8/24, contrôles 72/72 + 72/72, 0+0 code/cible ; positifs seuls (seed1) 1/72, 66 codes ; la dégradation du contraste venait des positifs house-name ; les négatifs appariés suffisent.",
+  "neg_seul_seed2": "test 8/24, contrôles 72/72, 0 code/cible -> SATISFAIT (seed2) ; réplication de seed1"
  },
  "hypotheses": [
   "H1 : la dégradation des contrôles dans le contraste apparié venait entièrement des positifs house-name (raccourci mémorisé), pas des négatifs ; l'ablation soutient H1.",
@@ -215,12 +264,16 @@
   "H3 : le test reste limité par resumer (0/6, tronqué à 96 o) et repondre (0/6) ; les contrôles sont résolus, pas la lecture."
  ],
  "limites": [
-  "un seul seed d'ablation (seed1)",
+  "deux graines d'ablation (seed1 et seed2)",
   "24 négatifs seulement, 800 pas, lr 5e-5 unique",
   "pas de checkpoints intermédiaires/early stop",
   "jeu synthétique 36 docs, greedy, max_octets 96 (resumer tronqué)",
   "formes de question dérivées des contrôles (exemples non réutilisés)",
-  "test 8/24 = 33 % reste très loin de la cible ≥80 % tenue à l'écart ; ne pas déclarer R31 résolu"
+  "test 8/24 = 33 % reste très loin de la cible >=80 % tenue à l'écart ; ne pas déclarer R31 résolu"
  ],
- "prochaine_action": "confirmer l'ablation négatifs-seuls avec la graine 2 (pré-enregistrée), puis améliorer le test (resumer à 112 ou cible plus courte, checkpoints/early stop, plus de négatifs) ; garder les critères primaires."
+ "prochaine_action": "améliorer le test (resumer à 112 o ou cible plus courte, checkpoints/early stop, plus de négatifs) avec les critères primaires ; confirmer éventuellement en jeu réel et vérifier généralisation hors jeu synthétique.",
+ "prereg_seed2": {
+  "fichier": "work/r31-ablation/prereg-neg-seed2.md",
+  "sha256": "7461c5f68090d185258f8726500bd9451fd5a42ad20ba6d489a63381c0d9f732"
+ }
 }

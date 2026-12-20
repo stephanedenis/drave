@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1216 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1218 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -509,6 +509,7 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-40k-20x-seed2.md](rapport-n1-40k-20x-seed2.md) | N1 20× graine 2 — réplication positive du critère pré-enregistré (14/61, F1 0,5165) |
 | [rapport-n1-40k-20x.md](rapport-n1-40k-20x.md) | N1 neural 40k sur corpus naturel plus grand (60 948) — positif pré-enregistré, seuil global non atteint |
 | [rapport-n1-40k-48k.md](rapport-n1-40k-48k.md) | N1 neural nat10 — continuation 40k/48k : 14/61 exact réel à 40k, 45/300 littérature à 48k |
 | [rapport-n1-40k-seed2.md](rapport-n1-40k-seed2.md) | N1 nat10 40k graine 2 — réplication : 13/61 exact réel, 44/300 littérature, 36/500 externe |
@@ -572,6 +573,7 @@
 | [rapport-n2-propre.md](rapport-n2-propre.md) | N2.h1 — Le corpus propre : la validation n'était pas tenue à l'écart, et la porte honnête vaut 3,09 |
 | [rapport-n2-r11.md](rapport-n2-r11.md) | R1.1/R1.2 — Les positions relatives ôtent l'explosion, la fenêtre entraînée donne la lecture |
 | [rapport-n2-r12-2048.md](rapport-n2-r12-2048.md) | R1.2 — La fenêtre 2 048 et le point d'équilibre : à octets constants, 1 024 gagne ; à pas constants, plus de données gagnent |
+| [rapport-n2-ref-1ep.md](rapport-n2-ref-1ep.md) | N2 contrôle volume vs époques — référence ~1 époque : le large bat la référence à époque égale, la référence 10 époques reste devant |
 | [rapport-n2-seeds-n5.md](rapport-n2-seeds-n5.md) | N2 142 M, graines 1–5 (n=5) : val **2,6864 ± 0,0039**, test **2,7346 ± 0,0092** — seuil < 2,5 non atteint (manque 0,1864 en val) |
 | [rapport-n3-court.md](rapport-n3-court.md) | N3.10 — `court` : le premier profil qui change le coût |
 | [rapport-n3-inventaire.md](rapport-n3-inventaire.md) | N3 — l'inventaire exécutable : 17 portes vertes, la fiche de backlog était périmée |
@@ -1032,7 +1034,7 @@
 | [rapport-r22-store-seed2.md](rapport-r22-store-seed2.md) | R2.2 — Mémoire épisodique et relecture, 2e graine 20261204 : fiche de résultat |
 | [rapport-r22-store.md](rapport-r22-store.md) | R2.2 — mémoire épisodique bornée et relecture : préparation et pré-enregistrement |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
-| [rapport-r31-ablation.md](rapport-r31-ablation.md) | R31 — ablation positives/négatifs : les négatifs seuls portent les contrôles à 72/72 (8/24 test, 0 code cible) |
+| [rapport-r31-ablation.md](rapport-r31-ablation.md) | R31 — ablation positives/négatifs : les négatifs seuls portent les contrôles à 72/72 (8/24 test, 0 code cible, répliqué 2 graines) |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
 | [rapport-r31-contraste.md](rapport-r31-contraste.md) | R31 — jeu contrastif apparié (lr 5e-5) : mitigé, contrôles encore sous l'ablation |
 | [rapport-r31-diagnostic-sft.md](rapport-r31-diagnostic-sft.md) | Rapport de diagnostic — SFT R31 courts (graines 1 et 2) |

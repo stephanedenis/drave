@@ -37536,3 +37536,723 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.
   ```
 
 - **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git add docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap.md docs … [744 caractères tronqués]`
+
+  ```
+en-cours · 1222 mots · 7 sections · 2 session(s) · 6 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1219 fiche(s) · 1696 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+  ✅ index : aucun fait stagé sans état
+ 22 files changed, 723 insertions(+), 45 deletions(-)
+ create mode 100644 reports/r31-ablation.json
+ create mode 100644 reports/rapport-r31-ablation.md
+ create mode 100644 tools/r31_ablation.py
+ create mode 100644 tools/tests/test_r31_ablation.py
+RC:0
+To github.com:stephanedenis/drave.git
+   04adc0e3b..395a74651  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Ablation R31 poussée (`395a74651`) ; je surveille N2 1 époque et N1 seed2
+
+- **bash** `{"command": "date; echo '--- N2 ref'; cat work/nuit-1218/n2-ref-1ep/status.log 2>/dev/null; tail -1 work/nuit-1218/n2-ref-1ep/142m_ref_800.log 2>/dev/null; ls -lt work/nuit-1218/n2-ref-1ep/ | head -6; echo '--- N1 seed2'; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json  … [207 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:42:14 EST
+--- N2 ref
+sft ref 800 2026-12-19 23:37:06
+pas    500 · perte 1.4245 · PPL val 3.995 · 282 s
+total 8
+-rw-r--r--. 1 stephane stephane 959 19 déc 23:41 142m_ref_800.log
+-rw-r--r--. 1 stephane stephane  32 19 déc 23:37 status.log
+--- N1 seed2
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin du N2 1 époque (≈4 min) pour lancer la confirmation R31 neg seed2
+
+- **bash** `{"command": "sleep 170; date; echo '--- N2 ref'; cat work/nuit-1218/n2-ref-1ep/status.log; ls -lt work/nuit-1218/n2-ref-1ep/ | head -8; tail -2 work/nuit-1218/n2-ref-1ep/142m_ref_800.log; echo '--- N1 seed2'; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -4", " … [147 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:45:09 EST
+--- N2 ref
+sft ref 800 2026-12-19 23:37:06
+train rc=0 2026-12-19 23:44:50
+total 1108952
+-rw-r--r--. 1 stephane stephane       542 19 déc 23:45 mesure.log
+-rw-r--r--. 1 stephane stephane        63 19 déc 23:44 status.log
+-rw-r--r--. 1 stephane stephane      1815 19 déc 23:44 142m_ref_800.log
+-rw-r--r--. 1 stephane stephane       538 19 déc 23:44 142m_ref_800.pt.json
+-rw-r--r--. 1 stephane stephane 567761628 19 déc 23:44 142m_ref_800.drvm
+-rw-r--r--. 1 stephane stephane 567785178 19 déc 23:44 142m_ref_800.pt
+ "duree_s": 457.91913414001465
+}
+--- N1 seed2
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis N1 seed2 nature (en attendant N2 measure) et prépare la confirmation R31 neg seed2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json','work/nuit-1218/n1/q28_nat10_40k_20x_naturel.json']:\n d=json.load(open(f)); print(f.split('/')[-1],{k:d.get(k) for k in ('n','exact','exact_taux','parse_taux','f1_faits')})\nPY\nslee … [317 caractères tronqués]`
+
+  ```
+q28_nat10_40k_20x_seed2_naturel.json {'n': 300, 'exact': 43, 'exact_taux': 0.1433, 'parse_taux': 1.0, 'f1_faits': 0.4391}
+q28_nat10_40k_20x_naturel.json {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse_taux': 1.0, 'f1_faits': 0.435}
+sam 19 déc 2026 23:46:14 EST
+sft ref 800 2026-12-19 23:37:06
+train rc=0 2026-12-19 23:44:50
+mesure rc=0 23:45:39
+courbe rc=0 23:45:57
+val val-litt rc=0 23:46:12
+total 1108976
+-rw-r--r--. 1 stephane stephane         0 19 déc 23:46 val-apparie-val-wiki.log
+-rw-r--r--. 1 stephane stephane       132 19 déc 23:46 status.log
+-rw-r--r--. 1 stephane stephane       135 19 déc 23:46 val-apparie-val-litt.json
+-rw-r--r--. 1 stephane stephane       163 19 déc 23:46 val-apparie-val-litt.log
+-rw-r--r--. 1 stephane stephane       155 19 déc 23:45 courbe.json
+-rw-r--r--. 1 stephane stephane       211 19 déc 23:45 courbe.log
+-rw-r--r--. 1 stephane stephane       984 19 déc 23:45 mesure.log
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 3,1656 ; aucun seuil appliqué
+  json         : work/nuit-1218/n2-ref-1ep/mesure-ref-1ep
+… [5 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 1 époque : val 3,1656 ; je lance la confirmation R31 neg seed2 dès la fin des val appariées
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/nuit-1218/n2-ref-1ep/.done'); t0=time.time()\nwhile time.time()-t0<120 and not p.exists(): time.sleep(5)\nprint('done',p.exists())\nPY\ndate; python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n2-ref-1ep/mesure-ref-1ep.js … [397 caractères tronqués]`
+
+  ```
+done True
+sam 19 déc 2026 23:46:45 EST
+work/nuit-1218/n2-ref-1ep/mesure-ref-1ep.json
+{"porte": "porte-n2", "version": 2, "date_utc": "2026-12-20T04:45:39+00:00", "duree_s": 48.9, "mode": "mesure", "commande": "tools/porte-n2.sh work/nuit-1218/n2-ref-1ep/142m_ref_800.pt --mode mesure --json work/nuit-1218/n2-ref-1ep/mesure-ref-1ep.json", "reference_active": {"nom": "active", "pt": "work/n2-clean-nuit/142m_rope_8k.pt", "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f", "octets": 567785178, "parametres": 141935400, "window": 512, "positions": "rope", "corpus": "data/corpus_propre/train.txt", "val_1024": 2.6835, "test_1024": 2.7368, "tolerance": 0.01}, "archive": {"nom": "archive", "pt": "work/n2ac/propre512-8k.pt", "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc", "octets": 137248474, "parametres": 34301224, "window": 512, "positions": "rope", "corpus": "data/corpus_propre/train.txt", "val_1024": 2.7856, "test_1024": 2.
+work/nuit-1218/n2-ref-1ep/courbe.json
+{"fichier": "142m_ref_800.pt", "val": "data/corpus_propre", "positions": "rope", "L128": 3.3619, "L256": 3.2206, "L512": 3.1903, "L1024": 3.1656}
+val-litt
+{
+ "fichier": "142m_r
+… [395 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N2-ref-1ep 2>&1 | tail -1; python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job R31-neg-s2 --res gpu1=exclusive --eta 30 --prio 1 --note \"R31 neg seed2 confirm … [169 caractères tronqués]`
+
+  ```
+started background job bash-5144
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5135 (bash: bash work/nuit-1218/lancer_n2_ref_1ep.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ N2 1 époque : val 3,1656 (réf) vs large 3,0255 ; large bat la référence à époque égale ; je rédige la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/nuit-1218/n2-ref-1ep/mesure-ref-1ep.json'))\nprint('mesures',d['mesures']); print('controles',d['controles']); print('verdict',d['verdict'])\nside=json.load(open('work/nuit-1218/n2-ref-1ep/142m_ref_800.pt.json')); print('side',{k:sid … [431 caractères tronqués]`
+
+  ```
+mesures {'val': 3.1656, 'val_bis': 3.1656, 'test': 3.1683, 'permute': 362.5115}
+controles {'determinisme': True, 'permutation': {'graine': 0, 'ppl': 362.5115, 'seuil': 100.0, 'sensible': True}, 'test_superieur_val': True, 'reference': None}
+verdict {'code': 0, 'seuils_appliques': False, 'non_regression': None, 'marge_non_regression': None, 'porte_chantier_atteinte': None, 'manque_chantier': None, 'anomalies': [], 'avertissements': []}
+side {'pas': 800, 'duree_s': 457.91913414001465, 'ppl_val': 3.6250176480696377, 'corpus': 'data/corpus_propre/train.txt'}
+--- N1/R31 status
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+pos rc=0 fin=2026-12-19 23:25:31
+neg rc=0 fin=2026-12-19 23:36:54
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Je crée la fiche/JSON N2 contrôle 1 époque (volume > époques à époque égale)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\nm=json.load(open('work/nuit-1218/n2-ref-1ep/mesure-ref-1ep.json'))\nside=json.load(open('work/nuit-1218/n2-ref-1ep/142m_ref_800.pt.json'))\ncourbe=json.load(open('work/ … [3238 caractères tronqués]`
+
+  ```
+écrit 3586
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-ref-1ep.md", "content": "# N2 contrôle volume vs époques — référence ~1 époque : le large bat la référence à époque égale, la référence 10 époques reste devant\n\n**Ligne N2** · **Verdict** : contrôle négatif partiel — … [2526 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-ref-1ep.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends N1 seed2 (externes/gabarits) et R31 neg seed2 ; je prépare la suite N2 large 16k
+
+- **bash** `{"command": "sleep 170; date; echo '--- N1 seed2'; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json 2>/dev/null | head -5; echo '--- R31 neg seed2'; cat work/r31-ablation/status.log | tail -3; tail -2 work/r31-ablation/sft-neg-seed2.log 2>/dev/null; ls -lt work/r31-ablat … [306 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:50:11 EST
+--- N1 seed2
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- R31 neg seed2
+pos rc=0 fin=2026-12-19 23:25:31
+neg rc=0 fin=2026-12-19 23:36:54
+pas 200/800 · perte 0.0178 · 106.3s
+pas 300/800 · perte 0.0059 · 158.0s
+--- jobs
+ 582901       05:01  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json --max-octets 320 --device cuda
+ 583802       03:24  102 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-ablation/train-neg.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31
+… [265 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le pré-enregistrement N2 large 16k (suite de 8k) pendant la fin des jobs
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-large-16k.md", "content": "# Pré-enregistrement — N2 large 16k pas (suite du point 8k, ~2,3 époques)\n\n- **Horodatage** : 2026-12-19 23:55 EST (écrit avant lancement).\n- **Question** : le large 29,06 Mo à 8 000 … [1512 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-large-16k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "sleep 170; date; echo '--- N1 seed2'; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -5; echo '--- R31 neg s2'; cat work/r31-ablation/status.log | tail -3; tail -2 work/r31-ablation/sft-neg-seed2.log 2>/dev/null; ls -lt work/r31-ablation/rapport-neg … [173 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:53:16 EST
+--- N1 seed2
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- R31 neg s2
+pos rc=0 fin=2026-12-19 23:25:31
+neg rc=0 fin=2026-12-19 23:36:54
+pas 600/800 · perte 0.0005 · 315.5s
+pas 700/800 · perte 0.0005 · 367.1s
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de N1 seed2 (externe/gabarits) et de R31 neg seed2
+
+- **bash** `{"command": "sleep 170; date; echo '--- N1 seed2'; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -5; echo '--- R31 neg s2'; cat work/r31-ablation/status.log | tail -3; tail -2 work/r31-ablation/sft-neg-seed2.log 2>/dev/null; ls -lt work/r31-ablation/rapport-neg … [170 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:56:12 EST
+--- N1 seed2
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- R31 neg s2
+pos rc=0 fin=2026-12-19 23:25:31
+neg rc=0 fin=2026-12-19 23:36:54
+checkpoint sauvé: work/r31-ablation/q28-r31-ablation-neg-seed2.pt
+évaluation finale...
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends les évals finales R31 neg seed2 et N1 seed2 (≈6 min)
+
+- **bash** `{"command": "sleep 170; date; echo '--- N1 seed2'; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -5; echo '--- R31 neg s2'; ls -lt work/r31-ablation/rapport-neg-seed2.json 2>/dev/null; tail -2 work/r31-ablation/sft-neg-seed2.log 2>/dev/null; cat work/r31-ablati … [264 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:59:07 EST
+--- N1 seed2
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- R31 neg s2
+-rw-r--r--. 1 stephane stephane 26687 19 déc 23:58 work/r31-ablation/rapport-neg-seed2.json
+évaluation finale...
+{"json": "work/r31-ablation/rapport-neg-seed2.json", "sortie": "work/r31-ablation/q28-r31-ablation-neg-seed2.pt", "test_exactitude": "8/24", "controles_inconnu": "72/72", "duree_s": 680.568}
+neg rc=0 fin=2026-12-19 23:36:54
+neg-seed2 rc=0 fin=2026-12-19 23:58:09
+--- GPU
+0, 6196 MiB, 99 %
+1, 2 MiB, 0 %
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5144 (bash: python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N2-ref-1ep 2>&1 | tail -1; python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job R31-neg-s2 --res gpu1=exclusive --eta 30 --prio 1 --note "R31 neg seed2 confirmation" 2>&1 | tail -1; bash work/r31-ablation/lancer_neg_seed2.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ R31 neg seed2 reproduit 8/24 + 72/72 ; je lance N2 large 16k sur GPU1 libre
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/r31-ablation/rapport-neg-seed2.json'))\nt=d['test']; c=d['controles']\nprint('test',t['exactitude'],'format',t['format'],'par_tache',{k:(v['exactitude']['ok'],v['format']['ok'],v['n']) for k,v in t['par_tache'].items() if v['n']})\np … [2229 caractères tronqués]`
+
+  ```
+test {'ok': 8, 'n': 24, 'taux': 0.333333} format {'ok': 13, 'n': 24, 'taux': 0.541667} par_tache {'repondre': (1, 6, 6), 'resumer': (0, 0, 6), 'extraire': (1, 1, 6), 'refuser': (6, 6, 6)}
+ctrl {'ok': 72, 'n': 72, 'taux': 1.0} format {'ok': 72, 'n': 72, 'taux': 1.0} codes 0 cible 0
+baseline {'baseline_exactitude': {'ok': 6, 'n': 24, 'taux': 0.25}, 'critere': 'exactitude stricte test > 6/24', 'applicable': True, 'sft_batte_baseline': True, 'controles_ok': True}
+  ✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / R31-neg-s2
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-large-16k
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n2_large_16k.sh", "description": "Launch N2 large 16k continuation on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-5152
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 neg seed2 confirmé (8/24, 72/72, 0 code) ; j'attends N1 seed2 externe/gabarits
+
+- **bash** `{"command": "date; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -5; ps -eo pid,etime,pcpu,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2; echo '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log 2>/dev/null; cat work/nuit-1218/n2-large-16k … [140 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:59:30 EST
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+ 582901       14:20  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json --max-octets 320 --device cuda
+--- N2 16k
+sft large 16k 2026-12-19 23:59:26
+  ```
+
+### 🤖 Assistant
+
+⏵ Je confirme l'ablation neg sur 2 graines dans la fiche R31 et les docs (toujours 8/24, 72/72, 0 code)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\np=pathlib.Path('reports/r31-ablation.json'); d=json.loads(p.read_text())\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ndef ext(dd):\n t=dd['test']; c=dd['controles']\n return {'test':{'exact':t['exactitude']['ok'] … [2045 caractères tronqués]`
+
+  ```
+ok 7101
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-ablation.md", "old_string": "# R31 — ablation positives/négatifs : les négatifs seuls portent les contrôles à 72/72 (8/24 test, 0 code cible)\n\n**Ligne R31** · **Verdict** : ✅ **positif pré-enregistré sur le critère  … [7210 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-ablation.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "sleep 60; date; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -5; echo '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log 2>/dev/null; cat work/nuit-1218/n2-large-16k/status.log 2>/dev/null; echo '--- jobs'; ps -eo pid,etime,cmd | grep -E  … [223 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:00:47 EST
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- N2 16k
+pas    100 · perte 1.2086 · PPL val 2.916 · 56 s
+sft large 16k 2026-12-19 23:59:26
+--- jobs
+ 582901       15:37 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json --max-octets 320 --device cuda
+ 588126       01:20 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large/142m_large
+… [127 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends les dernier évals N1 seed2 (externe ~17 min, puis gabarits) ; N2 16k tourne (≈75 min)
+
+- **bash** `{"command": "sleep 170; date; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -5; echo '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log; echo '--- procs'; ps -eo pid,etime,cmd | grep -E 'n1_neural_rsn.py eval|entrainer_rope.py' | grep -v grep | head -4 … [141 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:03:42 EST
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- N2 16k
+pas    400 · perte 1.1886 · PPL val 2.923 · 226 s
+--- procs
+ 582901       18:32 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json --max-octets 320 --device cuda
+ 588126       04:15 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large/142m_large_8k.pt --pas 8000 --sortie work/
+… [95 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de l'éval externe N1 seed2 puis des gabarits
+
+- **bash** `{"command": "sleep 170; date; cat work/nuit-1218/n1-seed2/status.log; ls -lt work/nuit-1218/n1-seed2/*.json | head -5; echo '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log", "description": "Wait for N1 seed2 external/template evals", "timeoutMs": 190000, "workdir": "/home/stephane/Data13 … [28 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:06:36 EST
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+eval q28_nat10_40k_20x_seed2_externe rc=0 00:05:50
+-rw-r--r--. 1 stephane stephane 5443 20 déc 00:05 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- N2 16k
+pas    700 · perte 1.1817 · PPL val 2.883 · 396 s
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 externe fini ; je lis le résultat et attends les gabarits (≈3 min)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json','work/nuit-1218/n1/q28_nat10_40k_20x_externe.json']:\n d=json.load(open(f)); print(f.split('/')[-1],{k:d.get(k) for k in ('n','exact','exact_taux','parse_taux','f1_faits')})\nPY\nslee … [372 caractères tronqués]`
+
+  ```
+q28_nat10_40k_20x_seed2_externe.json {'n': 500, 'exact': 38, 'exact_taux': 0.076, 'parse_taux': 0.996, 'f1_faits': 0.3932}
+q28_nat10_40k_20x_externe.json {'n': 500, 'exact': 43, 'exact_taux': 0.086, 'parse_taux': 0.996, 'f1_faits': 0.3851}
+dim 20 déc 2026 00:08:30 EST
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+eval q28_nat10_40k_20x_seed2_externe rc=0 00:05:50
+eval q28_nat10_40k_20x_seed2_template_random rc=0 00:07:22
+-rw-r--r--. 1 stephane stephane 1049 20 déc 00:07 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_template_random.json
+-rw-r--r--. 1 stephane stephane 5443 20 déc 00:05 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json
+-rw-r--r--. 1 stephane stephane 4917 19 déc 23:45 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4069 19 déc 23:34 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 5029 19 déc 23:33 work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt.json
+--- N2 16k
+pas    900 · perte 1.1476 · PPL val 2.921 · 509 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends le dernier gabarit N1 seed2 puis je rédige la fiche et j'intègre N1/N2/R31
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_template_lexical.json'); t0=time.time()\nwhile time.time()-t0<140 and not p.exists(): time.sleep(5)\nprint('lexical',p.exists())\nPY\ndate; cat work/nuit-1218/n1-seed2/status.log; cat  … [600 caractères tronqués]`
+
+  ```
+lexical True
+dim 20 déc 2026 00:09:05 EST
+sft seed2 2026-12-19 23:09:20
+sft rc=0 2026-12-19 23:33:50
+eval q28_nat10_40k_20x_seed2_reel64 rc=0 23:34:48
+eval q28_nat10_40k_20x_seed2_naturel rc=0 23:45:09
+eval q28_nat10_40k_20x_seed2_externe rc=0 00:05:50
+eval q28_nat10_40k_20x_seed2_template_random rc=0 00:07:22
+eval q28_nat10_40k_20x_seed2_template_lexical rc=0 00:09:02
+rc=0 fin=2026-12-20 00:09:02
+reel64 {'n': 61, 'exact': 14, 'exact_taux': 0.2295, 'parse_taux': 1.0, 'f1_faits': 0.5165}
+naturel {'n': 300, 'exact': 43, 'exact_taux': 0.1433, 'parse_taux': 1.0, 'f1_faits': 0.4391}
+externe {'n': 500, 'exact': 38, 'exact_taux': 0.076, 'parse_taux': 0.996, 'f1_faits': 0.3932}
+template_random {'n': 200, 'exact': 199, 'exact_taux': 0.995, 'parse_taux': 1.0, 'f1_faits': 0.9982}
+template_lexical {'n': 200, 'exact': 192, 'exact_taux': 0.96, 'parse_taux': 1.0, 'f1_faits': 0.9738}
+--- N2 16k
+pas   1000 · perte 1.1875 · PPL val 2.900 · 565 s
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5091 (bash: bash work/nuit-1218/lancer_n1_seed2.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ N1 seed2 réplique le critère pré-enregistré (14/61, F1 0,5165 ; litt. 43/300 ; ext. 38/500) ; je crée la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib,statistics\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\nbase=pathlib.Path('work/nuit-1218/n1-seed2')\ndef ld(f):\n d=json.loads((base/f).read_text()); return {x:d.get(x) for x in ('n','exact','exact_taux','parse', … [3628 caractères tronqués]`
+
+  ```
+écrit 3943
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-seed2.md", "content": "# N1 20× graine 2 — réplication positive du critère pré-enregistré (14/61, F1 0,5165)\n\n**Ligne N1** · **Verdict** : ✅ **réplication positive du critère pré-enregistré** (exact réel 14/6 … [2394 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre N1 seed2, N2 1 époque et R31 2 graines aux docs ; je laisse N2 16k tourner
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **N1 neural sous le seuil global** : 40k 3 graines 14,33 ± 1,53 exact (13–16/61), F1 0,4935 ; 48k 12,67 ± 2,08 ; **corpus 20× (60 948) 40k seed1 : 16/61, F1 0,5225, littérature 48/300, externe  … [1010 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **N2 — porte < 2,5 non atteinte** : 5 graines 2,6864 ± 0,0039 (manque 0,1835) ; corpus large 29,06 Mo négatif 3,0255 ; sous-corpus apparié 3,24 Mo **2 graines négatives 3,5783/3,6374** (test 3, … [1109 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **R31 — lecture sous le seuil, refus résolu par ablation** : baseline 6/24 difficile ; **ablation négatifs seuls (seed1) : test 8/24, contrôles 72/72 inconnu, 0 code émis/cible** → critère prim … [1712 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md", "old_string": "| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ / 🔬 | classique = défaut (3 niveaux 22/22, miroir 28/64) ; neural 40k 14,33 ± 1,53, 48k 12,67 ± 2,08 ; ** … [1884 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md", "old_string": "| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24 ; diagnostic + éval 112 (format corrigé, exact/contrôles inchangés) ; variante house-name 19/7 … [1432 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "3. **Qualité N/R** : N1 20× positif mais second seed/16k à confirmer ; N2 3mo seed2 négatif + val appariée pire que large → dette de domaine, ne pas relancer 3mo ; R31 : **ablation négatifs seuls … [799 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Natif (N)** | DRVM N0 ; `drave-n0` 11,47 M (6 blocs, octets, attention locale, FFN creux) ; N3 opérations natives (22 portes) ; N1 **classique = défaut** (3 niveaux 22/22, porte 99, miroir  … [1483 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Lecteur (R)** | R0.1 graphe de document 51 pages, fidélité 1,000 ; R0.2 contrôleur 1,000 à 30 % ; R0.3 banc 249 questions ; R0.6 pipeline 12/20, 9/10 refus ; R0.7 couche linguistique ; R1.2 … [1466 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 suites** — [`DRVM`](rapport-bloc-fonctionnel-drvm.md) · [`moteur`](rapport-bloc-fonctionnel-moteur.md) · [`P1`](rapport-ring-p1-sim.md) · [`A6.2`](rapport-a6.2-politique-quantifiee.md) · [`R31 … [797 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "JSON décrits dans leur fiche ; [`INDEX.md`](INDEX.md) titre chaque fiche.", "new_string": "JSON en fiche ; [`INDEX.md`](INDEX.md) titre fiches."}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint(r.compte_fiches(),r.compte_json())\nPY\necho '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log; cat work/nuit-1218/n2-large-16k/status.log 2>/dev/null", "d … [125 caractères tronqués]`
+
+  ```
+2799 reports/README.md
+1221 1698
+--- N2 16k
+pas   1100 · perte 1.1999 · PPL val 2.915 · 622 s
+sft large 16k 2026-12-19 23:59:26
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le hook de commit (changement de date minuit) avant de mettre à jour en-cours
+
+- **bash** `{"command": "grep -RniE 'revue_documentation|verifie_etat|fraîcheur|date_dernier' .git/hooks tools/hooks 2>/dev/null | head -20; ls -l .git/hooks | head -20", "description": "Inspect git hooks for freshness checks", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+.git/hooks/pre-commit:10:#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+.git/hooks/pre-commit:12:if ! python3 tools/verifie_etat_a_jour.py --index; then
+tools/hooks/pre-commit:10:#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+tools/hooks/pre-commit:12:if ! python3 tools/verifie_etat_a_jour.py --index; then
+total 68
+-rw-r--r--. 1 stephane stephane  478 25 sep 13:48 applypatch-msg.sample
+-rw-r--r--. 1 stephane stephane 1972 25 sep 13:48 commit-msg.sample
+-rw-r--r--. 1 stephane stephane 4611 25 sep 13:48 fsmonitor-watchman.sample
+-rw-r--r--. 1 stephane stephane  189 25 sep 13:48 post-update.sample
+-rw-r--r--. 1 stephane stephane  424 25 sep 13:48 pre-applypatch.sample
+-rwxr-xr-x. 1 stephane stephane 1470 31 oct 12:55 pre-commit
+-rw-r--r--. 1 stephane stephane 1649 25 sep 13:48 pre-commit.sample
+-rw-r--r--. 1 stephane stephane  416 25 sep 13:48 pre-merge-commit.sample
+-rw-r--r--. 1 stephane stephane 1492 25 sep 13:48 prepare-commit-msg.sample
+-rw-r--r--. 1 stephane stephane 1374 25 sep 13:48 pre-push.sample
+-rw-r--r--. 1 stephane stephane 4898 25 sep 13:48 pre-rebase.sample
+-rw-r--r--. 1 stephane stephane  544 25 sep
+… [239 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours (N1 seed2, N2 1 époque, R31 2 graines, 1221/1698) et je committe
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-19, 23 h 40 HNE (R31 ablation neg seule positive ; N1 seed2/N2 1 époque/R31 seed2 en cours ; 1 219 fiches / 1 696 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 00 h  … [105 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 : **ablation nég … [1283 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/bloc fonctionnel validé + A/B MLP réel ×6,24 + moteur `Bloc`/garde (176 tests) ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; **R31 ablatio … [633 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1219** / **1696** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1221** / **1698** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 neural 20× 16/61 F1 0,5225 (prototype) | **N1** second seed/16k ; **N2** 3mo 2 graines négatives + val appariée pire que … [1041 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **R31** confirmation neg seed2 + test (resumer 112/cible, checkpoints), **N1** seed2 20× en cours, **N2** contrôle 1 époque en cours + dette de domaine, **P0** premier pro … [344 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **N1/N2** : N1 20× positif (16/61, F1 0,5225) mais 50 % exact non atteint ; N2 3mo 2 graines négatives et val appariée pire que large → N1 second seed/16k ; N2 dette de domaine (mélange réel,  … [346 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **R4.4 / R31** : R31 ablation **négatifs seuls** satisfait le critère primaire seed1 (8/24, 72/72, 0 code), positifs seuls 1/72 ; reste test 8/24 loin de ≥80 %, resumer 0/6, confirmer seed2 →  … [392 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; echo '--- revue attente commit (fraîcheur date)'; python3 tools/revue_documentation.py 2>&1 | tail -4; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - < … [393 caractères tronqués]`
+
+  ```
+en-cours · 1242 mots · 7 sections · 2 session(s) · 6 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+--- revue attente commit (fraîcheur date)
+  revue de documentation · 1221 fiche(s) · 1698 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-20, le dernier commit date du 2026-12-19
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+       nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+       que personne ne peut lire.
+ok reports/n1-40k-20x-seed2.json
+ok reports/n2-ref-1ep.json
+ok reports/r31-ablation.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le plan, puis je committe N1 seed2 + N2 1 époque + R31 2 graines (N2 16k continue)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "limit": 25}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+1: # Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+2: 
+3: > **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+4: > et passe `État : terminé` quand la session se retire.
+5: 
+6: - **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
+7: - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire et suites immédiates
+8: - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/theorie, docs/archive, docs/implantation/plan-blocs-fpga, tools P0/P1/A6.2/R31, reports des suites ; A5.4 suivi via session `a1801d4d` (ne pas piloter le matériel en parallèle)
+9: - **Fichiers réservés** : `docs/pilotage/`, `docs/archive/`, `docs/theorie/blocs-fonctionnels.md`, `docs/implantation/plan-blocs-fpga.md`, `docs/README.md`, `tools/bloc_fonctionnel*.py`, `tools/ring_p1_sim.py`, `tools/a62_politique_quantifiee.py`, `tools/r31_*.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`
+10: - **Heartbeat** : 2026-12-19 18:12 EST
+11: - **P
+… [329 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N1-20x-s2 2>&1 | tail -1; echo '--- git status'; git status --short | head -30; echo '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log; cat work/nuit-1218/n2-large-16k/status.log", "desc … [125 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N1-20x-s2
+--- git status
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/pilotage/roadmap-r-lecteur.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/README.md
+ M reports/r31-ablation.json
+ M reports/rapport-r31-ablation.md
+?? reports/n1-40k-20x-seed2.json
+?? reports/n2-ref-1ep.json
+?? reports/rapport-n1-40k-20x-seed2.md
+?? reports/rapport-n2-ref-1ep.md
+--- N2 16k
+pas   1150 · perte 1.2134 · PPL val 2.924 · 650 s
+sft large 16k 2026-12-19 23:59:26
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour le plan et committe N1 seed2, N2 1 époque et R31 2 graines
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "content": "# Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8\n\n> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,\n> et pass … [1070 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; git add docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/roadmap.md reports/INDEX.md reports/README.md reports/r31-ablation.json repo … [1059 caractères tronqués]`
