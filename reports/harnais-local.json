@@ -751,5 +751,22 @@
   ],
   "trace_sha256": "a9201caae42861df25e251d5921433b9bd93b237328c9894888b7e61fe3d7a0a",
   "date": "2026-12-20T12:44:49-0500"
+ },
+ "offline_namespace_smoke_30b": {
+  "schema": "drave.harnais-30b-offline",
+  "version": 1,
+  "namespace_network": "unshare -rn + lo up",
+  "backend": "llama-local (qwen3-30b-a3b, -sm tensor, GPU)",
+  "rc": 0,
+  "externe_bloque": true,
+  "detail_externe": "OSError: [Errno 101] Network is unreachable",
+  "ok": true,
+  "final": "Le chat dort et la cle est bleue.",
+  "etapes": 2,
+  "outils": [
+   "lire"
+  ],
+  "trace_sha256": "a9201caae42861df25e251d5921433b9bd93b237328c9894888b7e61fe3d7a0a",
+  "date": "2026-12-20T17:06:56-0500"
  }
 }

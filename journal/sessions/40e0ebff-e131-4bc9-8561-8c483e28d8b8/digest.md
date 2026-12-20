@@ -47019,3 +47019,161 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0eb
   ```
 
 - **bash** `{"command": "git add docs/implantation/document-graph.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md reports/bloc-fonctionnel-moteur.json reports/rapport-bloc-fonctionnel-moteur.md … [950 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+ 27 files changed, 4034 insertions(+), 72 deletions(-)
+ create mode 100644 journal/sessions/dac51306-af09-4c7d-8502-d93a26a212f0/digest.md
+ create mode 100644 journal/sessions/dac51306-af09-4c7d-8502-d93a26a212f0/rapport.md
+ create mode 100644 journal/sessions/dcb05e37-4279-4184-8f2d-008460d9323e/digest.md
+ create mode 100644 journal/sessions/dcb05e37-4279-4184-8f2d-008460d9323e/rapport.md
+RC:0
+To github.com:stephanedenis/drave.git
+   915f7a71a..abafb47f4  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1233 fiche(s) · 1710 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+## s/v7...origin/s/v7
+17:05:11
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rejoue le sous-ensemble des portes corrigées + documentation/hors-ligne pour confirmer avant le bilan 8 h
+
+- **bash** `{"command": "PORTES=\"document etat tableaux sessions lecteur n3-refus hors-ligne\" bash tools/toutes-les-portes.sh 2>&1 | tail -20; echo rc:${PIPESTATUS[0]}; date +%T", "description": "Replay corrected and documentation gates subset", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephan … [18 caractères tronqués]`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (8 portes, borne 1800 s) ===
+    journaux : work/portes-1220-17h05
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-hors-ligne       ✅                           3 s  ✅ porte hors-ligne : verte (sockets interdites, réseau externe bloqué, loopback + CLI local OK)
+  porte-lecteur          ✅                           0 s  ✅ porte lecteur verte
+  porte-n3-refus         ✅                           6 s  PORTE TENUE : empreinte refusée (code 4) · même modèle bit-exact · manifeste refusé (13 cas, deu
+  porte-sessions         ✅                           1 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-12-20)
+--- 8 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1220-17h05
+rc:0
+17:05:59
+  ```
+
+### 🤖 Assistant
+
+⏵ Sous-ensemble corrigé : 8/8 portes vertes ; je prépare le bilan 8 h (commits, chiffres) et j'attends 18:05 pour le finaliser
+
+- **bash** `{"command": "date +%T; echo '--- commits depuis 10:10'; git log --since='2026-12-20 10:00' --oneline --decorate | head -40; echo '--- etat'; git status -sb | head -8; echo '--- compteurs'; python3 - <<'PY'\nimport sys,pathlib; sys.path.insert(0,'tools'); import revue_documentation as r\nprint('fiche … [362 caractères tronqués]`
+
+  ```
+17:06:09
+--- commits depuis 10:10
+abafb47f4 (HEAD -> s/v7, origin/s/v7) PASSE COMPLÈTE 114 PORTES — 109 vertes, 2 tolérées (indice, melange), 3 transitoires corrigées et rejouées vertes : lecteur (golds 2,6998/sous 2,5/51 pages/type blanc restaurés, N5 déplacé), n3-refus (fixture P0 synthétique réparée, invalide en .invalide), sessions (heartbeat 40e0, a1801d4d en pause) ; porte-hors-ligne verte 3 s
+915f7a71a FIX en-cours — puce Maintenant <= 80 mots (N1 16k répliqué, N2 32k, hors-ligne H, passe des 114 portes)
+aa2ca4b19 N1 16K SEED2 — réplication positive 2 graines : reel 18/61 F1 0,560, externe 53/500 F1 0,417, nature 45/300, gabarits 99,5/96,0 % ; moyenne 16k 2 seeds 18,5/61 F1 0,548 vs 8k 15/61 ; 50 % exact loin (30,3 %) ; 1 233 fiches / 1 710 JSON
+457626500 N2 LARGE 32K — val 2,7280 / test 2,7150, val appariée 2,86/2,68/2,80 : progrès vs 24k, le test bat la référence 10 époques (2,7368), la val reste au-dessus (2,6835), porte 2,5 manque ~0,22, test≤val ; 1 232 fiches / 1 709 JSON
+e8ecff161 R31 LR1E-4 — extra57 à lr 1e-4 : 9/24+9/24 (aucun gain), contrôles seed2 dégradés 69/72 + 1 code émis -> négatif, garder lr 5e-5 ; 1 231 fiches / 1 708 JSON
+8b60b5000 HORS-LIGNE BOUT EN BOUT
+… [4175 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute `--llama-arg` au harnais et je teste le chemin complet harnais + Qwen3-30B sous `unshare -rn` (preuve finale)
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py", "old_string": "    def __init__(self, modele: str, ctx: int = 4096, ngl: int = 99) -> None:\n        self.modele = modele\n        self.ctx = ctx\n        self.ngl = ngl\n        self.proc: subprocess.Popen | Non … [686 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py", "old_string": "        cmd = [str(self.BINAIRE), \"-m\", self.modele, \"--host\", \"127.0.0.1\",\n               \"--port\", str(self.port), \"-c\", str(self.ctx), \"-ngl\", str(self.ngl),\n               \"--no- … [251 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py", "old_string": "    ap.add_argument(\"--llama-context\", type=int, default=4096)\n    ap.add_argument(\"--llama-ngl\", type=int, default=99)", "new_string": "    ap.add_argument(\"--llama-context\", type=int, defa … [222 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py", "old_string": "            with ServeurLlamaLocal(a.llama_modele, a.llama_context, a.llama_ngl) as srv:", "new_string": "            with ServeurLlamaLocal(a.llama_modele, a.llama_context, a.llama_ngl, a.llama_ar … [12 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_harnais_30b_offline.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nunshare -rn bash -s <<'INNER'\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet ||  … [1688 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_harnais_30b_offline.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_harnais_local 2>&1 | tail -3; bash work/hors-ligne-8h/test_harnais_30b_offline.sh 2>&1 | tail -4; echo rc:${PIPESTATUS[0]}; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader; date +%T", "description": "Test harness+Qwen3-30B offline unde … [104 caractères tronqués]`
+
+  ```
+Ran 8 tests in 0.086s
+
+OK
+{"schema": "drave.harnais-30b-offline", "version": 1, "namespace_network": "unshare -rn + lo up", "backend": "llama-local (qwen3-30b-a3b, -sm tensor, GPU)", "rc": 2, "externe_bloque": true, "detail_externe": "OSError: [Errno 101] Network is unreachable", "ok": false, "final": null, "etapes": null, "outils": [], "trace_sha256": null, "date": "2026-12-20T17:06:39-0500"}
+rc:0
+0, 1100 MiB
+1, 2 MiB
+17:06:39
+  ```
+
+### 🤖 Assistant
+
+⏵ Le test 30B a rendu code 2 (argparse sur `--llama-arg -sm`) ; je passe les options avec `=` et relance
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_harnais_30b_offline.sh", "old_string": "  --llama-arg -sm --llama-arg tensor --llama-arg -t --llama-arg 16 \\\n  --llama-arg -fa --llama-arg on \\", "new_string": "  --llama-arg=-sm --llama-arg=tensor --llama-arg= … [59 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_harnais_30b_offline.sh has been updated successfully.
+  ```
+
+- **bash** `{"command": "bash work/hors-ligne-8h/test_harnais_30b_offline.sh 2>&1 | tail -4; echo rc:${PIPESTATUS[0]}; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader; date +%T", "description": "Rerun harness+30B offline under unshare", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/ste … [22 caractères tronqués]`
+
+  ```
+{"schema": "drave.harnais-30b-offline", "version": 1, "namespace_network": "unshare -rn + lo up", "backend": "llama-local (qwen3-30b-a3b, -sm tensor, GPU)", "rc": 0, "externe_bloque": true, "detail_externe": "OSError: [Errno 101] Network is unreachable", "ok": true, "final": "Le chat dort et la cle est bleue.", "etapes": 2, "outils": ["lire"], "trace_sha256": "a9201caae42861df25e251d5921433b9bd93b237328c9894888b7e61fe3d7a0a", "date": "2026-12-20T17:06:56-0500"}
+rc:0
+0, 1101 MiB
+1, 2 MiB
+17:06:56
+  ```
+
+### 🤖 Assistant
+
+⏵ Harnais + Qwen3-30B-A3B tourne aussi sous `unshare -rn` (lecture note.md, réponse correcte) ; j'intègre cette preuve finale
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/harnais-local.json'); d=json.loads(p.read_text())\nd['offline_namespace_smoke_30b']=json.load(open('work/hors-ligne-8h/logs/harnais-30b-offline.json'))\nt=json.dumps(d,ensure_ascii=False,indent=1,allow_nan=False); json.loads … [1678 caractères tronqués]`
+
+  ```
+json ok
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Hors-ligne (H)** | **porte hors-ligne** verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B loopback) ; **30 B vérifié sous ` … [1159 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Hors-ligne (H) — fait 20/12** : porte hors-ligne verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; **30 B vérifié s … [1180 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 -m unittest tools.tests.test_harnais_local tools.test … [789 caractères tronqués]`

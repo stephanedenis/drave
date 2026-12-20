@@ -182,10 +182,12 @@ class ServeurLlamaLocal:
 
     BINAIRE = RACINE_DEPOT.parent / "llama.cpp/build-cuda/bin/llama-server"
 
-    def __init__(self, modele: str, ctx: int = 4096, ngl: int = 99) -> None:
+    def __init__(self, modele: str, ctx: int = 4096, ngl: int = 99,
+                 args_extra: list[str] | None = None) -> None:
         self.modele = modele
         self.ctx = ctx
         self.ngl = ngl
+        self.args_extra = args_extra or []
         self.proc: subprocess.Popen | None = None
         self.port = 0
         self.log = tempfile.NamedTemporaryFile(prefix="harnais-llama-", suffix=".log",
@@ -201,7 +203,7 @@ class ServeurLlamaLocal:
             self.port = s.getsockname()[1]
         cmd = [str(self.BINAIRE), "-m", self.modele, "--host", "127.0.0.1",
                "--port", str(self.port), "-c", str(self.ctx), "-ngl", str(self.ngl),
-               "--no-webui"]
+               "--no-webui", *self.args_extra]
         self.proc = subprocess.Popen(cmd, stdout=self.log, stderr=subprocess.STDOUT)
         t0 = time.time()
         while time.time() - t0 < 180:
@@ -528,6 +530,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="démarre llama-server local sur ce GGUF (backend llama)")
     ap.add_argument("--llama-context", type=int, default=4096)
     ap.add_argument("--llama-ngl", type=int, default=99)
+    ap.add_argument("--llama-arg", action="append", default=[],
+                    help="argument supplémentaire contrôlé pour llama-server")
     ap.add_argument("--commandes", default=None)
     ap.add_argument("--max-etapes", type=int, default=10)
     ap.add_argument("--timeout-s", type=int, default=300)
@@ -542,7 +546,7 @@ def main(argv: list[str] | None = None) -> int:
             r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
                          a.max_etapes, a.timeout_s)
         elif a.llama_modele:
-            with ServeurLlamaLocal(a.llama_modele, a.llama_context, a.llama_ngl) as srv:
+            with ServeurLlamaLocal(a.llama_modele, a.llama_context, a.llama_ngl, a.llama_arg) as srv:
                 backend = BackendLlamaLocal(f"http://127.0.0.1:{srv.port}", a.modele)
                 r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
                              a.max_etapes, a.timeout_s)

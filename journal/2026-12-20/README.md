@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **4 session(s)** · **6 thème(s)**
+**17 commits** · **4 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
-| memoire | 2 | [memoire.md](memoire.md) |
+| memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 5 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
 | portes | 5 | [portes.md](portes.md) |
@@ -22,7 +22,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 55.6 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 55.7 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 28.7 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 | `dac51306-af09-4c7d-8502-d93a26a212f0` | Analyse les deux photos haute | 2026-12-20 15:21 | 0.0 h | [rapport](../sessions/dac51306-af09-4c7d-8502-d93a26a212f0/rapport.md) · [digest](../sessions/dac51306-af09-4c7d-8502-d93a26a212f0/digest.md) |
 | `dcb05e37-4279-4184-8f2d-008460d9323e` | Regarde l'image /tmp/ppics/top_small.jpg | 2026-12-20 16:37 | 0.0 h | [rapport](../sessions/dcb05e37-4279-4184-8f2d-008460d9323e/rapport.md) · [digest](../sessions/dcb05e37-4279-4184-8f2d-008460d9323e/digest.md) |
@@ -47,6 +47,7 @@
 | 13:58 | `457626500` | N2 LARGE 32K — val 2,7280 / test 2,7150, val appariée 2,86/2,68/2,80 : progrès vs 24k, le test bat la référence 10 époques (2,7368), la val reste au-dessus (2,6835), porte 2,5 manque ~0,22, test≤val ; 1 232 fiches / 1 709 JSON |
 | 14:44 | `aa2ca4b19` | N1 16K SEED2 — réplication positive 2 graines : reel 18/61 F1 0,560, externe 53/500 F1 0,417, nature 45/300, gabarits 99,5/96,0 % ; moyenne 16k 2 seeds 18,5/61 F1 0,548 vs 8k 15/61 ; 50 % exact loin (30,3 %) ; 1 233 fiches / 1 710 JSON |
 | 14:48 | `915f7a71a` | FIX en-cours — puce Maintenant <= 80 mots (N1 16k répliqué, N2 32k, hors-ligne H, passe des 114 portes) |
+| 17:01 | `abafb47f4` | PASSE COMPLÈTE 114 PORTES — 109 vertes, 2 tolérées (indice, melange), 3 transitoires corrigées et rejouées vertes : lecteur (golds 2,6998/sous 2,5/51 pages/type blanc restaurés, N5 déplacé), n3-refus (fixture P0 synthétique réparée, invalide en .invalide), sessions (heartbeat 40e0, a1801d4d en pause) ; porte-hors-ligne verte 3 s |
 
 ## Le récit de la journée (écrit à la main)
 

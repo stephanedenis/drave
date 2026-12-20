@@ -18,7 +18,7 @@
 | **Moteur local** : `drave --drvm-inspect` lit un DRVM sans réseau | 19 blocs / 126 tenseurs |
 | **Harnais local** : 9 outils allowlistés, sandbox, refus nommés, trace SHA | 8 tests + banc 12 tâches (dont 2 réelles) |
 | **Modèle local** : Qwen3-0.6B et Qwen3-30B-A3B (Apache-2.0) via `llama.cpp` sur `127.0.0.1` | porte 0,6 B verte ; 30 B 11/12 au banc et **vérifié sous `unshare -rn`** (réponse OK, externe bloqué) |
-| **Bout en bout hors-ligne** : harnais + Qwen3-0.6B auto-démarré, lit `note.md` via `lire`, réponse correcte | test `unshare -rn` : 2 étapes, externe `Network is unreachable` |
+| **Bout en bout hors-ligne** : harnais + Qwen3-0.6B et Qwen3-30B-A3B auto-démarrés, lit `note.md` via `lire`, réponse correcte | tests `unshare -rn` : 2 étapes, même trace SHA, externe `Network is unreachable` |
 
 La **seule** sortie réseau du produit reste l'option explicite `--tagger` (API DeepSeek, clé et réseau) ;
 elle n'est jamais utilisée par défaut ni par le harnais hors-ligne.
