@@ -1,0 +1,20 @@
+# 2026-12-20 — Modèles, entraînement, parcimonie, biologie
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 10:36 | `1dcc3e3d1` | HORS-LIGNE EMBALLAGE — harnais auto-démarre llama-server local (loopback), démo complète porte+banc+0.6B, manifeste modèles Apache-2.0 avec SHA + vérificateur; tests verts | `hors-ligne.md`, `README.md`, `memoire.md` (+15) |
+
+## Sessions actives ce jour
+
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 49.7 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+- `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Reprise des chantiers FPGA (début 2026-12-19 12:13, 22.9 h) → [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md)
+
+<!-- notes -->
+
+<!-- /notes -->

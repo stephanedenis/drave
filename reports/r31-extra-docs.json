@@ -1,0 +1,277 @@
+{
+ "schema": "drave.r31-extra-docs",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "R31",
+ "verdict": "POSITIF_MODESTE_2_GRAINES_PRIMAIRE_MAINTENU_CONTENU_RESUMER_TOUJOURS_FAIBLE",
+ "question": "Ajouter 57 documents synthétiques neufs (228 positifs + 111 négatifs, codes/maisons disjoints, val/test intacts) au mélange neg-only améliore-t-il le contenu de repondre/resumer/extraire sans casser le refus ?",
+ "prereg": {
+  "fichier": "work/hors-ligne-8h/prereg-r31-extra-docs.md",
+  "sha256": "702b87e7433283878f4b479c5a9ffaf2c911631f32295e1df5ed11d59ed74916"
+ },
+ "dispositif": {
+  "outil": "tools/r31_docs_extra.py",
+  "graine": 20261221,
+  "documents_demandes": 64,
+  "documents_gardes": 57,
+  "documents_exclus_collision": [],
+  "documents_exclus_echec": [
+   "doc1027",
+   "doc1048",
+   "doc1056"
+  ],
+  "exemples_positifs": 228,
+  "exemples_negatifs": 111,
+  "controles_negatifs": {
+   "closed_book": 57,
+   "wrong_gist": 54
+  },
+  "train": "work/hors-ligne-8h/r31-extra/train-neg-extra.jsonl",
+  "combine_n": 459,
+  "train_sha256": "930fb70e0a9ccc3979c779a686ba139480e7e0979f3e5fdabcdb13c9cec32074",
+  "base_neg": "work/r31-ablation/train-neg.jsonl",
+  "modele": "q28 142 M",
+  "init": "work/nuit-26-11/q28.pt",
+  "pas": 800,
+  "lot": 4,
+  "lr": 5e-05,
+  "maxlen": 1024,
+  "max_octets": 112,
+  "sans_base": true,
+  "graines": [
+   1,
+   2
+  ],
+  "gpu": "0",
+  "val_test_controles": "work/r31-jeux-courts/ inchangés"
+ },
+ "resultats": {
+  "seed1": {
+   "test": {
+    "exact": 9,
+    "format": 20,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "contenu": 2,
+      "citation": 3,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 3,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 3,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "duree_train_s": 512.325,
+   "duree_eval_s": 870.396
+  },
+  "seed2": {
+   "test": {
+    "exact": 9,
+    "format": 19,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 2,
+      "format": 6,
+      "contenu": 3,
+      "citation": 4,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 5,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 1,
+      "format": 1,
+      "contenu": 1,
+      "citation": 1,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 5,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "duree_train_s": 528.1,
+   "duree_eval_s": 908.969
+  },
+  "neg_seul_112_seed1": {
+   "test": {
+    "exact": 8,
+    "format": 20,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 2,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 2,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "duree_train_s": null,
+   "duree_eval_s": 348.011
+  },
+  "neg_seul_112_seed2": {
+   "test": {
+    "exact": 8,
+    "format": 19,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "contenu": 2,
+      "citation": 3,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 2,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 1,
+      "format": 1,
+      "contenu": 1,
+      "citation": 1,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 2,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "duree_train_s": null,
+   "duree_eval_s": 347.79
+  }
+ },
+ "controles": {
+  "criteres_primaires": "test >=7/24 ET contrôles 72/72 inconnu ET 0 code/cible ; satisfaits aux 2 graines (9/24, 72/72, 0/0)",
+  "negatif_sans_extra": "neg seule 112 : 8/24 + 8/24, 72/72, 0/0 ; resumer format 6/6 contenu 0/6, citation 2/6 aux 2 graines",
+  "positifs_seuls": "1/72, 66 codes (seed1)",
+  "base_non_entrainee": "0/24 et 0/72 publiée",
+  "collisions": "0 code/maison cible commune avec train/val/test/contrôles d’origine"
+ },
+ "conclusion": "Les 57 documents neufs donnent 9/24 + 9/24 (vs 8/24 + 8/24) avec contrôles 72/72 et 0 code aux 2 graines ; repondre passe à 1/6 et 2/6, la citation resumer à 3/6 et 5/6, mais resumer reste 0/6 en exact/contenu (format 6/6) et extraire 2/6 puis 1/6. Gain faible mais cohérent : le nombre de documents aide un peu, la lecture reste le plafond ; le test 9/24 reste très loin de 80 %.",
+ "limites": [
+  "données synthétiques, un lr (5e-5), 800 pas, sans checkpoints intermédiaires",
+  "2 graines seulement ; 3 documents exclus par échec de transformation",
+  "pas de professeur local ; pas de vrai corpus long",
+  "test 9/24 = 37,5 %, loin de >=80 % ; ne pas déclarer R31 résolu"
+ ],
+ "prochaine_action": "augmenter la supervision de lecture (cibles/contraste ciblé ou curriculum), plus de documents et checkpoints sur val+contrôles ; mesurer la généralisation hors synthétique."
+}

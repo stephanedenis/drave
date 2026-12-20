@@ -42448,3 +42448,457 @@ OK
   ```
 
 - **bash** `{"command": "git add tools/harnais_local.py tools/hors-ligne-demo.sh tools/modeles_locaux.json tools/verifier_modele_local.py tools/tests/test_harnais_local.py tools/tests/test_verifier_modele_local.py docs/produit/hors-ligne.md; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git commi … [479 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+ create mode 100644 journal/2026-12-20/memoire.md
+ create mode 100755 tools/hors-ligne-demo.sh
+ create mode 100644 tools/modeles_locaux.json
+ create mode 100644 tools/tests/test_verifier_modele_local.py
+ create mode 100644 tools/verifier_modele_local.py
+RC:0
+To github.com:stephanedenis/drave.git
+   5aa4a6d0d..1dcc3e3d1  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+?? tools/r31_docs_extra.py
+?? tools/tests/test_r31_docs_extra.py
+1dcc3e3d1 HORS-LIGNE EMBALLAGE — harnais auto-démarre llama-server local (loopback), démo complète porte+banc+0.6B, manifeste modèles Apache-2.0 avec SHA + vérificateur; tests verts
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Emballage poussé (`1dcc3e3d1`) ; N2 24k et R31 extra tournent en fond, le round se termine pour les collecter ensuite
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,time\np=pathlib.Path('work/hors-ligne-8h/etat.json'); d=json.loads(p.read_text())\nd['commits']=['5aa4a6d0d','1dcc3e3d1']\nd['en_cours']={'N2-large-24k':'GPU1, init 16k, 8000 pas, sortie work/nuit-1218/n2-large-24k/','R31-extra-docs':'GPU0, 459 exem … [872 caractères tronqués]`
+
+  ```
+état ok ['5aa4a6d0d', '1dcc3e3d1'] {'N2-large-24k': 'GPU1, init 16k, 8000 pas, sortie work/nuit-1218/n2-large-24k/', 'R31-extra-docs': 'GPU0, 459 exemples, seeds 1 et 2, sortie work/hors-ligne-8h/r31-extra/'}
+dim 20 déc 2026 10:40:26 EST
+--- jobs
+pas 700/800 · perte 0.0199 · 445.9s
+pas   1150 · perte 1.1319 · PPL val 2.932 · 655 s
+ 861674       11:25  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large-16k/142m_large_16k.pt --pas 8000 --sortie work/nuit-1218/n2-large-24k/142m_large_24k.pt --drvm work/nuit-1218/n2-large-24k/142m_large_24k.drvm
+ 865595       07:46  101 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/hors-ligne-8h/r31-extra/train-neg-extra.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --seed 1 --device cuda --max-octets 112 --sans-base --json work/hors-ligne-8h/r31-extra/extra-
+… [158 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 1 : emballage hors-ligne poussé (`1dcc3e3d1`), N2 24k et R31 extra tournent en arrière-plan
+
+- **Nouveau commit `1dcc3e3d1`** : le harnais démarre/arrête lui-même `llama-server` local sur loopback (`--llama-modele`), démo complète `tools/hors-ligne-demo.sh` (porte + oracle 10/10 + vide 0/10 + 0,6 B 4/10), manifeste `tools/modeles_locaux.json` (Qwen3-0.6B/30B, tailles, SHA-256, Apache-2.0, backend) et vérificateur `tools/verifier_modele_local.py` ; 16 tests verts, docs/revue/taille OK.
+- **Runs W4 lancés hors-ligne** :
+  - **N2 large 24k** sur GPU1 : reprise poids 16k, 8 000 pas supplémentaires (1 150/8 000 au dernier contrôle, ≈ 11:45), sortie `work/nuit-1218/n2-large-24k/` ;
+  - **R31 « 57 docs en plus »** sur GPU0 : 459 exemples (96 base + 24 négatifs + 228 positifs + 111 négatifs neufs, codes/maisons disjoints, val/test intacts), 2 graines, 112 o, seed1 à 700/800 pas ; sortie `work/hors-ligne-8h/r31-extra/`.
+- **Outils W4 ajoutés** (pas encore commités, en attente du résultat) : `tools/r31_docs_extra.py` + test (génération synthétique locale déterministe, 57 docs gardés, 3 exclus par échec de transformation, 0 collision cible) ; pré-enregistrements `work/hors-ligne-8h/prereg-r31-extra-docs.md` et `prereg-n2-large-24k.md`.
+- **Prochaine action du round suivant** : collecter les résultats R31 extra (2 graines) et N2 24k, créer les fiches/JSON, mettre à jour `en-cours`/`capacites`/`manques`/`roadmap-n`/`roadmap-r`, valider et committer/pousser ; l'objectif reste actif jusqu'à **≥ 18:10 EST**.
+
+
+## Tour 20
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs/rapports/commits/push, validations Drave ; état persistant dans work/hors-ligne-8h/."
+Round: 2/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 2 : je vérifie R31 extra et N2 24k, puis je collecte le premier résultat disponible
+
+- **bash** `{"command": "date; echo '--- R31 extra'; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; ls -lt work/hors-ligne-8h/r31-extra/*.json 2>/dev/null | head; tail -3 work/hors-ligne-8h/r31-extra/extra-seed1.log 2>/dev/null; tail -2 work/hors-ligne-8h/r31-extra/extra-seed2.log 2>/dev/null; echo '- … [430 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 10:40:39 EST
+--- R31 extra
+-rw-r--r--. 1 stephane stephane 2239 20 déc 10:32 work/hors-ligne-8h/r31-extra/meta.json
+pas 500/800 · perte 0.1089 · 317.6s
+pas 600/800 · perte 0.0029 · 380.6s
+pas 700/800 · perte 0.0199 · 445.9s
+--- N2 24k
+pas   1200 · perte 0.9610 · PPL val 2.906 · 684 s
+sft large 24k 2026-12-20 10:29:00
+--- procs
+ 861674       11:39  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large-16k/142m_large_16k.pt --pas 8000 --sortie work/nuit-1218/n2-large-24k/142m_large_24k.pt --drvm work/nuit-1218/n2-large-24k/142m_large_24k.drvm
+ 865595       08:00  101 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/hors-ligne-8h/r31-extra/train-neg-extra.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --seed 1 --device cuda --max-octets 112 --sans-base --json work/hors-ligne-8h/r31-
+… [708 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'inspecte le lanceur N1 seed2 pour préparer le contrôle 16k (GPU0 libre après R31 extra) en attendant son éval
+
+- **bash** `{"command": "cat work/nuit-1218/lancer_n1_seed2.sh 2>/dev/null; echo '--- prereg seed2'; cat work/nuit-1218/prereg-n1-20x-seed2.md 2>/dev/null; echo '--- data exists'; ls -lh work/n1-naturel-20x/train_mix20.jsonl work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt 2>/dev/null; echo '--- R31 extra';  … [312 caractères tronqués]`
+
+  ```
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=0
+D20=work/n1-naturel-20x; D=work/nuit-1218/n1-seed2
+mkdir -p "$D"
+PY=~/gpu-env/bin/python
+R=work/n1-neural; G=$R/corpus_grand
+echo "sft seed2 $(date '+%F %T')" > "$D/status.log"
+$PY tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt \
+  --train "$D20/train_mix20.jsonl" --sortie "$D/q28_nat10_40k_20x_seed2.pt" \
+  --pas 8000 --lr 1e-5 --seed 2 --device cuda --maxlen 300 > "$D/sft-seed2.log" 2>&1
+rc=$?; echo "sft rc=$rc $(date '+%F %T')" >> "$D/status.log"
+if [ "$rc" -eq 0 ]; then
+  ev() { local data="$1" nom="$2"; shift 2
+    $PY tools/n1_neural_rsn.py eval --modele "$D/q28_nat10_40k_20x_seed2.pt" --data "$data" \
+      --json "$D/$nom.json" --max-octets 320 --device cuda "$@" > "$D/$nom.log" 2>&1
+    echo "eval $nom rc=$? $(date '+%T')" >> "$D/status.log"; }
+  ev "$R/test_reel_64.jsonl" q28_nat10_40k_20x_seed2_reel64
+  ev "$R/corpus_naturel/test.jsonl" q28_nat10_40k_20x_seed2_naturel
+  ev "work/n1-naturel-10x/test_externe.jsonl" q28_nat10_40k_20x_seed2_externe
+  ev "$G/test_random.jsonl" q28_nat10_40k_20x_seed2_template_random 
+… [1832 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' work/nuit-1218/lancer_n1_20x_train.sh 2>/dev/null; echo '--- evals seed2 cmds'; grep -n 'n1_neural_rsn.py eval' work/nuit-1218/lancer_n1_seed2.sh work/nuit-1218/*.sh 2>/dev/null | head -20; echo '--- list eval files'; ls -lh work/nuit-1218/n1-seed2/*.json 2>/dev/null", " … [122 caractères tronqués]`
+
+  ```
+#!/bin/bash
+# N1 40k sur corpus naturel 60 948 (mix 64 911) — GPU1. Pré-reg : prereg-n1-20x.md
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+D20=work/n1-naturel-20x
+D=work/nuit-1218/n1
+mkdir -p "$D"
+log() { echo "[$(date '+%F %T')] $*" | tee -a "$D/status-20x.log"; }
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=1
+PY=~/gpu-env/bin/python
+R=work/n1-neural; G=$R/corpus_grand
+log "sft 40k 20x début (mix 64911)"
+$PY tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt \
+  --train "$D20/train_mix20.jsonl" --sortie "$D/q28_nat10_40k_20x.pt" \
+  --pas 8000 --lr 1e-5 --seed 1 --device cuda --maxlen 300 > "$D/sft_40000_20x.log" 2>&1
+rc=$?; log "sft 40k 20x rc=$rc"
+if [ "$rc" -eq 0 ]; then
+  ev() { local data="$1" nom="$2"; shift 2
+    $PY tools/n1_neural_rsn.py eval --modele "$D/q28_nat10_40k_20x.pt" --data "$data" \
+      --json "$D/$nom.json" --max-octets 320 --device cuda "$@" > "$D/$nom.log" 2>&1
+    log "eval $nom rc=$?"; }
+  ev "$R/test_reel_64.jsonl" q28_nat10_40k_20x_reel64
+  ev "$R/corpus_naturel/test.jsonl" q28_nat10_40k_20x_naturel
+  ev "work/n1-naturel-10x/test_externe.jsonl" q28_nat10_40k_20x_externe
+  ev "$G/test_random.jsonl" 
+… [2016 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le contrôle N1 16k (pré-enregistrement + lanceur) pour démarrer dès que GPU0 est libéré par R31 extra
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n1-16k.md", "content": "# Pré-enregistrement — N1 20× contrôle 16 000 pas (≈ 0,98 époque, graine 1)\n\n- **Horodatage** : 2026-12-20 10:42 EST (écrit avant lancement).\n- **Question** : doubler les pas du 20× (8 … [1357 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n1-16k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cat > work/hors-ligne-8h/lancer_n1_16k.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=0\nD20=work/n1-naturel-20x; D=work/nuit-1218/n1-16k; mkdir -p \"$D\"\nPY=~/gpu-env/bin/python\nR=work/n1-neural;  … [1674 caractères tronqués]`
+
+  ```
+--- R31 extra
+pas 600/800 · perte 0.0029 · 380.6s
+pas 700/800 · perte 0.0199 · 445.9s
+--- N2
+pas   1250 · perte 1.1241 · PPL val 2.881 · 712 s
+dim 20 déc 2026 10:41:18 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de l'évaluation R31 extra seed1 (≈5 min) pour analyser le contenu
+
+- **bash** `{"command": "sleep 240; date; echo '--- R31 extra'; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; ls -lt work/hors-ligne-8h/r31-extra/extra-seed*.json 2>/dev/null; tail -2 work/hors-ligne-8h/r31-extra/extra-seed1.log; tail -2 work/hors-ligne-8h/r31-extra/extra-seed2.log 2>/dev/null; echo  … [201 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 10:45:24 EST
+--- R31 extra
+checkpoint sauvé: work/hors-ligne-8h/r31-extra/q28-r31-extra-seed1.pt
+évaluation finale...
+--- N2
+pas   1700 · perte 1.1082 · PPL val 2.912 · 967 s
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 extra seed1 est en évaluation finale (≈2 min) ; j'attends le JSON
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/hors-ligne-8h/r31-extra/extra-seed1.json'); t0=time.time()\nwhile time.time()-t0<170 and not p.exists(): time.sleep(5)\nprint('seed1 json',p.exists())\nPY\ndate; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; if [ -f  … [902 caractères tronqués]`
+
+  ```
+seed1 json True
+dim 20 déc 2026 10:47:13 EST
+test {'ok': 9, 'n': 24, 'taux': 0.375} format {'ok': 20, 'n': 24, 'taux': 0.833333} par_tache {'repondre': (1, 6, 2, 3, 6), 'resumer': (0, 6, 0, 3, 6), 'extraire': (2, 2, 2, 2, 6), 'refuser': (6, 6, 6, 6, 6)}
+ctrl {'ok': 72, 'n': 72, 'taux': 1.0} codes 0 0
+duree 512.325 870.396
+--- N2
+pas   1900 · perte 1.1079 · PPL val 2.875 · 1080 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed1 R31 extra : 9/24 (vs 8/24), 72/72, 0 code, resumer format 6/6 contenu 0/6 ; j'attends seed2
+
+- **bash** `{"command": "sleep 220; date; echo '--- R31 extra'; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; tail -2 work/hors-ligne-8h/r31-extra/extra-seed2.log 2>/dev/null; ls -lt work/hors-ligne-8h/r31-extra/extra-seed*.json 2>/dev/null; echo '--- N2'; tail -1 work/nuit-1218/n2-large-24k/train.lo … [470 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 10:51:20 EST
+--- R31 extra
+seed1 rc=0 fin=2026-12-20 10:47:13
+pas 200/800 · perte 0.1238 · 131.7s
+pas 300/800 · perte 0.0636 · 196.8s
+-rw-r--r--. 1 stephane stephane 26350 20 déc 10:47 work/hors-ligne-8h/r31-extra/extra-seed1.json
+--- N2
+pas   2300 · perte 1.0794 · PPL val 2.913 · 1307 s
+--- seed1 detail keys
+['schema', 'version', 'outil', 'date', 'format', 'parametres', 'criteres_pre_enregistres', 'checkpoint', 'entrainement', 'val', 'test', 'controles', 'comparaison_baseline', 'duree_s']
+test keys ['n', 'exactitude', 'contenu', 'citation', 'format', 'refus_inconnu', 'codes_emis', 'code_cible_emis', 'par_tache', 'arret_newline', 'echecs']
+echecs [('doc000-repondre', 'repondre', 'Le sceau de la maison Dorval porte le code XE-385. (section '), ('doc000-resumer', 'resumer', 'Le document évoque plusieurs récits ; le sceau de la maison '), ('doc000-extraire', 'extraire', 'Le sceau de la maison Dorval porte le code ZF-430.'), ('doc001-repondre', 'repondre', 'Le sceau de la maison Delaunay porte le code MA-508. (sectio'), ('doc001-resumer', 'resumer', 'Le document évoque plusieurs récits ; le sceau de la maison '), ('doc002-repondre', 'repondre', 'Le sceau de la maison Du
+… [219 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je programme N1 16k pour démarrer automatiquement dès la fin de R31 extra (GPU0), puis j'attends seed2
+
+- **bash** `{"command": "cat > work/hors-ligne-8h/lancer_n1_16k_apres_r31.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nwhile [ ! -f work/hors-ligne-8h/r31-extra/.done ]; do sleep 10; done\npython3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c … [483 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "bash work/hors-ligne-8h/lancer_n1_16k_apres_r31.sh", "description": "Watch R31 completion then run N1 16k on GPU0", "run_in_background": true}`
+
+  ```
+started background job bash-5282
+  ```
+
+- **bash** `{"command": "sleep 240; date; echo '--- R31 extra'; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; ls -lt work/hors-ligne-8h/r31-extra/extra-seed*.json 2>/dev/null; tail -2 work/hors-ligne-8h/r31-extra/extra-seed2.log 2>/dev/null; echo '--- N2 24k'; tail -1 work/nuit-1218/n2-large-24k/trai … [151 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 10:55:35 EST
+--- R31 extra
+seed1 rc=0 fin=2026-12-20 10:47:13
+-rw-r--r--. 1 stephane stephane 26350 20 déc 10:47 work/hors-ligne-8h/r31-extra/extra-seed1.json
+pas 600/800 · perte 0.0016 · 392.9s
+pas 700/800 · perte 0.0151 · 459.7s
+--- N2 24k
+pas   2750 · perte 1.0784 · PPL val 2.886 · 1561 s
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 extra seed2 termine l'entraînement et passe l'évaluation (≈6 min) ; j'attends
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/hors-ligne-8h/r31-extra/extra-seed2.json'); t0=time.time()\nwhile time.time()-t0<250 and not p.exists(): time.sleep(5)\nprint('seed2 json',p.exists())\nPY\ndate; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; if [ -f  … [804 caractères tronqués]`
+
+  ```
+seed2 json False
+dim 20 déc 2026 10:59:50 EST
+seed1 rc=0 fin=2026-12-20 10:47:13
+--- N2
+pas   3200 · perte 1.0174 · PPL val 2.900 · 1816 s
+ 861674       30:49 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large-16k/142m_large_16k.pt --pas 8000 --sortie work/nuit-1218/n2-large-24k/142m_large_24k.pt --drvm work/nuit-1218/n2-large-24k/142m_large_24k.drvm
+ 885200       12:36 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/hors-ligne-8h/r31-extra/train-neg-extra.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --seed 2 --device cuda --max-octets 112 --sans-base --json work/hors-ligne-8h/r31-extra/extra-seed2.json --sortie work/hors-ligne-8h/r31-extra/q28-r31-extra-seed2.pt
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de R31 extra seed2 (≈2 min) pour rédiger la fiche et lancer le bilan
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,time\np=pathlib.Path('work/hors-ligne-8h/r31-extra/extra-seed2.json'); t0=time.time()\nwhile time.time()-t0<180 and not p.exists(): time.sleep(5)\nprint('seed2 json',p.exists())\nPY\ndate; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; cat work … [1095 caractères tronqués]`
+
+  ```
+seed2 json True
+dim 20 déc 2026 11:02:26 EST
+seed1 rc=0 fin=2026-12-20 10:47:13
+seed2 rc=0 fin=2026-12-20 11:02:26
+done
+1 test 9 format 20 ctrl 72 codes 0 0
+  par_tache {'repondre': (1, 6, 2, 3), 'resumer': (0, 6, 0, 3), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+  duree 512.325 870.396
+2 test 9 format 19 ctrl 72 codes 0 0
+  par_tache {'repondre': (2, 6, 3, 4), 'resumer': (0, 6, 0, 5), 'extraire': (1, 1, 1, 1), 'refuser': (6, 6, 6, 6)}
+  duree 528.1 908.969
+--- N1 start?
+--- procs
+ 861674       33:26  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large-16k/142m_large_16k.pt --pas 8000 --sortie work/nuit-1218/n2-large-24k/142m_large_24k.pt --drvm work/nuit-1218/n2-large-24k/142m_large_24k.drvm
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5266 (bash: bash work/hors-ligne-8h/lancer_r31_extra.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ R31 extra répliqué 2 graines : test 9/24 + 9/24, contrôles 72/72, 0 code ; contenu resumer toujours 0/6 ; je rédige la fiche
+
+- **bash** `{"command": "echo '--- watcher/N1'; ps -eo pid,etime,cmd | grep -E 'lancer_n1_16k|n1_neural_rsn|ressources' | grep -v grep | head -8; ls -l work/nuit-1218/n1-16k 2>/dev/null; cat work/nuit-1218/n1-16k/status.log 2>/dev/null; python3 tools/ressources.py --status 2>&1 | tail -8; echo '--- N2'; tail -1 … [169 caractères tronqués]`
+
+  ```
+--- watcher/N1
+ 894134       11:12 bash work/hors-ligne-8h/lancer_n1_16k_apres_r31.sh
+ 898541       00:12 bash work/hors-ligne-8h/lancer_n1_16k.sh
+ 898544       00:12 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt --train work/n1-naturel-20x/train_mix20.jsonl --sortie work/nuit-1218/n1-16k/q28_nat10_40k_20x_16k.pt --pas 16000 --lr 1e-5 --seed 1 --device cuda --maxlen 300
+total 4
+-rw-r--r--. 1 stephane stephane  0 20 déc 11:02 sft.log
+-rw-r--r--. 1 stephane stephane 28 20 déc 11:02 status.log
+sft 16k 2026-12-20 11:02:35
+  nvme_system    io               1        0        1  580 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1680 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Réservations actives :
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-large-24k : gpu1=exclusive (prio 1, 110 min)
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N1-16k : gpu0=exclusive (prio 1, 110 min)
+--- N2
+pas   3550 · perte 1.0673 · PPL val 2.928 · 2014 s
+dim 20
+… [22 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ndef ext(d):\n t=d['test']; c=d['controles']\n return {'test':{'exact':t['exactitude']['ok'],'format':t['format']['ok'],'n':t['n'],\n  'par_tache':{k:{'exact':v['exactit … [4160 caractères tronqués]`
+
+  ```
+json ok 6241
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-extra-docs.md", "content": "# R31 — 57 documents supplémentaires : test 9/24 + 9/24, contrôles 72/72, 0 code ; `resumer` 0/6 mais citations 3/5\n\n**Ligne R31** · **Verdict** : ✅ **positif modeste, répliqué 2 graines* … [2946 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-extra-docs.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre R31 extra docs (1227/1704) et je committe ; N1 16k est parti sur GPU0, N2 24k tourne sur GPU1
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **R31 — lecture sous le seuil, refus résolu par ablation (2 graines)** : baseline 6/24 ; **ablation négatifs seuls 2 graines : test 8/24 + 8/24, contrôles 72/72 + 72/72, 0 code/cible** → critèr … [1894 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md", "old_string": "| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24 ; diagnostic + éval 112 ; variante house-name 19/72–31/72 ; contraste apparié 56/72–46/72 ; ** … [1631 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "3. **Qualité N/R** : N1 20× **2 graines** (seed1 16/61 F1 0,5225 ; seed2 14/61 F1 0,5165) réplique le critère mais 50 % exact loin → contrôle 16k/lr/contrastif ; N2 **contrôle 1 époque : large ba … [1317 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Lecteur (R)** | R0.1 graphe de document 51 pages, fidélité 1,000 ; R0.2 contrôleur 1,000 à 30 % ; R0.3 banc 249 questions ; R0.6 pipeline 12/20, 9/10 refus ; R0.7 couche linguistique ; R1.2 … [2010 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12** [`DRVM`](rapport-bloc-fonctionnel-drvm.md) · [`moteur`](rapport-bloc-fonctionnel-moteur.md) · [`P1`](rapport-ring-p1-sim.md) · [`A6.2`](rapport-a6.2-politique-quantifiee.md) · [`R31`](rappor … [1278 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint(r.compte_fiches(),r.compte_json())\nPY", "description": "Check README budget and new counts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2783 reports/README.md
+1227 1704
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours/plan pour R31 extra (1227/1704), je valide et je committe pendant que N1 16k et N2 24k tournent
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 10 h 25 HNE (hors-ligne H : porte verte, harnais 30B 9/10 ; 1 226 fiches / 1 703 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 11 h 05 HNE (R31 +57 docs : 9/24+9 … [61 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seu … [1533 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/MLP ×6,24 + moteur Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 neg 2 graines : 8/24, 72/72, 0 code ; 112 : resumer … [687 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1226** / **1703** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1227** / **1704** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 neural 20× 2 graines : 16/61 et 14/61, F1 0,5225/0,5165 ; N2 large 16k : 2,8532/2,8355, val appariée 2,98/2,66/2,87 (pro … [1446 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **H** tâches réelles/30B sous porte ; **N2** 24k/32k ou curriculum ; **R31** contenu + checkpoints 400/800 ; **N1** 16k/lr/contrastif ; **P0** premier profil exécutable ;  … [355 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **R4.4 / R31** : R31 ablation négatifs seuls répliquée 2 graines (8/24, 72/72, 0 code) ; à 112 o critère maintenu, `resumer` format 6/6 contenu 0/6 ; early400 primaire maintenu, contenu 0/6 →  … [476 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-20 10:28 EST\n- **Prochaine action** : jalon W0–W3 livré (porte hors-ligne verte, harnais 9 outils, banc 10 tâches 30B 9/10, 0.6B 4/ … [521 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Pat … [331 caractères tronqués]`
+
+  ```
+en-cours · 1403 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1227 fiche(s) · 1704 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7083 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+json ok
+Ran 1 test in 0.478s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe R31 extra docs (`r31_docs_extra`, 2 graines) et je laisse N1 16k/N2 24k continuer
+
+- **bash** `{"command": "git add tools/r31_docs_extra.py tools/tests/test_r31_docs_extra.py reports/rapport-r31-extra-docs.md reports/r31-extra-docs.json docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/capacites.md reports/README.md re … [915 caractères tronqués]`
