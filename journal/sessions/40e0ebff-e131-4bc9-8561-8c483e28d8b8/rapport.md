@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 49.0 h |
-| Tours | 18 |
-| Messages | 1586 |
-| Appels d'outils | 1918 |
-| Fichiers touchés | 128 |
-| Commandes | 1318 |
+| Durée | 49.2 h |
+| Tours | 19 |
+| Messages | 1609 |
+| Appels d'outils | 1962 |
+| Fichiers touchés | 136 |
+| Commandes | 1347 |
 | Sous-agents | 76 |
-| Commits | 54 |
+| Commits | 55 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -87,6 +87,8 @@
 **Tour 17** — quel travail autonome nous permettrait d'atteindre un harnais et modèle natif Drave pouvant fonctionner sans Internet
 
 **Tour 18** — tu as accès à Internet pour ton développement. La mission est que Drave puisse fonctionner sans Internet. Commence par régler les prérequis qui demandent une intervention humaine afin de pouvoir travailler un minimum de 8h en autonomi (sans intervention humaine, mais toujours en ayant accès Internet)
+
+**Tour 19** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -769,7 +771,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 
 ### Tour 18 — tu as accès à Internet pour ton développement. La mission est que Drave puisse fonctionner sans Internet. Commence par r … [181 caractères tronqués]
 
-*87 appels d'outils.* Actions notables :
+*88 appels d'outils.* Actions notables :
 
 - bash — Audit offline prerequisites: network, local models, llama.cpp, runtimes
 - bash — Inspect harness audit tools and offline product guarantees
@@ -785,11 +787,55 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prerequis.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/plan.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/etat.json`
-- … et 73 autres
+- … et 74 autres
 
 **Synthèse produite :**
 
-⏵ Je corrige le dernier mot du budget `docs/README.md`, vérifie le hook et committe le jalon hors-ligne
+⏵ Prérequis réglés et premier jalon hors-ligne poussé (`5aa4a6d0d`) ; la fenêtre autonome continue jusqu'à ≥18:10
+
+\## Prérequis humains tranchés (sans attendre)
+
+- **Modèles locaux** : Qwen3-30B-A3B-Q4_K_M (18,6 Go) et Qwen3-0.6B-Q8_0 (639 Mo), déjà présents ; licences **Apache-2.0** vérifiées via HF et archivées dans `work/hors-ligne-8h/licences/` ; aucun téléchargement nécessaire au runtime.
+- **Backend** : `llama-server` CUDA local, écoute `127.0.0.1` uniquement ; smoke test 0,6 B réussi (santé 2 s, réponse `OK` avec `enable_thinking=false`).
+- **Politique réseau** : Internet autorisé **pour le développement** ; runtime/harnais strictement hors ligne, preuve par `unshare -rn` + loopback (externe → `Network is unreachable`).
+- **Sécurité / autonomie** : harnais limité à une sandbox, outils allowlistés, pas de shell arbitraire, refus nommés (`CHEMIN_REFUSE`, `OUTIL_INCONNU`, `COMMANDE_NON_AUTORISEE`, `HOTE_NON_LOCAL`), budget étapes/temps, trace SHA ; commits/push sur `s/v7` aux jalons ; A5.4 reste reporté.
+- **Fenêtre** : début **2026-12-20 10:10 EST**, minimum 8 h → **≥ 18:10 EST** ; état persistant dans `work/hors-ligne-8h/` (`prerequis.md`, `plan.md`, `etat.json`).
+
+\## Jalon W0–W3 livré et poussé — `5aa4a6d0d`
+
+- **W0 — porte hors-ligne verte** : `bash tools/porte-hors-ligne.sh` (2,6 s avec le 0,6 B CPU) prouve sous `unshare -rn` : réseau externe bloqué, boucle locale OK, CLI produit par défaut **sans aucune socket**, `drave --drvm-inspect` local (19 blocs / 126 tenseurs), harnais scripté, `llama-server` + Qwen3-0.6B local répondant `OK`.
+- **W1/W2 — harnais local** : `tools/harnais_local.py` (stdlib) — 9 outils allowlistés (`lire`, `lister`, `chercher`, `ecrire`, `remplacer`, `retrouver` BM25 local, `inspecter` DRVM Rust, `commande` sur manifeste, `git_diff`), sandbox, multi-actions JSON, trace SHA, backend loopback strict ; 7 tests harnais + 3 tests banc + 3 tests porte verts.
+- **W3 — banc 10 tâches hors-ligne** (`tools/banc_harnais_local.py`, acceptation indépendante) :
+  - oracle scripté **10/10** (plomberie) ;
+  - baseline sans outil **0/10** ;
+  - **Qwen3-0.6B : 4/10** ;
+  - **Qwen3-30B-A3B : 9/10 (90 %, 12 s)** — seul échec `editer_ajout`, le modèle réécrit la ligne existante sans point final ni saut de ligne.
+- **Docs/rapports** : `docs/produit/hors-ligne.md`, `reports/rapport-hors-ligne-porte.md`, `reports/rapport-harnais-local.md` + JSON stricts ; compteurs **1 226 fiches / 1 703 JSON / 166 docs / 114 portes** ; `revue_documentation`, `tail
+… [457 caractères tronqués]
+
+### Tour 19 — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequ … [910 caractères tronqués]
+
+*43 appels d'outils.* Actions notables :
+
+- bash — Inspect R31 datasets and training script
+- bash — Read R31 diagnostic and data generation tools
+- bash — Inspect N2/N1 launch assets and current resources
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-24k.md`
+- bash — Prepare N2 24k continuation and claim GPU1
+- bash — Launch N2 large 24k offline training on GPU1
+- bash — Read R31 court dataset generator and SFT formatting
+- bash — Inspect R31 court meta, SFT sampling and N2 progress
+- bash — Inspect R31 hard-game generator and metadata
+- bash — Read R31 synthetic document generator and CLI
+- bash — Read R31 generator constants and court transform details
+- bash — Inventory original R31 names/codes to exclude collisions
+- bash — Check corpus capacity for extra R31 documents
+- bash — Prototype extra R31 document generation and transformations
+- … et 29 autres
+
+**Synthèse produite :**
+
+⏵ Je valide et committe l'emballage hors-ligne (auto-démarrage modèle, démo, manifeste/vérificateur) pendant les runs
 
 ## 3. Travail accompli
 
@@ -917,14 +963,22 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_hors_ligne.py` | 1 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-hors-ligne.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_porte_hors_ligne.py` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py` | 1 | 8 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_harnais_local.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py` | 1 | 11 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_harnais_local.py` | 1 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_harnais_local.py` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_banc_harnais_local.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-hors-ligne-porte.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-harnais-local.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/README.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-24k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_docs_extra.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-r31-extra-docs.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/hors-ligne-demo.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modeles_locaux.json` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifier_modele_local.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_verifier_modele_local.py` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1047,7 +1101,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1278 autres
+- … et 1307 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1175,7 +1229,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 
 ## 5. Erreurs rencontrées
 
-86 sorties en erreur ou divergentes. Les premières :
+89 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -1249,4 +1303,5 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - R31 EARLY400 — early stop 400 pas neg seul (112 o, 2 graines) : primaire maintenu 8/24, 72/72, 0 code ; resumer contenu toujours 0/6, pas de gain vs 800 → cible
 - N2 LARGE 16K — val 2,8532 / test 2,8355, val appariée 2,98/2,66/2,87 : progrès net vs 8k (3,03/3,00), référence 10 époques 2,6835 devant sur dépôt, large meille
 - HORS-LIGNE W0–W3 — porte hors-ligne verte sous unshare -rn (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; h
+- HORS-LIGNE EMBALLAGE — harnais auto-démarre llama-server local (loopback), démo complète porte+banc+0.6B, manifeste modèles Apache-2.0 avec SHA + vérificateur; 
 

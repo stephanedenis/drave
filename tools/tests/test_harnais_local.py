@@ -96,6 +96,11 @@ class TestHarnaisLocal(unittest.TestCase):
                              ["ecrire", "commande"])
             self.assertTrue(r["trace"][1]["observation"]["ok"])
 
+    def test_serveur_llama_refuse_modele_absent(self):
+        with self.assertRaises(H.RefusHarnais):
+            with H.ServeurLlamaLocal("/tmp/modele-absent-xyz.gguf"):
+                pass
+
     def test_script_epuise_et_etapes(self):
         with tempfile.TemporaryDirectory() as tmp:
             racine = pathlib.Path(tmp) / "sandbox"

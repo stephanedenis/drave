@@ -5,12 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**4 commits** · **2 session(s)** · **2 thème(s)**
+**5 commits** · **2 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -18,8 +19,8 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 49.0 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
-| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 22.2 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 49.2 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 22.4 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -29,6 +30,7 @@
 | 00:28 | `18baa70d2` | R31 NEG 112 — ablation neg seule à max_octets 112 : critère primaire maintenu 2 graines (8/24, 72/72, 0 code), resumer format 6/6 mais contenu 0/6 → travailler contenu/checkpoints ; 1 222 fiches / 1 699 JSON |
 | 00:55 | `a2a9c70d0` | R31 EARLY400 — early stop 400 pas neg seul (112 o, 2 graines) : primaire maintenu 8/24, 72/72, 0 code ; resumer contenu toujours 0/6, pas de gain vs 800 → cible/supervision ; 1 223 fiches / 1 700 JSON |
 | 01:18 | `ae7a21365` | N2 LARGE 16K — val 2,8532 / test 2,8355, val appariée 2,98/2,66/2,87 : progrès net vs 8k (3,03/3,00), référence 10 époques 2,6835 devant sur dépôt, large meilleur hors dépôt, porte 2,5 non atteinte ; 1 224 fiches / 1 701 JSON |
+| 10:23 | `5aa4a6d0d` | HORS-LIGNE W0–W3 — porte hors-ligne verte sous unshare -rn (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; harnais local 9 outils allowlistés/sandbox/trace SHA + retrouver BM25 + inspecter DRVM ; banc 10 tâches : oracle 10/10, sans-outil 0/10, Qwen3-0.6B 4/10, Qwen3-30B-A3B 9/10 ; 1 226 fiches / 1 703 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

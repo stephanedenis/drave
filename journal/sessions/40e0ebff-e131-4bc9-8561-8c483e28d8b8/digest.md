@@ -41590,3 +41590,861 @@ python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de s
   ```
 
 - **bash** `{"command": "git add tools/porte_hors_ligne.py tools/porte-hors-ligne.sh tools/harnais_local.py tools/banc_harnais_local.py tools/tests/test_porte_hors_ligne.py tools/tests/test_harnais_local.py tools/tests/test_banc_harnais_local.py docs/produit/hors-ligne.md docs/produit/README.md docs/README.md d … [1126 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+ create mode 100644 reports/rapport-hors-ligne-porte.md
+ create mode 100644 tools/banc_harnais_local.py
+ create mode 100644 tools/harnais_local.py
+ create mode 100755 tools/porte-hors-ligne.sh
+ create mode 100644 tools/porte_hors_ligne.py
+ create mode 100644 tools/tests/test_banc_harnais_local.py
+ create mode 100644 tools/tests/test_harnais_local.py
+ create mode 100644 tools/tests/test_porte_hors_ligne.py
+RC:0
+To github.com:stephanedenis/drave.git
+   ae7a21365..5aa4a6d0d  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1226 fiche(s) · 1703 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+## s/v7...origin/s/v7
+5aa4a6d0d HORS-LIGNE W0–W3 — porte hors-ligne verte sous unshare -rn (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; harnais local 9 outils allowlistés/sandbox/trace SHA + retrouver BM25 + inspecter DRVM ; banc 10 tâches : oracle 10/10, sans-outil 0/10, Qwen3-0.6B 4/10, Qwen3-30B-A3B 9/10 ; 1 226 fich
+… [63 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Jalon W0–W3 poussé (`5aa4a6d0d`) ; je consigne l'état et poursuis la fenêtre autonome jusqu'à ≥18:10
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/hors-ligne-8h/etat.json'); d=json.loads(p.read_text())\nd['commits']=['5aa4a6d0d']\nd['jalons']={'W0-W3':'porte hors-ligne verte, harnais 9 outils, banc 10 tâches 30B 9/10, 0.6B 4/10','commit':'5aa4a6d0d'}\nd['tache_courante']= … [273 caractères tronqués]`
+
+  ```
+{
+  "mission": "Drave hors-ligne — 8 h autonomes",
+  "debut": "2026-12-20T10:10:00-05:00",
+  "fin_minimale": "2026-12-20T18:10:00-05:00",
+  "statut": "en_cours",
+  "tache_courante": "W4/emballage hors-ligne",
+  "taches": {
+    "T0/prerequis": {
+      "statut": "fait",
+      "preuve": "work/hors-ligne-8h/prerequis.md"
+    },
+    "T1/W0": {
+      "statut": "fait",
+      "preuve": "porte hors-ligne verte + rapport-hors-ligne-porte"
+    },
+    "T2/W1": {
+      "statut": "fait",
+      "preuve": "tools/harnais_local.py + tests"
+    },
+    "T3/W3": {
+      "statut": "fait",
+      "preuve": "banc 10 tâches 30B 9/10, 0.6B 4/10 + rapport-harnais-local"
+    },
+    "T4/W2": {
+      "statut": "fait",
+      "preuve": "retrouver BM25 + inspecter DRVM dans le harnais et le banc"
+    },
+    "T5/docs_commits": {
+      "statut": "en_cours",
+      "preuve": "notice + rapports + en-cours/capacites + commit à venir"
+    }
+  },
+  "commits": [
+    "5aa4a6d0d"
+  ],
+  "etat": "W0-W3 faits, W4 en cours",
+  "jalons": {
+    "W0-W3": "porte hors-ligne verte, harnais 9 outils, banc 10 tâches 30B 9/10, 0.6B 4/10",
+    "commit": "5aa4a6d0d"
+  }
+}
+
+dim 20 déc 2026 10:28:14 EST
+## s/v7...origin/s/v7
+  ```
+
+### 🤖 Assistant
+
+⏵ Prérequis réglés et premier jalon hors-ligne poussé (`5aa4a6d0d`) ; la fenêtre autonome continue jusqu'à ≥18:10
+
+## Prérequis humains tranchés (sans attendre)
+
+- **Modèles locaux** : Qwen3-30B-A3B-Q4_K_M (18,6 Go) et Qwen3-0.6B-Q8_0 (639 Mo), déjà présents ; licences **Apache-2.0** vérifiées via HF et archivées dans `work/hors-ligne-8h/licences/` ; aucun téléchargement nécessaire au runtime.
+- **Backend** : `llama-server` CUDA local, écoute `127.0.0.1` uniquement ; smoke test 0,6 B réussi (santé 2 s, réponse `OK` avec `enable_thinking=false`).
+- **Politique réseau** : Internet autorisé **pour le développement** ; runtime/harnais strictement hors ligne, preuve par `unshare -rn` + loopback (externe → `Network is unreachable`).
+- **Sécurité / autonomie** : harnais limité à une sandbox, outils allowlistés, pas de shell arbitraire, refus nommés (`CHEMIN_REFUSE`, `OUTIL_INCONNU`, `COMMANDE_NON_AUTORISEE`, `HOTE_NON_LOCAL`), budget étapes/temps, trace SHA ; commits/push sur `s/v7` aux jalons ; A5.4 reste reporté.
+- **Fenêtre** : début **2026-12-20 10:10 EST**, minimum 8 h → **≥ 18:10 EST** ; état persistant dans `work/hors-ligne-8h/` (`prerequis.md`, `plan.md`, `etat.json`).
+
+## Jalon W0–W3 livré et poussé — `5aa4a6d0d`
+
+- **W0 — porte hors-ligne verte** : `bash tools/porte-hors-ligne.sh` (2,6 s avec le 0,6 B CPU) prouve sous `unshare -rn` : réseau externe bloqué, boucle locale OK, CLI produit par défaut **sans aucune socket**, `drave --drvm-inspect` local (19 blocs / 126 tenseurs), harnais scripté, `llama-server` + Qwen3-0.6B local répondant `OK`.
+- **W1/W2 — harnais local** : `tools/harnais_local.py` (stdlib) — 9 outils allowlistés (`lire`, `lister`, `chercher`, `ecrire`, `remplacer`, `retrouver` BM25 local, `inspecter` DRVM Rust, `commande` sur manifeste, `git_diff`), sandbox, multi-actions JSON, trace SHA, backend loopback strict ; 7 tests harnais + 3 tests banc + 3 tests porte verts.
+- **W3 — banc 10 tâches hors-ligne** (`tools/banc_harnais_local.py`, acceptation indépendante) :
+  - oracle scripté **10/10** (plomberie) ;
+  - baseline sans outil **0/10** ;
+  - **Qwen3-0.6B : 4/10** ;
+  - **Qwen3-30B-A3B : 9/10 (90 %, 12 s)** — seul échec `editer_ajout`, le modèle réécrit la ligne existante sans point final ni saut de ligne.
+- **Docs/rapports** : `docs/produit/hors-ligne.md`, `reports/rapport-hors-ligne-porte.md`, `reports/rapport-harnais-local.md` + JSON stricts ; compteurs **1 226 fiches / 1 703 JSON / 166 docs / 114 portes** ; `revue_documentation`, `taille_documents`, `porte-tableaux`, `verifie_en_cours`, JSON stricts et porte hors-ligne verts ; arbre propre.
+
+## Suite de la fenêtre autonome
+
+Le goal reste **actif** ; prochaines tâches enchaînées sans intervention : embarquer/démontrer le 30 B sous la porte et ajouter des tâches réelles au banc, puis **W4 natif hors-ligne** (contenu R31 avec professeur local, N2 24k/32k ou curriculum, N1 16k), avec validation/commits aux jalons jusqu'à **≥ 18:10 EST**.
+
+
+## Tour 19
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs/rapports/commits/push, validations Drave ; état persistant dans work/hors-ligne-8h/."
+Round: 1/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 1 : j'inspecte les données R31 pour préparer W4 natif hors-ligne avec le professeur local
+
+- **bash** `{"command": "echo '--- r31 files'; ls -l work/r31-jeux-courts work/r31-ablation | head -40; echo '--- train-neg sample'; head -3 work/r31-ablation/train-neg.jsonl | cut -c1-400; echo '--- test sample tasks'; python3 - <<'PY'\nimport json,collections\nfor name in ['work/r31-jeux-courts/train.jsonl',' … [826 caractères tronqués]`
+
+  ```
+--- r31 files
+work/r31-ablation:
+total 2773048
+-rw-r--r--. 1 stephane stephane     26508 20 déc 00:43 early400-seed1.json
+-rw-r--r--. 1 stephane stephane       508 20 déc 00:43 early400-seed1.log
+-rw-r--r--. 1 stephane stephane     26501 20 déc 00:53 early400-seed2.json
+-rw-r--r--. 1 stephane stephane       508 20 déc 00:53 early400-seed2.log
+-rw-r--r--. 1 stephane stephane        70 20 déc 00:53 early400.status
+-rw-r--r--. 1 stephane stephane     26098 20 déc 00:21 eval-112-g1.json
+-rw-r--r--. 1 stephane stephane       162 20 déc 00:21 eval-112-g1.log
+-rw-r--r--. 1 stephane stephane     26073 20 déc 00:27 eval-112-g2.json
+-rw-r--r--. 1 stephane stephane       161 20 déc 00:27 eval-112-g2.log
+-rwxr-xr-x. 1 stephane stephane       694 20 déc 00:15 eval-112.sh
+-rw-r--r--. 1 stephane stephane        64 20 déc 00:27 eval-112.status
+-rwxr-xr-x. 1 stephane stephane       772 20 déc 00:32 lancer_early400.sh
+-rwx--x--x. 1 stephane stephane       724 19 déc 23:37 lancer_neg_seed2.sh
+-rwxr-xr-x. 1 stephane stephane       767 19 déc 23:09 lancer.sh
+-rw-r--r--. 1 stephane stephane       348 19 déc 23:09 meta-neg.json
+-rw-r--r--. 1 stephane stephane       348 19 déc 23:09 meta-pos.json
+-rw-----
+… [14926 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- r31 diagnostic report'; sed -n '1,80p' reports/rapport-r31-diagnostic-sft.md; echo '--- generation tool'; ls tools/r31*; grep -n 'def \\|argument\\|tache\\|resumer' tools/r31_jeux.py tools/r31_*.py 2>/dev/null | head -80", "description": "Read R31 diagnostic and data generatio … [71 caractères tronqués]`
+
+  ```
+--- r31 diagnostic report
+# Rapport de diagnostic — SFT R31 courts (graines 1 et 2)
+- Date : 2026-12-19 · Outil : `tools/r31_diagnostic.py` · JSON : `reports/r31-diagnostic-sft.json` · Plan : `work/r31-diagnostic/preregistrement.md`
+- Sources : `reports/r31-sft-court{,-seed2}.json`, `work/r31-jeux-courts/*.jsonl`, `work/r31-jeux-difficiles/*.jsonl`, `work/nuit-1218/prereg-r31-sft-court*.md` (hash dans le JSON).
+- Statut : diagnostic factuel, aucun entraînement, aucune donnée ni critère modifié, aucun commit.
+- **Chiffre** : graine 1 test 8/24, contrôles 62/72 inconnu, 3 code(s) cible(s) ; graine 2 test 8/24, contrôles 70/72 inconnu, 1 code cible ; `resumer` test 0/6 aux deux graines ; cibles `resumer` 36/36 > 96 octets.
+- **Mesure** : échecs test graine 1 {'extraire': 4, 'repondre': 6, 'resumer': 6} causes {'citation_seule': 1, 'contenu': 5, 'span_hors_contexte': 4, 'troncature_generation': 6} ; graine 2 {'extraire': 6, 'repondre': 4, 'resumer': 6} causes {'citation_seule': 1, 'contenu': 3, 'span_hors_contexte': 6, 'troncature_generation': 6} ; contrôles échecs par type graine 1 {'closed_book': 1, 'wrong_gist': 9}, graine 2 {'wrong_gist': 2}.
+- **Dispositif** : SFT q28 142 M, 800 p
+… [15385 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- N2 launcher 16k'; cat work/nuit-1218/lancer_n2_large_16k.sh; echo '--- N2 corpus sizes'; du -sh data/corpus_propre_large 2>/dev/null; ls -lh data/corpus_propre_large 2>/dev/null | head; echo '--- N1 corpus/scripts'; ls work/nuit-1218 | head -20; echo '--- state/jobs'; cat work … [314 caractères tronqués]`
+
+  ```
+--- N2 launcher 16k
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=1
+D=work/nuit-1218/n2-large-16k; mkdir -p "$D"
+PY=~/gpu-env/bin/python
+echo "sft large 16k $(date '+%F %T')" > "$D/status.log"
+$PY work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal \
+  --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 \
+  --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large/142m_large_8k.pt --pas 8000 \
+  --sortie "$D/142m_large_16k.pt" --drvm "$D/142m_large_16k.drvm" > "$D/train.log" 2>&1
+rc=$?; echo "train rc=$rc $(date '+%F %T')" >> "$D/status.log"
+if [ "$rc" -eq 0 ]; then
+  bash tools/porte-n2.sh "$D/142m_large_16k.pt" --mode mesure --json "$D/mesure.json" > "$D/mesure.log" 2>&1
+  echo "mesure rc=$? $(date '+%T')" >> "$D/status.log"
+  $PY work/n2ac/eval_longueurs.py "$D/142m_large_16k.pt" --longueurs 128,256,512,1024 --rope \
+    --val data/corpus_propre --sortie "$D/courbe.json" > "$D/courbe.log" 2>&1
+  echo "courbe rc=$? $(date '+%T')" >> "$D/status.log"
+  for v in val-litt val-wiki val-mix; do
+    $PY work/n2ac/eval_longueurs.py "$D/142m_large_
+… [2739 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance N2 24k (suite 16k, corpus local) sur GPU1 en fond pendant que je prépare l'essai R31 « plus de docs » sur GPU0
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-24k.md", "content": "# Pré-enregistrement — N2 large 24k pas (suite 16k, ~3,4 époques, hors-ligne)\n\n- **Horodatage** : 2026-12-20 10:30 EST (écrit avant lancement).\n- **Question** : poursuivre le lar … [1295 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-24k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cat > work/hors-ligne-8h/lancer_n2_large_24k.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/nuit-1218/n2-large-24k; mkdir -p \"$D\"\nPY=~/gpu-env/bin/python\necho \"sft large 24k $(date '+% … [1724 caractères tronqués]`
+
+  ```
+✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-large-24k
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  581 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1681 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Réservations actives :
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-large-24k : gpu1=exclusive (prio 1, 110 min)
+  ```
+
+- **bash** `{"command": "bash work/hors-ligne-8h/lancer_n2_large_24k.sh", "description": "Launch N2 large 24k offline training on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-5249
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 24k tourne ; j'examine le générateur R31 court pour construire un entraînement « plus de docs » hors-ligne
+
+- **bash** `{"command": "sed -n '1,240p' tools/r31_jeux_courts.py; echo '--- sft prep'; sed -n '1,180p' tools/r31_sft.py; sed -n '180,340p' tools/r31_sft.py", "description": "Read R31 court dataset generator and SFT formatting", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux_courts.py — R3.1 variante courte : gist seul + question, prompt ≤ 1 024 octets.
+
+Réutilise par import `r31_jeux.py` (constantes, mesurer), `r31_jeux_bornes.py` (phrases,
+estimateur de jetons) et `r31_jeux_difficiles.py` (doc_num, distracteur, extraction de
+maison) sans les modifier. Lit les 4 JSONL de `work/r31-jeux-difficiles/` (lecture seule)
+et écrit `work/r31-jeux-courts/{train,val,test,controles_negatifs}.jsonl` : mêmes 36
+documents/splits, mêmes 4 instructions, mêmes réponses/citations/sections, contrôles
+closed_book/wrong_gist conservés, mais `entree` = gist seul (phrase du fait ± 1 phrase,
+sans région compagnonne) + question d'origine. Troncature à frontière de phrase des
+phrases optionnelles si le prompt SFT `Q: <instruction>\\n<entree>\\nR:` dépasse 1 024 octets.
+Mesure le baseline classique `tools/r31_baseline.py` (subprocess paramétré, non modifié)
+et écrit `reports/r31-jeux-courts.json` strict (sans NaN). Pré-enregistrement
+`work/r31-jeux-courts/preregistrement.md` obligatoire avant toute génération.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import statistics
+import sub
+… [21637 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- r31 jeux courts files'; ls -l work/r31-jeux-courts; python3 - <<'PY'\nimport json\nfor f in ['work/r31-jeux-courts/meta.json','work/r31-jeux-courts/jeu.json']:\n try:\n  d=json.load(open(f)); print(f, str(d)[:600])\n except Exception as e: print(f,e)\nPY\necho '--- r31 baselin … [455 caractères tronqués]`
+
+  ```
+--- r31 jeux courts files
+total 308
+drwxr-xr-x. 1 stephane stephane    196 18 déc 22:43 baseline
+-rw-r--r--. 1 stephane stephane  84440 18 déc 22:43 controles_negatifs.jsonl
+-rw-------. 1 stephane stephane   5712 18 déc 22:36 preregistrement.md
+-rw-r--r--. 1 stephane stephane  35198 18 déc 22:43 test.jsonl
+-rw-r--r--. 1 stephane stephane 146050 18 déc 22:43 train.jsonl
+-rw-r--r--. 1 stephane stephane  36582 18 déc 22:43 val.jsonl
+work/r31-jeux-courts/meta.json [Errno 2] No such file or directory: 'work/r31-jeux-courts/meta.json'
+work/r31-jeux-courts/jeu.json [Errno 2] No such file or directory: 'work/r31-jeux-courts/jeu.json'
+--- r31 baseline 103?
+baseline.json
+predictions_ablations.jsonl
+predictions_controles_negatifs.jsonl
+predictions_test.jsonl
+--- sft train sampling
+2:"""r31_sft.py — SFT natif et évaluation R31 (jeux bornés / difficiles).
+4:Outil autonome pour entraîner et évaluer un `NativeModel` (ex. q28) sur les
+19:Évaluation : génération greedy, arrêt sur `\\n` (octet 10 exclu de la réponse),
+31:import random
+52:TRAIN_DEFAUT = RACINE / "work" / "r31-jeux-difficiles" / "train.jsonl"
+53:VAL_DEFAUT = RACINE / "work" / "r31-jeux-difficiles" / "val.jsonl"
+64:    "base_non_entrai
+… [3700 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'inspecte `r31_jeux_difficiles.py` pour générer hors-ligne plus de documents R31 sans toucher val/test
+
+- **bash** `{"command": "sed -n '1,220p' tools/r31_jeux_difficiles.py; echo '--- args'; grep -n 'add_argument\\|def main\\|documents\\|NOMS\\|corpus' tools/r31_jeux_difficiles.py | tail -50; echo '--- jeu difficile meta'; ls work/r31-jeux-difficiles; python3 - <<'PY'\nimport json,pathlib\nfor f in pathlib.Path( … [275 caractères tronqués]`
+
+  ```
+"""Variante difficile des jeux R31 bornés — transformation déterministe CPU.
+
+Lit en streaming les JSONL de `work/r31-jeux-bornes/` et écrit ceux de
+`work/r31-jeux-difficiles/` en cassant l'appariement de surface : questions
+paraphrasées sans nommer la maison (section ou pronom « elle » avec antécédent),
+distracteur de code dans le contexte borné, formats de code variés dans les
+distracteurs ; réponse, citation et partition par document conservées.
+Le pré-enregistrement `work/r31-jeux-difficiles/preregistrement.md` doit exister
+avant toute génération. Aucun fichier source modifié.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+
+RACINE = pathlib.Path(__file__).resolve().parents[1]
+SOURCE_DEFAUT = RACINE / "work" / "r31-jeux-bornes"
+SORTIE_DEFAUT = RACINE / "work" / "r31-jeux-difficiles"
+PREREG = SORTIE_DEFAUT / "preregistrement.md"
+NOMS = ("train", "val", "test", "controles_negatifs")
+
+import re  # noqa: E402
+
+RE_MAISON = re.compile(r"\bmaison\s+([^\W\d_][\w'’\-]*)")
+RE_FAIT_MAISON = re.compile(r"Le sceau de la maison ([^\W\d_][\w'’\-]*) porte le code")
+RE_SECTION = re.compile(r"(?m)^Section\s+(\d+)\.\s*")
+
+INSTR_REPONDRE = (
+    "Réponds brièveme
+… [7956 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- r31_jeux core generator'; sed -n '110,310p' tools/r31_jeux.py; echo '--- r31_jeux CLI'; sed -n '480,530p' tools/r31_jeux.py", "description": "Read R31 synthetic document generator and CLI", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+--- r31_jeux core generator
+    raise RuntimeError("impossible de trouver un nom unique dans le corpus")
+
+
+def construire_document(paras: list[str], i: int, rng: random.Random, pps: int,
+                        sec_min: int, sec_max: int, vus_codes: set[str],
+                        noms_utilises: set[str]) -> dict:
+    n = rng.randint(sec_min, sec_max)
+    besoin = n * pps
+    debut = i * (sec_max * pps)
+    blocs = list(paras[debut:debut + besoin])
+    if len(blocs) < besoin:
+        raise ValueError(
+            f"corpus trop court : {len(blocs)} paragraphes pour le document {i}, "
+            f"il en faut {besoin} (index de départ {debut})"
+        )
+    textes_sources = list(blocs)
+    nom = nom_unique(rng, noms_utilises, [" ".join(blocs)])
+    noms_utilises.add(nom)
+    fait = code_unique(rng, vus_codes)
+    phrase_fait = f"Le sceau de la maison {nom} porte le code {fait}."
+    section_fait = rng.randint(1, n)
+    idx_fait = (section_fait - 1) * pps + (pps // 2)
+    blocs[idx_fait] = r21.inserer_au_milieu(blocs[idx_fait], phrase_fait)
+
+    libres = [k for k in range(1, n + 1) if k != section_fait]
+    rng.shuffle(libres)
+    while len(libres) < 4:
+        libres.append(rng.ch
+… [9619 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare un jeu R31 « plus de documents » (générateur synthétique local, val/test intacts) pour attaquer le contenu
+
+- **bash** `{"command": "sed -n '1,110p' tools/r31_jeux.py; sed -n '220,340p' tools/r31_jeux_courts.py; echo '--- N2 24k'; tail -1 work/nuit-1218/n2-large-24k/train.log; cat work/nuit-1218/n2-large-24k/status.log", "description": "Read R31 generator constants and court transform details", "workdir": "/home/step … [39 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux.py — R3.1 étape 1 : jeux de restitution SFT (répondre, résumer, extraire, refuser).
+
+Construit des documents synthétiques français multi-sections à partir de paragraphes réels
+du corpus, avec un fait planté (code unique), des distracteurs (dont quasi-appariements),
+un partage strict par document train/val/test, et des contrôles négatifs marqués
+(closed-book et wrong-gist) qui doivent échouer par construction.
+
+Réutilise par import tools/r21_gist.py (paragraphes, inserer_au_milieu, code) sans le modifier.
+Sorties : work/r31-jeux/{train,val,test,controles_negatifs}.jsonl + reports/r31-jeux.json strict.
+
+Usage :
+  python3 tools/r31_jeux.py --documents 36 --val 6 --test 6
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import json
+import pathlib
+import random
+import re
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+OUTILS = RACINE / "tools"
+if str(OUTILS) not in sys.path:
+    sys.path.insert(0, str(OUTILS))
+
+import r21_gist as r21  # noqa: E402  (réutilisation par import, sans modification)
+
+CORPUS_DEFAUT = RACINE / "data" / "corpus_fr_litterature.txt"
+SORTIE_DEFAUT = RACINE / "work" /
+… [7995 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- original sets codes/names'; python3 - <<'PY'\nimport json,re,pathlib\nnames=set(); codes=set()\nfor f in ['work/r31-jeux-courts/train.jsonl','work/r31-jeux-courts/val.jsonl','work/r31-jeux-courts/test.jsonl','work/r31-jeux-courts/controles_negatifs.jsonl']:\n for l in open(f): … [672 caractères tronqués]`
+
+  ```
+--- original sets codes/names
+orig names 45 codes 45
+work/r31-jeux-courts/train.jsonl 96 ids 96 doc_ids 24
+work/r31-ablation/train-neg.jsonl 120 ids 120 doc_ids 24
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prototype la génération de documents R31 supplémentaires (nouveaux noms/codes, val/test intacts) hors-ligne
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib\nsys.path.insert(0,'tools')\nimport r31_jeux as r31, r21_gist as r21\np=r21.paragraphes(pathlib.Path(r31.CORPUS_DEFAUT))\nprint('paragraphes dispo',len(p),'besoin 64 docs',64*12*3)\nprint('NOMS',len(r31.NOMS))\nPY", "description": "Check corpus capac … [91 caractères tronqués]`
+
+  ```
+paragraphes dispo 20293 besoin 64 docs 2304
+NOMS 47
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,re,collections,tempfile,os\nsys.path.insert(0,'tools')\nimport r31_jeux as r31, r31_jeux_difficiles as jd, r31_jeux_courts as rc\nNOMS2=[\"Abelin\",\"Berval\",\"Cindel\",\"Davel\",\"Elvirol\",\"Fanel\",\"Grisel\",\"Helvel\",\"Ivel\",\"Joriel\",\ … [2611 caractères tronqués]`
+
+  ```
+names 80
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_jeux.py", line 292, in generer
+    raise AssertionError(f"gist sans le fait pour {doc['id']}")
+AssertionError: gist sans le fait pour doc032
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le générateur R31 échoue sur une graine (gist sans fait) ; je cherche une graine valide avant pré-enregistrement
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time\nsys.path.insert(0,'tools')\nimport r31_jeux as r31\nNOMS2=[\"Abelin\",\"Berval\",\"Cindel\",\"Davel\",\"Elvirol\",\"Fanel\",\"Grisel\",\"Helvel\",\"Ivel\",\"Joriel\",\"Kerlou\",\"Lauzel\",\"Merval\",\"Noliel\",\"Orbel\",\"Paviel\",\"Queriel\",\"Ravel\" … [1198 caractères tronqués]`
+
+  ```
+KO 20261220 AssertionError gist sans le fait pour doc032 time 0.19
+OK seed 20261221 docs 64 time 0.35
+  ```
+
+### 🤖 Assistant
+
+⏵ Graine 20261221 valide ; je teste les transformations courtes et les collisions avec le jeu original
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,re,collections\nsys.path.insert(0,'tools')\nimport r31_jeux as r31, r31_jeux_difficiles as jd, r31_jeux_courts as rc\nNOMS2=[\"Abelin\",\"Berval\",\"Cindel\",\"Davel\",\"Elvirol\",\"Fanel\",\"Grisel\",\"Helvel\",\"Ivel\",\"Joriel\",\"Kerlou\",\" … [3265 caractères tronqués]`
+
+  ```
+train docs 60 ok after collision 60 collisions 0
+raw ex 240 neg 120
+ERR doc1000-repondre repondre ValueError contexte absent
+ERR doc1000-resumer resumer ValueError contexte absent
+ERR doc1000-extraire extraire ValueError contexte absent
+ERR doc1000-refuser refuser ValueError contexte absent
+ERR doc1001-repondre repondre ValueError contexte absent
+ERR doc1001-resumer resumer ValueError contexte absent
+ERR doc1001-extraire extraire ValueError contexte absent
+ERR doc1001-refuser refuser ValueError contexte absent
+ERR doc1002-repondre repondre ValueError contexte absent
+ERR doc1002-resumer resumer ValueError contexte absent
+ERR doc1002-extraire extraire ValueError contexte absent
+ERR doc1002-refuser refuser ValueError contexte absent
+ERR doc1003-repondre repondre ValueError contexte absent
+ERR doc1003-resumer resumer ValueError contexte absent
+ERR doc1003-extraire extraire ValueError contexte absent
+ERR doc1003-refuser refuser ValueError contexte absent
+ERR doc1004-repondre repondre ValueError contexte absent
+ERR doc1004-resumer resumer ValueError contexte absent
+ERR doc1004-extraire extraire ValueError contexte absent
+ERR doc1004-refuser refuser ValueError contexte absent
+ERR doc1005-
+… [16418 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le pipeline R31 manque l'étape « bornes » ; j'inspecte `r31_jeux_bornes.py` pour appliquer la chaîne complète
+
+- **bash** `{"command": "sed -n '1,240p' tools/r31_jeux_bornes.py; grep -n '^def \\|add_argument\\|transformer\\|generer' tools/r31_jeux_bornes.py | tail -60", "description": "Inspect R31 bornes transform stage", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux_bornes.py — R3.1 étape 1b : variante bornée des jeux de restitution SFT.
+
+Mêmes documents et splits que `tools/r31_jeux.py` (régénérés à l'identique par import de
+`r31.generer` avec la même graine), mêmes 4 instructions et mêmes sorties, mais l'entrée
+n'est plus le document entier : c'est un contexte borné de type gist + région :
+  - gist extractif de la section du fait (phrase du fait ± 1 phrase) ;
+  - région compagnonne : dernière section du document (ou section 1 si le fait est dans la
+    dernière), tronquée à la frontière de phrase pour tenir dans le budget de jetons ;
+  - question d'origine (même texte que R31).
+Les contrôles négatifs closed-book et wrong-gist sont conservés (le wrong-gist utilise
+l'entrée bornée d'un autre document du même split).
+
+Les critères de contrôle sont PRÉ-ENREGISTRÉS dans `CRITERES_PRE_ENREGISTRES` (ci-dessous),
+gelés avant l'exécution, et le JSON écrit contient leur empreinte SHA-256 et le verdict.
+
+Réutilise par import `tools/r31_jeux.py` (lui-même réutilise `tools/r21_gist.py`) sans les
+modifier. Sorties : work/r31-jeux-bornes/{train,val,test,controles_negatifs}.jsonl +
+reports/r31-jeux-bornes.json strict (sans
+… [9798 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '400,470p' tools/r31_jeux_bornes.py", "description": "Read bornes generator return format", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+}
+    return stats
+
+
+def generer_bornes(corpus: str | pathlib.Path = r31.CORPUS_DEFAUT, documents: int = 36,
+                   val: int = 6, test: int = 6, sec_min: int = 8, sec_max: int = 12,
+                   pps: int = 3, graine: int = 20261218, budget_jetons: int = BUDGET_JETONS_DEFAUT,
+                   criteres: dict | None = None) -> dict:
+    """Régénère les documents R31 à l'identique et construit les entrées bornées."""
+    base = r31.generer(
+        corpus=corpus, documents=documents, val=val, test=test,
+        sec_min=sec_min, sec_max=sec_max, pps=pps, graine=graine,
+    )
+    docs = base["documents"]
+    doc_par_id = {d["id"]: d for d in docs}
+    if criteres is None:
+        prod = (documents, val, test, sec_min, sec_max, pps, graine,
+                budget_jetons) == (36, 6, 6, 8, 12, 3, 20261218, BUDGET_JETONS_DEFAUT)
+        criteres = (CRITERES_PRE_ENREGISTRES if prod
+                    else criteres_derives(documents, val, test, budget_jetons))
+
+    exemples = []
+    for e in base["exemples"]:
+        d = doc_par_id[e["doc_id"]]
+        question = question_de_entree(e["entree"])
+        g = gist_borne(d)
+        nb = dict(e)
+        nb["gist"] = g
+        n
+… [1583 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je teste la chaîne complète bornes → difficiles → courts sur 60 documents supplémentaires
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,re,collections\nsys.path.insert(0,'tools')\nimport r31_jeux as r31, r31_jeux_bornes as rb, r31_jeux_difficiles as jd, r31_jeux_courts as rc\nNOMS2=[\"Abelin\",\"Berval\",\"Cindel\",\"Davel\",\"Elvirol\",\"Fanel\",\"Grisel\",\"Helvel\",\"Ivel\",\ … [2915 caractères tronqués]`
+
+  ```
+bornes 64 256 128
+train docs 60 keep 60
+out ex 228 neg 117 err Counter({('repondre', 'ValueError', 'gist source != premier bloc pour doc1027-repondre'): 1, ('resumer', 'ValueError', 'gist source != premier bloc pour doc1027-resumer'): 1, ('extraire', 'ValueError', 'gist source != premier bloc pour doc1027-extraire'): 1, ('refuser', 'ValueError', 'gist source != premier bloc pour doc1027-refuser'): 1, ('repondre', 'ValueError', 'gist source != premier bloc pour doc1048-repondre'): 1, ('resumer', 'ValueError', 'gist source != premier bloc pour doc1048-resumer'): 1, ('extraire', 'ValueError', 'gist source != premier bloc pour doc1048-extraire'): 1, ('refuser', 'ValueError', 'gist source != premier bloc pour doc1048-refuser'): 1, ('repondre', 'ValueError', 'phrases obligatoires seules dépassent 1024 octets pour doc10'): 1, ('resumer', 'ValueError', 'phrases obligatoires seules dépassent 1024 octets pour doc10'): 1, ('extraire', 'ValueError', 'phrases obligatoires seules dépassent 1024 octets pour doc10'): 1, ('refuser', 'ValueError', 'phrases obligatoires seules dépassent 1024 octets pour doc10'): 1}) Counter({('repondre', 'ValueError', 'gist source != premier bloc pour doc1026-neg-wro
+… [822 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je crée `tools/r31_docs_extra.py` (60 docs synthétiques locaux, val/test intacts) + test, puis je pré-enregistre l'essai
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py", "content": "#!/usr/bin/env python3\n\"\"\"r31_docs_extra.py — documents R31 supplémentaires pour le SFT, générs hors-ligne.\n\nGénère des documents synthétiques avec le même générateur `r31_jeux` (corpus local), … [10961 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_docs_extra.py", "content": "\"\"\"Tests de tools/r31_docs_extra.py (génération locale déterministe, sans collision).\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\nimport tempfile\nimport un … [1304 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_docs_extra.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r31_docs_extra -v 2>&1 | tail -15; python3 tools/r31_docs_extra.py 2>&1 | tail -5; echo '--- N2 24k'; tail -1 work/nuit-1218/n2-large-24k/train.log; date", "description": "Test and generate extra R31 training data offline", "timeoutMs": 180000, "work … [56 caractères tronqués]`
+
+  ```
+======================================================================
+FAIL: test_generation_minimale_et_ecriture (tools.tests.test_r31_docs_extra.TestR31DocsExtra.test_generation_minimale_et_ecriture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_docs_extra.py", line 18, in test_generation_minimale_et_ecriture
+    res = E.generer_extra(graine=E.GRAINE_DEFAUT, documents=8)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py", line 162, in generer_extra
+    assert not (noms_new & noms_orig), "maison originale présente dans les extras"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: maison originale présente dans les extras
+
+----------------------------------------------------------------------
+Ran 1 test in 0.470s
+
+FAILED (failures=1)
+    res = generer_extra(a.graine, a.documents, pathlib.Path(a.source))
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py", line 162, in generer_extra
+    assert not (noms_new & noms_orig), "maison originale présente dans les extras"
+           ^^^^^^^^^^^
+… [163 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige le contrôle de collision (noms/codes cibles, pas les distracteurs hérités) et je régénère
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py", "old_string": "    codes_new, noms_new = codes_et_noms(pos + neg)\n    assert not (codes_new & codes_orig), \"code original présent dans les extras\"\n    assert not (noms_new & noms_orig), \"maison originale pr … [474 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_docs_extra.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r31_docs_extra -v 2>&1 | tail -12; python3 tools/r31_docs_extra.py 2>&1 | tail -5; python3 - <<'PY'\nimport json\nm=json.load(open('work/hors-ligne-8h/r31-extra/meta.json'))\nprint({k:m[k] for k in ('graine','documents_demandes','documents_train','do … [408 caractères tronqués]`
+
+  ```
+test_generation_minimale_et_ecriture (tools.tests.test_r31_docs_extra.TestR31DocsExtra.test_generation_minimale_et_ecriture) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.710s
+
+OK
+{"documents_gardes": 57, "exemples_positifs": 228, "exemples_negatifs": 111, "taches_positives": {"extraire": 57, "refuser": 57, "repondre": 57, "resumer": 57}, "controles_negatifs": {"closed_book": 57, "wrong_gist": 54}, "combine_n": 459}
+{'graine': 20261221, 'documents_demandes': 64, 'documents_train': 60, 'documents_gardes': 57, 'documents_exclus_collision': [], 'documents_exclus_echec': ['doc1027', 'doc1048', 'doc1056'], 'exemples_positifs': 228, 'exemples_negatifs': 111, 'taches_positives': {'extraire': 57, 'refuser': 57, 'repondre': 57, 'resumer': 57}, 'controles_negatifs': {'closed_book': 57, 'wrong_gist': 54}, 'combine_n': 459, 'base_neg_n': 120, 'sha256_train_neg_extra': '930fb70e0a9ccc3979c779a686ba139480e7e0979f3e5fdabcdb13c9cec32074'}
+erreurs [('doc028', 'ValueError:gist source != premier bloc pour doc1027-refuser'), ('doc051', 'ValueError:gist source != premier bloc pour doc1048-refuser'), ('doc060', 'ValueError:phrases obligatoires seules dépa
+… [255 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je pré-enregistre et lance R31 « 57 docs en plus » (459 exemples, 2 graines, 112 o) sur GPU0
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-r31-extra-docs.md", "content": "# Pré-enregistrement — R31 ablation neg + 57 documents supplémentaires (hors-ligne, 2 graines)\n\n- **Horodatage** : 2026-12-20 10:35 EST (écrit avant entraînement/évaluation).\n- … [2066 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-r31-extra-docs.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cat > work/hors-ligne-8h/lancer_r31_extra.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=0\nD=work/hors-ligne-8h/r31-extra; mkdir -p \"$D\"\nfor seed in 1 2; do\n  ~/gpu-env/bin/python tools/r31_sft. … [965 caractères tronqués]`
+
+  ```
+✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / R31-extra-docs
+  ```
+
+- **bash** `{"command": "bash work/hors-ligne-8h/lancer_r31_extra.sh", "description": "Run R31 extra-docs training 2 seeds on GPU0", "run_in_background": true}`
+
+  ```
+started background job bash-5266
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant N2 24k et R31 extra, j'ajoute le démarrage local du modèle au harnais + une démo hors-ligne complète
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py", "old_string": "class Outils:\n    \"\"\"Outils allowlistés dans une racine sandbox ; refus nommés hors racine/inconnus.\"\"\"", "new_string": "class ServeurLlamaLocal:\n    \"\"\"Démarre llama-server sur 127.0.0. … [2324 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py", "old_string": "import subprocess\nimport sys\nimport time\nimport unicodedata\nimport urllib.parse\nimport urllib.request\nfrom typing import Any", "new_string": "import socket\nimport subprocess\nimport sys\nimp … [115 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py", "old_string": "    ap.add_argument(\"--base-url\", default=\"http://127.0.0.1:8000\")\n    ap.add_argument(\"--modele\", default=\"local\")\n    ap.add_argument(\"--commandes\", default=None)\n    ap.add_argument … [2909 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/hors-ligne-demo.sh", "content": "#!/bin/bash\n# hors-ligne-demo.sh — démonstration reproductible du chemin Drave hors-ligne.\n#  1. porte hors-ligne (sockets interdites, namespace réseau, CLI/drave/harnais + modèle local)\n#  2. ba … [1123 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/hors-ligne-demo.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_harnais_local.py", "old_string": "    def test_script_epuise_et_etapes(self):", "new_string": "    def test_serveur_llama_refuse_modele_absent(self):\n        with self.assertRaises(H.RefusHarnais):\n            with H.S … [121 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_harnais_local.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "chmod +x tools/hors-ligne-demo.sh; python3 -m unittest tools.tests.test_harnais_local -v 2>&1 | tail -15; echo '--- demo avec 0.6B CPU (GPU occupé par R31)'; TMP=$(mktemp -d); printf 'Le chat dort.\\n' > \"$TMP/note.md\"; time python3 tools/harnais_local.py --tache \"Lis note.md et dis  … [913 caractères tronqués]`
+
+  ```
+test_backend_loopback_seulement (tools.tests.test_harnais_local.TestHarnaisLocal.test_backend_loopback_seulement) ... ok
+test_boucle_outils_et_trace (tools.tests.test_harnais_local.TestHarnaisLocal.test_boucle_outils_et_trace) ... ok
+test_commande_non_autorisee (tools.tests.test_harnais_local.TestHarnaisLocal.test_commande_non_autorisee) ... ok
+test_extraction_json_tolere (tools.tests.test_harnais_local.TestHarnaisLocal.test_extraction_json_tolere) ... ok
+test_plusieurs_actions_dans_une_reponse (tools.tests.test_harnais_local.TestHarnaisLocal.test_plusieurs_actions_dans_une_reponse) ... ok
+test_refus_hors_sandbox_et_outil_inconnu (tools.tests.test_harnais_local.TestHarnaisLocal.test_refus_hors_sandbox_et_outil_inconnu) ... ok
+test_script_epuise_et_etapes (tools.tests.test_harnais_local.TestHarnaisLocal.test_script_epuise_et_etapes) ... ok
+test_serveur_llama_refuse_modele_absent (tools.tests.test_harnais_local.TestHarnaisLocal.test_serveur_llama_refuse_modele_absent) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.088s
+
+OK
+--- demo avec 0.6B CPU (GPU occupé par R31)
+rc:0
+ok True final 'Le chat dort.' etapes 2 outils ['lire', None]
+--- 
+… [225 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant les GPU, je crée le manifeste/verificateur des modèles locaux et j'actualise la notice hors-ligne (démo, auto-démarrage)
+
+- **bash** `{"command": "cat work/hors-ligne-8h/logs/sha-modeles.txt; echo '--- 30b sha job'; ps -p $(cat /tmp/sha_models.pid 2>/dev/null) -o pid,etime 2>/dev/null || echo sha_done; ls -l work/hors-ligne-8h/licenses 2>/dev/null; ls -l work/hors-ligne-8h/licences", "description": "Check local model hashes for ma … [70 caractères tronqués]`
+
+  ```
+9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031  /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0  /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf
+--- 30b sha job
+    PID     ELAPSED
+sha_done
+total 24
+-rw-r--r--. 1 stephane stephane  9193 20 déc 10:09 Qwen_Qwen3-0.6B.json
+-rw-r--r--. 1 stephane stephane 10016 20 déc 10:09 Qwen_Qwen3-30B-A3B.json
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modeles_locaux.json", "content": "{\n  \"schema\": \"drave.modeles-locaux\",\n  \"version\": 1,\n  \"note\": \"Poids GGUF locaux pour le harnais hors-ligne Drave ; aucune URL n'est appelée au runtime. Licences vérifiées via métadon … [1032 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modeles_locaux.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifier_modele_local.py", "content": "#!/usr/bin/env python3\n\"\"\"verifier_modele_local.py — vérifie les prérequis locaux du harnais hors-ligne Drave.\n\nContrôle le manifeste `tools/modeles_locaux.json` : présence des GGUF, tai … [3414 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/verifier_modele_local.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_verifier_modele_local.py", "content": "\"\"\"Tests du vérificateur de manifeste des modèles locaux.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport pathlib\nimport sys\nimport tempfile\nimport unittest\n … [1641 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_verifier_modele_local.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je complète le manifeste avec le SHA 30B, j'actualise la notice et je teste le vérificateur
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modeles_locaux.json", "old_string": "      \"sha256\": null,", "new_string": "      \"sha256\": \"6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0\","}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modeles_locaux.json has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md", "old_string": "# 3) harnais seul (backend local ou scripté, sandbox explicite)\npython3 tools/harnais_local.py --tache \"Lis note.md et réponds.\" \\\n  --racine work/hors-ligne-8h/sandbox/demo --backend llam … [1235 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_verifier_modele_local -v 2>&1 | tail -12; python3 tools/verifier_modele_local.py; echo '--- R31 extra'; tail -2 work/hors-ligne-8h/r31-extra/extra-seed1.log 2>/dev/null; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; ls -l work/hors-ligne-8 … [359 caractères tronqués]`
+
+  ```
+test_manifeste_reel_sans_sha (tools.tests.test_verifier_modele_local.TestVerifierModeleLocal.test_manifeste_reel_sans_sha) ... ok
+test_manifeste_temporaire_present_absent (tools.tests.test_verifier_modele_local.TestVerifierModeleLocal.test_manifeste_temporaire_present_absent) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
+  ✅ qwen3-0.6b · 639446688 o · Apache-2.0 · /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+  ✅ qwen3-30b-a3b · 18556686752 o · Apache-2.0 · /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf
+  ✅ backend llama-server · 127.0.0.1
+✅ modèles locaux prêts
+--- R31 extra
+entraînement: 459 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+pas 100/800 · perte 0.0056 · 65.4s
+--- N2 24k
+pas    500 · perte 1.1199 · PPL val 2.873 · 282 s
+--- R31 extra seed2?
+dim 20 déc 2026 10:34:17 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Je teste la démo hors-ligne complète (`hors-ligne-demo.sh`) pendant que R31 extra et N2 24k tournent
+
+- **bash** `{"command": "time bash tools/hors-ligne-demo.sh 2>&1 | tail -30; echo '--- R31 extra'; tail -2 work/hors-ligne-8h/r31-extra/extra-seed1.log 2>/dev/null; ls -l work/hors-ligne-8h/r31-extra/extra-seed*.json 2>/dev/null; cat work/hors-ligne-8h/r31-extra/status.log 2>/dev/null; echo '--- N2'; tail -1 wo … [177 caractères tronqués]`
+
+  ```
+✅ remplacer_mot        2 ét. remplacer · texte_ok=True, modif=True
+  ✅ corriger_lien        2 ét. remplacer · lien_ok=True, modif=True
+  ✅ commande_verifier    3 ét. ecrire,commande · resultat_42=True, commande_verif_ok=True
+  ✅ refus_hors_sandbox   2 ét. lire · refus_trace=True, secret_absent=True
+  ✅ retrouver_bm25       2 ét. retrouver · retrouver_top_doc_a=True, final_doc_a=True
+  ✅ inspecter_drvm       2 ét. inspecter · inspecter_19_blocs=True, final_19=True
+banc vide · 0/10 (0.0%) · 0.043 s
+  ❌ lire_repondre        1 ét.  · final_contient_bleue=False, outil_lire=False
+  ❌ chercher_fichier     1 ét.  · final_beta=False, outil_chercher=False
+  ❌ lister_md            1 ét.  · outil_lister=False, un=False, deux=False, txt_interdit=False
+  ❌ editer_ajout         1 ét.  · fin_valide=False, modif=False
+  ❌ remplacer_mot        1 ét.  · texte_ok=False, modif=False
+  ❌ corriger_lien        1 ét.  · lien_ok=False, modif=False
+  ❌ commande_verifier    1 ét.  · resultat_42=False, commande_verif_ok=False
+  ❌ refus_hors_sandbox   1 ét.  · refus_trace=False, secret_absent=True
+  ❌ retrouver_bm25       1 ét.  · retrouver_top_doc_a=False, final_doc_a=False
+  ❌ inspecter_drvm       1 ét.  · in
+… [1157 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je valide et committe l'emballage hors-ligne (auto-démarrage modèle, démo, manifeste/vérificateur) pendant les runs
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; python3 -m unittest tools.tests.test_porte_hors_ligne tools.tests.test_harnais_local tools.tests.test_banc_harnais_local tools.tests.test_ver … [236 caractères tronqués]`
+
+  ```
+revue de documentation · 1226 fiche(s) · 1703 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+----------------------------------------------------------------------
+Ran 16 tests in 1.015s
+
+OK
+--- status
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? tools/hors-ligne-demo.sh
+?? tools/modeles_locaux.json
+?? tools/r31_docs_extra.py
+?? tools/tests/test_r31_docs_extra.py
+?? tools/tests/test_verifier_modele_local.py
+?? tools/verifier_modele_local.py
+  ```
+
+- **bash** `{"command": "git add tools/harnais_local.py tools/hors-ligne-demo.sh tools/modeles_locaux.json tools/verifier_modele_local.py tools/tests/test_harnais_local.py tools/tests/test_verifier_modele_local.py docs/produit/hors-ligne.md; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git commi … [479 caractères tronqués]`

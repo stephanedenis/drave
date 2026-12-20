@@ -39,7 +39,23 @@ python3 tools/banc_harnais_local.py --backend llama \
 python3 tools/harnais_local.py --tache "Lis note.md et réponds." \
   --racine work/hors-ligne-8h/sandbox/demo --backend llama \
   --base-url http://127.0.0.1:8000 --modele local --journal journal.json
+
+# 3bis) harnais qui démarre/arrête lui-même llama-server local (loopback)
+python3 tools/harnais_local.py --tache "Lis note.md et réponds." \
+  --racine work/hors-ligne-8h/sandbox/demo --backend llama \
+  --llama-modele /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf \
+  --modele qwen3-0.6b --journal journal.json
+
+# 4) vérification des prérequis locaux (manifeste, tailles, licences, backend)
+python3 tools/verifier_modele_local.py
+
+# 5) démo complète (porte + banc oracle/vide + modèle 0,6 B si présent)
+bash tools/hors-ligne-demo.sh
 ```
+
+Le manifeste [`tools/modeles_locaux.json`](../../tools/modeles_locaux.json) fixe les chemins, tailles,
+SHA-256, licences **Apache-2.0** et rôle des modèles locaux ; `tools/verifier_modele_local.py`
+contrôle leur présence sans réseau (option `--sha` pour recalculer les empreintes).
 
 Le harnais travaille toujours dans une **racine sandbox** ; il refuse tout chemin hors racine
 (`CHEMIN_REFUSE`), tout outil inconnu (`OUTIL_INCONNU`), toute commande hors manifeste

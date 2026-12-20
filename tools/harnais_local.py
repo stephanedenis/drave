@@ -18,8 +18,10 @@ import math
 import os
 import pathlib
 import re
+import socket
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.parse
@@ -170,6 +172,59 @@ class BackendLlamaLocal(Backend):
             raise RefusHarnais(f"BACKEND_LOCAL_ERREUR:{type(e).__name__}:{str(e)[:160]}")
         msg = d.get("choices", [{}])[0].get("message", {})
         return str(msg.get("content") or "")
+
+
+class ServeurLlamaLocal:
+    """Démarre llama-server sur 127.0.0.1 pour la durée d'une exécution, puis l'arrête.
+
+    Chemin binaire fixe (build-cuda local) ; aucun hôte non loopback ; args contrôlés.
+    """
+
+    BINAIRE = RACINE_DEPOT.parent / "llama.cpp/build-cuda/bin/llama-server"
+
+    def __init__(self, modele: str, ctx: int = 4096, ngl: int = 99) -> None:
+        self.modele = modele
+        self.ctx = ctx
+        self.ngl = ngl
+        self.proc: subprocess.Popen | None = None
+        self.port = 0
+        self.log = tempfile.NamedTemporaryFile(prefix="harnais-llama-", suffix=".log",
+                                               delete=False)
+
+    def __enter__(self) -> "ServeurLlamaLocal":
+        if not self.BINAIRE.is_file():
+            raise RefusHarnais(f"LLAMA_SERVER_ABSENT:{self.BINAIRE}")
+        if not pathlib.Path(self.modele).is_file():
+            raise RefusHarnais(f"MODELE_ABSENT:{self.modele}")
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            self.port = s.getsockname()[1]
+        cmd = [str(self.BINAIRE), "-m", self.modele, "--host", "127.0.0.1",
+               "--port", str(self.port), "-c", str(self.ctx), "-ngl", str(self.ngl),
+               "--no-webui"]
+        self.proc = subprocess.Popen(cmd, stdout=self.log, stderr=subprocess.STDOUT)
+        t0 = time.time()
+        while time.time() - t0 < 180:
+            if self.proc.poll() is not None:
+                raise RefusHarnais(
+                    f"LLAMA_MORT:{pathlib.Path(self.log.name).read_text()[-400:]}")
+            try:
+                with urllib.request.urlopen(
+                        f"http://127.0.0.1:{self.port}/health", timeout=2) as r:
+                    if r.status == 200:
+                        return self
+            except Exception:  # noqa: BLE001
+                time.sleep(0.5)
+        raise RefusHarnais("LLAMA_SANTE_TIMEOUT")
+
+    def __exit__(self, *_exc) -> None:
+        if self.proc is not None:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait(timeout=5)
 
 
 class Outils:
@@ -469,21 +524,32 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--script", default=None)
     ap.add_argument("--base-url", default="http://127.0.0.1:8000")
     ap.add_argument("--modele", default="local")
+    ap.add_argument("--llama-modele", default=None,
+                    help="démarre llama-server local sur ce GGUF (backend llama)")
+    ap.add_argument("--llama-context", type=int, default=4096)
+    ap.add_argument("--llama-ngl", type=int, default=99)
     ap.add_argument("--commandes", default=None)
     ap.add_argument("--max-etapes", type=int, default=10)
     ap.add_argument("--timeout-s", type=int, default=300)
     ap.add_argument("--journal", default=None)
     a = ap.parse_args(argv)
     try:
+        commandes = charger_commandes(pathlib.Path(a.commandes) if a.commandes else None)
         if a.backend == "script":
             if not a.script:
                 raise RefusHarnais("SCRIPT_REQUIS")
             backend: Backend = charger_script(pathlib.Path(a.script))
+            r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
+                         a.max_etapes, a.timeout_s)
+        elif a.llama_modele:
+            with ServeurLlamaLocal(a.llama_modele, a.llama_context, a.llama_ngl) as srv:
+                backend = BackendLlamaLocal(f"http://127.0.0.1:{srv.port}", a.modele)
+                r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
+                             a.max_etapes, a.timeout_s)
         else:
             backend = BackendLlamaLocal(a.base_url, a.modele)
-        commandes = charger_commandes(pathlib.Path(a.commandes) if a.commandes else None)
-        r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
-                     a.max_etapes, a.timeout_s)
+            r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
+                         a.max_etapes, a.timeout_s)
     except RefusHarnais as e:
         print(json.dumps({"ok": False, "erreur": str(e)}, ensure_ascii=False))
         return 2

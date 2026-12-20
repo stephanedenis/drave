@@ -1,0 +1,30 @@
+{
+  "schema": "drave.modeles-locaux",
+  "version": 1,
+  "note": "Poids GGUF locaux pour le harnais hors-ligne Drave ; aucune URL n'est appelée au runtime. Licences vérifiées via métadonnées Hugging Face le 2026-12-20.",
+  "modeles": [
+    {
+      "nom": "qwen3-0.6b",
+      "chemin": "/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+      "octets": 639446688,
+      "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "role": "tests rapides, porte hors-ligne"
+    },
+    {
+      "nom": "qwen3-30b-a3b",
+      "chemin": "/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf",
+      "octets": 18556686752,
+      "sha256": "6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0",
+      "licence": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+      "role": "banc et harnais qualité (2 GPU)"
+    }
+  ],
+  "backend": {
+    "llama_server": "/home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server",
+    "host": "127.0.0.1",
+    "chat_template_kwargs": {"enable_thinking": false}
+  }
+}
