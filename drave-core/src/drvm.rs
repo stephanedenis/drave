@@ -148,7 +148,58 @@ fn verifie_rsn(rsn: &Json) -> Result<(), ErreurDrvm> {
     Ok(())
 }
 
-fn verifie_bloc_fonctionnel(bf: &Json, id: &str) -> Result<(), ErreurDrvm> {
+/// Couche interne déclarée par un champ `bloc_fonctionnel` (jamais adressable
+/// par le graphe : seules les couches de surface le sont).
+#[derive(Debug, Clone, PartialEq)]
+pub struct CoucheBlocFonctionnel {
+    pub nom: String,
+    pub activation: Option<String>,
+}
+
+/// Contrat structuré d'un bloc fonctionnel, lu et validé au chargement.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BlocFonctionnel {
+    pub surface_entree: String,
+    pub surface_sortie: String,
+    pub profils: Vec<String>,
+    pub profil_actif: String,
+    pub couches: Vec<CoucheBlocFonctionnel>,
+    pub surface_exposee: Vec<String>,
+    pub trace_surface: bool,
+    pub trace_interne: bool,
+    pub tolerance: f64,
+}
+
+impl BlocFonctionnel {
+    /// Résumé lisible du contrat (une ligne).
+    pub fn resume(&self) -> String {
+        let couches: Vec<String> = self.couches.iter().map(|c| match &c.activation {
+            Some(a) => format!("{}:{a}", c.nom),
+            None => c.nom.clone(),
+        }).collect();
+        format!(
+            "surface {}->{} · profils [{}] actif={} · couches [{}] · exposee [{}] · trace surface={} interne={} · tol={}",
+            self.surface_entree, self.surface_sortie, self.profils.join(","), self.profil_actif,
+            couches.join(","), self.surface_exposee.join(","),
+            self.trace_surface, self.trace_interne, self.tolerance,
+        )
+    }
+
+    /// Règle de surface du contrat : seules les couches de surface sont exposées,
+    /// la trace interne est interdite par défaut et le profil actif est déclaré.
+    /// Le parseur le garantit déjà ; le moteur le revérifie à l'exécution.
+    pub fn surface_seule(&self) -> bool {
+        self.surface_exposee.iter().all(|s| SURFACES_BF.contains(&s.as_str()))
+            && self.trace_surface && !self.trace_interne
+            && self.profils.iter().any(|p| p == &self.profil_actif)
+    }
+}
+
+/// Lit ET valide le champ optionnel `bloc_fonctionnel` d'un bloc. Les clés sont
+/// fermées, les profils connus, les couches exposées dans la surface seulement,
+/// la trace interne refusée par défaut et la tolérance > 0 ; tout écart est
+/// refusé en nommant la cause. Le résultat structuré est conservé dans `Bloc`.
+fn lit_bloc_fonctionnel(bf: &Json, id: &str) -> Result<BlocFonctionnel, ErreurDrvm> {
     let ou = format!("bloc_fonctionnel du bloc {id}");
     cles_fermees(&ou, bf, CLES_BLOC_FONCTIONNEL)?;
     for c in CLES_BLOC_FONCTIONNEL {
@@ -163,12 +214,15 @@ fn verifie_bloc_fonctionnel(bf: &Json, id: &str) -> Result<(), ErreurDrvm> {
             return Err(ErreurDrvm(format!("{ou}.surface.{c} invalide")));
         }
     }
+    let surface_entree = surface.get("entree").and_then(Json::as_str).unwrap().to_string();
+    let surface_sortie = surface.get("sortie").and_then(Json::as_str).unwrap().to_string();
     let profils = bf.get("profils").and_then(Json::as_array)
         .ok_or_else(|| ErreurDrvm(format!("{ou}.profils doit être une liste")))?;
     if profils.is_empty() {
         return Err(ErreurDrvm(format!("{ou}.profils doit être une liste non vide")));
     }
     let mut vus = BTreeSet::new();
+    let mut profils_lus = Vec::new();
     for p in profils {
         let s = p.as_str().ok_or_else(|| ErreurDrvm(format!("{ou}.profils mal typé")))?;
         if !PROFILS_BF.contains(&s) {
@@ -177,31 +231,36 @@ fn verifie_bloc_fonctionnel(bf: &Json, id: &str) -> Result<(), ErreurDrvm> {
         if !vus.insert(s.to_string()) {
             return Err(ErreurDrvm(format!("profil dupliqué dans {ou} : {s}")));
         }
+        profils_lus.push(s.to_string());
     }
     let actif = bf.get("profil_actif").and_then(Json::as_str)
         .ok_or_else(|| ErreurDrvm(format!("{ou}.profil_actif invalide")))?;
     if !vus.contains(actif) {
         return Err(ErreurDrvm(format!("{ou}.profil_actif hors profils : {actif}")));
     }
+    let profil_actif = actif.to_string();
     let couches = bf.get("couches").and_then(Json::as_array)
         .ok_or_else(|| ErreurDrvm(format!("{ou}.couches doit être une liste")))?;
     if couches.is_empty() {
         return Err(ErreurDrvm(format!("{ou}.couches doit être une liste non vide")));
     }
+    let mut couches_lues = Vec::new();
     for c in couches {
         cles_fermees(&format!("une couche de {ou}"), c, CLES_BF_COUCHE)?;
-        if c.get("nom").and_then(Json::as_str).filter(|s| !s.is_empty()).is_none() {
-            return Err(ErreurDrvm(format!("{ou}.couches[].nom invalide")));
-        }
-        if let Some(a) = c.get("activation") {
-            if a.as_str().filter(|s| !s.is_empty()).is_none() {
-                return Err(ErreurDrvm(format!("{ou}.couches[].activation invalide")));
-            }
-        }
+        let nom = c.get("nom").and_then(Json::as_str).filter(|s| !s.is_empty())
+            .ok_or_else(|| ErreurDrvm(format!("{ou}.couches[].nom invalide")))?.to_string();
+        let activation = match c.get("activation") {
+            None => None,
+            Some(a) => Some(a.as_str().filter(|s| !s.is_empty())
+                .ok_or_else(|| ErreurDrvm(format!("{ou}.couches[].activation invalide")))?
+                .to_string()),
+        };
+        couches_lues.push(CoucheBlocFonctionnel { nom, activation });
     }
     let exposee = bf.get("surface_exposee").and_then(Json::as_array)
         .ok_or_else(|| ErreurDrvm(format!("{ou}.surface_exposee doit être une liste")))?;
     let mut vus_s = BTreeSet::new();
+    let mut exposee_lue = Vec::new();
     for x in exposee {
         let s = x.as_str().ok_or_else(|| ErreurDrvm(format!("{ou}.surface_exposee mal typée")))?;
         if !SURFACES_BF.contains(&s) {
@@ -210,6 +269,7 @@ fn verifie_bloc_fonctionnel(bf: &Json, id: &str) -> Result<(), ErreurDrvm> {
         if !vus_s.insert(s.to_string()) {
             return Err(ErreurDrvm(format!("surface exposée dupliquée dans {ou} : {s}")));
         }
+        exposee_lue.push(s.to_string());
     }
     let trace = bf.get("trace").ok_or_else(|| ErreurDrvm(format!("clé absente : {ou}.trace")))?;
     cles_fermees(&format!("{ou}.trace"), trace, CLES_BF_TRACE)?;
@@ -230,7 +290,11 @@ fn verifie_bloc_fonctionnel(bf: &Json, id: &str) -> Result<(), ErreurDrvm> {
     if !tol.is_finite() || !(tol > 0.0) {
         return Err(ErreurDrvm(format!("tolerance de {ou} invalide : {tol}")));
     }
-    Ok(())
+    Ok(BlocFonctionnel {
+        surface_entree, surface_sortie, profils: profils_lus, profil_actif,
+        couches: couches_lues, surface_exposee: exposee_lue,
+        trace_surface: true, trace_interne: false, tolerance: tol,
+    })
 }
 
 fn verifie_racine(m: &Json) -> Result<(), ErreurDrvm> {
@@ -410,6 +474,9 @@ pub struct Bloc {
     /// La tolérance du contrat : deux implémentations substituables diffèrent
     /// d'au plus cette valeur (max |Δ| sur les logits).
     pub tolerance: f64,
+    /// Champ optionnel `bloc_fonctionnel` : `None` pour un bloc ordinaire,
+    /// `Some(contrat)` pour un bloc fonctionnel (surface seule exposée).
+    pub bloc_fonctionnel: Option<BlocFonctionnel>,
 }
 
 #[derive(Debug, Clone)]
@@ -633,9 +700,10 @@ impl Drvm {
                     }
                 }
             }
-            if let Some(bf) = x.get("bloc_fonctionnel") {
-                verifie_bloc_fonctionnel(bf, id)?;
-            }
+            let bloc_fonctionnel = match x.get("bloc_fonctionnel") {
+                Some(bf) => Some(lit_bloc_fonctionnel(bf, id)?),
+                None => None,
+            };
             for port in ["inputs", "outputs"] {
                 let p = x.get(port).and_then(Json::as_array)
                     .ok_or_else(|| ErreurDrvm(format!("clé absente : bloc.{port}")))?;
@@ -644,7 +712,8 @@ impl Drvm {
                 }
             }
             blocs.push(Bloc { id: id.to_string(), kind: kind.to_string(),
-                              implementation: implementation.to_string(), tolerance });
+                              implementation: implementation.to_string(), tolerance,
+                              bloc_fonctionnel });
         }
         if blocs.is_empty() { return Err(ErreurDrvm("graphe sans bloc".into())); }
         verifie_graphe(graph, &ids)?;
@@ -685,9 +754,20 @@ impl Drvm {
     }
 
     pub fn resume(&self) -> String {
-        format!("DRVM v{} · {} blocs · {} tenseurs · payload {} o",
+        let mut s = format!("DRVM v{} · {} blocs · {} tenseurs · payload {} o",
                 VERSION, self.blocs.len(), self.tenseurs.len(),
-                self.data.len() - self.payload_offset)
+                self.data.len() - self.payload_offset);
+        // Un manifeste sans `bloc_fonctionnel` garde exactement la ligne d'avant.
+        let n = self.blocs.iter().filter(|b| b.bloc_fonctionnel.is_some()).count();
+        if n > 0 {
+            s.push_str(&format!(" · {n} bloc(s) fonctionnel(s)"));
+            for b in &self.blocs {
+                if let Some(bf) = &b.bloc_fonctionnel {
+                    s.push_str(&format!("\n  bloc_fonctionnel {} : {}", b.id, bf.resume()));
+                }
+            }
+        }
+        s
     }
 }
 
@@ -931,13 +1011,37 @@ mod tests {
         let d = std::env::temp_dir().join("drave_drvm_bf_ok.bin");
         let bf_ok = r#"{"surface":{"entree":"surface","sortie":"rsn"},"profils":["matriciel","natif"],"profil_actif":"matriciel","couches":[{"nom":"h0","activation":"relu"},{"nom":"h1"}],"surface_exposee":["surface_entree","surface_sortie"],"trace":{"surface":true,"interne":false},"tolerance":0.0001}"#;
         std::fs::write(&d, entete(VERSION, &manifeste_graphe(&graphe_bf(bf_ok)))).unwrap();
-        Drvm::open(&d).expect("bloc_fonctionnel valide accepté");
+        let m_bf = Drvm::open(&d).expect("bloc_fonctionnel valide accepté");
+        let bf = m_bf.bloc("b0").and_then(|b| b.bloc_fonctionnel.as_ref())
+            .expect("le champ doit être conservé dans Bloc");
+        assert_eq!(bf.surface_entree, "surface");
+        assert_eq!(bf.surface_sortie, "rsn");
+        assert_eq!(bf.profils, vec!["matriciel".to_string(), "natif".to_string()]);
+        assert_eq!(bf.profil_actif, "matriciel");
+        assert_eq!(bf.couches.len(), 2);
+        assert_eq!(bf.couches[0].nom, "h0");
+        assert_eq!(bf.couches[0].activation.as_deref(), Some("relu"));
+        assert_eq!(bf.couches[1].nom, "h1");
+        assert_eq!(bf.couches[1].activation, None);
+        assert_eq!(bf.surface_exposee, vec!["surface_entree".to_string(), "surface_sortie".to_string()]);
+        assert!(bf.trace_surface && !bf.trace_interne);
+        assert!((bf.tolerance - 0.0001).abs() < 1e-15);
+        assert!(bf.surface_seule());
+        let r = m_bf.resume();
+        assert!(r.contains("1 bloc(s) fonctionnel(s)"), "resume : {r}");
+        assert!(r.contains("bloc_fonctionnel b0 : surface surface->rsn"), "resume : {r}");
+        assert!(r.contains("profils [matriciel,natif] actif=matriciel"), "resume : {r}");
+        assert!(r.contains("couches [h0:relu,h1]"), "resume : {r}");
+        assert!(r.contains("exposee [surface_entree,surface_sortie]"), "resume : {r}");
+        assert!(r.contains("trace surface=true interne=false"), "resume : {r}");
         let _ = std::fs::remove_file(&d);
 
         // ancien manifeste sans champ : inchangé et accepté
         let d2 = std::env::temp_dir().join("drave_drvm_bf_absent.bin");
         std::fs::write(&d2, entete(VERSION, &manifeste_graphe(&graphe_valide("input")))).unwrap();
-        Drvm::open(&d2).expect("manifeste sans bloc_fonctionnel");
+        let m_absent = Drvm::open(&d2).expect("manifeste sans bloc_fonctionnel");
+        assert!(m_absent.bloc("b0").unwrap().bloc_fonctionnel.is_none());
+        assert_eq!(m_absent.resume(), "DRVM v0 · 1 blocs · 1 tenseurs · payload 4 o");
         let _ = std::fs::remove_file(&d2);
 
         let g = graphe_bf(bf_ok);
@@ -976,12 +1080,61 @@ mod tests {
             r#","trace":{"surface":true,"interne":false}"#, "")),
             "clé absente : bloc_fonctionnel du bloc b0.trace");
     }
+
+    /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont
+    /// seules les couches de surface sont exposées (trace interne interdite,
+    /// profil actif connu) est refusé nommément par le moteur natif et par la
+    /// conversion GGUF tant que le contrat n'est pas branché. Un bloc ordinaire
+    /// reste accepté par le moteur natif (comportement inchangé).
+    #[test]
+    fn le_moteur_refuse_un_bloc_fonctionnel_non_branche() {
+        let d = std::env::temp_dir().join("drave_drvm_bf_moteur.bin");
+        let bf_ok = r#"{"surface":{"entree":"surface","sortie":"rsn"},"profils":["matriciel","natif"],"profil_actif":"matriciel","couches":[{"nom":"h0","activation":"relu"},{"nom":"h1"}],"surface_exposee":["surface_entree","surface_sortie"],"trace":{"surface":true,"interne":false},"tolerance":0.0001}"#;
+        std::fs::write(&d, entete(VERSION, &manifeste_graphe(&graphe_bf(bf_ok)))).unwrap();
+        let m = Drvm::open(&d).expect("DRVM valide");
+        let e = match crate::native::Native::open(&m) {
+            Err(e) => e.to_string(),
+            Ok(_) => panic!("le moteur natif a accepté un bloc fonctionnel non branché"),
+        };
+        assert!(e.contains("bloc fonctionnel non exécuté par le moteur natif : b0"), "{e}");
+        assert!(e.contains("profil actif matriciel connu"), "{e}");
+        assert!(e.contains("trace interne interdite"), "{e}");
+        let e2 = match m.en_gguf() {
+            Err(e) => e.to_string(),
+            Ok(_) => panic!("la conversion GGUF a accepté un bloc fonctionnel non branché"),
+        };
+        assert!(e2.contains("bloc fonctionnel non exécuté par la conversion GGUF : b0"), "{e2}");
+        let _ = std::fs::remove_file(&d);
+
+        // Contrôle négatif de contrôle : sans le champ, le manifeste n'est pas
+        // refusé au titre de la règle (il échoue plus loin sur l'architecture,
+        // ce qui prouve que la garde vise bien le seul champ fonctionnel).
+        let d2 = std::env::temp_dir().join("drave_drvm_bf_moteur_absent.bin");
+        std::fs::write(&d2, entete(VERSION, &manifeste_graphe(&graphe_valide("input")))).unwrap();
+        let m2 = Drvm::open(&d2).expect("DRVM valide sans champ");
+        let e3 = match crate::native::Native::open(&m2) {
+            Err(e) => e.to_string(),
+            Ok(_) => panic!("le moteur natif a accepté un manifeste sans architecture"),
+        };
+        assert!(!e3.contains("bloc fonctionnel"), "{e3}");
+        let _ = std::fs::remove_file(&d2);
+    }
 }
 
 impl Drvm {
     /// Reconstruit un GGUF complet **en mémoire** à partir du DRVM.
     /// Aucun fichier temporaire : `Gguf::depuis_octets` le lit directement.
     pub fn en_gguf(&self) -> Result<Vec<u8>, ErreurDrvm> {
+        // Première règle du contrat au chargeur : la conversion GGUF ne sait pas
+        // exécuter un bloc fonctionnel (surface seule, trace interne interdite,
+        // profil actif du contrat). Refus nommé, jamais silence.
+        if let Some(b) = self.blocs.iter().find(|b| b.bloc_fonctionnel.is_some()) {
+            let bf = b.bloc_fonctionnel.as_ref().unwrap();
+            return Err(ErreurDrvm(format!(
+                "bloc fonctionnel non exécuté par la conversion GGUF : {} (surface {} -> {}, surface_exposee [{}], profil actif {} connu, trace interne interdite) : contrat de surface non branché",
+                b.id, bf.surface_entree, bf.surface_sortie,
+                bf.surface_exposee.join(","), bf.profil_actif)));
+        }
         let kv = self.tenseur("__gguf_kv")
             .ok_or_else(|| ErreurDrvm("tenseur __gguf_kv absent".into()))?;
         let imp = self.manifeste.get("execution").and_then(|e| e.get("import"))

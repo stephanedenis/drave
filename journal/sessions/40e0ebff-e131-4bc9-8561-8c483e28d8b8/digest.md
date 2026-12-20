@@ -36514,3 +36514,675 @@ Updated file
   ```
 
 - **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git add docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap.md docs … [847 caractères tronqués]`
+
+  ```
+en-cours · 1134 mots · 7 sections · 2 session(s) · 5 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1217 fiche(s) · 1694 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+  ✅ index : aucun fait stagé sans état
+ 24 files changed, 2666 insertions(+), 62 deletions(-)
+ create mode 100644 reports/r31-contraste.json
+ create mode 100644 reports/rapport-r31-contraste.md
+ create mode 100644 tools/r31_contraste.py
+ create mode 100644 tools/tests/test_r31_contraste.py
+RC:0
+To github.com:stephanedenis/drave.git
+   88a395b90..6fbd16e56  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+6fbd16e56 R31 CONTRASTE — jeu apparié même question/gist présent vs absent lr 5e-5 : mitigé (test 6/24 et 10/24 ; contrôles 56/72 et 46/72 ; codes 16/26), toujours sous l'ablation → ablation + lr/early-stop ; 1 217 fiches / 1 694 JSON
+88a395b90 R31 VARIANTE — 48 exemples house-name présents/absents : négatif net (contrôles 19/72 et 31/72, codes 48/3
+… [143 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état A5.4 en clôture du round 2
+
+- **bash** `{"command": "date; git log --oneline -1; echo '--- A5.4'; ps -eo pid,etime,cmd | grep -iE 'jtag|i2c|openocd|quartus|ring_top|e40' | grep -v grep | head -5; ls -lt ~/fpga-work | head -4; grep -E 'Heartbeat|Prochaine action|État' journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md; ls -lt re … [314 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 18:13:19 EST
+6fbd16e56 R31 CONTRASTE — jeu apparié même question/gist présent vs absent lr 5e-5 : mitigé (test 6/24 et 10/24 ; contrôles 56/72 et 46/72 ; codes 16/26), toujours sous l'ablation → ablation + lr/early-stop ; 1 217 fiches / 1 694 JSON
+--- A5.4
+ 389640       01:42 timeout 1500 quartus_sh --flow compile ring_top
+ 389641       01:42 quartus_sh --flow compile ring_top
+ 389687       01:41 quartus_map --ipc_flow=15 --ipc_mode --smart --read_settings_files=on --write_settings_files=off ring_top -c ring_top
+ 392270       00:04 [quartus_map] <defunct>
+ 392272       00:04 [quartus_map] <defunct>
+total 0
+drwxr-xr-x. 1 stephane stephane  236 19 déc 18:13 e40swap
+drwxr-xr-x. 1 stephane stephane  260 19 déc 17:57 e40vpolrx
+drwxr-xr-x. 1 stephane stephane  260 19 déc 17:50 e40q0revlb
+> et passe `État : terminé` quand la session se retire.
+- **Heartbeat** : 2026-12-19 15:20 EST
+- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC
+- **État** : actif
+-rw-------. 1 stephane stephane 13505 19 déc 17:22 reports/rapport-tuile-mlp-fpga.md
+-rw-r--r--. 1 stephane stephane  7867 19 déc 17:21 reports/tuile-mlp-fpga.json
+-rw-------. 1 stephane stephane
+… [643 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 2 : R31 contraste apparié mesuré (négatif mitigé) et poussé (`6fbd16e56`) ; A5.4 compile toujours `ring_top`, lien 0/2
+
+## Progrès de ce round
+
+- **R31 — jeu contrastif apparié** (même question par maison, gist présent vs absent, **lr 5e-5**, 2 graines, 144 exemples, 0 recouvrement avec contrôles/test/val, `tools/tests/test_r31_contraste.py` 1 passed) :
+  - **seed1** : test **6/24**, contrôles inconnu **56/72**, codes émis **16** (2 codes cibles) ;
+  - **seed2** : test **10/24** (repondre 2/6, extraire 2/6, refuser 6/6), contrôles **46/72**, codes **26** (3 codes cibles) ;
+  - **ablation SFT court** (sans exemples) : 8/24 + 62/72 (10/2) et 8/24 + 70/72 (2/1) ; variante house-name précédente : 19/72 et 31/72 (48/39 codes).
+- **Verdict** : ❌ **négatif sur le critère primaire** — le contraste apparié améliore les contrôles par rapport à la variante house-name mais reste **sous l'ablation** ; aucune graine ne satisfait `test ≥ 7/24 ET contrôles 72/72 ET 0 code cible`. Seed2 gagne en test (10/24) mais perd les contrôles : compromis réponse/refus non résolu.
+- **Prochaine action R31** : ne pas conserver cette recette ; ablation **positives seules / négatifs seuls**, plus de paires, lr/early-stop plus bas avec **checkpoints sélectionnés sur val+contrôles**, ou revoir l'objectif (gist-grounding).
+- **Fichiers** : [`rapport-r31-contraste.md`](reports/rapport-r31-contraste.md) · [`r31-contraste.json`](reports/r31-contraste.json) · [`tools/r31_contraste.py`](tools/r31_contraste.py) · [`tools/tests/test_r31_contraste.py`](tools/tests/test_r31_contraste.py) ; docs `en-cours`, `manques`, `roadmap`, `roadmap-r` mises à jour.
+- **Validations** : `verifie_en_cours` ✅ (1 134 mots), `revue_documentation` ✅ (**1 217 fiches / 1 694 JSON / 165 docs / 113 portes / 8 chapitres**), `taille_documents` ✅, `porte-tableaux` ✅, JSON strict ✅, `verifie_etat_a_jour` ✅ ; `porte-sessions` rc 0 avec seulement l'avertissement de heartbeat périmé de l'autre session active.
+- **Commit/push** : `6fbd16e56` sur `s/v7`, arbre propre.
+
+## État de l'objectif
+
+- ✅ **P0**, **P1**, **item 4** : livrés et poursuivis (A6.2, N1 20×, N2 seed2 + val appariée, R31 diagnostic + éval 112 + variante + contraste).
+- ❌ **A5.4** : toujours **0/2 liens** ; la session FPGA active `a1801d4d` poursuit (compilation `ring_top`, `e40swap` à 18:13 ; NIC `phys_state Disabled`, isolement NIC/AOC/connectique). Le goal reste **actif** ; prochain round : suivi A5.4 puis N1 second seed/16k, N2 dette de domaine, P0 `Bloc`/moteur.
+
+
+## Tour 12
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser."
+Round: 3/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état A5.4 et du dépôt au début du round 3
+
+- **bash** `{"command": "date; git log --oneline -5; git status -sb | head -15; echo '--- sessions'; python3 tools/sessions.py --status 2>&1 | grep -E 'a1801|40e0' | head -6; echo '--- A5.4 process'; ps -eo pid,etime,pcpu,cmd | grep -iE 'quartus|jtag|i2c|openocd|ring_top|e40' | grep -v grep | head -8; echo '--- … [381 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 18:13:37 EST
+6fbd16e56 R31 CONTRASTE — jeu apparié même question/gist présent vs absent lr 5e-5 : mitigé (test 6/24 et 10/24 ; contrôles 56/72 et 46/72 ; codes 16/26), toujours sous l'ablation → ablation + lr/early-stop ; 1 217 fiches / 1 694 JSON
+88a395b90 R31 VARIANTE — 48 exemples house-name présents/absents : négatif net (contrôles 19/72 et 31/72, codes 48/39 ; test 8/24 et 4/24) ; jeu contrastif apparié en prochaine action ; 1 216 fiches / 1 693 JSON
+e27a60d4c MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz
+f370131e6 SUITES IMMÉDIATES — P0 DRVM/A-B MLP réel (×6,24), P1 ring hôte 5 hops bit-exact, A6.2 politique quantifiée, R31 diag + éval 112, N1 20× (16/61 F1 0,5225), N2 3mo seed2 négatif + val appariée ; 1 215 fiches / 1 692 JSON
+f1e6c3e3f TUILE MLP FPGA M2/M3 — bit-exact up 224 / down 2304 ; Quartus 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz
+## s/v7...origin/s/v7
+--- sessions
+    40e0ebff-e131-4bc9 · actif    ·   2 min · docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/theorie, docs/archive, docs/implantation/plan-blocs-fpg
+… [2804 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le blocage A5.4 (NIC/AOC, 0/2 liens) persiste depuis 3 rounds ; je lis le goal pour le marquer bloqué
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-14ba5618-54aa-4082-8649-3b254c562aeb","revision":1,"objective":"Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser.","phase":"active","roundsStarted":3,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-14ba5618-54aa-4082-8649-3b254c562aeb", "revision": 1, "action": "blocked", "blocked_reason": "A5.4 : lien 40G bloqué à 0/2 (NIC phys_state Disabled, carrier 0 ; compatibilité NIC/AOC/connectique optique, NIC→FPGA 0/4 voies) depuis les rounds 1, 2 et 3 ; la session FPGA active a1801 … [586 caractères tronqués]`
+
+> **Objectif** (block) : Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser.
+
+
+  ```
+{"goal":{"id":"goal-14ba5618-54aa-4082-8649-3b254c562aeb","revision":2,"objective":"Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser.","phase":"blocked","roundsStarted":3,"maxGoalRounds":1000,"blockedReason":{"code":"model-reported","message":"A5.4 : lien 40G bloqué à 0/2 (NIC phys_state Disabled, carrier 0 ; compatibilité NIC/AOC/connectique optique, NIC→FPGA 0/4 voies) depuis les rounds 1, 2 et 3 ; la session FPGA active a1801d4d corrige l'horloge MAC/PCS (312,5 MHz), obtient 4/4 loopback et 3 liens DAC carte↔carte mais reste à 0/2 liens NIC et compile ring_top/e40swap sans résultat 2/2 ; 2/2 liens et donc le P1 matériel ne peuvent pas être obtenus sans intervention matérielle sur NIC/AOC/optique. Les autres suites sont faites/avancées et committées : P0 DRVM+A/B MLP réel (×6,24), P1 ring hôte DRVF/liste-h (5 hops bit-exact, 12/12 négatifs), A6.2 politique quantifiée, N1 20× positif pré-enregistré, N2 3mo
+… [124 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+<goal_blocked>
+Objective: "Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser."
+Blocked: "A5.4 : lien 40G bloqué à 0/2 (NIC phys_state Disabled, carrier 0 ; compatibilité NIC/AOC/connectique optique, NIC→FPGA 0/4 voies) depuis les rounds 1, 2 et 3 ; la session FPGA active a1801d4d corrige l'horloge MAC/PCS (312,5 MHz), obtient 4/4 loopback et 3 liens DAC carte↔carte mais reste à 0/2 liens NIC et compile ring_top/e40swap sans résultat 2/2 ; 2/2 liens et donc le P1 matériel ne peuvent pas être obtenus sans intervention matérielle sur NIC/AOC/optique. Les autres suites sont faites/avancées et committées : P0 DRVM+A/B MLP réel (×6,24), P1 ring hôte DRVF/liste-h (5 hops bit-exact, 12/12 négatifs), A6.2 politique quantifiée, N1 20× positif pré-enregistré, N2 3mo seed2 + val appariée négatif, R31 diagnostic/éval 112/variante/contraste et docs/portes à jour."
+The goal is marked blocked and this autonomous run is ending. Write the closing message to the user now: state what has been completed so far, describe the concrete blocking condition and what you tried, and say exactly what you need from the user to continue. Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_blocked>
+
+### 🤖 Assistant
+
+⏵ Goal bloqué sur A5.4 (lien 40G 0/2) ; P0, P1 hôte et les suites A6.2/N1/N2/R31 sont livrés et poussés
+
+## Ce qui est terminé
+
+- **P0 — bloc fonctionnel + DRVM + A/B réel** : champ optionnel `bloc_fonctionnel` validé strictement en Rust et Python (175 tests Rust, 14 tests Python + 30 sous-tests, anciens manifestes inchangés) ; A/B réel sur le MLP 224→2304→224 de `base-propre.drvm` : écart max **3,1086e-15**, médian **0,9914 ms** matriciel vs **6,1891 ms** natif (**×6,24**), contrôles négatifs OK. Limite nommée : un seul FFN f32 CPU, natif Python/numpy, champ pas encore consommé par le moteur complet. Commit `f370131e6`.
+- **P1 — bus/ring hôte DRVF/`liste-h`** : ring 4 workers + hôte, **5 hops bit-exact**, charge réelle 517 513 o → **180 711 o `liste-h` (×2,86)**, CRC 5/5, SHA rejeu identique, **12/12 contrôles négatifs**, 8 tests verts, porte code 0. Limites : ring émulé logiciel, pas de PHY/G3/G5/G6. Commit `f370131e6`.
+- **A6.2** : politique top-1 réentraînée sur int4 G=32 naïf → PPL EN **32,4704** / FR **3,9837** (vs naïf 32,4768 / 3,9899), flux 727 920 ; positif pré-enregistré mais gain **0,006 PPL dans le bruit** (IC vs f32 inclut 0), 30B non relancé. Commit `f370131e6`.
+- **N1** : corpus naturel plus grand (60 948 naturels + 4 000 synthétiques = 64 911) ; 40k seed1 = **16/61 exact, F1 0,5225**, littérature **48/300**, externe **43/500**, gabarits 99,0/96,5 % → positif pré-enregistré, mais **50 % exact non atteint**, un seul seed, volume/époques confondus (0,49 vs 0,73). Commit `f370131e6`.
+- **N2** : 3mo seed2 = **val 3,6374 / test 3,6001** (seed1 3,5783/3,5716), 0/2 < 2,5 ; val appariée litt/wiki/mix L1024 : seed1 3,8841/3,6316/3,8818, seed2 3,9273/3,6914/3,9727 contre large 3,1746/2,6982/3,0026 → **négatif confirmé**, piste 3mo épuisée. Commit `f370131e6`.
+- **R31** : diagnostic (troncature `resumer` à 96 o, refus appris sous `refuser`, codes train recyclés), éval 112 (format corrigé, exact/contrôles inchangés), variante house-name (contrôles 19/72 et 31/72) et contraste apparié lr 5e-5 (test 6/24 et 10/24, contrôles 56/72 et 46/72) → **négatifs**, toujours sous l'ablation 62–70/72 ; prochaine piste : ablation positives/négatifs + lr/early-stop/checkpoints. Commits `88a395b90` et `6fbd16e56`.
+- **Docs/portes** : `en-cours` 1 134 mots, `revue_documentation` ✅ (**1 217 fiches / 1 694 JSON / 165 docs / 113 portes**), `taille_documents` ✅, `porte-tableaux` ✅, JSON stricts ✅, `verifie_etat_a_jour` ✅ ; portes ciblées `porte-drvm-listes`, `porte-flux`, `porte-rsn`, `porte-codec-listes` ✅. Dernière passe complète : 19/12 11 h 17, 111 vertes / 2 rouges tolérées ; aucune passe complète complète relancée depuis. `porte-sessions` rc 0 mais heartbeat de l'autre session actif périmé.
+
+## Blocage concret : A5.4
+
+Le **lien 40G reste à 0/2** et le **P1 matériel** n'est donc pas atteint :
+
+- la session FPGA active `a1801d4d` a corrigé l'**horloge MAC/PCS à 312,5 MHz**, obtenu **4/4 loopback** `0xA5A503E3` et **3 liens DAC carte↔carte**, mais la **NIC reste 0/2**, `phys_state Disabled`, carrier 0 ;
+- les constats déjà écrits pointent un blocage **NIC/AOC/connectique optique** (types de modules/connecteurs, NIC→FPGA 0/4 voies, `1-3.3 QSFP0` non relu) ; la session active compile `ring_top`/`e40swap` pour un design deux ports, sans résultat 2/2 ;
+- je n'ai pas piloté le matériel en parallèle pour éviter tout conflit avec la session active ; ce blocage a persisté aux rounds 1, 2 et 3.
+
+## Ce dont j'ai besoin de toi pour continuer
+
+1. **Intervention matérielle** sur le couple NIC/AOC/optique : vérifier la compatibilité réelle des modules/connecteurs 40G, remplacer/tester l'AOC ou les optiques, boucler `p6p1↔p6p2`, puis relancer le design deux ports et la mesure des **2/2 liens** ; ensuite le P1 matériel (branchement `ring_node` réel/G3-G5).
+2. Ou confirmer que je **reporte A5.4** et enchaîne les autres prochaines actions sans attendre le lien : R31 (ablation positives/négatifs, lr/early-stop/checkpoints), N1 (second seed 20× ou contrôle 16k pas), N2 (nouveau mélange/curriculum après dette de domaine), P0 (`Bloc`/moteur).
+
+**Dernier commit poussé** : `6fbd16e56` sur `s/v7` ; arbre propre au dernier contrôle.
+
+
+## Tour 13
+
+### 👤 Utilisateur
+
+reporte A5.4 et enchaîne les autres prochaines actions sans attendre le lien
+
+### 🤖 Assistant
+
+⏵ A5.4 reporté : je lance N1 seed2, les ablations R31 et P0 moteur en parallèle
+
+- **create_goal** `{"objective": "A5.4 reporté (décision humaine du 19/12) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs + lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum/préparation), A6.2 si utile — valider p … [74 caractères tronqués]`
+
+  ```
+Error: goal "goal-14ba5618-54aa-4082-8649-3b254c562aeb" already exists with phase "blocked"
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x-seed2.md", "content": "# Pré-enregistrement — N1 20× graine 2 (réplication du positif seed1)\n\n- **Horodatage** : 2026-12-19 18:20 EST (écrit avant lancement).\n- **Question** : le résultat 20× seed1 (16/61  … [1197 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=0\nD20=work/n1-naturel-20x; D=work/nuit-1218/n1-seed2\nmkdir -p \ … [1238 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_seed2.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/preregistrement.md", "content": "# Pré-enregistrement — R31 ablations positives seules / négatifs seuls\n\n- **Horodatage** : 2026-12-19 18:20 EST (écrit avant génération et entraînement).\n- **Question** : dans le cont … [1551 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/preregistrement.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je génère les ablations R31, lance N1 seed2 (GPU0) et R31 ablations (GPU1)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_ablation.py", "content": "#!/usr/bin/env python3\n\"\"\"r31_ablation.py — ablations positives seules / négatifs seuls du contraste R31.\n\nRéutilise strictement le jeu apparié `tools/r31_contraste.py` (24 paires) et ne garde qu … [2232 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_ablation.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_ablation.py", "content": "\"\"\"Test léger de tools/r31_ablation.py : 120 exemples, 24 ajoutés du bon type, ids uniques.\"\"\"\nimport json\nimport pathlib\n\nfrom tools.r31_ablation import construire\n\n\ndef test_a … [801 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_ablation.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/r31_ablation.py --mode pos --sortie work/r31-ablation/train-pos.jsonl --meta work/r31-ablation/meta-pos.json | tail -1; python3 tools/r31_ablation.py --mode neg --sortie work/r31-ablation/train-neg.jsonl --meta work/r31-ablation/meta-neg.json | tail -1; python3 -m pytest - … [1528 caractères tronqués]`
+
+  ```
+.                                                                        [100%]
+1 passed in 0.16s
+launch-ok
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N1-20x-s2
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / R31-ablation
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_ablation.py", line 15, in <module>
+    from tools.r31_contraste import construire as _construire_contraste
+ModuleNotFoundError: No module named 'tools'
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_ablation.py", line 15, in <module>
+    from tools.r31_contraste import construire as _construire_contraste
+ModuleNotFoundError: No module named 'tools'
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige l'import de l'outil d'ablation et lance N1 seed2 + R31 ablations + sous-agent P0
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_ablation.py", "old_string": "import argparse\nimport hashlib\nimport json\nimport pathlib\nimport tempfile\n\nfrom tools.r31_contraste import construire as _construire_contraste\n\nRACINE = pathlib.Path(__file__).resolve().pare … [318 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_ablation.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/r31_ablation.py --mode pos --sortie work/r31-ablation/train-pos.jsonl --meta work/r31-ablation/meta-pos.json | tail -1; python3 tools/r31_ablation.py --mode neg --sortie work/r31-ablation/train-neg.jsonl --meta work/r31-ablation/meta-neg.json | tail -1; python3 -m pytest - … [256 caractères tronqués]`
+
+  ```
+{"schema": "drave.r31-ablation", "date": "2026-12-19", "mode": "pos", "sortie": "work/r31-ablation/train-pos.jsonl", "base_n": 96, "ajoutes_n": 24, "total_n": 120, "sha256": "15d024db957b65068f1325e88d49b69e249787945f41b766168d6e02b6e794af", "source_contraste_sha256": "5e7492eb8f637d05adde804594ff78c43269fa16c0547de1f0ec3c107b5456cb"}
+{"schema": "drave.r31-ablation", "date": "2026-12-19", "mode": "neg", "sortie": "work/r31-ablation/train-neg.jsonl", "base_n": 96, "ajoutes_n": 24, "total_n": 120, "sha256": "cf472f42f36c8d4453298612eed2fdab3b6e03078c613f1001b696b3790bd662", "source_contraste_sha256": "5e7492eb8f637d05adde804594ff78c43269fa16c0547de1f0ec3c107b5456cb"}
+.                                                                        [100%]
+1 passed in 0.16s
+ready
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n1_seed2.sh", "description": "Launch N1 20x second seed on GPU0", "run_in_background": true}`
+
+  ```
+started background job bash-5091
+  ```
+
+- **subagent** `{"description": "P0 Rust Bloc bloc_fonctionnel", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance **40 min**. **ANTI-DÉBORDEMENT** : blocs ≤ 80 lignes, ne lis aucun fichier > 80 lignes d'un coup (`grep -n`, `sed -n`), pas de gros JSON. **CPU uniquement**, pas de G … [2931 caractères tronqués]`
+
+  ```
+started subagent 0a0f7091-241a-4183-9178-98363e9eba5f
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance les ablations R31 sur GPU1 et réarme le goal pour la nouvelle priorité hors A5.4
+
+- **bash** `{"command": "bash work/r31-ablation/lancer.sh", "description": "Run R31 pos/neg ablations on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-5093
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-14ba5618-54aa-4082-8649-3b254c562aeb","revision":2,"objective":"Réaliser les quatre suites immédiates : (1) P0 intégrer bloc_fonctionnel dans DRVM/chargeur + A/B sur MLP réel ; (2) A5.4 fiabiliser 1-3.1/optique pour 2/2 liens puis P1 ; (3) P1 tests ring avec codec DRVF/liste-h ; (4) poursuivre A6.2, N1, N2, R31 selon roadmap/manques ; valider par portes Drave, documenter, committer/pousser.","phase":"blocked","roundsStarted":3,"maxGoalRounds":1000,"blockedReason":{"code":"model-reported","message":"A5.4 : lien 40G bloqué à 0/2 (NIC phys_state Disabled, carrier 0 ; compatibilité NIC/AOC/connectique optique, NIC→FPGA 0/4 voies) depuis les rounds 1, 2 et 3 ; la session FPGA active a1801d4d corrige l'horloge MAC/PCS (312,5 MHz), obtient 4/4 loopback et 3 liens DAC carte↔carte mais reste à 0/2 liens NIC et compile ring_top/e40swap sans résultat 2/2 ; 2/2 liens et donc le P1 matériel ne peuvent pas être obtenus sans intervention matérielle sur NIC/AOC/optique. Les autres suites sont faites/avancées et committées : P0 DRVM+A/B MLP réel (×6,24), P1 ring hôte DRVF/liste-h (5 hops bit-exact, 12/12 négatifs), A6.2 politique quantifiée, N1 20× positif pré-enregistré, N2 3mo
+… [124 caractères tronqués]
+  ```
+
+- **update_goal** `{"goal_id": "goal-14ba5618-54aa-4082-8649-3b254c562aeb", "revision": 2, "action": "edit", "objective": "A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/ … [186 caractères tronqués]`
+
+> **Objectif** (edit) : A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser.
+
+
+  ```
+{"goal":{"id":"goal-14ba5618-54aa-4082-8649-3b254c562aeb","revision":3,"objective":"A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser.","phase":"blocked","roundsStarted":3,"maxGoalRounds":1000,"blockedReason":{"code":"model-reported","message":"A5.4 : lien 40G bloqué à 0/2 (NIC phys_state Disabled, carrier 0 ; compatibilité NIC/AOC/connectique optique, NIC→FPGA 0/4 voies) depuis les rounds 1, 2 et 3 ; la session FPGA active a1801d4d corrige l'horloge MAC/PCS (312,5 MHz), obtient 4/4 loopback et 3 liens DAC carte↔carte mais reste à 0/2 liens NIC et compile ring_top/e40swap sans résultat 2/2 ; 2/2 liens et donc le P1 matériel ne peuvent pas être obtenus sans intervention matérielle sur NIC/AOC/optique. Les autres suites sont faites/avancées et committées : P0 DRVM+A/B MLP réel (×6,24), P1 ring hôte DRVF/liste-h (5 hops bit-exact, 12/12 négatifs), A6.2 politique quantifiée, N1 20× posi
+… [150 caractères tronqués]
+  ```
+
+- **update_goal** `{"goal_id": "goal-14ba5618-54aa-4082-8649-3b254c562aeb", "revision": 3, "action": "resume"}`
+
+> **Objectif** (resume) : A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser.
+
+
+  ```
+{"goal":{"id":"goal-14ba5618-54aa-4082-8649-3b254c562aeb","revision":4,"objective":"A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser.","phase":"active","roundsStarted":3,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant les jobs, je prépare la prochaine action N2 (dette de domaine : corpus/curriculum)
+
+- **bash** `{"command": "grep -n 'add_argument\\|^def \\|PROPORTION\\|mix\\|dépôt\\|depot' tools/corpus_propre_large.py | head -80; echo '--- report N2 large head'; sed -n '1,70p' reports/rapport-n2-large.md; echo '--- corpus JSON head'; python3 - <<'PY'\nimport json\nfor f in ['reports/corpus-propre-large.json … [328 caractères tronqués]`
+
+  ```
+56:def rel(chemin: pathlib.Path) -> str:
+64:def sha256_fichier(chemin: pathlib.Path, bloc: int = 4 * 1024 * 1024) -> str:
+75:def parse_source(spec: str) -> tuple[pathlib.Path, int | None]:
+83:def index_reference(blobs: list[bytes], fenetre: int = FENETRE):
+95:def filtre_contamination(lignes, blobs: list[bytes], fenetre: int = FENETRE,
+164:def iter_lignes_source(chemin: pathlib.Path, cap: int | None, bloc: int, meta: dict):
+217:def autocontrole(fenetre: int = FENETRE) -> dict:
+242:def ecrit_json_strict(chemin: pathlib.Path, objet: dict) -> None:
+249:def construire(args) -> dict:
+444:def main(argv=None) -> int:
+446:    ap.add_argument("--source", action="append", required=True,
+448:    ap.add_argument("--reference", default="data/corpus_propre",
+450:    ap.add_argument("--sortie", default="data/corpus_propre_large/train.txt")
+451:    ap.add_argument("--manifeste", default="reports/corpus-propre-large.json")
+452:    ap.add_argument("--verification-json", default=None)
+453:    ap.add_argument("--bloc-echantillon", dest="bloc_echantillon", type=int,
+455:    ap.add_argument("--fenetre", type=int, default=FENETRE)
+456:    ap.add_argument("--canal", action="store_true",
+--- report N2 large
+… [7050 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- jobs'; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_neural_rsn.py (sft|eval)|r31_sft.py' | grep -v grep | head -5; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo '--- logs'; tail -2 work/nuit-1218/n1-seed2/sft-seed2.log 2>/dev/null; tail -2 wor … [255 caractères tronqués]`
+
+  ```
+--- jobs
+ 556361       00:29  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt --train work/n1-naturel-20x/train_mix20.jsonl --sortie work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt --pas 8000 --lr 1e-5 --seed 2 --device cuda --maxlen 300
+ 556463       00:23  118 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-ablation/train-pos.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --seed 1 --device cuda --max-octets 96 --sans-base --json work/r31-ablation/rapport-pos.json --sortie work/r31-ablation/q28-r31-ablation-pos.pt
+0, 5144 MiB, 100 %
+1, 9659 MiB, 100 %
+--- logs
+  pertes.append({"pas": pas_, "perte": round(float(perte), 4),
+pas 100 · perte 0.0340 · 18s
+entraînement: 120 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+sft seed2 2026-12-19 23:09:20
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le contrôle N2 « 1 époque » (référence 800 pas) pour isoler volume vs époques
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-ref-1ep.md", "content": "# Pré-enregistrement — N2 contrôle volume vs époques : référence à ~1 époque (800 pas)\n\n- **Horodatage** : 2026-12-19 18:35 EST (écrit avant lancement).\n- **Question** : le large (29,0 … [1497 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-ref-1ep.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_ref_1ep.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/nuit-1218/n2-ref-1ep; mkdir -p \"$D\"\nPY=~/gpu-env/b … [1306 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_ref_1ep.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x work/nuit-1218/lancer_n2_ref_1ep.sh; echo '--- jobs'; ps -eo pid,etime,pcpu,cmd | grep -E 'n1_neural_rsn.py (sft|eval)|r31_sft.py' | grep -v grep | head -5; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo '--- logs'; tail -1 work/nuit-1218/n … [313 caractères tronqués]`
+
+  ```
+--- jobs
+ 556361       01:44  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt --train work/n1-naturel-20x/train_mix20.jsonl --sortie work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt --pas 8000 --lr 1e-5 --seed 2 --device cuda --maxlen 300
+ 556463       01:39  104 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-ablation/train-pos.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --seed 1 --device cuda --max-octets 96 --sans-base --json work/r31-ablation/rapport-pos.json --sortie work/r31-ablation/q28-r31-ablation-pos.pt
+0, 5187 MiB, 99 %
+1, 9661 MiB, 100 %
+--- logs
+pas 500 · perte 0.0319 · 91s
+pas 100/800 · perte 0.0424 · 53.3s
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends les ablations R31 (≈17 min) et le P0 moteur pendant que N1 seed2 tourne
+
+- **bash** `{"command": "sleep 170; date; echo '--- R31 ablation'; tail -2 work/r31-ablation/sft-pos.log 2>/dev/null; tail -2 work/r31-ablation/sft-neg.log 2>/dev/null; cat work/r31-ablation/status.log 2>/dev/null; ls -lt work/r31-ablation/rapport-*.json 2>/dev/null; echo '--- N1 seed2'; tail -2 work/nuit-1218/ … [485 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:14:14 EST
+--- R31 ablation
+pas 400/800 · perte 0.0007 · 210.3s
+pas 500/800 · perte 0.0009 · 264.1s
+--- N1 seed2
+pas 1400 · perte 0.0478 · 256s
+pas 1500 · perte 0.0384 · 274s
+sft seed2 2026-12-19 23:09:20
+--- P0 files
+--- A5.4
+6fbd16e56 R31 CONTRASTE — jeu apparié même question/gist présent vs absent lr 5e-5 : mitigé (test 6/24 et 10/24 ; contrôles 56/72 et 46/72 ; codes 16/26), toujours sous l'ablation → ablation + lr/early-stop ; 1 217 fiches / 1 694 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends R31 ablation pos (éval en cours) et N1 seed2 (1500/8000)
+
+- **bash** `{"command": "sleep 170; date; echo '--- R31 ablation'; cat work/r31-ablation/status.log 2>/dev/null; ls -lt work/r31-ablation/rapport-*.json 2>/dev/null; tail -2 work/r31-ablation/sft-pos.log; tail -2 work/r31-ablation/sft-neg.log 2>/dev/null; echo '--- N1 seed2'; tail -1 work/nuit-1218/n1-seed2/sft … [352 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:17:24 EST
+--- R31 ablation
+checkpoint sauvé: work/r31-ablation/q28-r31-ablation-pos.pt
+évaluation finale...
+--- N1 seed2
+pas 2500 · perte 0.0504 · 456s
+--- P0
+-rw-------. 1 stephane stephane 8063 19 déc 23:17 reports/rapport-bloc-fonctionnel-moteur.md
+--- A5.4
+6fbd16e56 R31 CONTRASTE — jeu apparié même question/gist présent vs absent lr 5e-5 : mitigé (test 6/24 et 10/24 ; contrôles 56/72 et 46/72 ; codes 16/26), toujours sous l'ablation → ablation + lr/early-stop ; 1 217 fiches / 1 694 JSON
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends l'éval R31 ablation pos (et la clôture P0) ; N1 seed2 avance
+
+- **bash** `{"command": "sleep 170; date; echo '--- R31 ablation'; cat work/r31-ablation/status.log 2>/dev/null; ls -lt work/r31-ablation/rapport-*.json 2>/dev/null; tail -2 work/r31-ablation/sft-pos.log; tail -2 work/r31-ablation/sft-neg.log 2>/dev/null; echo '--- N1 seed2'; tail -1 work/nuit-1218/n1-seed2/sft … [315 caractères tronqués]`
+
+  ```
+sam 19 déc 2026 23:20:26 EST
+--- R31 ablation
+checkpoint sauvé: work/r31-ablation/q28-r31-ablation-pos.pt
+évaluation finale...
+--- N1 seed2
+pas 3500 · perte 0.0764 · 639s
+sft seed2 2026-12-19 23:09:20
+--- P0
+-rw-------. 1 stephane stephane 8063 19 déc 23:17 reports/rapport-bloc-fonctionnel-moteur.md
+-rw-r--r--. 1 stephane stephane 5380 19 déc 23:17 reports/bloc-fonctionnel-moteur.json
+  ```
+
+### 👤 Utilisateur
+
+Agent 0a0f7091-241a-4183-9178-98363e9eba5f sent a message: 
+Résultat terminé (CPU, sans commit) — bloc_fonctionnel exposé structuré dans `Bloc` + première règle moteur/chargeur.
+
+1. fait — `Bloc.bloc_fonctionnel: Option<BlocFonctionnel>` (9 champs : surface_entree/sortie, profils, profil_actif, couches, surface_exposee, trace_surface/interne, tolerance) rempli par `lit_bloc_fonctionnel` (mêmes 10 refus nommés) ; résumé dans `Drvm::resume()`/`--drvm-inspect` ; `Native::open` et `Drvm::en_gguf` refusent nommément tout bloc fonctionnel (surface seule, trace interne interdite, profil actif connu) tant que le contrat n'est pas branché ; 176 tests Rust verts (0 échec, +1 vs 175), DRVM réel inchangé (diff inspect 0 ligne).
+2. fichiers — modifiés `drave-core/src/drvm.rs`, `drave-core/src/native.rs` ; créés `reports/rapport-bloc-fonctionnel-moteur.md`, `reports/bloc-fonctionnel-moteur.json`, `work/bloc-fonctionnel-moteur/` (logs + 2 DRVM synthétiques).
+3. mesure — `cargo test --release` dans `drave-core` : 176 passed, 0 failed, 0.34 s ; `cargo build --release` OK ; `drave --drvm-inspect work/n2h/base-propre.drvm` avant/après : 146 lignes, diff vide, 19 blocs/126 tenseurs/47259392 o ; inspect synthétique 800 o → ligne `bloc_fonctionnel b0 : surface surface->rsn · profils [matriciel,natif] actif=matriciel · couches [h0:relu,h1] · exposee [surface_entree,surface_sortie] · trace surface=true interne=false · tol=0.0001`.
+4. contrôle négatif — trace.interne=true → code 3 « bloc_fonctionnel du bloc b0.trace.interne doit être false » ; `--drvm-generate` sur DRVM synthétique → code 3 « bloc fonctionnel non exécuté par le moteur natif : b0 (...) : seul le contrat de surface est déclaré, l'exécution du bloc fonctionnel reste à brancher » ; manifeste sans champ → `None` et `resume()` identique à l'ancien.
+5. ce qui pourrait le rendre faux — la garde refuse tout bloc fonctionnel (pas de noyau, donc pas de preuve d'équivalence) ; format texte de `resume()` non versionné ; test moteur sur manifeste synthétique sans architecture.
+6. limites — pas de noyau natif complet (profil matriciel Rust, trace/rejeu DRVF surface, couches internes) ; pas de porte shell `porte-bloc-fonctionnel.sh` ; `tools/drvm.py` non touché.
+7. prochaine action — brancher un premier profil exécutable du contrat (matriciel sur la surface, trace DRVF surface, refus des couches internes), puis étendre l'A/B au modèle complet.
+8. diff d'état — `bloc_fonctionnel` exposé structuré dans `Bloc` (drvm.rs) ; résumé `resume()`/`--drvm-inspect` ; règle moteur/GGUF : refus nommé d'exécuter un bloc fonctionnel surface seule non branché ; 176 tests Rust verts ; DRVM réel inchangé.
+9. commit — aucun.
+10. blocage — aucun.
+
+Rapport : `reports/rapport-bloc-fonctionnel-moteur.md` ; JSON strict `allow_nan=False` : `reports/bloc-fonctionnel-moteur.json`. Aucun commit, `git add`, ni fichier docs/pilotage/en-cours/roadmap/AGENTS/journal touché.
+
+### 👤 Utilisateur
+
+Background subagent 0a0f7091-241a-4183-9178-98363e9eba5f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Travail livré et rapport envoyé au parent
+
+1. fait — `Bloc.bloc_fonctionnel: Option<BlocFonctionnel>` (9 champs) rempli par `lit_bloc_fonctionnel`, résumé lisible dans `Drvm::resume()`/`--drvm-inspect`, refus nommé dans `Native::open` et `Drvm::en_gguf`, 176 tests Rust verts (0 échec), DRVM réel inchangé (diff 0 ligne).
+2. fichiers — modifiés `drave-core/src/drvm.rs`, `drave-core/src/native.rs` ; créés `reports/rapport-bloc-fonctionnel-moteur.md`, `reports/bloc-fonctionnel-moteur.json`, `work/bloc-fonctionnel-moteur/`.
+3. mesure — `cargo test --release` : 176 passed, 0 failed (0,34 s) ; `--drvm-inspect work/n2h/base-propre.drvm` : 146 lignes, diff vide, 19 blocs/126 tenseurs/47259392 o ; synthétique 800 o → `bloc_fonctionnel b0 : surface surface->rsn · profils [matriciel,natif] actif=matriciel · couches [h0:relu,h1] · exposee [surface_entree,surface_sortie] · trace surface=true interne=false · tol=0.0001`.
+4. contrôle négatif — `trace.interne=true` refusé code 3 ; exécution native d'un bloc fonctionnel valide refusée code 3 (« seul le contrat de surface est déclaré, l'exécution du bloc fonctionnel reste à brancher ») ; manifeste sans champ → `None` et `resume()` identique.
+5. ce qui pourrait le rendre faux — la garde refuse tout bloc fonctionnel car aucun noyau n'est branché (pas de preuve d'équivalence) ; format texte de `resume()` non versionné ; test moteur sur manifeste synthétique sans architecture.
+6. limites — pas de noyau natif complet (profil matriciel Rust, trace/rejeu DRVF surface, couches internes), pas de porte shell ; `tools/drvm.py` non touché.
+7. prochaine action — brancher un premier profil exécutable du contrat (matriciel surface, trace DRVF surface, refus des couches internes) puis étendre l'A/B au modèle complet.
+8. diff d'état — `bloc_fonctionnel` exposé structuré dans `Bloc` ; résumé `resume()`/`--drvm-inspect` ; règle moteur/GGUF : refus nommé d'exécuter un bloc fonctionnel surface seule non branché ; 176 tests Rust verts ; DRVM réel inchangé (53 mots).
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ P0 moteur livré ; je vérifie les tests Rust et j'intègre le rapport + la décision A5.4 reporté
+
+- **bash** `{"command": "cd drave-core && cargo test --release 2>&1 | tail -4; cd ..; echo '--- inspect'; ./drave-core/target/release/drave --drvm-inspect work/n2h/base-propre.drvm 2>&1 | head -3; echo '--- json'; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Path('reports/bloc-fonctionnel-moteur.js … [517 caractères tronqués]`
+
+  ```
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 176 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+--- inspect
+DRVM v0 · 19 blocs · 126 tenseurs · payload 47259392 o
+  bloc input        input        impl=defaut  tol=0
+  bloc b0           local_mixer  impl=defaut  tol=0
+--- json
+json ok
+--- counts
+1218 1695 165 113 8
+2799 reports/README.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/native.rs
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md
+?? journal/sessions/0a0f7091-241a-4183-9178-98363e9eba5f/
+?? reports/bloc-fonctionnel-moteur.json
+?? reports/rapport-bloc-fonctionnel-moteur.md
+?? tools/r31_ablation.py
+?? tools/tests/test_r31_ablation.py
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre P0 moteur et la décision A5.4 reporté aux docs, capacités, manques et roadmap
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md", "old_string": "2. **DRVM — fait** : champ optionnel `bloc_fonctionnel` validé strictement dans `drave-core/src/drvm.rs` et `tools/drvm.py` (clés fermées, 10 refus nommés, anciens manifestes inchangés  … [1078 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Blocs fonctionnels (P0)** | champ optionnel `bloc_fonctionnel` DRVM validé Rust/Python (anciens manifestes inchangés, 175 + 14 tests) ; A/B réel MLP 224→2304→224 : écart max 3,1e-15, 0,991  … [779 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **A8.3e — défaut non tranché** : lot aligné sur le jeton fait, mais reste **opt-in** ; décider avec références unifiées ou garder opt-in → [backlog A8.3e](backlog/index.md).", "new_string": "-  … [516 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "1. **P0 — blocs fonctionnels, fait 19/12** : champ DRVM validé Rust/Python, A/B réel MLP 224→2304→224 (écart 3,1e-15, 0,991 ms matriciel vs 6,189 ms natif, ×6,24) ; reste exposer `Bloc`/moteur et … [1251 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12 suites** — [`DRVM`](rapport-bloc-fonctionnel-drvm.md) · [`P1`](rapport-ring-p1-sim.md) · [`A6.2`](rapport-a6.2-politique-quantifiee.md) · [`R31`](rapport-r31-diagnostic-sft.md) · [`R31b`](rapp … [603 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; echo '--- jobs'; ps -eo pid,etime,cmd | grep -E 'n1_neural_rsn.py (sft|eval)|r31_sft.py' | grep -v grep | head -5; tail -1 work/nuit-1218/n1-seed2/sft-seed2.log 2>/dev/null; cat work/r31-ablation/status.log 2>/dev/null; ls -lt work/r31-ablation/rapport-*.json 2> … [231 caractères tronqués]`
+
+  ```
+2801 reports/README.md
+--- jobs
+ 556361       12:11 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt --train work/n1-naturel-20x/train_mix20.jsonl --sortie work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2.pt --pas 8000 --lr 1e-5 --seed 2 --device cuda --maxlen 300
+ 556463       12:06 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/r31-ablation/train-pos.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --seed 1 --device cuda --max-octets 96 --sans-base --json work/r31-ablation/rapport-pos.json --sortie work/r31-ablation/q28-r31-ablation-pos.pt
+pas 3900 · perte 0.0889 · 713s
+évaluation finale...
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours (P0 moteur, A5.4 reporté, 1218/1695) et je committe P0 moteur
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-19, 18 h 10 HNE (R31 contraste apparié négatif ; A5.4 M2b/M3b + 2 ports en cours ; 1 217 fiches / 1 694 JSON)**", "new_string": "**Mis à jour : 2026-12-19, 23 h 25 HNE (P0 … [89 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Plan** : retest 4 JTAG, VJTAG/I2C, lien 40G ; P2-lite/M2-M3.", "new_string": "- **Plan** : **A5.4 reporté (décision humaine 19/12)** ; acquis P2-lite/M2-M3 ; retest 4 JTAG/VJTAG/I2C/lien 40G … [14 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC.", "new_string": "- **Prochaine action** : **reporté** — intervention matérielle NIC/AOC/optique pour le lien 40 … [22 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM validé + A/B MLP réel (×6,24) ; P1 ring hôte DRVF/`liste-h` (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée (+0,006 PPL dans le bruit) ; R31 diagno … [1245 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/bloc fonctionnel validé et A/B MLP réel ×6,24 ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 diagnostic + éval 112 + variante/contraste … [1634 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1217** / **1694** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1218** / **1695** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **A — le moteur** | A1–A8 mesurés ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2, P2-lite/M2-M3 ; A6.2 ÷10 local + politique quantifiée | **A5.4** NIC/AOC et 2 ports ; **A6.2** robustesse/30B ; **A … [410 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **A5.4** (NIC/AOC, 2 ports), **R31** (ablation positives/négatifs + early stop/checkpoints), **N1** (second seed/16k), **N2** (dette de domaine), **P0** (`Bloc`/moteur) →  … [394 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **A5.4 / FPGA** : quand le lien 40G tient-il ? → horloge 312,5 MHz et 3 liens DAC acquis ; isoler NIC/AOC et faire le design 2 ports ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md … [459 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "Les JSON sont décrits dans leur fiche ; [`INDEX.md`](INDEX.md) donne le titre de chaque fiche.", "new_string": "JSON décrits dans leur fiche ; [`INDEX.md`](INDEX.md) donne le titre de chaque fiche."}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2", "description": "Validate P0+A5.4 re … [103 caractères tronqués]`
+
+  ```
+2799 reports/README.md
+  en-cours · 1195 mots · 7 sections · 2 session(s) · 6 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · question sans ce qui la débloque (`→`) : **A5.4 / FPGA** : **reporté (décision humaine 19/12)** — hor
+  revue de documentation · 1218 fiche(s) · 1695 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7021 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-19)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige la question A5.4 (→), note A5.4 reporté dans la roadmap A et committe P0 moteur
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **A5.4 / FPGA** : **reporté (décision humaine 19/12)** — horloge 312,5 MHz et 3 liens DAC acquis ; lien NIC 0/2 en attente d'intervention NIC/AOC/optique ([fiche](../../reports/rapport-fpga-40 … [497 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "| **A — le moteur** | bus, DRVM/DRVF, trace/rejeu, ordonnanceur opt-in, A1–A8 mesurés ; P0 DRVM/bloc fonctionnel validé, A/B MLP réel ×6,24 ; P1 ring simulé 5 hops bit-exact ; A5.4 horloge 312,5  … [837 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git add drave-core/src/drvm.rs drave-core/src/native.rs docs/theorie/blocs-fonctionnels. … [813 caractères tronqués]`

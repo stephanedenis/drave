@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-19, 18 h 10 HNE (R31 contraste apparié négatif ; A5.4 M2b/M3b + 2 ports en cours ; 1 217 fiches / 1 694 JSON)**
+**Mis à jour : 2026-12-19, 23 h 25 HNE (P0 moteur + A5.4 reporté ; R31 ablations/N1 seed2 en cours ; 1 218 fiches / 1 695 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -10,13 +10,13 @@
 
 - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
 - **Rôle** : FPGA (A5.4), 40G/ring.
-- **Plan** : retest 4 JTAG, VJTAG/I2C, lien 40G ; P2-lite/M2-M3.
+- **Plan** : **A5.4 reporté (décision humaine 19/12)** ; acquis P2-lite/M2-M3 ; retest 4 JTAG/VJTAG/I2C/lien 40G en attente.
 - **Ambition** : lien 40G.
 - **Stratégie** : mesurer, consigner, isoler.
 - **Objectif final** : lien NIC mesuré.
 - **Ce qu'elle fait** : **horloge MAC/PCS 312,5 MHz** corrigée, **4/4 loopback** `0xA5A503E3`, **3 liens DAC** carte↔carte, **NIC 0/2** (`Disabled`) ; **P2-lite** MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 %, **tuile M2/M3** bit-exact up/down, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, cœur 224/221 MHz ([horloge](../../reports/rapport-fpga-40g-horloge-loopback.md), [poids fixe](../../reports/rapport-modele-poids-fixe-fpga.md), [tuile](../../reports/rapport-tuile-mlp-fpga.md)).
 - **Ce que font les autres** : pilotage docs/blocs fonctionnels/suites immédiates (session 40e0).
-- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC.
+- **Prochaine action** : **reporté** — intervention matérielle NIC/AOC/optique pour le lien 40G ; ne pas attendre.
 - **Bloquants** : NIC `phys_state Disabled` ; AOC/NIC 40G ; lien `1-3.3 QSFP0` non relu des deux côtés.
 - **Journal** : [la session](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/).
 
@@ -28,16 +28,17 @@
 - **Ambition** : documents vivants courts et exacts, décisions techniques écrites.
 - **Stratégie** : archiver les détails, référencer les fiches, valider par les portes Drave.
 - **Objectif final** : suites immédiates mesurées/écrites/committées, prochaine action unique par programme.
-- **Ce qu'elle fait** : P0 DRVM validé + A/B MLP réel (×6,24) ; P1 ring hôte DRVF/`liste-h` (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée (+0,006 PPL dans le bruit) ; R31 diagnostic + éval 112 + variante house-name négative (19/72, 31/72) + **contraste apparié lr 5e-5 négatif** (test 6/24 et 10/24, contrôles 56/72 et 46/72, codes 16/26) ; N1 20× (16/61, F1 0,5225) ; N2 3mo graine 2 + val appariée (négatif confirmé) ; docs mises à jour.
-- **Ce que font les autres** : session FPGA A5.4 ci-dessus ; session Coût en pause (Windows).
-- **Prochaine action** : valider/committer/pousser ; ensuite P0 `Bloc`/moteur, R31 ablation positives/négatifs + lr/early-stop/checkpoints, N1 second seed/16k, N2 dette de domaine.
+- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + **`Bloc.bloc_fonctionnel` structuré/résumé/garde moteur** (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 diagnostic + éval 112 + variante house-name + contraste apparié (négatifs) ; N1 20× (16/61, F1 0,5225) ; N2 3mo seed2 + val appariée (négatif) ; **R31 ablations + N1 seed2 en cours** ; A5.4 reporté.
+- **Ce que font les autres** : session FPGA A5.4 ci-dessus (reportée) ; session Coût en pause (Windows).
+- **Prochaine action** : attendre/finir ablations R31 et N1 seed2, puis N2 contrôle 1 époque, P0 premier profil exécutable, N2 dette de domaine ; committer/pousser.
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
 
 ## Ce qui est en cours
 
-- **Maintenant** : P0 DRVM/bloc fonctionnel validé et A/B MLP réel ×6,24 ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 diagnostic + éval 112 + variante/contraste apparié (contrôles 56/72, 46/72 ; test 6/24, 10/24) ; N1 20× positif (16/61, F1 0,5225) ; N2 3mo seed2 négatif + val appariée pire que large ; portes et revue ([roadmap](roadmap.md)).
-- **A5.4 — FPGA** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; tuile M2/M3 bit-exact, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz ; prochaine : 2 ports QSFP0+QSFP1, isoler NIC/AOC ([plan FPGA](../implantation/plan-blocs-fpga.md)).
+- **Maintenant** : P0 DRVM/bloc fonctionnel validé + A/B MLP réel ×6,24 + **moteur `Bloc`/garde** (176 tests) ; P1 ring hôte 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 diagnostic + éval 112 + variante/contraste apparié (contrôles 56/72, 46/72 ; test 6/24, 10/24) ; N1 20× positif (16/61, F1 0,5225) ; N2 3mo seed2 négatif + val appariée pire que large ; portes et revue ([roadmap](roadmap.md)).
+- **P0 moteur — fait 19/12** : `Bloc.bloc_fonctionnel` (9 champs) rempli par le parseur, résumé `Drvm::resume()`/`--drvm-inspect`, `Native::open`/`Drvm::en_gguf` refusent nommément les blocs fonctionnels non branchés ; 176 tests Rust verts, DRVM réel inchangé ([rapport](../../reports/rapport-bloc-fonctionnel-moteur.md)) ; reste premier profil exécutable.
+- **A5.4 — reporté (décision humaine 19/12)** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; tuile M2/M3 bit-exact, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz ; lien 40G en attente d'intervention NIC/AOC/optique ([plan FPGA](../implantation/plan-blocs-fpga.md)).
 - **MLP FPGA M2b/M3b** : fiche [`rapport-tuile-mlp-fpga.md`](../../reports/rapport-tuile-mlp-fpga.md) — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence, négatif en échec) ; bloc biais+ReLU+requantification 1 469 ALM, 41 DSP, 10 M20K, cœur ≈ 214 MHz ; extrapolation 855–982 M20K, 38 blocs 1 558 DSP ; prochaine : stockage résident + réduction multi-tuiles.
 - **Chantiers** : **C1**, **C2**, **C3**, **C4**, **C5**, **C6**, **C7** clos ou hors graphe — détails archivés ([archive](../archive/etat-detail-2026-12-19.md)), capacités résumées dans [`capacites.md`](capacites.md).
 - **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; 113 portes, 111 vertes / 2 rouges tolérées à la dernière passe.
@@ -48,7 +49,7 @@
 |---|---|---|
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1217** / **1694** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1218** / **1695** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **165** | `docs/**/*.md` |
 | dernière passe complète | **19/12 11 h 17** : 113 portes, 111 vertes, 2 rouges (`indice`, `melange`) | `work/portes/matin-1219/registre.txt` (local) |
 
@@ -56,18 +57,18 @@
 
 | chantier | état court | bloquant / prochaine action | page |
 |---|---|---|---|
-| **A — le moteur** | A1–A8 mesurés ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2, P2-lite/M2-M3 ; A6.2 ÷10 local + politique quantifiée | **A5.4** NIC/AOC et 2 ports ; **A6.2** robustesse/30B ; **A3.4** runtime Colab | [A](roadmap-a-moteur.md) |
+| **A — le moteur** | A1–A8 mesurés ; P0 `Bloc`/garde + A/B MLP réel ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2, P2-lite/M2-M3 ; A6.2 ÷10 local + politique quantifiée | **P0** premier profil exécutable ; **A5.4 reporté** (NIC/AOC/optique, intervention matérielle) ; **A6.2** robustesse/30B ; **A3.4** runtime Colab | [A](roadmap-a-moteur.md) |
 | **B — l'intelligence** | étage 1 : R0.7, B1–B12, I13 ; étage 2 : B13 partiel | **B10.3** encodeur ; **B13** T15/T132/T133 | [B](roadmap-b-intelligence.md) |
 | **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 neural 20× 16/61 F1 0,5225 (prototype) | **N1** second seed/16k ; **N2** 3mo 2 graines négatives + val appariée pire que large → dette de domaine ; **N4** zéro-shot ; **N6.6f** intégration ; N5 gelé | [N](roadmap-n-natif.md) |
 | **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 diagnostic + éval 112 + variante/contraste apparié | **R31** ablation positives/négatifs + lr/early-stop/checkpoints ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 
 ## Ce qui reste
 
-**Prochaine action** : **A5.4** (NIC/AOC, 2 ports), **R31** (ablation positives/négatifs + early stop/checkpoints), **N1** (second seed/16k), **N2** (dette de domaine), **P0** (`Bloc`/moteur) → détail et ordre dans [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **R31** (ablations positives/négatifs en cours), **N1** (second seed 20× en cours), **P0** (premier profil exécutable), **N2** (contrôle époques + dette de domaine), **A5.4 reporté** (intervention NIC/AOC/optique) → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 
-- **A5.4 / FPGA** : quand le lien 40G tient-il ? → horloge 312,5 MHz et 3 liens DAC acquis ; isoler NIC/AOC et faire le design 2 ports ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md), [backlog A5.4](backlog/A5.4-fpga.md)) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
+- **A5.4 / FPGA** : **reporté (décision humaine 19/12)** — horloge 312,5 MHz et 3 liens DAC acquis ; lien NIC 0/2 → intervention matérielle NIC/AOC/optique pour le lien 40G ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md), [backlog A5.4](backlog/A5.4-fpga.md)) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
 - **A3.4 / Colab** : compte fourni le 19/12 → valider l'accès/runtime et lancer la recette ([roadmap A](roadmap-a-moteur.md)).
 - **N1/N2** : N1 20× positif (16/61, F1 0,5225) mais 50 % exact non atteint ; N2 3mo 2 graines négatives et val appariée pire que large → N1 second seed/16k ; N2 dette de domaine (mélange réel, sous-corpus plus grand/curriculum) ([manques](manques.md)).
 - **Pensée / J4** : gold de pensée T15 et 41 désaccords → décision humaine ([manques](manques.md)).

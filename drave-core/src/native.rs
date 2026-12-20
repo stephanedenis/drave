@@ -86,6 +86,25 @@ pub struct Native {
 
 impl Native {
     pub fn open(d: &Drvm) -> Result<Self, ErreurDrvm> {
+        // Première règle du contrat `bloc_fonctionnel` au chargeur : le moteur
+        // natif n'exécute pas encore un bloc fonctionnel. Ses seules couches
+        // exposées sont la surface (`surface_entree`/`surface_sortie`), la trace
+        // interne est interdite par défaut et le profil actif est connu du
+        // manifeste (profils `matriciel`/`natif`, distincts des profils moteur
+        // `defaut`/`bloque`/`flou`/`court`). Refuser nommément plutôt que
+        // d'ignorer le contrat en silence.
+        for b in &d.blocs {
+            if let Some(bf) = &b.bloc_fonctionnel {
+                if bf.surface_seule() {
+                    return Err(ErreurDrvm(format!(
+                        "bloc fonctionnel non exécuté par le moteur natif : {} (surface {} -> {}, surface_exposee [{}], profil actif {} connu, trace interne interdite) : seul le contrat de surface est déclaré, l'exécution du bloc fonctionnel reste à brancher",
+                        b.id, bf.surface_entree, bf.surface_sortie,
+                        bf.surface_exposee.join(","), bf.profil_actif)));
+                }
+                return Err(ErreurDrvm(format!(
+                    "bloc fonctionnel hors contrat de surface dans le moteur natif : {}", b.id)));
+            }
+        }
         let arch = d.manifeste.get("model").and_then(|m| m.get("architecture"))
             .ok_or_else(|| ErreurDrvm("model.architecture absent : DRVM non natif".into()))?;
         let mut cfg = Cfg {

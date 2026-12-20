@@ -9,6 +9,7 @@
 - **A6.2 — robustesse et 30B** : int4 G=32 tient la porte ÷10 sur le corpus de référence (3/3 graines réelles), mais échoue hors corpus (FR +1,64 %, wikitext2 +1,58 %, corpus_en +1,75 %) ; calibration/alpha sans compromis EN+FR naïf ; **politique réentraînée gagne seulement 0,006 PPL EN/FR dans le bruit** (IC vs f32 inclut 0) ; latence CPU ×1,045 malgré flux ×51,2 ; **30B non relancé** → [politique quantifiée](../../reports/rapport-a6.2-politique-quantifiee.md), [int6/int4](../../reports/rapport-a6.2-flux-int6.md), [latence](../../reports/rapport-a6.2-latence.md), [calibration](../../reports/rapport-a6.2-int4-calibration.md).
 - **A3.4 — recette Colab non validée** : compte fourni le 19/12 ; l'accès/runtime et la recette restent à vérifier ([roadmap A](roadmap-a-moteur.md)).
 - **A8.3e — défaut non tranché** : lot aligné sur le jeton fait, mais reste **opt-in** ; décider avec références unifiées ou garder opt-in → [backlog A8.3e](backlog/index.md).
+- **P0 — noyau exécutable non branché** : `Bloc.bloc_fonctionnel` structuré, résumé inspect et garde `Native::open`/`en_gguf` en place (176 tests Rust) ; il manque un premier profil exécutable (matriciel surface, trace DRVF de surface/rejeu, refus des couches internes) → [rapport moteur](../../reports/rapport-bloc-fonctionnel-moteur.md).
 
 ## 2. Natif (N)
 

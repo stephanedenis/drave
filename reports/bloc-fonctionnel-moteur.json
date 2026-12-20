@@ -1,0 +1,110 @@
+{
+  "objet": "exposer bloc_fonctionnel structure dans Bloc et poser la premiere regle moteur/chargeur",
+  "question": "le contrat bloc_fonctionnel est-il conserve structure dans Bloc sans casser les anciens manifestes, et le moteur refuse-t-il nommement un bloc fonctionnel non branche ?",
+  "verdict": "oui",
+  "date": "2026-12-19",
+  "chiffres": {
+    "tests_rust_avant": 175,
+    "tests_rust_apres": 176,
+    "tests_rust_echecs": 0,
+    "test_duree_s": 0.34,
+    "drvm_reel_blocs": 19,
+    "drvm_reel_tenseurs": 126,
+    "drvm_reel_payload_octets": 47259392,
+    "drvm_reel_diff_lignes_inspect": 0,
+    "drvm_synthetique_octets": 800,
+    "drvm_synthetique_manifeste_octets": 674,
+    "champs_bloc_fonctionnel": 9
+  },
+  "mesures": [
+    {
+      "controle": "cargo_test_release",
+      "commande": "cargo test --release (drave-core)",
+      "resultat": "176 passed; 0 failed; 0 ignored; finished in 0.34s",
+      "code": 0
+    },
+    {
+      "controle": "cargo_build_release",
+      "commande": "cargo build --release (drave-core)",
+      "resultat": "Finished release profile",
+      "code": 0
+    },
+    {
+      "controle": "inspect_reel_avant_apres",
+      "commande": "drave --drvm-inspect work/n2h/base-propre.drvm",
+      "resultat": "146 lignes, diff 0 ligne, DRVM v0 · 19 blocs · 126 tenseurs · payload 47259392 o",
+      "code": 0
+    },
+    {
+      "controle": "inspect_synthetique",
+      "commande": "drave --drvm-inspect work/bloc-fonctionnel-moteur/bloc-fonctionnel-synthetique.drvm",
+      "resultat": "1 bloc(s) fonctionnel(s); bloc_fonctionnel b0 : surface surface->rsn · profils [matriciel,natif] actif=matriciel · couches [h0:relu,h1] · exposee [surface_entree,surface_sortie] · trace surface=true interne=false · tol=0.0001",
+      "code": 0
+    },
+    {
+      "controle": "refus_moteur_natif",
+      "commande": "drave --drvm-generate work/bloc-fonctionnel-moteur/bloc-fonctionnel-synthetique.drvm abc 4",
+      "resultat": "DRVM invalide : bloc fonctionnel non exécuté par le moteur natif : b0 ... seul le contrat de surface est déclaré, l'exécution du bloc fonctionnel reste à brancher",
+      "code": 3
+    },
+    {
+      "controle": "refus_trace_interne",
+      "commande": "drave --drvm-inspect work/bloc-fonctionnel-moteur/bloc-fonctionnel-invalide-trace-interne.drvm",
+      "resultat": "DRVM invalide : bloc_fonctionnel du bloc b0.trace.interne doit être false (trace interne par défaut refusée)",
+      "code": 3
+    },
+    {
+      "controle": "ancien_manifeste_unitaire",
+      "commande": "test drvm.rs le_champ_bloc_fonctionnel_est_optionnel_et_valide",
+      "resultat": "Bloc.bloc_fonctionnel == None et resume() == DRVM v0 · 1 blocs · 1 tenseurs · payload 4 o",
+      "code": 0
+    }
+  ],
+  "dispositif": {
+    "cpu_uniquement": true,
+    "gpu": false,
+    "fpga": false,
+    "depot": "Drave",
+    "fichiers_modifies": [
+      "drave-core/src/drvm.rs",
+      "drave-core/src/native.rs"
+    ],
+    "fixture_reelle": "work/n2h/base-propre.drvm",
+    "fixtures_synthetiques": [
+      "work/bloc-fonctionnel-moteur/bloc-fonctionnel-synthetique.drvm",
+      "work/bloc-fonctionnel-moteur/bloc-fonctionnel-invalide-trace-interne.drvm"
+    ]
+  },
+  "controle_negatif": {
+    "refus_trace_interne": "trace.interne=true refuse (code 3, message nomme la cle)",
+    "refus_moteur_non_branche": "bloc fonctionnel valide refuse par Native::open et en_gguf (code 3, message nomme le bloc, la surface exposee, le profil actif et la trace interne interdite)",
+    "refus_existants": "les 10 refus de validation du champ restent couverts par le test Rust",
+    "ancien_manifeste": "sans champ, comportement et sortie resume() inchanges"
+  },
+  "ce_qui_pourrait_le_rendre_faux": [
+    "la garde moteur refuse tout bloc_fonctionnel car le noyau d'execution du contrat n'est pas branche ; elle ne prouve pas l'equivalence fonctionnelle",
+    "le format texte de resume() n'est pas versionne",
+    "les tests de refus moteur utilisent un manifeste synthetique sans architecture",
+    "un seul DRVM synthetique porte le champ ; le DRVM reel n'en porte pas"
+  ],
+  "limites": [
+    "aucun noyau natif complet du contrat (pas de profil matriciel Rust, pas de trace/rejeu DRVF de surface, pas de chargement des couches internes)",
+    "regle livree = refus explicite, pas execution",
+    "pas de porte shell porte-bloc-fonctionnel.sh",
+    "tools/drvm.py non modifie (hors perimetre)"
+  ],
+  "prochaine_action": "brancher un premier profil executable du contrat dans le moteur (profil matriciel sur la surface, trace DRVF de surface, refus des couches internes), puis etendre l'A/B au modele complet",
+  "diff_etat_en_cours": "bloc_fonctionnel expose structure dans Bloc (drvm.rs) ; resume()/--drvm-inspect l'affiche ; regle moteur/GGUF : refus nomme d'executer un bloc fonctionnel surface seule non branche ; 176 tests Rust verts ; DRVM reel inchange.",
+  "commit": null,
+  "blocage": null,
+  "logs": [
+    "work/bloc-fonctionnel-moteur/cargo-test.log",
+    "work/bloc-fonctionnel-moteur/cargo-build.log",
+    "work/bloc-fonctionnel-moteur/inspect-avant.log",
+    "work/bloc-fonctionnel-moteur/inspect-apres.log",
+    "work/bloc-fonctionnel-moteur/inspect-diff.log",
+    "work/bloc-fonctionnel-moteur/inspect-synthetique.log",
+    "work/bloc-fonctionnel-moteur/refus-moteur.log",
+    "work/bloc-fonctionnel-moteur/refus-trace-interne.log"
+  ]
+}
