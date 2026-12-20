@@ -49,7 +49,7 @@
     },
     {
       "controle": "refus_trace_interne",
-      "commande": "drave --drvm-inspect work/bloc-fonctionnel-moteur/bloc-fonctionnel-invalide-trace-interne.drvm",
+      "commande": "drave --drvm-inspect work/bloc-fonctionnel-moteur/bloc-fonctionnel-invalide-trace-interne.drvm.invalide",
       "resultat": "DRVM invalide : bloc_fonctionnel du bloc b0.trace.interne doit être false (trace interne par défaut refusée)",
       "code": 3
     },
@@ -72,7 +72,7 @@
     "fixture_reelle": "work/n2h/base-propre.drvm",
     "fixtures_synthetiques": [
       "work/bloc-fonctionnel-moteur/bloc-fonctionnel-synthetique.drvm",
-      "work/bloc-fonctionnel-moteur/bloc-fonctionnel-invalide-trace-interne.drvm"
+      "work/bloc-fonctionnel-moteur/bloc-fonctionnel-invalide-trace-interne.drvm.invalide"
     ]
   },
   "controle_negatif": {

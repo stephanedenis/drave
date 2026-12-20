@@ -7,15 +7,15 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 26.6 h |
+| Durée | 28.7 h |
 | Tours | 4 |
-| Messages | 837 |
-| Appels d'outils | 1135 |
+| Messages | 928 |
+| Appels d'outils | 1216 |
 | Fichiers touchés | 10 |
-| Commandes | 860 |
-| Sous-agents | 0 |
+| Commandes | 917 |
+| Sous-agents | 2 |
 | Commits | 6 |
-| Compactages de contexte | 2 |
+| Compactages de contexte | 3 |
 
 ## Objectifs déclarés
 
@@ -144,13 +144,27 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ### Tour 4 — <goal_round> Objective: "Résoudre complètement le lien 40G A5.4 : diagnostiquer et corriger le lien NIC/AOC, obtenir les … [706 caractères tronqués]
 
-*1 appels d'outils.* Actions notables :
+*82 appels d'outils.* Actions notables :
 
 - job_output
+- bash — Build tiny I2C writer for AOC control byte 93
+- bash — Read tiny I2C writer top to restrict bus
+- bash — Write low-power override byte to AOC card ends and retest link
+- bash — Search x930613 docs for QSFP electrical/AC-coupling observations
+- bash — Inspect common mode settings and assignment options
+- bash — Search downloaded Intel assignment docs for common mode options
+- bash — Search transceiver manual pages for common mode settings
+- bash — Find transmitter common mode options in Stratix V manual pages
+- bash — Read AOC host interface figure and AC coupling requirements
+- bash — Compare historical functional e40 design parameters and QSF with ours
+- bash — Show e40 IP parameters in historical and current designs
+- bash — Read our current e40 wrapper/top parameters
+- bash — Read our e40.v generated wrapper parameters
+- … et 50 autres
 
 **Synthèse produite :**
 
-⏵ Récupération des octets 86/93 des AOC côté cartes
+⏵ Demande à l’utilisateur d’échanger AOC et DAC entre les deux cages sur chaque carte extrémité
 
 ## 3. Travail accompli
 
@@ -168,6 +182,11 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 20 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fpga-40g-horloge-loopback.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/fpga-40g-horloge-loopback.json` | 1 | 0 |
+
+### Sous-agents lancés
+
+- tour 4 — Inspecter photo carte Pikes Peak
+- tour 4 — Localiser cages QSFP photo
 
 ### Commandes exécutées (échantillon)
 
@@ -211,7 +230,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 820 autres
+- … et 877 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -339,7 +358,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ## 5. Erreurs rencontrées
 
-22 sorties en erreur ou divergentes. Les premières :
+25 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
 - **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 

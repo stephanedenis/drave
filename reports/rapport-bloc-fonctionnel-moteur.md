@@ -32,7 +32,7 @@ Tests/logs : `work/bloc-fonctionnel-moteur/{cargo-test.log,cargo-build.log,inspe
 | ancien DRVM réel | `drave --drvm-inspect work/n2h/base-propre.drvm` avant/après | code 0 ; 146 lignes ; diff vide ; `DRVM v0 · 19 blocs · 126 tenseurs · payload 47259392 o` |
 | DRVM synthétique | `drave --drvm-inspect work/bloc-fonctionnel-moteur/bloc-fonctionnel-synthetique.drvm` | code 0 ; ligne `1 bloc(s) fonctionnel(s)` + détail `bloc_fonctionnel b0 : surface surface->rsn · profils [matriciel,natif] actif=matriciel · couches [h0:relu,h1] · exposee [surface_entree,surface_sortie] · trace surface=true interne=false · tol=0.0001` |
 | refus moteur | `drave --drvm-generate work/.../bloc-fonctionnel-synthetique.drvm abc 4` | code 3 ; `bloc fonctionnel non exécuté par le moteur natif : b0 ...` |
-| refus trace interne | `drave --drvm-inspect work/.../bloc-fonctionnel-invalide-trace-interne.drvm` | code 3 ; `bloc_fonctionnel du bloc b0.trace.interne doit être false (trace interne par défaut refusée)` |
+| refus trace interne | `drave --drvm-inspect work/.../bloc-fonctionnel-invalide-trace-interne.drvm.invalide` | code 3 ; `bloc_fonctionnel du bloc b0.trace.interne doit être false (trace interne par défaut refusée)` |
 | test unitaire ancien manifeste | assertion dans `drvm.rs` | `bloc_fonctionnel.is_none()` et `resume()` == `DRVM v0 · 1 blocs · 1 tenseurs · payload 4 o` |
 
 ## 4. Limites et prochaine action

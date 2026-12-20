@@ -4,7 +4,7 @@
 
 | # | chantier | état | prochaine action |
 |---|---|---|---|
-| **R0.1–R0.3** | graphe de document, contrôleur, banc de lecture | ✅ | aucune (R0.4/R0.5 sont des négatifs clos) |
+| **R0.1–R0.3** | graphe de document, contrôleur, banc de lecture | ✅ | aucune (R0.4/R0.5 sont des négatifs clos) ; R0.1 graphe de document **51 pages**, R0.2 contrôleur, R0.3 banc de lecture |
 | **R0.6–R0.7** | pipeline de lecture, couche linguistique 9 niveaux / 398 langues | ✅ | R0.7 livré ; prochaine mesure : signature V14 multilingue |
 | **R1.1–R1.2** | fenêtre native, curriculum de contexte, tokenisation | 🔬 | R1.2-1024 = 2,6256 (point isolé) ; viser 1 000 octets stable ; R13 octets décidé |
 | **R2.1** | mémoire de travail/gist : table d'entités, concurrents, gist appris | 🔬 | 2 graines table 30/30, gist 93,3 %, gist160 46,7 %, 32 sections OOM ; à éprouver sur corpus réel |

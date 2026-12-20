@@ -1,12 +1,12 @@
 # En ce moment
 
-**Mis à jour : 2026-12-20, 14 h 45 HNE (N1 16k répliqué 2 graines ; passe complète des portes ; 1 233 fiches / 1 710 JSON)**
+**Mis à jour : 2026-12-20, 17 h 05 HNE (passe complète 114 portes : 112/2 après correction ; 1 233 fiches / 1 710 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
 ## Sessions en cours
 
-### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(active)*
+### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
 
 - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
 - **Rôle** : FPGA (A5.4), 40G/ring.
@@ -30,19 +30,19 @@
 - **Objectif final** : suites immédiates mesurées/écrites/committées, prochaine action unique par programme.
 - **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seule 2 graines 8/24, 72/72, 0 code ; **+57 docs : 9/24+9/24, 72/72, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code émis, seed2 9/24 72/72 → mitigé** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code → négatif, garder 5e-5** ; N1 20× **8k 2 graines (16/61 F1 0,5225 ; 14/61 F1 0,5165) + 16k 2 graines (reel 19/61 F1 0,5358 et 18/61 F1 0,560 ; nature 48/45 ; externe 51/53 ; gabarits 99,0–99,5/95,0–96,0 %) → réplication positive 2 graines, 50 % exact loin** ; N2 large **32k : val 2,7280 / test 2,7150, val appariée 2,86/2,68/2,80** (test bat réf. 10 époques 2,7368, val au-dessus) ; **hors-ligne H : porte verte, harnais 9 outils, banc 12 tâches (30B 11/12), 30B et bout en bout sous unshare, emballage/démo/manifeste** ; A5.4 reporté.
 - **Ce que font les autres** : session FPGA A5.4 ci-dessus (reportée) ; session Coût en pause (Windows).
-- **Prochaine action** : passe complète des 114 portes ; puis R31 supervision/refus conditionné (pas lr/volume) ; N2 40k/curriculum ; N1 lr/contrastif ou 24k ; P0 premier profil exécutable ; clôture à ≥18:10.
+- **Prochaine action** : passe complète 114 portes faite (corrections rejouées vertes) ; R31 supervision/refus conditionné (pas lr/volume) ; N2 40k/curriculum ; N1 lr/contrastif ou 24k ; P0 premier profil exécutable ; bilan 8h et clôture à ≥18:10.
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
 
 ## Ce qui est en cours
 
-- **Maintenant** : P0 DRVM/MLP ×6,24 + Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 (+0,006 PPL) ; R31 lr1e-4 négatif ; N1 16k 2 graines : reel 19/61 et 18/61 (F1 0,536/0,560), externe 51/53 → répliqué, 50 % loin ; N2 32k : 2,7280/2,7150 (test bat réf. 10 époques) ; hors-ligne H : 30B + harnais bout en bout, 30B 11/12 ; passe des 114 portes en cours ([roadmap](roadmap.md)).
+- **Maintenant** : P0 DRVM/MLP ×6,24 + Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 (+0,006 PPL) ; R31 lr1e-4 négatif ; N1 16k 2 graines : reel 19/61 et 18/61 (F1 0,536/0,560), externe 51/53 → répliqué, 50 % loin ; N2 32k : 2,7280/2,7150 (test bat réf. 10 époques) ; hors-ligne H : 30B + harnais bout en bout, 30B 11/12 ; passe 114 portes : 109 vertes, 2 tolérées, 3 corrigées/rejouées ([roadmap](roadmap.md)).
 - **P0 moteur — fait 19/12** : `Bloc.bloc_fonctionnel` (9 champs) rempli par le parseur, résumé `Drvm::resume()`/`--drvm-inspect`, `Native::open`/`Drvm::en_gguf` refusent nommément les blocs fonctionnels non branchés ; 176 tests Rust verts, DRVM réel inchangé ([rapport](../../reports/rapport-bloc-fonctionnel-moteur.md)) ; reste premier profil exécutable.
 - **Hors-ligne (H) — fait 20/12** : porte hors-ligne verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; **30 B vérifié sous `unshare -rn`** (réponse OK, externe bloqué) ; **bout en bout harnais+0.6B auto-démarré sous `unshare -rn`** (lit `note.md`, réponse correcte, externe bloqué) ; harnais local 9 outils allowlistés/sandbox/trace SHA ; banc 12 tâches (dont 2 réelles) : oracle 12/12, sans-outil 0/12, Qwen3-0.6B 4/12, Qwen3-30B-A3B 11/12 ([notice](../produit/hors-ligne.md), [porte](../../reports/rapport-hors-ligne-porte.md), [harnais](../../reports/rapport-harnais-local.md)).
 - **A5.4 — reporté (décision humaine 19/12)** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; tuile M2/M3 bit-exact, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz ; lien 40G en attente d'intervention NIC/AOC/optique ([plan FPGA](../implantation/plan-blocs-fpga.md)).
 - **MLP FPGA M2b/M3b** : fiche [`rapport-tuile-mlp-fpga.md`](../../reports/rapport-tuile-mlp-fpga.md) — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence, négatif en échec) ; bloc biais+ReLU+requantification 1 469 ALM, 41 DSP, 10 M20K, cœur ≈ 214 MHz ; extrapolation 855–982 M20K, 38 blocs 1 558 DSP ; prochaine : stockage résident + réduction multi-tuiles.
 - **Chantiers** : **C1**, **C2**, **C3**, **C4**, **C5**, **C6**, **C7** clos ou hors graphe — détails archivés ([archive](../archive/etat-detail-2026-12-19.md)), capacités résumées dans [`capacites.md`](capacites.md).
-- **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; **114 portes** (dernière passe complète : 113, 111 vertes / 2 rouges tolérées ; `porte-hors-ligne` ajoutée le 20/12, verte).
+- **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; **114 portes** (passe 20/12 14:52→16:57 : 109 vertes, 2 tolérées `indice`/`melange`, 3 transitoires `lecteur`/`n3-refus`/`sessions` corrigées et rejouées vertes → 112/2 effectif ; `porte-hors-ligne` verte 3 s).
 
 ## Les chiffres de l'état
 
@@ -52,7 +52,7 @@
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
 | fichiers / JSON de résultats | **1233** / **1710** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **166** | `docs/**/*.md` |
-| dernière passe complète | **19/12 11 h 17** : 113 portes, 111 vertes, 2 rouges (`indice`, `melange`) | `work/portes/matin-1219/registre.txt` (local) |
+| dernière passe complète | **20/12 14 h 52 → 16 h 57** : 114 portes, 109 vertes, 2 tolérées + 3 transitoires corrigées/rejouées vertes | `work/portes-1220-14h52/registre.txt` (local) |
 
 ## Les chantiers et leurs bloquants
 
@@ -66,7 +66,7 @@
 
 ## Ce qui reste
 
-**Prochaine action** : **passe complète des 114 portes** en cours ; **R31** supervision + refus conditionné ; **N2** 40k/curriculum ; **N1** lr/contrastif ou 24k ; **P0** premier profil exécutable ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **passe complète 114 portes** faite (corrections rejouées vertes) ; **R31** supervision + refus conditionné ; **N2** 40k/curriculum ; **N1** lr/contrastif ou 24k ; **P0** premier profil exécutable ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 

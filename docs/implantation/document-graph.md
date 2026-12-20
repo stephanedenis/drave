@@ -49,7 +49,7 @@ précisément la confusion qu'un contrôle doit attraper. Un span `[start, end)`
 | `stats` | le décompte par type, pour la porte |
 
 Le vocabulaire des types est **fermé** : `titre`, `section`, `paragraphe`, `liste`, `tableau`,
-`code`, `maths`, `figure`, `legende`, `note`, `blanc`. Le type `blanc` est émis par le cœur
+`code`, `maths`, `figure`, `legende`, `note`, `blanc`. Le type blanc est émis par le cœur
 (un `\n` entre deux régions), jamais par un parseur : c'est ce qui permet à la partition d'être
 exacte sans que chaque parseur ait à gérer les séparateurs.
 

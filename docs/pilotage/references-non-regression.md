@@ -1,9 +1,10 @@
 # Références de non-régression
 
 > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
-> passe complète : **19/12 matin (09 h 17 → 11 h 17) — 113 portes, 111 vertes, 2 rouges** :
-> `indice` (841 s) et `melange` (104 s) tolérées ; toutes les autres vertes (`lecteur`, `vision`,
-> `interlingua`, `codec-listes`, `rsn`, `n2`, `sessions`, `reflexe`). Le disque porte **113 portes**.
+> passe complète : **20/12 (14 h 52 → 16 h 57) — 114 portes, 109 vertes, 5 rouges** :
+> `indice` (870 s) et `melange` (109 s) tolérées ; 3 transitoires corrigées et rejouées vertes
+> (`lecteur` golds restaurés, `n3-refus` fixtures P0, `sessions` pause/heartbeat) → **112
+> vertes / 2 tolérées après correction**. Le disque porte **114 portes**.
 > **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
 ## 1. Ce qui se vérifie en une commande
@@ -53,6 +54,10 @@ de ce tableau est une régression : on la corrige avant de continuer.
 
 ## 5. Les passes précédentes
 
+- **Passe complète du 20/12 (14 h 52 → 16 h 57)** : **114 portes, 109 vertes, 5 rouges** —
+  2 tolérées (`indice` 870 s, `melange` 109 s) et 3 transitoires corrigées et rejouées vertes
+  (`lecteur`, `n3-refus`, `sessions`) ; `porte-hors-ligne` verte 3 s ; journal
+  `work/portes-1220-14h52/registre.txt`.
 - **Passe complète du matin du 19/12 (09 h 17 → 11 h 17)** : **113 portes, 111 vertes,
   2 rouges** — `indice` (841 s) et `melange` (104 s) tolérées ; `lecteur` verte, `vision` verte,
   `interlingua` verte, `codec-listes` verte, `rsn` 12 cas, `n2` verte, `sessions` et `reflexe`
