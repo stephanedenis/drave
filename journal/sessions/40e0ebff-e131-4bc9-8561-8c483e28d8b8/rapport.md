@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 38.0 h |
+| Durée | 38.2 h |
 | Tours | 13 |
-| Messages | 1459 |
-| Appels d'outils | 1666 |
-| Fichiers touchés | 103 |
-| Commandes | 1201 |
+| Messages | 1472 |
+| Appels d'outils | 1695 |
+| Fichiers touchés | 106 |
+| Commandes | 1214 |
 | Sous-agents | 76 |
-| Commits | 48 |
+| Commits | 49 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -546,7 +546,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ### Tour 13 — reporte A5.4 et enchaîne les autres prochaines actions sans attendre le lien
 
-*44 appels d'outils.* Actions notables :
+*73 appels d'outils.* Actions notables :
 
 - create_goal
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x-seed2.md`
@@ -562,11 +562,11 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - bash — Run R31 pos/neg ablations on GPU1
 - get_goal
 - update_goal
-- … et 29 autres
+- … et 58 autres
 
 **Synthèse produite :**
 
-⏵ Je corrige la question A5.4 (→), note A5.4 reporté dans la roadmap A et committe P0 moteur
+⏵ Je mets à jour en-cours (1219/1696, ablation R31) et committe le résultat neg-seul
 
 ## 3. Travail accompli
 
@@ -577,12 +577,12 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 3 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-b-intelligence.md` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 3 | 2 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 4 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 8 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 9 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 10 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 29 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 36 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -638,7 +638,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 6 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
@@ -656,7 +656,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_20x_train.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/prereg-etape0-maxoctets.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_gpu1.sh` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 12 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 14 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_cpu.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md` | 1 | 0 |
@@ -677,6 +677,9 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_ablation.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-ref-1ep.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_ref_1ep.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-ablation.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/prereg-neg-seed2.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/lancer_neg_seed2.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -799,7 +802,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1161 autres
+- … et 1174 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -927,7 +930,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ## 5. Erreurs rencontrées
 
-78 sorties en erreur ou divergentes. Les premières :
+79 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -995,4 +998,5 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - R31 VARIANTE — 48 exemples house-name présents/absents : négatif net (contrôles 19/72 et 31/72, codes 48/39 ; test 8/24 et 4/24) ; jeu contrastif apparié en pro
 - R31 CONTRASTE — jeu apparié même question/gist présent vs absent lr 5e-5 : mitigé (test 6/24 et 10/24 ; contrôles 56/72 et 46/72 ; codes 16/26), toujours sous l
 - P0 MOTEUR — Bloc.bloc_fonctionnel structuré, résumé --drvm-inspect, garde Native::open/en_gguf (176 tests Rust) ; A5.4 reporté sur décision humaine ; 1 218 fich
+- R31 ABLATION — négatifs seuls : test 8/24, contrôles 72/72, 0 code cible (critère primaire seed1 satisfait) ; positifs seuls 1/72 (66 codes) ; 1 219 fiches / 1 
 

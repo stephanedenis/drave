@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**23 commits** · **28 session(s)** · **6 thème(s)**
+**24 commits** · **28 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -16,7 +16,7 @@
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 10 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
-| moteur | 2 | [moteur.md](moteur.md) |
+| moteur | 3 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
 
@@ -27,7 +27,7 @@
 | `0bc13247-f398-4cf4-be8d-c661ce4a2480` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:32 | 0.1 h | [rapport](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/rapport.md) · [digest](../sessions/0bc13247-f398-4cf4-be8d-c661ce4a2480/digest.md) |
 | `2bd92eed-4661-42be-bb08-323586deef1c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 11:50 | 0.3 h | [rapport](../sessions/2bd92eed-4661-42be-bb08-323586deef1c/rapport.md) · [digest](../sessions/2bd92eed-4661-42be-bb08-323586deef1c/digest.md) |
 | `346583c5-dae2-454e-89a1-4a8382710b86` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 15:25 | 0.4 h | [rapport](../sessions/346583c5-dae2-454e-89a1-4a8382710b86/rapport.md) · [digest](../sessions/346583c5-dae2-454e-89a1-4a8382710b86/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 38.0 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 38.2 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `49e6f4de-1550-499a-80b3-87b764f4979c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 09:09 | 0.1 h | [rapport](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/rapport.md) · [digest](../sessions/49e6f4de-1550-499a-80b3-87b764f4979c/digest.md) |
 | `5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 04:17 | 0.1 h | [rapport](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/rapport.md) · [digest](../sessions/5c71fcf0-c2fd-4bd8-ae47-20da0a49dce1/digest.md) |
 | `62a94fc5-79cc-4706-8e2c-f3f26ca0c46d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 00:48 | 0.1 h | [rapport](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/rapport.md) · [digest](../sessions/62a94fc5-79cc-4706-8e2c-f3f26ca0c46d/digest.md) |
@@ -78,6 +78,7 @@
 | 17:23 | `e27a60d4c` | MLP FPGA M2b/M3b — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence) ; bloc post 1 469 ALM, 41 DSP, 10 M20K, cœur 214 MHz |
 | 17:44 | `88a395b90` | R31 VARIANTE — 48 exemples house-name présents/absents : négatif net (contrôles 19/72 et 31/72, codes 48/39 ; test 8/24 et 4/24) ; jeu contrastif apparié en prochaine action ; 1 216 fiches / 1 693 JSON |
 | 18:09 | `6fbd16e56` | R31 CONTRASTE — jeu apparié même question/gist présent vs absent lr 5e-5 : mitigé (test 6/24 et 10/24 ; contrôles 56/72 et 46/72 ; codes 16/26), toujours sous l'ablation → ablation + lr/early-stop ; 1 217 fiches / 1 694 JSON |
+| 23:22 | `04adc0e3b` | P0 MOTEUR — Bloc.bloc_fonctionnel structuré, résumé --drvm-inspect, garde Native::open/en_gguf (176 tests Rust) ; A5.4 reporté sur décision humaine ; 1 218 fiches / 1 695 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

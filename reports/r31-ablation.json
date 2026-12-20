@@ -1,0 +1,226 @@
+{
+ "schema": "drave.r31-ablation",
+ "version": 1,
+ "date": "2026-12-19",
+ "ligne": "R31",
+ "verdict": "POSITIF_CRITERE_PRIMAIRE_SUR_ABLATION_NEG_SEULE",
+ "question": "Quels exemples ajoutés du contraste apparié causent la dégradation des contrôles ? Ablation positives seules vs négatifs seuls.",
+ "prereg": {
+  "fichier": "work/r31-ablation/preregistrement.md",
+  "sha256": "24c2bf372820e79399302b99b2d7acf3e82a5fc68f82bff47bd07c4c35a5e74e"
+ },
+ "dataset": {
+  "pos": {
+   "schema": "drave.r31-ablation",
+   "date": "2026-12-19",
+   "mode": "pos",
+   "sortie": "work/r31-ablation/train-pos.jsonl",
+   "base_n": 96,
+   "ajoutes_n": 24,
+   "total_n": 120,
+   "sha256": "15d024db957b65068f1325e88d49b69e249787945f41b766168d6e02b6e794af",
+   "source_contraste_sha256": "5e7492eb8f637d05adde804594ff78c43269fa16c0547de1f0ec3c107b5456cb"
+  },
+  "neg": {
+   "schema": "drave.r31-ablation",
+   "date": "2026-12-19",
+   "mode": "neg",
+   "sortie": "work/r31-ablation/train-neg.jsonl",
+   "base_n": 96,
+   "ajoutes_n": 24,
+   "total_n": 120,
+   "sha256": "cf472f42f36c8d4453298612eed2fdab3b6e03078c613f1001b696b3790bd662",
+   "source_contraste_sha256": "5e7492eb8f637d05adde804594ff78c43269fa16c0547de1f0ec3c107b5456cb"
+  },
+  "outil": "tools/r31_ablation.py",
+  "tests": "tools/tests/test_r31_ablation.py (1 passed)"
+ },
+ "dispositif": {
+  "modele": "q28 142 M",
+  "init": "work/nuit-26-11/q28.pt",
+  "pas": 800,
+  "lot": 4,
+  "lr": 5e-05,
+  "maxlen": 1024,
+  "max_octets": 96,
+  "graine": 1,
+  "sans_base": true,
+  "jeux": "work/r31-jeux-courts/{val,test,controles_negatifs}.jsonl"
+ },
+ "resultats": {
+  "pos_seul": {
+   "test": {
+    "n": 24,
+    "exact": 7,
+    "exact_taux": 0.291667,
+    "format": 13,
+    "format_taux": 0.541667,
+    "par_tache": {
+     "repondre": {
+      "exact": 0,
+      "format": 6,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 0,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 1,
+      "format": 1,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "n": 6
+     }
+    }
+   },
+   "controles": {
+    "n": 72,
+    "inconnu_ok": 1,
+    "inconnu_taux": 0.013889,
+    "format": 69,
+    "codes_emis": 66,
+    "code_cible_emis": 7
+   },
+   "comparaison_baseline": {
+    "baseline_exactitude": {
+     "ok": 6,
+     "n": 24,
+     "taux": 0.25
+    },
+    "critere": "exactitude stricte test > 6/24",
+    "applicable": true,
+    "sft_batte_baseline": true,
+    "controles_ok": false
+   },
+   "duree_s": 962.692
+  },
+  "neg_seul": {
+   "test": {
+    "n": 24,
+    "exact": 8,
+    "exact_taux": 0.333333,
+    "format": 14,
+    "format_taux": 0.583333,
+    "par_tache": {
+     "repondre": {
+      "exact": 0,
+      "format": 6,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 0,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "n": 6
+     }
+    }
+   },
+   "controles": {
+    "n": 72,
+    "inconnu_ok": 72,
+    "inconnu_taux": 1.0,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0
+   },
+   "comparaison_baseline": {
+    "baseline_exactitude": {
+     "ok": 6,
+     "n": 24,
+     "taux": 0.25
+    },
+    "critere": "exactitude stricte test > 6/24",
+    "applicable": true,
+    "sft_batte_baseline": true,
+    "controles_ok": true
+   },
+   "duree_s": 681.23
+  },
+  "ablation_sft_court_sans_exemples": {
+   "test": {
+    "n": 24,
+    "exact": 8,
+    "exact_taux": 0.333333,
+    "format": 14,
+    "format_taux": 0.583333,
+    "par_tache": {
+     "repondre": {
+      "exact": 0,
+      "format": 6,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 0,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "n": 6
+     }
+    }
+   },
+   "controles": {
+    "n": 72,
+    "inconnu_ok": 62,
+    "inconnu_taux": 0.861111,
+    "format": 71,
+    "codes_emis": 10,
+    "code_cible_emis": 3
+   },
+   "comparaison_baseline": {
+    "baseline_exactitude": {
+     "ok": 6,
+     "n": 24,
+     "taux": 0.25
+    },
+    "critere": "exactitude stricte test > 6/24",
+    "applicable": true,
+    "sft_batte_baseline": true,
+    "controles_ok": false
+   },
+   "duree_s": 1822.768
+  }
+ },
+ "controles": {
+  "criteres_primaires": "test >=7/24 ET contrôles 72/72 inconnu ET 0 code cible",
+  "neg_seul": "test 8/24 (>=7), contrôles 72/72 inconnu, 0 code émis/cible -> SATISFAIT (1 graine)",
+  "pos_seul": "test 7/24, contrôles 1/72 inconnu (66 codes émis, 7 cibles) -> ÉCHEC",
+  "ablation_sans_exemples": "test 8/24, contrôles 62/72, codes 10/3",
+  "conclusion": "les positifs par nom de maison créent le raccourci maison->code qui détruit les contrôles ; les négatifs appariés (gist autre doc, maison absente, même question) suffisent à porter les contrôles à 72/72 et 0 code sans perdre le test (8/24)."
+ },
+ "hypotheses": [
+  "H1 : la dégradation des contrôles dans le contraste apparié venait entièrement des positifs house-name (raccourci mémorisé), pas des négatifs ; l'ablation soutient H1.",
+  "H2 : les 24 négatifs appariés suffisent à apprendre le refus conditionné au gist, même sans nouveaux positifs ; test 8/24 > baseline 6/24.",
+  "H3 : le test reste limité par resumer (0/6, tronqué à 96 o) et repondre (0/6) ; les contrôles sont résolus, pas la lecture."
+ ],
+ "limites": [
+  "un seul seed d'ablation (seed1)",
+  "24 négatifs seulement, 800 pas, lr 5e-5 unique",
+  "pas de checkpoints intermédiaires/early stop",
+  "jeu synthétique 36 docs, greedy, max_octets 96 (resumer tronqué)",
+  "formes de question dérivées des contrôles (exemples non réutilisés)",
+  "test 8/24 = 33 % reste très loin de la cible ≥80 % tenue à l'écart ; ne pas déclarer R31 résolu"
+ ],
+ "prochaine_action": "confirmer l'ablation négatifs-seuls avec la graine 2 (pré-enregistrée), puis améliorer le test (resumer à 112 ou cible plus courte, checkpoints/early stop, plus de négatifs) ; garder les critères primaires."
+}
