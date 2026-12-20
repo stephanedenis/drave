@@ -1,0 +1,164 @@
+{
+ "schema": "drave.n1-40k-20x-16k",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "N1",
+ "verdict": "POSITIF_SEED1_16K_REEL_19_SUR_61_F1_0_5358_EXTERNE_51_SUR_500_MEILLEUR_MAIS_50_POURCENT_LOIN",
+ "question": "Doubler les pas du 20× (8k→16k, ≈0,49→0,98 époque) améliore-t-il reel/nature/externe ou survient-il un sur-apprentissage/plateau ?",
+ "prereg": {
+  "fichier": "work/hors-ligne-8h/prereg-n1-16k.md",
+  "sha256": "54414a4dbabf84d4dcb95d6a9d1d2edf4fc7c89a43212d35384abb04bcb4e3e8"
+ },
+ "dispositif": {
+  "init": "work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt",
+  "train": "work/n1-naturel-20x/train_mix20.jsonl",
+  "pas": 16000,
+  "lot": 4,
+  "lr": 1e-05,
+  "seed": 1,
+  "maxlen": 300,
+  "duree_s": 3129.7,
+  "checkpoint": "work/nuit-1218/n1-16k/q28_nat10_40k_20x_16k.pt",
+  "checkpoint_sha256": "20594a300a95965380a807bc31f33758eeca6ba836180b1858480a679c7d7643",
+  "gpu": "0",
+  "eval_max_octets": 320
+ },
+ "resultats": {
+  "seed16k": {
+   "reel64": {
+    "n": 61,
+    "exact": 19,
+    "exact_taux": 0.3115,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.5358
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 48,
+    "exact_taux": 0.16,
+    "parse": 300,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4377
+   },
+   "externe": {
+    "n": 500,
+    "exact": 51,
+    "exact_taux": 0.102,
+    "parse": 500,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4058
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 198,
+    "exact_taux": 0.99,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9908
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 190,
+    "exact_taux": 0.95,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9659
+   }
+  },
+  "seed1_8k": {
+   "reel64": {
+    "n": 61,
+    "exact": 16,
+    "exact_taux": 0.2623,
+    "parse_taux": 1.0,
+    "f1_faits": 0.5225
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 48,
+    "exact_taux": 0.16,
+    "parse_taux": 1.0,
+    "f1_faits": 0.435
+   },
+   "externe": {
+    "n": 500,
+    "exact": 43,
+    "exact_taux": 0.086,
+    "parse_taux": 0.996,
+    "f1_faits": 0.3851
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 198,
+    "exact_taux": 0.99,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9963
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 193,
+    "exact_taux": 0.965,
+    "parse_taux": 1.0,
+    "f1_faits": 0.972
+   }
+  },
+  "seed2_8k": {
+   "reel64": {
+    "n": 61,
+    "exact": 14,
+    "exact_taux": 0.2295,
+    "parse_taux": 1.0,
+    "f1_faits": 0.5165
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 43,
+    "exact_taux": 0.1433,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4391
+   },
+   "externe": {
+    "n": 500,
+    "exact": 38,
+    "exact_taux": 0.076,
+    "parse_taux": 0.996,
+    "f1_faits": 0.3932
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 199,
+    "exact_taux": 0.995,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9982
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 192,
+    "exact_taux": 0.96,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9738
+   }
+  },
+  "references_3_seeds_40k_45k": {
+   "reel_exact": "14,33 ± 1,53",
+   "reel_f1": "0,4935 ± 0,0116",
+   "naturel_exact": "43,67 ± 1,53",
+   "externe_exact": "35,67 ± 3,51"
+  }
+ },
+ "controles": {
+  "critere_pre_enregistre": "exact reel >=14/61 OU litterature >42/300 avec gabarits >=90 % et parse 61/61",
+  "seed16k": "reel 19/61 >=14 ET nature 48/300 >42 ; gabarits random 99,0 %, lexical 95,0 % (>=90 %) ; parse 61/61 ; critere satisfait",
+  "fuite_test_reel": "0/61 (meme corpus, mesuree anterieurement)",
+  "base_non_entrainee": "0/24 et 0/72 publiee",
+  "comparaison_8k": "reel 19 vs 16 et 14 ; externe 51 vs 43 et 38 ; nature 48 vs 48 et 43 ; gabarits legerement sous seed1/seed2 (190 vs 193/192 lexical)"
+ },
+ "conclusion": "Le contrôle 16k améliore le réel (19/61, F1 0,5358 vs 16/61 et 14/61), l’externe (51/500, F1 0,4058 vs 43/38) et égale le meilleur naturel (48/300) ; les gabarits restent ≥95 % mais baissent légèrement (190 vs 193/192 lexical, 198 vs 198/199 random). Critère pré-enregistré satisfait ; le seuil 50 % exact reste très loin (31,1 % réel, 16 % naturel, 10,2 % externe) et N1 classique reste défaut. Un seul seed 16k.",
+ "limites": [
+  "un seul seed 16k, un lr/init, volume et epoques confondus",
+  "pas de second seed 16k ; gabarits legerement en baisse",
+  "PPL non mesuree, pas de gold humain ; 50 % exact loin"
+ ],
+ "prochaine_action": "second seed 16k ou lr/objectif contrastif ; viser 50 % exact reel/litt. sans perdre les gabarits ; garder N1 classique défaut."
+}

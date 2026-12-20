@@ -15,13 +15,13 @@ from tools import banc_harnais_local as B  # noqa: E402
 class TestBancHarnaisLocal(unittest.TestCase):
     def test_oracle_passe_toutes_les_taches(self):
         d = B.executer_banc("oracle")
-        self.assertEqual(d["n"], 10)
-        self.assertEqual(d["reussis"], 10, d)
+        self.assertEqual(d["n"], 12)
+        self.assertEqual(d["reussis"], 12, d)
         self.assertEqual(d["taux"], 1.0)
 
     def test_vide_echoue_toutes_les_taches(self):
         d = B.executer_banc("vide")
-        self.assertEqual(d["n"], 10)
+        self.assertEqual(d["n"], 12)
         self.assertEqual(d["reussis"], 0, d)
         self.assertEqual(d["taux"], 0.0)
 

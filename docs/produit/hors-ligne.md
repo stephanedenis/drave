@@ -4,7 +4,7 @@
 > reste hors ligne par défaut ; une **porte hors-ligne** prouve dans un namespace réseau coupé que
 > le réseau externe est bloqué, que le harnais et le modèle local tournent sur la boucle locale ; un
 > **harnais local minimal** exécute des outils allowlistés dans une sandbox avec trace SHA et un
-> **banc de 10 tâches** (oracle 10/10, sans-outil 0/10, Qwen3-0.6B 4/10, Qwen3-30B-A3B 9/10).
+> **banc de 12 tâches** (dont 2 réelles ; oracle 12/12, sans-outil 0/12, Qwen3-0.6B 4/12, Qwen3-30B-A3B 11/12).
 > Le modèle natif Drave reste un programme de recherche (W4) ; ce harnais utilise un modèle local
 > Apache-2.0 comme béquille et les outils locaux de Drave. Ne pas charger pour une tâche précise :
 > lire la section utile.
@@ -16,8 +16,8 @@
 | **CLI produit par défaut hors ligne** : analyse heuristique CPU, aucune socket | test avec `socket.socket` interdit + namespace réseau |
 | **Réseau externe bloqué** dans `unshare -rn`, boucle locale autorisée | porte `porte-hors-ligne` : `1.1.1.1:80` → `Network is unreachable` |
 | **Moteur local** : `drave --drvm-inspect` lit un DRVM sans réseau | 19 blocs / 126 tenseurs |
-| **Harnais local** : 9 outils allowlistés, sandbox, refus nommés, trace SHA | 7 tests + banc 10 tâches |
-| **Modèle local** : Qwen3-0.6B et Qwen3-30B-A3B (Apache-2.0) via `llama.cpp` sur `127.0.0.1` | porte 0,6 B verte ; 30 B 9/10 au banc |
+| **Harnais local** : 9 outils allowlistés, sandbox, refus nommés, trace SHA | 8 tests + banc 12 tâches (dont 2 réelles) |
+| **Modèle local** : Qwen3-0.6B et Qwen3-30B-A3B (Apache-2.0) via `llama.cpp` sur `127.0.0.1` | porte 0,6 B verte ; 30 B 11/12 au banc |
 
 La **seule** sortie réseau du produit reste l'option explicite `--tagger` (API DeepSeek, clé et réseau) ;
 elle n'est jamais utilisée par défaut ni par le harnais hors-ligne.
@@ -28,7 +28,7 @@ elle n'est jamais utilisée par défaut ni par le harnais hors-ligne.
 # 1) porte hors-ligne (sockets produit, namespace réseau, CLI, drave inspect, harnais, modèle 0,6 B)
 bash tools/porte-hors-ligne.sh --json work/hors-ligne-8h/logs/porte-w0.json
 
-# 2) banc hors-ligne 10 tâches (oracle = plomberie, vide = sans outil, llama = modèle local)
+# 2) banc hors-ligne 12 tâches (oracle = plomberie, vide = sans outil, llama = modèle local)
 python3 tools/banc_harnais_local.py --backend oracle
 python3 tools/banc_harnais_local.py --backend vide
 python3 tools/banc_harnais_local.py --backend llama \
@@ -82,9 +82,10 @@ sont déclarées dans un JSON `{"nom": ["exécutable", "arg", …]}` ; aucune co
 
 - Ce n'est pas le **modèle natif Drave** qui conduit le harnais : le cerveau est un Qwen3 local
   (béquille hors-ligne) ; `drave` fournit le moteur, l'inspection DRVM et les portes.
-- Les 10 tâches du banc sont **courtes et synthétiques** ; une seule graine déterministe (température 0),
-  pas de vraie planification longue ni de mémoire persistante ; l'oracle 10/10 est un contrôle de
-  plomberie, pas un résultat de modèle ; `vide` 0/10 est une baseline sans agent.
+- Les 12 tâches du banc sont **courtes** (8 synthétiques, 2 Drave, 2 réelles copiées du dépôt) ; une
+  seule graine déterministe (température 0), pas de vraie planification longue ni de mémoire
+  persistante ; l'oracle 12/12 est un contrôle de plomberie, pas un résultat de modèle ; `vide` 0/12
+  est une baseline sans agent.
 - La porte hors-ligne ajoute `porte-hors-ligne` (**114 portes** au total) ; elle n'a pas encore été
   incluse dans une passe complète (dernière passe complète : 113 portes, 19/12 11 h 17).
 

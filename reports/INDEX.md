@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1226 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1227 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -348,7 +348,7 @@
 | [rapport-greffon.md](rapport-greffon.md) | Greffon : plomberie d'apprentissage |
 | [rapport-gros-modeles-spikes.md](rapport-gros-modeles-spikes.md) | Les plus gros modèles spike publics — le Nord 1,088B tourne (PPL 458), le 618M fait 266, le 140M 415 ; le SpikeGPT 216M reste le meilleur (201) et le 7B n'a pas de poids |
 | [rapport-habituation.md](rapport-habituation.md) | L'habituation (soustraire le passé) n'apporte RIEN — le réseau calcule déjà la différence |
-| [rapport-harnais-local.md](rapport-harnais-local.md) | Harnais local hors-ligne — 10 tâches sandbox : oracle 10/10, sans-outil 0/10, Qwen3-0.6B 4/10, Qwen3-30B-A3B 9/10 |
+| [rapport-harnais-local.md](rapport-harnais-local.md) | Harnais local hors-ligne — 12 tâches (dont 2 réelles) : oracle 12/12, sans-outil 0/12, Qwen3-0.6B 4/12, Qwen3-30B-A3B 11/12 |
 | [rapport-harnais.md](rapport-harnais.md) | Drave — harnais de test : qualité et débit variable |
 | [rapport-hauru-local.md](rapport-hauru-local.md) | Je suis sur Hauru : la NIC est locale, `phys_state: Disabled` sur les deux ports |
 | [rapport-hc-permutation.md](rapport-hc-permutation.md) | Hyper-connexions de V4-Flash : les 16 connexions sont une PERMUTATION |
@@ -511,6 +511,7 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-40k-20x-16k.md](rapport-n1-40k-20x-16k.md) | N1 20× contrôle 16k — réel 19/61 (F1 0,5358), externe 51/500 (F1 0,4058), nature 48/300 : positif, 50 % exact toujours loin |
 | [rapport-n1-40k-20x-seed2.md](rapport-n1-40k-20x-seed2.md) | N1 20× graine 2 — réplication positive du critère pré-enregistré (14/61, F1 0,5165) |
 | [rapport-n1-40k-20x.md](rapport-n1-40k-20x.md) | N1 neural 40k sur corpus naturel plus grand (60 948) — positif pré-enregistré, seuil global non atteint |
 | [rapport-n1-40k-48k.md](rapport-n1-40k-48k.md) | N1 neural nat10 — continuation 40k/48k : 14/61 exact réel à 40k, 45/300 littérature à 48k |

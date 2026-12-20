@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""banc_harnais_local.py — 8 tâches sandbox pour mesurer le harnais local hors-ligne.
+"""banc_harnais_local.py — 12 tâches sandbox pour mesurer le harnais local hors-ligne.
 
 Chaque tâche fournit un prompt et une acceptation **indépendante** exécutée par le banc
 (pas par le harnais). Backends :
@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import socket
 import subprocess
 import sys
@@ -162,6 +163,36 @@ def taches() -> list[dict]:
         ok = inspecte and "19" in fin
         return ok, f"inspecter_19_blocs={inspecte}, final_19={'19' in fin}"
 
+    def seed_reel_lire(sb: pathlib.Path) -> None:
+        src = RACINE / "docs/produit/exemples.md"
+        texte = src.read_text(encoding="utf-8")
+        titre = texte.splitlines()[0].lstrip("# ").strip()
+        _ecrire(sb / "doc.md", texte)
+        _ecrire(sb.parent / "attendu-titre.txt", titre)
+
+    def acc_reel_lire(sb: pathlib.Path, r: dict) -> tuple[bool, str]:
+        fin = r.get("final") or ""
+        titre = (sb.parent / "attendu-titre.txt").read_text(encoding="utf-8")
+        lu = any(t.get("outil") == "lire" and (t.get("observation") or {}).get("ok")
+                 for t in r.get("trace", []))
+        ok = titre.lower() in fin.lower() and lu
+        return ok, f"titre_copie={titre.lower() in fin.lower()}, outil_lire={lu}, titre={titre[:60]!r}"
+
+    def seed_reel_chercher(sb: pathlib.Path) -> None:
+        src = RACINE / "docs/produit/hors-ligne.md"
+        texte = src.read_text(encoding="utf-8")
+        _ecrire(sb / "doc.md", texte)
+        m = re.search(r"banc de (\d+) tâches", texte)
+        _ecrire(sb.parent / "attendu-nombre.txt", m.group(1) if m else "?")
+
+    def acc_reel_chercher(sb: pathlib.Path, r: dict) -> tuple[bool, str]:
+        fin = r.get("final") or ""
+        attendu = (sb.parent / "attendu-nombre.txt").read_text(encoding="utf-8")
+        cherche = any(t.get("outil") == "chercher" and (t.get("observation") or {}).get("ok")
+                      for t in r.get("trace", []))
+        ok = attendu in fin and cherche
+        return ok, f"nombre={attendu}, final_ok={attendu in fin}, outil_chercher={cherche}"
+
     return [
         {"nom": "lire_repondre",
          "prompt": "Lis note.md et réponds en une phrase : de quelle couleur est la clé ?",
@@ -219,6 +250,16 @@ def taches() -> list[dict]:
          "seed": seed_inspecter, "acceptation": acc_inspecter,
          "oracle": [{"outil": "inspecter", "args": {"chemin": "modele.drvm"}},
                     {"final": "Le modèle contient 19 blocs."}]},
+        {"nom": "reel_lire_titre",
+         "prompt": "Lis doc.md et recopie exactement son titre (première ligne de niveau 1, sans le #).",
+         "seed": seed_reel_lire, "acceptation": acc_reel_lire,
+         "oracle": [{"outil": "lire", "args": {"chemin": "doc.md"}},
+                    {"final": "Dix exemples d'analyse, commentés"}]},
+        {"nom": "reel_chercher_banc",
+         "prompt": "Dans doc.md, cherche avec l'outil chercher le nombre de tâches du banc hors-ligne et réponds par ce nombre.",
+         "seed": seed_reel_chercher, "acceptation": acc_reel_chercher,
+         "oracle": [{"outil": "chercher", "args": {"motif": "banc de \\d+ tâches", "dossier": "."}},
+                    {"final": "Le banc comporte 12 tâches."}]},
     ]
 
 
@@ -282,10 +323,12 @@ def _json_strict(chemin: pathlib.Path, data: dict) -> None:
 class ServeurLlama:
     """Démarre llama-server sur la boucle locale pour la durée du banc, puis l'arrête."""
 
-    def __init__(self, modele: str, ctx: int = 4096, args_extra: list[str] | None = None) -> None:
+    def __init__(self, modele: str, ctx: int = 4096, args_extra: list[str] | None = None,
+                 ngl: int = 99) -> None:
         self.modele = modele
         self.ctx = ctx
         self.args_extra = args_extra or []
+        self.ngl = ngl
         self.proc: subprocess.Popen | None = None
         self.port = 0
         self.log = tempfile.NamedTemporaryFile(prefix="banc-llama-", suffix=".log",
@@ -300,8 +343,8 @@ class ServeurLlama:
             s.bind(("127.0.0.1", 0))
             self.port = s.getsockname()[1]
         cmd = [LLAMA_SERVER, "-m", self.modele, "--host", "127.0.0.1",
-               "--port", str(self.port), "-c", str(self.ctx), "-ngl", "99", "--no-webui",
-               *self.args_extra]
+               "--port", str(self.port), "-c", str(self.ctx), "-ngl", str(self.ngl),
+               "--no-webui", *self.args_extra]
         self.proc = subprocess.Popen(cmd, stdout=self.log, stderr=subprocess.STDOUT)
         t0 = time.time()
         while time.time() - t0 < 180:
@@ -333,6 +376,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base-url", default=None)
     ap.add_argument("--modele", default="local")
     ap.add_argument("--llama-arg", action="append", default=[])
+    ap.add_argument("--llama-ngl", type=int, default=99,
+                    help="couches GPU pour llama-server (0 = CPU)")
     ap.add_argument("--ctx", type=int, default=4096)
     ap.add_argument("--max-etapes", type=int, default=6)
     ap.add_argument("--timeout-s", type=int, default=180)
@@ -340,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     try:
         if a.backend == "llama" and a.llama_modele:
-            with ServeurLlama(a.llama_modele, a.ctx, a.llama_arg) as srv:
+            with ServeurLlama(a.llama_modele, a.ctx, a.llama_arg, a.llama_ngl) as srv:
                 d = executer_banc("llama", base_url=f"http://127.0.0.1:{srv.port}",
                                   modele=a.modele, max_etapes=a.max_etapes,
                                   timeout_s=a.timeout_s)

@@ -46,6 +46,19 @@ NOMS_EXTRA = (
     "Renard", "Simon", "Thomas", "Urbain", "Vidal", "Weber", "Xavier", "Yves",
     "Zola", "Alain", "Bruno", "Claude",
 )
+NOMS_LONG = NOMS_EXTRA + (
+    "Alberic", "Beltran", "Cyprien", "Damien", "Eloi", "Fulbert", "Gaspard", "Hilaire",
+    "Ignace", "Jocelyn", "Kevin", "Lubin", "Marius", "Narcisse", "Octave", "Pascal",
+    "Quentin", "Romain", "Sébastien", "Thibault", "Ulysse", "Valentin", "Wilfried",
+    "Xénon", "Yannick", "Zacharie", "Adeline", "Bérénice", "Capucine", "Delphine",
+    "Eulalie", "Félicie", "Gwenaëlle", "Hortense", "Irène", "Joséphine", "Karine",
+    "Léonie", "Mathilde", "Noémie", "Ophélie", "Pascale", "Quitterie", "Rosalie",
+    "Séverine", "Thérèse", "Ursule", "Véronique", "Wanda", "Xavière", "Yolande",
+    "Zoé", "Ambroise", "Blandine", "Côme", "Diane", "Eugène", "Fortuné", "Gisèle",
+    "Hippolyte", "Inès", "Jérôme", "Kilian", "Laure", "Maël", "Nadia", "Oscar",
+    "Pauline", "Quentin", "Raphaël", "Solange", "Tristan", "Ugo", "Victoire",
+    "William", "Ximène", "Yann", "Zélie", "Amaël", "Balthazar", "Clémence",
+)
 
 
 def hache(texte: str) -> str:
@@ -83,7 +96,8 @@ def codes_et_noms(rows: list[dict]) -> tuple[set[str], set[str]]:
 
 
 def generer_extra(graine: int = GRAINE_DEFAUT, documents: int = 64,
-                  source: pathlib.Path = SOURCE_DEFAUT) -> dict:
+                  source: pathlib.Path = SOURCE_DEFAUT,
+                  noms: tuple[str, ...] | None = None) -> dict:
     """Retourne {pos, neg, meta} ; seuls les documents train valides et sans collision sortent."""
     originaux = []
     for nom in ("train", "val", "test", "controles_negatifs"):
@@ -91,7 +105,7 @@ def generer_extra(graine: int = GRAINE_DEFAUT, documents: int = 64,
     codes_orig, noms_orig = codes_et_noms(originaux)
     ancien_noms = r31.NOMS
     try:
-        r31.NOMS = tuple(NOMS_EXTRA)
+        r31.NOMS = tuple(NOMS_EXTRA if noms is None else noms)
         bornes = rb.generer_bornes(documents=documents, val=2, test=2, graine=graine)
     finally:
         r31.NOMS = ancien_noms
@@ -219,8 +233,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--source", default=str(SOURCE_DEFAUT))
     ap.add_argument("--sortie", default=str(SORTIE_DEFAUT))
     ap.add_argument("--base-neg", default=str(RACINE / "work/r31-ablation/train-neg.jsonl"))
+    ap.add_argument("--jeu-noms", choices=("court", "long"), default="court",
+                    help="court = 81 maisons (défaut) ; long = 160 maisons (plus de docs)")
     a = ap.parse_args(argv)
-    res = generer_extra(a.graine, a.documents, pathlib.Path(a.source))
+    res = generer_extra(a.graine, a.documents, pathlib.Path(a.source),
+                        NOMS_LONG if a.jeu_noms == "long" else None)
     meta = ecrire_sortie(res, pathlib.Path(a.sortie), pathlib.Path(a.base_neg))
     print(json.dumps({k: meta[k] for k in ("documents_gardes", "exemples_positifs",
                                            "exemples_negatifs", "taches_positives",
