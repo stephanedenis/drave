@@ -1,0 +1,133 @@
+{
+ "schema": "drave.n2-large-16k",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "N2",
+ "verdict": "PROGRES_NET_VS_8K_SOUS_REF10_SUR_DEPOT_MEILLEUR_HORS_DEPOT_PORTE_2_5_NON_ATTEINTE",
+ "question": "Poursuivre le large de 8 000 pas (total 16 000 ≈ 2,3 époques) depuis le point 8k abaisse-t-il la val vers la référence 10 époques sans sur-apprendre ?",
+ "prereg": {
+  "fichier": "work/nuit-1218/prereg-n2-large-16k.md",
+  "sha256": "2d6ae607b8ed0eb4d782f5c05469c0b9cd3c6d522e145454a11cb9032f443da9"
+ },
+ "dispositif": {
+  "corpus": "data/corpus_propre_large/train.txt",
+  "canal": "data/corpus_propre_large/train.canal",
+  "modele": "142 M q28 RoPE",
+  "init": "work/nuit-1218/n2-large/142m_large_8k.pt (poids seuls, optimiseur réinitialisé)",
+  "seq": 512,
+  "window": 512,
+  "lot": 8,
+  "lr": 0.0001,
+  "graine": 1,
+  "pas_supplementaires": 8000,
+  "pas_total_cumule": 16000,
+  "epochs_estimees_cumulees": 2.255,
+  "duree_s_supplementaire": 4533.970327377319,
+  "checkpoint": "work/nuit-1218/n2-large-16k/142m_large_16k.pt",
+  "checkpoint_sha256": "8b677a1703f2f3b50834d874d6b79414e1482764a9eb6ee2efb46f58e211151e"
+ },
+ "resultats": {
+  "mesures": {
+   "val": 2.8532,
+   "val_bis": 2.8532,
+   "test": 2.8355,
+   "permute": 304.4879
+  },
+  "controles": {
+   "determinisme": true,
+   "permutation": {
+    "graine": 0,
+    "ppl": 304.4879,
+    "seuil": 100.0,
+    "sensible": true
+   },
+   "test_superieur_val": false,
+   "reference": null
+  },
+  "avertissements": [
+   "test (2,8355) ≤ val (2,8532) : vérifier le split"
+  ],
+  "courbe": {
+   "fichier": "142m_large_16k.pt",
+   "val": "data/corpus_propre",
+   "positions": "rope",
+   "L128": 3.2144,
+   "L256": 3.0098,
+   "L512": 2.9213,
+   "L1024": 2.8532
+  },
+  "val_appariee": {
+   "val-litt": {
+    "L512": 3.0261,
+    "L1024": 2.9825
+   },
+   "val-wiki": {
+    "L512": 2.7272,
+    "L1024": 2.6571
+   },
+   "val-mix": {
+    "L512": 2.9544,
+    "L1024": 2.8682
+   }
+  },
+  "comparaisons": {
+   "large_8k": {
+    "val": 3.0255,
+    "test": 3.0011,
+    "val_appariee": {
+     "val-litt": {
+      "L512": 3.232,
+      "L1024": 3.1746
+     },
+     "val-wiki": {
+      "L512": 2.7688,
+      "L1024": 2.6982
+     },
+     "val-mix": {
+      "L512": 3.1005,
+      "L1024": 3.0026
+     }
+    }
+   },
+   "reference_1ep": {
+    "val": 3.1656,
+    "test": 3.1683
+   },
+   "reference_10ep": {
+    "val": 2.6835,
+    "test": 2.7368
+   },
+   "3mo_seed1_seed2": {
+    "val": [
+     3.5783,
+     3.6374
+    ],
+    "test": [
+     3.5716,
+     3.6001
+    ]
+   }
+  }
+ },
+ "controles": {
+  "determinisme": true,
+  "permutation": {
+   "graine": 0,
+   "ppl": 304.4879,
+   "seuil": 100.0,
+   "sensible": true
+  },
+  "test_superieur_val": false,
+  "avertissement_split": "test 2,8355 <= val 2,8532 (déjà présent 3mo/8k/large)",
+  "meme_code/init/lr/graine_que_large_8k_seul_depart_change": true
+ },
+ "conclusion": "Le large 16k (2,8532/2,8355) s'améliore nettement vs 8k (3,0255/3,0011) sur val, test et val appariée (litt 2,98 vs 3,17 ; wiki 2,66 vs 2,70 ; mix 2,87 vs 3,00). La référence 10 époques reste devant sur dépôt (2,6835/2,7368) mais le large 16k est bien meilleur hors dépôt (litt 2,98 vs 30,7 ; wiki 2,66 vs 9,27 ; mix 2,87 vs 18,6). Porte < 2,5 non atteinte (manque ~0,35 val), test≤val signalé ; le sous-entraînement était une part du négatif large, la dette de domaine se réduit mais n'est pas soldée.",
+ "limites": [
+  "une graine, un lr, reprise poids sans optimiseur (pas strictement 16k continu)",
+  "val/test dépôt fixes ; contamination inchangée",
+  "PPL ≠ lecture ; pas de gold humain",
+  "test≤val signalé (bruit/échantillonnage ou split)",
+  "pas de 24k/32k ni curriculum"
+ ],
+ "prochaine_action": "poursuivre (24k/32k ou curriculum) pour approcher 2,6835 et la porte 2,5 ; vérifier le split test≤val ; évaluer sur val appariée et un gold de lecture."
+}
