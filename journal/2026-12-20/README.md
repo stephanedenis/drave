@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**14 commits** · **2 session(s)** · **6 thème(s)**
+**15 commits** · **2 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
-| mesures | 4 | [mesures.md](mesures.md) |
+| mesures | 5 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
 | portes | 4 | [portes.md](portes.md) |
 
@@ -22,8 +22,8 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 53.3 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
-| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 26.5 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 53.4 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 26.6 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -43,6 +43,7 @@
 | 13:00 | `8b60b5000` | HORS-LIGNE BOUT EN BOUT — harnais + Qwen3-0.6B auto-démarré sous unshare -rn : lit note.md, réponse correcte, 2 étapes, trace SHA, réseau externe Network is unreachable ; preuve ajoutée rapports/notice/capacités |
 | 13:15 | `e8ecff161` | R31 LR1E-4 — extra57 à lr 1e-4 : 9/24+9/24 (aucun gain), contrôles seed2 dégradés 69/72 + 1 code émis -> négatif, garder lr 5e-5 ; 1 231 fiches / 1 708 JSON |
 | 13:58 | `457626500` | N2 LARGE 32K — val 2,7280 / test 2,7150, val appariée 2,86/2,68/2,80 : progrès vs 24k, le test bat la référence 10 époques (2,7368), la val reste au-dessus (2,6835), porte 2,5 manque ~0,22, test≤val ; 1 232 fiches / 1 709 JSON |
+| 14:44 | `aa2ca4b19` | N1 16K SEED2 — réplication positive 2 graines : reel 18/61 F1 0,560, externe 53/500 F1 0,417, nature 45/300, gabarits 99,5/96,0 % ; moyenne 16k 2 seeds 18,5/61 F1 0,548 vs 8k 15/61 ; 50 % exact loin (30,3 %) ; 1 233 fiches / 1 710 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

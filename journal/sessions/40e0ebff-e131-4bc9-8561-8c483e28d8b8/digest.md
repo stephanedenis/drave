@@ -45722,3 +45722,39 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0eb
   ```
 
 - **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Pat … [1112 caractères tronqués]`
+
+  ```
+en-cours · 1585 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **Maintenant** : P0 DRVM/MLP ×6,24 + moteur Bloc/garde (176 
+  revue de documentation · 1233 fiche(s) · 1710 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7123 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+json ok
+  ✅ index : aucun fait stagé sans état
+[s/v7 aa2ca4b19] N1 16K SEED2 — réplication positive 2 graines : reel 18/61 F1 0,560, externe 53/500 F1 0,417, nature 45/300, gabarits 99,5/96,0 % ; moyenne 16k 2 seeds 18,5/61 F1 0,548 vs 8k 15/61 ; 50 % exact loin (30,3 %) ; 1 233 fiches / 1 710 JSON
+ 24 files changed, 727 insertions(+), 65 deletions(-)
+ create mode 100644 reports/n1-40k-20x-16k-seed2.json
+ create mode 100644 reports/rapport-n1-40k-20x-16k-seed2.md
+RC:0
+To github.com:stephanedenis/drave.git
+   457626500..aa2ca4b19  s/v7 -> s/v7
+PUSH:0
+--- post
+  rev
+… [299 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La puce « Maintenant » dépasse 80 mots malgré le commit ; je la raccourcis, valide et relance aussitôt la passe complète
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/MLP ×6,24 + moteur Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 politique (+0,006 PPL) ; **R31 lr 1e-4 négatif** ; **N1 16k 2 graines : reel 19/61 et 18/61 … [695 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; git add docs/pilotage/en-cours.md; git commit -m \"FIX en-cours — puce Maintenant <= 80 mots (N1 16k répliqué, N2 32k, hors-ligne H, passe des 114 portes)\" | tail -3; git push origin s/v7 2>&1 | tai … [177 caractères tronqués]`

@@ -29145,3 +29145,77 @@ sff8636.pdf: PDF document, version 1.5 (zip deflate encoded)
 … [7258 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification de l’état NIC (loopback toujours actif ?) et des liens cartes après branchements
+
+- **bash** `{"command": "timeout 30 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c 'for d in p6p1 p6p2; do printf \"%s carrier=%s speed=%s\\n\" \"$d\" \"$(cat /sys/class/net/$d/carrier)\" \"$(cat /sys/class/net/$d/speed 2>/dev/null)\"; done' 2>&1; ssh rig 'for loc in 1- … [279 caractères tronqués]`
+
+  ```
+p6p1 carrier=1 speed=40000
+p6p2 carrier=1 speed=40000
+1-3.1 V 34 : 0d0000ff / 0d0000ff V 35 : 0d000600 / 0d000600 
+1-3.3 V 34 : 0d000600 / 0d000600 V 35 : 0d0000ff / 0d0000ff
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture octets de contrôle AOC (86 Tx disable, 93 Power set/override) côté cartes vs NIC
+
+- **bash** `{"command": "ls -la /home/stephane/fpga-work/i2cr56/ring_top.svf /home/stephane/fpga-work/i2crDC/ring_top.svf 2>/dev/null; ssh rig 'ls -la /tmp/i2cr*.svf 2>/dev/null | tail -10'", "description": "Check existing tiny I2C reader SVFs on rig"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 53874131 19 déc 17:05 /home/stephane/fpga-work/i2cr56/ring_top.svf
+-rw-r--r--. 1 stephane stephane 53874131 19 déc 17:38 /home/stephane/fpga-work/i2crDC/ring_top.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 15:25 /tmp/i2cr.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 16:45 /tmp/i2cr00.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 17:42 /tmp/i2cr22.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 18:41 /tmp/i2cr22fast.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 16:10 /tmp/i2cr26.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 18:51 /tmp/i2cr26fast.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 16:03 /tmp/i2cr32.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 17:05 /tmp/i2cr56.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 20 09:55 /tmp/i2cr94.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 19 17:37 /tmp/i2crDC.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Construction lecteur octet 93/94/95 (power override/set) AOC et lecture
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; rm -rf i2cr5D; cp -a i2cr i2cr5D; rm -rf i2cr5D/db i2cr5D/incremental_db i2cr5D/ring_top.sof i2cr5D/ring_top.svf; sed -i \"s/sh<=8'h80;/sh<=8'h5D;/\" i2cr5D/i2c_qsfp.v; cd i2cr5D; source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_en … [321 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-857]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la présence de condensateurs de couplage AC côté hôte dans la fiche AOC/QSFP
+
+- **bash** `{"command": "cd /tmp; grep -n -iE \"AC coupl|100 ?nF|0\\.1|capacitor|series|interface circuit|Figure\" a6551f.txt sff8636.txt | head -100; echo ===; grep -n -iE \"AC coupl|100 ?nF|0\\.1 ?uF|capacitor|host board\" ug_40_100gbe.txt 2>/dev/null | head -40", "description": "Check host AC coupling requir … [26 caractères tronqués]`
+
+  ```
+a6551f.txt:277: The host board should use the power supply filtering shown in Figure1.
+a6551f.txt:286:                                          Figure1. Host Board Power Supply Filtering
+a6551f.txt:379:          Figure 2.
+a6551f.txt:390:                                                            Figure 2
+a6551f.txt:447:  This is a Class 1 Laser Product according to IEC 60825-1:2007. This product complies with 21 CFR 1040.10 and 1040.11 except for
+a6551f.txt:477:                                                 O     FDA 21CFR 1040.10 and
+a6551f.txt:478:                   Eye Safety              YT                 1040.11
+sff8636.txt:140: 3   - Replaced Figure 13 with current use of memory
+sff8636.txt:149:12   - Adopted Figure/Table numbering style of current template
+sff8636.txt:151:14   Figures and Tables was prepared.
+sff8636.txt:155:18   - Figure 1-1 updated to reference SFF-8665 (QSFP28)
+sff8636.txt:162:25   - Figure 6-1. Updated Page 00h descriptions for Bytes 22-33, 100-104, 105-106, 108-110,
+sff8636.txt:216:16   - Cross Reference of Figures and Tables: Added new Table 6-10 and incremented all Table
+sff8636.txt:219:19   - Figure 6-1 Common Memory Map: changed description of by
+… [9140 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente compilation i2cr5D et lecture octets 93/94 power control
+
+- **job_output** `{"job_id": "bash-857", "wait": true, "timeout_ms": 120000}`
