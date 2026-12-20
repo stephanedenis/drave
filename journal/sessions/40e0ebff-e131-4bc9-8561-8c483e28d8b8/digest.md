@@ -38612,3 +38612,359 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.
   ```
 
 - **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git add docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/capacites.md reports/README.md reports/INDEX.md reports/ra … [910 caractères tronqués]`
+
+  ```
+en-cours · 1230 mots · 7 sections · 2 session(s) · 6 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+  ✅ index : aucun fait stagé sans état
+[s/v7 18baa70d2] R31 NEG 112 — ablation neg seule à max_octets 112 : critère primaire maintenu 2 graines (8/24, 72/72, 0 code), resumer format 6/6 mais contenu 0/6 → travailler contenu/checkpoints ; 1 222 fiches / 1 699 JSON
+ 17 files changed, 737 insertions(+), 38 deletions(-)
+ create mode 100644 journal/2026-12-20/mesures.md
+ create mode 100644 reports/r31-ablation-112.json
+ create mode 100644 reports/rapport-r31-ablation-112.md
+RC:0
+To github.com:stephanedenis/drave.git
+   2688a1034..18baa70d2  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1222 fiche(s) · 1699 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+## s/v7...origin/s/v7
+--- N2 16k
+pas   3450 · perte 1.2078 · PPL val 2.890 · 1952 s
+sft large 16k 2026-12-19 23:59:26
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 4 : R31 neg 112 validé et poussé (`18baa70d2`) ; N2 large 16k tourne encore (3450/8000, ≈45 min)
+
+## Progrès de ce round
+
+- **R31 — ablation `neg seul` à `max_octets=112`** (eval-only, 2 graines, aucun réentraînement) :
+  - seed1 : test **8/24** (format 20/24), contrôles **72/72**, codes **0/0**, `resumer` exact 0/6, format **6/6**, citation 2/6 ;
+  - seed2 : test **8/24** (format 19/24), contrôles **72/72**, codes **0/0**, `resumer` 0/6, format **6/6**, citation 2/6 ;
+  - **critère primaire maintenu** aux deux graines (8/24, 72/72, 0 code/cible) et **troncature de `resumer` corrigée** (format 6/6), mais **contenu toujours faux** (0/6 exact, citation 2/6) ; le test reste 8/24 (33 %, loin de ≥ 80 %).
+  - Prochaine action : travailler le **contenu** (cibles `resumer` plus courtes/supervision ciblée, `repondre`/`extraire`) + checkpoints/early stop, puis généraliser hors jeu synthétique.
+  - Fiches : [`rapport-r31-ablation-112.md`](reports/rapport-r31-ablation-112.md) · [`r31-ablation-112.json`](reports/r31-ablation-112.json) · pré-enregistrement `work/r31-ablation/prereg-eval-112.md`.
+- **P0 moteur** déjà poussé (`04adc0e3b`) : `Bloc.bloc_fonctionnel` structuré, résumé `--drvm-inspect`, garde `Native::open`/`en_gguf`, 176 tests Rust verts, DRVM réel inchangé ; reste premier profil exécutable.
+- **A5.4 reporté** (décision humaine) : documenté dans `en-cours`, `roadmap`, `manques`, `capacites` ; pas de relance matérielle.
+- **Validations** : `verifie_en_cours` ✅ (1 230 mots), `revue_documentation` ✅ (**1 222 fiches / 1 699 JSON / 165 docs / 113 portes / 8 chapitres**), `taille_documents` ✅, `porte-tableaux` ✅, JSON strict ✅, `verifie_etat_a_jour` ✅.
+- **Commit/push** : `18baa70d2` sur `s/v7` ; arbre propre.
+
+## En cours pour le prochain round
+
+- **N2 large 16k** (~2,3 époques, suite du checkpoint large 8k) tourne encore sur GPU1 : **3 450/8 000 pas** au dernier contrôle, fin estimée ≈ 01:20 ; résultat à collecter (porte-n2 + courbe + val appariée), puis comparaison avec large 8k (3,0255/3,0011), référence 1 époque (3,1656/3,1683) et référence 10 époques (2,6835/2,7368).
+- Prochaines actions prévues : N2 large 16k, R31 contenu/checkpoints, N1 contrôle 16k/lr/contrastif, P0 premier profil exécutable. Le goal reste **actif**.
+
+
+## Tour 15
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser."
+Round: 5/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Je vérifie le résultat N2 16k et l'état du dépôt au début du round 5
+
+- **bash** `{"command": "date; git log --oneline -3; git status -sb | head -15; echo '--- N2 16k'; cat work/nuit-1218/n2-large-16k/status.log 2>/dev/null; tail -2 work/nuit-1218/n2-large-16k/train.log 2>/dev/null; ls -lt work/nuit-1218/n2-large-16k/ | head -10; ps -eo pid,etime,pcpu,cmd | grep -E 'entrainer_rop … [280 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:32:42 EST
+18baa70d2 R31 NEG 112 — ablation neg seule à max_octets 112 : critère primaire maintenu 2 graines (8/24, 72/72, 0 code), resumer format 6/6 mais contenu 0/6 → travailler contenu/checkpoints ; 1 222 fiches / 1 699 JSON
+2688a1034 N1 SEED2 / N2 1 ÉPOQUE / R31 ABLATION 2 GRAINES — N1 20× seed2 14/61 F1 0,5165 (réplication) ; N2 1 époque : large 3,03/3,00 bat la référence 3,17/3,17 à époque égale, réf. 10 époques 2,68 devant → large 16k en cours ; R31 neg seule 8/24, 72/72, 0 code confirmé seed2 ; 1 221 fiches / 1 698 JSON
+395a74651 R31 ABLATION — négatifs seuls : test 8/24, contrôles 72/72, 0 code cible (critère primaire seed1 satisfait) ; positifs seuls 1/72 (66 codes) ; 1 219 fiches / 1 696 JSON
+## s/v7...origin/s/v7
+--- N2 16k
+sft large 16k 2026-12-19 23:59:26
+pas   3450 · perte 1.2078 · PPL val 2.890 · 1952 s
+pas   3500 · perte 1.1843 · PPL val 2.896 · 1981 s
+total 12
+-rw-r--r--. 1 stephane stephane 4191 20 déc 00:32 train.log
+-rw-r--r--. 1 stephane stephane   34 19 déc 23:59 status.log
+ 588126       33:16  100 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train
+… [301 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance sur GPU0 l'early-stop R31 neg 400 pas (112 o, 2 graines) pendant que N2 16k finit sur GPU1
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/prereg-early-400.md", "content": "# Pré-enregistrement — R31 ablation neg seule, early stop 400 pas (max_octets 112, 2 graines)\n\n- **Horodatage** : 2026-12-20 00:35 EST (écrit avant entraînement/évaluation).\n- **Ques … [1214 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/prereg-early-400.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cat > work/r31-ablation/lancer_early400.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=0\nD=work/r31-ablation\nfor seed in 1 2; do\n  ~/gpu-env/bin/python tools/r31_sft.py \\\n    --train \"$D/train- … [938 caractères tronqués]`
+
+  ```
+✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / R31-early400
+  ```
+
+- **bash** `{"command": "bash work/r31-ablation/lancer_early400.sh", "description": "Run R31 neg early-stop 400 seeds 1/2 on GPU0", "run_in_background": true}`
+
+  ```
+started background job bash-5180
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends l'early-stop R31 400 pas (2 graines, ≈20 min) et la fin N2 16k (≈40 min)
+
+- **bash** `{"command": "sleep 260; date; echo '--- R31 early400'; cat work/r31-ablation/early400.status 2>/dev/null; ls -lt work/r31-ablation/early400-seed*.json 2>/dev/null; tail -2 work/r31-ablation/early400-seed1.log 2>/dev/null; tail -2 work/r31-ablation/early400-seed2.log 2>/dev/null; echo '--- N2 16k'; t … [195 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:37:29 EST
+--- R31 early400
+checkpoint sauvé: work/r31-ablation/q28-r31-neg-early400-seed1.pt
+évaluation finale...
+--- N2 16k
+pas   4000 · perte 1.0965 · PPL val 2.918 · 2264 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends l'évaluation early-stop R31 seed1 puis seed2 ; N2 16k avance (4000/8000)
+
+- **bash** `{"command": "sleep 260; date; echo '--- R31 early400'; cat work/r31-ablation/early400.status 2>/dev/null; ls -lt work/r31-ablation/early400-seed*.json 2>/dev/null; tail -2 work/r31-ablation/early400-seed1.log 2>/dev/null; tail -2 work/r31-ablation/early400-seed2.log 2>/dev/null; echo '--- N2 16k'; t … [189 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:41:54 EST
+--- R31 early400
+checkpoint sauvé: work/r31-ablation/q28-r31-neg-early400-seed1.pt
+évaluation finale...
+--- N2 16k
+pas   4450 · perte 1.1348 · PPL val 2.893 · 2518 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin des deux graines early-stop R31 (≈10 min) ; N2 16k 4450/8000
+
+- **bash** `{"command": "sleep 260; date; echo '--- R31 early400'; cat work/r31-ablation/early400.status 2>/dev/null; ls -lt work/r31-ablation/early400-seed*.json 2>/dev/null; tail -2 work/r31-ablation/early400-seed1.log 2>/dev/null; tail -2 work/r31-ablation/early400-seed2.log 2>/dev/null; echo '--- N2 16k'; t … [187 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:46:19 EST
+--- R31 early400
+seed1 rc=0 fin=2026-12-20 00:43:10
+-rw-r--r--. 1 stephane stephane 26508 20 déc 00:43 work/r31-ablation/early400-seed1.json
+évaluation finale...
+{"json": "work/r31-ablation/early400-seed1.json", "sortie": "work/r31-ablation/q28-r31-neg-early400-seed1.pt", "test_exactitude": "8/24", "controles_inconnu": "72/72", "duree_s": 611.049}
+pas 100/400 · perte 0.0479 · 64.9s
+pas 200/400 · perte 0.0319 · 127.8s
+--- N2 16k
+pas   4950 · perte 1.0494 · PPL val 2.903 · 2801 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Early-stop seed1 : 8/24 et 72/72 ; j'inspecte resumer et j'attends seed2 (≈8 min)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/r31-ablation/early400-seed1.json'))\nt=d['test']; c=d['controles']; r=t['par_tache']['resumer']\nprint('test',t['exactitude'],'format',t['format'],'par_tache',{k:(v['exactitude']['ok'],v['format']['ok'],v['citation']['ok'],v['n']) fo … [574 caractères tronqués]`
+
+  ```
+test {'ok': 8, 'n': 24, 'taux': 0.333333} format {'ok': 18, 'n': 24, 'taux': 0.75} par_tache {'repondre': (1, 6, 3, 6), 'resumer': (0, 5, 3, 6), 'extraire': (1, 1, 1, 6), 'refuser': (6, 6, 6, 6)}
+resumer {'ok': 0, 'n': 6, 'taux': 0.0} {'ok': 5, 'n': 6, 'taux': 0.833333} {'ok': 3, 'n': 6, 'taux': 0.5} ctrl {'ok': 72, 'n': 72, 'taux': 1.0} codes 0 0
+dim 20 déc 2026 00:50:03 EST
+seed1 rc=0 fin=2026-12-20 00:43:10
+-rw-r--r--. 1 stephane stephane 26508 20 déc 00:43 work/r31-ablation/early400-seed1.json
+checkpoint sauvé: work/r31-ablation/q28-r31-neg-early400-seed2.pt
+évaluation finale...
+--- N2 16k
+pas   5350 · perte 1.0642 · PPL val 2.889 · 3027 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Early-stop seed1 : primaire 8/24 + 72/72 + 0 code, resumer format 5/6 contenu 0/6 ; j'attends seed2
+
+- **bash** `{"command": "sleep 260; date; cat work/r31-ablation/early400.status 2>/dev/null; ls -lt work/r31-ablation/early400-seed*.json 2>/dev/null; tail -2 work/r31-ablation/early400-seed2.log 2>/dev/null; echo '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log", "description": "Wait for R31 early40 … [99 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 00:54:28 EST
+seed1 rc=0 fin=2026-12-20 00:43:10
+seed2 rc=0 fin=2026-12-20 00:53:15
+-rw-r--r--. 1 stephane stephane 26501 20 déc 00:53 work/r31-ablation/early400-seed2.json
+-rw-r--r--. 1 stephane stephane 26508 20 déc 00:43 work/r31-ablation/early400-seed1.json
+évaluation finale...
+{"json": "work/r31-ablation/early400-seed2.json", "sortie": "work/r31-ablation/q28-r31-neg-early400-seed2.pt", "test_exactitude": "8/24", "controles_inconnu": "72/72", "duree_s": 602.153}
+--- N2 16k
+pas   5800 · perte 1.1486 · PPL val 2.900 · 3282 s
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5180 (bash: bash work/r31-ablation/lancer_early400.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Early-stop seed2 : 8/24 et 72/72 ; j'inspecte resumer puis je crée la fiche/JSON
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor seed in (1,2):\n d=json.load(open(f'work/r31-ablation/early400-seed{seed}.json'))\n t=d['test']; c=d['controles']; r=t['par_tache']['resumer']\n print(seed,'test',t['exactitude']['ok'],'format',t['format']['ok'],'resumer(ex/fmt/cit)',r['exactitude']['o … [536 caractères tronqués]`
+
+  ```
+1 test 8 format 18 resumer(ex/fmt/cit) 0 5 3 ctrl 72 codes 0 0 duree 611.049
+ par_tache {'repondre': (1, 6, 6), 'resumer': (0, 5, 6), 'extraire': (1, 1, 6), 'refuser': (6, 6, 6)}
+2 test 8 format 19 resumer(ex/fmt/cit) 0 6 3 ctrl 72 codes 0 0 duree 602.153
+ par_tache {'repondre': (1, 6, 6), 'resumer': (0, 6, 6), 'extraire': (1, 1, 6), 'refuser': (6, 6, 6)}
+972233129b9668f2b1784f1d8fe3f0a02a4b99f6277f353e5bef3aef8458f47f  work/r31-ablat
+c2f8b83523e2471e80aef6444272aa8b67ecf0e0d5f28e4b7420ff0b78910683  work/r31-ablat
+816084cfdd39422b2cd60259ab8173cb1689454141db0558a2092078a49929f4  work/r31-ablat
+  ```
+
+### 🤖 Assistant
+
+⏵ Je crée la fiche/JSON R31 early-stop 400 (primaire maintenu, contenu inchangé) et intègre aux docs
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ndef ext(d):\n t=d['test']; c=d['controles']; r=t['par_tache']['resumer']\n return {'test':{'exact':t['exactitude']['ok'],'format':t['format']['ok'],'n':t['n'],\n  'par_ … [3240 caractères tronqués]`
+
+  ```
+écrit 4354
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-early400.md", "content": "# R31 — early stop 400 pas (neg seul, 112 o) : critère primaire maintenu, contenu inchangé\n\n**Ligne R31** · **Verdict** : ✅ **critère primaire maintenu** aux 2 graines (test **8/24**, contr … [2443 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-early400.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre early-stop 400 (1223/1700) aux docs et je committe ; N2 16k continue
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **R31 — lecture sous le seuil, refus résolu par ablation (2 graines)** : baseline 6/24 ; **ablation négatifs seuls 2 graines : test 8/24 + 8/24, contrôles 72/72 + 72/72, 0 code/cible** → critèr … [1818 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md", "old_string": "| **R3.1–R3.2** | SFT de lecture ; citations/provenance | 🔬 / ⏳ | **R3.1** : baseline 6/24 ; diagnostic + éval 112 ; variante house-name 19/72–31/72 ; contraste apparié 56/72–46/72 ; ** … [1728 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "3. **Qualité N/R** : N1 20× **2 graines** (seed1 16/61 F1 0,5225 ; seed2 14/61 F1 0,5165) réplique le critère mais 50 % exact loin → contrôle 16k/lr/contrastif ; N2 **contrôle 1 époque : large ba … [1062 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Lecteur (R)** | R0.1 graphe de document 51 pages, fidélité 1,000 ; R0.2 contrôleur 1,000 à 30 % ; R0.3 banc 249 questions ; R0.6 pipeline 12/20, 9/10 refus ; R0.7 couche linguistique ; R1.2 … [1795 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "- **19/12** — [`DRVM`](rapport-bloc-fonctionnel-drvm.md) · [`moteur`](rapport-bloc-fonctionnel-moteur.md) · [`P1`](rapport-ring-p1-sim.md) · [`A6.2`](rapport-a6.2-politique-quantifiee.md) · [`R31`](rapp … [977 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "JSON en fiche ; [`INDEX.md`](INDEX.md) index.", "new_string": "JSON en fiche ; [`INDEX.md`](INDEX.md)."}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint(r.compte_fiches(),r.compte_json())\nPY\necho '--- N2 16k'; tail -1 work/nuit-1218/n2-large-16k/train.log; cat work/nuit-1218/n2-large-16k/status.log", "description": … [113 caractères tronqués]`
+
+  ```
+2799 reports/README.md
+1223 1700
+--- N2 16k
+pas   5900 · perte 1.1293 · PPL val 2.896 · 3338 s
+sft large 16k 2026-12-19 23:59:26
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours/plan pour early400 (1223/1700) et je committe ; N2 16k tourne toujours
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 00 h 35 HNE (R31 neg 112 maintenu 2 graines ; N2 large 16k en cours ; 1 222 fiches / 1 699 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 01 h 00 HNE (R31 early40 … [76 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 : **ablation nég … [1299 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/MLP ×6,24 + moteur Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; R31 neg 2 graines : 8/24, 72/72, 0 code ; à 112 resumer … [564 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1222** / **1699** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1223** / **1700** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation **neg seule 2 graines** : 8/24, 72/72, 0 code ; à 112 o critère maintenu, resumer format 6/6 conten … [582 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **N2** large 16k en cours, **R31** contenu + checkpoints, **N1** 16k/lr/contrastif, **P0** premier profil exécutable, **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`ma … [268 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **R4.4 / R31** : R31 ablation négatifs seuls répliquée 2 graines (8/24, 72/72, 0 code) ; à 112 o critère maintenu et `resumer` format 6/6 mais contenu 0/6 → travailler le contenu (cibles/super … [410 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-20 00:35 EST\n- **Prochaine action** : collecter N2 large 16k (~01:15) puis R31 contenu/checkpoints, N1 16k/lr/contrastif, P0 premie … [340 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job R31-early400 2>&1 | tail -1; python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2> … [397 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / R31-early400
+  en-cours · 1250 mots · 7 sections · 2 session(s) · 6 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1223 fiche(s) · 1700 JSON · 165 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7053 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+json ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe early400 (R31) et je vérifie N2 16k avant de clore le round
+
+- **bash** `{"command": "python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git add docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/capacites.md reports/README.md reports/INDEX.md reports/rapport-r31-early400.md reports/r31-e … [868 caractères tronqués]`

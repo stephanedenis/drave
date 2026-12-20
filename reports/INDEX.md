@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1219 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1220 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1039,6 +1039,7 @@
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
 | [rapport-r31-contraste.md](rapport-r31-contraste.md) | R31 — jeu contrastif apparié (lr 5e-5) : mitigé, contrôles encore sous l'ablation |
 | [rapport-r31-diagnostic-sft.md](rapport-r31-diagnostic-sft.md) | Rapport de diagnostic — SFT R31 courts (graines 1 et 2) |
+| [rapport-r31-early400.md](rapport-r31-early400.md) | R31 — early stop 400 pas (neg seul, 112 o) : critère primaire maintenu, contenu inchangé |
 | [rapport-r31-eval-maxoctets.md](rapport-r31-eval-maxoctets.md) | R31 — étape 0 : `max_octets=112` corrige le format de `resumer`, pas l'exact ni les contrôles |
 | [rapport-r31-jeux-bornes.md](rapport-r31-jeux-bornes.md) | R31 — Jeux de restitution SFT bornés (étape 1b) |
 | [rapport-r31-jeux-courts.md](rapport-r31-jeux-courts.md) | Rapport — variante R31 courte (gist seul, prompt ≤ 1 024 octets) |

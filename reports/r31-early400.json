@@ -1,0 +1,168 @@
+{
+ "schema": "drave.r31-early400",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "R31",
+ "verdict": "PRIMAIRE_MAINTENU_2_GRAINES_EARLY_STOP_NE_AMELIORE_PAS_LE_CONTENU",
+ "question": "L'early stop à 400 pas (neg seul, lr 5e-5, 112 o) garde-t-il le critère primaire et améliore-t-il le contenu de resumer par rapport à 800 pas ?",
+ "prereg": {
+  "fichier": "work/r31-ablation/prereg-early-400.md",
+  "sha256": "972233129b9668f2b1784f1d8fe3f0a02a4b99f6277f353e5bef3aef8458f47f"
+ },
+ "dispositif": {
+  "train": "work/r31-ablation/train-neg.jsonl",
+  "modele": "q28 142 M",
+  "init": "work/nuit-26-11/q28.pt",
+  "pas": 400,
+  "lot": 4,
+  "lr": 5e-05,
+  "maxlen": 1024,
+  "max_octets": 112,
+  "graines": [
+   1,
+   2
+  ],
+  "sans_base": true,
+  "jeux": "work/r31-jeux-courts/{val,test,controles_negatifs}.jsonl"
+ },
+ "resultats": {
+  "early400": {
+   "seed1": {
+    "early400": {
+     "test": {
+      "exact": 8,
+      "format": 18,
+      "n": 24,
+      "par_tache": {
+       "repondre": {
+        "exact": 1,
+        "format": 6,
+        "citation": 3,
+        "n": 6
+       },
+       "resumer": {
+        "exact": 0,
+        "format": 5,
+        "citation": 3,
+        "n": 6
+       },
+       "extraire": {
+        "exact": 1,
+        "format": 1,
+        "citation": 1,
+        "n": 6
+       },
+       "refuser": {
+        "exact": 6,
+        "format": 6,
+        "citation": 6,
+        "n": 6
+       }
+      }
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 5,
+      "citation": 3,
+      "n": 6
+     },
+     "controles": {
+      "inconnu": 72,
+      "n": 72,
+      "format": 72,
+      "codes_emis": 0,
+      "code_cible_emis": 0
+     },
+     "duree_s": 611.049
+    },
+    "checkpoint": "work/r31-ablation/q28-r31-neg-early400-seed1.pt",
+    "checkpoint_sha256": "7b3f3175f0ed7a3650b50df460a476388689cc1275d1f3c51ced44a974f693e2"
+   },
+   "seed2": {
+    "early400": {
+     "test": {
+      "exact": 8,
+      "format": 19,
+      "n": 24,
+      "par_tache": {
+       "repondre": {
+        "exact": 1,
+        "format": 6,
+        "citation": 3,
+        "n": 6
+       },
+       "resumer": {
+        "exact": 0,
+        "format": 6,
+        "citation": 3,
+        "n": 6
+       },
+       "extraire": {
+        "exact": 1,
+        "format": 1,
+        "citation": 1,
+        "n": 6
+       },
+       "refuser": {
+        "exact": 6,
+        "format": 6,
+        "citation": 6,
+        "n": 6
+       }
+      }
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "citation": 3,
+      "n": 6
+     },
+     "controles": {
+      "inconnu": 72,
+      "n": 72,
+      "format": 72,
+      "codes_emis": 0,
+      "code_cible_emis": 0
+     },
+     "duree_s": 602.153
+    },
+    "checkpoint": "work/r31-ablation/q28-r31-neg-early400-seed2.pt",
+    "checkpoint_sha256": "f6258326caa316ce7d63a0197eebb84b915cc5182a56aa2b4870a60b0d490605"
+   }
+  },
+  "reference_800_112": {
+   "seed1": {
+    "test": 8,
+    "format": 20,
+    "resumer_format": 6,
+    "resumer_exact": 0,
+    "resumer_citation": 2,
+    "controles": 72,
+    "codes": 0
+   },
+   "seed2": {
+    "test": 8,
+    "format": 19,
+    "resumer_format": 6,
+    "resumer_exact": 0,
+    "resumer_citation": 2,
+    "controles": 72,
+    "codes": 0
+   }
+  }
+ },
+ "controles": {
+  "criteres_primaires": "test >=7/24 ET contrôles 72/72 inconnu ET 0 code/cible ; maintenus aux 2 graines",
+  "comparaison_800": "800 pas à 112 : 8/24, 72/72, 0/0, resumer format 6/6 contenu 0/6 citation 2/6 ; 400 pas : 8/24, 72/72, 0/0, resumer format 5/6 et 6/6, contenu 0/6 citation 3/6",
+  "positifs_seuls": "1/72, 66 codes (seed1)",
+  "base_non_entrainee": "0/24 et 0/72 publiée"
+ },
+ "conclusion": "L'early stop 400 pas maintient le critère primaire (8/24, 72/72, 0 code) aux 2 graines mais n'améliore pas le contenu de resumer (0/6 exact, citation 3/6) et dégrade un peu le format (5/6 seed1) ; 800 pas reste légèrement meilleur en format. Le contenu doit être traité par la cible/supervision, pas par l'arrêt précoce.",
+ "limites": [
+  "deux graines early400, jeu synthétique, greedy",
+  "un seul lr, un seul point 400 pas",
+  "eval à 112 unique",
+  "test 8/24 loin de >=80 % ; ne pas déclarer R31 résolu"
+ ],
+ "prochaine_action": "travailler le contenu (cible resumer plus courte/supervision ciblée, repondre/extraire) et des checkpoints intermédiaires 400/800 sur val+contrôles ; généraliser hors synthétique."
+}
