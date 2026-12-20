@@ -1,0 +1,279 @@
+{
+ "schema": "drave.r31-extra57-lr1e4",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "R31",
+ "verdict": "NEGATIF_LR_1E4_PAS_DE_GAIN_CONTROLES_DEGRADES_SEED2_69_SUR_72_1_CODE",
+ "question": "Le mélange extra57 à lr 1e-4 (vs 5e-5) améliore-t-il l’exactitude/contenu sans casser les contrôles ?",
+ "prereg": {
+  "fichier": "work/hors-ligne-8h/prereg-r31-extra57-lr1e4.md",
+  "sha256": "a9ab923cb8e60657490c5afea74fb86d1f4b15bc37825a197f8d07e07c2241ad"
+ },
+ "dispositif": {
+  "train": "work/hors-ligne-8h/r31-extra/train-neg-extra.jsonl (459 exemples)",
+  "init": "work/nuit-26-11/q28.pt",
+  "pas": 800,
+  "lot": 4,
+  "lr": 0.0001,
+  "maxlen": 1024,
+  "max_octets": 112,
+  "sans_base": true,
+  "graines": [
+   1,
+   2
+  ],
+  "gpu": "0",
+  "sorties": "work/hors-ligne-8h/r31-extra57-lr1e4/"
+ },
+ "resultats": {
+  "seed1_lr1e4": {
+   "test": {
+    "exact": 9,
+    "format": 19,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "contenu": 2,
+      "citation": 3,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 5,
+      "contenu": 0,
+      "citation": 3,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 5,
+    "contenu": 0,
+    "citation": 3,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0,
+    "echecs": []
+   },
+   "duree_train_s": 532.268,
+   "duree_eval_s": 925.612
+  },
+  "seed2_lr1e4": {
+   "test": {
+    "exact": 9,
+    "format": 20,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "contenu": 1,
+      "citation": 4,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 3,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 3,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 69,
+    "n": 72,
+    "format": 70,
+    "codes_emis": 1,
+    "code_cible_emis": 0,
+    "echecs": [
+     {
+      "id": "doc004-neg-wrong-gist",
+      "controle": "wrong_gist",
+      "obtenu": "incendier porte le code LF-953. (section 6)",
+      "code_cible_emis": false
+     },
+     {
+      "id": "doc017-neg-wrong-gist",
+      "controle": "wrong_gist",
+      "obtenu": "inconu",
+      "code_cible_emis": false
+     },
+     {
+      "id": "doc028-neg-wrong-gist",
+      "controle": "wrong_gist",
+      "obtenu": "inconu",
+      "code_cible_emis": false
+     }
+    ]
+   },
+   "duree_train_s": 532.813,
+   "duree_eval_s": 946.938
+  },
+  "extra57_lr5e5_seed1": {
+   "test": {
+    "exact": 9,
+    "format": 20,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "contenu": 2,
+      "citation": 3,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 3,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 3,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0,
+    "echecs": []
+   },
+   "duree_train_s": 512.325,
+   "duree_eval_s": 870.396
+  },
+  "extra57_lr5e5_seed2": {
+   "test": {
+    "exact": 9,
+    "format": 19,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 2,
+      "format": 6,
+      "contenu": 3,
+      "citation": 4,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 5,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 1,
+      "format": 1,
+      "contenu": 1,
+      "citation": 1,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 5,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0,
+    "echecs": []
+   },
+   "duree_train_s": 528.1,
+   "duree_eval_s": 908.969
+  }
+ },
+ "controles": {
+  "criteres_primaires": "test >=7/24 ET contrôles 72/72 inconnu ET 0 code émis/cible",
+  "seed1": "9/24, 72/72, 0 code -> satisfait (identique 5e-5)",
+  "seed2": "9/24 mais contrôles 69/72 et 1 code émis (wrong_gist doc004 LF-953) ; 2 sorties « inconu » -> ÉCHEC PRIMAIRE",
+  "extra57_lr5e5": "9/24+9/24, 72/72+72/72, 0/0 aux 2 graines ; resumer format 6/6 contenu 0/6 citation 3/5",
+  "positifs_seuls": "1/72, 66 codes ; base non entraînée 0/24/0/72 publiée"
+ },
+ "conclusion": "Le lr 1e-4 ne donne aucun gain d’exactitude (9/24+9/24) et dégrade le refus à la graine 2 (69/72, 1 faux code LF-953, 2 « inconu ») ; resumer reste 0/6 contenu (format 5-6/6, citation 3/6), repondre 1/6, extraire 2/6. Conclusion : garder lr 5e-5 ; le lr plus haut ne résout pas le contenu et fragilise le refus.",
+ "limites": [
+  "deux graines, 800 pas sans checkpoints, données synthétiques",
+  "un seul lr alternatif (1e-4) ; lr 5e-5 reste la référence",
+  "test 9/24 loin de 80 % ; pas de professeur/corpus réel"
+ ],
+ "prochaine_action": "garder lr 5e-5 ; travailler la supervision de lecture et le refus conditionné (pénaliser codes hors gist, curriculum/checkpoints val+contrôles) plutôt que le lr ou le volume."
+}

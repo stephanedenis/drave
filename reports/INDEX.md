@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1227 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1228 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1048,6 +1048,7 @@
 | [rapport-r31-eval-maxoctets.md](rapport-r31-eval-maxoctets.md) | R31 — étape 0 : `max_octets=112` corrige le format de `resumer`, pas l'exact ni les contrôles |
 | [rapport-r31-extra-docs.md](rapport-r31-extra-docs.md) | R31 — 57 documents supplémentaires : test 9/24 + 9/24, contrôles 72/72, 0 code ; `resumer` 0/6 mais citations 3/5 |
 | [rapport-r31-extra120.md](rapport-r31-extra120.md) | R31 extra120 — 127 documents : seed1 10/24 mais 71/72 et 1 code émis (échec primaire), seed2 9/24 72/72 0 code |
+| [rapport-r31-extra57-lr1e4.md](rapport-r31-extra57-lr1e4.md) | R31 extra57 lr 1e-4 — aucun gain (9/24 + 9/24), contrôles dégradés seed2 (69/72, 1 faux code) : garder 5e-5 |
 | [rapport-r31-jeux-bornes.md](rapport-r31-jeux-bornes.md) | R31 — Jeux de restitution SFT bornés (étape 1b) |
 | [rapport-r31-jeux-courts.md](rapport-r31-jeux-courts.md) | Rapport — variante R31 courte (gist seul, prompt ≤ 1 024 octets) |
 | [rapport-r31-jeux-difficiles.md](rapport-r31-jeux-difficiles.md) | Rapport — variante difficile des jeux R31 bornés (reprise bornée) |

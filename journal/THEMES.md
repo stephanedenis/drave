@@ -231,6 +231,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-17](2026-12-17/distribue.md) | `9,51 s` · `0,7857` · `0,6071` · `× 6` · `× 3` · `×3` · `0,75 s` · `0,807` · `0,667` · `838,86 Mo` · `3,36 Go` · `6,2 %` |
 | [2026-12-18](2026-12-18/distribue.md) | `×51,2` · `×1,045` · `1,045` · `÷10` |
 | [2026-12-19](2026-12-19/distribue.md) | `102 paires` |
+| [2026-12-20](2026-12-20/distribue.md) | — |
 
 ### `modele` — Modèles, entraînement, parcimonie, biologie
 
