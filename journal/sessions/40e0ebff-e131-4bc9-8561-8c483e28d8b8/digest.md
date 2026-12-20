@@ -44432,3 +44432,167 @@ OK
 ⏵ Je committe N1 16k positif + banc 12 tâches (30B 11/12), puis je lance le test 30B sous `unshare -rn`
 
 - **bash** `{"command": "git add docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap.md docs/produit/hors-ligne.md reports/INDEX.md reports/README.md reports/harnais-local.json reports/rapport-harnais-local.md reports/n1-40k-20x-16 … [929 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 8cf1411eb] N1 16K + BANC 12 TÂCHES — N1 20× contrôle 16k : reel 19/61 F1 0,5358, externe 51/500 F1 0,4058, nature 48/300, gabarits 99,0/95,0 % (positif pré-enregistré, 50 % exact loin) ; banc étendu à 12 tâches dont 2 réelles : oracle 12/12, vide 0/12, 0,6B 4/12, 30B 11/12 ; 1 230 fiches / 1 707 JSON
+ 26 files changed, 1054 insertions(+), 135 deletions(-)
+ create mode 100644 reports/n1-40k-20x-16k.json
+ create mode 100644 reports/rapport-n1-40k-20x-16k.md
+RC:0
+To github.com:stephanedenis/drave.git
+   ffca8a906..8cf1411eb  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1230 fiche(s) · 1707 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+## s/v7...origin/s/v7
+8cf1411eb N1 16K + BANC 12 TÂCHES — N1 20× contrôle 16k : reel 19/61 F1 0,5358, externe 51/500 F1 0,4058, nature 48/300, gabarits 99,0/95,0 % (positif pré-enregistré, 50 % exact loin) ; banc étendu à 12 tâches dont 2 réelles : oracle 12/12, vide 0/12, 0,6B 4/12, 30B 11/12 ; 1 230 fiches / 1 707 JSON
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je teste Qwen3-30B-A3B en inférence réelle dans un namespace sans réseau (`unshare -rn`) et je consigne le JSON
+
+- **bash** `{"command": "cat > work/hors-ligne-8h/test_30b_offline.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nunshare -rn bash -s <<'INNER'\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nip link set lo up 2>/dev/null || true\nLS=/home/st … [1949 caractères tronqués]`
+
+  ```
+[stderr]
+bash: line 37: warning: here-document at line 1 delimited by end-of-file (wanted `SH')
+  ```
+
+### 🤖 Assistant
+
+⏵ Le heredoc du test 30B était incomplet ; je réécris le script proprement et le lance
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_30b_offline.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nunshare -rn bash -s <<'INNER'\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\n … [1920 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_30b_offline.sh": file has not been read — read the file, then retry
+  ```
+
+- **bash** `{"command": "chmod +x work/hors-ligne-8h/test_30b_offline.sh; bash work/hors-ligne-8h/test_30b_offline.sh 2>&1 | tail -12; echo rc:${PIPESTATUS[0]}; ls -l work/hors-ligne-8h/logs/30b-offline.json 2>/dev/null; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader", "description": "Run 30B of … [105 caractères tronqués]`
+
+  ```
+sante_5s
+{"schema": "drave.30b-offline", "version": 1, "modele": "Qwen3-30B-A3B-Q4_K_M", "backend": "llama.cpp CUDA local", "namespace_network": "unshare -rn + lo up", "externe_bloque": true, "detail_externe": "OSError: [Errno 101] Network is unreachable", "reponse": "OK", "ok": true, "date": "2026-12-20T12:38:17-0500"}
+rc:0
+-rw-r--r--. 1 stephane stephane 325 20 déc 12:38 work/hors-ligne-8h/logs/30b-offline.json
+0, 1110 MiB
+1, 2 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ 30B tourne hors-ligne sous `unshare -rn` (réponse OK, externe bloqué) ; j'intègre la preuve et je prépare N2 32k
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/hors-ligne-porte.json'); d=json.loads(p.read_text())\nd['resultats']['30b_offline']=json.load(open('work/hors-ligne-8h/logs/30b-offline.json'))\nd['mesures']['30b_offline']='Qwen3-30B-A3B sous unshare -rn : santé 5 s, répons … [1069 caractères tronqués]`
+
+  ```
+porte json ok
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md", "old_string": "| **Modèle local** : Qwen3-0.6B et Qwen3-30B-A3B (Apache-2.0) via `llama.cpp` sur `127.0.0.1` | porte 0,6 B verte ; 30 B 11/12 au banc |", "new_string": "| **Modèle local** : Qwen3-0.6B et Qwen … [162 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Hors-ligne (H)** | **porte hors-ligne** verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B loopback) ; **harnais local** 9 o … [854 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Hors-ligne (H) — fait 20/12** : porte hors-ligne verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; harnais local 9  … [843 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-32k.md", "content": "# Pré-enregistrement — N2 large 32k pas (suite 24k, ~4,5 époques, hors-ligne)\n\n- **Horodatage** : 2026-12-20 12:42 EST (écrit avant lancement).\n- **Question** : poursuivre le lar … [1263 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-n2-large-32k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cat > work/hors-ligne-8h/lancer_n2_large_32k.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/nuit-1218/n2-large-32k; mkdir -p \"$D\"\nPY=~/gpu-env/bin/python\necho \"sft large 32k $(date '+% … [1664 caractères tronqués]`
+
+  ```
+✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-large-32k
+  ```
+
+- **bash** `{"command": "bash work/hors-ligne-8h/lancer_n2_large_32k.sh", "description": "Launch N2 large 32k offline training on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-5349
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours/plan (30B hors-ligne OK, N2 32k lancé) et je committe la preuve 30B
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 12 h 35 HNE (N1 16k positif ; R31 extra120 mitigé ; 1 230 fiches / 1 707 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 12 h 45 HNE (30B hors-ligne OK ; N2 32k en … [39 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seu … [1822 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/MLP ×6,24 + moteur Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 politique quantifiée (+0,006 PPL) ; **R31 extra120 mitigé (10/24 mais 71/72+1 code ; seed2  … [638 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 20× 8k 2 graines (16/61 et 14/61) + **16k : reel 19/61 F1 0,5358, externe 51/500, nature 48/300, gabarits 99/95 %** ; ** … [748 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **H** 30B sous porte/banc 12 tâches ; **N1** second seed 16k/lr/contrastif ; **N2** 32k/curriculum ; **R31** supervision lecture + refus conditionné ; **P0** premier profi … [389 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-20 12:35 EST\n- **Prochaine action** : N1 16k positif livré (reel 19/61 F1 0,5358, externe 51/500, nature 48/300, gabarits 99/95 %)  … [534 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Pat … [424 caractères tronqués]`
+
+  ```
+en-cours · 1483 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1230 fiche(s) · 1707 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7103 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+json ok
+--- N2 32k
+pas      1 · perte 1.0629 · PPL val 2.928 · 1 s
+sft large 32k 2026-12-20 12:38:57
+dim 20 déc 2026 12:39:30 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe la preuve 30B hors-ligne et je lance R31 extra57 lr 1e-4 sur GPU0
+
+- **bash** `{"command": "git add reports/hors-ligne-porte.json reports/rapport-hors-ligne-porte.md docs/produit/hors-ligne.md docs/pilotage/capacites.md docs/pilotage/en-cours.md journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md; python3 tools/verifie_etat_a_jour.py --index 2>&1 | tail -1; git commi … [436 caractères tronqués]`

@@ -67,7 +67,19 @@
    },
    "date": "2026-12-20T10:18:02-0500"
   },
-  "ok": true
+  "ok": true,
+  "30b_offline": {
+   "schema": "drave.30b-offline",
+   "version": 1,
+   "modele": "Qwen3-30B-A3B-Q4_K_M",
+   "backend": "llama.cpp CUDA local",
+   "namespace_network": "unshare -rn + lo up",
+   "externe_bloque": true,
+   "detail_externe": "OSError: [Errno 101] Network is unreachable",
+   "reponse": "OK",
+   "ok": true,
+   "date": "2026-12-20T12:38:17-0500"
+  }
  },
  "mesures": {
   "externe_bloque": true,
@@ -76,7 +88,8 @@
   "cli_produit_ok": true,
   "drave_inspect": "DRVM v0 · 19 blocs · 126 tenseurs",
   "harnais_script_ok": true,
-  "modele_local_0_6b": "réponse OK"
+  "modele_local_0_6b": "réponse OK",
+  "30b_offline": "Qwen3-30B-A3B sous unshare -rn : santé 5 s, réponse OK, 1.1.1.1 Network is unreachable"
  },
  "controles": {
   "negatif_externe": "1.1.1.1:80 -> OSError Network is unreachable dans unshare -rn",

@@ -17,7 +17,7 @@
 | **Réseau externe bloqué** dans `unshare -rn`, boucle locale autorisée | porte `porte-hors-ligne` : `1.1.1.1:80` → `Network is unreachable` |
 | **Moteur local** : `drave --drvm-inspect` lit un DRVM sans réseau | 19 blocs / 126 tenseurs |
 | **Harnais local** : 9 outils allowlistés, sandbox, refus nommés, trace SHA | 8 tests + banc 12 tâches (dont 2 réelles) |
-| **Modèle local** : Qwen3-0.6B et Qwen3-30B-A3B (Apache-2.0) via `llama.cpp` sur `127.0.0.1` | porte 0,6 B verte ; 30 B 11/12 au banc |
+| **Modèle local** : Qwen3-0.6B et Qwen3-30B-A3B (Apache-2.0) via `llama.cpp` sur `127.0.0.1` | porte 0,6 B verte ; 30 B 11/12 au banc et **vérifié sous `unshare -rn`** (réponse OK, externe bloqué) |
 
 La **seule** sortie réseau du produit reste l'option explicite `--tagger` (API DeepSeek, clé et réseau) ;
 elle n'est jamais utilisée par défaut ni par le harnais hors-ligne.

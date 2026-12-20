@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **2 session(s)** · **5 thème(s)**
+**10 commits** · **2 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | docs | 2 | [docs.md](docs.md) |
-| memoire | 1 | [memoire.md](memoire.md) |
+| memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
 | portes | 2 | [portes.md](portes.md) |
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 51.2 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 51.3 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 23.0 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -37,6 +37,7 @@
 | 11:04 | `fd303ff44` | R31 EXTRA DOCS — 57 documents synthétiques neufs hors-ligne (codes/maisons disjoints, val/test intacts) : test 9/24+9/24, contrôles 72/72, 0 code/cible ; resumer contenu 0/6 mais citations 3/5 ; gain modeste, lecture reste le plafond ; 1 227 fiches / 1 704 JSON |
 | 11:48 | `50081f096` | N2 LARGE 24K — val 2,7709 / test 2,7541, val appariée 2,90/2,66/2,82 : progrès vs 16k (2,8532/2,8355), référence 10 époques 2,6835/2,7368 proche sur test, large meilleur hors dépôt, porte 2,5 non atteinte (~0,25), test≤val ; 1 228 fiches / 1 705 JSON |
 | 12:13 | `ffca8a906` | R31 EXTRA120 — 127 documents synthétiques neufs : seed1 10/24 mais contrôles 71/72 + 1 code émis (échec primaire), seed2 9/24 72/72 0 code ; résultat mitigé, plus de volume ne suffit pas → supervision lecture + refus conditionné ; 1 229 fiches / 1 706 JSON |
+| 12:34 | `8cf1411eb` | N1 16K + BANC 12 TÂCHES — N1 20× contrôle 16k : reel 19/61 F1 0,5358, externe 51/500 F1 0,4058, nature 48/300, gabarits 99,0/95,0 % (positif pré-enregistré, 50 % exact loin) ; banc étendu à 12 tâches dont 2 réelles : oracle 12/12, vide 0/12, 0,6B 4/12, 30B 11/12 ; 1 230 fiches / 1 707 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

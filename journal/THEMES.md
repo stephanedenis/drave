@@ -135,7 +135,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-17](2026-12-17/memoire.md) | `14,33 s` · `6,08 s` · `4,31 s` · `0,25 s` · `0,011 s` · `0,011` · `2,6835` |
 | [2026-12-18](2026-12-18/memoire.md) | — |
 | [2026-12-19](2026-12-19/memoire.md) | `841 s` · `104 s` |
-| [2026-12-20](2026-12-20/memoire.md) | — |
+| [2026-12-20](2026-12-20/memoire.md) | `95,0 %` · `50 %` · `0,5358` · `0,4058` |
 
 ### `apprentissage` — Règles locales, hebbien, modulateurs, distillation
 
