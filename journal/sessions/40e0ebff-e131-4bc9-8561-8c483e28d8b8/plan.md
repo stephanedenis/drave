@@ -7,6 +7,6 @@
 - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire, suites immédiates et harnais hors-ligne
 - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/produit/hors-ligne.md, docs/README.md, tools de porte hors-ligne + harnais local + banc, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
 - **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_banc_harnais_local.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`, `work/hors-ligne-8h/`
-- **Heartbeat** : 2026-12-20 14:00 EST
-- **Prochaine action** : N2 32k livré (2,7280/2,7150, test bat réf. 10 époques) ; N1 16k seed2 en cours (~14:42) ; puis passe de portes complète (~2 h, à partir de ~14:45) et clôture docs/commits jusqu'à ≥18:10 ; A5.4 reporté
+- **Heartbeat** : 2026-12-20 14:45 EST
+- **Prochaine action** : N1 16k répliqué 2 graines livré (18/61 F1 0,56 s2) ; lancer la passe complète des 114 portes (~2 h) ; puis clôture docs/commits et attendre ≥18:10 ; A5.4 reporté
 - **État** : actif

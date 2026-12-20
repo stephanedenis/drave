@@ -7,12 +7,12 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 23.0 h |
+| Durée | 26.5 h |
 | Tours | 3 |
-| Messages | 821 |
-| Appels d'outils | 1121 |
+| Messages | 829 |
+| Appels d'outils | 1129 |
 | Fichiers touchés | 10 |
-| Commandes | 850 |
+| Commandes | 857 |
 | Sous-agents | 0 |
 | Commits | 6 |
 | Compactages de contexte | 2 |
@@ -111,7 +111,7 @@ Les 4 cartes sont restaurées sur le design propre corrigé (`0xA5A503E6`). Fich
 
 ### Tour 3 — continue jusqu'à résolution complète
 
-*630 appels d'outils.* Actions notables :
+*638 appels d'outils.* Actions notables :
 
 - bash — Search reports for optical cabling topology details
 - bash — List FPGA work directories and existing designs
@@ -127,11 +127,11 @@ Les 4 cartes sont restaurées sur le design propre corrigé (`0xA5A503E6`). Fich
 - bash — Program page-0 EEPROM reader on all cards and read modules
 - bash — Find i2cr build outputs
 - bash — Program compact i2cr and read page 0 bytes of all cages
-- … et 451 autres
+- … et 458 autres
 
 **Synthèse produite :**
 
-⏵ Vérification complète du brochage QSFP+ (présence éventuelle TX_DISABLE) + demande de test DAC carte↔NIC
+⏵ Construction lecteur octet 93/94/95 (power override/set) AOC et lecture
 
 ## 3. Travail accompli
 
@@ -192,7 +192,7 @@ Les 4 cartes sont restaurées sur le design propre corrigé (`0xA5A503E6`). Fich
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 810 autres
+- … et 817 autres
 
 ## 4. Mesures et résultats marquants
 

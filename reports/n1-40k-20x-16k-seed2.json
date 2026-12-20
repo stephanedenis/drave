@@ -1,0 +1,174 @@
+{
+ "schema": "drave.n1-40k-20x-16k-seed2",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "N1",
+ "verdict": "POSITIF_REPLIQUE_2_GRAINES_16K_REEL_18_SUR_61_F1_0_56_EXTERNE_53_SUR_500_50_POURCENT_LOIN",
+ "question": "Le contrôle 16k seed1 (reel 19/61 F1 0,5358, externe 51/500, nature 48/300) se reproduit-il à la graine 2 ?",
+ "prereg": {
+  "fichier": "work/hors-ligne-8h/prereg-n1-16k-seed2.md",
+  "sha256": "6aab360d9cd1395a05d89e3e4a8f896fb1380444b7493852af2abe1ef8239123"
+ },
+ "dispositif": {
+  "init": "work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt",
+  "train": "work/n1-naturel-20x/train_mix20.jsonl",
+  "pas": 16000,
+  "lot": 4,
+  "lr": 1e-05,
+  "seed": 2,
+  "maxlen": 300,
+  "duree_s": 3110.6,
+  "checkpoint": "work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt",
+  "checkpoint_sha256": "726e20aaa5010bc80c8c90059b5ecdb14dc278c57372960327e18eea8749da62",
+  "gpu": "0",
+  "eval_max_octets": 320
+ },
+ "resultats": {
+  "seed2_16k": {
+   "reel64": {
+    "n": 61,
+    "exact": 18,
+    "exact_taux": 0.2951,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.56
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 45,
+    "exact_taux": 0.15,
+    "parse": 300,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4332
+   },
+   "externe": {
+    "n": 500,
+    "exact": 53,
+    "exact_taux": 0.106,
+    "parse": 499,
+    "parse_taux": 0.998,
+    "f1_faits": 0.417
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 199,
+    "exact_taux": 0.995,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9945
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 192,
+    "exact_taux": 0.96,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9738
+   }
+  },
+  "seed1_16k": {
+   "reel64": {
+    "n": 61,
+    "exact": 19,
+    "exact_taux": 0.3115,
+    "parse_taux": 1.0,
+    "f1_faits": 0.5358
+   },
+   "naturel": {
+    "n": 300,
+    "exact": 48,
+    "exact_taux": 0.16,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4377
+   },
+   "externe": {
+    "n": 500,
+    "exact": 51,
+    "exact_taux": 0.102,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4058
+   },
+   "template_random": {
+    "n": 200,
+    "exact": 198,
+    "exact_taux": 0.99,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9908
+   },
+   "template_lexical": {
+    "n": 200,
+    "exact": 190,
+    "exact_taux": 0.95,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9659
+   }
+  },
+  "seeds_8k": {
+   "seed1": {
+    "reel64": {
+     "exact": 16,
+     "f1_faits": 0.5225
+    },
+    "naturel": {
+     "exact": 48,
+     "f1_faits": 0.435
+    },
+    "externe": {
+     "exact": 43,
+     "f1_faits": 0.3851
+    },
+    "template_random": {
+     "exact": 198
+    },
+    "template_lexical": {
+     "exact": 193
+    }
+   },
+   "seed2": {
+    "reel64": {
+     "exact": 14,
+     "f1_faits": 0.5165
+    },
+    "naturel": {
+     "exact": 43,
+     "f1_faits": 0.4391
+    },
+    "externe": {
+     "exact": 38,
+     "f1_faits": 0.3932
+    },
+    "template_random": {
+     "exact": 199
+    },
+    "template_lexical": {
+     "exact": 192
+    }
+   }
+  },
+  "moyenne_16k_2_seeds": {
+   "reel_exact": 18.5,
+   "reel_f1": 0.5479,
+   "naturel_exact": 46.5,
+   "externe_exact": 52.0,
+   "extern_f1": 0.4114
+  },
+  "reference_3_seeds_40k_45k": {
+   "reel_exact": "14,33 ± 1,53",
+   "reel_f1": "0,4935 ± 0,0116"
+  }
+ },
+ "controles": {
+  "critere_pre_enregistre": "exact reel >=14/61 OU litterature >42/300 avec gabarits >=90 % et parse 61/61",
+  "seed2_16k": "reel 18/61 >=14 ET nature 45/300 >42 ; gabarits 99,5 %/96,0 % ; parse reel 61/61 (parse externe 0,998) : critere satisfait",
+  "fuite_test_reel": "0/61 (meme corpus)",
+  "base_non_entrainee": "0/24 et 0/72 publiee",
+  "comparaison_8k": "16k 2 graines moyenne 18,5 reel F1 0,548 vs 8k 15/61 F1 0,5195 ; externe 52 vs 40,5 ; nature 46,5 vs 45,5"
+ },
+ "conclusion": "Le contrôle 16k est répliqué à la graine 2 : reel 18/61 (F1 0,5600, meilleure F1), externe 53/500 (F1 0,4170, meilleur), nature 45/300, gabarits 199/192 (99,5/96,0 %). Moyenne 2 seeds 16k : 18,5/61 reel (30,3 %, F1 0,548), 52/500 externe, 46,5/300 nature, contre 15/61, 40,5/500, 45,5/300 aux 8k. Le seuil 50 % exact reste loin (30,3 %) et N1 classique reste défaut, mais l’effet époques est robuste.",
+ "limites": [
+  "deux seeds 16k, un lr/init, volume et epoques confondus",
+  "seed2 nature 45 < seed1 48 mais >42 ; gabarits 96,0 % au lieu de 95,0",
+  "PPL non mesuree, pas de gold humain ; 30,3 % exact loin de 50 %"
+ ],
+ "prochaine_action": "tester lr/contrastif ou 24k pour viser 50 % exact sans perdre les gabarits ; garder N1 classique défaut."
+}

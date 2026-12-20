@@ -45381,3 +45381,344 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0eb
   ```
 
 - **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Pat … [1150 caractères tronqués]`
+
+  ```
+en-cours · 1556 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1232 fiche(s) · 1709 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7116 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+json ok
+  ✅ index : aucun fait stagé sans état
+[s/v7 457626500] N2 LARGE 32K — val 2,7280 / test 2,7150, val appariée 2,86/2,68/2,80 : progrès vs 24k, le test bat la référence 10 époques (2,7368), la val reste au-dessus (2,6835), porte 2,5 manque ~0,22, test≤val ; 1 232 fiches / 1 709 JSON
+ 20 files changed, 498 insertions(+), 45 deletions(-)
+ create mode 100644 reports/n2-large-32k.json
+ create mode 100644 reports/rapport-n2-large-32k.md
+RC:0
+To github.com:stephanedenis/drave.git
+   e8ecff161..457626500  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1232 fiche(s) · 1709 JSON · 166 doc(s) · 114 porte(s)
+… [298 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 16k seed2 : 14500/16000 (train ≈14:07 puis évals) ; je consigne l'état et j'attends avant la passe de portes
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/hors-ligne-8h/etat.json'); d=json.loads(p.read_text())\nd['commits']=['5aa4a6d0d','1dcc3e3d1','fd303ff44','50081f096','ffca8a906','8cf1411eb','41e82b763','8b60b5000','e8ecff161','457626500']\nd['taches']['W4-R31-lr1e4']={'statu … [927 caractères tronqués]`
+
+  ```
+state ok
+dim 20 déc 2026 14:02:28 EST
+pas 14600 · perte 0.0370 · 2840s
+sft 16k seed2 2026-12-20 13:14:52
+  ```
+
+- **bash** `{"command": "sleep 270; date; tail -2 work/nuit-1218/n1-16k-seed2/sft.log; cat work/nuit-1218/n1-16k-seed2/status.log; ls -lt work/nuit-1218/n1-16k-seed2/*.json 2>/dev/null | head -5", "description": "Wait and check N1 seed2 training completion", "timeoutMs": 300000, "workdir": "/home/stephane/Data1 … [29 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:06:58 EST
+pas 16000 · perte 0.0884 · 3110s
+{"sortie": "work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt", "pas": 16000, "lr": 1e-05, "duree_s": 3110.6}
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 16k seed2 entraîné (3 110 s) ; les 5 évals commencent ; j'attends la réelle puis la suite
+
+- **bash** `{"command": "sleep 100; date; cat work/nuit-1218/n1-16k-seed2/status.log; ls -lt work/nuit-1218/n1-16k-seed2/*.json | head -5; if [ -f work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json ]; then python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_1 … [460 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:08:43 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+-rw-r--r--. 1 stephane stephane 4164 20 déc 14:07 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+q28_nat10_40k_20x_16k_seed2_reel64.json {'n': 61, 'exact': 18, 'exact_taux': 0.2951, 'parse_taux': 1.0, 'f1_faits': 0.56}
+q28_nat10_40k_20x_16k_reel64.json {'n': 61, 'exact': 19, 'exact_taux': 0.3115, 'parse_taux': 1.0, 'f1_faits': 0.5358}
+q28_nat10_40k_20x_reel64.json {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse_taux': 1.0, 'f1_faits': 0.5225}
+q28_nat10_40k_20x_seed2_reel64.json {'n': 61, 'exact': 14, 'exact_taux': 0.2295, 'parse_taux': 1.0, 'f1_faits': 0.5165}
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 16k seed2 réel : 18/61 exact, F1 0,56 (réplication forte) ; j'attends nature/externe/gabarits puis la passe complète
+
+- **bash** `{"command": "sleep 280; date; cat work/nuit-1218/n1-16k-seed2/status.log; ls -lt work/nuit-1218/n1-16k-seed2/*.json | head -5; tail -1 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_naturel.log 2>/dev/null", "description": "Wait for N1 seed2 nature eval", "timeoutMs": 300000, "workdir": "/h … [47 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:13:33 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+-rw-r--r--. 1 stephane stephane 4164 20 déc 14:07 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 nature tourne (≈10 min) ; j'attends son résultat puis externe/gabarits
+
+- **bash** `{"command": "sleep 280; date; cat work/nuit-1218/n1-16k-seed2/status.log; ls -lt work/nuit-1218/n1-16k-seed2/*.json | head -6; if [ -f work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_naturel.json ]; then python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_ … [462 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:18:18 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+eval q28_nat10_40k_20x_16k_seed2_naturel rc=0 14:18:00
+-rw-r--r--. 1 stephane stephane 5173 20 déc 14:17 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4164 20 déc 14:07 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+q28_nat10_40k_20x_16k_seed2_naturel.json {'n': 300, 'exact': 45, 'exact_taux': 0.15, 'parse_taux': 1.0, 'f1_faits': 0.4332}
+q28_nat10_40k_20x_16k_naturel.json {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse_taux': 1.0, 'f1_faits': 0.4377}
+q28_nat10_40k_20x_naturel.json {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse_taux': 1.0, 'f1_faits': 0.435}
+q28_nat10_40k_20x_seed2_naturel.json {'n': 300, 'exact': 43, 'exact_taux': 0.1433, 'parse_taux': 1.0, 'f1_faits': 0.4391}
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 nature 45/300 ; externe tourne (≈20 min) puis gabarits ; j'attends avant la passe complète
+
+- **bash** `{"command": "sleep 280; date; cat work/nuit-1218/n1-16k-seed2/status.log; ls -lt work/nuit-1218/n1-16k-seed2/*.json | head -6; ps -eo pid,etime,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2", "description": "Wait for N1 seed2 external eval progress", "timeoutMs": 300000, "workdir": "/h … [47 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:23:05 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+eval q28_nat10_40k_20x_16k_seed2_naturel rc=0 14:18:00
+-rw-r--r--. 1 stephane stephane 5173 20 déc 14:17 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4164 20 déc 14:07 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+1012369       05:05 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_externe.json --max-octets 320 --device cuda
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 externe : 5/20 min ; j'attends puis lance la passe complète des 114 portes
+
+- **bash** `{"command": "sleep 280; date; cat work/nuit-1218/n1-16k-seed2/status.log; ps -eo pid,etime,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2; tail -1 work/nuit-1218/n1-16k-seed2/sft.log | cut -c1-80", "description": "Wait for N1 seed2 external eval", "timeoutMs": 300000, "workdir": "/home/ … [43 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:27:51 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+eval q28_nat10_40k_20x_16k_seed2_naturel rc=0 14:18:00
+1012369       09:51 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_externe.json --max-octets 320 --device cuda
+{"sortie": "work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt", "pas":
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 externe : 10/20 min ; j'attends sa fin puis les gabarits
+
+- **bash** `{"command": "sleep 280; date; cat work/nuit-1218/n1-16k-seed2/status.log; ps -eo pid,etime,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2; ls -lt work/nuit-1218/n1-16k-seed2/*.json | head -6", "description": "Wait for N1 seed2 external eval", "timeoutMs": 300000, "workdir": "/home/steph … [38 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:32:35 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+eval q28_nat10_40k_20x_16k_seed2_naturel rc=0 14:18:00
+1012369       14:35 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_externe.json --max-octets 320 --device cuda
+-rw-r--r--. 1 stephane stephane 5173 20 déc 14:17 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4164 20 déc 14:07 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 externe : 14,5/20 min ; j'attends puis gabarits et passe de portes
+
+- **bash** `{"command": "sleep 230; date; cat work/nuit-1218/n1-16k-seed2/status.log; ps -eo pid,etime,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2; ls -lt work/nuit-1218/n1-16k-seed2/*.json | head -7", "description": "Wait for N1 seed2 external/template completion", "timeoutMs": 260000, "workdir … [53 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:36:29 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+eval q28_nat10_40k_20x_16k_seed2_naturel rc=0 14:18:00
+1012369       18:29 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_externe.json --max-octets 320 --device cuda
+-rw-r--r--. 1 stephane stephane 5173 20 déc 14:17 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4164 20 déc 14:07 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 externe : 18,5 min ; j'attends la fin + gabarits (≈5 min)
+
+- **bash** `{"command": "sleep 240; date; cat work/nuit-1218/n1-16k-seed2/status.log; ls -lt work/nuit-1218/n1-16k-seed2/*.json | head -8; cat work/nuit-1218/n1-16k-seed2/.done 2>/dev/null; ps -eo pid,etime,cmd | grep 'n1_neural_rsn.py eval' | grep -v grep | head -2; nvidia-smi --query-gpu=index,memory.used --f … [151 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 14:40:34 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+eval q28_nat10_40k_20x_16k_seed2_naturel rc=0 14:18:00
+eval q28_nat10_40k_20x_16k_seed2_externe rc=0 14:39:40
+-rw-r--r--. 1 stephane stephane 5364 20 déc 14:39 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_externe.json
+-rw-r--r--. 1 stephane stephane 5173 20 déc 14:17 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_naturel.json
+-rw-r--r--. 1 stephane stephane 4164 20 déc 14:07 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_reel64.json
+-rw-r--r--. 1 stephane stephane 9898 20 déc 14:06 work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt.json
+1020445       00:53 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt --data work/n1-neural/corpus_grand/test_random.jsonl --json work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_template_random.json --max-octets 320 --device cuda --limite 200
+0, 5846 MiB
+1, 2 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 externe fini, gabarits en cours (≈2 min) ; je lis le résultat et j'attends la fin
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2_externe.json','work/nuit-1218/n1-16k/q28_nat10_40k_20x_16k_externe.json','work/nuit-1218/n1/q28_nat10_40k_20x_externe.json','work/nuit-1218/n1-seed2/q28_nat10_40k_20x_seed2_externe.json']:\ … [761 caractères tronqués]`
+
+  ```
+q28_nat10_40k_20x_16k_seed2_externe.json {'n': 500, 'exact': 53, 'exact_taux': 0.106, 'parse_taux': 0.998, 'f1_faits': 0.417}
+q28_nat10_40k_20x_16k_externe.json {'n': 500, 'exact': 51, 'exact_taux': 0.102, 'parse_taux': 1.0, 'f1_faits': 0.4058}
+q28_nat10_40k_20x_externe.json {'n': 500, 'exact': 43, 'exact_taux': 0.086, 'parse_taux': 0.996, 'f1_faits': 0.3851}
+q28_nat10_40k_20x_seed2_externe.json {'n': 500, 'exact': 38, 'exact_taux': 0.076, 'parse_taux': 0.996, 'f1_faits': 0.3932}
+dim 20 déc 2026 14:43:29 EST
+sft 16k seed2 2026-12-20 13:14:52
+sft rc=0 2026-12-20 14:06:50
+eval q28_nat10_40k_20x_16k_seed2_reel64 rc=0 14:07:44
+eval q28_nat10_40k_20x_16k_seed2_naturel rc=0 14:18:00
+eval q28_nat10_40k_20x_16k_seed2_externe rc=0 14:39:40
+eval q28_nat10_40k_20x_16k_seed2_template_random rc=0 14:41:17
+eval q28_nat10_40k_20x_16k_seed2_template_lexical rc=0 14:43:02
+rc=0 fin=2026-12-20 14:43:02
+reel64 {'n': 61, 'exact': 18, 'exact_taux': 0.2951, 'parse_taux': 1.0, 'f1_faits': 0.56}
+naturel {'n': 300, 'exact': 45, 'exact_taux': 0.15, 'parse_taux': 1.0, 'f1_faits': 0.4332}
+externe {'n': 500, 'exact': 53, 'exact_taux': 0.106, 'parse_taux': 0.998, 'f1_faits': 0.417}
+template_random {'n': 200, 'ex
+… [171 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-5355 (bash: bash work/hors-ligne-8h/lancer_n1_16k_seed2_apres_r31.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ N1 16k seed2 : 18/61 F1 0,56, externe 53/500 F1 0,417, nature 45/300, gabarits 99,5/96 % → réplication positive 2 graines ; je crée la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nsha=lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\ndef run(dirn,prefix,nom):\n p=f'{dirn}/{prefix}_{nom}.json' if not prefix else f'{dirn}/{prefix}_{nom}.json'\n d=json.load(open(p)); return {k:d.get(k) for k in ('n','e … [4096 caractères tronqués]`
+
+  ```
+json ok 4507
+  ✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N1-16k-s2
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-16k-seed2.md", "content": "# N1 16k seed2 — 18/61 réel (F1 0,560), externe 53/500 (F1 0,417), nature 45/300 : réplication positive 2 graines\n\n**Ligne N1** · **Verdict** : ✅ **positif répliqué aux 2 graines**  … [2597 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-16k-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre N1 16k seed2 (1233/1710), je committe puis je lance la passe complète des 114 portes
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md", "old_string": "- **N1 neural sous le seuil global** : 40k 3 graines 14,33 ± 1,53, F1 0,4935 ; **corpus 20× 8k 2 graines : seed1 16/61 F1 0,5225 (litt. 48/300, ext. 43/500, gab. 99,0/96,5 %), seed2 14/61 F1 0,51 … [1312 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md", "old_string": "| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ / 🔬 | classique = défaut (3 niveaux 22/22, miroir 28/64) ; neural 40k 3 graines 14,33 ± 1,53 ; **20× 8k 2 … [1197 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "old_string": "3. **Qualité N/R** : N1 20× **8k 2 graines** (16/61 F1 0,5225 ; 14/61 F1 0,5165) ; **contrôle 16k : réel 19/61 F1 0,5358, externe 51/500 F1 0,4058, nature 48/300, gabarits 99,0/95,0 %** — positif … [1783 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md", "old_string": "| **Natif (N)** | DRVM N0 ; `drave-n0` 11,47 M (6 blocs, octets, attention locale, FFN creux) ; N3 opérations natives (22 portes) ; N1 **classique = défaut** (3 niveaux 22/22, porte 99, miroir  … [1813 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "old_string": "[`N1 16k`](rapport-n1-40k-20x-16k.md), [`N2`](rapport-n2-3mo-seed2.md)", "new_string": "[`N1 16k`](rapport-n1-40k-20x-16k.md), [`N1 16k s2`](rapport-n1-40k-20x-16k-seed2.md), [`N2`](rapport-n2-3mo-seed2 … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "wc -w reports/README.md; python3 - <<'PY'\nimport sys; sys.path.insert(0,'tools'); import revue_documentation as r\nprint(r.compte_fiches(),r.compte_json())\nPY", "description": "Check README budget and counts for N1 seed2", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2794 reports/README.md
+1233 1710
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour en-cours/plan pour N1 16k seed2 (1233/1710), je committe et je lance la passe complète des portes
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 14 h 00 HNE (N2 32k test bat réf. 10 époques ; N1 16k seed2 en cours ; 1 232 fiches / 1 709 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 14 h 45 HNE (N1 16k rép … [76 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seu … [2254 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/MLP ×6,24 + moteur Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 politique (+0,006 PPL) ; **R31 lr 1e-4 négatif** ; **N1 16k seed1 : reel 19/61 F1 0,5358, e … [729 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1232** / **1709** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1233** / **1710** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 20× 8k 2 graines (16/61 et 14/61) + **16k : reel 19/61 F1 0,5358, externe 51/500, nature 48/300, gabarits 99/95 %** + ** … [871 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : collecter **N1 16k seed2** en cours ; **R31** supervision + refus conditionné ; **N2** 40k/curriculum ; **P0** premier profil exécutable ; **passe de portes** en fin de fe … [379 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **N1/N2** : N1 20× 8k 2 graines (16/61 et 14/61) + **16k positif : reel 19/61 F1 0,5358, externe 51/500, nature 48/300, gabarits 99/95 %** + **seed2 en cours** ; N2 large **32k : 2,7280/2,7150 … [623 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-20 14:00 EST\n- **Prochaine action** : N2 32k livré (2,7280/2,7150, test bat réf. 10 époques) ; N1 16k seed2 en cours (~14:42) ; pui … [393 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 - <<'PY'\nimport json,pathlib\njson.loads(pathlib.Pat … [1112 caractères tronqués]`
