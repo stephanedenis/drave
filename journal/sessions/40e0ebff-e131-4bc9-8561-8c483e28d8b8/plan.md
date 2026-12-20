@@ -4,9 +4,9 @@
 > et passe `État : terminé` quand la session se retire.
 
 - **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
-- **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire et suites immédiates
-- **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/theorie, docs/archive, docs/implantation/plan-blocs-fpga, tools P0/P1/A6.2/R31, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
-- **Fichiers réservés** : `docs/pilotage/`, `docs/archive/`, `docs/theorie/blocs-fonctionnels.md`, `docs/implantation/plan-blocs-fpga.md`, `docs/README.md`, `tools/bloc_fonctionnel*.py`, `tools/ring_p1_sim.py`, `tools/a62_politique_quantifiee.py`, `tools/r31_*.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`
-- **Heartbeat** : 2026-12-20 01:25 EST
-- **Prochaine action** : N2 24k/32k ou curriculum, R31 contenu + checkpoints 400/800, N1 16k/lr/contrastif, P0 premier profil exécutable ; A5.4 reporté (intervention matérielle NIC/AOC/optique)
+- **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire, suites immédiates et harnais hors-ligne
+- **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/produit/hors-ligne.md, docs/README.md, tools de porte hors-ligne + harnais local + banc, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
+- **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_banc_harnais_local.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`, `work/hors-ligne-8h/`
+- **Heartbeat** : 2026-12-20 10:28 EST
+- **Prochaine action** : jalon W0–W3 livré (porte hors-ligne verte, harnais 9 outils, banc 10 tâches 30B 9/10, 0.6B 4/10) ; poursuivre 8 h jusqu'à ≥18:10 : tâches réelles + 30B sous porte, emballage/démo hors-ligne, puis W4 natif (R31 contenu avec professeur local, N2 24k/32k, N1 16k) ; A5.4 reporté
 - **État** : actif

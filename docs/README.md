@@ -100,11 +100,12 @@
 | document | pour quoi |
 |---|---|
 | [`produit/demarrage.md`](produit/demarrage.md) | **quickstart** : trois commandes |
-| [`produit/README.md`](produit/README.md) | **premier produit** : analyser un texte |
-| [`produit/README.md` § 8](produit/README.md#8-faq--dix-questions) | **FAQ** : dix questions vérifiées |
-| [`produit/exemples.md`](produit/exemples.md) | cinq exemples réels |
+| [`produit/README.md`](produit/README.md) | **premier produit** : texte |
+| [`produit/README.md` § 8](produit/README.md#8-faq--dix-questions) | **FAQ** : dix questions |
+| [`produit/exemples.md`](produit/exemples.md) | cinq exemples |
 | [`produit/ci.md`](produit/ci.md) | **intégration continue** |
-| [`produit/interactions.md`](produit/interactions.md) | **programme I** : console, API, UI (formats, actions, socle) |
+| [`produit/interactions.md`](produit/interactions.md) | **programme I** : console, API, UI |
+| [`produit/hors-ligne.md`](produit/hors-ligne.md) | hors-ligne : porte, harnais |
 
 ## Transversal et archive
 

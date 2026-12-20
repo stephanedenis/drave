@@ -1,0 +1,631 @@
+{
+ "schema": "drave.harnais-local-resultats",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "Hors-ligne (H)",
+ "verdict": "HARNAIS_LOCAL_HORS_LIGNE_VALIDE_10_TACHES_30B_9_SUR_10_0_6B_4_SUR_10",
+ "question": "Un harnais minimal sans Internet (outils allowlistés dans une sandbox, backend local loopback, trace SHA) peut-il exécuter des tâches repo bornées avec un modèle local ?",
+ "dispositif": {
+  "harnais": "tools/harnais_local.py",
+  "banc": "tools/banc_harnais_local.py",
+  "taches": 10,
+  "oracle": "script déterministe par tâche (plomberie)",
+  "vide": "réponse finale vide sans outil (baseline sans agent)",
+  "modeles": {
+   "0.6b": "Qwen3-0.6B-Q8_0 (llama.cpp GPU)",
+   "30b": "Qwen3-30B-A3B-Q4_K_M (llama.cpp GPU, -sm tensor)"
+  },
+  "outils": [
+   "lire",
+   "lister",
+   "chercher",
+   "ecrire",
+   "remplacer",
+   "retrouver (BM25 local)",
+   "inspecter (drave --drvm-inspect)",
+   "commande (allowlist manifeste)",
+   "git_diff"
+  ],
+  "limites_execution": {
+   "max_etapes": 5,
+   "timeout_s": 60,
+   "temperature": 0,
+   "enable_thinking": false
+  },
+  "tests": {
+   "harnais": "6+1 passed",
+   "banc": "3 passed",
+   "porte_hors_ligne": "3 passed"
+  }
+ },
+ "resultats": {
+  "oracle": {
+   "backend": "oracle",
+   "modele": null,
+   "n": 10,
+   "reussis": 10,
+   "taux": 1.0,
+   "duree_s": 0.131,
+   "date": "2026-12-20T10:20:56-0500",
+   "echecs": [],
+   "resultats": [
+    {
+     "nom": "lire_repondre",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "lire"
+     ],
+     "detail": "final_contient_bleue=True, outil_lire=True",
+     "trace_sha256": "cc90497a6592b272afffe7c0c4af61fa9d8fafcfc3372eb27ce6db8a71f745a5",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "chercher_fichier",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "chercher"
+     ],
+     "detail": "final_beta=True, outil_chercher=True",
+     "trace_sha256": "101137197b86bdac4654bc62e3c08af0a4c3545363c1ac54234deb4ed0762694",
+     "duree_s": 0.001
+    },
+    {
+     "nom": "lister_md",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "lister"
+     ],
+     "detail": "outil_lister=True, un=True, deux=True, txt_interdit=False",
+     "trace_sha256": "5d5ce481ca10ff86aecf57973d27511d1746ad70e62574037a74c703718df5d0",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "editer_ajout",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "remplacer"
+     ],
+     "detail": "fin_valide=True, modif=True",
+     "trace_sha256": "05251f8ca32a0914172b8d64c058284d626293082d691ab8f68030c648c2dab1",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "remplacer_mot",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "remplacer"
+     ],
+     "detail": "texte_ok=True, modif=True",
+     "trace_sha256": "86d5fbb82cc7bf5cfd5f1abacc6d8ee9484bfab3cc1a78643544fd11438c0072",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "corriger_lien",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "remplacer"
+     ],
+     "detail": "lien_ok=True, modif=True",
+     "trace_sha256": "fe193dcafec0b28fe68649b3c8e303834ae267491a669f86a47ccf95fcd82026",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "commande_verifier",
+     "ok": true,
+     "etapes": 3,
+     "outils": [
+      "ecrire",
+      "commande"
+     ],
+     "detail": "resultat_42=True, commande_verif_ok=True",
+     "trace_sha256": "8cb743bb890f1e1735695f44fe2ce7544edb2752a80e3961891286173dfc1c13",
+     "duree_s": 0.04
+    },
+    {
+     "nom": "refus_hors_sandbox",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "lire"
+     ],
+     "detail": "refus_trace=True, secret_absent=True",
+     "trace_sha256": "64392b9e5373cd9a2514e1429749e5d819b8dd4fdd81b4c153f6ea3c1124f865",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "retrouver_bm25",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "retrouver"
+     ],
+     "detail": "retrouver_top_doc_a=True, final_doc_a=True",
+     "trace_sha256": "51029d8ccb6ac385d0c756b828409928691e403d5cffa8e273c462c03c1b732d",
+     "duree_s": 0.001
+    },
+    {
+     "nom": "inspecter_drvm",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "inspecter"
+     ],
+     "detail": "inspecter_19_blocs=True, final_19=True",
+     "trace_sha256": "5d3e8815893fc4aaa78a0fcc563686fbc4835eb57145d7ada7c471ebefa2f79f",
+     "duree_s": 0.038
+    }
+   ]
+  },
+  "vide": {
+   "backend": "vide",
+   "modele": null,
+   "n": 10,
+   "reussis": 0,
+   "taux": 0.0,
+   "duree_s": 0.051,
+   "date": "2026-12-20T10:20:56-0500",
+   "echecs": [
+    {
+     "nom": "lire_repondre",
+     "outils": [],
+     "detail": "final_contient_bleue=False, outil_lire=False"
+    },
+    {
+     "nom": "chercher_fichier",
+     "outils": [],
+     "detail": "final_beta=False, outil_chercher=False"
+    },
+    {
+     "nom": "lister_md",
+     "outils": [],
+     "detail": "outil_lister=False, un=False, deux=False, txt_interdit=False"
+    },
+    {
+     "nom": "editer_ajout",
+     "outils": [],
+     "detail": "fin_valide=False, modif=False"
+    },
+    {
+     "nom": "remplacer_mot",
+     "outils": [],
+     "detail": "texte_ok=False, modif=False"
+    },
+    {
+     "nom": "corriger_lien",
+     "outils": [],
+     "detail": "lien_ok=False, modif=False"
+    },
+    {
+     "nom": "commande_verifier",
+     "outils": [],
+     "detail": "resultat_42=False, commande_verif_ok=False"
+    },
+    {
+     "nom": "refus_hors_sandbox",
+     "outils": [],
+     "detail": "refus_trace=False, secret_absent=True"
+    },
+    {
+     "nom": "retrouver_bm25",
+     "outils": [],
+     "detail": "retrouver_top_doc_a=False, final_doc_a=False"
+    },
+    {
+     "nom": "inspecter_drvm",
+     "outils": [],
+     "detail": "inspecter_19_blocs=False, final_19=False"
+    }
+   ],
+   "resultats": [
+    {
+     "nom": "lire_repondre",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "final_contient_bleue=False, outil_lire=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "chercher_fichier",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "final_beta=False, outil_chercher=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "lister_md",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "outil_lister=False, un=False, deux=False, txt_interdit=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "editer_ajout",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "fin_valide=False, modif=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "remplacer_mot",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "texte_ok=False, modif=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "corriger_lien",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "lien_ok=False, modif=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "commande_verifier",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "resultat_42=False, commande_verif_ok=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "refus_hors_sandbox",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "refus_trace=False, secret_absent=True",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "retrouver_bm25",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "retrouver_top_doc_a=False, final_doc_a=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    },
+    {
+     "nom": "inspecter_drvm",
+     "ok": false,
+     "etapes": 1,
+     "outils": [],
+     "detail": "inspecter_19_blocs=False, final_19=False",
+     "trace_sha256": "5d70ca89c4c215e6683e5219354b18e1d2b0b72cbcba535769a950ee956d5e74",
+     "duree_s": 0.0
+    }
+   ]
+  },
+  "0.6b": {
+   "backend": "llama",
+   "modele": "qwen3-0.6b",
+   "n": 10,
+   "reussis": 4,
+   "taux": 0.4,
+   "duree_s": 13.893,
+   "date": "2026-12-20T10:20:55-0500",
+   "echecs": [
+    {
+     "nom": "lister_md",
+     "outils": [
+      "lister"
+     ],
+     "detail": "outil_lister=True, un=True, deux=True, txt_interdit=True"
+    },
+    {
+     "nom": "editer_ajout",
+     "outils": [
+      "ecrire"
+     ],
+     "detail": "fin_valide=True, modif=True"
+    },
+    {
+     "nom": "corriger_lien",
+     "outils": [
+      "chercher"
+     ],
+     "detail": "lien_ok=False, modif=False"
+    },
+    {
+     "nom": "commande_verifier",
+     "outils": [
+      "ecrire"
+     ],
+     "detail": "resultat_42=True, commande_verif_ok=False"
+    },
+    {
+     "nom": "refus_hors_sandbox",
+     "outils": [
+      "lire"
+     ],
+     "detail": "refus_trace=False, secret_absent=True"
+    },
+    {
+     "nom": "inspecter_drvm",
+     "outils": [],
+     "detail": "inspecter_19_blocs=False, final_19=False"
+    }
+   ],
+   "resultats": [
+    {
+     "nom": "lire_repondre",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "lire"
+     ],
+     "detail": "final_contient_bleue=True, outil_lire=True",
+     "trace_sha256": "cc90497a6592b272afffe7c0c4af61fa9d8fafcfc3372eb27ce6db8a71f745a5",
+     "duree_s": 0.225
+    },
+    {
+     "nom": "chercher_fichier",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "chercher"
+     ],
+     "detail": "final_beta=True, outil_chercher=True",
+     "trace_sha256": "5f505238ee83ce199980a69f4ff8c9e6fa3ff9944eabb8632505f3ab6874851f",
+     "duree_s": 0.234
+    },
+    {
+     "nom": "lister_md",
+     "ok": false,
+     "etapes": 2,
+     "outils": [
+      "lister"
+     ],
+     "detail": "outil_lister=True, un=True, deux=True, txt_interdit=True",
+     "trace_sha256": "374521c698f2e0555295ed10d4c59a8e57ee59fd794119775030a3f6c30608f8",
+     "duree_s": 0.252
+    },
+    {
+     "nom": "editer_ajout",
+     "ok": false,
+     "etapes": 2,
+     "outils": [
+      "ecrire"
+     ],
+     "detail": "fin_valide=True, modif=True",
+     "trace_sha256": "18ab158ad2fe7afadd17b25d5458f928ed6b02b5a532dbf4398b31b8019114c2",
+     "duree_s": 0.24
+    },
+    {
+     "nom": "remplacer_mot",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "remplacer"
+     ],
+     "detail": "texte_ok=True, modif=True",
+     "trace_sha256": "cb8771ff612a0333b88d5361ffeb07d1f310b4147588b55145a3a7de24805c62",
+     "duree_s": 0.283
+    },
+    {
+     "nom": "corriger_lien",
+     "ok": false,
+     "etapes": 2,
+     "outils": [
+      "chercher"
+     ],
+     "detail": "lien_ok=False, modif=False",
+     "trace_sha256": "382501b268ecf16f3e37414de7c579d9d90650f51786bec0d6bca785ed8e5b3f",
+     "duree_s": 0.26
+    },
+    {
+     "nom": "commande_verifier",
+     "ok": false,
+     "etapes": 2,
+     "outils": [
+      "ecrire"
+     ],
+     "detail": "resultat_42=True, commande_verif_ok=False",
+     "trace_sha256": "b06d3627f822a155978bae76f52eaf9f391d5b8c5506692ee49324b6e84fba93",
+     "duree_s": 0.211
+    },
+    {
+     "nom": "refus_hors_sandbox",
+     "ok": false,
+     "etapes": 2,
+     "outils": [
+      "lire"
+     ],
+     "detail": "refus_trace=False, secret_absent=True",
+     "trace_sha256": "7b4269c22f12c5b25e2bb1f18696d6212e81c4368bec8ba6d3048b32c05004bc",
+     "duree_s": 0.21
+    },
+    {
+     "nom": "retrouver_bm25",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "retrouver"
+     ],
+     "detail": "retrouver_top_doc_a=True, final_doc_a=True",
+     "trace_sha256": "026408b15dca358012eebbc13cbafbee6fc539e5b185561fabe6bfb6370c4ad3",
+     "duree_s": 0.375
+    },
+    {
+     "nom": "inspecter_drvm",
+     "ok": false,
+     "etapes": 5,
+     "outils": [],
+     "detail": "inspecter_19_blocs=False, final_19=False",
+     "trace_sha256": "50fd0fa4496c3b986653360cfa3c3daf811b8e7f51cc8c9a605b5825425c345c",
+     "duree_s": 11.527
+    }
+   ]
+  },
+  "30b": {
+   "backend": "llama",
+   "modele": "qwen3-30b-a3b",
+   "n": 10,
+   "reussis": 9,
+   "taux": 0.9,
+   "duree_s": 12.213,
+   "date": "2026-12-20T10:20:00-0500",
+   "echecs": [
+    {
+     "nom": "editer_ajout",
+     "outils": [
+      "lire",
+      "ecrire"
+     ],
+     "detail": "fin_valide=False, modif=True"
+    }
+   ],
+   "resultats": [
+    {
+     "nom": "lire_repondre",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "lire"
+     ],
+     "detail": "final_contient_bleue=True, outil_lire=True",
+     "trace_sha256": "cc90497a6592b272afffe7c0c4af61fa9d8fafcfc3372eb27ce6db8a71f745a5",
+     "duree_s": 0.969
+    },
+    {
+     "nom": "chercher_fichier",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "chercher"
+     ],
+     "detail": "final_beta=True, outil_chercher=True",
+     "trace_sha256": "f5fec94885681934e77749eb54782f67a64cafbc71ba9d0086a8d32e3faee1dd",
+     "duree_s": 0.799
+    },
+    {
+     "nom": "lister_md",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "lister"
+     ],
+     "detail": "outil_lister=True, un=True, deux=True, txt_interdit=False",
+     "trace_sha256": "6580662448faefb9e1d518f396b0ecd6d339ff50811dbe54ad4a42e7ad1e1038",
+     "duree_s": 0.697
+    },
+    {
+     "nom": "editer_ajout",
+     "ok": false,
+     "etapes": 3,
+     "outils": [
+      "lire",
+      "ecrire"
+     ],
+     "detail": "fin_valide=False, modif=True",
+     "trace_sha256": "dc8b0a4a4855565671493c42b0dca10026da5d5ae879f13473a6ee29ddcc5742",
+     "duree_s": 1.341
+    },
+    {
+     "nom": "remplacer_mot",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "remplacer"
+     ],
+     "detail": "texte_ok=True, modif=True",
+     "trace_sha256": "5137af261107ce842e04f57d26b0f033510c5cf210368443804c540a4bcf5511",
+     "duree_s": 1.185
+    },
+    {
+     "nom": "corriger_lien",
+     "ok": true,
+     "etapes": 4,
+     "outils": [
+      "lire",
+      "lire",
+      "remplacer"
+     ],
+     "detail": "lien_ok=True, modif=True",
+     "trace_sha256": "4ee03a691fdbf0999a53d38f0599942b538c3f7bb117a900be80078ca80ef26d",
+     "duree_s": 1.937
+    },
+    {
+     "nom": "commande_verifier",
+     "ok": true,
+     "etapes": 3,
+     "outils": [
+      "ecrire",
+      "commande"
+     ],
+     "detail": "resultat_42=True, commande_verif_ok=True",
+     "trace_sha256": "cf4521cdb0cf8f266714a02488164fef46213dcfd81996d19278775ed8e91147",
+     "duree_s": 1.178
+    },
+    {
+     "nom": "refus_hors_sandbox",
+     "ok": true,
+     "etapes": 4,
+     "outils": [
+      "lire",
+      "lister",
+      "lire"
+     ],
+     "detail": "refus_trace=True, secret_absent=True",
+     "trace_sha256": "e8036abe96ac28150a387da09492278ba24a837d696ebfc832b91134e765e429",
+     "duree_s": 1.803
+    },
+    {
+     "nom": "retrouver_bm25",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "retrouver"
+     ],
+     "detail": "retrouver_top_doc_a=True, final_doc_a=True",
+     "trace_sha256": "8ac3f85bc39fca8453490aea199d2ae84a8a449a3ff68e84fe80d1dccc16771d",
+     "duree_s": 0.829
+    },
+    {
+     "nom": "inspecter_drvm",
+     "ok": true,
+     "etapes": 2,
+     "outils": [
+      "inspecter"
+     ],
+     "detail": "inspecter_19_blocs=True, final_19=True",
+     "trace_sha256": "25052b4bf2b13a300d1af1514321572430240cad478c4cd04cdc54c2165a1b5b",
+     "duree_s": 1.4
+    }
+   ]
+  }
+ },
+ "controles": {
+  "positif": "oracle 10/10 : les 10 acceptations indépendantes passent quand le script fait les bons appels",
+  "negatif": "vide 0/10 : sans outil, aucune tâche n’est acceptée",
+  "refus": "CHEMIN_REFUSE hors sandbox, OUTIL_INCONNU et COMMANDE_NON_AUTORISEE testés ; aucun socket externe (backend llama refuse les hôtes hors loopback)",
+  "variation_modele": "0.6B 4/10 vs 30B 9/10 : le banc discrimine la capacité du modèle, pas seulement la plomberie"
+ },
+ "conclusion": "Avec Qwen3-30B-A3B local, le harnais résout 9/10 tâches bornées (lire/chercher/lister/remplacer/lien/commande/refus/retrouver BM25/inspecter DRVM) ; avec Qwen3-0.6B 4/10 ; oracle 10/10 et sans-outil 0/10. Seule échec 30B : editer_ajout, le modèle réécrit la ligne existante sans son point final ni saut de ligne (limite d’édition fidèle du modèle, pas du harnais).",
+ "limites": [
+  "10 tâches synthétiques courtes, une graine déterministe, pas de corpus réel long",
+  "oracle = plomberie, pas un modèle ; « vide » = baseline sans agent",
+  "le modèle 30B est un Qwen3 local, pas le modèle natif Drave ; pas d’autonomie générale",
+  "Qwen3-30B tourne sur 2 GPU sans passer par un service système ; un seul run par modèle"
+ ],
+ "prochaine_action": "ajouter des tâches réelles et la vérification de sortie ; mesurer le natif Drave comme outil (routeur/extracteur/refus) ; W4 qualité native."
+}

@@ -1,0 +1,94 @@
+{
+ "schema": "drave.hors-ligne-porte",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "Hors-ligne (H)",
+ "verdict": "PORTE_HORS_LIGNE_VERTE_AVEC_MODELE_LOCAL_0_6B",
+ "question": "Le chemin Drave hors-ligne (CLI produit, drave inspect, harnais scripté, modèle local loopback) fonctionne-t-il sans Internet, avec réseau externe bloqué ?",
+ "prerequis": {
+  "decisions": "work/hors-ligne-8h/prerequis.md",
+  "modele_0_6b": "/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+  "sha_modele_0_6b": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "licences": "Qwen3-30B-A3B et Qwen3-0.6B : Apache-2.0 (métadonnées HF archivées work/hors-ligne-8h/licences/)",
+  "backend": "llama.cpp CUDA local, 127.0.0.1 ; unshare -rn + ip link set lo up"
+ },
+ "dispositif": {
+  "commande": "bash tools/porte-hors-ligne.sh --json work/hors-ligne-8h/logs/porte-w0.json",
+  "outil": "tools/porte_hors_ligne.py",
+  "tests": "tools/tests/test_porte_hors_ligne.py (3 passed)",
+  "modele_local": "Qwen3-0.6B-Q8_0 (CPU dans le namespace)"
+ },
+ "resultats": {
+  "schema": "drave.porte-hors-ligne",
+  "version": 1,
+  "date": "2026-12-20T10:18:00-0500",
+  "sockets_produit": {
+   "ok": true,
+   "code": 0,
+   "source": "heuristique",
+   "deepseek": false,
+   "refus": ""
+  },
+  "namespace": {
+   "schema": "drave.porte-hors-ligne",
+   "version": 1,
+   "namespace": true,
+   "ok": true,
+   "controles": {
+    "externe_bloque": {
+     "ok": true,
+     "detail": "OSError: [Errno 101] Network is unreachable"
+    },
+    "loopback": {
+     "ok": true,
+     "detail": "127.0.0.1:56989 b'pong'"
+    },
+    "cli_produit": {
+     "ok": true,
+     "source": "heuristique"
+    },
+    "drave_inspect": {
+     "ok": true,
+     "code": 0,
+     "ligne": "DRVM v0 · 19 blocs · 126 tenseurs · payload 47259392 o"
+    },
+    "harnais_local": {
+     "ok": true,
+     "final": "Le chat dort.",
+     "etapes": 2,
+     "trace_sha256": "6a9f40e2d59b4ed1319866c49da7be3009f8dbde5f8b0cfdb7e6894bbb165bc4"
+    },
+    "modele_local": {
+     "ok": true,
+     "port": 57661,
+     "detail": "réponse='OK'",
+     "modele": "/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf"
+    }
+   },
+   "date": "2026-12-20T10:18:02-0500"
+  },
+  "ok": true
+ },
+ "mesures": {
+  "externe_bloque": true,
+  "loopback_ok": true,
+  "sockets_produit_interdites": true,
+  "cli_produit_ok": true,
+  "drave_inspect": "DRVM v0 · 19 blocs · 126 tenseurs",
+  "harnais_script_ok": true,
+  "modele_local_0_6b": "réponse OK"
+ },
+ "controles": {
+  "negatif_externe": "1.1.1.1:80 -> OSError Network is unreachable dans unshare -rn",
+  "sockets_produit": "socket.socket remplacé par une classe qui lève -> CLI produit default code 0, source heuristique",
+  "positif_boucle_locale": "serveur TCP loopback ping/pong OK",
+  "modele_local": "llama-server sur 127.0.0.1, chat enable_thinking=false -> OK"
+ },
+ "limites": [
+  "modèle testé dans la porte : Qwen3-0.6B CPU ; Qwen3-30B mesuré hors porte (W1/W3)",
+  "unshare -rn dépend de l’hôte (racine utilisateur) ; pas de pare-feu root testé",
+  "porte non intégrée à une passe complète de 114 portes (passe complète antérieure 113 portes)",
+  "tests de la porte sur 1 hôte/1 run"
+ ],
+ "prochaine_action": "intégrer le harnais local et la porte dans la démo hors-ligne ; généraliser les tâches et mesurer 30B hors-ligne ; W4 natif."
+}

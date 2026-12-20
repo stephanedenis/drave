@@ -7,15 +7,15 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 39.9 h |
-| Tours | 16 |
-| Messages | 1539 |
-| Appels d'outils | 1826 |
-| Fichiers touchés | 114 |
-| Commandes | 1274 |
+| Durée | 49.0 h |
+| Tours | 18 |
+| Messages | 1586 |
+| Appels d'outils | 1918 |
+| Fichiers touchés | 128 |
+| Commandes | 1318 |
 | Sous-agents | 76 |
-| Commits | 53 |
-| Compactages de contexte | 3 |
+| Commits | 54 |
+| Compactages de contexte | 4 |
 
 ## Objectifs déclarés
 
@@ -45,6 +45,10 @@
 … [55 caractères tronqués]
 - **resume** — A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — v
 … [55 caractères tronqués]
+- **complete** — A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — v
+… [55 caractères tronqués]
+- **create** — 8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sa
+… [160 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -79,6 +83,10 @@
 **Tour 15** — <goal_round> Objective: "A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser." Round: 5/1000  Con … [525 caractères tronqués]
 
 **Tour 16** — <goal_round> Objective: "A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les prochaines actions hors lien — P0 exposer Bloc/moteur, R31 ablations positives/négatifs puis lr/early-stop/checkpoints, N1 second seed 20×/contrôle 16k, N2 dette de domaine (corpus/curriculum), A6.2 si utile — valider par portes Drave, documenter, committer/pousser." Round: 6/1000  Con … [525 caractères tronqués]
+
+**Tour 17** — quel travail autonome nous permettrait d'atteindre un harnais et modèle natif Drave pouvant fonctionner sans Internet
+
+**Tour 18** — tu as accès à Internet pour ton développement. La mission est que Drave puisse fonctionner sans Internet. Commence par régler les prérequis qui demandent une intervention humaine afin de pouvoir travailler un minimum de 8h en autonomi (sans intervention humaine, mais toujours en ayant accès Internet)
 
 ## 2. Déroulé, étape par étape
 
@@ -682,7 +690,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ### Tour 16 — <goal_round> Objective: "A5.4 reporté sur décision humaine du 19/12 (ne pas attendre le lien 40G) : enchaîner les procha … [805 caractères tronqués]
 
-*23 appels d'outils.* Actions notables :
+*25 appels d'outils.* Actions notables :
 
 - bash — Inspect N2 large 16k result and workspace
 - bash — Wait and check N2 large 16k training progress
@@ -698,11 +706,90 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md`
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md`
 - bash — Check README budget and counts for N2 16k
-- … et 9 autres
+- … et 11 autres
 
 **Synthèse produite :**
 
-⏵ Je mets à jour en-cours/plan pour N2 16k (1224/1701), je committe et clôture le goal
+⏵ Goal terminé : P0 moteur, R31 neg 2 graines + 112/early400, N1 seed2, N2 1 époque + large 16k livrés et poussés (`ae7a21365`)
+
+\## Résultat
+
+A5.4 a été **reporté** sur ta décision (lien 40G 0/2 en attente d'intervention matérielle NIC/AOC/optique, documenté dans `en-cours`, `roadmap`, `manques`, `capacites`). Les autres prochaines actions ont été enchaînées, mesurées, documentées et poussées.
+
+\### 1. P0 — `Bloc` / moteur (commit `04adc0e3b`)
+- `Bloc.bloc_fonctionnel: Option<BlocFonctionnel>` structuré (surface, profils, profil actif, couches, surface exposée, trace, tolérance), rempli par le parseur, résumé dans `Drvm::resume()`/`--drvm-inspect`.
+- `Native::open` et `Drvm::en_gguf` refusent **nommément** tout bloc fonctionnel non branché ; ancien manifeste inchangé (`base-propre.drvm` 19 blocs/126 tenseurs, diff inspect vide).
+- **176 tests Rust verts**, rapport [`rapport-bloc-fonctionnel-moteur.md`](reports/rapport-bloc-fonctionnel-moteur.md). Reste : premier profil exécutable (matriciel surface + trace DRVF surface).
+
+\### 2. R31 — ablations, 112 o, early stop 400 (commits `395a74651`, `18baa70d2`, `a2a9c70d0`)
+- **Négatifs seuls**, 2 graines : test **8/24 + 8/24**, contrôles **72/72 + 72/72**, **0 code émis / 0 code cible** → critère primaire pré-enregistré satisfait et répliqué.
+- **Positifs seuls** : **1/72**, 66 codes émis (7 cibles) → le raccourci maison→code venait des positifs house-name.
+- **À 112 o** : critère primaire maintenu, `resumer` format **6/6** mais contenu **0/6** (citation 3/6) ; **early stop 400** : primaire maintenu, contenu 0/6, format 5–6/6, pas de gain vs 800.
+- **R31 non résolu** : test 8/24 (33 %, loin de ≥ 80 %), `repondre`/`resumer` faibles ; prochaine piste : contenu (cible/supervision) + checkpoints 400/800 sélectionnés sur val+contrôles. Fiches [`rapport-r31-ablation.md`](reports/rapport-r31-ablation.md), [`rapport-r31-ablation-112.md`](reports/rapport-r31-ablation-112.md), [`rapport-r31-early400.md`](reports/rapport-r31-early400.md).
+
+\### 3. N1 — second seed 20× (commit `2688a1034`)
+- seed2 : **14/61 exact (F1 0,5165)**, littérature **43/300**, externe **38/500**, gabarits **99,5/96,0 %** ; seed1 : 16/61 F1 0,5225 (litt. 48/300, ext. 43/500).
+- Critère pré-enregistré (exact ≥ 14 ou litt. > 42) **répliqué**, mais moyenne 2 graines **15/61 (24,6 %)** très loin du seuil 50 % exact ; **N1 classique reste défaut**. Fiche [`rapport-n1-40k-20x-seed2.md`](reports/rapport-n1-40k-20x-seed2.md).
+
+\### 4. N2 — 1 époque et large 16k (c
+… [2166 caractères tronqués]
+
+### Tour 17 — quel travail autonome nous permettrait d'atteindre un harnais et modèle natif Drave pouvant fonctionner sans Internet
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Inspect offline harness assets, local agent tools and local models
+- bash — Inspect product/harness docs and tools
+- bash — Inspect native runtime entry points and key model metrics
+
+**Synthèse produite :**
+
+⏵ Plan hors-ligne : d'abord un harnais local hybride utilisable sans Internet, puis le natif Drave sur tâches bornées avant toute autonomie générale
+
+\## Réponse courte
+
+Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la même certitude :
+
+1. **Un harnais Drave qui fonctionne sans Internet** — atteignable **rapidement et de façon autonome** (quelques jours/semaines) en s'appuyant sur les briques déjà là : `drave-core`/DRVM en local, les portes, le produit CLI hors ligne, un modèle local (Qwen local via `tools/agent-local/serve.sh`/llama.cpp), et les blocs classiques de Drave (R0.7, R22/R21, P0). Ce n'est pas encore le modèle natif qui conduit le harnais, c'est un **harnais hors-ligne hybride**.
+2. **Un modèle natif Drave suffisamment fiable pour être le cerveau du harnais** — c'est un **programme de recherche et de données**, pas un simple travail d'intégration. Les chiffres actuels l'interdisent encore : N1 neural 20× **16/61 et 14/61** (F1 moyen 0,5195), N2 large 16k **2,8532 / 2,8355** (porte < 2,5 non atteinte), N4 **0/98** en zéro-shot, R31 **8/24** au test malgré des contrôles 72/72, et **aucun benchmark de code/tool-use** n'existe pour le natif.
+
+**La voie la plus sûre** est donc : **M1 harnais hors-ligne utile avec modèle local + blocs Drave**, puis **M2 natif Drave en spécialiste borné** (routage, extraction RSN, refus, retrieval, vérification), puis **M3 natif seul sur un benchmark outillé** seulement après fermeture des portes — sans promettre qu'un modèle 11–34 M devienne un agent généraliste.
+
+---
+
+\## Ce qui existe déjà et ce qui manque
+
+**Existe et est réutilisable immédiatement**
+- `drave-core` : binaire Rust avec `--drvm-serve`, `--drvm-serve-gen`, `--drvm-serve-aval`, `--drvm-inspect`, `--drvm-generate`, traces DRVM/DRVF, rejeu, portes.
+- Produit CLI : **hors ligne par défaut, CPU, sans réseau ni clé** ; `--tagger` est la seule sortie réseau éventuelle et déjà testée « clé absente / réseau coupé ».
+- Modèle local : `tools/agent-local/serve.sh` (llama.cpp local Qwen3-30B / Bonsai / gpt-oss), `check.sh`, `banc.py` ; Qwen3-30B Q4 est présent localement (`~/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf`, 18 Go — vérifier les chemins attendus par `serve.sh`) ; `tools/chat_local.py`, `tools/serveur_natif.py`.
+- Contrat P0 : `bloc_fonctionnel` DRVM structuré, garde moteur/GGUF, A/B réel ×6,24 ; P1 ring hôte ; outils de portes/journal/sessions.
+- Blocs utilisables comme outils : R0.7 (langue), R21/R22 (récupération/gist/mémoire bor
+… [6138 caractères tronqués]
+
+### Tour 18 — tu as accès à Internet pour ton développement. La mission est que Drave puisse fonctionner sans Internet. Commence par r … [181 caractères tronqués]
+
+*87 appels d'outils.* Actions notables :
+
+- bash — Audit offline prerequisites: network, local models, llama.cpp, runtimes
+- bash — Inspect harness audit tools and offline product guarantees
+- bash — Inspect harness docs, local chat tool and current session plan
+- bash — Read autonomous meta-harness and continuity/resource rules
+- bash — Inspect local model server, tool-call benchmark and GPU guard
+- bash — Inspect credentials, disk/memory and current day journal
+- bash — Check active sessions, sandbox capability, GPU and local model licenses
+- bash — Inspect local model paths, DSH CLI and meta-harness plan format
+- bash — Verify offline network namespace and local model server smoke test
+- bash — Verify local Qwen3 chat/completion response format offline
+- bash — Collect model hashes and license metadata
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prerequis.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/plan.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/etat.json`
+- … et 73 autres
+
+**Synthèse produite :**
+
+⏵ Je corrige le dernier mot du budget `docs/README.md`, vérifie le hook et committe le jalon hors-ligne
 
 ## 3. Travail accompli
 
@@ -718,7 +805,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 16 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 66 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 73 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -774,17 +861,17 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 10 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 11 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md` | 0 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md` | 0 | 7 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/carte.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 5 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-3mo-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_seed2.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x.md` | 2 | 0 |
@@ -792,7 +879,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_20x_train.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/prereg-etape0-maxoctets.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_gpu1.sh` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 22 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 24 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_cpu.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md` | 1 | 0 |
@@ -824,6 +911,20 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-ablation/prereg-early-400.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-early400.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-16k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prerequis.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/etat.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_hors_ligne.py` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-hors-ligne.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_porte_hors_ligne.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/harnais_local.py` | 1 | 8 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_harnais_local.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_harnais_local.py` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_banc_harnais_local.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-hors-ligne-porte.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-harnais-local.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/hors-ligne.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/README.md` | 0 | 2 |
 
 ### Sous-agents lancés
 
@@ -946,7 +1047,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1234 autres
+- … et 1278 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1074,7 +1175,7 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 
 ## 5. Erreurs rencontrées
 
-82 sorties en erreur ou divergentes. Les premières :
+86 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -1147,4 +1248,5 @@ La vision repose sur cinq propriétés du bus (bloc typé/substituable, observab
 - R31 NEG 112 — ablation neg seule à max_octets 112 : critère primaire maintenu 2 graines (8/24, 72/72, 0 code), resumer format 6/6 mais contenu 0/6 → travailler 
 - R31 EARLY400 — early stop 400 pas neg seul (112 o, 2 graines) : primaire maintenu 8/24, 72/72, 0 code ; resumer contenu toujours 0/6, pas de gain vs 800 → cible
 - N2 LARGE 16K — val 2,8532 / test 2,8355, val appariée 2,98/2,66/2,87 : progrès net vs 8k (3,03/3,00), référence 10 époques 2,6835 devant sur dépôt, large meille
+- HORS-LIGNE W0–W3 — porte hors-ligne verte sous unshare -rn (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; h
 

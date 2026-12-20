@@ -1,7 +1,8 @@
 # Le premier produit — analyser un texte avec Drave
 
 > **Programme I** : la console, l'API et l'UI des formats, actions et interactions ont leur
-> notice dans [`interactions.md`](interactions.md).
+> notice dans [`interactions.md`](interactions.md). **Hors-ligne / harnais local** : voir
+> [`hors-ligne.md`](hors-ligne.md).
 >
 > **Ce que ce document est.** La notice d'usage du **premier produit** de Drave : le bloc
 > linguistique, utilisable **aujourd'hui**, sur un CPU, sans modèle et sans réseau. Il dit à qui
