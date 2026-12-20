@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 50.4 h |
-| Tours | 21 |
-| Messages | 1649 |
-| Appels d'outils | 2043 |
-| Fichiers touchés | 140 |
-| Commandes | 1386 |
+| Durée | 50.8 h |
+| Tours | 22 |
+| Messages | 1664 |
+| Appels d'outils | 2069 |
+| Fichiers touchés | 141 |
+| Commandes | 1399 |
 | Sous-agents | 76 |
-| Commits | 57 |
+| Commits | 58 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -93,6 +93,8 @@
 **Tour 20** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
 
 **Tour 21** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
+
+**Tour 22** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -885,7 +887,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 
 ### Tour 21 — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequ … [910 caractères tronqués]
 
-*30 appels d'outils.* Actions notables :
+*31 appels d'outils.* Actions notables :
 
 - bash — Wait and monitor N2 24k, N1 16k and extra120 watcher
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_harnais_local.py`
@@ -901,11 +903,47 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - bash — Collect N2 24k result and monitor extra120 start
 - bash — Inspect N2 24k measures and extra120 start
 - bash — Build strict N2 large 24k JSON result
-- … et 16 autres
+- … et 17 autres
 
 **Synthèse produite :**
 
-⏵ Je committe N2 large 24k et je laisse N1 16k/extra120 finir leurs évaluations
+⏵ Round 3 : N2 large 24k livré (`50081f096`) ; N1 16k et R31 extra120 en fin d'entraînement/éval
+
+- **N2 large 24k poussé — `50081f096`** (fiche [`rapport-n2-large-24k.md`](reports/rapport-n2-large-24k.md), JSON [`n2-large-24k.json`](reports/n2-large-24k.json)) :
+  - **val 2,7709 / test 2,7541**, permutation 351,1, déterminisme vrai, test > val faux (avertissement `porte-n2`), courbe L1024 2,7709 ;
+  - val appariée **littérature 2,9008 / wiki 2,6627 / mix 2,8211** ;
+  - progrès vs 16k (2,8532/2,8355 ; −0,082/−0,081), **référence 10 époques** garde la val (2,6835) mais le **test est proche** (2,7368 vs 2,7541) ; large très supérieur hors dépôt (litt 2,90 vs 30,7 ; wiki 2,66 vs 9,27 ; mix 2,82 vs 18,6) ;
+  - **porte < 2,5 non atteinte** (~0,25 manquant), `test ≤ val` signalé ; prochaine étape 32k/curriculum.
+  - Docs/capacités/roadmap/manques/en-cours à jour : **1 228 fiches / 1 705 JSON / 166 docs / 114 portes**, validateurs verts, arbre propre après commit.
+- **En cours** :
+  - **N1 16k** (GPU0) : 15 400/16 000 pas, entraînement ≈ fini puis 5 évals (fin estimée ≈ 12:30) ;
+  - **R31 extra120** (GPU1, 881 exemples, 2 graines) : seed1 700/800, puis évaluation et seed2 (fin estimée ≈ 12:20) ;
+  - **Banc W3 étendu à 12 tâches** : 2 tâches réelles ajoutées (oracle 12/12, sans-outil 0/12, 0,6 B CPU 4/12) ; rerun 30 B et mise à jour rapport/JSON dès libération des GPU ; modifications locales non commitées en attente.
+- **Prochain round** : collecter R31 extra120 (2 graines) et N1 16k, mettre à jour fiches/JSON/docs, rerun 30 B sur 12 tâches + test 30 B sous `unshare -rn`, puis 32k éventuel ; objectif actif jusqu'à **≥ 18:10 EST**.
+
+### Tour 22 — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequ … [910 caractères tronqués]
+
+*25 appels d'outils.* Actions notables :
+
+- bash — Wait and check R31 extra120 seed1 and N1 16k progress
+- bash — Inspect N1 16k real-set result and extra120 seed1 status
+- bash — Wait for R31 extra120 seed1 and N1 eval progress
+- bash — Inspect R31 extra120 seed1 control failure and content
+- bash — Wait for R31 extra120 seed2 and N1 evals
+- bash — Wait for extra120 seed2 and check N1 eval progress
+- bash — Inspect N1 16k nature and collect extra120 seed2
+- bash — Build strict R31 extra120 JSON result
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-extra120.md`
+- bash — Release GPU1 claim and check N1 16k evals
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md`
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md`
+- … et 11 autres
+
+**Synthèse produite :**
+
+⏵ Je committe R31 extra120 et j'attends la fin des évals externes/gabarits N1 16k
 
 ## 3. Travail accompli
 
@@ -916,12 +954,12 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 3 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-b-intelligence.md` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 3 | 5 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 9 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 15 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 3 | 10 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 16 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 18 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 19 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 87 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 93 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -977,7 +1015,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lancer_passe_matin_1219.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-veille-sophontic.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/veille-sophontic.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 12 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/capacites.md` | 1 | 13 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md` | 1 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-blocs-fpga.md` | 1 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/archive/etat-detail-2026-12-19.md` | 1 | 0 |
@@ -987,7 +1025,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 7 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 8 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-3mo-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_seed2.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x.md` | 2 | 0 |
@@ -995,7 +1033,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_20x_train.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/prereg-etape0-maxoctets.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_gpu1.sh` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 26 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 27 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-diagnostic/lancer_eval_112_cpu.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-eval-maxoctets.md` | 1 | 0 |
@@ -1053,6 +1091,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-extra-docs.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/prereg-r31-extra120.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-24k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-extra120.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1175,7 +1214,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1346 autres
+- … et 1359 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1380,4 +1419,5 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - HORS-LIGNE EMBALLAGE — harnais auto-démarre llama-server local (loopback), démo complète porte+banc+0.6B, manifeste modèles Apache-2.0 avec SHA + vérificateur; 
 - R31 EXTRA DOCS — 57 documents synthétiques neufs hors-ligne (codes/maisons disjoints, val/test intacts) : test 9/24+9/24, contrôles 72/72, 0 code/cible ; resume
 - N2 LARGE 24K — val 2,7709 / test 2,7541, val appariée 2,90/2,66/2,82 : progrès vs 16k (2,8532/2,8355), référence 10 époques 2,6835/2,7368 proche sur test, large
+- R31 EXTRA120 — 127 documents synthétiques neufs : seed1 10/24 mais contrôles 71/72 + 1 code émis (échec primaire), seed2 9/24 72/72 0 code ; résultat mitigé, pl
 

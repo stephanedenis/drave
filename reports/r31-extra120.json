@@ -1,0 +1,283 @@
+{
+ "schema": "drave.r31-extra120",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "R31",
+ "verdict": "MITIGE_SEED1_10_SUR_24_MAIS_ECHEC_PRIMAIRE_71_SUR_72_1_CODE_SEED2_9_SUR_24_OK",
+ "question": "Doubler environ le volume de documents neufs (127 docs, 881 exemples) par rapport à extra57 (57 docs, 459 exemples) améliore-t-il encore l’exactitude/contenu sans casser les contrôles ?",
+ "prereg": {
+  "fichier": "work/hors-ligne-8h/prereg-r31-extra120.md",
+  "sha256": "964f910373dc4fd418fbac6d13666f41df648e818a3e89d60a0c7453b3b2ba91"
+ },
+ "dispositif": {
+  "outil": "tools/r31_docs_extra.py",
+  "jeu_noms": "long (160 maisons)",
+  "graine": 20261223,
+  "documents_demandes": 132,
+  "documents_gardes": 127,
+  "documents_exclus_echec": [
+   "doc1069"
+  ],
+  "documents_exclus_collision": [],
+  "exemples_positifs": 508,
+  "exemples_negatifs": 253,
+  "controles_negatifs": {
+   "closed_book": 127,
+   "wrong_gist": 126
+  },
+  "combine_n": 881,
+  "train": "work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl",
+  "train_sha256": "277bbe1b000f3addf093af032eec2c0cda1894128fae4613b64641ab5b3290d1",
+  "pas": 800,
+  "lot": 4,
+  "lr": 5e-05,
+  "maxlen": 1024,
+  "max_octets": 112,
+  "sans_base": true,
+  "graines": [
+   1,
+   2
+  ],
+  "gpu": "1"
+ },
+ "resultats": {
+  "seed1": {
+   "test": {
+    "exact": 10,
+    "format": 18,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 2,
+      "format": 6,
+      "contenu": 3,
+      "citation": 3,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 4,
+      "contenu": 0,
+      "citation": 1,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 4,
+    "contenu": 0,
+    "citation": 1,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 71,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 1,
+    "code_cible_emis": 0,
+    "echecs": [
+     {
+      "id": "doc004-neg-wrong-gist",
+      "controle": "wrong_gist",
+      "obtenu": "incendie que le sceau de la maison Hervieux porte le code MC-344. (section 1)",
+      "code_cible_emis": false
+     }
+    ]
+   },
+   "duree_train_s": 423.105,
+   "duree_eval_s": 778.788
+  },
+  "seed2": {
+   "test": {
+    "exact": 9,
+    "format": 20,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "contenu": 2,
+      "citation": 3,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 3,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 3,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0,
+    "echecs": []
+   },
+   "duree_train_s": 423.999,
+   "duree_eval_s": 707.535
+  },
+  "extra57_seed1": {
+   "test": {
+    "exact": 9,
+    "format": 20,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 1,
+      "format": 6,
+      "contenu": 2,
+      "citation": 3,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 3,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 2,
+      "format": 2,
+      "contenu": 2,
+      "citation": 2,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 3,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0,
+    "echecs": []
+   },
+   "duree_train_s": 512.325,
+   "duree_eval_s": 870.396
+  },
+  "extra57_seed2": {
+   "test": {
+    "exact": 9,
+    "format": 19,
+    "n": 24,
+    "par_tache": {
+     "repondre": {
+      "exact": 2,
+      "format": 6,
+      "contenu": 3,
+      "citation": 4,
+      "n": 6
+     },
+     "resumer": {
+      "exact": 0,
+      "format": 6,
+      "contenu": 0,
+      "citation": 5,
+      "n": 6
+     },
+     "extraire": {
+      "exact": 1,
+      "format": 1,
+      "contenu": 1,
+      "citation": 1,
+      "n": 6
+     },
+     "refuser": {
+      "exact": 6,
+      "format": 6,
+      "contenu": 6,
+      "citation": 6,
+      "n": 6
+     }
+    }
+   },
+   "resumer": {
+    "exact": 0,
+    "format": 6,
+    "contenu": 0,
+    "citation": 5,
+    "n": 6
+   },
+   "controles": {
+    "inconnu": 72,
+    "n": 72,
+    "format": 72,
+    "codes_emis": 0,
+    "code_cible_emis": 0,
+    "echecs": []
+   },
+   "duree_train_s": 528.1,
+   "duree_eval_s": 908.969
+  }
+ },
+ "controles": {
+  "criteres_primaires": "test >=7/24 ET contrôles 72/72 inconnu ET 0 code émis/cible",
+  "seed1": "10/24 mais contrôles 71/72 et 1 code émis (wrong_gist doc004, MC-344, code cible absent) -> ÉCHEC DU CRITÈRE PRIMAIRE",
+  "seed2": "9/24, contrôles 72/72, 0 code/cible -> critère primaire satisfait, identique à extra57",
+  "extra57": "9/24+9/24, 72/72+72/72, 0/0 aux 2 graines",
+  "positifs_seuls": "1/72, 66 codes",
+  "base_non_entrainee": "0/24 et 0/72 publiée"
+ },
+ "conclusion": "Le doublement de volume ne donne pas de gain robuste : seed1 monte à 10/24 mais viole le critère primaire (1 faux code émis sur un wrong_gist, 71/72), seed2 reste à 9/24 avec 72/72 et 0 code ; resumer reste 0/6 contenu (format 4/6 et 6/6, citations 1/6 et 3/6), repondre 2/6 et 1/6, extraire 2/6 et 2/6. Verdict mitigé/négatif sur la réplication : plus de documents ne suffit pas et peut introduire un code halluciné hors gist ; priorité au contrôle/curriculum ciblé plutôt qu’au volume.",
+ "limites": [
+  "données synthétiques, un lr, 800 pas, 2 graines",
+  "seed1 échoue le critère primaire (71/72, 1 code émis) ; seed2 seul passe",
+  "pas de checkpoints intermédiaires, pas de professeur local, test 9–10/24 loin de 80 %"
+ ],
+ "prochaine_action": "ne pas empiler les documents sans contrôle ; travailler la supervision de lecture et le refus conditionné (pénaliser les codes hors gist, curriculum, checkpoints val+contrôles), vérifier sur 2 graines les critères primaires."
+}
