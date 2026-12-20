@@ -47177,3 +47177,41 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.
   ```
 
 - **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 -m unittest tools.tests.test_harnais_local tools.test … [789 caractères tronqués]`
+
+  ```
+en-cours · 1604 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **Hors-ligne (H) — fait 20/12** : porte hors-ligne verte sou
+  revue de documentation · 1233 fiche(s) · 1710 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7123 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+Ran 11 tests in 0.312s
+
+OK
+  ✅ index : aucun fait stagé sans état
+[s/v7 30ff93feb] HORS-LIGNE BOUT EN BOUT 30B — harnais + Qwen3-30B-A3B auto-démarré sous unshare -rn : lit note.md, réponse correcte en 2 étapes, même trace SHA que 0,6B, réseau externe Network unreachable ; --llama-arg ajouté au harnais
+ 18 files changed, 219 insertions(+), 35 deletions(-)
+RC:0
+To github.com:stephanedenis/drave.git
+   abafb47f4..30ff93feb  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+17:11:17
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ La puce Hors-ligne dépasse 80 mots malgré le commit ; je la raccourcis, valide et corrige
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Hors-ligne (H) — fait 20/12** : porte hors-ligne verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + Qwen3-0.6B local) ; **30 B vérifié s … [1065 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; git add docs/pilotage/en-cours.md; git commit -m \"FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)\" | tail -3; git push origin s/v7 2>&1 | tail -2; git status -sb  … [162 caractères tronqués]`

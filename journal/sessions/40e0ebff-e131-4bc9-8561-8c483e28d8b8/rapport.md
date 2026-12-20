@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 55.7 h |
+| Durée | 55.8 h |
 | Tours | 23 |
-| Messages | 1785 |
-| Appels d'outils | 2317 |
+| Messages | 1786 |
+| Appels d'outils | 2319 |
 | Fichiers touchés | 152 |
-| Commandes | 1523 |
+| Commandes | 1524 |
 | Sous-agents | 76 |
-| Commits | 67 |
+| Commits | 68 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -965,7 +965,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 
 ### Tour 23 — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequ … [910 caractères tronqués]
 
-*178 appels d'outils.* Actions notables :
+*180 appels d'outils.* Actions notables :
 
 - bash — Check running jobs and estimate full gate pass duration
 - bash — Test full harness + 0.6B auto-start offline in namespace
@@ -981,11 +981,11 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md`
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md`
 - bash — Commit end-to-end offline harness proof
-- … et 151 autres
+- … et 153 autres
 
 **Synthèse produite :**
 
-⏵ Harnais + Qwen3-30B-A3B tourne aussi sous `unshare -rn` (lecture note.md, réponse correcte) ; j'intègre cette preuve finale
+⏵ La puce Hors-ligne dépasse 80 mots malgré le commit ; je la raccourcis, valide et corrige
 
 ## 3. Travail accompli
 
@@ -1001,7 +1001,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 23 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 4 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 141 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 142 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -1267,7 +1267,7 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1483 autres
+- … et 1484 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1482,4 +1482,5 @@ Il faut séparer **deux objectifs**, parce qu'ils n'ont pas le même coût ni la
 - FIX en-cours — puce Maintenant <= 80 mots (N1 16k répliqué, N2 32k, hors-ligne H, passe des 114 portes)" | tail -3; git push origin s/v7 2>&1 | tail -2; git sta
 - PASSE COMPLÈTE 114 PORTES — 109 vertes, 2 tolérées (indice, melange), 3 transitoires corrigées et rejouées vertes : lecteur (golds 2,6998/sous 2,5/51 pages/type
 - HORS-LIGNE BOUT EN BOUT 30B — harnais + Qwen3-30B-A3B auto-démarré sous unshare -rn : lit note.md, réponse correcte en 2 étapes, même trace SHA que 0,6B, réseau
+- FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)" | tail -3; git push origin s/v7 2>&1 | tail -2; git status -sb | head -4; da
 
