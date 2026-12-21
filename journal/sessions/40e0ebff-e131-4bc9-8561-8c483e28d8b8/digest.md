@@ -55807,3 +55807,209 @@ en-cours · 1749 mots · 7 sections · 2 session(s) · 8 puces · 5 questions
 ⏵ `en-cours` restauré (1 749 mots, 1 246/1 723, validateurs verts) ; je corrige le commit, pousse, puis rejoue les portes ciblées finales
 
 - **bash** `{"command": "git add docs/pilotage/en-cours.md; git commit -m \"FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)\" | tail -3; git push origin s/v7 2>&1 | tail -2; echo PUSH:${PIPESTATUS[0]}; python3 tools/taille_documen … [510 caractères tronqués]`
+
+  ```
+[s/v7 e0c7a8ae3] FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)
+ 11 files changed, 166 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-12-21/modele.md
+To github.com:stephanedenis/drave.git
+   41c741d9c..e0c7a8ae3  s/v7 -> s/v7
+PUSH:0
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+  T0 max : 3877 mots (budget 4 000)
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+=== PASSE COMPLÈTE DES PORTES (6 portes, borne 1800 s) ===
+    journaux : work/portes-1221-06h27
+  porte-bloc-fonctionnel ✅                           8 s  ✅ porte bloc fonctionnel verte
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-
+… [1019 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 6 portes ciblées et `n3-court` sont vertes ; j'attends la fin de `porte-interlingua` (job en cours) pour clore les validations
+
+- **job_output** `{"job_id": "bash-5695", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 128 tests, 47.36 s)
+inter_rc:0
+## s/v7...origin/s/v7
+06:28:55
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Toutes les validations finales sont vertes (6 portes, `n3-court`, `interlingua`, 128 tests) ; arbre propre ; j'attends la fin de la fenêtre 08:00 avant de clôturer
+
+- **bash** `{"command": "sleep 560; date +%T; git log --oneline -1; git status --porcelain | wc -l", "description": "Wait toward 08:00 end of autonomous window", "timeoutMs": 580000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+06:38:37
+e0c7a8ae3 FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Fenêtre autonome toujours ouverte : dépôt propre (`e0c7a8ae3`), validations vertes ; j'attends 08:00 pour marquer le goal complete
+
+- **bash** `{"command": "sleep 570; date +%T; echo '--- temps restant approx'; python3 - <<'PY'\nfrom datetime import datetime\nnow=datetime.now(); fin=now.replace(hour=8,minute=0,second=0,microsecond=0)\nprint(int((fin-now).total_seconds()/60),'min')\nPY\ngit status --porcelain | wc -l", "description": "Wait t … [121 caractères tronqués]`
+
+  ```
+06:48:17
+--- temps restant approx
+71 min
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente jusqu'à 08:00 (≈71 min) : dépôt propre, aucune réservation GPU/ressource active ; je reste en veille autonome
+
+- **bash** `{"command": "sleep 580; date +%T; git log --oneline -1; python3 tools/ressources.py --status 2>&1 | tail -2", "description": "Wait toward 08:00 end of autonomous window", "timeoutMs": 600000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+06:58:05
+e0c7a8ae3 FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)
+
+  Aucune réservation active.
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille autonome : dépôt propre, aucune réservation active, travaux livrés ; j'attends 08:00 pour clôturer le goal
+
+- **bash** `{"command": "sleep 580; date +%T; echo -n 'fiches '; ls reports/*.md | wc -l; echo -n 'json '; ls reports/*.json | wc -l; echo -n 'portes '; ls tools/porte-*.sh | wc -l; git status --porcelain | wc -l", "description": "Wait toward 08:00 end of autonomous window", "timeoutMs": 600000, "workdir": "/ho … [46 caractères tronqués]`
+
+  ```
+07:07:50
+fiches 1246
+json 1723
+portes 115
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille : compteurs stables (1 246 fiches, 1 723 JSON, 115 portes), arbre propre ; j'attends 08:00
+
+- **bash** `{"command": "sleep 585; date +%T; python3 - <<'PY'\nfrom datetime import datetime\nnow=datetime.now(); fin=now.replace(hour=8,minute=0,second=0,microsecond=0)\nprint('restant',int((fin-now).total_seconds()/60),'min')\nPY", "description": "Wait toward 08:00 end of autonomous window", "timeoutMs": 600 … [66 caractères tronqués]`
+
+  ```
+07:17:39
+restant 42 min
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu'à 08:00 (≈42 min restantes) ; aucune action requise, dépôt et validations stables
+
+- **bash** `{"command": "sleep 585; date +%T; git status --porcelain | wc -l; ls work/autonomie-1220/ | head -20", "description": "Wait toward 08:00 end of autonomous window", "timeoutMs": 600000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+07:27:29
+4
+ab-reel-natif.json
+bilan-nuit-draft.md
+etat.json
+eval_val_controles.py
+lancer_n1_24k_lr5e6_seed2.sh
+lancer_n1_24k_lr5e6.sh
+lancer_n1_24k.sh
+lancer_n2_large_40k.sh
+lancer_n2_large_48k.sh
+lancer_r31_copie.sh
+lancer_r31_curriculum.sh
+lancer_r31_supervision.sh
+modele-complet-corpus.json
+modele-complet.json
+n1-24k
+n1-24k-lr5e6
+n1-24k-lr5e6-nohup.log
+n1-24k-lr5e6.pid
+n1-24k-lr5e6-seed2
+n1-24k-lr5e6-seed2-nohup.log
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille : 4 fichiers apparaissent dans `git status` ; je vérifie s'il s'agit de journaux auto-générés à committer avant 08:00
+
+- **bash** `{"command": "git status --short; date +%T", "description": "Inspect unexpected working tree changes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+07:27:34
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 4 changements sont uniquement des journaux de session mis à jour automatiquement ; j'inspecte le diff avant de les committer en fin de veille
+
+- **bash** `{"command": "git diff --stat; git diff journal/README.md | head -40; git diff journal/sessions/MANIFEST.md | head -30; date +%T", "description": "Inspect auto-updated journal changes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+journal/README.md                                  |  4 +-
+ .../40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md | 97 ++++++++++++++++++++++
+ .../rapport.md                                     | 16 ++--
+ journal/sessions/MANIFEST.md                       |  2 +-
+ 4 files changed, 108 insertions(+), 11 deletions(-)
+diff --git a/journal/README.md b/journal/README.md
+index 8329567ef..51c63633d 100644
+--- a/journal/README.md
++++ b/journal/README.md
+@@ -13,7 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
+ 
+ | jour | index | thèmes |
+ |---|---|---|
+-| **2026-12-21** | [2026-12-21/README.md](2026-12-21/README.md) | [memoire](2026-12-21/memoire.md) · [mesures](2026-12-21/mesures.md) · [portes](2026-12-21/portes.md) |
++| **2026-12-21** | [2026-12-21/README.md](2026-12-21/README.md) | [memoire](2026-12-21/memoire.md) · [mesures](2026-12-21/mesures.md) · [modele](2026-12-21/modele.md) · [portes](2026-12-21/portes.md) |
+ | **2026-12-20** | [2026-12-20/README.md](2026-12-20/README.md) | [distribue](2026-12-20/distribue.md) · [docs](2026-12-20/docs.md) · [memoire](2026-12-20/memoire.md) · [mesures](2026-12-20/mesures.md) · [modele](2026-12-20/modele.md) · [portes](2026-12-20/portes.md
+… [2918 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 4 fichiers sont des mises à jour automatiques de journaux (digest/rapport/MANIFEST) ; je les committerai en fin de veille (≈07:55), j'attends 08:00
+
+- **bash** `{"command": "sleep 580; date +%T; git status --short | wc -l; git log --oneline -1", "description": "Wait toward 08:00 end of autonomous window", "timeoutMs": 600000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+07:37:36
+4
+e0c7a8ae3 FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille : 22 min restantes ; journaux en attente de commit final, aucune autre modification ; j'attends 07:55 puis 08:00
+
+- **bash** `{"command": "sleep 580; date +%T; git status --short; python3 - <<'PY'\nfrom datetime import datetime\nnow=datetime.now(); fin=now.replace(hour=8,minute=0,second=0,microsecond=0)\nprint('restant',int((fin-now).total_seconds()/60),'min')\nPY", "description": "Wait toward 07:55 final journal commit",  … [82 caractères tronqués]`
+
+  ```
+07:47:21
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+restant 12 min
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe les journaux automatiques de la session, vérifie l'état, puis j'attends 08:00 pour clôturer le goal
+
+- **bash** `{"command": "python3 tools/verifie_journal.py 2>&1 | tail -2; git add journal/README.md journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md journal/sessions/MANIFEST.md; git commit -m \"JOURNAL — synthèse automatique de la  … [324 caractères tronqués]`

@@ -569,6 +569,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-18](2026-12-18/docs.md) | — |
 | [2026-12-19](2026-12-19/docs.md) | — |
 | [2026-12-20](2026-12-20/docs.md) | — |
+| [2026-12-21](2026-12-21/docs.md) | — |
 
 ### `outils` — Outils et harnais
 

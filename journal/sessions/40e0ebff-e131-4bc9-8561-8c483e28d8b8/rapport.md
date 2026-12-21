@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 69.0 h |
+| Durée | 70.4 h |
 | Tours | 25 |
-| Messages | 2021 |
-| Appels d'outils | 2713 |
+| Messages | 2033 |
+| Appels d'outils | 2725 |
 | Fichiers touchés | 198 |
-| Commandes | 1770 |
+| Commandes | 1781 |
 | Sous-agents | 76 |
-| Commits | 83 |
+| Commits | 84 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*300 appels d'outils.* Actions notables :
+*312 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 258 autres
+- … et 264 autres
 
 **Synthèse produite :**
 
-⏵ `en-cours` restauré (1 749 mots, 1 246/1 723, validateurs verts) ; je corrige le commit, pousse, puis rejoue les portes ciblées finales
+⏵ Je committe les journaux automatiques de la session, vérifie l'état, puis j'attends 08:00 pour clôturer le goal
 
 ## 3. Travail accompli
 
@@ -1411,7 +1411,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1730 autres
+- … et 1741 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1642,4 +1642,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - PASSE 115 + FIX INTERLINGUA/N3-COURT — 115 portes : 111 vertes, 2 tolérées (indice 876 s, melange 108 s), 2 transitoires corrigées et rejouées vertes : interlin
 - BILAN NUIT AUTONOME 20/12 19:45 → 21/12 08:00 — P0 natif/porte 115/modèle complet (9,5e-6) ; R31 curriculum 11/24+9/24 et copie 11/24+10/24 (72/72 sur 2 graines
 - FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)" | tail -3; git push origin s/
+- JOURNAL — synthèse automatique de la session 40e0 (nuit autonome, bilan 1 246/1 723)" | tail -3; git push origin s/v7 2>&1 | tail -2; echo PUSH:${PIPESTATUS[0]}
 
