@@ -247,15 +247,14 @@ def _features_ligne(ligne: dict, jetons: list[dict]) -> dict:
             continue
         break
     md_list_brut = bool(re.match(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)", content))
+    # Dialogue : tiret cadratin/demi-cadratin, double tiret Gutenberg (--Oh!), ou
+    # marque de locuteur (NAME.--). Le simple tiret de liste Markdown (- item) n'est
+    # pas un tiret de dialogue.
     dash = (
-        bool(re.match(r"^\s*[-—–]\s+\S", content))
-        or bool(re.search(r"\.--|\.\s*—|\.\s*–", content))
+        bool(re.match(r"^\s*(?:--|[—–])\s*\S", content))
+        or bool(re.search(r"\.--|\.\s*[—–]", content))
         or bool(re.match(r"^\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .'’-]{1,30}\.\s*--", content))
     )
-    # Un tiret de liste markdown court et sans ponctuation finale est une liste,
-    # pas une réplique de dialogue.
-    if md_list_brut and len(stripped) <= 40 and not stripped.endswith((".", "!", "?", "…", ":", ";")):
-        dash = False
     speaker = (
         bool(re.match(r"^\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .'’-]{2,30}\.--", content))
         or bool(re.match(r"^\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .'’-]{2,30}\s*:\s", content))
@@ -263,7 +262,7 @@ def _features_ligne(ligne: dict, jetons: list[dict]) -> dict:
     )
     quote = any(t["brut"] in ('"', "«", "»", "“", "”") for t in toks)
     md_title = bool(re.match(r"^\s*#{1,6}\s+\S", content))
-    md_list = md_list_brut and not dash
+    md_list = md_list_brut
     md_table = content.count("|") >= 2
     md_code = bool(re.match(r"^\s*```", content))
     md_quote = bool(re.match(r"^\s*>\s?", content))

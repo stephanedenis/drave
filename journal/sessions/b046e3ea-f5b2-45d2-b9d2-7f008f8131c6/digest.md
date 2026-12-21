@@ -4901,3 +4901,206 @@ Info (170193): Fitter routing operations beginning
 ⏵ Routage en cours du design 1-HIP
 
 - **bash** `{"command": "sleep 150; cd /home/stephane/fpga-work/otma1hip; ps -o pid,etime,stat,pcpu,cmd -C quartus_fit 2>&1 | head -3; grep -a -n -E '^Error|Error \\([0-9]+\\)|exit=|Fitter Status|successfully|routing operations ending' fit.log | tail -10; echo '--- tail ---'; tail -3 fit.log", "description": "C … [53 caractères tronqués]`
+
+  ```
+PID     ELAPSED STAT %CPU CMD
+  42214       12:19 Rl    400 quartus_fit otma_bringup -c otma_bringup
+1755:Info (170194): Fitter routing operations ending: elapsed time is 00:02:27
+--- tail ---
+    Info (170201): Optimizations that may affect the design's routability were skipped
+Info (170194): Fitter routing operations ending: elapsed time is 00:02:27
+Info (11888): Total time spent on timing analysis during the Fitter is 254.64 seconds.
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation du fitter et assemblage du .sof
+
+- **bash** `{"command": "sleep 45; cd /home/stephane/fpga-work/otma1hip; ps -o pid,etime,stat,pcpu,cmd -C quartus_fit 2>&1 | head -3; grep -a -n -E '^Error|Error \\([0-9]+\\)|exit=|Fitter Status|successfully' fit.log | tail -10; tail -5 fit.log; ls -la project/output_files/*.sof 2>/dev/null", "description": "Ch … [53 caractères tronqués]`
+
+  ```
+PID     ELAPSED STAT %CPU CMD
+  42214       13:07 Rl    382 quartus_fit otma_bringup -c otma_bringup
+1758:Info (334004): Delay annotation completed successfully
+1760:Info (334004): Delay annotation completed successfully
+    Info (169185): Following pins have the same dynamic on-chip termination control: system:inst_system|system_ddr3_mem:ddr3_mem|system_ddr3_mem_p0:p0|system_ddr3_mem_p0_memphy:umemphy|system_ddr3_mem_p0_new_io_pads:uio_pads|system_ddr3_mem_p0_altdqdqs:dq_ddio[5].ubidir_dq_dqs|altdq_dqs2_stratixv:altdq_dqs2_inst|delayed_oct~_Duplicate
+        Info (169066): Type bi-directional pin memory_mem_dq[43] uses the SSTL-135 I/O standard File: /home/stephane/fpga-work/otma1hip/hdl/otma_bringup.sv Line: 36
+    Info (169185): Following pins have the same dynamic on-chip termination control: system:inst_system|system_ddr3_mem:ddr3_mem|system_ddr3_mem_p0:p0|system_ddr3_mem_p0_memphy:umemphy|system_ddr3_mem_p0_new_io_pads:uio_pads|system_ddr3_mem_p0_altdqdqs:dq_ddio[5].ubidir_dq_dqs|altdq_dqs2_stratixv:altdq_dqs2_inst|delayed_oct~_Duplicate
+        Info (169066): Type bi-directional pin memory_mem_dq[44] uses the SSTL-135 I/O standard File: /home/stephane/fpga-work/otma1hip/hdl/
+… [136 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin d'écriture des rapports du fitter
+
+- **bash** `{"command": "sleep 40; cd /home/stephane/fpga-work/otma1hip; ps -o pid,etime,stat,pcpu,cmd -C quartus_fit 2>&1 | head -3; grep -a -n -E '^Error|Error \\([0-9]+\\)|exit=|Fitter Status|successfully' fit.log | tail -10; tail -3 fit.log; ls -la project/output_files/ 2>/dev/null | head", "description": " … [58 caractères tronqués]`
+
+  ```
+PID     ELAPSED STAT %CPU CMD
+1758:Info (334004): Delay annotation completed successfully
+1760:Info (334004): Delay annotation completed successfully
+1950:exit=0
+    Info: Elapsed time: 00:13:20
+    Info: Total CPU time (on all processors): 00:50:24
+exit=0
+total 38012
+drwxr-xr-x. 1 stephane stephane      334 21 déc 14:40 .
+drwxr-xr-x. 1 stephane stephane      120 21 déc 14:22 ..
+-rw-r--r--. 1 stephane stephane  8646976 21 déc 14:40 otma_bringup.fit.rpt
+-rw-r--r--. 1 stephane stephane      681 21 déc 14:40 otma_bringup.fit.smsg
+-rw-r--r--. 1 stephane stephane     1003 21 déc 14:40 otma_bringup.fit.summary
+-rw-r--r--. 1 stephane stephane    10254 21 déc 14:40 otma_bringup.flow.rpt
+-rw-r--r--. 1 stephane stephane 30014376 21 déc 14:22 otma_bringup.map.rpt
+-rw-r--r--. 1 stephane stephane    56661 21 déc 14:22 otma_bringup.map.smsg
+-rw-r--r--. 1 stephane stephane      694 21 déc 14:22 otma_bringup.map.summary
+  ```
+
+### 🤖 Assistant
+
+⏵ Assemblage du bitstream 1-HIP et génération du SVF
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/otma1hip/project\nsource /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1 || true\nPRELOAD=/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/references/storey-peak/sv_second_pcie_hip/preload_me.so\nexport LD_PRE … [584 caractères tronqués]`
+
+  ```
+asm_rc=0
+Warning (12914): The file, /home/stephane/fpga-work/otma1hip/qsys/system/system.sopcinfo, is not embedded into sof file as expected.  Some tools, such as System Console, may not function fully.
+Info: Quartus Prime Assembler was successful. 0 errors, 11 warnings
+    Info: Peak virtual memory: 1221 megabytes
+    Info: Processing ended: Mon Dec 21 14:41:57 2026
+    Info: Elapsed time: 00:00:44
+    Info: Total CPU time (on all processors): 00:00:44
+-rw-r--r--. 1 stephane stephane 25069890 21 déc 14:41 output_files/otma_bringup.sof
+; JTAG usercode  ; 0x05D03083                ;
+--- fit summary ---
+Fitter Status : Successful - Mon Dec 21 14:40:20 2026
+Quartus Prime Version : 21.1.1 Build 850 06/23/2022 SJ Standard Edition
+Revision Name : otma_bringup
+Top-level Entity Name : otma_bringup
+Family : Stratix V
+Device : 5SGSMD5K1F40C1
+Timing Models : Final
+Logic utilization (in ALMs) : 20,406 / 172,600 ( 12 % )
+Total registers : 31254
+Total pins : 184 / 864 ( 21 % )
+Total virtual pins : 0
+Total block memory bits : 3,203,420 / 41,246,720 ( 8 % )
+Total RAM Blocks : 206 / 2,014 ( 10 % )
+Total DSP Blocks : 0 / 1,590 ( 0 % )
+Total HSSI STD RX PCSs : 9 / 36 ( 25 % )
+Total HSSI 10G RX PCSs :
+… [602 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Conversion SVF et programmation SRAM du design 1-HIP via USB
+
+- **bash** `{"command": "set -e\ncd /home/stephane/fpga-work/otma1hip/project\nsource /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1 || true\nunset LD_PRELOAD\ntimeout 300 quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/otma_bringup.sof /home/stephane/fpga-work/otma1 … [675 caractères tronqués]`
+
+  ```
+cpf_rc=0
+-rw-r--r--. 1 stephane stephane 53874148 21 déc 14:42 /home/stephane/fpga-work/otma1hip/otma1hip.svf
+2c4820ac3682e0a470a1a490e3854700  /home/stephane/fpga-work/otma1hip/otma1hip.svf
+prog_rc=0
+Time used: 0m41s856ms 
+svf file programmed successfully for 20 commands with 0 errors
+
+shutdown command invoked
+Warn : gdb services need one or more targets defined
+IDCODE   = 029070dd
+USERCODE = 05d03083
+shutdown command invoked
+[stderr]
+
+real	0m41,904s
+user	0m4,264s
+sys	0m0,198s
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle Nios du lien PCIe après chargement du 1-HIP
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1 || true\nexport LD_PRELOAD=/usr/lib64/libstdc++.so.6\ntimeout 15 jtagconfig -n 2>&1 | tail -12\necho '--- lspci 1172 ---'; lspci -Dnn | grep -i -E '1172|1414' || echo 'aucun endpoint … [193 caractères tronqués]`
+
+  ```
+029070DD   5SGSMD5H(1|2|3)/5SGSMD5K1/..
+
+2) OTMA FT232H [bus-instance]
+  029070DD   5SGSMD5H(1|2|3)/5SGSMD5K1/..
+    Design hash    D0E6AB714D9D0DBE850E
+    + Node 19104600  Nios II #0
+    + Node 00486E00  Source/Probe #0
+    + Node 0C206E00  JTAG PHY #0
+    + Node 0C206E01  JTAG PHY #1
+    + Node 0C006E00  JTAG UART #0
+    + Node 19104601  Nios II #1
+
+--- lspci 1172 ---
+aucun endpoint FPGA
+=== STARTUP ===
+nios2-terminal: connected to hardware target using JTAG UART on cable
+nios2-terminal: "OTMA FT232H [bus-instance]", device 1, instance 0
+nios2-terminal: (Use the IDE stop button or Ctrl-C to terminate)
+
+init done
+pp_sp_example > 
+=== pcie status ===
+pcie status
+pcie 0:
+  id = 2c1e57a7
+  version = 10000
+  status.cur speed   = 1
+  status.LTTSM state = 3
+  status.lane act    = 0
+  status.DL up       = 0
+pcie 1:
+  id = 2c1e57a7
+  version = 10000
+  status.cur speed   = 0
+  status.LTTSM state = 0
+  status.lane act    = 0
+  status.DL up       = 0
+pp_sp_example > 
+=== clks ===
+clks
+Clock counter: ident = 0xc10cc272, version = 0x10000
+Clock frequency [0] =  124.999 MHz
+Clock frequency [1] =  644.534 MHz
+Clock frequency [2] =   99.768 MHz
+Clock frequency [3] =   99
+… [169 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du JIC 1-HIP et note d'état avant reboot à chaud
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/otma1hip/project\nsource /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1 || true\nunset LD_PRELOAD\ntimeout 120 quartus_cpf -c -d EPCQ256 -s 5SGSMD5K1F40C1 output_files/otma_bringup.sof /home/stephane/fpga-work/otma … [1630 caractères tronqués]`
+
+  ```
+jic_rc=0
+-rw-r--r--. 1 stephane stephane 33554661 21 déc 14:43 /home/stephane/fpga-work/otma1hip/otma1hip.jic
+c37bc7888542ea200a7a351b7ee16bb6  /home/stephane/fpga-work/otma1hip/otma1hip.jic
+done
+jic_ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Mode 1-HIP x8 chargé en SRAM ; reboot à chaud requis pour valider l'énumération
+
+**Verdict sur la compatibilité du mode :**
+- La carte était programmée avec `otma_bringup` **2 Hard IP x8 Gen2** (`USERCODE 0x064370fb`) ; les deux HIP restaient en `Polling.Compliance`, et le PC n'exposait pas le root port `a0:02.0`.
+- Pour ce T7910 (BIOS A34, `Slot1_CPU2` en **x16 non bifurqué**), le mode compatible est **un seul Hard IP x8** : c'est d'ailleurs ce que faisait le firmware d'usine (`1414:b101`, x8). Les **2 × x8 ne peuvent pas être vus simultanément** sans bifurcation x8x8 côté BIOS — le BIOS A34 ne l'expose pas (déjà constaté sur le PH4235) ; il faudrait un mod BIOS ou une autre plateforme pour le souhaitable.
+- J'ai donc construit un design **1-HIP : `pcie1` seul (Port #1, voies 0-7), x8 Gen2, `1172:00a7`, subsystem `01a2:0001`**, en retirant `pcie2` du Qsys/du top/du QSF, avec Nios + DDR3 + I2C + statut conservés. Compilation avec le hack `preload_me.so` car `pcie1` est le Hard IP caché du 5SGSMD5 ; fit OK : **20 406 ALM, 9 HSSI**, usercode **`0x05D03083`**.
+- **Programmé en SRAM par USB** à 14:42 (SVF 42 s, 0 erreur, USERCODE relu `0x05d03083`) ; la console Nios répond ; les refclks 100 MHz sont présents (`clks`). Le HIP `pcie1` lit encore LTSSM=3 / `dlup=0` car le root port n'a pas encore refait son POST.
+- Le **JIC 1-HIP est prêt** (`~/fpga-work/otma1hip/otma1hip.jic`, md5 `c37bc788…`) mais **la flash contient toujours l'ancien 2-HIP** : une coupure d'alimentation rechargerait l'ancien mode.
+
+**À faire maintenant (test décisif) :**
+1. **Reboot à chaud** (`sudo reboot`), **sans couper l'alimentation** — la SRAM garde le 1-HIP.
+2. Au retour : `lspci -Dnn | grep -i 1172` doit montrer `1172:00a7` ; `lspci -t` doit montrer le root port `a0:02.0` avec le lien **x8 Gen2**. Si c'est bon, je grave le JIC 1-HIP en flash (~24 min) pour rendre le mode persistant. Si rien n'apparaît, on regarde le POST/BIOS (et pourquoi le 2-HIP puis le 1-HIP ne s'entraînent pas à froid).
+
+Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est cohérent avec les essais publiés sur cette carte ([part 8](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-8.html)).
+

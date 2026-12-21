@@ -115,8 +115,11 @@ def evaluer(gold: dict, permutations: int = 1000, graine: int = 20261221) -> dic
     blocs = gold["blocs"]
     docs = sorted({b["doc"] for b in blocs})
     preds = {}
+    docs_gold = gold.get("documents") or {}
     for doc_id in docs:
-        rel = next((r for i, r, _ in fr_rsn.DOCS_BANC if i == doc_id), None)
+        rel = docs_gold.get(doc_id)
+        if rel is None:
+            rel = next((r for i, r, _ in fr_rsn.DOCS_BANC if i == doc_id), None)
         if rel is None:
             raise RefusGold("GOLD_DOC", f"document inconnu : {doc_id}")
         chemin = pathlib.Path(rel)

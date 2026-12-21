@@ -18,8 +18,11 @@
 > **F1a est fait** : gold déclaré de 88 blocs et 16 extraits, détecteur gelé : structure
 > **87,50 %** (macro F1 90,54 %, p 0,001), style **93,75 %** (macro F1 96,43 %, p 0,001),
 > erreurs nommées ([fiche F1a](../../reports/rapport-fr-rsn-gold.md),
-> [JSON](../../reports/fr-rsn-gold-mesure.json)). Reste **F3/T2** intégration dans la
-> traduction et **F1a-bis** correction `dialogue`/`liste` sur second gold.
+> [JSON](../../reports/fr-rsn-gold-mesure.json)). **F1a-bis est fait** : correctif `--`/listes,
+> gold tenu à l'écart gold2 **93,33 %** (contre 64,44 % avant ; macro F1 95,93 %, p 0,001),
+> gold1 **89,77 %** (macro F1 95,24 %) ([fiche F1a-bis](../../reports/rapport-fr-rsn-gold-bis.md),
+> [JSON gold2](../../reports/fr-rsn-gold2-mesure.json)). Restent **F1a-ter**
+> (`quote_court`/titres 2 lignes sur 3e gold) et **F3/T2** intégration dans la traduction.
 > **Ne pas charger** pour une autre tâche : l'état courant est [`en-cours.md`](en-cours.md).
 
 ## 1. Pourquoi cette ligne
@@ -38,7 +41,8 @@ pour T2 (modules langue) et les trois mondes.
 | **F0** ✅ | Le modèle fr-RSN et le banc d'aller-retour | `tools/fr_rsn.py` : structure/style universels flous + pack français (POS, atomes V14, Ł3), RSN v0 étendue en annotation, réalisation 4 modes, table de réalisation hors banc ; banc 4 documents complets ; contrôles copie/vide/blocs mélangés/ablations/refus/déterminisme ; 14 tests | RSN valide 4/4, aller-retour complet exact 4/4 (chrF 100), structure/style mesurés, JSON strict, test verts | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn.md)) |
 | **F1b** ✅ | Réalisation sémantique enrichie (fr-rsn/1) | couches `ponctuation`, `morphosyntaxe` fermée et traits abstraits en annotation ; table `(atome, POS, traits)` de 103 entrées ; modes `semantique` et `semantique_nu` | chrF sémantique 18,63 → **40,82** ; 4/4 complets exacts, 4/4 RSN valides ; 14 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-v1.md)) |
 | **F1a** ✅ | Gold structure/style déclaré | 88 blocs (15 aléatoires par document Gutenberg + 43 de format-rsn) et 16 extraits de style ; détecteur gelé avant annotation ; outils d'évaluation et tests | structure **87,50 %** (majorité 52,27 %, hasard 29,84 %, macro F1 90,54 %, p 0,001) ; style **93,75 %** (macro F1 96,43 %, p 0,001) ; erreurs nommées | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold.md)) |
-| **F1a-bis** (prochaine) | Correction dialogue/liste + second gold | corriger la règle `dialogue` (prose citée, listes à tirets) et évaluer sur un second échantillon tenu à l'écart (ou accord humain) | gain sur gold tenu à l'écart sans régression des autres types | ⏳ à faire |
+| **F1a-bis** ✅ | Correction dialogue/liste + gold tenu à l'écart | tiret `--` Gutenberg reconnu, priorité liste Markdown, gold2 de 45 blocs sur 3 nouveaux documents (Monte-Cristo, Tour du monde, Trois mondes) | gold2 64,44 → **93,33 %** (macro F1 69,16 → **95,93 %**, p 0,001), gold1 87,50 → **89,77 %** (macro F1 95,24 %), bancs F1b/F2 inchangés (hors comptes de blocs/650 872 o codec), 3 tests gold | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold-bis.md)) |
+| **F1a-ter** (prochaine) | Prose citée + titres 2 lignes | corriger `quote_court` (prose à citations → dialogue) et les titres en majuscules sur 2 lignes ; évaluer sur un 3e gold tenu à l'écart | gain sur 3e gold sans régression ; ne pas sur-ajuster gold1/gold2 | ⏳ à faire |
 | **F1c** ✅ | Codec compact RSN (`FRRSNC1`) | enveloppe LZMA + sha256 du JSON canonique, API/CLI, refus nommés, banc 4 documents | 10,90 Mo → **651,6 ko** (1,46× source, ÷16,73), décodage exact 4/4, déterministe 4/4, 15 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-rsn-compact.md)) |
 | **F2** ✅ | Portabilité linguistique : pack `en` | même moteur universel + POS `en`, lexique V14 Panini 7 542 mots, mots fermés/traits anglais, table anglaise 163 entrées (`germinal/en.txt`, 0 ligne partagée) ; 3 documents anglais | RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **48,75** vs nu 25,03, sonde style 100 % (p 0,005) ; 17 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-en.md)) |
 | **F3** ✅ / ⏳ | Porte et intégration | **porte `porte-fr-rsn.sh` faite** (8 cas, 17 tests, 7,3 s, CPU seul, refus nommés) ; reste à brancher le pack `fr-RSN` dans T2 (modules langue de traduction, session T) et trace/rejeu | porte verte ajoutée (116 portes), hors-ligne, JSON strict | porte ✅ **fait 21/12** ([fiche](../../reports/rapport-porte-fr-rsn.md)) ; intégration T2 ⏳ |
@@ -48,10 +52,11 @@ pour T2 (modules langue) et les trois mondes.
 1. **F0 fait le 21/12** : le contrat de couches et le banc sont figés ; il n'y a plus de
    n-gramme, la métrique est l'aller-retour sur documents complets, et les aspects universels
    (structure, style) sont mesurés séparément de la couche française.
-2. **F1a, F1b et F1c faits le 21/12** : le mode sémantique double son chrF (18,63 → 40,82),
-   le conteneur compact divise le JSON par 16,73 (1,46× source), et le gold déclaré mesure
-   structure 87,50 % / style 93,75 % avec erreurs nommées ; **F1a-bis** (correction
-   dialogue/liste sur second gold) reste avant d'élargir.
+2. **F1a, F1a-bis, F1b et F1c faits le 21/12** : le mode sémantique double son chrF
+   (18,63 → 40,82), le conteneur compact divise le JSON par 16,75 (1,46× source), le gold
+   déclaré mesure structure 89,77 % (gold1) / 93,33 % (gold2 tenu à l'écart) et style
+   93,75 % avec erreurs nommées ; **F1a-ter** (prose citée, titres 2 lignes) reste avant
+   d'élargir.
 3. **F2 fait le 21/12** : le pack `en` remplace seul le pack linguistique (POS, lexique,
    mots fermés, traits, table) et tient le même contrat RSN sur 3 documents anglais complets ;
    la séparation universel/spécifique tient, avec un lexique anglais encore petit (33–48 %
@@ -79,6 +84,7 @@ pour T2 (modules langue) et les trois mondes.
 - [La fiche F2](../../reports/rapport-modele-fr-rsn-en.md) · [JSON F2](../../reports/fr-rsn-en.json)
 - [La fiche F3 porte](../../reports/rapport-porte-fr-rsn.md) · [JSON porte](../../reports/porte-fr-rsn.json)
 - [La fiche F1a gold](../../reports/rapport-fr-rsn-gold.md) · [JSON gold](../../reports/fr-rsn-gold-mesure.json)
+- [La fiche F1a-bis](../../reports/rapport-fr-rsn-gold-bis.md) · [JSON gold2](../../reports/fr-rsn-gold2-mesure.json) · [JSON gold1 v2](../../reports/fr-rsn-gold-v2-mesure.json)
 - [Spécification fr-RSN](../implantation/fr-rsn.md) · [Format RSN v0](../implantation/format-rsn.md)
 - [Roadmap maître](roadmap.md) · [En-cours](en-cours.md) · [Session F](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md)
 - [Programme T](roadmap-t-traduction.md) · [Trois mondes](../theorie/trois-mondes.md)

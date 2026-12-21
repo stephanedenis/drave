@@ -17,7 +17,7 @@
    "chemin": "data/livres_paralleles/germinal/en.txt",
    "octets": 996801,
    "sha256": "8045578ee51afaa3f0f3d661ca1f092ad153823408a3d6b9d1343d0892f003ca",
-   "duree_ms": 3420.832,
+   "duree_ms": 3100.452,
    "entrees": 163,
    "chevauchement_lignes_longues_avec_banc": {
     "udhr_en": 0,
@@ -275,10 +275,10 @@
    "codec": {
     "decode_identique": true,
     "determinisme": true,
-    "duree_encodage_ms": 39.033
+    "duree_encodage_ms": 37.3
    },
    "cout_ms": {
-    "analyse": 24.196
+    "analyse": 20.425
    },
    "rejeu": {
     "complet": {
@@ -483,10 +483,10 @@
    "codec": {
     "decode_identique": true,
     "determinisme": true,
-    "duree_encodage_ms": 987.485
+    "duree_encodage_ms": 928.874
    },
    "cout_ms": {
-    "analyse": 435.629
+    "analyse": 392.071
    },
    "rejeu": {
     "complet": {
@@ -548,7 +548,7 @@
       "structure_lignes_identique": false,
       "blocs_signature_identique": false,
       "structure_signature_identique": false,
-      "style_ecart_max": 0.4983,
+      "style_ecart_max": 1.0,
       "traits_style_identiques": false
      },
      "semantique": {
@@ -617,11 +617,11 @@
     "sha256": "754d169a16d1d28f0f6fbefa2b79c136a6c35eeea0983f8c1bb7b8f51400d4ea"
    },
    "rsn": {
-    "octets": 3640154,
+    "octets": 3640150,
     "ratio_json_source": 25.191,
-    "octets_compact": 224156,
-    "ratio_compact_source": 1.5512,
-    "sha256_canonique": "0b114b9aca413030cc3da897dc60e644a286f951153fd86aaa89955f296e9023",
+    "octets_compact": 224220,
+    "ratio_compact_source": 1.5517,
+    "sha256_canonique": "f4a040766c211506e5a98086550b3406afd0b016d3713dee5d82b26c83ff3e93",
     "refus": [],
     "jetons_corps": 32930,
     "atomes": {
@@ -640,8 +640,8 @@
     },
     "blocs": 1100,
     "blocs_types": {
-     "dialogue": 841,
-     "paragraphe": 240,
+     "dialogue": 842,
+     "paragraphe": 239,
      "titre": 13,
      "vers": 6
     },
@@ -655,12 +655,12 @@
     },
     "style_degres": {
      "vers": 0.1272,
-     "dialogue": 0.8867,
+     "dialogue": 0.8872,
      "technique": 0.0,
      "prose_dense": 0.0,
      "exclamatif": 0.5798,
      "interrogatif": 1.0,
-     "narration": 0.0068
+     "narration": 0.0067
     },
     "style_traits": {
      "apostrophe": "’",
@@ -691,10 +691,10 @@
    "codec": {
     "decode_identique": true,
     "determinisme": true,
-    "duree_encodage_ms": 948.744
+    "duree_encodage_ms": 900.88
    },
    "cout_ms": {
-    "analyse": 503.713
+    "analyse": 454.856
    },
    "rejeu": {
     "complet": {
@@ -756,7 +756,7 @@
       "structure_lignes_identique": false,
       "blocs_signature_identique": false,
       "structure_signature_identique": false,
-      "style_ecart_max": 0.1272,
+      "style_ecart_max": 1.0,
       "traits_style_identiques": false
      },
      "semantique": {
@@ -828,7 +828,7 @@
   "structure_lignes_semantique": 3,
   "miroir_hash_complet": 3,
   "miroir_hash_semantique": 3,
-  "temps_analyse_total_ms": 963.538
+  "temps_analyse_total_ms": 867.352
  },
  "sonde_style": {
   "methode": "leave-one-out par chunk (centroïde recalculé sans le chunk testé)",

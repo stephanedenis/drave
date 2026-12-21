@@ -1,0 +1,465 @@
+{
+ "schema": "drave.fr-rsn.gold",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "fra",
+ "role": "gold tenu à l’écart F1a-bis (documents absents de gold1 et du banc des règles)",
+ "methode": "Gold d'agent déclaré (pas humain) : 15 blocs aléatoires (graine 20261222) dans trois nouveaux documents (Monte-Cristo, Tour du monde en 80 jours, docs/theorie/trois-mondes.md), lus sans voir les prédictions ; mêmes 8 types de blocs que gold1.",
+ "documents": {
+  "monte_cristo_fr": "data/livres_paralleles/monte-cristo/fr.txt",
+  "tour_du_monde_fr": "data/livres_paralleles/tour-du-monde-80-jours/fr.txt",
+  "trois_mondes_md": "docs/theorie/trois-mondes.md"
+ },
+ "blocs": [
+  {
+   "id": "monte_cristo_fr:373",
+   "doc": "monte_cristo_fr",
+   "bloc": 373,
+   "debut": 1316,
+   "fin": 1317,
+   "n_lignes": 1,
+   "extrait": "--Oh! elle n'est pas encore faite! murmura Fernand.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:745",
+   "doc": "monte_cristo_fr",
+   "bloc": 745,
+   "debut": 2795,
+   "fin": 2797,
+   "n_lignes": 2,
+   "extrait": "--À la bonne heure, dit la marquise, voilà comme je vous aime: vienne un / conspirateur dans ce moment, et il sera le bienvenu.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:764",
+   "doc": "monte_cristo_fr",
+   "bloc": 764,
+   "debut": 2867,
+   "fin": 2868,
+   "n_lignes": 1,
+   "extrait": "--C'est-à-dire l'accusé, reprit Renée.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:782",
+   "doc": "monte_cristo_fr",
+   "bloc": 782,
+   "debut": 2922,
+   "fin": 2924,
+   "n_lignes": 2,
+   "extrait": "Renée répondit à ce regard par son plus doux sourire, et Villefort / sortit avec le paradis dans le coeur.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1245",
+   "doc": "monte_cristo_fr",
+   "bloc": 1245,
+   "debut": 4704,
+   "fin": 4706,
+   "n_lignes": 2,
+   "extrait": "Villefort salua et fit quelques pas en avant, attendant que le roi / l'interrogeât.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1335",
+   "doc": "monte_cristo_fr",
+   "bloc": 1335,
+   "debut": 5069,
+   "fin": 5070,
+   "n_lignes": 1,
+   "extrait": "--On est sur ses traces? répéta Villefort.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:1350",
+   "doc": "monte_cristo_fr",
+   "bloc": 1350,
+   "debut": 5122,
+   "fin": 5125,
+   "n_lignes": 3,
+   "extrait": "--Sire, la bonté que me témoigne Votre Majesté est une récompense qui / dépasse de si loin toutes mes ambitions, que je n'ai rien à demander de / plus au roi.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:1554",
+   "doc": "monte_cristo_fr",
+   "bloc": 1554,
+   "debut": 5898,
+   "fin": 5902,
+   "n_lignes": 4,
+   "extrait": "Dantès demeura donc prisonnier: perdu dans les profondeurs de son / cachot, il n'entendit point le bruit formidable de la chute du trône de / Louis XVIII et celui, plus épouvantable encore, de l'écroulement de",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1761",
+   "doc": "monte_cristo_fr",
+   "bloc": 1761,
+   "debut": 6871,
+   "fin": 6874,
+   "n_lignes": 3,
+   "extrait": "Heureusement, il crut que Dantès avait le délire; il posa les vivres sur / la mauvaise table boiteuse sur laquelle il avait l'habitude de les / poser, et se retira.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1891",
+   "doc": "monte_cristo_fr",
+   "bloc": 1891,
+   "debut": 7324,
+   "fin": 7325,
+   "n_lignes": 1,
+   "extrait": "--Je suis... je suis... le no 27.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:2787",
+   "doc": "monte_cristo_fr",
+   "bloc": 2787,
+   "debut": 10998,
+   "fin": 11000,
+   "n_lignes": 2,
+   "extrait": "N'eût-il pas accepté la liberté sans la richesse si on la lui eût / proposée?",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:3147",
+   "doc": "monte_cristo_fr",
+   "bloc": 3147,
+   "debut": 12694,
+   "fin": 12695,
+   "n_lignes": 1,
+   "extrait": "L'abbé remplit le verre et but quelques gorgées.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:3911",
+   "doc": "monte_cristo_fr",
+   "bloc": 3911,
+   "debut": 15434,
+   "fin": 15435,
+   "n_lignes": 1,
+   "extrait": "Toute cette foule s'ouvrit devant Morrel.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:3933",
+   "doc": "monte_cristo_fr",
+   "bloc": 3933,
+   "debut": 15532,
+   "fin": 15534,
+   "n_lignes": 2,
+   "extrait": "«Ah! si Votre Excellence voulait, lui dit le patron, elle ferait une / belle chasse!",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:4046",
+   "doc": "monte_cristo_fr",
+   "bloc": 4046,
+   "debut": 16010,
+   "fin": 16014,
+   "n_lignes": 4,
+   "extrait": "Il toucha deux mots de ce nouvel incident à Gaetano, qui lui répondit / qu'il n'y avait rien de plus simple qu'un souper quand on avait, comme / eux dans leur barque, du pain, du vin, six perdrix et un bon feu pour",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:16",
+   "doc": "tour_du_monde_fr",
+   "bloc": 16,
+   "debut": 52,
+   "fin": 53,
+   "n_lignes": 1,
+   "extrait": "IV DANS LEQUEL PHILEAS FOGG STUPEFIE PASSEPARTOUT, SON DOMESTIQUE",
+   "type_gold": "titre"
+  },
+  {
+   "id": "tour_du_monde_fr:46",
+   "doc": "tour_du_monde_fr",
+   "bloc": 46,
+   "debut": 131,
+   "fin": 133,
+   "n_lignes": 2,
+   "extrait": "XXXIV QUI PROCURE À PASSEPARTOUT L'OCCASION DE FAIRE UN JEU DE MOTS / ATROCE, MAIS PEUT-ÊTRE INÉDIT",
+   "type_gold": "titre"
+  },
+  {
+   "id": "tour_du_monde_fr:122",
+   "doc": "tour_du_monde_fr",
+   "bloc": 122,
+   "debut": 608,
+   "fin": 616,
+   "n_lignes": 8,
+   "extrait": "L'honorable Gauthier Ralph ne voulait pas douter du résultat des / recherches, estimant que la prime offerte devrait singulièrement / aiguiser le zèle et l'intelligence des agents. Mais son collègue, Andrew",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:145",
+   "doc": "tour_du_monde_fr",
+   "bloc": 145,
+   "debut": 692,
+   "fin": 693,
+   "n_lignes": 1,
+   "extrait": "--Dans la pratique aussi, monsieur Stuart.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:301",
+   "doc": "tour_du_monde_fr",
+   "bloc": 301,
+   "debut": 1299,
+   "fin": 1301,
+   "n_lignes": 2,
+   "extrait": "--Là, au coin de la place, répondit l'inspecteur en indiquant une maison / éloignée de deux cents pas.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:405",
+   "doc": "tour_du_monde_fr",
+   "bloc": 405,
+   "debut": 1603,
+   "fin": 1608,
+   "n_lignes": 5,
+   "extrait": "Fix comprit-il l'affaire du gaz? C'est peu probable. Il n'écoutait plus / et prenait un parti. Le Français et lui étaient arrivés au bazar. Fix / laissa son compagnon y faire ses emplettes, il lui recommanda de ne pas",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:431",
+   "doc": "tour_du_monde_fr",
+   "bloc": 431,
+   "debut": 1740,
+   "fin": 1746,
+   "n_lignes": 6,
+   "extrait": "Quant à Passepartout, le mal de mer n'avait aucune prise sur lui. Il / occupait une cabine à l'avant et mangeait, lui aussi, / consciencieusement. Il faut dire que, décidément, ce voyage, fait dans",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:482",
+   "doc": "tour_du_monde_fr",
+   "bloc": 482,
+   "debut": 1980,
+   "fin": 1981,
+   "n_lignes": 1,
+   "extrait": "--Oui, mylord, répondit effrontément le drôle, du lapin des jungles.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:641",
+   "doc": "tour_du_monde_fr",
+   "bloc": 641,
+   "debut": 2738,
+   "fin": 2740,
+   "n_lignes": 2,
+   "extrait": "--À la pagode de Pillaji, à deux milles d'ici. Là, elle passera la nuit / en attendant l'heure du sacrifice.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:718",
+   "doc": "tour_du_monde_fr",
+   "bloc": 718,
+   "debut": 3050,
+   "fin": 3054,
+   "n_lignes": 4,
+   "extrait": "Aussitôt ils s'étaient précipités dans la forêt. Les gardes les avaient / suivis. Une décharge avait eu lieu, mais les ravisseurs fuyaient / rapidement, et, en quelques instants, ils se trouvaient hors de la",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:942",
+   "doc": "tour_du_monde_fr",
+   "bloc": 942,
+   "debut": 4172,
+   "fin": 4175,
+   "n_lignes": 3,
+   "extrait": "À six heures, le pilote monta à bord du _Rangoon_ et prit place sur la / passerelle, afin de diriger le navire à travers les passes jusqu'au port / de Hong-Kong.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1097",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1097,
+   "debut": 4753,
+   "fin": 4754,
+   "n_lignes": 1,
+   "extrait": "«Votre Honneur veut rire? dit-il.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1304",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1304,
+   "debut": 5681,
+   "fin": 5682,
+   "n_lignes": 1,
+   "extrait": "--Et vous savez chanter?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1758",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1758,
+   "debut": 7900,
+   "fin": 7902,
+   "n_lignes": 2,
+   "extrait": "Et Mudge avait intérêt à arriver dans le délai convenu, car Mr. Fogg, / fidèle à son système, l'avait alléché par une forte prime.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1950",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1950,
+   "debut": 8693,
+   "fin": 8695,
+   "n_lignes": 2,
+   "extrait": "La porte du poste s'ouvrit, et il vit Mrs. Aouda, Passepartout, Fix, qui / se précipitèrent vers lui.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "trois_mondes_md:5",
+   "doc": "trois_mondes_md",
+   "bloc": 5,
+   "debut": 22,
+   "fin": 25,
+   "n_lignes": 3,
+   "extrait": "> Sur chaque colonne — **N** (prédire), **F** (graduez, douter), **M** (identifier, prouver) — Drave / > doit être au moins aussi bon que le meilleur des trois mondes pris seul, **sans reculer** sur les / > deux autres. Le gain doit être da",
+   "type_gold": "citation"
+  },
+  {
+   "id": "trois_mondes_md:7",
+   "doc": "trois_mondes_md",
+   "bloc": 7,
+   "debut": 29,
+   "fin": 30,
+   "n_lignes": 1,
+   "extrait": "## 2. Les trois mondes : promesse, mécanisme, échec",
+   "type_gold": "titre"
+  },
+  {
+   "id": "trois_mondes_md:12",
+   "doc": "trois_mondes_md",
+   "bloc": 12,
+   "debut": 46,
+   "fin": 51,
+   "n_lignes": 5,
+   "extrait": "| le monde devient… | un bloc de type | ce qu'il reçoit | ce qu'il rend | sa garantie | / |---|---|---|---|---| / | neuronal | `encodeur`, `pensee`, `v14_head`, `niveau_head`, `langue_head` | surface, `rsn` | `rsn`, `v14`, `niveaux`, `langu",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "trois_mondes_md:14",
+   "doc": "trois_mondes_md",
+   "bloc": 14,
+   "debut": 56,
+   "fin": 57,
+   "n_lignes": 1,
+   "extrait": "## 4. La RSN en trois parties",
+   "type_gold": "titre"
+  },
+  {
+   "id": "trois_mondes_md:24",
+   "doc": "trois_mondes_md",
+   "bloc": 24,
+   "debut": 94,
+   "fin": 97,
+   "n_lignes": 3,
+   "extrait": "Le noyau mathématique n'accepte que des **certitudes** (des énoncés clos, `vrai` ou `faux`) ; le monde / flou ne produit que des **degrés**. Le pont est un **statut à trois valeurs**, dérivé des degrés et de / la couverture :",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "trois_mondes_md:26",
+   "doc": "trois_mondes_md",
+   "bloc": 26,
+   "debut": 104,
+   "fin": 107,
+   "n_lignes": 3,
+   "extrait": "**La règle d'or** : `inconnu` n'est pas une erreur, c'est une **information**. Un modèle qui ne peut / pas dire `inconnu` invente une certitude ; un noyau qui accepte un degré comme un fait prouve du / bruit. Le statut Ł3 est ce qui permet ",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "trois_mondes_md:27",
+   "doc": "trois_mondes_md",
+   "bloc": 27,
+   "debut": 108,
+   "fin": 109,
+   "n_lignes": 1,
+   "extrait": "## 7. Les ports du natif — ce qu'il faut ajouter au modèle",
+   "type_gold": "titre"
+  },
+  {
+   "id": "trois_mondes_md:30",
+   "doc": "trois_mondes_md",
+   "bloc": 30,
+   "debut": 120,
+   "fin": 124,
+   "n_lignes": 4,
+   "extrait": "**Ce que ces ports ne font pas.** Ils ne remplacent pas le corps : le `v14` du modèle est une / **annotation** (des degrés), pas l'identité ; les `niveaux` sont des étiquettes, pas l'ordre ; la / `langue` est une annotation, jamais le corps",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "trois_mondes_md:32",
+   "doc": "trois_mondes_md",
+   "bloc": 32,
+   "debut": 129,
+   "fin": 135,
+   "n_lignes": 6,
+   "extrait": "Sur le **natif**, la sonde est **négative** : `z` ne décode pas les 14 atomes / ([`rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md)). Sur un **3B**, elle est / **positive au grain des 7 dhātu** — R² **0,239** (p 0,001, couch",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "trois_mondes_md:35",
+   "doc": "trois_mondes_md",
+   "bloc": 35,
+   "debut": 143,
+   "fin": 147,
+   "n_lignes": 4,
+   "extrait": "La généalogie de Panini/Glottolog n'entre pas dans le corps : deux traductions du même article n'ont / pas la même langue, donc pas le même chemin Glottolog, mais elles doivent avoir le même corps. La / généalogie va donc dans l'**annotatio",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "trois_mondes_md:36",
+   "doc": "trois_mondes_md",
+   "bloc": 36,
+   "debut": 148,
+   "fin": 153,
+   "n_lignes": 5,
+   "extrait": "- **router** : la langue du document choisit le lexique, le canoniseur, les seuils ; / - **contrôler** : une même famille doit donner des corps proches **à écriture contrôlée** (leçon de / J3.2 : le script est une porte, la famille est un r",
+   "type_gold": "liste"
+  },
+  {
+   "id": "trois_mondes_md:46",
+   "doc": "trois_mondes_md",
+   "bloc": 46,
+   "debut": 194,
+   "fin": 207,
+   "n_lignes": 13,
+   "extrait": "1. **Le flou est décoratif.** Si les degrés n'ajoutent rien au corps exact + la prédiction neurale — / si l'`inconnu` ne prédit pas l'erreur —, le monde flou est un vocabulaire, pas une garantie. / 2. **Le mathématique ne tire jamais.** Si ",
+   "type_gold": "liste"
+  },
+  {
+   "id": "trois_mondes_md:48",
+   "doc": "trois_mondes_md",
+   "bloc": 48,
+   "debut": 210,
+   "fin": 218,
+   "n_lignes": 8,
+   "extrait": "| question | ce qui la trancherait | / |---|---| / | **la granularité du corps** : par token, par segment, par phrase ? | le coût et la stabilité du hash sur des paraphrases |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "trois_mondes_md:49",
+   "doc": "trois_mondes_md",
+   "bloc": 49,
+   "debut": 219,
+   "fin": 220,
+   "n_lignes": 1,
+   "extrait": "## 13. Où lire la suite",
+   "type_gold": "titre"
+  },
+  {
+   "id": "trois_mondes_md:50",
+   "doc": "trois_mondes_md",
+   "bloc": 50,
+   "debut": 221,
+   "fin": 227,
+   "n_lignes": 6,
+   "extrait": "- **L'écart mesuré** (ce qui manque aux deux) : [`reports/rapport-ecart-natif-nipada.md`](../../reports/rapport-ecart-natif-nipada.md). / - **Le contrat RSN** : [`modele-natif.md`](modele-natif.md) § 2 et [`protocole-semantique.md`](protoco",
+   "type_gold": "liste"
+  }
+ ]
+}

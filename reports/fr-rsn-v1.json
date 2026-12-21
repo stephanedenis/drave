@@ -16,7 +16,7 @@
    "chemin": "data/livres_paralleles/germinal/fr.txt",
    "octets": 1054417,
    "sha256": "12a9096746edc04588ccbcbe71edf9d0159be18ec98fac476c82960bd10dbfd2",
-   "duree_ms": 4188.13,
+   "duree_ms": 3903.948,
    "entrees": 103,
    "chevauchement_lignes_longues_avec_banc": {
     "udhr_fr": 0,
@@ -242,8 +242,8 @@
     }
    },
    "cout_ms": {
-    "analyse": 26.096,
-    "realisation_complet": 2.596
+    "analyse": 24.446,
+    "realisation_complet": 2.319
    },
    "rejeu": {
     "complet": {
@@ -287,7 +287,7 @@
       "structure_signature_identique": true,
       "style_ecart_max": 0.0,
       "traits_style_identiques": false,
-      "duree_ms": 2.401
+      "duree_ms": 2.319
      },
      "sans_structure": {
       "octets_sortie": 9947,
@@ -308,7 +308,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.0,
       "traits_style_identiques": true,
-      "duree_ms": 1.762
+      "duree_ms": 1.649
      },
      "semantique": {
       "octets_sortie": 7858,
@@ -329,7 +329,7 @@
       "structure_signature_identique": true,
       "style_ecart_max": 0.0117,
       "traits_style_identiques": true,
-      "duree_ms": 5.246
+      "duree_ms": 4.762
      },
      "semantique_nu": {
       "octets_sortie": 7161,
@@ -350,7 +350,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.0,
       "traits_style_identiques": true,
-      "duree_ms": 2.657
+      "duree_ms": 2.425
      }
     },
     "controles": {
@@ -393,9 +393,9 @@
     "sha256": "74bb4f85e41c474d12e60ffae1423a1699b54a71ae8dc3d6fde41a16aa40cbbb"
    },
    "rsn": {
-    "octets": 4380528,
+    "octets": 4380524,
     "ratio_rsn_source": 24.326,
-    "sha256_canonique": "9d4e5c6b529f3abafb4176beb9cb35c3dce0d868307a1df897b4a99b20e9d3bc",
+    "sha256_canonique": "f941f6ca36adf5fef8c27728568cf527bfa0d5c1208fdeb2194651e672c54f24",
     "refus": [],
     "jetons_corps": 38475,
     "atomes": {
@@ -409,16 +409,16 @@
     },
     "blocs": 956,
     "blocs_types": {
-     "dialogue": 537,
+     "dialogue": 539,
      "liste": 10,
-     "paragraphe": 324,
+     "paragraphe": 322,
      "titre": 55,
      "vers": 30
     },
     "lignes_par_type": {
-     "dialogue": 1302,
+     "dialogue": 1310,
      "liste": 10,
-     "paragraphe": 1520,
+     "paragraphe": 1512,
      "titre": 56,
      "vers": 207
     },
@@ -432,12 +432,12 @@
     },
     "style_degres": {
      "vers": 0.0882,
-     "dialogue": 0.3943,
+     "dialogue": 0.3979,
      "technique": 0.0,
-     "prose_dense": 0.2285,
+     "prose_dense": 0.2283,
      "exclamatif": 0.6893,
      "interrogatif": 0.5071,
-     "narration": 0.2966
+     "narration": 0.2945
     },
     "style_traits": {
      "apostrophe": "'",
@@ -466,8 +466,8 @@
     }
    },
    "cout_ms": {
-    "analyse": 569.128,
-    "realisation_complet": 54.537
+    "analyse": 560.068,
+    "realisation_complet": 51.943
    },
    "rejeu": {
     "complet": {
@@ -511,7 +511,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.0057,
       "traits_style_identiques": false,
-      "duree_ms": 55.244
+      "duree_ms": 50.55
      },
      "sans_structure": {
       "octets_sortie": 186032,
@@ -530,9 +530,9 @@
       "structure_lignes_identique": false,
       "blocs_signature_identique": false,
       "structure_signature_identique": false,
-      "style_ecart_max": 0.7715,
+      "style_ecart_max": 0.7717,
       "traits_style_identiques": false,
-      "duree_ms": 40.911
+      "duree_ms": 33.029
      },
      "semantique": {
       "octets_sortie": 159030,
@@ -551,9 +551,9 @@
       "structure_lignes_identique": true,
       "blocs_signature_identique": false,
       "structure_signature_identique": false,
-      "style_ecart_max": 0.1386,
+      "style_ecart_max": 0.1385,
       "traits_style_identiques": true,
-      "duree_ms": 217.318
+      "duree_ms": 108.397
      },
      "semantique_nu": {
       "octets_sortie": 159910,
@@ -574,7 +574,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.6893,
       "traits_style_identiques": false,
-      "duree_ms": 61.913
+      "duree_ms": 52.885
      }
     },
     "controles": {
@@ -694,8 +694,8 @@
     }
    },
    "cout_ms": {
-    "analyse": 867.427,
-    "realisation_complet": 77.309
+    "analyse": 803.687,
+    "realisation_complet": 70.218
    },
    "rejeu": {
     "complet": {
@@ -739,7 +739,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.0021,
       "traits_style_identiques": false,
-      "duree_ms": 75.559
+      "duree_ms": 69.927
      },
      "sans_structure": {
       "octets_sortie": 252837,
@@ -760,7 +760,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.931,
       "traits_style_identiques": false,
-      "duree_ms": 49.872
+      "duree_ms": 45.215
      },
      "semantique": {
       "octets_sortie": 212712,
@@ -781,7 +781,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.3536,
       "traits_style_identiques": true,
-      "duree_ms": 162.171
+      "duree_ms": 150.249
      },
      "semantique_nu": {
       "octets_sortie": 216642,
@@ -802,7 +802,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.7768,
       "traits_style_identiques": false,
-      "duree_ms": 81.866
+      "duree_ms": 73.912
      }
     },
     "controles": {
@@ -845,9 +845,9 @@
     "sha256": "eff282aaba40906b2e0c480429202198a500f2cb5b4c32da00bcc44ed341695c"
    },
    "rsn": {
-    "octets": 500693,
-    "ratio_rsn_source": 29.708,
-    "sha256_canonique": "67f252729043ba2d3b50749dc9faf584678a5d22c1193dd096c24048bf27efcb",
+    "octets": 500687,
+    "ratio_rsn_source": 29.707,
+    "sha256_canonique": "78b9421382589a1f62d4336c376304a629aa484d11c73fa232625aea874cfd53",
     "refus": [],
     "jetons_corps": 4757,
     "atomes": {
@@ -859,8 +859,7 @@
     "blocs_types": {
      "citation": 1,
      "code": 4,
-     "dialogue": 2,
-     "liste": 2,
+     "liste": 4,
      "paragraphe": 18,
      "tableau": 6,
      "titre": 10
@@ -868,8 +867,7 @@
     "lignes_par_type": {
      "citation": 22,
      "code": 28,
-     "dialogue": 17,
-     "liste": 19,
+     "liste": 36,
      "paragraphe": 74,
      "tableau": 47,
      "titre": 10
@@ -884,7 +882,7 @@
     },
     "style_degres": {
      "vers": 0.0,
-     "dialogue": 0.1057,
+     "dialogue": 0.0274,
      "technique": 1.0,
      "prose_dense": 0.3211,
      "exclamatif": 0.0808,
@@ -914,12 +912,12 @@
      "longueur_ligne_moyenne": 74.39,
      "densite_exclamation_pm": 0.242,
      "densite_interrogation_pm": 0.0,
-     "part_lignes_structurelles": 0.577
+     "part_lignes_structurelles": 0.6553
     }
    },
    "cout_ms": {
-    "analyse": 79.307,
-    "realisation_complet": 6.752
+    "analyse": 73.263,
+    "realisation_complet": 7.08
    },
    "rejeu": {
     "complet": {
@@ -963,7 +961,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.0002,
       "traits_style_identiques": false,
-      "duree_ms": 6.552
+      "duree_ms": 6.24
      },
      "sans_structure": {
       "octets_sortie": 18973,
@@ -984,7 +982,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.3211,
       "traits_style_identiques": false,
-      "duree_ms": 4.875
+      "duree_ms": 4.609
      },
      "semantique": {
       "octets_sortie": 15073,
@@ -1005,7 +1003,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 0.0271,
       "traits_style_identiques": true,
-      "duree_ms": 13.685
+      "duree_ms": 12.838
      },
      "semantique_nu": {
       "octets_sortie": 17396,
@@ -1026,7 +1024,7 @@
       "structure_signature_identique": false,
       "style_ecart_max": 1.0,
       "traits_style_identiques": false,
-      "duree_ms": 6.982
+      "duree_ms": 6.691
      }
     },
     "controles": {
@@ -1080,8 +1078,8 @@
   "structure_signature_complet": 4,
   "miroir_hash_complet": 4,
   "miroir_hash_sans_style": 4,
-  "temps_analyse_total_ms": 1541.958,
-  "temps_realisation_total_ms": 141.194
+  "temps_analyse_total_ms": 1461.464,
+  "temps_realisation_total_ms": 131.56
  },
  "sonde_style": {
   "methode": "leave-one-out par chunk (centroïde recalculé sans le chunk testé)",
@@ -1093,9 +1091,9 @@
    "udhr_fr"
   ],
   "justesse": 0.8125,
-  "nul_moyen": 0.2616,
-  "nul_sd": 0.1697,
-  "nul_max": 0.7188,
+  "nul_moyen": 0.2702,
+  "nul_sd": 0.1768,
+  "nul_max": 0.75,
   "p": 0.005,
   "permutations": 200,
   "chance": 0.25,
@@ -1111,12 +1109,12 @@
    },
    "alice_fr": {
     "vers": 0.0879,
-    "dialogue": 0.3998,
+    "dialogue": 0.4035,
     "technique": 0.0178,
-    "prose_dense": 0.2257,
+    "prose_dense": 0.2255,
     "exclamatif": 0.695,
     "interrogatif": 0.5168,
-    "narration": 0.3115
+    "narration": 0.3096
    },
    "romeo_fr": {
     "vers": 0.0342,
@@ -1129,12 +1127,12 @@
    },
    "format_rsn_md": {
     "vers": 0.0,
-    "dialogue": 0.1036,
-    "technique": 0.8404,
+    "dialogue": 0.0285,
+    "technique": 1.0,
     "prose_dense": 0.296,
     "exclamatif": 0.0793,
     "interrogatif": 0.0,
-    "narration": 0.0865
+    "narration": 0.0
    }
   }
  },
@@ -1170,7 +1168,7 @@
     "tiret": "—",
     "indentation_unite": "    "
    },
-   "duree_ms": 224.047,
+   "duree_ms": 195.747,
    "note": "couches structure+style seules, aucun lexique ni POS français"
   },
   "romeo_en": {
@@ -1180,19 +1178,19 @@
    "jetons": 32930,
    "blocs": 1100,
    "blocs_types": {
-    "dialogue": 841,
-    "paragraphe": 240,
+    "dialogue": 842,
+    "paragraphe": 239,
     "titre": 13,
     "vers": 6
    },
    "style_degres": {
     "vers": 0.1272,
-    "dialogue": 0.8867,
+    "dialogue": 0.8872,
     "technique": 0.0,
     "prose_dense": 0.0,
     "exclamatif": 0.5798,
     "interrogatif": 1.0,
-    "narration": 0.0068
+    "narration": 0.0067
    },
    "style_traits": {
     "apostrophe": "’",
@@ -1203,7 +1201,7 @@
     "tiret": "—",
     "indentation_unite": " "
    },
-   "duree_ms": 282.923,
+   "duree_ms": 239.134,
    "note": "couches structure+style seules, aucun lexique ni POS français"
   }
  },

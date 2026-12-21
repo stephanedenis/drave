@@ -68,12 +68,12 @@ Aucun lexique français n'est lu par `analyser_en` / `construire_table_realisati
   appris comme le français V14 (22 999 mots) : F2 mesure d'abord la **portabilité du
   moteur**, pas la qualité du lexique anglais.
 - **Blocs** : `udhr_en` 30 paragraphes ; `alice_en` 819 blocs (582 dialogue, 206 paragraphe,
-  17 vers, 9 liste, 5 titre) ; `romeo_en` 1 100 blocs (841 dialogue, 240 paragraphe,
+  17 vers, 9 liste, 5 titre) ; `romeo_en` 1 100 blocs (842 dialogue, 239 paragraphe,
   13 titre, 6 vers).
 - **Degrés de style** : `udhr_en` prose dense/narration 1,00 ; `alice_en` dialogue 0,50,
   vers 0,07, exclamatif 1,00, interrogatif 0,70 ; `romeo_en` dialogue 0,89, vers 0,13,
   interrogatif 1,00. Ce sont les mêmes familles de valeurs que les documents français
-  correspondants (Alice FR dialogue 0,39/vers 0,09 ; Roméo FR dialogue 0,71 ; UDHR FR prose
+  correspondants (Alice FR dialogue 0,40/vers 0,09 ; Roméo FR dialogue 0,71 ; UDHR FR prose
   1,00), mesurées par le **même** analyseur universel.
 
 ## 4. Aller-retour `en → RSN → en`

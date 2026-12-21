@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1252 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1253 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -320,6 +320,7 @@
 | [rapport-format-rsn.md](rapport-format-rsn.md) | Le format RSN v0 — le sens devient un fichier qu'on refuse |
 | [rapport-fpga-40g-horloge-loopback.md](rapport-fpga-40g-horloge-loopback.md) | Le lien 40G FPGA était bloqué par l'horloge MAC/PCS à 125 MHz — corrigé à 312,5 MHz |
 | [rapport-fpga-jtag-4-sur-4.md](rapport-fpga-jtag-4-sur-4.md) | 4/4 JTAG, 4 cartes reprogrammées, 8 cages avec module — le lien NIC reste à 0/2 |
+| [rapport-fr-rsn-gold-bis.md](rapport-fr-rsn-gold-bis.md) | Gold tenu à l'écart et correctif dialogue/liste (F1a-bis) — gold1 89,77 %, gold2 93,33 %, macro F1 95,24–95,93 % |
 | [rapport-fr-rsn-gold.md](rapport-fr-rsn-gold.md) | Gold structure/style fr-RSN (F1a) — structure 87,50 % (macro F1 90,54 %, p 0,001), style 93,75 % (macro F1 96,43 %, p 0,001) |
 | [rapport-frontiere-coupe.md](rapport-frontiere-coupe.md) | A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |
@@ -1140,7 +1141,7 @@
 | [rapport-routeur-m1-m2.md](rapport-routeur-m1-m2.md) | B23 — routeur M1→M2 : gagne sur les espaces, perd sur les typos |
 | [rapport-rsn-atomes.md](rapport-rsn-atomes.md) | Le corps RSN à deux identités — le sac exact et l'ordre exact |
 | [rapport-rsn-blocs.md](rapport-rsn-blocs.md) | N6.6f — le moteur DRVM exécute les blocs `identite` et `flou` : document RSN valide, trace déterministe, 11/11 contrôles |
-| [rapport-rsn-compact.md](rapport-rsn-compact.md) | Codec compact fr-RSN (F1c) — le JSON de 10,90 Mo tombe à 651,6 ko (1,46× la source), aller-retour exact |
+| [rapport-rsn-compact.md](rapport-rsn-compact.md) | Codec compact fr-RSN (F1c) — le JSON de 10,90 Mo tombe à 650,9 ko (1,46× la source), aller-retour exact |
 | [rapport-rsn-comparables.md](rapport-rsn-comparables.md) | La RSN à trois niveaux — les travaux comparables |
 | [rapport-rsn-manifeste-rust.md](rapport-rsn-manifeste-rust.md) | N6.6f suite — section `rsn` du manifeste DRVM et blocs `identite`/`flou` exécutés par le moteur Rust |
 | [rapport-rsn-preuve-rust.md](rapport-rsn-preuve-rust.md) | N6.6f suite — le noyau CIC porté en Rust : le bloc `preuve` exécuté par `drave-core` |

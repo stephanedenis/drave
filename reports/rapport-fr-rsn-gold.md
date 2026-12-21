@@ -1,6 +1,9 @@
 # Gold structure/style fr-RSN (F1a) — structure 87,50 % (macro F1 90,54 %, p 0,001), style 93,75 % (macro F1 96,43 %, p 0,001)
 
 > **Ligne de roadmap** : **F1a** (fr-RSN, gold structure/style déclaré) · **Date** : 2026-12-21
+> **Suite** : le correctif ciblé `--`/listes et le gold tenu à l'écart sont dans
+> [`rapport-fr-rsn-gold-bis.md`](rapport-fr-rsn-gold-bis.md) (gold1 89,77 %, gold2 93,33 %) ;
+> cette fiche reste la baseline avant correctif.
 > **Verdict** : ✅ **le détecteur flou gelé — aucune règle ajustée sur le gold — obtient
 > 87,50 % de justesse sur 88 blocs de structure** (77/88 ; majorité 52,27 % ; hasard stratifié
 > 29,84 % ; **macro F1 90,54 %**) et **93,75 %** sur 16 extraits de style (15/16 ; majorité

@@ -7,8 +7,8 @@
 - **Rôle** : **modèle linguistique fr-RSN en logique floue pour CPU**
 - **Périmètre** : modèle documentaire `fr → RSN` puis `RSN → fr`, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
 - **Fichiers réservés** : `tools/fr_rsn.py`, `tools/tests/test_fr_rsn.py`, `reports/rapport-modele-fr-rsn.md`, `reports/fr-rsn*.json`, `docs/implantation/fr-rsn.md`, `docs/pilotage/roadmap-fr-rsn.md`, `work/fr-rsn/`, `journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/`.
-- **Heartbeat** : 2026-12-21 15:05 EST
-- **Prochaine action** : **F1a-bis** — corriger dialogue/liste sur second gold tenu à l'écart ; puis **F3/T2** intégration.
+- **Heartbeat** : 2026-12-21 15:30 EST
+- **Prochaine action** : **F1a-ter** — prose citée (`quote_court`) et titres 2 lignes sur 3e gold tenu à l'écart ; puis **F3/T2** intégration.
 - **État** : actif
 
 ## Avancement
@@ -19,7 +19,8 @@
 - **F2 ✅ fait 21/12** : pack `en` seul sur 3 documents anglais complets (UDHR EN, Alice EN, Roméo EN) : RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **48,75** (nu 25,03), atomes/POS 1,000, sonde style 100 % (p 0,005) ; lexique Panini 7 542 mots (couverture 33,4–48,3 %, inconnu 51,7–66,6 %), table EN 163 entrées (germinal/en.txt, 0 ligne partagée) ; `sans_style` casse la tokenisation des tirets cadratins sur Alice/Roméo EN ; 17 tests ([fiche](../../../reports/rapport-modele-fr-rsn-en.md), [JSON](../../../reports/fr-rsn-en.json)).
 - **F3 porte ✅ faite 21/12** : `tools/porte-fr-rsn.sh` verte 8 cas / 17 tests en 7,3 s (tests, CLI FR déterministe + exact, pack EN exact, sémantique/semantique_nu, codec compact + corruptions, refus CLI code 3 `FR_RSN_DOC`, vide + CPU seul sans torch) ; disque **116 portes** ([fiche](../../../reports/rapport-porte-fr-rsn.md), [JSON](../../../reports/porte-fr-rsn.json)) ; reste F3/T2 intégration.
 - **F1a ✅ fait 21/12** : gold d'agent déclaré (88 blocs : 15 aléatoires par doc Gutenberg + 43 de format-rsn.md ; 16 extraits de style) ; détecteur gelé avant annotation : structure **87,50 %** (majorité 52,27 %, hasard stratifié 29,84 %, macro F1 90,54 %, p 0,001), style **93,75 %** (macro F1 96,43 %, p 0,001) ; erreurs nommées : 8 paragraphes→dialogue (Alice), 2 listes→dialogue, 1 titre→paragraphe (couverture Roméo), 1 vers→exclamatif ; 2 tests gold ([fiche](../../../reports/rapport-fr-rsn-gold.md), [JSON](../../../reports/fr-rsn-gold-mesure.json), [gold](../../../reports/fr-rsn-gold.json)).
-- **Limites nommées** : 4 documents FR + 3 EN, gold d'agent pas humain, découpage du modèle, classes rares, mode complet réversible par construction, morphosyntaxe fermée stockée en annotation, traits heuristiques, conteneur compact = stockage (pas sémantique, sha non signé), lexique EN Panini externe et partiel, porte non rejouée dans la passe complète.
+- **F1a-bis ✅ fait 21/12** : correctif ciblé `_features_ligne` (tiret double Gutenberg `--` reconnu comme dialogue ; priorité aux listes Markdown `md_list = md_list_brut`) ; gold2 tenu à l'écart (45 blocs, 3 nouveaux documents : Monte-Cristo, Tour du monde, Trois mondes) : **93,33 %** (42/45) contre 64,44 % avant, macro F1 **95,93 %** (p 0,001) ; gold1 : **89,77 %** (79/88), macro F1 **95,24 %** (p 0,001) ; style 93,75 % inchangé ; bancs F1b/F2 inchangés sur chrF/exact/sémantique/hash, probes inchangées ; blocs : format-rsn 2 listes+2 dialogues → 4 listes, Alice 2 paragraphes→dialogues, Roméo EN 1 paragraphe→dialogue ; codec 650 872 o (1,4547×, ÷16,75) ; 3 tests gold ([fiche](../../../reports/rapport-fr-rsn-gold-bis.md), [gold2](../../../reports/fr-rsn-gold2-mesure.json)).
+- **Limites nommées** : 4 documents FR + 3 EN, gold d'agent pas humain, découpage du modèle, classes rares, erreurs résiduelles prose citée/titres 2 lignes, mode complet réversible par construction, morphosyntaxe fermée stockée en annotation, traits heuristiques, conteneur compact = stockage (pas sémantique, sha non signé), lexique EN Panini externe et partiel, porte non rejouée dans la passe complète.
 
 ## Mandat (2026-12-21)
 

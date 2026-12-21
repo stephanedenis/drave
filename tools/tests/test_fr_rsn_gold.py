@@ -33,6 +33,18 @@ class TestGold(unittest.TestCase):
         self.assertGreater(st["justesse"], st["baseline_majorite"])
         self.assertEqual(len(st["details"]), 16)
 
+    def test_gold2_tient_a_ecart(self):
+        gold = gold_mod.charger_gold(RACINE / "reports/fr-rsn-gold2.json")
+        self.assertEqual(len(gold["blocs"]), 45)
+        self.assertEqual(len(gold["documents"]), 3)
+        res = gold_mod.evaluer(gold, permutations=20, graine=7)
+        s = res["structure"]
+        self.assertEqual(s["n"], 45)
+        self.assertGreater(s["justesse"], 0.8)
+        self.assertGreater(s["macro_f1"], 0.85)
+        self.assertGreater(s["justesse"], s["baseline_majorite"])
+        self.assertGreater(s["justesse"], s["hasard_stratifie"])
+
     def test_gold_refus(self):
         with self.assertRaises(gold_mod.RefusGold) as cm:
             gold_mod.charger_gold(RACINE / "reports/absent-gold.json")

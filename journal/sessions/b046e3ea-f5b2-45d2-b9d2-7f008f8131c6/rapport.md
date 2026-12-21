@@ -7,12 +7,12 @@
 | Identifiant | `b046e3ea-f5b2-45d2-b9d2-7f008f8131c6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 13:40 |
-| Durée | 1.0 h |
+| Durée | 1.1 h |
 | Tours | 2 |
-| Messages | 117 |
-| Appels d'outils | 166 |
+| Messages | 122 |
+| Appels d'outils | 170 |
 | Fichiers touchés | 0 |
-| Commandes | 154 |
+| Commandes | 158 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -70,7 +70,7 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 
 ### Tour 2 — la carte est directement sur slot1-cpu2. Vérifie qu'elle est bien programmée dans un mode compatible pour cet ordinateur … [84 caractères tronqués]
 
-*62 appels d'outils.* Actions notables :
+*66 appels d'outils.* Actions notables :
 
 - bash — Check whether otma_bringup was compiled with 2-HIP hack
 - bash — Read PCIe x1 and auto-width project notes
@@ -86,11 +86,24 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 - bash — Check Qsys program memory init and module instances
 - bash — List Qsys modules and exported interfaces
 - bash — Find Nios program hex integration and project sizes
-- … et 47 autres
+- … et 51 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin d'écriture des rapports du fitter
+⏵ Mode 1-HIP x8 chargé en SRAM ; reboot à chaud requis pour valider l'énumération
+
+**Verdict sur la compatibilité du mode :**
+- La carte était programmée avec `otma_bringup` **2 Hard IP x8 Gen2** (`USERCODE 0x064370fb`) ; les deux HIP restaient en `Polling.Compliance`, et le PC n'exposait pas le root port `a0:02.0`.
+- Pour ce T7910 (BIOS A34, `Slot1_CPU2` en **x16 non bifurqué**), le mode compatible est **un seul Hard IP x8** : c'est d'ailleurs ce que faisait le firmware d'usine (`1414:b101`, x8). Les **2 × x8 ne peuvent pas être vus simultanément** sans bifurcation x8x8 côté BIOS — le BIOS A34 ne l'expose pas (déjà constaté sur le PH4235) ; il faudrait un mod BIOS ou une autre plateforme pour le souhaitable.
+- J'ai donc construit un design **1-HIP : `pcie1` seul (Port #1, voies 0-7), x8 Gen2, `1172:00a7`, subsystem `01a2:0001`**, en retirant `pcie2` du Qsys/du top/du QSF, avec Nios + DDR3 + I2C + statut conservés. Compilation avec le hack `preload_me.so` car `pcie1` est le Hard IP caché du 5SGSMD5 ; fit OK : **20 406 ALM, 9 HSSI**, usercode **`0x05D03083`**.
+- **Programmé en SRAM par USB** à 14:42 (SVF 42 s, 0 erreur, USERCODE relu `0x05d03083`) ; la console Nios répond ; les refclks 100 MHz sont présents (`clks`). Le HIP `pcie1` lit encore LTSSM=3 / `dlup=0` car le root port n'a pas encore refait son POST.
+- Le **JIC 1-HIP est prêt** (`~/fpga-work/otma1hip/otma1hip.jic`, md5 `c37bc788…`) mais **la flash contient toujours l'ancien 2-HIP** : une coupure d'alimentation rechargerait l'ancien mode.
+
+**À faire maintenant (test décisif) :**
+1. **Reboot à chaud** (`sudo reboot`), **sans couper l'alimentation** — la SRAM garde le 1-HIP.
+2. Au retour : `lspci -Dnn | grep -i 1172` doit montrer `1172:00a7` ; `lspci -t` doit montrer le root port `a0:02.0` avec le lien **x8 Gen2**. Si c'est bon, je grave le JIC 1-HIP en flash (~24 min) pour rendre le mode persistant. Si rien n'apparaît, on regarde le POST/BIOS (et pourquoi le 2-HIP puis le 1-HIP ne s'entraînent pas à froid).
+
+Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est cohérent avec les essais publiés sur cette carte ([part 8](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-8.html)).
 
 ## 3. Travail accompli
 
@@ -141,7 +154,7 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 - **T1** Inspect PCIe link status of all root ports
 - **T1** Look for PCIe kernel logs accessible without root
 - **T1** Check boot log and sysfs link widths
-- … et 114 autres
+- … et 118 autres
 
 ## 4. Mesures et résultats marquants
 

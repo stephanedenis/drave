@@ -1,9 +1,9 @@
-# Codec compact fr-RSN (F1c) — le JSON de 10,90 Mo tombe à 651,6 ko (1,46× la source), aller-retour exact
+# Codec compact fr-RSN (F1c) — le JSON de 10,90 Mo tombe à 650,9 ko (1,46× la source), aller-retour exact
 
 > **Ligne de roadmap** : **F1c** (fr-RSN, codec compact) · **Date** : 2026-12-21
 > **Verdict** : ✅ **le conteneur compact `FRRSNC1` réduit les 4 documents fr-rsn/1 de
-> 10 903 474 octets de JSON compact à 651 580 octets** (ratio **0,0598**, **÷16,73**), soit
-> **1,456× la source** (447 431 octets) contre **24,37×** pour le JSON compact. Le décodage
+> 10 903 464 octets de JSON compact à 650 872 octets** (ratio **0,0597**, **÷16,75**), soit
+> **1,455× la source** (447 431 octets) contre **24,37×** pour le JSON compact. Le décodage
 > redonne le document RSN **à l'identique 4/4**, valide `rsn_codec` **4/4**, avec un encodage
 > **déterministe octet pour octet 4/4** ; **coût CPU** : 3,25 s d'encodage et 0,40 s de
 > décodage pour les 4 documents (LZMA preset 6, stdlib). Les cinq corruptions testées
@@ -45,11 +45,11 @@ magie "FRRSNC1" (7 o) || version 1 (1 o) || sha256(JSON canonique) (32 o) || LZM
 
 | document | source (o) | JSON compact (o) | **compact (o)** | compact/source | compact/JSON | ÷ JSON | encodage (ms) | décodage (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `udhr_fr` | 9 734 | 178 829 | **13 600** | 1,397 | 0,0761 | 13,15 | 50,8 | 6,7 |
-| `alice_fr` | 180 075 | 4 380 528 | **262 692** | 1,459 | 0,0600 | 16,68 | 1 274,1 | 151,4 |
-| `romeo_fr` | 240 768 | 5 843 424 | **346 532** | 1,439 | 0,0593 | 16,86 | 1 836,3 | 204,0 |
-| `format_rsn_md` | 16 854 | 500 693 | **28 756** | 1,706 | 0,0574 | 17,41 | 125,3 | 28,0 |
-| **total** | **447 431** | **10 903 474** | **651 580** | **1,456** | **0,0598** | **16,73** | **3 250,2** | **399,6** |
+| `udhr_fr` | 9 734 | 178 829 | **13 600** | 1,397 | 0,0761 | 13,15 | 46,2 | 5,8 |
+| `alice_fr` | 180 075 | 4 380 524 | **262 336** | 1,457 | 0,0599 | 16,70 | 1 151,0 | 139,8 |
+| `romeo_fr` | 240 768 | 5 843 424 | **346 532** | 1,439 | 0,0593 | 16,86 | 1 548,7 | 178,4 |
+| `format_rsn_md` | 16 854 | 500 687 | **28 404** | 1,685 | 0,0567 | 17,63 | 113,0 | 25,2 |
+| **total** | **447 431** | **10 903 464** | **650 872** | **1,455** | **0,0597** | **16,75** | **2 858,9** | **349,1** |
 
 - **Décodage identique 4/4** : `decoder_compact(encoder_compact(doc)) == doc` ; document
   re-vérifié par `rsn_codec.verifier` (aucun refus).
@@ -111,7 +111,7 @@ python3 tools/tests/test_fr_rsn.py -v
 
 ## 7. Verdict
 
-- **Le JSON n'est plus un obstacle de transport** : **10,90 Mo → 651,6 ko** (÷16,73 ; 1,456×
+- **Le JSON n'est plus un obstacle de transport** : **10,90 Mo → 650,9 ko** (÷16,75 ; 1,455×
   la source), décodage identique 4/4, déterministe 4/4, valide `rsn_codec` 4/4.
 - **Le refus est nommé** : magie, version, empreinte, flux LZMA, troncature et RSN invalide
   ont leurs codes ; le codec est testé (15 tests).
