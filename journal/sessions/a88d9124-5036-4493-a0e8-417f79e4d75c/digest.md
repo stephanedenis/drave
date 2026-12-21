@@ -2090,3 +2090,18 @@ chat: 'Liste les fichiers dans copilotage.' -> erreur 7.5 s
 ?? emails.code-workspace
   ```
 
+### 🤖 Assistant
+
+⏵ Sandbox basculée vers le dépôt emails et instance redémarrée
+
+Fait :
+
+- **Sandbox** : `/home/stephane/Data13TB/stephane/GitHub/emails`
+- **Instance** : relancée sur http://127.0.0.1:8780 (PID `109849`, log `work/chat-web/server.log`)
+- **Modèle** : toujours `qwen3-30b-a3b-Q4_K_M.gguf` sur `127.0.0.1:8000`
+- **Lancement** : avec `--sans-amorcer`, donc aucun fichier d'exemple n'a été ajouté dans le dépôt emails
+
+Vérifié : l'agent lit bien `copilotage/README.md` dans la nouvelle sandbox (`git status` du dépôt emails inchangé, hors `emails.code-workspace` préexistant).
+
+À savoir : le dépôt contient ~166 000 fichiers `.eml` (dont beaucoup de pointeurs Git LFS) pour 9,8 Go ; les recherches globales type `retrouver` ou `lister` à la racine sont lentes. Mieux vaut cibler un sous-dossier (`Inbox`, `Achats`, `copilotage`, etc.).
+

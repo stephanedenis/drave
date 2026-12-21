@@ -34,8 +34,13 @@
 > **défaut** du pack `en` ; F2 re-mesuré **sémantique 49,73** (+0,98), nu 26,11, couverture
 > **46,84 %** (+8,08 pts), hash 3/3, table 174 entrées
 > ([fiche F4-bis](../../reports/rapport-fr-rsn-lex-en-bis.md),
-> [JSON F4-bis](../../reports/fr-rsn-lex-en-bis.json)). Restent **F3/T2** intégration et
-> **F1a-quater** (titres/couvertures).
+> [JSON F4-bis](../../reports/fr-rsn-lex-en-bis.json)). **F3/T2 est fait pour `fr`/`en`** :
+> modules langue T2 portés par fr-RSN sur le test T0 (10 460 paragraphes uniques) : RSN
+> valides 100 %, complet exact 100 %, sémantique **FR 44,09 / EN 49,11** contre nu 18,02 /
+> 21,64, miroir hash 100 %, fuite 0, `de`/`es` refusés
+> ([fiche T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md),
+> [JSON T2](../../reports/fr-rsn-t2.json)) ; T2 reste partiel (`de`/`es`, parité Rust).
+> Reste **F1a-quater** (titres/couvertures/numéraux sur 6e gold aveugle).
 > **Ne pas charger** pour une autre tâche : l'état courant est [`en-cours.md`](en-cours.md).
 
 ## 1. Pourquoi cette ligne
@@ -61,7 +66,8 @@ pour T2 (modules langue) et les trois mondes.
 | **F4-bis** ✅ | Morphologie par défaut | `EXTENSION_LEX_EN_DEFAUT = "morphologie"` ; `aucune` désactive ; F2/JSON/fiche mis à jour ; ridge non retenu | F2 **49,73** (+0,98), couverture **46,84 %** (+8,08 pts), nu 26,11, hash 3/3, table 174 entrées ; 24 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-lex-en-bis.md)) |
 | **F1c** ✅ | Codec compact RSN (`FRRSNC1`) | enveloppe LZMA + sha256 du JSON canonique, API/CLI, refus nommés, banc 4 documents | 10,90 Mo → **651,6 ko** (1,46× source, ÷16,73), décodage exact 4/4, déterministe 4/4, 15 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-rsn-compact.md)) |
 | **F2** ✅ | Portabilité linguistique : pack `en` | même moteur universel + POS `en`, lexique V14 Panini 7 542 mots, morphologie par défaut (F4-bis), table anglaise 174 entrées (`germinal/en.txt`, 0 ligne partagée) ; 3 documents anglais | RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **49,73** vs nu 26,11, sonde style 100 % (p 0,045) ; 17 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-en.md)) |
-| **F3** ✅ / ⏳ | Porte et intégration | **porte `porte-fr-rsn.sh` faite** (8 cas, 17 tests, 7,3 s, CPU seul, refus nommés) ; reste à brancher le pack `fr-RSN` dans T2 (modules langue de traduction, session T) et trace/rejeu | porte verte ajoutée (116 portes), hors-ligne, JSON strict | porte ✅ **fait 21/12** ([fiche](../../reports/rapport-porte-fr-rsn.md)) ; intégration T2 ⏳ |
+| **F3** ✅ | Porte et intégration T2 | **porte `porte-fr-rsn.sh`** (8 cas, 17 tests, CPU seul) + **modules T2 `fr`/`en`** (`traduction_rsn_t2_fr_rsn.py`) : contrat, tables T0 train, banc test T0, refus `de`/`es` | porte verte (116 portes) ; T0 test 10 460 par. : RSN 100 %, complet 100 %, sémantique FR 44,09 / EN 49,11 vs nu 18,02 / 21,64, hash 100 %, fuite 0 ; parité Rust non faite | ✅ **fait 21/12** ([porte](../../reports/rapport-porte-fr-rsn.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)) |
+| **F1a-quater** (prochaine) | Titres/couvertures et numéraux | couvertures mixtes, « Section 1… », marqueurs Gutenberg, numéral `I` ; évaluer sur un 6e gold aveugle | gain sur gold aveugle sans régression | ⏳ à faire |
 
 ## 3. Ordre et dépendances
 
@@ -76,8 +82,9 @@ pour T2 (modules langue) et les trois mondes.
    mots fermés, traits, table) et tient le même contrat RSN sur 3 documents anglais complets ;
    la séparation universel/spécifique tient, avec un lexique anglais encore petit (33–48 %
    de couverture des mots de contenu).
-4. **F3 porte faite le 21/12** : le contrat fr-RSN est verrouillé par `porte-fr-rsn` (8 cas,
-   17 tests) ; l'intégration dans T2/T3 attend la session T (pack stable, porte verte).
+4. **F3 faite le 21/12** : le contrat fr-RSN est verrouillé par `porte-fr-rsn` (8 cas,
+   17 tests) et les modules T2 `fr`/`en` sont branchés et mesurés sur le test T0 (tables
+   train T0, `de`/`es` refusés, parité Rust non faite).
 
 ## 4. Décisions humaines / questions ouvertes
 
@@ -103,6 +110,7 @@ pour T2 (modules langue) et les trois mondes.
 - [La fiche F1a-ter](../../reports/rapport-fr-rsn-gold-ter.md) · [JSON gold5 aveugle](../../reports/fr-rsn-gold5-final.json) · [JSON gold3](../../reports/fr-rsn-gold3-final.json) · [JSON gold4](../../reports/fr-rsn-gold4-final.json)
 - [La fiche F4](../../reports/rapport-fr-rsn-lex-en.md) · [JSON F4](../../reports/fr-rsn-lex-en.json)
 - [La fiche F4-bis](../../reports/rapport-fr-rsn-lex-en-bis.md) · [JSON F4-bis](../../reports/fr-rsn-lex-en-bis.json)
+- [La fiche F3/T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md) · [JSON T2](../../reports/fr-rsn-t2.json) · [spec T2](../../docs/implantation/modules-langue-fr-rsn.md)
 - [Spécification fr-RSN](../implantation/fr-rsn.md) · [Format RSN v0](../implantation/format-rsn.md)
 - [Roadmap maître](roadmap.md) · [En-cours](en-cours.md) · [Session F](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md)
 - [Programme T](roadmap-t-traduction.md) · [Trois mondes](../theorie/trois-mondes.md)

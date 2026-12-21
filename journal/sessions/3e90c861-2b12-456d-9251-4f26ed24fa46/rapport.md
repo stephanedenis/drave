@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 5.1 h |
+| Durée | 5.3 h |
 | Tours | 2 |
-| Messages | 228 |
-| Appels d'outils | 314 |
-| Fichiers touchés | 11 |
-| Commandes | 268 |
+| Messages | 244 |
+| Appels d'outils | 330 |
+| Fichiers touchés | 12 |
+| Commandes | 283 |
 | Sous-agents | 0 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -96,7 +96,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*145 appels d'outils.* Actions notables :
+*161 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +112,11 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 131 autres
+- … et 147 autres
 
 **Synthèse produite :**
 
-⏵ Commit F4-bis : morphologie anglaise par défaut, F2 sémantique 49,73, couverture 46,84 %.
+⏵ Validation finale T2 (tests, porte) et commit F3/T2 fr/en.
 
 ## 3. Travail accompli
 
@@ -135,6 +135,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-gold.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-gold-bis.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-lex-en.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t2-fr-rsn.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -178,7 +179,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 228 autres
+- … et 243 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -334,4 +335,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE
 - FR-RSN F4 — EXTENSION LEXICALE ANGLAISE OPT-IN : MORPHOLOGIE COUVERTURE 38,76 → 46,84 %, chrF SÉMANTIQUE 48,75 → 49,73 (+0,98), HASH 3/3 ; RIDGE CARACTÈRES FAIB
 - FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES
+- FR-RSN F3/T2 — MODULES LANGUE T2 fr/en SUR LE TEST T0 : 10 460 PARAGRAPHES, RSN VALIDES 100 %, COMPLET EXACT 100 %, SÉMANTIQUE FR 44,09 / EN 49,11 vs NU 18,02 /
 

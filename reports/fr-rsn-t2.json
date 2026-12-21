@@ -1,0 +1,153 @@
+{
+ "schema": "drave.fr-rsn-t2",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "ligne_roadmap": "T2 (modules langue fr/en via fr-RSN) + F3/T2",
+ "langues_couvertes": [
+  "fr",
+  "en"
+ ],
+ "langues_non_couvertes": [
+  "de",
+  "es"
+ ],
+ "dispositif": {
+  "commande": "python3 tools/traduction_rsn_t2_fr_rsn.py --mesurer --json reports/fr-rsn-t2.json",
+  "bench": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/traduction-rsn/bench",
+  "exemples_t0": 26321,
+  "principe": "analyse des paragraphes uniques test T0 fr/en par fr-RSN ; tables de réalisation apprises sur le split train T0 uniquement ; réalisation complet (réversible), sémantique (ponctuation + morphosyntaxe fermée) et sémantique_nu ; contrôle de fuite par lignes longues train/test.",
+  "limite": null,
+  "langue_defaut_en": "morphologie",
+  "parite_python_rust": "non faite (aucun port Rust de fr-RSN)"
+ },
+ "resultats": {
+  "fr": {
+   "langue": "fr",
+   "n_paragraphes_test": 4739,
+   "octets_test": 1106487,
+   "octets_train_table": 3418152,
+   "table": {
+    "entrees": 117,
+    "duree_s": 13.175,
+    "fuite_lignes_longues_train_test": 0
+   },
+   "analyse": {
+    "rsn_valides": 4739,
+    "taux_rsn_valides": 1.0,
+    "jetons_corps_total": 221214,
+    "couverture_moyenne": 0.5728,
+    "inconnu_moyen": 0.4272,
+    "confiance_moyenne": 0.1665,
+    "determinisme_echantillon": {
+     "n": 50,
+     "identiques": 50
+    },
+    "duree_analyse_s": 4.15,
+    "refus": []
+   },
+   "realisation_complet": {
+    "texte_exact": 4739,
+    "taux_exact": 1.0,
+    "lignes_identiques": 4739,
+    "chrf_moyen": 100.0,
+    "duree_s": 0.492
+   },
+   "realisation_semantique": {
+    "chrf_moyen": 44.0907,
+    "lines_structure_identiques": 4739,
+    "taux_lignes_identiques": 1.0,
+    "miroir_hash_identique": 4739,
+    "taux_miroir_hash": 1.0,
+    "accord_atomes_moyen": 1.0,
+    "duree_s": 1.522
+   },
+   "ablation_semantique_nu": {
+    "chrf_moyen": 18.0176,
+    "delta_semantique_moins_nu": 26.0731
+   }
+  },
+  "en": {
+   "langue": "en",
+   "n_paragraphes_test": 5721,
+   "octets_test": 1308551,
+   "octets_train_table": 3948132,
+   "table": {
+    "entrees": 180,
+    "duree_s": 15.455,
+    "fuite_lignes_longues_train_test": 0
+   },
+   "analyse": {
+    "rsn_valides": 5721,
+    "taux_rsn_valides": 1.0,
+    "jetons_corps_total": 282342,
+    "couverture_moyenne": 0.4314,
+    "inconnu_moyen": 0.5686,
+    "confiance_moyenne": 0.1359,
+    "determinisme_echantillon": {
+     "n": 50,
+     "identiques": 50
+    },
+    "duree_analyse_s": 4.981,
+    "refus": []
+   },
+   "realisation_complet": {
+    "texte_exact": 5721,
+    "taux_exact": 1.0,
+    "lignes_identiques": 5721,
+    "chrf_moyen": 100.0,
+    "duree_s": 0.617
+   },
+   "realisation_semantique": {
+    "chrf_moyen": 49.1145,
+    "lines_structure_identiques": 5406,
+    "taux_lignes_identiques": 0.9449,
+    "miroir_hash_identique": 5721,
+    "taux_miroir_hash": 1.0,
+    "accord_atomes_moyen": 1.0,
+    "duree_s": 2.203
+   },
+   "ablation_semantique_nu": {
+    "chrf_moyen": 21.6417,
+    "delta_semantique_moins_nu": 27.4728
+   }
+  }
+ },
+ "controles": {
+  "langues_non_couvertes_refusees": {
+   "de": "FR_RSN_LANGUE",
+   "es": "FR_RSN_LANGUE"
+  },
+  "exemples_t0_langues_non_couvertes": {
+   "de": 1425,
+   "es": 2023
+  },
+  "ablation_semantique_nu": {
+   "fr": 26.0731,
+   "en": 27.4728
+  },
+  "fuite_lignes_longues": {
+   "fr": 0,
+   "en": 0
+  },
+  "determinisme_analyse": {
+   "fr": {
+    "n": 50,
+    "identiques": 50
+   },
+   "en": {
+    "n": 50,
+    "identiques": 50
+   }
+  }
+ },
+ "duree_totale_s": 93.07,
+ "limites": [
+  "Modules T2 fr/en seulement : de et es sont refusés nommément (`FR_RSN_LANGUE`) et non mesurés ; aucune langue hors corpus n'est prétendue.",
+  "Parité Python/Rust non faite : aucun port Rust de fr-RSN ; le critère de parité T2 reste ouvert.",
+  "Le mode `complet` est réversible par construction (taux exact 100 % attendu) : il vérifie le contrat d'aller-retour, pas la qualité linguistique.",
+  "La réalisation sémantique est une table `(atome, POS, traits) → forme` apprise sur le train T0 (hors test) ; ce n'est pas un décodeur de traduction : la sortie reste dans la même langue.",
+  "Métriques sur paragraphes uniques du test T0 ; les textes en double entre paires sont dédupliqués par texte ; la couverture lexicale reste limitée par le lexique Panini + morphologie (anglais) et le lexique V14 français.",
+  "L'évaluation T2 ne mesure pas la traduction (T3/T4) : elle mesure analyse, couverture et réalisation en langue source."
+ ]
+}

@@ -9045,3 +9045,313 @@ PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec 
 ⏵ Commit F4-bis : morphologie anglaise par défaut, F2 sémantique 49,73, couverture 46,84 %.
 
 - **bash** `{"command": "git add tools/fr_rsn.py tools/tests/test_fr_rsn_lex_en.py reports/fr-rsn-en.json reports/fr-rsn-lex-en-bis.json reports/fr-rsn-lex-en.json reports/rapport-fr-rsn-lex-en-bis.md reports/rapport-fr-rsn-lex-en.md reports/rapport-modele-fr-rsn-en.md reports/INDEX.md docs/implantation/fr-rsn. … [1853 caractères tronqués]`
+
+  ```
+[s/v7 75bfa45d5] FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES ; RIDGE NON RETENU ; 24 TESTS ; 1 259 FICHES / 1 746 JSON
+ 31 files changed, 1588 insertions(+), 271 deletions(-)
+ create mode 100644 reports/fr-rsn-lex-en-bis.json
+ create mode 100644 reports/rapport-fr-rsn-lex-en-bis.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps et décision du dernier cycle avant 18 h.
+
+- **bash** `{"command": "date '+%H:%M'; git log --oneline -5; git status --short | head -20", "description": "Check time and latest commit", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+15:30
+75bfa45d5 FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES ; RIDGE NON RETENU ; 24 TESTS ; 1 259 FICHES / 1 746 JSON
+ad3dff5bf FR-RSN F4 — EXTENSION LEXICALE ANGLAISE OPT-IN : MORPHOLOGIE COUVERTURE 38,76 → 46,84 %, chrF SÉMANTIQUE 48,75 → 49,73 (+0,98), HASH 3/3 ; RIDGE CARACTÈRES FAIBLE (top1 30,64 % vs 26,92 %, cos 0,7807 vs 0,7654, p 0,048) NON RETENU ; DÉFAUT F2 INCHANGÉ ; 1 258 FICHES / 1 745 JSON
+a094cb625 FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE 93,75 %, SONDES FR 93,75 % / EN 100 % ; CODEC 652 092 o ; 17+4 TESTS ; 1 257 FICHES / 1 744 JSON
+c45ecc2fe FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 93,75 % ; BANCS SÉMANTIQUES INCHANGÉS ; 1 256 FICHES / 1 736 JSON
+173302533 FR-RSN F1a — GOLD STRUCTURE/STYLE DÉCLARÉ, DÉTECTEUR GELÉ : STRUCTURE 87,50 % (MAJORITÉ 52,27 %, MACRO F1 90,54 %, p 0,001), STYLE 93,75 % (MACRO F1 96,43 %, p 0
+… [159 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration de T2 (modules langue) pour préparer l'intégration F3/T2 du pack fr-RSN.
+
+- **bash** `{"command": "grep -n \"T2\" docs/pilotage/roadmap-t-traduction.md | head -30; echo ===; ls -la tools/traduction_rsn*; echo ===; grep -n \"^def \\|^class \\|__main__\\|argument\\|add_argument\" tools/traduction_rsn_commun.py tools/traduction_rsn_t0.py tools/traduction_rsn_t1.py 2>/dev/null | head -80 … [125 caractères tronqués]`
+
+  ```
+3:> **Résumé.** Nouvelle priorité au 21/12/2026 : **traduire des paragraphes simples entre les langues du corpus Gutenberg multilingue via la RSN/interlingua**. Verdict d'audit : la RSN est **mature comme format/pivot/preuve**, pas comme moteur de traduction — aucun décodeur RSN au-dessus du plancher chrF, pas de banc Gutenberg au paragraphe, pas d'analyseur/réalisateur multilingue pour les langues du corpus ([audit](../../reports/rapport-rsn-traduction-gutenberg.md), [R53](backlog/R53-traduction-rsn-paragraphe.md)). **T0 fait 21/12** (banc 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite 0) ; **T1 fait 21/12 et négatif** (baseline RSN/interlingua : macro V1 15,87 contre plancher 23,33, −7,46, 0/30 directions positives ; interlingua fidèle 11 180/11 180 mais aucune réalisation en langue cible) → **T2 modules langue** prochaine ([T0](../../reports/rapport-traduction-rsn-t0.md), [T1](../../reports/rapport-traduction-rsn-t1.md)). **Ne pas charger** pour une autre tâche.
+17:| **T2** (prochaine) | Modules langue (analyse + réalisation) | pour chaque langue du corpus : décomposeur/analyse vers RSN (atomes, rôles, V14/N6.3), lexique, morphologie, ordre, réalisation RSN→
+… [6420 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des artefacts T0 (exemples/splits) pour définir le banc des modules T2 fr-RSN.
+
+- **bash** `{"command": "ls -lh work/traduction-rsn/ 2>/dev/null | head -20; python3 - <<'PY'\nimport json,pathlib,collections\np=pathlib.Path('reports/traduction-rsn-t0.json')\nif p.exists():\n r=json.load(open(p)); print('t0 keys',list(r.keys())[:20]); print('agregat',r.get('agregat') or r.get('synthese'))\nP … [762 caractères tronqués]`
+
+  ```
+total 132K
+drwxr-xr-x. 1 stephane stephane  888 21 déc 10:13 bench
+-rw-r--r--. 1 stephane stephane 5,4K 21 déc 10:18 bench-manifest.json
+-rw-r--r--. 1 stephane stephane  16K 21 déc 10:18 echantillon.md
+-rw-r--r--. 1 stephane stephane 6,2K 21 déc 09:56 exp_ancres.py
+-rw-r--r--. 1 stephane stephane 6,6K 21 déc 10:04 exp_bench.py
+-rw-r--r--. 1 stephane stephane 7,7K 21 déc 10:00 exp_contenu.py
+-rw-r--r--. 1 stephane stephane  11K 21 déc 10:01 exp_eval_all.py
+-rw-r--r--. 1 stephane stephane  27K 21 déc 10:15 inventaire.json
+-rw-r--r--. 1 stephane stephane  14K 21 déc 09:55 proto_align.py
+-rw-r--r--. 1 stephane stephane 4,0K 21 déc 09:52 proto_parse.py
+-rw-r--r--. 1 stephane stephane 1,2K 21 déc 09:55 proto_t0_out.json
+-rw-r--r--. 1 stephane stephane  10K 21 déc 09:55 proto_t0.py
+drwxr-xr-x. 1 stephane stephane  266 21 déc 10:02 __pycache__
+-rw-r--r--. 1 stephane stephane 4,3K 21 déc 10:18 t0-run.log
+drwxr-xr-x. 1 stephane stephane  132 21 déc 10:31 t1
+t0 keys ['banc', 'controles_t0', 'corpus', 'date', 'fichiers_work', 'fuite', 'graine', 'ligne_roadmap', 'limites', 'methodes', 'parametres', 'prochaine_action', 'schema', 'secondes_totales', 'verdict', 'version']
+agregat None
+  ```
+
+- **bash** `{"command": "ls -lh work/traduction-rsn/bench | head; ls -lh work/traduction-rsn/t1 | head; python3 - <<'PY'\nimport json,pathlib,collections\nfor p in list(pathlib.Path('work/traduction-rsn/bench').glob('*'))[:10]:\n print(p, p.stat().st_size)\nPY", "description": "Inspect T0 benchmark files", "wor … [57 caractères tronqués]`
+
+  ```
+total 23M
+-rw-r--r--. 1 stephane stephane 542K 21 déc 10:16 alice-au-pays-des-merveilles_en-fr.jsonl
+-rw-r--r--. 1 stephane stephane 1,1M 21 déc 10:16 bel-ami_en-fr.jsonl
+-rw-r--r--. 1 stephane stephane 1,9M 21 déc 10:16 crime-et-chatiment_en-es.jsonl
+-rw-r--r--. 1 stephane stephane 784K 21 déc 10:17 frankenstein_en-de.jsonl
+-rw-r--r--. 1 stephane stephane 2,6M 21 déc 10:16 germinal_en-fr.jsonl
+-rw-r--r--. 1 stephane stephane 534K 21 déc 10:17 la-mare-au-diable_en-fr.jsonl
+-rw-r--r--. 1 stephane stephane 1,2M 21 déc 10:17 le-pere-goriot_en-fr.jsonl
+-rw-r--r--. 1 stephane stephane 2,5M 21 déc 10:17 le-rouge-et-le-noir_en-fr.jsonl
+-rw-r--r--. 1 stephane stephane 1,7M 21 déc 10:17 madame-bovary_en-fr.jsonl
+total 76K
+-rw-r--r--. 1 stephane stephane  52K 21 déc 10:35 echantillon-t1.md
+-rw-r--r--. 1 stephane stephane 4,5K 21 déc 10:30 prereg-t1.md
+-rw-r--r--. 1 stephane stephane 9,0K 21 déc 10:35 resultats-par-exemple.jsonl
+-rw-r--r--. 1 stephane stephane 2,9K 21 déc 10:35 t1-run.log
+work/traduction-rsn/bench/alice-au-pays-des-merveilles_en-fr.jsonl 554298
+work/traduction-rsn/bench/bel-ami_en-fr.jsonl 1122657
+work/traduction-rsn/bench/crime-et-chatiment_en-es.jsonl 1915933
+work/traductio
+… [412 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,collections\np=pathlib.Path('work/traduction-rsn/bench/germinal_en-fr.jsonl')\nn=0; splits=collections.Counter()\nfor l in p.open(encoding='utf-8'):\n d=json.loads(l); n+=1; splits[d.get('split')]+=1\n if n==1:\n  print('keys',list(d.keys()))\n  pri … [312 caractères tronqués]`
+
+  ```
+keys ['genre', 'id', 'index_src', 'index_tgt', 'oeuvre', 'paire', 'sha_source', 'sha_target', 'source', 'split', 'src', 'statut', 'target', 'tgt', 'unite']
+{'genre': 'prose', 'id': 'germinal_en-fr:0', 'index_src': 0, 'index_tgt': 0, 'oeuvre': 'germinal', 'paire': 'germinal_en-fr', 'sha_source': '1230f8e407e2ae78a1cf479227a6f238cbd7d89b4e99794ee8eb6ecd240bbf05', 'sha_target': '41ff89e4c783d4bb2ac7f2fd15caae4112190dfec36b289e7fbddc2e4c2379d1', 'source': 'O VER the open plain, beneath a starless sky as dark and thick as ink, a man walked alone along the ', 'split': 'train', 'src': 'en', 'statut': 'banc_v1', 'target': 'Dans la plaine rase, sous la nuit sans étoiles, d’une obscurité et d’une épaisseur d’encre, un homme', 'tgt': 'fr', 'unite': 'ch1'}
+2430 Counter({'train': 1748, 'test': 415, 'val': 267})
+
+| # | chantier | contrat / livrable | porte / critère |
+|---|---|---|---|
+| **T0** ✅ fait 21/12 | Inventaire et banc Gutenberg multilingue au paragraphe | 17 œuvres / 39 fichiers / 16 paires, **26 321 paires 1:1**, splits train/val/test par chapitre/bloc (17786/2711/5724), fuite exacte 0, plancher chrF macro test **23,01** (décalée 14,69, vide 0), 15 paires banc V1 + 1 exploratoire (Pri
+… [4993 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Comptage des paragraphes test T0 français/anglais pour dimensionner le banc T2 fr-RSN.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,collections\nbench=pathlib.Path('work/traduction-rsn/bench')\nen=set(); fr=set(); de=set(); es=set()\nn_ex=0; n_test=0\nfor p in sorted(bench.glob('*.jsonl')):\n for l in p.open(encoding='utf-8'):\n  n_ex+=1; d=json.loads(l)\n  if d.get('split')!='t … [878 caractères tronqués]`
+
+  ```
+en unique test paras 5721 bytes 1287808
+fr unique test paras 4739 bytes 1055108
+de unique test paras 283 bytes 124155
+es unique test paras 701 bytes 139989
+total ex 26321 test 5724
+train bytes Counter({'en': 3845968, 'fr': 3229757})
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F3/T2 : module d'intégration fr-RSN pour les modules langue fr/en et banc sur le test T0.
+
+- **bash** `{"command": "cat > tools/traduction_rsn_t2_fr_rsn.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"traduction_rsn_t2_fr_rsn.py — modules langue T2 `fr` et `en` portés par fr-RSN.\n\nCONTRAT T2 (modules langue, analyse + réalisation RSN→surface) :\n  - `analyser(texte, langue)` : `fr` → `analyser_fr`, `en` → … [17992 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 2 tests in 1.456s
+
+FAILED (failures=1, errors=1)
+fr n=100 RSN 100 cov 0.5322 exact 1.0 chrF compl 100.0 sém 43.3158 nu 17.7282
+en n=100 RSN 100 cov 0.4309 exact 1.0 chrF compl 100.0 sém 51.0019 nu 20.7316
+JSON strict : /tmp/t2-test.json
+[stderr]
+
+real	0m27,643s
+user	0m26,891s
+sys	0m0,748s
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des tests T2 et des temps (table vs évaluation) avant le banc complet.
+
+- **bash** `{"command": "python3 tools/tests/test_traduction_rsn_t2_fr_rsn.py -v 2>&1 | tail -40; python3 - <<'PY'\nimport json\nr=json.load(open('/tmp/t2-test.json'))\nfor l in ('fr','en'):\n print(l,'table',r['resultats'][l]['table'],'analyse_s',r['resultats'][l]['analyse']['duree_analyse_s'],'sem_s',r['resul … [277 caractères tronqués]`
+
+  ```
+test_fr_et_en_aller_retour (__main__.TestT2FrRSN.test_fr_et_en_aller_retour) ... /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lexique_v14.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexique-v14-30k.meta.json' mode='r' encoding='utf-8'>
+  meta = json.load(open(meta_chemin, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_semantique_et_refus_langues (__main__.TestT2FrRSN.test_semantique_et_refus_langues) ... FAIL
+
+======================================================================
+ERROR: test_fr_et_en_aller_retour (__main__.TestT2FrRSN.test_fr_et_en_aller_retour)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_traduction_rsn_t2_fr_rsn.py", line 26, in test_fr_et_en_aller_retour
+    self.assertEqual(t2.realiser(doc, "sans_structure").count("\n") <= 5, True)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t2_fr_rsn.py", line 72, in r
+… [1213 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des modes T2/test et lancement du banc T2 complet sur le test T0.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/traduction_rsn_t2_fr_rsn.py'); s=p.read_text()\ns=s.replace('MODES_T2 = (\"complet\", \"semantique\", \"semantique_nu\")','MODES_T2 = fr_rsn.MODES_REALISATION')\np.write_text(s)\np=pathlib.Path('tools/tests/test_traduction_rsn_t2_f … [928 caractères tronqués]`
+
+  ```
+Ran 2 tests in 1.359s
+
+OK
+fr n=4739 RSN 4739 cov 0.5728 exact 1.0 chrF compl 100.0 sém 44.0907 nu 18.0176
+en n=5721 RSN 5721 cov 0.4314 exact 1.0 chrF compl 100.0 sém 49.1145 nu 21.6417
+JSON strict : reports/fr-rsn-t2.json
+[stderr]
+
+real	1m33,175s
+user	1m32,406s
+sys	0m0,740s
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des résultats T2 fr/en (couverture, lignes, miroir, contrôles) pour la fiche.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-t2.json'))\nprint('dispositif',{k:v for k,v in r['dispositif'].items() if k!='principe'})\nprint('controles',r['controles']); print('duree',r['duree_totale_s'])\nfor l,res in r['resultats'].items():\n print('==',l)\n for k, … [430 caractères tronqués]`
+
+  ```
+dispositif {'commande': 'python3 tools/traduction_rsn_t2_fr_rsn.py --mesurer --json reports/fr-rsn-t2.json', 'bench': '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/traduction-rsn/bench', 'exemples_t0': 26321, 'limite': None, 'langue_defaut_en': 'morphologie', 'parite_python_rust': 'non faite (aucun port Rust de fr-RSN)'}
+controles {'langues_non_couvertes_refusees': {'de': 'FR_RSN_LANGUE', 'es': 'FR_RSN_LANGUE'}, 'exemples_t0_langues_non_couvertes': {'de': 1425, 'es': 2023}, 'ablation_semantique_nu': {'fr': 26.0731, 'en': 27.4728}, 'fuite_lignes_longues': {'fr': 0, 'en': 0}, 'determinisme_analyse': {'fr': {'n': 50, 'identiques': 50}, 'en': {'n': 50, 'identiques': 50}}}
+duree 93.07
+== fr
+langue fr
+n_paragraphes_test 4739
+octets_test 1106487
+octets_train_table 3418152
+ table {'entrees': 117, 'duree_s': 13.175, 'fuite_lignes_longues_train_test': 0}
+ analyse {'rsn_valides': 4739, 'taux_rsn_valides': 1.0, 'jetons_corps_total': 221214, 'couverture_moyenne': 0.5728, 'inconnu_moyen': 0.4272, 'confiance_moyenne': 0.1665, 'determinisme_echantillon': {'n': 50, 'identiques': 50}, 'duree_analyse_s': 4.15, 'refus': []}
+ complet {'texte_exact': 4739, 'taux_exact': 1.0, 'lignes_identiques':
+… [1126 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F3/T2 : rédaction de la fiche T2 fr-RSN, de la spécification des modules langue et mise à jour des roadmaps.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t2-fr-rsn.md", "content": "# Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,11 contre nu 18,02 / 21,64\n … [9219 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t2-fr-rsn.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Spécification T2 fr-RSN et mise à jour des roadmaps F/T, de l'état et des compteurs.
+
+- **bash** `{"command": "cat > docs/implantation/modules-langue-fr-rsn.md <<'MD'\n# Modules langue T2 `fr`/`en` portés par fr-RSN\n\n> **Rôle** : spécifier l'intégration du modèle fr-RSN (F1b→F4-bis) dans les **modules\n> langue T2** de la traduction RSN (priorité T, session 85de). **Périmètre** : `fr` et `en`\ … [13394 caractères tronqués]`
+
+  ```
+roadmaps updated
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture d'`en-cours` pour mise à jour ciblée T2/F3 et budget des mots.
+
+- **bash** `{"command": "sed -n '1,130p' docs/pilotage/en-cours.md", "description": "Read current en-cours state", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-21, 16 h 55 HNE (F4-bis : morphologie EN par défaut, F2 49,73, couverture 46,84 %, hash 3/3 ; 1 259 fiches / 1 746 JSON)**
+
+> **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+
+## Sessions en cours
+
+### Session `85de8da3-77bb-49c2-b528-794d39c04040` — Priorité T : traduction RSN du Gutenberg multilingue au paragraphe *(active)*
+
+- **Id** : `85de8da3-77bb-49c2-b528-794d39c04040` — [`plan.md`](../../journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md).
+- **Rôle** : priorité T — traduction RSN du Gutenberg multilingue au paragraphe.
+- **Plan** : **T0 ✅** banc 16 paires / 26 321 paires 1:1 / plancher macro 23,01 ; **T1 ✅ négatif** baseline RSN/interlingua 15,87 contre plancher 23,33 (0/30 directions positives) ; **T2** modules langue (prochaine) ; **T3** décodeur ; **T4/T5** portes ([roadmap T](roadmap-t-traduction.md)).
+- **Ambition** : traduire des para
+… [12974 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour d'`en-cours`, capacités, plan/journal pour F3/T2 et compteurs (1 260 / 1 747 / 171 docs).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# fix typo roadmap-t\np=pathlib.Path('docs/pilotage/roadmap-t-traduction.md'); t=p.read_text().replace('speć','spec'); p.write_text(t)\n# en-cours\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('**Mis à jour : 2026-12-21, 16  … [15083 caractères tronqués]`
+
+  ```
+1257 fiches → reports/INDEX.md
+  en-cours · 1855 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1260 fiche(s) · 1747 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2591 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7412 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5339 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale T2 (tests, porte) et commit F3/T2 fr/en.
+
+- **bash** `{"command": "python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_en.py -q 2>&1 | tail -2; python3 tools/tests/test_traduction_rsn_t2_fr_rsn.py -q 2>&1 | tail -2; bash tools/porte-fr-rsn.sh >/tmp/gate-t2. … [205 caractères tronqués]`
+
+  ```
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap-t-traduction.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/harnais_local.py
+?? docs/implantation/modules-langue-fr-rsn.md
+?? reports/fr-rsn-t2.json
+?? reports/rapport-traduction-rsn-t2-fr-rsn.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+?? tools/tests/test_traduction_rsn_t2_fr_rsn.py
+?? tools/traduction_rsn_t2_fr_rsn.py
+  ```
+
+- **bash** `{"command": "git add tools/traduction_rsn_t2_fr_rsn.py tools/tests/test_traduction_rsn_t2_fr_rsn.py reports/fr-rsn-t2.json reports/rapport-traduction-rsn-t2-fr-rsn.md reports/INDEX.md docs/implantation/modules-langue-fr-rsn.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/roadma … [2144 caractères tronqués]`
