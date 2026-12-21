@@ -11323,3 +11323,357 @@ en-cours · 1875 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
 ⏵ Dernier trim d'`en-cours` et validation avant commit F9.
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('style strict 78,57 %, acceptable/top-2 100 % ; sémantique FR **41,31** / EN 49,82 ; T2 fr/en 10 460 par. : RSN 100 %, FR couverture **67,74 %**, sémantique 44,09 / 49,14',\n      … [2872 caractères tronqués]`
+
+  ```
+en-cours · 1868 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? reports/fr-rsn-rendement.json
+?? reports/rapport-fr-rsn-rendement.md
+?? tools/chat_web.py
+?? tools/fr_rsn_parallele.py
+?? tools/tests/test_chat_web.py
+?? tools/tests/test_fr_rsn_parallele.py
+[s/v7 9c513dc27] FR-RSN F9 — RENDEMENT T2 PARALLÈLE : ÉVALUATION ×11,64–15,40 FR / ×12,06–15,45 EN SUR 40 THREADS (16–32 JOBS), ÉGALITÉ STRICTE DES MÉTRIQUES T2, TABLES 28,03 s RESTANTES (TOTAL À FROID 92,8 → 32,4 s, ×2,86) ; 1 TE
+… [342 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F9-bis : cache disque des tables de réalisation et mesure du total à chaud.
+
+- **bash** `{"command": "date '+%H:%M'; grep -n \"def table_serialisable\\|def charger_table\\|table_serialisable\" tools/fr_rsn.py | head -20; sed -n '1100,1160p' tools/fr_rsn.py; grep -n \"def charger_table\" -A40 tools/fr_rsn.py", "description": "Inspect table serialization helpers for cache F9-bis", "workdi … [54 caractères tronqués]`
+
+  ```
+16:51
+1243:def table_serialisable(table: dict) -> dict:
+1251:def charger_table(chemin) -> dict:
+1584:                             "langue": "eng", "table": table_serialisable(table)})
+1711:            "table_realisation": table_serialisable(table),
+2177:                             "table": table_serialisable(table)})
+2399:            "table_realisation": table_serialisable(table),
+2504:                   "entrees": len(table), "table": table_serialisable(table)}
+2520:                   "entrees": len(table), "table": table_serialisable(table)}
+            idxs = l.get("jetons", [])
+            espaces = l.get("espaces", [])
+            fin = l.get("fin", "")
+            indent = int(l.get("indent", 0) or 0)
+            if (not isinstance(idxs, list) or not isinstance(espaces, list)
+                    or len(espaces) != len(idxs) + 1):
+                raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne malformée")
+            s = (unite * indent) if (unite and indent > 0) else ""
+            dernier = ""
+            for k, idx in enumerate(idxs):
+                if not isinstance(idx, int) or idx < 0 or idx >= len(ordre):
+                    raise RefusFrRSN("FR_RSN_CORPS", f"indice de je
+… [4489 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de `table_serialisable` pour le cache disque des tables.
+
+- **bash** `{"command": "sed -n '1228,1255p' tools/fr_rsn.py", "description": "Read table_serialisable format", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+table[k] = best
+    # Complément déterministe depuis le lexique V14 pour les clés de base manquantes.
+    par_cle: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
+    for mot in sorted(degres_lex):
+        if not mot.isalpha() or len(mot) < 2 or not _auto_tokenisable(mot):
+            continue
+        vec = degres_lex[mot]
+        atom = ATOMES[max(range(len(ATOMES)), key=lambda i: (vec[i], -i))]
+        par_cle[(atom, _pos_fr(mot))].append(mot)
+    for k in sorted(par_cle):
+        if k not in table and par_cle[k]:
+            table[k] = par_cle[k][0]
+    return dict(sorted(table.items()))
+
+
+def table_serialisable(table: dict) -> dict:
+    out = {}
+    for k, v in sorted(table.items(), key=lambda kv: tuple(str(x) for x in kv[0])):
+        cle = f"{k[0]}|{k[1]}" + (f"|{k[2]}" if len(k) > 2 and k[2] else "")
+        out[cle] = v
+    return out
+
+
+def charger_table(chemin) -> dict:
+    p = pathlib.Path(chemin)
+    if not p.exists():
+        raise RefusFrRSN("FR_RSN_TABLE", f"table introuvable : {p}")
+    try:
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de `_normaliser_table` avant d'ajouter le cache disque F9-bis.
+
+- **bash** `{"command": "grep -n \"def _normaliser_table\" -A30 tools/fr_rsn.py", "description": "Inspect table normalization for cache reload", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+980:def _normaliser_table(table) -> dict:
+981-    if table is None or not isinstance(table, dict):
+982-        raise RefusFrRSN("FR_RSN_TABLE", "table de réalisation attendue (objet)")
+983-    out = {}
+984-    for k, v in table.items():
+985-        if isinstance(k, (tuple, list)) and len(k) in (2, 3):
+986-            cle = tuple(str(x) for x in k)
+987-        elif isinstance(k, str) and "|" in k:
+988-            parts = k.split("|")
+989-            if len(parts) not in (2, 3):
+990-                raise RefusFrRSN("FR_RSN_TABLE", f"clé de table invalide : {k!r}")
+991-            cle = tuple(parts)
+992-        else:
+993-            raise RefusFrRSN("FR_RSN_TABLE", f"clé de table invalide : {k!r}")
+994-        if len(cle) == 2:
+995-            cle = (cle[0], cle[1], "")
+996-        if not isinstance(v, str) or not v:
+997-            raise RefusFrRSN("FR_RSN_TABLE", f"forme invalide pour {cle!r}")
+998-        out[cle] = v
+999-    return out
+1000-
+1001-
+1002-def _forme_table(atom: str, pos: str, table: dict, traits: str = "") -> str:
+1003-    cles = []
+1004-    if traits:
+1005-        cles.append((atom, pos, traits))
+1006-    cles.extend(((atom, pos, ""), (atom, "NOUN", ""), ("·", pos, 
+… [184 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"table_n =\\|_normaliser_table\\|charger_table\" tools/fr_rsn.py | head -20", "description": "Check how realization normalizes tables", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+980:def _normaliser_table(table) -> dict:
+1041:        table_n = _normaliser_table(table) if table is not None else None
+1251:def charger_table(chemin) -> dict:
+1261:    return _normaliser_table(obj)
+2480:            table = charger_table(a.table) if a.table else None
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation du cache disque des tables (F9-bis) dans le banc parallèle.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn_parallele.py'); s=p.read_text()\ndef rep(old,new,label):\n global s\n assert old in s, 'MISSING '+label\n s=s.replace(old,new,1)\nrep('''import argparse\nimport json''','''import argparse\nimport hashlib\nimport json''','imp … [8459 caractères tronqués]`
+
+  ```
+patched cache
+OK
+fr : table 0.0 s ; j1 0.138 s x1.0 ; j2 0.2 s x0.69
+en : table 0.001 s ; j1 0.154 s x1.0 ; j2 0.199 s x0.77
+égalité référence T2 : {'fr': False, 'en': False}
+JSON strict : /tmp/rendement-cache-test.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure F9-bis : construction froide, écriture et rechargement chaud du cache de tables, jobs 1 et 32.
+
+- **bash** `{"command": "date '+%H:%M'; time python3 tools/fr_rsn_parallele.py --mesurer --jobs 1,32 --cache-dir work/traduction-rsn/cache/tables --json reports/fr-rsn-rendement-bis.json", "description": "Run F9-bis cached table benchmark with jobs 1 and 32", "timeoutMs": 900000, "workdir": "/home/stephane/Data … [30 caractères tronqués]`
+
+  ```
+16:52
+fr : table 0.0 s ; j1 28.348 s x1.0 ; j32 1.86 s x15.24
+en : table 0.0 s ; j1 35.639 s x1.0 ; j32 2.255 s x15.8
+égalité référence T2 : {'fr': True, 'en': True}
+JSON strict : reports/fr-rsn-rendement-bis.json
+[stderr]
+
+real	1m36,589s
+user	3m19,678s
+sys	0m2,832s
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des valeurs F9-bis (cache tables) pour la fiche.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-rendement-bis.json'))\nprint('controles',r['controles'])\nprint('cache dossier',r['cache'])\nfor l,v in r['langues'].items():\n print('==',l,'table_duree',v['table_duree_s'],'cache',v.get('cache'))\n for j,run in v['runs']. … [256 caractères tronqués]`
+
+  ```
+controles {'egalite_strict_entre_jobs': True, 'egalite_strict_reference_t2': {'fr': True, 'en': True}, 'egalite_tables_froide_chaude': {'fr': True, 'en': True}, 'determinisme_analyse': {'fr': {'n': 50, 'identiques': 50}, 'en': {'n': 50, 'identiques': 50}}}
+cache dossier {'dossier': 'work/traduction-rsn/cache/tables', 'langues': {'fr': {'fichier': 'work/traduction-rsn/cache/tables/table-fr-6075fe19600109d8.json', 'octets': 3064, 'entrees': 115, 'duree_construction_froide_s': 12.33, 'duree_ecriture_cache_s': 0.0, 'duree_chargement_chaud_s': 0.0, 'tables_equivalentes': True}, 'en': {'fichier': 'work/traduction-rsn/cache/tables/table-en-ac5bd03942594084.json', 'octets': 4188, 'entrees': 181, 'duree_construction_froide_s': 15.096, 'duree_ecriture_cache_s': 0.0, 'duree_chargement_chaud_s': 0.0, 'tables_equivalentes': True}}}
+== fr table_duree 0.0 cache {'fichier': 'work/traduction-rsn/cache/tables/table-fr-6075fe19600109d8.json', 'octets': 3064, 'entrees': 115, 'duree_construction_froide_s': 12.33, 'duree_ecriture_cache_s': 0.0, 'duree_chargement_chaud_s': 0.0, 'tables_equivalentes': True, 'total_froid_1job_s': 40.678, 'total_chaud_1job_s': 28.348, 'total_froid_dernier_job_s': 14.19, 'to
+… [648 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F9-bis : test, fiche et mise à jour du pilotage pour le cache disque des tables.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_fr_rsn_parallele.py'); t=p.read_text()\nold='''import pathlib\nimport sys\nimport unittest''','''import pathlib\nimport sys\nimport tempfile\nimport unittest'''\nassert old in t; t=t.replace(old,new,1)\nold='''if __name_ … [24694 caractères tronqués]`
+
+  ```
+Ran 1 test in 1.114s
+
+OK
+  1265 fiches → reports/INDEX.md
+  en-cours · 1887 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4015 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1268 fiche(s) · 1758 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2599 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7512 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5357 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+TypeError: 'in <string>' requires string as left operand, not tuple
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du script de mise à jour F9-bis (erreur de type) et état des fichiers modifiés.
+
+- **bash** `{"command": "git status --short | head -30; grep -n \"F9-bis\" docs/pilotage/en-cours.md docs/pilotage/roadmap-fr-rsn.md docs/pilotage/roadmap.md docs/pilotage/capacites.md journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md journal/2026-12-21/README.md | tail -20; python3 - <<'PY'\nimport … [404 caractères tronqués]`
+
+  ```
+M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/fr_rsn_parallele.py
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? reports/fr-rsn-rendement-bis.json
+?? reports/rapport-fr-rsn-rendement-bis.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+docs/pilotage/en-cours.md:3:**Mis à jour : 2026-12-21, 17 h 10 HNE (F9-bis : cache tables 3–4 Ko, total à chaud 4,12 s pour 10 460 par. ×22,5 ; 1 268 fiches / 1 758 JSON)**
+docs/pilotage/en-cours.md:27:- **Plan** : **F0→F9-bis ✅** (F7-bis opt-in, F9/F9-bis rendement) ; **F9-ter**, **F7-ter**, **T2b** ([F](roadmap-fr-rsn.md)).
+docs/pilotage/en-cours.md:31:- **Ce qu'elle fait** : **F0→F9-bis ✅** : structure **6 golds 100 %** (280/280, gold6 34/34) ; style 78,57 %/100 % ; sémantique FR **41,31** / EN 49,82 ; T2 fr/en 10 460 par. : FR **67,74 %**, sémantique 44,09 / 49,14 ; **F9/F9-bis** éval T2 ×11,6–15,5 sur 40 threads et **4,12 s à chaud** avec cache tab
+… [12746 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du typo journal, compression d'`en-cours`, validation et commit F9-bis.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-12-21/README.md'); t=p.read_text().replace('premier passage/版本 change','premier passage/version change'); p.write_text(t)\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('**F9/F9-bis** éval T2 ×11, … [4391 caractères tronqués]`
+
+  ```
+en-cours · 1878 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4006 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1268 fiche(s) · 1758 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 7512 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5357 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/pl
+… [746 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du budget T0 dans `en-cours` et amend du commit F9-bis.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('**F1a-quater/F4-bis/F3-T2/F6/F5/F7/F8/F7-bis/F9/F9-bis faits**','**F0→F9-bis faits**')\np.write_text(t)\nPY\npython3 tools/verifie_en_cours.py | tail -2; python3 tools/taille_doc … [398 caractères tronqués]`
+
+  ```
+en-cours · 1878 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ❌ 1 violation(s) :
+     · T0 : 4006 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1268 fiche(s) · 1758 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 7512 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5357 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[s/v7 cb46d03f3] FR-RSN F9-bis — CACHE DISQUE DES TABLES : 3,1–4,2 Ko, LECTURE < 1 ms, TABLES ÉQUIVALENTES ; TOTAL À CHAUD 4,12 s POUR 10 460 PARAGRAPHES (×22,5 vs 92,8 s SÉQUENTIEL FROID, ×7,9 vs 32,4 s PARALLÈLE FROID), ÉGALITÉ STRICTE T2 ; 2 TESTS ; 1 268 FICHES / 1 758 JSON
+ Date: Mon Dec 21 16:56:00 2026 -0500
+ 25 files changed, 1114 insertions(+), 69 deletions(-)
+ create mode 100644 reports/fr-rsn-rendement-bis.json
+ create mode 100644 reports/rapport-fr-rsn-rendement-bis.m
+… [195 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la ligne à trimmer dans `en-cours` (le remplacement n'a pas pris).
+
+- **bash** `{"command": "sed -n '60,72p' docs/pilotage/en-cours.md; grep -n \"Maintenant\" docs/pilotage/en-cours.md", "description": "Inspect en-cours Maintenant line", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+- **Prochaine action** : en pause — priorité T dans la session 85de8da3.
+- **Bloquants** : aucun.
+- **Journal** : [la session](../../journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/).
+
+## Ce qui est en cours
+
+- **Maintenant** : **T/R53** T0/T1 faits, **T2 partiel fr/en via fr-RSN** ; **F0→F9-bis faits** ; P0/R31/N1/N2/H ([roadmap](roadmap.md)).
+- **Priorité T — traduction RSN/Gutenberg** : **T0 ✅**, **T1 ✅ négatif** (15,87 vs 23,33, 0/30) ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, FR couverture 67,74 %, sémantique FR 44,09 / EN 49,14 vs nu 17,52 / 21,67, fuite 0 ([T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md), [T](roadmap-t-traduction.md)).
+- **Modèle fr-RSN (F8) — fait 21/12** : mots fermés exclus du contenu FR (`_est_ferme`) ; F1b sémantique **41,31** ; T2 FR couverture **67,74 %**, sémantique 44,09, nu 17,52, delta 26,57, table 115 ; codec **647 100 o** ; EN inchangé ([F8](../../reports/rapport-fr-rsn-fermes-fr.md), [JSON](../../reports/fr-rsn-fermes-fr.json)).
+- **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel`/`natif`, porte 115→116 (4,1 s), `Native::open` modèle complet (9,5e-6), A/B MLP 0,0 ; 181 Rust + 19 Python ([p
+… [876 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Trim final d'`en-cours`, vérification des budgets et amend du commit F9-bis.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('- **Modèle fr-RSN (F8) — fait 21/12** : mots fermés exclus du contenu FR (`_est_ferme`) ; F1b sémantique **41,31** ; T2 FR couverture **67,74 %**, sémantique 44,09, nu 17,52, del … [942 caractères tronqués]`

@@ -2718,3 +2718,192 @@ Testé sur la conversation problématique :
 
 25 tests verts. Instance relancée : PID `221433`, http://127.0.0.1:8780, sandbox `emails/`.
 
+
+## Tour 5
+
+### 👤 Utilisateur
+
+peux-tu afficher tout les détails de ce qui se passe entre le prompt et la réponse finale
+
+### 🤖 Assistant
+
+⏵ Ajout des détails complets d'exécution dans l'API et l'interface web
+
+- **bash** `{"command": "grep -n \"APP_JS\\|function suivreJob\\|function rendreTrace\\|function majEnCours\\|def instantane\\|def _traiter\\|def do_GET\\|static\\|/api/chat\" tools/chat_web.py | head -80", "description": "Locate chat_web sections to patch for full details"}`
+
+  ```
+13:    polling (`POST /api/chat` → `job_id`, `GET /api/chat/<id>`) ;
+188:APP_JS = """"use strict";
+217:function rendreTrace(details, trace, etapes) {
+244:function majEnCours(ctx, job) {
+257:async function suivreJob(jobId, ctx) {
+259:    const r = await fetch("/api/chat/" + encodeURIComponent(jobId), { cache: "no-store" });
+300:    const r = await fetch("/api/chat", {
+372:    "/app.js": ("app.js", "application/javascript; charset=utf-8", APP_JS),
+474:    @staticmethod
+522:    def instantane(self, ident: str) -> dict | None:
+529:    @staticmethod
+548:    def _traiter(self, ident: str) -> None:
+696:    def do_GET(self) -> None:  # noqa: N802
+708:        if chemin.startswith("/api/chat/"):
+709:            ident = chemin[len("/api/chat/"):]
+742:        if u.path != "/api/chat":
+  ```
+
+- **bash** `{"command": "sed -n '240,380p' tools/chat_web.py; echo '--- application'; sed -n '430,590p' tools/chat_web.py; echo '--- handler GET'; sed -n '660,740p' tools/chat_web.py", "description": "Read UI JS and API handler code"}`
+
+  ```
+}
+  if (liste.children.length) details.append(liste);
+}
+
+function majEnCours(ctx, job) {
+  const trace = job.trace || [];
+  let texte = "En cours…";
+  if (job.statut === "en_attente") texte = "Dans la file d'attente…";
+  if (job.statut === "en_cours" && trace.length) {
+    const t = trace[trace.length - 1];
+    if (t.outil) texte = "Étape " + t.etape + " : " + t.outil + formaterArgs(t.args);
+    else if (t.erreur_backend) texte = "Erreur backend : " + t.erreur_backend;
+    else texte = "Étape " + t.etape + "…";
+  }
+  if (job.statut === "en_cours") ctx.corps.textContent = texte;
+}
+
+async function suivreJob(jobId, ctx) {
+  for (;;) {
+    const r = await fetch("/api/chat/" + encodeURIComponent(jobId), { cache: "no-store" });
+    const job = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(job.erreur || ("HTTP " + r.status));
+    majEnCours(ctx, job);
+    if (job.statut === "termine" || job.statut === "erreur") {
+      if (job.statut === "termine") {
+        ctx.corps.textContent = job.reponse || "(réponse vide)";
+        etat.historique.push({ role: "assistant", content: job.reponse || "" });
+      } else {
+        ctx.corps.textContent = job.erreur || "Erreur sans mes
+… [13790 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '515,675p' tools/harnais_local.py", "description": "Read harness loop for timing instrumentation"}`
+
+  ```
+sortie: list[dict] = []
+    if systeme is not None:
+        sortie.append(systeme)
+    sortie.append({**tache, "content": tache_texte})
+    for paire in gardees:
+        sortie.extend(paire)
+    return sortie
+
+
+def _observation_modele(obs: Any, limite: int = 8000) -> str:
+    """Sérialise une observation pour le modèle en préservant les métadonnées.
+
+    Si l'observation dépasse `limite`, les chaînes et les listes sont raccourcies
+    (par exemple la liste `fichiers` de `lister`) mais `total`, `tronque` et `note`
+    restent visibles et le JSON produit reste valide.
+    """
+    def dump(o: Any) -> str:
+        return json.dumps(o, ensure_ascii=False)
+
+    texte = dump(obs)
+    if len(texte) <= limite:
+        return texte
+
+    def raccourcir(o: Any, max_liste: int, max_chaine: int) -> Any:
+        if isinstance(o, dict):
+            return {k: raccourcir(v, max_liste, max_chaine) for k, v in o.items()}
+        if isinstance(o, list):
+            valeurs = [raccourcir(v, max_liste, max_chaine) for v in o[:max_liste]]
+            if len(o) > max_liste:
+                valeurs.append(f"… ({len(o) - max_liste} éléments non affichés)")
+            return valeurs
+        if isinstance(o,
+… [5950 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/harnais_local.py')\nt = p.read_text(encoding='utf-8')\n\nold = '''        try:\n            if max_contexte_caracteres:\n                messages = _borner_messages(messages, max_contexte_caracteres)\n            brut = backend … [7817 caractères tronqués]`
+
+  ```
+harness timing ok
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/chat_web.py')\nt = p.read_text(encoding='utf-8')\n\nold = '''            \"message\": message,\n            \"historique\": copy.deepcopy(historique),\n            \"trace\": [],\n            \"etapes\": 0,\n'''\nnew = '''      … [5232 caractères tronqués]`
+
+  ```
+chat_web backend details ok
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/chat_web.py')\nt = p.read_text(encoding='utf-8')\n\nold = '''.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;\n  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }\n@med … [8203 caractères tronqués]`
+
+  ```
+UI details patch ok
+JS syntax ok
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/tests/test_chat_web.py')\nt = p.read_text(encoding='utf-8')\nold = '''        # L'historique a bien été transmis au modèle dans la tâche du harnais.\n        premier_prompt = self.backend.messages_vus[0][-1][\"content\"]\n      … [3838 caractères tronqués]`
+
+  ```
+tests + doc ok
+[http 400] 2026-12-21T16:56:18-0500 POST /api/chat code=USAGE client=127.0.0.1 message=champ 'message' non vide requis
+[http 400] 2026-12-21T16:56:18-0500 POST /api/chat code=USAGE client=127.0.0.1 message=historique invalide (liste de 40 max)
+[http 415] 2026-12-21T16:56:18-0500 POST /api/chat code=TYPE_NON_SUPPORTE client=127.0.0.1 message=Content-Type application/json requis
+[http 404] 2026-12-21T16:56:18-0500 GET /api/chat/00000000000000000000000000000000 code=JOB_INCONNU client=127.0.0.1 message=job inconnu
+[http 404] 2026-12-21T16:56:18-0500 GET /api/chat/00000000000000000000000000000000/details code=JOB_INCONNU client=127.0.0.1 message=job inconnu
+[http 404] 2026-12-21T16:56:18-0500 GET /inconnu code=INTROUVABLE client=127.0.0.1 message=chemin inconnu
+[http 405] 2026-12-21T16:56:18-0500 PUT /api/chat code=METHODE_NON_AUTORISEE client=127.0.0.1 message=méthode non autorisée
+[http 413] 2026-12-21T16:56:18-0500 POST /api/chat code=CORPS_TROP_GRAND client=127.0.0.1 message=corps trop grand (max 65536 octets)
+----------------------------------------------------------------------
+Ran 25 tests in 0.861s
+
+OK
+  revue de documentation · 1268 fiche(s) · 1758 JSON · 171 do
+… [451 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Redémarrage de l'instance et vérification du panneau de détails complet
+
+- **bash** `{"command": "OLD=$(cut -d= -f2 work/chat-web/launch.pid 2>/dev/null || true)\nif [ -n \"$OLD\" ] && kill -0 \"$OLD\" 2>/dev/null; then kill -TERM \"$OLD\"; fi\nfor i in $(seq 1 60); do kill -0 \"$OLD\" 2>/dev/null || break; sleep 0.25; done\nLOG=work/chat-web/server.log\n: > \"$LOG\"\nnohup setsid p … [2123 caractères tronqués]`
+
+  ```
+pid=249257
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  contexte : 32768 jetons · historique borné à 40000 car.
+  log llama: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/llama.log
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+--- app.js servi contient le panneau ?
+3
+job: termine etapes: 2 duree: 2.51
+snapshot compact contient trace_complete ? False | details_url: /api/chat/845842207dd2419dbf759c4323b729a2/details
+details keys: ['backend', 'max_contexte_caracteres', 'max_etapes', 'modele', 'tache', 'trace_complete']
+prompt: 'Lis copilotage/README.md et résume-le en une phrase.'
+ev: {'etape': 1, 'outil': 'lire', 'args': {'chemin': 'copilotage/README.md'}, 'duree_modele_s': 0.843, 'duree_outil_s': 0.001, 'contexte_caracteres': 1697} True True
+ev: {'etape': 2, 'final': "Ce dossier fournit un système de gestion du contexte de travail pour GitHub Copilot, incluant un fichier principal de contexte, des scripts utiles, un journal des découvertes et une documentation
+… [373 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Panneau « Détail complet » ajouté à l'interface et instance relancée
+
+C'est en place : chaque réponse du chat affiche maintenant un panneau **« Détail complet »** (ouvert par défaut, repliable) qui montre tout ce qui se passe entre le prompt et la réponse finale :
+
+- **Prompt envoyé au harnais**, avec le nombre de messages d'historique ;
+- **Étapes chronologiques** : durée du modèle, durée de l'outil, taille du contexte en caractères ;
+- **Réponse brute du modèle** à chaque étape ;
+- **Appel d'outil** : nom et arguments JSON ;
+- **Observation complète** de l'outil (contenu, résultats, erreurs, refus, troncature) ;
+- erreurs backend, répétitions `ACTION_REPETEE`, finalisation après limite ;
+- **texte final**, durée totale, `trace_sha256`, modèle, backend, limites, et **JSON brut complet du job** dans un sous-panneau.
+
+Côté API, le détail est accessible par `GET /api/chat/<job_id>/details` (le polling compact reste inchangé). Les traces du harnais contiennent désormais `duree_modele_s`, `duree_outil_s` et `contexte_caracteres`.
+
+L'instance a été relancée : PID `249257`, http://127.0.0.1:8780, sandbox `emails/`. Pense à recharger la page (`Ctrl+Maj+R`) pour charger le nouveau JS. Testé sur une requête réelle : 2 étapes, `lire`, durée 2,51 s, détails complets servis. 25 tests verts et contrôles de documentation verts.
+

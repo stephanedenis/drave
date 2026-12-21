@@ -20,6 +20,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import multiprocessing as mp
 import os
@@ -253,10 +254,40 @@ def _cpu_machine() -> dict:
     }
 
 
+def table_avec_cache(langue: str, texte_train: str,
+                     cache_dir: pathlib.Path) -> tuple[dict, dict]:
+    """Construit la table, écrit le cache disque, puis la recharge pour mesurer le chaud."""
+    sha = hashlib.sha256(("fr-rsn-table-v1|" + langue + "|" + texte_train).encode()).hexdigest()
+    chemin = cache_dir / f"table-{langue}-{sha[:16]}.json"
+    t0 = time.perf_counter()
+    table = t2.table_depuis_textes(texte_train, langue)
+    d_froide = time.perf_counter() - t0
+    obj = {"schema": "fr-rsn.table-cache", "version": 1, "langue": langue,
+           "sha256_train": sha, "entrees": len(table),
+           "table": fr_rsn.table_serialisable(table)}
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+    chemin.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True,
+                                 separators=(",", ":"), allow_nan=False) + "\n",
+                      encoding="utf-8")
+    d_ecriture = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    table_chaude = fr_rsn.charger_table(chemin)
+    d_chaude = time.perf_counter() - t0
+    equivalentes = fr_rsn._normaliser_table(table) == table_chaude
+    return table, {
+        "fichier": str(chemin), "octets": chemin.stat().st_size,
+        "table_froide": table, "duree_froide_s": d_froide, "duree_ecriture_s": d_ecriture,
+        "duree_chaude_s": d_chaude, "entrees": len(table),
+        "tables_equivalentes": equivalentes, "table_chaude": table_chaude,
+    }
+
+
 def mesurer(work: pathlib.Path, jobs_list: tuple[int, ...] = (1, 8, 16),
             limite: int | None = None, reference: pathlib.Path | None = None,
-            taille_bloc: int = 64) -> dict:
+            taille_bloc: int = 64, cache_dir: pathlib.Path | None = None) -> dict:
     data = t2.charger_t0(work)
+    cache_info = {} if cache_dir is not None else None
     ref = None
     if reference is not None and reference.exists():
         ref = json.loads(reference.read_text(encoding="utf-8"))
@@ -264,9 +295,23 @@ def mesurer(work: pathlib.Path, jobs_list: tuple[int, ...] = (1, 8, 16),
     langues = {}
     for langue in t2.LANGUES_COUVERTES:
         texte_train = "\n\n".join(data["train"][langue]) + "\n"
-        t0 = time.perf_counter()
-        table = t2.table_depuis_textes(texte_train, langue)
-        duree_table = time.perf_counter() - t0
+        if cache_dir is not None:
+            t0 = time.perf_counter()
+            _, ci = table_avec_cache(langue, texte_train, cache_dir)
+            table = ci["table_chaude"]
+            duree_table = ci["duree_chaude_s"]
+            cache_info[langue] = {
+                "fichier": ci["fichier"], "octets": ci["octets"],
+                "entrees": ci["entrees"],
+                "duree_construction_froide_s": round(ci["duree_froide_s"], 3),
+                "duree_ecriture_cache_s": round(ci["duree_ecriture_s"], 3),
+                "duree_chargement_chaud_s": round(ci["duree_chaude_s"], 3),
+                "tables_equivalentes": ci["tables_equivalentes"],
+            }
+        else:
+            t0 = time.perf_counter()
+            table = t2.table_depuis_textes(texte_train, langue)
+            duree_table = time.perf_counter() - t0
         runs = {}
         res_seq = None
         for jobs in jobs_list:
@@ -296,11 +341,23 @@ def mesurer(work: pathlib.Path, jobs_list: tuple[int, ...] = (1, 8, 16),
         if ref is not None:
             rref = ref["resultats"][langue]
             egal_ref = runs[str(jobs_list[0])]["resultat"] == _scientifique(rref)
-        langues[langue] = {
+        entree_langue = {
             "n_paragraphes": len(data["test"][langue]) if limite is None else min(limite, len(data["test"][langue])),
             "table_entrees": len(table), "table_duree_s": round(duree_table, 3),
             "runs": runs, "egal_reference_t2": egal_ref,
         }
+        if cache_info is not None:
+            ci = cache_info[langue]
+            base1 = runs[str(jobs_list[0])]["wall_eval_s"]
+            base_last = runs[str(jobs_list[-1])]["wall_eval_s"]
+            entree_langue["cache"] = {
+                **ci,
+                "total_froid_1job_s": round(ci["duree_construction_froide_s"] + base1, 3),
+                "total_chaud_1job_s": round(ci["duree_chargement_chaud_s"] + base1, 3),
+                "total_froid_dernier_job_s": round(ci["duree_construction_froide_s"] + base_last, 3),
+                "total_chaud_dernier_job_s": round(ci["duree_chargement_chaud_s"] + base_last, 3),
+            }
+        langues[langue] = entree_langue
     return {
         "schema": "drave.fr-rsn-rendement", "version": 1,
         "date": __import__("datetime").date.today().isoformat(),
@@ -313,8 +370,11 @@ def mesurer(work: pathlib.Path, jobs_list: tuple[int, ...] = (1, 8, 16),
                         "comparaison stricte au banc T2 séquentiel ; jobs = 1, 8, 16.",
             "jobs": list(jobs_list), "limite": limite, "taille_bloc": taille_bloc,
             "phase_non_parallelisee": "construction des tables de réalisation (mesurée à part)",
+            "cache_tables": (str(cache_dir) if cache_dir is not None else None),
         },
         "langues": langues,
+        "cache": (None if cache_dir is None else {"dossier": str(cache_dir),
+                                                   "langues": cache_info}),
         "controles": {
             "egalite_strict_entre_jobs": all(
                 all(v["egal_sequentiel_1"] for v in l["runs"].values())
@@ -322,6 +382,8 @@ def mesurer(work: pathlib.Path, jobs_list: tuple[int, ...] = (1, 8, 16),
             "egalite_strict_reference_t2": {
                 l: langues[l]["egal_reference_t2"] for l in langues
             },
+            "egalite_tables_froide_chaude": (None if cache_dir is None else {
+                l: cache_info[l]["tables_equivalentes"] for l in cache_info}),
             "determinisme_analyse": {
                 l: langues[l]["runs"][str(jobs_list[0])]["resultat"]["analyse"]["determinisme_echantillon"]
                 for l in langues
@@ -347,13 +409,16 @@ def main(argv=None) -> int:
     ap.add_argument("--jobs", default="1,8,16")
     ap.add_argument("--limite", type=int, default=None)
     ap.add_argument("--taille-bloc", type=int, default=64)
+    ap.add_argument("--cache-dir", default=None,
+                    help="activer le cache disque des tables (ex. work/traduction-rsn/cache/tables)")
     a = ap.parse_args(argv)
     if not a.mesurer:
         ap.print_help()
         return 0
     jobs = tuple(int(x) for x in a.jobs.split(",") if x.strip())
     res = mesurer(pathlib.Path(a.work), jobs_list=jobs, limite=a.limite,
-                  reference=pathlib.Path(a.reference), taille_bloc=a.taille_bloc)
+                  reference=pathlib.Path(a.reference), taille_bloc=a.taille_bloc,
+                  cache_dir=pathlib.Path(a.cache_dir) if a.cache_dir else None)
     chemin = pathlib.Path(a.json)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     chemin.write_text(json.dumps(res, ensure_ascii=False, indent=1, allow_nan=False) + "\n",

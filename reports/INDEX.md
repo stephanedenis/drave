@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1264 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1265 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -331,6 +331,7 @@
 | [rapport-fr-rsn-lex-en.md](rapport-fr-rsn-lex-en.md) | Extension lexicale anglaise (F4) — morphologie : couverture 38,8 → 46,8 %, chrF sémantique +0,98, hash 3/3 ; ridge de caractères : signal faible, non retenu |
 | [rapport-fr-rsn-lex-fr-bis.md](rapport-fr-rsn-lex-fr-bis.md) | Morphologie française après F8 (F7-bis) — T2 FR couverture 67,74 → 69,48 %, sémantique 44,09 → 44,14 ; F1b 41,31 → 41,21 et hash UDHR 1/4 → 0/4 → toujours non activée par défaut |
 | [rapport-fr-rsn-lex-fr.md](rapport-fr-rsn-lex-fr.md) | Extension morphologique française opt-in (F7) — T2 FR couverture 57,28 → 58,68 %, sémantique 44,09 → 44,14 ; F1b sémantique 40,82 → 40,67 et hash UDHR perdu → non activée par défaut |
+| [rapport-fr-rsn-rendement-bis.md](rapport-fr-rsn-rendement-bis.md) | Cache disque des tables (F9-bis) — total à chaud 4,12 s pour 10 460 paragraphes (×22,5 vs 92,8 s séquentiel à froid), tables 3–4 Ko, égalité stricte conservée |
 | [rapport-fr-rsn-rendement.md](rapport-fr-rsn-rendement.md) | Rendement T2 parallèle (F9) — évaluation ×11,64–15,45 sur 40 threads, métriques strictement identiques ; construction des tables = 12,8–15,3 s restants |
 | [rapport-frontiere-coupe.md](rapport-frontiere-coupe.md) | A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |

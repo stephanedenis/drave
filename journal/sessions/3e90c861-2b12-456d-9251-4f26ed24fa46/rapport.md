@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 6.5 h |
+| Durée | 6.8 h |
 | Tours | 3 |
-| Messages | 332 |
-| Appels d'outils | 420 |
+| Messages | 345 |
+| Appels d'outils | 433 |
 | Fichiers touchés | 12 |
-| Commandes | 370 |
+| Commandes | 383 |
 | Sous-agents | 0 |
-| Commits | 18 |
+| Commits | 21 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -142,7 +142,7 @@ Non, pas encore pleinement — et c'est mesurable.
 
 ### Tour 3 — <goal_round> Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalis … [793 caractères tronqués]
 
-*7 appels d'outils.* Actions notables :
+*20 appels d'outils.* Actions notables :
 
 - bash — Read T2 evaluation loop to refactor parallel version
 - bash — Implement parallel T2 benchmark module and test on 256 paragraphs
@@ -151,10 +151,18 @@ Non, pas encore pleinement — et c'est mesurable.
 - bash — Write F9 report and update state/docs
 - bash — Trim en-cours and recheck budgets
 - bash — Trim en-cours, test, and commit F9 parallel benchmark
+- bash — Inspect table serialization helpers for cache F9-bis
+- bash — Read table_serialisable format
+- bash — Inspect table normalization for cache reload
+- bash — Check how realization normalizes tables
+- bash — Implement table disk cache and test on 32 paragraphs
+- bash — Run F9-bis cached table benchmark with jobs 1 and 32
+- bash — Read F9-bis cache metrics
+- … et 6 autres
 
 **Synthèse produite :**
 
-⏵ Dernier trim d'`en-cours` et validation avant commit F9.
+⏵ Trim final d'`en-cours`, vérification des budgets et amend du commit F9-bis.
 
 ## 3. Travail accompli
 
@@ -217,7 +225,7 @@ Non, pas encore pleinement — et c'est mesurable.
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 330 autres
+- … et 343 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -383,4 +391,7 @@ Non, pas encore pleinement — et c'est mesurable.
 - FR-RSN F8 — MOTS FERMÉS EXCLUS DU CONTENU FRANÇAIS : F1b SÉMANTIQUE 40,82 → 41,31, COUVERTURE UDHR 71,85 → 75,13 %, T2 FR COUVERTURE 57,28 → 67,74 %, NU 17,52, 
 - FR-RSN F7-bis — MORPHOLOGIE FRANÇAISE RE-MESURÉE APRÈS F8 : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 → 41,21 ET HASH UD
 - FR-RSN F9 — RENDEMENT T2 PARALLÈLE : ÉVALUATION ×11,64–15,40 FR / ×12,06–15,45 EN SUR 40 THREADS (16–32 JOBS), ÉGALITÉ STRICTE DES MÉTRIQUES T2, TABLES 28,03 s 
+- FR-RSN F9-bis — CACHE DISQUE DES TABLES : 3,1–4,2 Ko, LECTURE < 1 ms, TABLES ÉQUIVALENTES ; TOTAL À CHAUD 4,12 s POUR 10 460 PARAGRAPHES (×22,5 vs 92,8 s SÉQUEN
+- python3 - <<'PY' import pathlib p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text() t=t.replace('**F1a-quater/F4-bis/F3-T2/F6/F5/F7/F8/F7-bis/F9/F9-bis
+- python3 - <<'PY' import pathlib p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text() t=t.replace('- **Modèle fr-RSN (F8) — fait 21/12** : mots fermés ex
 

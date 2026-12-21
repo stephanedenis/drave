@@ -81,8 +81,12 @@ parallélise l'évaluation par processus `fork` (blocs de 64 paragraphes, tables
 copy-on-write) avec agrégation ordonnée et **égalité stricte** des métriques hors temps :
 évaluation FR 29,33 → 1,90 s (×15,40 à 32 jobs ; ×11,64 à 16), EN 35,42 → 2,29 s (×15,45 ;
 ×12,06 à 16), `cpu/wall` 26,5–27,0 ; construction des tables 12,76 + 15,27 = 28,03 s non
-parallélisée (85 % du total à froid à 32 jobs ; total 92,8 → 32,4 s, ×2,86). Détails :
-[`rapport-fr-rsn-rendement.md`](../../reports/rapport-fr-rsn-rendement.md).
+parallélisée (85 % du total à froid à 32 jobs ; total 92,8 → 32,4 s, ×2,86). **Cache disque
+des tables (F9-bis)** : 115/181 entrées sérialisées en JSON (3,1–4,2 Ko), lecture < 1 ms,
+tables strictement équivalentes ; total à chaud 32 jobs **4,12 s** pour 10 460 paragraphes
+(FR 1,86 s + EN 2,26 s), ×22,5 vs séquentiel froid. Détails :
+[`rapport-fr-rsn-rendement.md`](../../reports/rapport-fr-rsn-rendement.md) et
+[`rapport-fr-rsn-rendement-bis.md`](../../reports/rapport-fr-rsn-rendement-bis.md).
 
 ## 5. Hors périmètre / prochaines actions
 

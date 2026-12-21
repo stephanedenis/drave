@@ -7,12 +7,12 @@
 | Identifiant | `a88d9124-5036-4493-a0e8-417f79e4d75c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 14:10 |
-| Durée | 2.5 h |
-| Tours | 4 |
-| Messages | 71 |
-| Appels d'outils | 113 |
+| Durée | 2.8 h |
+| Tours | 5 |
+| Messages | 79 |
+| Appels d'outils | 121 |
 | Fichiers touchés | 2 |
-| Commandes | 102 |
+| Commandes | 110 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -26,6 +26,8 @@
 **Tour 3** — as-tu un log d'erreur pour comprendre le bad request?
 
 **Tour 4** — Le harnais n'a pas produit de réponse finale (raison : max_etapes).
+
+**Tour 5** — peux-tu afficher tout les détails de ce qui se passe entre le prompt et la réponse finale
 
 ## 2. Déroulé, étape par étape
 
@@ -184,6 +186,37 @@ Testé sur la conversation problématique :
 
 25 tests verts. Instance relancée : PID `221433`, http://127.0.0.1:8780, sandbox `emails/`.
 
+### Tour 5 — peux-tu afficher tout les détails de ce qui se passe entre le prompt et la réponse finale
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Locate chat_web sections to patch for full details
+- bash — Read UI JS and API handler code
+- bash — Read harness loop for timing instrumentation
+- bash — Instrument harness trace with per-step durations and context size
+- bash — Store full trace and expose details API endpoint
+- bash — Add full execution details panel to web UI
+- bash — Test details endpoint, harness timings, and doc checks
+- bash — Restart instance and verify full details API and UI assets
+
+**Synthèse produite :**
+
+⏵ Panneau « Détail complet » ajouté à l'interface et instance relancée
+
+C'est en place : chaque réponse du chat affiche maintenant un panneau **« Détail complet »** (ouvert par défaut, repliable) qui montre tout ce qui se passe entre le prompt et la réponse finale :
+
+- **Prompt envoyé au harnais**, avec le nombre de messages d'historique ;
+- **Étapes chronologiques** : durée du modèle, durée de l'outil, taille du contexte en caractères ;
+- **Réponse brute du modèle** à chaque étape ;
+- **Appel d'outil** : nom et arguments JSON ;
+- **Observation complète** de l'outil (contenu, résultats, erreurs, refus, troncature) ;
+- erreurs backend, répétitions `ACTION_REPETEE`, finalisation après limite ;
+- **texte final**, durée totale, `trace_sha256`, modèle, backend, limites, et **JSON brut complet du job** dans un sous-panneau.
+
+Côté API, le détail est accessible par `GET /api/chat/<job_id>/details` (le polling compact reste inchangé). Les traces du harnais contiennent désormais `duree_modele_s`, `duree_outil_s` et `contexte_caracteres`.
+
+L'instance a été relancée : PID `249257`, http://127.0.0.1:8780, sandbox `emails/`. Pense à recharger la page (`Ctrl+Maj+R`) pour charger le nouveau JS. Testé sur une requête réelle : 2 étapes, `lire`, durée 2,51 s, détails complets servis. 25 tests verts et contrôles de documentation verts.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -235,7 +268,7 @@ Testé sur la conversation problématique :
 - **T1** Add optional event callback to harness and test
 - **T1** Apply harness callback patch and verify tests
 - **T1** Fix and run new chat web tests
-- … et 62 autres
+- … et 70 autres
 
 ## 4. Mesures et résultats marquants
 
