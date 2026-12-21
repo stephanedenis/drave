@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 66.7 h |
+| Durée | 68.9 h |
 | Tours | 25 |
-| Messages | 1997 |
-| Appels d'outils | 2687 |
-| Fichiers touchés | 196 |
-| Commandes | 1747 |
+| Messages | 2019 |
+| Appels d'outils | 2711 |
+| Fichiers touchés | 198 |
+| Commandes | 1768 |
 | Sous-agents | 76 |
-| Commits | 81 |
+| Commits | 82 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*274 appels d'outils.* Actions notables :
+*298 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 239 autres
+- … et 256 autres
 
 **Synthèse produite :**
 
-⏵ Portes `interlingua` et `n3-court` rejouées vertes (filtre blocs ``` + n_reel=90 ; CV 4–5 %) ; je mets à jour références/en-cours, committe le correctif et relance une passe 115 propre
+⏵ Je raccourcis `en-cours` (T0 4 044 > 4 000 mots) et README (2 801 > 2 800), valide puis committe le bilan de nuit
 
 ## 3. Travail accompli
 
@@ -1287,6 +1287,8 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_fences.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_torch_interlingua.py` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n3-court.sh` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-nuit-autonome-1221.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1409,7 +1411,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1707 autres
+- … et 1728 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1638,4 +1640,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - R31 COPIE/LECTURE CIBLÉE — 508 exemples directs (127 docs × 4, train 1 389, 0 collision) : seed1 11/24, seed2 10/24, contrôles 72/72 sur les deux graines, 0 cod
 - N2 48K + N1 LR 5E-6 SEED2 — N2 48k val 2,6898 / test 2,6904 (test>val rétabli, réf. 10 époques val à 0,0063, porte 2,5 manque ~0,19, wiki appariée dégradée) ; N
 - PASSE 115 + FIX INTERLINGUA/N3-COURT — 115 portes : 111 vertes, 2 tolérées (indice 876 s, melange 108 s), 2 transitoires corrigées et rejouées vertes : interlin
+- BILAN NUIT AUTONOME 20/12 19:45 → 21/12 08:00 — P0 natif/porte 115/modèle complet (9,5e-6) ; R31 curriculum 11/24+9/24 et copie 11/24+10/24 (72/72 sur 2 graines
 

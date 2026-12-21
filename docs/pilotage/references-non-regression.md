@@ -1,11 +1,11 @@
 # Références de non-régression
 
 > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
-> passe complète : **21/12 (01 h 53 → 03 h 59) — 115 portes, 111 vertes, 4 rouges** :
-> `indice` (876 s) et `melange` (108 s) tolérées ; 2 transitoires corrigées et rejouées vertes
-> (`interlingua` : filtre blocs ``` + test encodeur_reel n=90 ; `n3-court` : mesure CV rejouée
-> 4–5 %) → **113 vertes / 2 tolérées effectif** ; `porte-bloc-fonctionnel` verte 4 s. Le disque
-> porte **115 portes**. **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).
+> passe complète : **21/12 (04 h 10 → 06 h 16) — 115 portes, 112 vertes, 3 rouges** :
+> `indice` (875 s) et `melange` (107 s) tolérées ; `n3-court` transitoire (CV 16 % de gigue de
+> lancement) corrigée par seuil CV 25 % et rejouée verte 2× (0,69×) → **113 vertes / 2 tolérées
+> effectif**. Le disque porte **115 portes**. **Charger** dès qu'une porte est rouge ; l'état
+> courant est dans [`en-cours.md`](en-cours.md).
 
 ## 1. Ce qui se vérifie en une commande
 
@@ -54,6 +54,10 @@ de ce tableau est une régression : on la corrige avant de continuer.
 
 ## 5. Les passes précédentes
 
+- **Passe complète du 21/12 (04 h 10 → 06 h 16)** : **115 portes, 112 vertes, 3 rouges** —
+  `indice` (875 s) et `melange` (107 s) tolérées ; `n3-court` (CV 16 % → seuil 25 %, rejouée
+  verte 2× à 0,69×) corrigée et rejouée → 113/2 effectif ; `interlingua` verte (42,5 s) ;
+  `porte-bloc-fonctionnel` verte 4 s ; journal `work/portes-1221-04h10/registre.txt`.
 - **Passe complète du 21/12 (01 h 53 → 03 h 59)** : **115 portes, 111 vertes, 4 rouges** —
   `indice` (876 s) et `melange` (108 s) tolérées ; `interlingua` (filtre blocs de code
   markdown + test torch encodeur_reel n=90) et `n3-court` (CV 4–5 % au rejeu) corrigées

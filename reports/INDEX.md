@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1242 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1243 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -702,6 +702,7 @@
 | [rapport-nic-etat-ports.md](rapport-nic-etat-ports.md) | Le NIC ne voit pas le lien : ports admin UP, sans carrier, `phys_state Disabled` |
 | [rapport-nli-francais-dur.md](rapport-nli-francais-dur.md) | Le NLI français plus dur que XNLI : DACCORD +26,9, GQNLI +56,7 — et le 1,5 B bat le 3 B |
 | [rapport-nuit-21-22.md](rapport-nuit-21-22.md) | La nuit du 21 au 22 novembre — ce qui a été mesuré, écrit, committé |
+| [rapport-nuit-autonome-1221.md](rapport-nuit-autonome-1221.md) | Nuit autonome 20/12 19:45 → 21/12 08:00 — P0 natif/porte 115/modèle complet, R31 curriculum/copie, N2 48k (test>val), N1 lr 5e-6 répliqué, 2 passes 115 → 113/2 effectif |
 | [rapport-nuit-palier1-110k.md](rapport-nuit-palier1-110k.md) | La nuit du 20-21/11 : le palier 1 à 110 000 pas, et ce que les vals disent vraiment |
 | [rapport-nuit-wikibig.md](rapport-nuit-wikibig.md) | La nuit du 19-20/11 : `wiki_big` seul, 110 000 pas — le corpus de 1 Go qui bat le mélange |
 | [rapport-ocr-campagne.md](rapport-ocr-campagne.md) | La campagne OCR du dossier vivant — 285 textes sur 1 232 « sans texte » (fini) |

@@ -1,0 +1,230 @@
+{
+ "schema": "drave.nuit-autonome-1221",
+ "version": 1,
+ "date": "2026-12-21",
+ "ligne": "H/A/N/R — nuit autonome",
+ "verdict": "FENETRE AUTONOME 19:45 -> 08:00 TENUE — P0 natif/porte 115/modele complet, R31 supervision/curriculum/copie, N2 40k/48k (val 2,6898/test 2,6904, test>val), N1 lr5e-6 2 graines positif partiel replique, 2 passes 115 portes -> 113/2 effectif apres corrections ; aucun humain",
+ "fenetre": {
+  "debut": "2026-12-20T19:45:00-05:00",
+  "fin_minimale": "2026-12-21T08:00:00-05:00",
+  "travaux_termines": "2026-12-21T06:17:00-05:00",
+  "veille_finale": "jusqu a 08:00"
+ },
+ "p0": {
+  "porte_115": {
+   "outil": "tools/porte-bloc-fonctionnel.sh",
+   "resultat": "verte 4,1 s ; P1-P6 ; 181 tests Rust, 19 Python P0",
+   "rapport": "reports/rapport-bloc-fonctionnel-porte-natif.md"
+  },
+  "profils": {
+   "matriciel": "dense f64",
+   "natif": "evenementiel creux (listes des non-nuls)",
+   "ecart": "0,0 vs reference Python sur MLP 224->2304->224 ; meme SHA trace 993ec1cd...e7d9",
+   "rejeu": "SHA identique"
+  },
+  "modele_complet": {
+   "outil": "Native::open/Native::ffn + tools/bloc_fonctionnel_modele.py",
+   "variante": "b0 FFN dense bf.b0.* 51 418 204 o",
+   "logits": "256 logits ; ecart max Rust vs Python dense 9,5367e-6 (bruit f32 base 9,5367e-6) ; ecart vs base 3,2021 (FFN dense != route k-WTA)",
+   "corpus": "6 prompts ; ecart variante max 1,1444e-5 <= bruit base 1,5259e-5",
+   "gguf": "toujours refuse nommement",
+   "rapport": "reports/rapport-bloc-fonctionnel-modele-complet.md"
+  },
+  "commits": [
+   "172d7c8e3",
+   "e219fed83",
+   "a019f8480",
+   "d6479f535"
+  ]
+ },
+ "r31": {
+  "supervision_refus": {
+   "seed1": {
+    "test": 10,
+    "controles": 72,
+    "code_cible": 0,
+    "resumer_contenu": 0
+   },
+   "seed2": {
+    "test": 8,
+    "controles": 71,
+    "code_cible": 0,
+    "note": "typo inconnnu"
+   },
+   "verdict": "mitige"
+  },
+  "curriculum_200_negatifs": {
+   "seed1": {
+    "test": 11,
+    "controles": 72,
+    "code_cible": 0,
+    "resumer_contenu": 0
+   },
+   "seed2": {
+    "test": 9,
+    "controles": 72,
+    "code_cible": 0,
+    "resumer_contenu": 0
+   },
+   "verdict": "critere primaire reussi sur 2 graines"
+  },
+  "copie_lecture_508": {
+   "seed1": {
+    "test": 11,
+    "controles": 72,
+    "code_cible": 0,
+    "resumer_contenu": 0
+   },
+   "seed2": {
+    "test": 10,
+    "controles": 72,
+    "code_cible": 0,
+    "resumer_contenu": 0
+   },
+   "train_n": 1389,
+   "collisions_eval": 0,
+   "verdict": "leger +1 test, pas de gain contenu"
+  },
+  "etat": "R31 non resolu (10-11/24 loin de >=80 %, resumer contenu 0/6) ; prochaine : lecture ciblee distracteurs/contrastif",
+  "rapports": [
+   "reports/rapport-r31-supervision.md",
+   "reports/rapport-r31-curriculum.md",
+   "reports/rapport-r31-copie.md"
+  ]
+ },
+ "n2": {
+  "40k": {
+   "val": 2.7087,
+   "test": 2.7068,
+   "appariee": [
+    2.8461,
+    2.695,
+    2.8083
+   ],
+   "test_le_val": true
+  },
+  "48k": {
+   "val": 2.6898,
+   "test": 2.6904,
+   "appariee": [
+    2.8332,
+    2.7182,
+    2.8052
+   ],
+   "test_superieur_val": true,
+   "marge_test_val": 0.0006,
+   "ecart_val_ref10": 0.0063,
+   "ecart_test_ref10": -0.0464,
+   "manque_porte_2_5": 0.1898,
+   "duree_train_s": 5919,
+   "verdict": "progres et split retabli ; wiki appariee degradee ; porte 2,5 loin"
+  },
+  "rapports": [
+   "reports/rapport-n2-large-40k.md",
+   "reports/rapport-n2-large-48k.md"
+  ]
+ },
+ "n1": {
+  "24k_lr1e-5": {
+   "reel": 16,
+   "reel_f1": 0.5366,
+   "naturel": 48,
+   "naturel_f1": 0.4673,
+   "externe": 55,
+   "externe_f1": 0.4124,
+   "gabarits_200": [
+    196,
+    192
+   ],
+   "verdict": "plateau/negatif exact reel"
+  },
+  "24k_lr5e-6": {
+   "seed1": {
+    "reel": 16,
+    "reel_f1": 0.5394,
+    "naturel": 57,
+    "naturel_f1": 0.4757,
+    "externe": 59,
+    "gabarits_200": [
+     199,
+     192
+    ]
+   },
+   "seed2": {
+    "reel": 17,
+    "reel_f1": 0.5671,
+    "naturel": 47,
+    "naturel_f1": 0.4648,
+    "externe": 58,
+    "gabarits_200": [
+     199,
+     193
+    ]
+   },
+   "moyenne_2_graines": {
+    "reel": 16.5,
+    "reel_f1": 0.553,
+    "naturel": 52,
+    "externe": 58.5
+   },
+   "verdict": "positif partiel replique nature/externe/gabarits/F1 ; reel exact sous 16k (16,5 vs 18,5) ; 50 % loin"
+  },
+  "rapports": [
+   "reports/rapport-n1-40k-20x-24k.md",
+   "reports/rapport-n1-40k-20x-24k-lr5e6.md",
+   "reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md"
+  ]
+ },
+ "validations": {
+  "passe_1": {
+   "date": "2026-12-21 01:53 -> 03:59",
+   "portes": 115,
+   "vertes": 111,
+   "rouges": 4,
+   "detail": "indice 876 s + melange 108 s tolerees ; interlingua (filtre blocs ``` + test torch n_reel=90) et n3-court (CV 4-5 % au rejeu) corrigees/rejouees vertes",
+   "journal": "work/portes-1221-01h53/registre.txt"
+  },
+  "passe_2": {
+   "date": "2026-12-21 04:10 -> 06:16",
+   "portes": 115,
+   "vertes": 112,
+   "rouges": 3,
+   "detail": "indice 875 s + melange 107 s tolerees ; n3-court CV 16 % transitoire -> seuil CV 25 % (gigue de lancement) et rejouee verte 2x (0,69x)",
+   "journal": "work/portes-1221-04h10/registre.txt"
+  },
+  "effectif_apres_correction": "113 vertes / 2 tolerees sur 115",
+  "autres": "docs/revue/taille/tableaux/journal/backlog/schemas verts ; tests Rust 181 ; tests Python P0 19 ; R31 14 ; interlingua 128+2",
+  "compteurs_finaux": {
+   "fiches": 1246,
+   "json": 1723,
+   "docs": 166,
+   "portes": 115,
+   "chapitres": 8
+  }
+ },
+ "commits_cles": [
+  "d6479f535",
+  "172d7c8e3",
+  "e219fed83",
+  "a019f8480",
+  "833ba4652",
+  "25e9c06f1",
+  "d45925fea",
+  "41f217729",
+  "2bb3199a9",
+  "6ab6382e3",
+  "a1d26e3bc",
+  "0113cfb9f"
+ ],
+ "limites": [
+  "R31 10-11/24, resumer 0/6 ; N1 reel exact 16-17/61 sous 16k, 50 % loin ; N2 porte 2,5 manque 0,19, wiki appariee degradee, marge test>val 0,0006 ; P0 GGUF et trace de surface modele restent ; A5.4 bloque materiel ; deux passes 115 ont necessite corrections transitoires (interlingua, n3-court) rejouees vertes"
+ ],
+ "suivant": [
+  "R31 lecture ciblee distracteurs/contrastif",
+  "N2 56k/curriculum vers val 2,6835 puis porte 2,5",
+  "N1 objectif contrastif/corpus reel cible",
+  "P0 trace surface modele/GGUF",
+  "A5.4 en attente materielle"
+ ],
+ "date_mesure": "2026-12-21T06:17:00-0500"
+}
