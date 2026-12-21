@@ -55759,3 +55759,51 @@ Created file
 ⏵ Je raccourcis `en-cours` (T0 4 044 > 4 000 mots) et README (2 801 > 2 800), valide puis committe le bilan de nuit
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('reports/README.md'); t=p.read_text()\n# find and shorten one phrase\nfor a,b in [('(exhaustif).','.'),('par famille',''),('Les fiches','Fiches')]:\n if len(t.split())>2800 and a in t:\n  t=t.replace(a,b,1)\np.write_text(t)\np=pathlib. … [2573 caractères tronqués]`
+
+  ```
+2799 reports/README.md
+  en-cours · 206 mots · 7 sections · 1 session(s) · 0 puces · 0 questions
+  ❌ 15 anomalie(s) :
+     · section absente : « Ce qui est en cours »
+     · section absente : « Les chiffres de l'état »
+     · section absente : « Les chantiers et leurs bloquants »
+     · section absente : « Ce qui reste »
+     · section absente : « Les questions ouvertes »
+     · section absente : « La carte »
+     · session « Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)* » ne dit pas « **Ce que font les autres** »
+     · session « Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)* » ne dit pas « **Prochaine action** »
+     · session « Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)* » ne dit pas « **Bloquants** »
+     · session « Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)* » ne dit pas « **Journal** »
+     · « Les chantiers et leurs bloquants » ne couvre pas **A — le moteur**
+     · « Les chantiers et leurs bloquants » ne couvre pas **B — l'intelligence**
+     · « Les chantiers et leurs bloquants » ne couvre pas **N — le natif**
+     · « Les chantiers et leurs bloqu
+… [979 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Erreur : mon regex a tronqué `en-cours.md` (206 mots) ; je le restaure depuis `0113cfb9f`, réapplique les mises à jour ligne par ligne, valide et corrige le commit
+
+- **bash** `{"command": "git show 0113cfb9f:docs/pilotage/en-cours.md > docs/pilotage/en-cours.md; python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitlines()\nout=[]\nfor l in lines:\n if l.startswith('**Mis à jour :'):\n  l='**Mis à jour : 2026-12-21, 06  … [2383 caractères tronqués]`
+
+  ```
+en-cours · 1749 mots · 7 sections · 2 session(s) · 8 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1246 fiche(s) · 1723 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7224 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+## s/v7...origin/s/v7
+ M docs/pilotage/en-cours.md
+1749 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ `en-cours` restauré (1 749 mots, 1 246/1 723, validateurs verts) ; je corrige le commit, pousse, puis rejoue les portes ciblées finales
+
+- **bash** `{"command": "git add docs/pilotage/en-cours.md; git commit -m \"FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)\" | tail -3; git push origin s/v7 2>&1 | tail -2; echo PUSH:${PIPESTATUS[0]}; python3 tools/taille_documen … [510 caractères tronqués]`

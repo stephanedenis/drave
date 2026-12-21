@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 68.9 h |
+| Durée | 69.0 h |
 | Tours | 25 |
-| Messages | 2019 |
-| Appels d'outils | 2711 |
+| Messages | 2021 |
+| Appels d'outils | 2713 |
 | Fichiers touchés | 198 |
-| Commandes | 1768 |
+| Commandes | 1770 |
 | Sous-agents | 76 |
-| Commits | 82 |
+| Commits | 83 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*298 appels d'outils.* Actions notables :
+*300 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 256 autres
+- … et 258 autres
 
 **Synthèse produite :**
 
-⏵ Je raccourcis `en-cours` (T0 4 044 > 4 000 mots) et README (2 801 > 2 800), valide puis committe le bilan de nuit
+⏵ `en-cours` restauré (1 749 mots, 1 246/1 723, validateurs verts) ; je corrige le commit, pousse, puis rejoue les portes ciblées finales
 
 ## 3. Travail accompli
 
@@ -1411,7 +1411,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1728 autres
+- … et 1730 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1641,4 +1641,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - N2 48K + N1 LR 5E-6 SEED2 — N2 48k val 2,6898 / test 2,6904 (test>val rétabli, réf. 10 époques val à 0,0063, porte 2,5 manque ~0,19, wiki appariée dégradée) ; N
 - PASSE 115 + FIX INTERLINGUA/N3-COURT — 115 portes : 111 vertes, 2 tolérées (indice 876 s, melange 108 s), 2 transitoires corrigées et rejouées vertes : interlin
 - BILAN NUIT AUTONOME 20/12 19:45 → 21/12 08:00 — P0 natif/porte 115/modèle complet (9,5e-6) ; R31 curriculum 11/24+9/24 et copie 11/24+10/24 (72/72 sur 2 graines
+- FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)" | tail -3; git push origin s/
 
