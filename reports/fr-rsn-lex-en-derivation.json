@@ -1,0 +1,133 @@
+{
+ "schema": "drave.fr-rsn-lex-en-derivation",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "langue": "eng",
+ "regles": {
+  "flexions": "inchangées (F4/F4-bis)",
+  "derivations_nom": [
+   "-ness",
+   "-ity",
+   "-ment",
+   "-ation (→ -ate)",
+   "-tion/-sion (→ +t/+e, stem ≥ 5)"
+  ],
+  "derivations_adj": [
+   "-ful",
+   "-less",
+   "-able",
+   "-ible",
+   "-ous (base ≥4, pas u)",
+   "-ive",
+   "-al",
+   "-er/-est (base ADJ/ADV)"
+  ],
+  "controle": "dérivation seulement si POS heuristique du mot observé = NOUN (noms) ou ADJ (adjectifs) ; bases et règles inchangées sinon"
+ },
+ "avant": {
+  "semantique_chrf_macro": 49.7316,
+  "semantique_nu_chrf_macro": 26.11,
+  "couverture_moyenne": 0.4684,
+  "inconnu_moyen": 0.5316,
+  "table_entrees": 174
+ },
+ "apres": {
+  "semantique_chrf_macro": 49.8193,
+  "semantique_nu_chrf_macro": 26.2396,
+  "couverture_moyenne": 0.4799,
+  "inconnu_moyen": 0.5201,
+  "table_entrees": 174,
+  "miroir_hash_semantique": 3,
+  "complet_exact": 3
+ },
+ "delta": {
+  "semantique_chrf_macro": 0.0877,
+  "semantique_nu_chrf_macro": 0.1296,
+  "couverture_moyenne": 0.0115
+ },
+ "documents": [
+  {
+   "id": "udhr_en",
+   "couverture": 0.603,
+   "inconnu": 0.397,
+   "confiance": 0.1773,
+   "morphologie": 79,
+   "semantique_chrf": 42.8024,
+   "semantique_nu_chrf": 25.6698,
+   "miroir_hash_semantique": true
+  },
+  {
+   "id": "alice_en",
+   "couverture": 0.4397,
+   "inconnu": 0.5603,
+   "confiance": 0.1356,
+   "morphologie": 1178,
+   "semantique_chrf": 58.7651,
+   "semantique_nu_chrf": 29.7716,
+   "miroir_hash_semantique": true
+  },
+  {
+   "id": "romeo_en",
+   "couverture": 0.3971,
+   "inconnu": 0.6029,
+   "confiance": 0.1225,
+   "morphologie": 871,
+   "semantique_chrf": 47.8905,
+   "semantique_nu_chrf": 23.2774,
+   "miroir_hash_semantique": true
+  }
+ ],
+ "t2": {
+  "avant": {
+   "couverture_en": 0.4314,
+   "semantique_en": 49.1145,
+   "nu_en": 21.6417,
+   "table_en": 180
+  },
+  "apres": {
+   "couverture_en": 0.4358,
+   "inconnu_en": 0.5642,
+   "confiance_en": 0.1372,
+   "semantique_en": 49.1363,
+   "nu_en": 21.6715,
+   "table_en": 181
+  },
+  "controles": {
+   "fuite_en": 0,
+   "de_es_refuses": {
+    "de": "FR_RSN_LANGUE",
+    "es": "FR_RSN_LANGUE"
+   },
+   "miroir_hash_en": 1.0
+  }
+ },
+ "controle_negatif_sans_pos": {
+  "source": "prototype avant filtrage POS (comptage de jetons résolus)",
+  "udhr_en": 24,
+  "alice_en": 151,
+  "romeo_en": 194,
+  "exemples_faux": [
+   "better→bet",
+   "master→mast",
+   "peter→pet",
+   "hatter→hat",
+   "dinner→din",
+   "mansion→mane"
+  ],
+  "avec_pos": {
+   "udhr_en": 19,
+   "alice_en": 37,
+   "romeo_en": 49
+  },
+  "decision": "filtrage POS conservé ; dérivation non gatée rejetée"
+ },
+ "limites": [
+  "Gain faible : +0,09 chrF sémantique macro, +1,15 pt de couverture ; pas de gold humain.",
+  "Les vecteurs de base sont réutilisés comme approximation du sens dérivé (pas de sémantique de dérivation propre).",
+  "Faux positifs rares possibles (ex. position→posit, posterity→poster) malgré le filtre POS.",
+  "POS heuristique anglais ; 3 documents F2 et 5 721 paragraphes EN T2 ; lexique Panini externe.",
+  "La dérivation n’est appliquée qu’au pack en ; le français et le codec compact ne changent pas.",
+  "Le ridge reste non retenu ; le défaut en reste morphologie (flexions + dérivations contrôlées)."
+ ]
+}

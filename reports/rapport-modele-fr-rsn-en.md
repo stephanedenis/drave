@@ -1,19 +1,19 @@
-# FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 49,73
+# FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 49,82
 
 > **Ligne de roadmap** : **F2** (fr-RSN, portabilité linguistique) · **Date** : 2026-12-21
 > **Verdict** : ✅ **le même moteur structure/style, avec un pack `en` seulement, analyse et
 > réalise trois documents anglais complets** (UDHR EN, Alice EN, Roméo EN) : **RSN valide
 > 3/3**, **complet exact 3/3** (chrF 100,00), **structure de lignes 3/3**, **miroir hash
 > 3/3**, **décodage compact identique 3/3** ; le mode **`semantique` sans formes de contenu
-> atteint chrF macro 49,73** contre **26,11** pour l'ablation `semantique_nu` (même protocole),
+> atteint chrF macro 49,82** contre **26,24** pour l'ablation `semantique_nu` (même protocole),
 > avec **3/3 lignes**, **3/3 hash** et **accord d'atomes 1,000 / POS 1,000**. La sonde de style
 > universelle (3 classes) donne **100 %** en leave-one-out (hasard 33,3 %, nul permuté
 > 33,0 % ± 26,0 %, max 91,7 %, p = 0,005). **Limites** : lexique V14 anglais Panini de 7 542
-> mots seulement (couverture 39,4–57,4 % des mots de contenu (morphologie par défaut, F4-bis), `inconnu` 42,6–60,6 %, confiance
-> 0,12–0,17) ; POS heuristique anglaise ; 3 documents, pas de gold humain ; le pack `en` lit
+> mots seulement (couverture 39,7–60,3 % des mots de contenu (morphologie par défaut + dérivation F6), `inconnu` 39,7–60,3 %, confiance
+> 0,12–0,18) ; POS heuristique anglaise ; 3 documents, pas de gold humain ; le pack `en` lit
 > le décomposeur Panini externe au dépôt ; `sans_style` casse la tokenisation des tirets
 > cadratins (`—` → `-`) sur Alice/Roméo EN (limite du tokenizer, pas du mode complet).
-> **Mise à jour F4-bis (21/12)** : la **morphologie** est activée par défaut (couverture 39,4–57,4 %, chrF sémantique **49,73** au lieu de 48,75, hash 3/3) ; voir [`rapport-fr-rsn-lex-en-bis.md`](rapport-fr-rsn-lex-en-bis.md).
+> **Mise à jour F6 (21/12)** : morphologie par défaut + **dérivation F6** (couverture 39,7–60,3 %, chrF sémantique **49,82** au lieu de 48,75, hash 3/3) ; voir [`rapport-fr-rsn-lex-en-derivation.md`](rapport-fr-rsn-lex-en-derivation.md).
 > **JSON** : [`fr-rsn-en.json`](fr-rsn-en.json) · **Outil** : [`../tools/fr_rsn.py`](../tools/fr_rsn.py) ·
 > **Tests** : [`../tools/tests/test_fr_rsn.py`](../tools/tests/test_fr_rsn.py) (17 tests) ·
 > **Spécification** : [`../docs/implantation/fr-rsn.md`](../docs/implantation/fr-rsn.md).
@@ -55,17 +55,17 @@ Aucun lexique français n'est lu par `analyser_en` / `construire_table_realisati
 
 | document | RSN valide | atomes du corps | couverture | inconnu | confiance | Ł3 vrai/inconnu/faux | JSON compact (o) | JSON/source | compact/source | ms analyse |
 |---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
-| `udhr_en` | oui | 12 | 0,5742 | 0,4258 | 0,1695 | 11 / 3 / 0 | 149 074 | 17,99× | 1,473× | 22,9 |
-| `alice_en` | oui | 12 | 0,4369 | 0,5631 | 0,1348 | 11 / 3 / 0 | 3 738 572 | 24,73× | 1,509× | 459,1 |
-| `romeo_en` | oui | 12 | 0,3940 | 0,6060 | 0,1215 | 11 / 3 / 0 | 3 642 534 | 25,21× | 1,569× | 541,9 |
+| `udhr_en` | oui | 12 | 0,6030 | 0,3970 | 0,1773 | 11 / 3 / 0 | 149 127 | 18,00× | 1,466× | 24,1 |
+| `alice_en` | oui | 12 | 0,4397 | 0,5603 | 0,1356 | 11 / 3 / 0 | 3 738 674 | 24,73× | 1,513× | 475,4 |
+| `romeo_en` | oui | 12 | 0,3971 | 0,6029 | 0,1225 | 11 / 3 / 0 | 3 642 656 | 25,21× | 1,584× | 536,5 |
 | **total / macro** | **3/3** | — | **0,3876** | **0,6124** | **0,1173** | **34 / 8 / 0** | **7 522 889** | — | **1,52× total** | **963,5** |
 
 - **RSN valide 3/3** (`rsn_codec.verifier` vide), **décodage compact identique 3/3**, JSON
-  compact 17,99–25,21× la source et conteneur compact **1,47–1,57× la source** (même codec
+  compact 18,00–25,21× la source et conteneur compact **1,47–1,58× la source** (même codec
   `FRRSNC1` que le français).
-- **La couverture lexicale anglaise est le point faible** : 39,4–57,4 % des mots de contenu
+- **La couverture lexicale anglaise est le point faible** : 39,7–60,3 % des mots de contenu
   seulement (lexique Panini de 7 542 mots, sans les mots grammaticaux) ; l'`inconnu`
-  (42,6–60,6 %) est déclaré, et 2–3 atomes restent `inconnu` en Ł3. Ce n'est pas un lexique
+  (39,7–60,3 %) est déclaré, et 2–3 atomes restent `inconnu` en Ł3. Ce n'est pas un lexique
   appris comme le français V14 (22 999 mots) : F2 mesure d'abord la **portabilité du
   moteur**, pas la qualité du lexique anglais.
 - **Blocs** : `udhr_en` 30 paragraphes ; `alice_en` 819 blocs (2 dialogue, 770 paragraphe,
@@ -85,8 +85,8 @@ Aucun lexique français n'est lu par `analyser_en` / `construire_table_realisati
 | **complet** | **100,00** | **3/3** | **3/3** | **3/3** | **3/3** | **1,000** | **1,000** |
 | `sans_style` | 96,95 | 0/3 | 0/3 | 1/3 | 1/3 | 0/1/0* | 0/1/0* |
 | `sans_structure` | 90,37 | 0/3 | 0/3 | 0/3 | 2/3 | 1/0/0* | 1/0/0* |
-| **`semantique`** | **49,73** | 0/3 | **3/3** | 1/3 | **3/3** | **1,000** | **1,000** |
-| `semantique_nu` | 26,11 | 0/3 | 3/3 | 0/3 | 3/3 | 1,000 | 1,000 |
+| **`semantique`** | **49,82** | 0/3 | **3/3** | 1/3 | **3/3** | **1,000** | **1,000** |
+| `semantique_nu` | 26,24 | 0/3 | 3/3 | 0/3 | 3/3 | 1,000 | 1,000 |
 
 *\* par document : `udhr_en` / `alice_en` / `romeo_en` ; les accords 0,0 sur `sans_style`
 d'Alice/Roméo viennent de la fusion de mots par `—` → `-` (voir § 6).*
@@ -94,8 +94,8 @@ d'Alice/Roméo viennent de la fusion de mots par `—` → `-` (voir § 6).*
 - **Complet exact 3/3** : le pack `en` est réversible par construction (formes lexicales en
   annotation, hors corps/hash RSN) comme le pack français ; le miroir RSN redonne le même
   hash (3/3) et le déterminisme est 3/3 (`analyser_en(realiser_fr(doc)) == doc`).
-- **`semantique` sans formes de contenu** : chrF macro **49,73** (UDHR 42,64 ; Alice 58,72 ;
-  Roméo 47,84), **+23,62** sur l'ablation `semantique_nu` (26,11) ; **3/3 lignes de
+- **`semantique` sans formes de contenu** : chrF macro **49,82** (UDHR 42,80 ; Alice 58,77 ;
+  Roméo 47,89), **+23,58** sur l'ablation `semantique_nu` (26,24) ; **3/3 lignes de
   structure**, **3/3 hash** et **accord d'atomes/POS 1,000** : la grammaire fermée et la
   ponctuation anglaises sont lues en annotation, les mots de contenu viennent de la table
   `(atome, POS, traits)`.
@@ -119,13 +119,13 @@ d'Alice/Roméo viennent de la fusion de mots par `—` → `-` (voir § 6).*
   **indépendants de la langue** du pack ; la p anglaise est plus faible (petit échantillon
   de 3 classes, le contrôle permuté atteint parfois 100 %).
 - **Ce que F2 ne prouve pas** : un pack linguistique de qualité (lexique 7 542 mots, pas de
-  lemmatisation, couverture 39–57 %) ; ni une généralisation à une langue non testée
+  lemmatisation, couverture 40–60 %) ; ni une généralisation à une langue non testée
   (allemand/espagnol) ; ni un transfert sémantique entre langues (fr→en reste T2/T3).
 
 ## 6. Ce qui pourrait rendre ce résultat faux
 
 1. **Le lexique anglais est petit et externe** : 7 542 mots du décomposeur Panini (chargé
-   depuis `../Panini`, hors dépôt), sans les mots grammaticaux ; la couverture de 39–57 % des
+   depuis `../Panini`, hors dépôt), sans les mots grammaticaux ; la couverture de 40–60 % des
    mots de contenu est la principale limite. Un lexique anglais entraîné comme le V14
    français changerait les degrés, l'`inconnu` et la table sémantique.
 2. **La POS anglaise est l'heuristique du bloc langue** : pas de gold anglais mesuré ici ;
@@ -142,9 +142,9 @@ d'Alice/Roméo viennent de la fusion de mots par `—` → `-` (voir § 6).*
    les degrés de style sont les mêmes règles floues que pour le français.
 5. **La table anglaise (174 entrées) vient d'un seul document** (`germinal/en.txt`, 0 ligne
    longue partagée avec le banc) et son complément suit le lexique Panini ; les formes de
-   contenu réalisées ne sont pas les mots d'origine (chrF sémantique 49,73).
+   contenu réalisées ne sont pas les mots d'origine (chrF sémantique 49,82).
 6. **Le mode complet lit `linguistique.unites`** : comme en français, c'est un test de
-   non-perte des couches, pas une génération depuis le corps seul ; `semantique_nu` (26,11)
+   non-perte des couches, pas une génération depuis le corps seul ; `semantique_nu` (26,24)
    est l'ablation de référence.
 
 ## 7. Décision et prochaine action
@@ -176,8 +176,8 @@ python3 tools/tests/test_fr_rsn.py -v
 - **Le moteur est portable, le pack est la seule pièce qui change** : 3 documents anglais
   complets, RSN valide **3/3**, complet exact **3/3**, structure lignes **3/3**, miroir hash
   **3/3**, codec compact **3/3**, déterminisme **3/3**.
-- **Le mode sémantique anglais tient** : **49,73** de chrF macro contre 26,11 pour l'ablation
+- **Le mode sémantique anglais tient** : **49,82** de chrF macro contre 26,24 pour l'ablation
   nue, 3/3 lignes et 3/3 hash, atomes/POS 1,000.
-- **La limite est le lexique** : 7 542 mots Panini, couverture 39–57 %, `inconnu` 43–61 % ;
+- **La limite est le lexique** : 7 542 mots Panini, couverture 40–60 %, `inconnu` 40–60 % ;
   c'est un pack de portabilité, pas encore un pack de production.
 - **Prochaine action** : F1a gold structure/style ; puis F3 porte/intégration.

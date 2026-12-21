@@ -1,4 +1,4 @@
-# Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,11 contre nu 18,02 / 21,64
+# Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,14 contre nu 18,02 / 21,67
 
 > **Lignes de roadmap** : **F3/T2** (fr-RSN → modules langue de traduction) et **T2** (partiel) · **Date** : 2026-12-21
 > **Verdict** : ✅ **les modules T2 `fr` et `en` existent et passent le contrat d'analyse et de
@@ -7,7 +7,7 @@
 > (4 739/4 739 et 5 721/5 721), **réalisation complète exacte 100 %** (chrF 100,00) ; en
 > réalisation **sémantique** (sans formes de contenu, table apprise sur le **train T0**
 > seulement, fuite de lignes longues **0**), chrF moyen **FR 44,09** contre **18,02** en
-> `semantique_nu` (**+26,07**) et **EN 49,11** contre **21,64** (**+27,47**) ; lignes de
+> `semantique_nu` (**+26,07**) et **EN 49,14** contre **21,67** (**+27,46**) ; lignes de
 > structure identiques 4 739/4 739 (FR) et 5 406/5 721 (EN, 94,49 %), miroir hash 100 %,
 > accord d'atomes 1,000, déterminisme 50/50 sur échantillon. **Langues non couvertes** :
 > `de` et `es` sont **refusées** nommément (`FR_RSN_LANGUE`) — 1 425 exemples `de` et 2 023
@@ -15,10 +15,10 @@
 > de fr-RSN) — critère T2 encore ouvert. **Dispositif** : module
 > [`../tools/traduction_rsn_t2_fr_rsn.py`](../tools/traduction_rsn_t2_fr_rsn.py) ;
 > tables `(atome, POS, traits) → forme` apprises sur le train T0 (3,42 Mo FR, 3,95 Mo EN ;
-> 117 et 180 entrées), évaluation sur texte source en langue (pas traduction) ;
+> 117 et 181 entrées), évaluation sur texte source en langue (pas traduction) ;
 > **contrôles** : ablation `semantique_nu`, langues refusées, fuite train/test 0,
 > déterminisme. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact par
-> construction ; couverture lexicale 57,28 % FR / 43,14 % EN ; la table T0 est une
+> construction ; couverture lexicale 57,28 % FR / 43,58 % EN ; la table T0 est une
 > réalisation, pas un décodeur de traduction ; 3 documents du banc fr-RSN ne sont pas T0.
 > **JSON** : [`fr-rsn-t2.json`](fr-rsn-t2.json) ·
 > **Spécification** : [`../docs/implantation/modules-langue-fr-rsn.md`](../docs/implantation/modules-langue-fr-rsn.md) ·
@@ -53,26 +53,26 @@ La spécification d'implantation est dans
 exemples) ; paragraphes uniques du split **test** : texte source `en` (tous les fichiers)
 et texte cible `fr` (12 paires en→fr) ; **tables apprises sur le split train T0**
 uniquement (3 418 152 o FR, 3 948 132 o EN), jamais sur le test ; contrôle de fuite par
-lignes longues (≥ 40 car.) **0** dans les deux langues ; durée totale **88,5 s** CPU
-(dont construction des tables 12,2 s + 13,9 s).
+lignes longues (≥ 40 car.) **0** dans les deux langues ; durée totale **92,0 s** CPU
+(dont construction des tables 12,1 s + 14,6 s).
 
 | métrique | **FR** (4 739 paragraphes) | **EN** (5 721 paragraphes) |
 |---|---:|---:|
 | octets test | 1 106 487 | 1 308 551 |
 | RSN valides | **4 739 / 4 739 (100 %)** | **5 721 / 5 721 (100 %)** |
 | jetons du corps | 221 214 | 282 342 |
-| **couverture lexicale moyenne** | **0,5728** | **0,4314** |
-| inconnu / confiance moyens | 0,4272 / 0,1665 | 0,5686 / 0,1359 |
+| **couverture lexicale moyenne** | **0,5728** | **0,4358** |
+| inconnu / confiance moyens | 0,4272 / 0,1665 | 0,5642 / 0,1372 |
 | déterminisme (50 par.) | 50 / 50 | 50 / 50 |
 | **réalisation complète exacte** | **4 739 / 4 739 (100 %)** | **5 721 / 5 721 (100 %)** |
 | chrF complet moyen | 100,00 | 100,00 |
-| **réalisation sémantique chrF moyen** | **44,09** | **49,11** |
+| **réalisation sémantique chrF moyen** | **44,09** | **49,14** |
 | lignes de structure identiques (sém.) | 4 739 / 4 739 (100 %) | 5 406 / 5 721 (94,49 %) |
 | miroir hash identique (sém.) | 4 739 / 4 739 (100 %) | 5 721 / 5 721 (100 %) |
 | accord d'atomes moyen (sém.) | 1,000 | 1,000 |
-| **`semantique_nu` chrF moyen** | **18,02** | **21,64** |
-| **delta sémantique − nu** | **+26,07** | **+27,47** |
-| table (entrées) | 117 | 180 |
+| **`semantique_nu` chrF moyen** | **18,02** | **21,67** |
+| **delta sémantique − nu** | **+26,07** | **+27,46** |
+| table (entrées) | 117 | 181 |
 
 ## 3. Contrôles
 
@@ -80,7 +80,7 @@ lignes longues (≥ 40 car.) **0** dans les deux langues ; durée totale **88,5 
 |---|---|
 | langues `de` / `es` | refusées **`FR_RSN_LANGUE`** (test) ; 1 425 ex. `de` + 2 023 ex. `es` du test T0 **non prétendus** |
 | fuite lignes longues table train ↔ test | **0** FR, **0** EN |
-| ablation `semantique_nu` | **−26,07** FR, **−27,47** EN : la ponctuation + morphosyntaxe fermée portent le sémantique |
+| ablation `semantique_nu` | **−26,07** FR, **−27,46** EN : la ponctuation + morphosyntaxe fermée portent le sémantique |
 | déterminisme de l'analyse | 50/50 FR, 50/50 EN |
 | réalisation complète | exacte 100 % : vérifie le contrat d'aller-retour, pas la qualité linguistique |
 | `de`/`es` non couverts | aucun score calculé pour eux ; pas de langue hors corpus |
@@ -92,7 +92,7 @@ lignes longues (≥ 40 car.) **0** dans les deux langues ; durée totale **88,5 
    sémantique de 44–49 est une **reconstruction** à partir du squelette, pas une traduction.
 2. **`complet` exact par construction** : 100 % est un test de contrat (l'analyse porte
    les formes), pas une performance de génération ; le mode sémantique est la mesure utile.
-3. **Couverture lexicale** : 57,28 % FR et 43,14 % EN (test T0, paragraphes uniques) ;
+3. **Couverture lexicale** : 57,28 % FR et 43,58 % EN (test T0, paragraphes uniques) ;
    l'anglais utilise la morphologie par défaut (F4-bis), le français le lexique V14 ; les
    mots inconnus restent hors des atomes de contenu.
 4. **Table T0** : 117 entrées FR / 180 EN apprises sur 3,4/3,9 Mo de train ; elles ne
@@ -135,8 +135,8 @@ python3 tools/tests/test_traduction_rsn_t2_fr_rsn.py -v
 ## 7. Verdict
 
 - **Modules T2 `fr`/`en`** : RSN valides **10 460/10 460 (100 %)**, réalisation complète
-  exacte **100 %**, sémantique **FR 44,09** / **EN 49,11** contre `semantique_nu`
-  **18,02** / **21,64** (delta **+26,07 / +27,47**), miroir hash 100 %, déterminisme 50/50.
+  exacte **100 %**, sémantique **FR 44,09** / **EN 49,14** contre `semantique_nu`
+  **18,02** / **21,67** (delta **+26,07 / +27,46**), miroir hash 100 %, déterminisme 50/50.
 - **Contrôles** : `de`/`es` refusés (`FR_RSN_LANGUE`), fuite train/test 0, ablation
   `semantique_nu` négative ; **pas de parité Rust**.
 - **T2 partiel** : `fr`/`en` faits ; `de`/`es` et parité Rust restent ouverts.

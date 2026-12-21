@@ -1,5 +1,6 @@
 # Morphologie anglaise par défaut (F4-bis) — F2 re-mesuré : sémantique 49,73 (+0,98), couverture 46,84 % (+8,08), hash 3/3
 
+> **Suite** : la dérivation morphologique F6 est dans [`rapport-fr-rsn-lex-en-derivation.md`](rapport-fr-rsn-lex-en-derivation.md) (F2 sémantique 49,82, couverture 47,99 %) ; cette fiche reste le résultat F4-bis.
 > **Ligne de roadmap** : **F4-bis** (fr-RSN, décision morphologie par défaut) · **Date** : 2026-12-21
 > **Verdict** : ✅ **la morphologie devient le défaut du pack `en`** ; les sorties F2 sont
 > re-mesurées : chrF sémantique macro **48,75 → 49,73** (+0,98), `semantique_nu`

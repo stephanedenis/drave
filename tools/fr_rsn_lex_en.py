@@ -56,8 +56,12 @@ def normaliser_mot(mot: str) -> str:
     return mot.lower().replace("’", "'").strip()
 
 
-def candidats_morphologiques(mot: str) -> list[str]:
-    """Formes de base candidates, dans l'ordre déterministe (longueur de base ≥ 3)."""
+def candidats_morphologiques(mot: str, pos: str | None = None) -> list[str]:
+    """Formes de base candidates, dans l'ordre déterministe (longueur de base ≥ 3).
+
+    Flexions toujours essayées ; dérivations seulement si `pos` est fourni et compatible
+    (NOUN : -ness/-ity/-ment/-ation/-tion/-sion ; ADJ : -ful/-less/-able/-ible/-ous/-ive/-al/-er/-est).
+    """
     w = normaliser_mot(mot)
     cands: list[str] = []
 
@@ -88,16 +92,87 @@ def candidats_morphologiques(mot: str) -> list[str]:
             ajouter(w[:-4])
     if w.endswith("ly") and len(w) > 4:
         ajouter(w[:-2])
+
+    # Dérivations contrôlées par le POS du mot observé (heuristique anglaise).
+    if pos == "NOUN":
+        if w.endswith("ness") and len(w) > 5:
+            b = w[:-4]
+            if len(b) >= 3:
+                ajouter(b)
+                if b.endswith("i"):
+                    ajouter(b[:-1] + "y")
+        if w.endswith("ity") and len(w) > 5:
+            b = w[:-3]
+            if len(b) >= 4:
+                ajouter(b)
+                if b.endswith("i"):
+                    ajouter(b[:-1] + "y")
+        if w.endswith("ment") and len(w) > 5:
+            ajouter(w[:-4])
+        if w.endswith("ation") and len(w) > 6:
+            stem = w[:-5]
+            if len(stem) >= 4:
+                ajouter(stem + "ate")
+        elif w.endswith("tion") and len(w) > 7:
+            stem = w[:-4]
+            if len(stem) >= 5:
+                ajouter(stem + "t")
+                ajouter(stem + "e")
+        elif w.endswith("sion") and len(w) > 7:
+            stem = w[:-4]
+            if len(stem) >= 5:
+                ajouter(stem + "t")
+                ajouter(stem + "e")
+    elif pos == "ADJ":
+        for suf, minlen, allow_y in (("ful", 3, True), ("less", 3, True),
+                                      ("able", 4, True), ("ible", 4, True)):
+            if w.endswith(suf) and len(w) > len(suf) + 2:
+                b = w[:-len(suf)]
+                if len(b) >= minlen:
+                    ajouter(b)
+                    if allow_y and b.endswith("i"):
+                        ajouter(b[:-1] + "y")
+        if w.endswith("ous") and len(w) > 6:
+            b = w[:-3]
+            if len(b) >= 4 and not b.endswith("u"):
+                ajouter(b)
+                if b.endswith("i"):
+                    ajouter(b[:-1] + "y")
+        if w.endswith("ive") and len(w) > 6:
+            b = w[:-3]
+            if len(b) >= 4:
+                ajouter(b)
+                ajouter(b + "e")
+        if w.endswith("al") and len(w) > 6:
+            b = w[:-2]
+            if len(b) >= 4:
+                ajouter(b)
+                ajouter(b + "e")
+                if b.endswith("i"):
+                    ajouter(b[:-1] + "y")
+        if w.endswith("er") and len(w) > 5:
+            b = w[:-2]
+            if len(b) >= 3:
+                from tools import fr_rsn
+                if fr_rsn._heuristique()._pos("en", b)[0] in ("ADJ", "ADV"):
+                    ajouter(b)
+        if w.endswith("est") and len(w) > 6:
+            b = w[:-3]
+            if len(b) >= 3:
+                from tools import fr_rsn
+                if fr_rsn._heuristique()._pos("en", b)[0] in ("ADJ", "ADV"):
+                    ajouter(b)
     return cands
 
 
-def resoudre_morphologie(mot: str, degres: dict) -> tuple[tuple[float, ...], str] | None:
+def resoudre_morphologie(mot: str, degres: dict,
+                         pos: str | None = None) -> tuple[tuple[float, ...], str] | None:
     """Rend `(vecteur, base)` si une forme de base est au lexique, sinon `None`."""
     w = normaliser_mot(mot)
     # forme exacte avec apostrophe normalisée d'abord
     if w in degres:
         return tuple(degres[w]), w
-    for c in candidats_morphologiques(w):
+    for c in candidats_morphologiques(w, pos):
         if c in degres:
             return tuple(degres[c]), c
     return None

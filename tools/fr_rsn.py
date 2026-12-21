@@ -1330,7 +1330,7 @@ def _info_contenu_en(jetons: list[dict], extension_lexicale: str = EXTENSION_LEX
                 nb += 1
                 vec = degres_lex.get(low)
                 if vec is None and lexen is not None:
-                    resolu = lexen.resoudre_morphologie(low, degres_lex)
+                    resolu = lexen.resoudre_morphologie(low, degres_lex, pos=t["pos"])
                     if resolu is not None:
                         vec = resolu[0]
                         ext_morph += 1

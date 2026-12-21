@@ -148,13 +148,16 @@ codec sémantique ; l'empreinte est une intégrité, pas une signature.
   table anglaise (`germinal/en.txt`). API : `analyser_en`, `construire_table_realisation_en`,
   `mesurer_en` ; CLI : `--analyser-en`, `--construire-table-en`, `--mesurer-en`. Le pack
   français n'est pas lu par le pack anglais.
-- **Extension lexicale anglaise (F4/F4-bis)** : **`"morphologie"` est le défaut depuis
-  F4-bis** : formes de base par suffixe (pluriel, passé, participe, adverbe, possessif) puis
-  vecteur V14 exact de la base au lexique (`aucune` désactive, et redonne F2 48,75) ;
-  `"morphologie+modele"` ajoute un ridge de n-grammes de caractères (dernier recours,
-  signal faible, non retenu). CLI : `--extension-lex-en {aucune,morphologie,morphologie+modele}`,
-  banc : `--mesurer-lex-en`. Résultats : `reports/rapport-fr-rsn-lex-en.md` et
-  `reports/rapport-fr-rsn-lex-en-bis.md`.
+- **Extension lexicale anglaise (F4/F4-bis/F6)** : **`"morphologie"` est le défaut depuis
+  F4-bis**, enrichi par la **dérivation F6 contrôlée par POS** : flexions (possessif,
+  pluriel, passé, participe, adverbe) + dérivations noms (`-ness/-ity/-ment/-ation/-tion/-sion`)
+  et adjectifs (`-ful/-less/-able/-ible/-ous/-ive/-al/-er/-est`) uniquement si le POS
+  heuristique du mot observé correspond, puis vecteur V14 exact de la base au lexique
+  (`aucune` désactive et redonne F2 48,75) ; `"morphologie+modele"` ajoute un ridge de
+  n-grammes de caractères (dernier recours, signal faible, non retenu). CLI :
+  `--extension-lex-en {aucune,morphologie,morphologie+modele}`, banc : `--mesurer-lex-en`.
+  Résultats : `reports/rapport-fr-rsn-lex-en.md`, `reports/rapport-fr-rsn-lex-en-bis.md`
+  et `reports/rapport-fr-rsn-lex-en-derivation.md`.
 - **Ce que le modèle ne fait pas** : prédire le mot suivant, apprendre des poids, produire
   une traduction, ou reconstruire le lexique sans formes de contenu. Le mode `semantique`
   restaure la grammaire fermée et la ponctuation mais réalise les mots de contenu depuis une

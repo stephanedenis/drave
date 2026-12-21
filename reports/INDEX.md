@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1258 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1259 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -325,6 +325,7 @@
 | [rapport-fr-rsn-gold-ter.md](rapport-fr-rsn-gold-ter.md) | Gold structure final (F1a-ter) — 98,86 / 100 / 97,78 / 97,22 % sur 4 golds, 96,88 % sur gold5 aveugle |
 | [rapport-fr-rsn-gold.md](rapport-fr-rsn-gold.md) | Gold structure/style fr-RSN (F1a) — structure 87,50 % (macro F1 90,54 %, p 0,001), style 93,75 % (macro F1 96,43 %, p 0,001) |
 | [rapport-fr-rsn-lex-en-bis.md](rapport-fr-rsn-lex-en-bis.md) | Morphologie anglaise par défaut (F4-bis) — F2 re-mesuré : sémantique 49,73 (+0,98), couverture 46,84 % (+8,08), hash 3/3 |
+| [rapport-fr-rsn-lex-en-derivation.md](rapport-fr-rsn-lex-en-derivation.md) | Dérivation morphologique anglaise (F6) — couverture F2 46,84 → 47,99 %, sémantique 49,73 → 49,82, hash 3/3 ; T2 EN couverture 43,14 → 43,58 %, sémantique 49,11 → 49,14 |
 | [rapport-fr-rsn-lex-en.md](rapport-fr-rsn-lex-en.md) | Extension lexicale anglaise (F4) — morphologie : couverture 38,8 → 46,8 %, chrF sémantique +0,98, hash 3/3 ; ridge de caractères : signal faible, non retenu |
 | [rapport-frontiere-coupe.md](rapport-frontiere-coupe.md) | A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |
@@ -508,7 +509,7 @@
 | [rapport-mode-listes.md](rapport-mode-listes.md) | Drave — « mode listes » : exécuter sans GPU |
 | [rapport-mode4-lot-listes.md](rapport-mode4-lot-listes.md) | Mode 4 — le lot en listes : ÷2,3 sur les octets, et ce qu'il coûte |
 | [rapport-modele-drave.md](rapport-modele-drave.md) | DÉVELOPPER UN MODÈLE **NATIF DRAVE** — étude, et le plan pour le mesurer |
-| [rapport-modele-fr-rsn-en.md](rapport-modele-fr-rsn-en.md) | FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 49,73 |
+| [rapport-modele-fr-rsn-en.md](rapport-modele-fr-rsn-en.md) | FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 49,82 |
 | [rapport-modele-fr-rsn-v1.md](rapport-modele-fr-rsn-v1.md) | FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 40,82) |
 | [rapport-modele-fr-rsn.md](rapport-modele-fr-rsn.md) | FR-RSN — le modèle linguistique français en logique floue (CPU) : analyse fr→RSN→fr de documents complets |
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
@@ -1220,7 +1221,7 @@
 | [rapport-trace-v3.md](rapport-trace-v3.md) | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 %, pour +0,12 % de PPL au rejeu |
 | [rapport-traduction-rsn-t0.md](rapport-traduction-rsn-t0.md) | T0 — Le banc Gutenberg multilingue au paragraphe est figé : 16 paires, 26 321 paires 1:1, plancher chrF macro 23,01, fuite 0 |
 | [rapport-traduction-rsn-t1.md](rapport-traduction-rsn-t1.md) | T1 — La baseline RSN/interlingua est négative sur les 30 directions du banc V1 : chrF 15,87 contre plancher 23,33 (−7,46) ; le pivot interlingua est fidèle (11 180/11 180) mais ne transfère pas la langue |
-| [rapport-traduction-rsn-t2-fr-rsn.md](rapport-traduction-rsn-t2-fr-rsn.md) | Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,11 contre nu 18,02 / 21,64 |
+| [rapport-traduction-rsn-t2-fr-rsn.md](rapport-traduction-rsn-t2-fr-rsn.md) | Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,14 contre nu 18,02 / 21,67 |
 | [rapport-translation.md](rapport-translation.md) | Traduction mgmt → UIF confirmée : `ADDR_XR_MIF_BASE = 0x38` |
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |

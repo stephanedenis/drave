@@ -9692,3 +9692,209 @@ PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec 
 ⏵ Remplacement des pipes échappés par `∣` dans la fiche F1a-quater et commit final.
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-fr-rsn-gold-quater.md'); t=p.read_text().replace('\\\\|','∣'); p.write_text(t)\nPY\nbash tools/porte-tableaux.sh | tail -2; python3 tools/revue_documentation.py | tail -2; python3 tools/verifie_journal.py | tail -2\ngit a … [2637 caractères tronqués]`
+
+  ```
+✅ 7430 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  revue de documentation · 1261 fiche(s) · 1750 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 79 jour(s) · 529 session(s) · 5342 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[s/v7 1ab89b319] FR-RSN F1a-quater — TITRES/COUVERTURES/NUMÉRAUX : 6 GOLDS À 100 % (280/280 BLOCS), GOLD6 AVEUGLE 34/34, MACRO F1 1,000, p 0,001 ; STYLE 93,75 % ; BANCS SÉMANTIQUES/HASH/T2 INCHANGÉS, CODEC 651 028 o ; 1 261 FICHES / 1 750 JSON
+ 34 files changed, 1267 insertions(+), 200 deletions(-)
+ create mode 100644 reports/fr-rsn-gold-quater.json
+ create mode 100644 reports/fr-rsn-gold6-final.json
+ create mode 100644 reports/fr-rsn-gold6.json
+ create mode 100644 reports/rapport-fr-rsn-gold-quater.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps après F1a-quater et choix du prochain cycle (F5 style ou F6 dérivation EN).
+
+- **bash** `{"command": "date '+%H:%M'; git log --oneline -3; git status --short | head -10", "description": "Check time after quater commit", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+15:51
+1ab89b319 FR-RSN F1a-quater — TITRES/COUVERTURES/NUMÉRAUX : 6 GOLDS À 100 % (280/280 BLOCS), GOLD6 AVEUGLE 34/34, MACRO F1 1,000, p 0,001 ; STYLE 93,75 % ; BANCS SÉMANTIQUES/HASH/T2 INCHANGÉS, CODEC 651 028 o ; 1 261 FICHES / 1 750 JSON
+73145bbed FR-RSN F3/T2 — MODULES LANGUE T2 fr/en SUR LE TEST T0 : 10 460 PARAGRAPHES, RSN VALIDES 100 %, COMPLET EXACT 100 %, SÉMANTIQUE FR 44,09 / EN 49,11 vs NU 18,02 / 21,64 (+26,07 / +27,47), MIROIR HASH 100 %, FUITE 0, de/es REFUSÉS ; T2 PARTIEL ; 1 260 FICHES / 1 747 JSON / 171 DOCS
+75bfa45d5 FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES ; RIDGE NON RETENU ; 24 TESTS ; 1 259 FICHES / 1 746 JSON
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F6 : prototype de règles de dérivation morphologique anglaise et échantillon de mots résolus.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,re,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nlex=fr_rsn._instrument_en()['degres']\ndef deriv_cands(w):\n w=w.lower().replace('’',\"'\")\n degs=[]; c=[]; \n def add(x):\n  if len(x)>=3 and x not in c: c.append(x)\n # existing inf … [2061 caractères tronqués]`
+
+  ```
+_eng.txt remaining unknown token counts 281 deriv resolved Counter({'deriv': 24}) top [(4, 'penal', 'pen'), (4, 'nationality', 'national'), (3, 'personality', 'personal'), (1, 'sickness', 'sick'), (1, 'reasonable', 'reason'), (1, 'professional', 'profession'), (1, 'production', 'produce'), (1, 'peaceful', 'peace'), (1, 'operation', 'opera'), (1, 'morality', 'moral'), (1, 'jurisdictional', 'jurisdiction'), (1, 'impartial', 'impart'), (1, 'higher', 'high'), (1, 'effective', 'effect'), (1, 'available', 'avail'), (1, 'authority', 'author')]
+en.txt remaining unknown token counts 7007 deriv resolved Counter({'deriv': 151}) top [(55, 'hatter', 'hat'), (19, 'curious', 'cur'), (14, 'better', 'bet'), (7, 'business', 'busy'), (3, 'smaller', 'small'), (3, 'proper', 'prop'), (3, 'muchness', 'much'), (3, 'master', 'mast'), (3, 'longer', 'long'), (2, 'taller', 'tall'), (2, 'sorrowful', 'sorrow'), (2, 'smallest', 'small'), (2, 'shorter', 'short'), (2, 'remarkable', 'remark'), (2, 'position', 'posit'), (2, 'older', 'old'), (2, 'dreadful', 'dread'), (2, 'doubtful', 'doubt'), (2, 'dinner', 'din'), (2, 'delightful', 'delight')]
+en.txt remaining unknown token counts 8419 deriv resolved Counter({'deriv'
+… [499 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype F6 : dérivation anglaise filtrée par POS et suffixes sûrs, mesure du gain de couverture.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nlex=fr_rsn._instrument_en()['degres']; H=fr_rsn._heuristique()\ndef pos_en(w): return H._pos('en',w)[0]\ndef deriv_cands(w,pos):\n w=w.lower().replace('’',\"'\"); c=[]; order=[]\n def add … [2569 caractères tronqués]`
+
+  ```
+_eng.txt content 660 remaining unknown 0 deriv resolved 19 examples [('jurisdictional', 'jurisdiction', 'ADJ', 'NOUN'), ('effective', 'effect', 'ADJ', 'NOUN'), ('nationality', 'national', 'NOUN', 'ADJ'), ('nationality', 'national', 'NOUN', 'ADJ'), ('nationality', 'national', 'NOUN', 'ADJ'), ('nationality', 'national', 'NOUN', 'ADJ'), ('natural', 'nature', 'ADJ', 'NOUN'), ('authority', 'author', 'NOUN', 'NOUN'), ('universal', 'universe', 'ADJ', 'NOUN'), ('operation', 'operate', 'NOUN', 'NOUN'), ('personality', 'personal', 'NOUN', 'ADJ'), ('reasonable', 'reason', 'ADJ', 'NOUN'), ('sickness', 'sick', 'NOUN', 'NOUN'), ('professional', 'profession', 'ADJ', 'NOUN'), ('available', 'avail', 'ADJ', 'NOUN'), ('personality', 'personal', 'NOUN', 'ADJ'), ('production', 'product', 'NOUN', 'NOUN'), ('personality', 'personal', 'NOUN', 'ADJ'), ('morality', 'moral', 'NOUN', 'ADJ')]
+en.txt content 12443 remaining unknown 0 deriv resolved 37 examples [('remarkable', 'remark', 'ADJ', 'NOUN'), ('natural', 'nature', 'ADJ', 'NOUN'), ('natural', 'nature', 'ADJ', 'NOUN'), ('authority', 'author', 'NOUN', 'NOUN'), ('position', 'posit', 'NOUN', 'NOUN'), ('remarkable', 'remark', 'ADJ', 'NOUN'), ('business', 'bu
+… [2155 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation F6 : dérivation morphologique anglaise filtrée par POS et test aval F2.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn_lex_en.py'); s=p.read_text()\nold='''def candidats_morphologiques(mot: str) -> list[str]:\n    \"\"\"Formes de base candidates, dans l'ordre déterministe (longueur de base ≥ 3).\"\"\"\n    w = normaliser_mot(mot)\n    cands: … [9003 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 4 tests in 1.910s
+
+OK
+fr-RSN pack en · {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 49.8193, 'chrf_semantique_nu_macro': 26.2396, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 1035.96}
+JSON strict : /tmp/en-f6.json
+agg old {'chrf_semantique_macro': 49.7316, 'chrf_semantique_nu_macro': 26.11, 'miroir_hash_semantique': 3, 'complet_exact': 3}
+agg new {'chrf_semantique_macro': 49.8193, 'chrf_semantique_nu_macro': 26.2396, 'miroir_hash_semantique': 3, 'complet_exact': 3}
+udhr_en cov 0.5742 -> 0.603 ext {'mode': 'morphologie', 'lexique': 319, 'morphologie': 60, 'modele': 0} -> {'mode': 'morphologie', 'lexique': 319, 'morphologie': 79, 'modele': 0} sem 42.6437 -> 42.8024 nu 25.3924 -> 25.6698
+alice_en cov 0.4369 -> 0.4397 ext {'mode': 'morphologie', 'lexique': 4293, 'morphologie': 1143, 'modele': 0} -> {'mode': 'morphologie', 'lexique': 4293, 'morpholog
+… [321 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F6 : validation aval F2 (+0,09 chrF, couverture 47,99 %, hash 3/3) et rejeu T2 en arrière-plan.
+
+- **bash** `{"command": "python3 tools/traduction_rsn_t2_fr_rsn.py --mesurer --json /tmp/t2-f6.json >/tmp/t2-f6.out && tail -3 /tmp/t2-f6.out", "description": "Re-run T2 benchmark with F6 derivation", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet", "run_in_background": true}`
+
+  ```
+started background job bash-175
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('/tmp/en-f6.json'))\nprint('agg',r['agregat'])\nprint('probe',r['sonde_style']['justesse'],r['sonde_style']['p'])\nfor d in r['documents']:\n print(d['id'],'octets',d['rsn']['octets'],'ratio',d['rsn']['ratio_json_source'],'compact',d['rsn' … [693 caractères tronqués]`
+
+  ```
+agg {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 49.8193, 'chrf_semantique_nu_macro': 26.2396, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 1035.96}
+probe 1.0 0.0448
+udhr_en octets 149127 ratio 17.997 compact 12144 ratio_c 1.4656 ms 24.054
+  cov 0.603 inconnu 0.397 conf 0.1773 statut {'vrai': 11, 'inconnu': 3, 'faux': 0} ext {'mode': 'morphologie', 'lexique': 319, 'morphologie': 79, 'modele': 0}
+  sem 42.8024 nu 25.6698 lines True hash True
+alice_en octets 3738674 ratio 24.728 compact 228684 ratio_c 1.5126 ms 475.368
+  cov 0.4397 inconnu 0.5603 conf 0.1356 statut {'vrai': 11, 'inconnu': 3, 'faux': 0} ext {'mode': 'morphologie', 'lexique': 4293, 'morphologie': 1178, 'modele': 0}
+  sem 58.7651 nu 29.7716 lines True hash True
+romeo_en octets 3642656 ratio 25.209 compact 228952 ratio_c 1.5844 ms 536.538
+  cov 0.3971 inconnu 0.6029 conf 0.1225 statut {'vrai': 11, 'inconnu': 3, 'faux': 0} ext {'mode': 'morphologie', 'lexique
+… [368 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du rejeu T2 avec F6 et préparation de la fiche F6.
+
+- **job_output** `{"job_id": "bash-175", "wait": true, "timeout_ms": 180000}`
+
+  ```
+fr n=4739 RSN 4739 cov 0.5728 exact 1.0 chrF compl 100.0 sém 44.0907 nu 18.0176
+en n=5721 RSN 5721 cov 0.4358 exact 1.0 chrF compl 100.0 sém 49.1363 nu 21.6715
+JSON strict : /tmp/t2-f6.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Comparaison T2 avant/après F6 et extraction des valeurs à mettre à jour.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\na=json.load(open('reports/fr-rsn-t2.json')); b=json.load(open('/tmp/t2-f6.json'))\nfor l in ('fr','en'):\n print('==',l)\n for key in ['n_paragraphes_test','octets_test','octets_train_table','table']:\n  if a['resultats'][l][key]!=b['resultats'][l][key]: p … [618 caractères tronqués]`
+
+  ```
+== fr
+diff table {'entrees': 117, 'duree_s': 12.208, 'fuite_lignes_longues_train_test': 0} -> {'entrees': 117, 'duree_s': 12.1, 'fuite_lignes_longues_train_test': 0}
+diff analyse duree_analyse_s 3.948 -> 4.218
+diff realisation_complet duree_s 0.466 -> 0.5
+diff realisation_semantique duree_s 1.475 -> 1.563
+== en
+diff table {'entrees': 180, 'duree_s': 13.921, 'fuite_lignes_longues_train_test': 0} -> {'entrees': 181, 'duree_s': 14.594, 'fuite_lignes_longues_train_test': 0}
+diff analyse couverture_moyenne 0.4314 -> 0.4358
+diff analyse inconnu_moyen 0.5686 -> 0.5642
+diff analyse confiance_moyenne 0.1359 -> 0.1372
+diff analyse duree_analyse_s 4.718 -> 4.896
+diff realisation_complet duree_s 0.583 -> 0.6
+diff realisation_semantique chrf_moyen 49.1145 -> 49.1363
+diff realisation_semantique duree_s 2.121 -> 2.17
+diff ablation_semantique_nu chrf_moyen 21.6417 -> 21.6715
+diff ablation_semantique_nu delta_semantique_moins_nu 27.4728 -> 27.4648
+controles diff False {'langues_non_couvertes_refusees': {'de': 'FR_RSN_LANGUE', 'es': 'FR_RSN_LANGUE'}, 'exemples_t0_langues_non_couvertes': {'de': 1425, 'es': 2023}, 'ablation_semantique_nu': {'fr': 26.0731, 'en': 27.4728}, 'fuite_lignes_longues': {'fr':
+… [478 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F6 : mise à jour F2/T2, création du JSON et de la fiche dérivation, spécification et pilotage.
+
+- **bash** `{"command": "cp /tmp/en-f6.json reports/fr-rsn-en.json\ncp /tmp/t2-f6.json reports/fr-rsn-t2.json\npython3 - <<'PY'\nimport pathlib,json,datetime\n# F6 summary JSON\noldf2={'semantique_chrf_macro':49.7316,'semantique_nu_chrf_macro':26.11,'couverture_moyenne':0.4684,'inconnu_moyen':0.5316}\nnewf2=jso … [11381 caractères tronqués]`
+
+  ```
+F6 JSON {'semantique_chrf_macro': 49.8193, 'semantique_nu_chrf_macro': 26.2396, 'couverture_moyenne': 0.4799, 'inconnu_moyen': 0.5201, 'table_entrees': 174, 'miroir_hash_semantique': 3, 'complet_exact': 3} {'semantique_chrf_macro': 0.0877, 'semantique_nu_chrf_macro': 0.1296, 'couverture_moyenne': 0.0115} {'avant': {'couverture_en': 0.4314, 'semantique_en': 49.1145, 'nu_en': 21.6417, 'table_en': 180}, 'apres': {'couverture_en': 0.4358, 'inconnu_en': 0.5642, 'confiance_en': 0.1372, 'semantique_en': 49.1363, 'nu_en': 21.6715, 'table_en': 181}, 'controles': {'fuite_en': 0, 'de_es_refuses': {'de': 'FR_RSN_LANGUE', 'es': 'FR_RSN_LANGUE'}, 'miroir_hash_en': 1.0}}
+MISSING F2: '(chrF sémantique 49,73)'
+MISSING T2: '**FR 44,09** contre **18,02** en\n> `semantique_nu` (**+26,07**) et **EN 49,11** '
+MISSING T2: '4 **63,14 %**'
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des valeurs restantes F2/T2 après F6 et corrections ciblées.
+
+- **bash** `{"command": "grep -n \"49,73\\|26,11\\|43,14\\|0,4314\\|0,394\\|49,11\\|21,64\\|180 entrées\\|180 |\\|27,47\\|+27,47\\|36,55\\|39,4–57,4\\|42,6–60,6\" reports/rapport-modele-fr-rsn-en.md reports/rapport-traduction-rsn-t2-fr-rsn.md docs/implantation/modules-langue-fr-rsn.md | head -60", "description" … [97 caractères tronqués]`
+
+  ```
+reports/rapport-traduction-rsn-t2-fr-rsn.md:10:> `semantique_nu` (**+26,07**) et **EN 49,11** contre **21,64** (**+27,47**) ; lignes de
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F6 (dérivation EN) et mise à jour de la spécification.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-traduction-rsn-t2-fr-rsn.md'); t=p.read_text()\nt=t.replace('EN 49,11** contre **21,64** (**+27,47**)','EN 49,14** contre **21,67** (**+27,46**)')\np.write_text(t)\n# spec fr-rsn extension\np=pathlib.Path('docs/implantati … [10200 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du pilotage et des compteurs pour F6, puis revues.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# roadmap fr-rsn\np=pathlib.Path('docs/pilotage/roadmap-fr-rsn.md'); t=p.read_text()\nt=t.replace('''> [JSON](../../reports/fr-rsn-gold-quater.json)). Restent **F5** (gold de style élargi) ou\n> **F6** (dérivation morphologique anglaise) ; **T2b** `de`/ … [15729 caractères tronqués]`
+
+  ```
+1259 fiches → reports/INDEX.md
+  en-cours · 1833 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1262 fiche(s) · 1751 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2593 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7446 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5344 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale F6 (27 tests, porte) et commit.
+
+- **bash** `{"command": "python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_en.py -q 2>&1 | tail -2; python3 tools/tests/test_traduction_rsn_t2_fr_rsn.py -q 2>&1 | tail -2; bash tools/porte-fr-rsn.sh >/tmp/gate-f6. … [2757 caractères tronqués]`

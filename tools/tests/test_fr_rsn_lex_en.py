@@ -33,6 +33,19 @@ class TestLexEn(unittest.TestCase):
         self.assertEqual(lexen.resoudre_morphologie("sleeps", degres),
                          lexen.resoudre_morphologie("sleeps", degres))
 
+    def test_derivation_controlee_pos(self):
+        degres = {"happy": _vec(0), "beauty": _vec(1), "nature": _vec(2),
+                  "govern": _vec(3), "produce": _vec(4), "effect": _vec(5)}
+        self.assertEqual(lexen.resoudre_morphologie("happiness", degres, pos="NOUN")[1], "happy")
+        self.assertEqual(lexen.resoudre_morphologie("beautiful", degres, pos="ADJ")[1], "beauty")
+        self.assertEqual(lexen.resoudre_morphologie("natural", degres, pos="ADJ")[1], "nature")
+        self.assertEqual(lexen.resoudre_morphologie("government", degres, pos="NOUN")[1], "govern")
+        self.assertEqual(lexen.resoudre_morphologie("production", degres, pos="NOUN")[1], "produce")
+        self.assertEqual(lexen.resoudre_morphologie("effective", degres, pos="ADJ")[1], "effect")
+        # sans POS ou mauvais POS : pas de dérivation
+        self.assertIsNone(lexen.resoudre_morphologie("beautiful", degres))
+        self.assertIsNone(lexen.resoudre_morphologie("happiness", degres, pos="ADJ"))
+
     def test_ridge_petit_deterministe(self):
         degres = fr_rsn._instrument_en()["degres"]
         mots = sorted(degres)[:400]
