@@ -104,3 +104,40 @@ I2C `0x2A` non nul (`0x08180004`, `0x1123111D`), nul sur les cages DAC.
    AOC (type, débit, CDR/retimer), tester une boucle NIC `p6p1↔p6p2` ou un module 40G connu, puis
    comprendre `phys_state Disabled` malgré admin UP et lumière présente.
 3. Une fois le lien NIC mesuré : `ring_node`/`l4` sur les 4 cartes, forwarding P0↔P1.
+
+## 8. Diagnostic AOC (21/12) — rail QSFP à 2,68 V côté cartes, 3,25 V côté NIC
+
+> **Le chiffre.** Les deux modules AOC (`OEM QSFP-40G-SR4`) lisent leur **tension d'alimentation**
+> SFF-8636 (octets 26–27, 100 µV/lsb) à **0x68c1/0x68b4/0x68b5 = 2,680–2,683 V** dans les cages FPGA,
+> contre **0x7f00 = 3,251 V** sur `p6p1`/`p6p2`. La spec QSFP+ exige 3,135–3,465 V : les modules
+> sont **hors spec de 0,45 V** côté cartes. Le même AOC en boucle NIC↔NIC monte à 40G 2/2
+> (`carrier=1`, `speed=40000`, full duplex) ; les DAC passifs carte↔carte restent `0xA5A503E3`.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`fpga-40g-horloge-loopback.json`](fpga-40g-horloge-loopback.json).
+
+- **Mesure carte** : `i2cr1A` (pointeur I2C `0x1A`, 4 octets lus sur chaque cage) sur 1-3.2 puis
+  1-3.1, une ou quatre cartes alimentées, slots du rig puis riser 12 V avec DC-DC : toujours
+  `0x68b4`/`0x68c1` (2,680–2,683 V). Températures lues `0x12f4`/`0x13d5` = 18,95/19,83 °C.
+- **Mesure NIC** : `ethtool -m p6p1/p6p2 hex on` : octets 26–27 = `7f 00` = 3,251 V (p6p1/p6p2,
+  modules OEM QSFP-40G-SR4). Le même module alimenté par la NIC fonctionne à 40G.
+- **Conséquence module** : byte 3 (Tx LOS) = `0xF0`/`0xFF` sur les cages cartes (Tx LOS 4/4) ;
+  byte 194 = `0x00` (pas de CDR, pas de Rx squelch disable / Tx squelch disable / Rx output disable) ;
+  byte 195 = `0xDE` (Tx LOS implémenté). Le bias TX (octets 42–45) reste non nul (~8,2–8,8 mA),
+  et passe à ~11,2–11,4 mA après écriture vérifiée de `byte86=0x0F` (TxDisable) sans changement de Vcc.
+- **Côté FPGA** : statut `0xA5A503E6` ; CSR PCS `0x12` (WORD_LOCKS) = 0, `0x13` (AM_LOCKS) = 0,
+  `0x14` = `0x08`, `0x66` (CDR locked to data) intermittent `0x01`/`0x09` ; OMA NIC côté AOC
+  connecté ~−24 à −16 dBm, contre −2,09/−1,26/−1,71/−1,29 dBm en boucle NIC↔NIC.
+- **Éliminé en logiciel** : VOD 10/50/63 ; RX EQ 1/7/16 ; inversion de polarité et inversion d'ordre
+  des voies (deux côtés) ; réglages transceiver d'usine (VCCR/VCCT 1,0 V, refclk DC, EQ 7, BW full,
+  pre-tap inv) ; common mode TX 0,80 V ; power override `byte93=0x03` ; reset logiciel
+  `byte93=0x80` puis `0x03` ; tentative Page 03h squelch ; scans GPIO banques 3C et 7B bas/haut
+  (aucun changement de Vcc) ; changement de carte (1-3.1/1-3.2/1-3.3), de cage, de câble,
+  d'alimentation (slot puis riser) et carte seule alimentée.
+- **Contrôles positifs** : boucle NIC↔NIC par AOC 40G 2/2 ; 3 liens DAC carte↔carte `0xA5A503E3` ;
+  EEPROM/identité AOC lue dans les deux cages ; le même module fonctionne côté NIC à 3,25 V.
+- **Interprétation** : le rail 3,3 V arrive à **2,68 V** sur la carte (ou sur la distribution du
+  riser/rig) ; les modules actifs AOC ne fonctionnent pas sous cette tension, tandis que les DAC
+  passifs (EEPROM + cuivre) restent fonctionnels. Piste à confirmer en alimentant la carte
+  directement dans un slot PCIe de PC (hors rig) ou en mesurant le rail 3,3 V / le DC-DC du riser.
+  Ce n'est pas corrigeable par le RTL/QSF tel quel.
+

@@ -25,10 +25,23 @@
   },
   "csr_phy": {
     "acces": "status_addr 0x0040-0x007F -> PHY CSR (alt_e40_pma_sv_bridge)",
-    "0x42": {"role": "reset_control", "lu": "0x3"},
-    "0x61": {"role": "PMA serial loopback", "ecrit": "0xF", "relu": "0xF"},
-    "0x66": {"role": "rx_is_lockedtodata", "lu_loopback": "0xF"},
-    "0x67": {"role": "rx_is_lockedtoref", "lu_loopback": "0xF"}
+    "0x42": {
+      "role": "reset_control",
+      "lu": "0x3"
+    },
+    "0x61": {
+      "role": "PMA serial loopback",
+      "ecrit": "0xF",
+      "relu": "0xF"
+    },
+    "0x66": {
+      "role": "rx_is_lockedtodata",
+      "lu_loopback": "0xF"
+    },
+    "0x67": {
+      "role": "rx_is_lockedtoref",
+      "lu_loopback": "0xF"
+    }
   },
   "loopback_pma": {
     "commande": "ecriture CSR 0x61 = 0xF",
@@ -39,13 +52,29 @@
     "conclusion": "chaine MAC/PCS/PMA 40GBASE-R valide sur les 4 cartes apres correction d'horloge"
   },
   "liens_dac_carte_a_carte": [
-    {"lien": "1-3.1 QSFP1 <-> 1-3.2 QSFP0", "statut_1_3_1": "0xA5A503E3", "statut_1_3_2": "0xA5A503E3"},
-    {"lien": "1-3.2 QSFP1 <-> 1-3.4 QSFP0", "statut_1_3_2": "0xA5A503E3", "statut_1_3_4": "0xA5A503E3"},
-    {"lien": "1-3.4 QSFP1 <-> 1-3.3 QSFP0", "statut_1_3_4": "0xA5A503E3", "statut_1_3_3": "E6 lu trop tot (non confirme)"}
+    {
+      "lien": "1-3.1 QSFP1 <-> 1-3.2 QSFP0",
+      "statut_1_3_1": "0xA5A503E3",
+      "statut_1_3_2": "0xA5A503E3"
+    },
+    {
+      "lien": "1-3.2 QSFP1 <-> 1-3.4 QSFP0",
+      "statut_1_3_2": "0xA5A503E3",
+      "statut_1_3_4": "0xA5A503E3"
+    },
+    {
+      "lien": "1-3.4 QSFP1 <-> 1-3.3 QSFP0",
+      "statut_1_3_4": "0xA5A503E3",
+      "statut_1_3_3": "E6 lu trop tot (non confirme)"
+    }
   ],
   "ring": {
     "nic_p6p1": "1-3.1 QSFP0",
-    "liens": ["1-3.1 QSFP1 <-> 1-3.2 QSFP0", "1-3.2 QSFP1 <-> 1-3.4 QSFP0", "1-3.4 QSFP1 <-> 1-3.3 QSFP0"],
+    "liens": [
+      "1-3.1 QSFP1 <-> 1-3.2 QSFP0",
+      "1-3.2 QSFP1 <-> 1-3.4 QSFP0",
+      "1-3.4 QSFP1 <-> 1-3.3 QSFP0"
+    ],
     "nic_p6p2": "1-3.3 QSFP1",
     "confirmation_modules": "bias TX I2C 0x2A non nul seulement sur 1-3.1 QSFP0 (0x08180004) et 1-3.3 QSFP1 (0x1123111D), nul sur les cages DAC"
   },
@@ -61,7 +90,12 @@
       "cages_DAC": "0x00000000"
     },
     "offset_i2c": "0x22 = puissance recue ; 0x2A = bias TX (corrige), pas puissance recue",
-    "correlation_offset_0x22": {"0x22":"0x0022 -> -24.7 dBm","0x24":"0x0001 -> -40 dBm","0x26":"0x0037 -> -22.6 dBm","0x28":"0x00d4 -> -16.9 dBm"},
+    "correlation_offset_0x22": {
+      "0x22": "0x0022 -> -24.7 dBm",
+      "0x24": "0x0001 -> -40 dBm",
+      "0x26": "0x0037 -> -22.6 dBm",
+      "0x28": "0x00d4 -> -16.9 dBm"
+    },
     "inversion_voies_1_3_3": "statut 0xA5A503E6, carrier 0 (negatif)",
     "rechargement_mlx4": "sans effet"
   },
@@ -77,5 +111,56 @@
     "IP alt_e40 en OpenCore Plus (limite 1 h apres programmation)",
     "configuration NIC non modifiee (firmware 2.43.7028, mlx4_en 4.0-0)"
   ],
-  "suite": "design deux ports QSFP0+QSFP1 ; isoler NIC+AOC (compatibilite 40G reelle, boucle p6p1<->p6p2 ou module 40G connu, phys_state Disabled) ; puis ring_node/l4"
+  "suite": "Confirmer le rail 3,3 V en alimentant une carte directement dans un slot PCIe de PC (hors rig) ; si Vcc monte a ~3,25 V, retester AOC et le lien NIC 2/2 ; sinon mesurer/renover le rail 3,3 V du rig/riser ou de la carte. DAC passifs deja valides ; AOC NIС<->NIC valide 2/2.",
+  "aoc_sous_tension_2026_12_21": {
+    "mesure": "SFF-8636 Supply Voltage bytes 26-27, 100 uV/lsb, lu par I2C FPGA (i2cr1A offset 0x1A)",
+    "cote_cartes": [
+      "0x68c1 = 2,6817 V (1-3.2 QSFP0/QSFP1, rig slots)",
+      "0x68b4 = 2,6804 V / 0x68b5 = 2,6805 V (1-3.1 QSFP0/QSFP1, riser 12 V + DC-DC, carte seule)"
+    ],
+    "cote_nic": [
+      "p6p1 hex bytes26-27 = 7f 00 = 3,2512 V",
+      "p6p2 hex bytes26-27 = 7f 00 = 3,2512 V"
+    ],
+    "spec": "QSFP+ 3,135–3,465 V ; 2,68 V hors spec",
+    "module": "OEM QSFP-40G-SR4 (identique NIC et carte) ; byte3 Tx LOS=0xF0/0xFF cote cartes ; byte194=0x00 (pas de CDR/squelch disable) ; byte195=0xDE ; bias ~8,2–8,8 mA, ~11,2–11,4 mA avec byte86=0x0F verifie",
+    "fpga": {
+      "statut": "0xA5A503E6",
+      "0x12_word_locks": 0,
+      "0x13_am_locks": 0,
+      "0x14": 8,
+      "0x66_cdr": "0x01/0x09 intermittent"
+    },
+    "nic_oma_en_boucle_dbm": {
+      "ch1": -2.09,
+      "ch2": -1.26,
+      "ch3": -1.71,
+      "ch4": -1.29
+    },
+    "nic_oma_aoc_carte_dbm": "environ -24 a -16 dBm",
+    "elimine_logiciel": [
+      "VOD 10/50/63",
+      "RX EQ 1/7/16",
+      "polarite/ordre des voies inverses des deux cotes",
+      "reglages transceiver usine",
+      "TX common mode 0,80 V",
+      "byte93 power override 0x03",
+      "reset logiciel byte93 0x80 puis 0x03",
+      "Page 03h squelch (non supporte byte194=0x00)",
+      "scan GPIO banques 3C et 7B bas/haut",
+      "changement carte/cage/cable/riser/carte seule"
+    ],
+    "controles_positifs": [
+      "boucle NIC<->NIC AOC 40G 2/2 carrier=1 speed=40000",
+      "3 liens DAC carte<->carte 0xA5A503E3",
+      "meme module AOC fonctionne cote NIC a 3,251 V"
+    ],
+    "interpretation": "Rail 3,3 V a 2,68 V cote carte/rig/riser ; modules actifs AOC inoperants sous cette tension, DAC passifs OK. A confirmer en alimentant la carte directement dans un PC (slot PCIe hors rig) ou en mesurant le rail 3,3 V / DC-DC du riser.",
+    "controle_negatif": "AOC boucle NIC<->NIC fonctionne a 3,25 V ; DAC carte<->carte fonctionne dans les memes cages ; donc pas un probleme de PCS/FPGA ni de cable AOC seul.",
+    "reserves": [
+      "valeur de tension lue par le moniteur interne du module (pas de mesure au multimetre externe)",
+      "test en slot PC direct hors rig non encore realise (changement de strategie utilisateur 21/12)",
+      "la calibration du moniteur Vcc du module n'est pas relue ; deux modules et deux cages concordent"
+    ]
+  }
 }

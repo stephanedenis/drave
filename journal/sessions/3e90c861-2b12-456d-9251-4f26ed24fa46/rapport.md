@@ -7,12 +7,12 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 0.5 h |
+| Durée | 0.6 h |
 | Tours | 1 |
-| Messages | 84 |
-| Appels d'outils | 163 |
+| Messages | 88 |
+| Appels d'outils | 169 |
 | Fichiers touchés | 5 |
-| Commandes | 126 |
+| Commandes | 130 |
 | Sous-agents | 0 |
 | Commits | 1 |
 | Compactages de contexte | 0 |
@@ -20,6 +20,8 @@
 ## Objectifs déclarés
 
 - **create** — Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles négatifs et ablati
+… [80 caractères tronqués]
+- **complete** — Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles négatifs et ablati
 … [80 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -30,7 +32,7 @@
 
 ### Tour 1 — travaille sur un modèle linguistique fr-rsn en logique floue pour cpu
 
-*163 appels d'outils.* Actions notables :
+*169 appels d'outils.* Actions notables :
 
 - bash — Inspect repository status and files
 - read
@@ -46,11 +48,47 @@
 - bash — Check French corpus sizes and lexicon metadata
 - bash — Inspect RSN fuzzy block and V14 mapping interfaces
 - bash — Read native and intelligence roadmaps
-- … et 122 autres
+- … et 128 autres
 
 **Synthèse produite :**
 
-⏵ Indexation explicite des fichiers fr-RSN et création du commit de résultat.
+⏵ F0 fr-RSN livré et committé — résumé final.
+
+Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé (`94c952a7a`).
+
+\## Ce qui est livré
+
+- **`tools/fr_rsn.py`** — modèle fr→RSN→fr en logique floue, CPU seulement, sans n-gramme :
+  - **structure universelle** : 8 types de blocs flous (titre, paragraphe, vers, dialogue, liste, tableau, code, citation) ;
+  - **style universel** : 7 degrés flous + traits typographiques réversibles (apostrophe, guillemets, tiret, indentation) ;
+  - **pack français** : POS, atomes V14, couverture, `inconnu`, confiance, statut Ł3 (τ 0,01) ;
+  - RSN v0 **valide** (`rsn_codec`) ; structure/style/linguistique dans l'annotation, donc hors hash et produit ;
+  - réalisation en 4 modes : `complet`, `sans_style`, `sans_structure`, `semantique` (table `atome|POS` apprise hors banc sur `germinal/fr.txt`).
+- **Banc de 4 documents complets** : UDHR, Alice, Roméo et Juliette, `format-rsn.md` — 97 429 jetons, 4 genres.
+- **14 tests verts** (`tools/tests/test_fr_rsn.py`), portes `rsn`, `lexique`, `bloc-linguistique`, `sessions` vertes, revue documentaire/tableaux/journal/budgets OK.
+- **Fiche** : `reports/rapport-modele-fr-rsn.md` · **JSON** : `reports/fr-rsn.json` · **Spécification** : `docs/implantation/fr-rsn.md` · **Roadmap F** : `docs/pilotage/roadmap-fr-rsn.md`.
+
+\## Chiffres clés
+
+| mesure | résultat |
+|---|---:|
+| RSN valide / déterminisme | **4/4** / **4/4** |
+| aller-retour complet | **4/4 exacts, chrF 100,00** |
+| `sans_style` | chrF macro **99,37** ; hash du corps conservé 4/4 ; indentation perdue sur 3 docs |
+| `sans_structure` | chrF **85,93** ; signature de structure **0/4**, hash **0/4** |
+| `semantique` sans formes lexicales | chrF **18,63** ; atomes **1,000**, POS 99,2–100 %, lignes **4/4** |
+| sonde de style universelle | **81,25 %** LOO vs nul 26,16 % ± 16,97 % (**p = 0,005**) |
+| portabilité structure/style | Alice EN et Roméo EN, sans lexique français |
+| contrôle « blocs mélangés » | chrF 99,56–99,85 mais lignes exactes 2,7–6,7 %, structure 0/4, hash différent 4/4 → **chrF seul est aveugle à l'ordre** |
+| coût CPU | analyse **1,42 s**, réalisation **0,13 s** pour les 4 documents |
+
+\## Limites et suite
+
+4 documents seulement, pas de gold humain structure/style, mode complet réversible par construction, mode sémantique = squelette `atome|POS`, JSON 14–24× la source.  
+**Prochaine action F1** : gold structure/style + réalisation sémantique contextuelle, puis **F2** pack `en`.
+
+*Note : une autre session a
+… [81 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -106,7 +144,7 @@
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 86 autres
+- … et 90 autres
 
 ## 4. Mesures et résultats marquants
 

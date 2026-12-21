@@ -7,14 +7,14 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 46.6 h |
+| Durée | 46.7 h |
 | Tours | 5 |
-| Messages | 1185 |
-| Appels d'outils | 1461 |
+| Messages | 1199 |
+| Appels d'outils | 1475 |
 | Fichiers touchés | 10 |
-| Commandes | 1088 |
+| Commandes | 1099 |
 | Sous-agents | 3 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -171,7 +171,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ### Tour 5 — je viens de faire changement matériel. la ccarte est maintenant alimenté par un riser qui a son propre 12v avec ses dc-d … [66 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*53 appels d'outils.* Actions notables :
 
 - bash — Inspect rig USB/JTAG state after hardware/riser change
 - bash — Wait for rig boot and check USB JTAG devices
@@ -187,11 +187,11 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - bash — Locate Stratix V D5 F40 device pin/bank files
 - bash — Inspect IBIS file pin/bank format
 - bash — Extract all user I/O pins by bank from IBIS model
-- … et 21 autres
+- … et 32 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit F0 concurrent
+⏵ Attente de la fin du hook de commit
 
 ## 3. Travail accompli
 
@@ -258,7 +258,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 1048 autres
+- … et 1059 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -413,4 +413,5 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF' import pathlib p=pathlib.Path('journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -i 's/2026-12-19, 15 h 10 HNE/2026-12-19, 15 h 20 HNE/' docs/pilotage/en-cours.md; git add docs/pilotage
 - sleep 10; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git log --oneline -3; git status --short | head -30; ps -ef | grep -E "session_report|git commit|j
+- A5.4 AOC — CAUSE ISOLÉE : rail QSFP 2,68 V côté cartes vs 3,25 V NIC (hors spec 3,135–3,465 V) ; boucle AOC NIC↔NIC 40G 2/2, 3 DAC E3, AOC carte E6/TxLOS ; proc
 

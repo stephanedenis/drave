@@ -37336,3 +37336,831 @@ I2C `0x2A` non nul (`0x08180004`, `0x1123111D`), nul sur les cages DAC.
 … [1576 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Mise à jour de en-cours (A5.4) et préparation de l’index sans mélanger l’autre session
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cp docs/pilotage/en-cours.md /tmp/en-cours.other; git show HEAD:docs/pilotage/en-cours.md > /tmp/en-cours.head; python3 - <<'EOF'\nimport pathlib,re\nhead=pathlib.Path('/tmp/en-cours.head').read_text()\nwork=pathlib.Path('/tmp/en-cours … [4304 caractères tronqués]`
+
+  ```
+MISSING: - **A5.4 / A3.4** : A5.4 **reporté (décision humaine 19/12)*
+docs/implantation/fr-rsn.md
+docs/pilotage/backlog/A5.4-fpga.md
+docs/pilotage/capacites.md
+docs/pilotage/en-cours.md
+docs/pilotage/roadmap-a-moteur.md
+docs/pilotage/roadmap-fr-rsn.md
+docs/pilotage/roadmap.md
+journal/2026-12-21/README.md
+journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+reports/INDEX.md
+reports/fpga-40g-horloge-loopback.json
+reports/fr-rsn.json
+reports/rapport-fpga-40g-horloge-loopback.md
+reports/rapport-modele-fr-rsn.md
+tools/fr_rsn.py
+tools/tests/test_fr_rsn.py
+---
+ docs/implantation/fr-rsn.md                        |  137 ++
+ docs/pilotage/backlog/A5.4-fpga.md                 |    3 +-
+ docs/pilotage/capacites.md                         |    1 +
+ docs/pilotage/en-cours.md                          |   14 +-
+ docs/pilotage/roadmap-a-moteur.md                  |    2 +-
+ docs/pilotage/roadmap-fr-rsn.md                    |   58 +
+ docs/pilotage/roadmap.md                           |   19 +-
+ journal/2026-12-21/README.md                       |    1 +
+ .../3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md   |    9 +-
+ .../a1801d4d-
+… [2109 caractères tronqués]
+  ```
+
+
+  ```
+modules optiques aux extrémités NIC (`1-3.1 QSFP0`, `1-3.3 QSFP1`) sont confirmés par le **bias TX**
+I2C `0x2A` non nul (`0x08180004`, `0x1123111D`), nul sur les cages DAC.
+
+## 4. NIC et lumière (0/2 lien)
+
+- `p6p1`/`p6p2` : admin UP, `carrier=0`, `phys_state=3 Disabled`, module `QSFP-40G-SR4` (MPO),
+  `ethtool -m` : bias ~7 mA, puissance TX `0.0000 mW / -inf`.
+- **Lumière FPGA → NIC** : OMA 4/4 sur `p6p2` (module 1-3.3 QSFP1) ; `p6p1` passe de 2/4 à 3/4
+  quand 1-3.1 QSFP0 est piloté (canal 2 éteint).
+- **Lumière NIC → FPGA** (RX power QSFP, offset `0x22`) : `1-3.1 QSFP0` `0x1FF11D3B`, `1-3.3 QSFP1`
+  `0x1535099A`, cages DAC `0x00000000`.
+- **Correction I2C** : offset `0x22` = puissance reçue (2 premiers canaux) ; offset `0x2A` =
+  **bias TX**, pas puissance reçue (vérifié par corrélation dump module NIC / OMA : `0x22=0x0022`
+  → −24,7 dBm, `0x24=0x0001` → −40 dBm, `0x26=0x0037` → −22,6 dBm, `0x28=0x00d4` → −16,9 dBm).
+- **Test inversion d'ordre des voies** (QSFP1 TX/RX 0↔3, 1↔2, `e40rev`) sur `1-3.3` avec horloge
+  corrigée : statut `0xA5A503E6`, carrier 0 — négatif.
+
+## 5. Contrôles négatifs
+
+- Sans écriture `0x61`, statut `0xA5A503E6` (`lanes_deskewed=0`, `local_fault=1`) ; ave
+… [3958 caractères tronqués]
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial request: « on reprends les chantiers fpga. les cartes ont été rapprochées du cpu et ul y a un nouveau hub usb et 4 fils neufs pour la programmation. »
+- Correction: « les lumières des connecteurs optiques clignotent bien à chaque bout. il faut trouver le problème ailleurs que dans la liaison physique »
+- Latest instruction: « continue jusqu'à résolution complète »
+- User clarified AOC cables are **10Gtek AOC-QSFP-QSFP-003** (`AOC-Q1Q1-003`), not separate MPO optics/fibers.
+- User physically reconfigured several times; latest state: « Je viens de prancher 2 AOC entre la NIC et un seul FPGA pour simplifier le tout. pas de DAC, juste des AOC sur chacun de ports de chacune des cartes. » Then user moved the 2 AOCs to another FPGA card; detection showed new card `1-3.2` has both cages OEM AOC.
+- User also said no card/port numbering visible, cannot see inside card, no hardware inspection possible.
+- Active goal `goal-0fbb5570-2f42-4701-840f-c2e73103885d` revision 1: resolve A5.4 fully — diagnose/fix NIC/AOC link, obtain measured 40G links (NIC 2/2 and/or 4-card ring), write fiche/JSON/journal, update en-cours/roadmap/backlog/gates/commit/push.
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`; other session commits concurrently; check `git status` and re-read `docs/pilotage/en-cours.md` before commit.
+- Hardware:
+  - Hauru NIC ConnectX-3 Pro MCX314A-BCCT `0000:a1:00.0`, HCA MT4103, PSID `MT_1090111023`, fw `2.43.7028`; ports `p6p1`/`p6p2`.
+  - 4 Storey Peak Stratix V cards on rig `10.42.0.21` (`ssh rig`), FT232H JTAG locations `1-3.1`…`1-3.4`.
+  - QSFP0 TX `U4/R4/N4/L4` (P), `U3/R3/N3/L3` (N); RX `V2/T2/P2/M2` (P), `V1/T1/P1/M1` (N). QSFP1 TX `J4/G4/E4/C4`, `J3/G3/E3/C3`; RX `K2/H2/F2/D2`, `K1/H1/F1/D1`. I2C QSFP0 `AB24/AC24`, QSFP1 `AA25/AB25`.
+  - e40 clock fix PLL 125→312.5 MHz, refclk T7/T6 644.53125 MHz, VOD canonical default 50.
+  - QSFP AOC EEPROM: vendor `OEM`, PN `QSFP-40G-SR4`, MPO, code SR4, SNs NIC p6p1 `BCSA40OC0809`, p6p2 `BCSA40OC0842`; DAC vendor `Amph` CR4; no CDR, no Rx squelch disable, no Tx squelch disable, no Rx output disable, no adaptive Tx input Eq (`Page0 Byte194=0x00`); Tx LOS implemented (`Byte195=0xDE`); Byte99=0 (LPMode mode, not TxDIS).
+  - SFF-8436/SFF-8679: AC coupling is **inside module**, not required on host; module Tx inputs 100Ω AC-coupled; **Tx LOS squelch threshold <50 mVpp**; LPMode/TxDis pulled toward Vcc in module, default LPMode; Power Override/Power Set byte93 semantics: bit0=Power Override, bit1=Power Set (0=High Power, 1=Low Power); `0x03` = software-forced Low Power; NIC firmware sets byte93 `0x03`, card ends also verified `0x03` and still fail.
+- e40 status bus / PHY regs:
+  - status via VJTAG `drscan 7 [expr {32|v}]`: v=1 status (`33`), v=2 q0_data (`34`), v=3 q1_data (`35`).
+  - `0xA5A503E6`: pll_locked=1, tx_lanes_stable=1, local_fault=1, lanes_deskewed=0, q0_mod/q1_mod/q_done=1.
+  - e40mon VIR map (`vjpcs.cfg` values33–42): 34=0x10 IO_LOCKS, 35=0x12 WORD_LOCKS, 36=0x13 AM_LOCKS, 37=0x14 RX_AGGREGATE, 38=0x66 PMA CDR lockedtodata, 39=0x20, 40=0x11, 41=0x21, 42 unused.
+  - Current AOC card failing reads: 0x10 `FFFFFFC2/FFFFFFDE` (RX ready bit0=0, CDR lanes intermittent), 0x12 WORD_LOCKS `0`, 0x13 AM_LOCKS `0`, 0x14 `0x08`, 0x66 `0x01/0x09` (intermittent 1/4 lanes).
+  - Working CR4 DAC comparison earlier: `0x10=FFFFFFFF`, `0x12=0x0000000F`, `0x13=0x0000000F`, `0x14=0x0000001F`, `0x66=0x0F`.
+- Major I2C subtlety: `i2c_qsfp.v` `wait_cnt` increments on `hs` ticks (~5 µs each); `134217727` ≈ 671 s refresh! e40vdef/e40q0vdef/e40mon/e40eq16/e40vod63/e40cm80/e40card etc are **slow/stale q_data**; `e40fast`/`e40q0fast`/`e40b3c`/`e40rst2`/`e40p3` use `10000` ≈ 50 ms live refresh. Many earlier AOC q_data tests were stale; e40fast/e40b3c/e40rst2/e40p3 live readings still show Tx LOS `F0` upper nibble on active cage.
+- Board QSFP implementation findings:
+  - AOC works NIC↔NIC at 40G 2/2 when looped by user (c
+… [11615 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial request: « on reprends les chantiers fpga. les cartes ont été rapprochées du cpu et ul y a un nouveau hub usb et 4 fils neufs pour la programmation. »
+- Correction: « les lumières des connecteurs optiques clignotent bien à chaque bout. il faut trouver le problème ailleurs que dans la liaison physique »
+- Latest instruction: « continue jusqu'à résolution complète »
+- User clarified AOC cables are **10Gtek AOC-QSFP-QSFP-003** (`AOC-Q1Q1-003`), not separate MPO optics/fibers.
+- User physically reconfigured several times; latest state: « Je viens de prancher 2 AOC entre la NIC et un seul FPGA pour simplifier le tout. pas de DAC, juste des AOC sur chacun de ports de chacune des cartes. » Then user moved the 2 AOCs to another FPGA card; detection showed new card `1-3.2` has both cages OEM AOC.
+- User also said no card/port numbering visible, cannot see inside card, no hardware inspection possible.
+- Active goal `goal-0fbb5570-2f42-4701-840f-c2e73103885d` revision 1: resolve A5.4 fully — diagnose/fix NIC/AOC link, obtain measured 40G links (NIC 2/2 and/or 4-card ring), write fiche/JSON/journal, update en-cours/roadmap/backlog/gates/commit/push.
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`; other session commits concurrently; check `git status` and re-read `docs/pilotage/en-cours.md` before commit.
+- Hardware:
+  - Hauru NIC ConnectX-3 Pro MCX314A-BCCT `0000:a1:00.0`, HCA MT4103, PSID `MT_1090111023`, fw `2.43.7028`; ports `p6p1`/`p6p2`.
+  - 4 Storey Peak Stratix V cards on rig `10.42.0.21` (`ssh rig`), FT232H JTAG locations `1-3.1`…`1-3.4`.
+  - QSFP0 TX `U4/R4/N4/L4` (P), `U3/R3/N3/L3` (N); RX `V2/T2/P2/M2` (P), `V1/T1/P1/M1` (N). QSFP1 TX `J4/G4/E4/C4`, `J3/G3/E3/C3`; RX `K2/H2/F2/D2`, `K1/H1/F1/D1`. I2C QSFP0 `AB24/AC24`, QSFP1 `AA25/AB25`.
+  - e40 clock fix PLL 125→312.5 MHz, refclk T7/T6 644.53125 MHz, VOD canonical default 50.
+  - QSFP AOC EEPROM: vendor `OEM`, PN `QSFP-40G-SR4`, MPO, code SR4, SNs NIC p6p1 `BCSA40OC0809`, p6p2 `BCSA40OC0842`; DAC vendor `Amph` CR4; no CDR, no Rx squelch disable, no Tx squelch disable, no Rx output disable, no adaptive Tx input Eq (`Page0 Byte194=0x00`); Tx LOS implemented (`Byte195=0xDE`); Byte99=0 (LPMode mode, not TxDIS).
+  - SFF-8436/SFF-8679: AC coupling is **inside module**, not required on host; module Tx inputs 100Ω AC-coupled; **Tx LOS squelch threshold <50 mVpp**; LPMode/TxDis pulled toward Vcc in module, default LPMode; Power Override/Power Set byte93 semantics: bit0=Power Override, bit1=Power Set (0=High Power, 1=Low Power); `0x03` = software-forced Low Power; NIC firmware sets byte93 `0x03`, card ends also verified `0x03` and still fail.
+- e40 status bus / PHY regs:
+  - status via VJTAG `drscan 7 [expr {32|v}]`: v=1 status (`33`), v=2 q0_data (`34`), v=3 q1_data (`35`).
+  - `0xA5A503E6`: pll_locked=1, tx_lanes_stable=1, local_fault=1, lanes_deskewed=0, q0_mod/q1_mod/q_done=1.
+  - e40mon VIR map (`vjpcs.cfg` values33–42): 34=0x10 IO_LOCKS, 35=0x12 WORD_LOCKS, 36=0x13 AM_LOCKS, 37=0x14 RX_AGGREGATE, 38=0x66 PMA CDR lockedtodata, 39=0x20, 40=0x11, 41=0x21, 42 unused.
+  - Current AOC card failing reads: 0x10 `FFFFFFC2/FFFFFFDE` (RX ready bit0=0, CDR lanes intermittent), 0x12 WORD_LOCKS `0`, 0x13 AM_LOCKS `0`, 0x14 `0x08`, 0x66 `0x01/0x09` (intermittent 1/4 lanes).
+  - Working CR4 DAC comparison earlier: `0x10=FFFFFFFF`, `0x12=0x0000000F`, `0x13=0x0000000F`, `0x14=0x0000001F`, `0x66=0x0F`.
+- Major I2C subtlety: `i2c_qsfp.v` `wait_cnt` increments on `hs` ticks (~5 µs each); `134217727` ≈ 671 s refresh! e40vdef/e40q0vdef/e40mon/e40eq16/e40vod63/e40cm80/e40card etc are **slow/stale q_data**; `e40fast`/`e40q0fast`/`e40b3c`/`e40rst2`/`e40p3` use `10000` ≈ 50 ms live refresh. Many earlier AOC q_data tests were stale; e40fast/e40b3c/e40rst2/e40p3 live readings still show Tx LOS `F0` upper nibble on active cage.
+- Board QSFP implementation findings:
+  - AOC works NIC↔NIC at 40G 2/2 when looped by user (confirmed carrier=1 speed=40000 both ports earlier).
+  - Passive DAC card↔card links work on all 3 chain links (earlier measured E3/E3); historical `eb6a54f1` linked QSFP0 to Intel X710 via crossed passive Mellanox DAC, proving QSFP0 mapping/board standard; SFF-8679/SFF-8436 confirm module internal AC caps.
+  - AOC fails on card cages universally: card1-3.1, card3-1/3.3, card1-3.2, both cages/banks, after AOC/DAC cage swap, after cable swaps and single-card setup. All return status E6, live Tx LOS F0 on active cage, NIC carrier 0.
+  - Tested and ruled out: VOD10/VOD50/VOD63; RX EQ1/EQ7/EQ16; polarity/lane reversal (`e40vpol`, `e40vpolrx`, `e40vpoltx`, `e40vrev`, `e40q0vpol`, `e40q0vrev`); factory transceiver settings (`e40card/e40q0card`: VCCR/VCCT1.0, refclk DC, EQ7, BW full, pre-tap inv ON) via QSF; TX common mode wrapper edit `0.65V→0.80V` (`e40cm80`); module software reset byte93 `0x80` then `0x03` (`e40rst2`, writer bug fixed, byte93 readback0x03); Page03h Rx/Tx squelch disable byte240=FF/byte241=00 (`e40p3`; module reports Rx/Tx squelch disable unimplemented); LPMode/low-power override byte93=0x03; forced NIC SR4-only admin `0x8000` both ports.
+  - `XCVR_TX_COMMON_MODE_VOLTAGE` QSF assignment conflicts with wrapper hardcoded parameter (`VOLT_0P65V` legal-value error); wrapper edit to `"0.80V"` compiles but had no effect on Tx LOS.
+  - Bank3C 42 unused I/O scan via JTAG-controlled `B3C[41:0]` (e40b3c low drive and e40b3c_hi high drive) showed no effect on AOC Tx LOS upper nibble; reset/power control pins likely not bank3C or hardwired.
+  - AOC module card-end writes byte93=0x03 persist; PAGE03h writes can be ignored/unimplemented.
+- **Newest anomaly (critical to verify)**: card-end AOC EEPROM monitors read:
+  - bytes22–25 (`i2cr16` offset `0x16`): `12f40000` / `13d50000` → temp 0x12F4≈18.95°C and 0x13D5≈19.8°C.
+  - bytes26–29 (`i2cr1A` offset `0x1A`): `68c10000` → Supply Voltage 0x68C1≈**2.6817 V** on both card AOC cages.
+  - NIC-end AOC raw `ethtool -m p6p1/p6p2 hex on`: bytes26–27 = `7f00` → **3.2512 V**; temp bytes22–23 ≈0x2300/0x2400 = 35–36°C.
+  - Passive DAC card module bytes22–25 read `ffffffff`/`00000000` (no monitors).
+  - Could be real card QSFP under-voltage/cold module OR an offset-read bug; must verify `i2cr16/i2cr1A/i2c_qsfp.v` pointer replacement and compare with another card/NIC.
+- Tools/commands:
+  - SVF conversion: `cd <design>; source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.sh; quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top_time_limited.sof ring_top.svf` (often exit3 but valid).
+  - Compile: `cd <design>; source .../quartus_env.sh; timeout 1500 quartus_sh --flow compile ring_top > build.log 2>&1`.
+  - Program: `openocd -f interface/ftdi/um232h.cfg -c "ftdi_location LOC" -c "adapter speed 6000" -c "transport select jtag" -c "jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd" -c "init" -c "svf /tmp/FILE.svf" -c "shutdown"`.
+  - Rig configs: `/tmp/vjstat.cfg`, `/tmp/vj7read.cfg`, `/tmp/vjpcs.cfg`, `/tmp/vjmon.cfg`, `/tmp/vjmono_i2c.cfg` (tiny V17=q0, V18=q1), `/tmp/vjb3c_test.cfg`, `/tmp/vjb3c_scan.cfg`, `/tmp/vjb3c_scan_hi.cfg`.
+  - Rig SVFs: `/tmp/p1_vdef.svf`, `/tmp/p1_q0vdef.svf`, `/tmp/p1_fast.svf`, `/tmp/p1_q0fast.svf`, `/tmp/p1_mon.svf`, `/tmp/p1_b3c.svf`, `/tmp/p1_b3chi.svf`, `/tmp/p1_rst.svf`, `/tmp/p1_rst2.svf`, `/tmp/p1_p3.svf`, `/tmp/p1_vod63.svf`, `/tmp/p1_cm80.svf`, `/tmp/p1_card.svf`, `/tmp/p1_q0card.svf`, `/tmp/p1_eq16.svf`, `/tmp/p1_q0eq16.svf`, `/tmp/i2cr*.svf`, `/tmp/i2cr1A.svf`, `/tmp/i2cr16.svf`, `/tmp/i2cw5D03*.svf`.
+- NIC config currently: both `p6p1`/`p6p2` up, SR4-only advertise, `eth_proto_admin=0x8000`; carrier 0 (except earlier AOC NIC loop where both carrier=1 speed40000); `mlx4_en` linked to OS; NetworkManager sees carrier events but ports remain disconnected/no active profile.
+
+## Files and Code
+- Git docs likely needing updates when resolved:
+  - `reports/rapport-fpga-40g-horloge-loopback.md`, `reports/fpga-40g-horloge-loopback.json`
+  - `reports/README.md` (limit ~2800 words), `reports/INDEX.md` (`python3 tools/index_reports.py`)
+  - `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap-a-moteur.md`, `docs/pilotage/backlog/A5.4-fpga.md`, `docs/implantation/plan-blocs-fpga.md` (other session owns reservation), `journal/2026-12-19/README.md`, `journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md`.
+  - Prior session journal reservation clash; do not re-add plan-blocs-fpga.
+- `~/fpga-work/` designs:
+  - Canonical: `e40vdef` (QSF1, VOD50, slow I2C), `e40q0vdef` (QSF0, VOD50, slow I2C), `e40fast` (QSF1, fast I2C), `e40q0fast` (QSF0, fast I2C).
+  - `e40mon` (PCS/CDR probe, slow q_data but PCS FSM live; pcs regs mapping above), `e40b3c` (bank3C 42-pin low-drive JTAG probe, fast I2C, VIR4/5 write oe mask, 6/7 readback), `e40b3c_hi` (same pins drive high), `e40rst2` (fixed I2C writer soft reset byte93=0x80 then0x03 + fast read), `e40p3` (Page03h writes byte240=FF, byte241=00 + byte93=0x03, fast read), `e40vod63`, `e40cm80`, `e40eq16`, `e40q0eq16`, `e40card`, `e40q0card`, polarity/lane variants.
+  - Tiny I2C readers/writers: `i2cr` offset0x80, `i2cr00` offset0, `i2cr16` offset0x16, `i2cr1A` offset0x1A, `i2cr22`, `i2cr22fast`, `i2cr26`, `i2cr2A`, `i2cr32`, `i2cr56`, `i2cr5D`, `i2cr63`, `i2cr94`, `i2crDC`, `i2cw5D03`, `i2cw5D03_q0`, `i2cw5D03_q1`.
+  - Current card state: `1-3.2` was last programmed with `i2cr16`; `1-3.3` last `i2cr16`; `1-3.1` earlier `i2cr5D`/i2cr94 state; `1-3.4` earlier `i2cr94`. User single-card AOC setup currently on `1-3.2` both cages; NIC p6p1/p6p2 connect via two AOCs to those two cages; no DAC.
+- Intel docs `/tmp/ug_40_100gbe.pdf/.txt`, `/tmp/cx3pro.pdf/.txt`, `manual/05-pcie.md`, `/tmp/sff8636.txt`, `/tmp/sff8679.txt`, `/tmp/sff8436.txt`, public Pikes Peak repo `/tmp/x930doc`, `/tmp/ppics/board_top.jpeg`, `/tmp/ppics/board_bottom.jpeg`, `/tmp/bom.xlsx`, `/tmp/10gtek.html`.
+- `/tmp/nic_p6p2_hex_all.txt`, `/tmp/nic_p6p1_hex.txt` raw NIC EEPROM comparisons.
+- Public BOM: `X930613-001` / HP `861309-001 Rev B`; QSFP cages Molex `747500024`; U65 dual N-ch MOSFET AON7812; PU13/14 EY1602 50mA LDO; JP1 jumpers unknown.
+
+## Errors and Fixes
+- Slow I2C race: `i2c_qsfp.v` wait counter interpreted in `hs` ticks, 134217727 ≈ 671 s; many q_data readings stale. Fixed/live designs use `wait_cnt==27'd10000`; must use `e40fast/e40q0fast/e40rst2/e40p3` or force fast for q_data; PCS regs live in e40mon.
+- `i2c_wr93.v` writer originally sent `0x5D` instead of data because `sh<=wdata` evaluated while `widx==1`; fixed in `e40rst2` to `sh<=(pass ? 8'h03 : 8'h80)`; byte93 readback verified `0x03`.
+- e40rst original reset sequence invalid due writer bug; e40rst2 corrected but reset still no fix (active cage remains Tx LOS F0).
+- `XCVR_TX_COMMON_MODE_VOLTAGE` QSF error `pm_tx_common_mode_driver_sel ... VOLT_0P65V is a legal value`; wrapper edit `alt_e40_e4x10.v` to `"0.80V"` compiles but no effect.
+- Page03h writes no effect (module reports `Page0 Byte194=0x00` unimplemented).
+- Vision subagents `hauru-vision` fail (`Error: subagent run failed` / failed before finish); local vision model unavailable; cannot inspect board photos via vision tool (`deepseek-flash` no image input).
+- Ask user hardware inspection: user cannot see inside card (`Je ne peux pas voir l'intérieur de la carte`); user also earlier said DAC card↔NIC physically too far.
+- User feedback corrections: AOC cables are 10Gtek AOC-Q1Q1-003; user is actively rewiring; always detect current card/cage via I2C (`i2cr94` reads vendor `4f454d20`=OEM AOC, `416d7068`=Amph DAC) instead of assuming old topology.
+- User asked whether working with OS: answered yes, using standard kernel interfaces (`ethtool`, `ip link`, sysfs, `mlx4_en`) in host namespace; NetworkManager sees carrier changes but no profile interference.
+
+## Pending Jobs
+- No known running background jobs from latest steps (job1000 completed; job list long older completed). Verify with `job_list` if unsure.
+- Documentation/fiche/JSON/journal/gates/commit/push not done; goal active.
+
+## Current Work
+- Investigating latest crucial EEPROM anomaly:
+  - On card `1-3.2` (both cages AOC, user moved there): live `e40fast`/`e40q0fast` tests fail (`E6`, Tx LOS upper nibble F0), NIC carrier 0.
+  - Latest `i2cr1A` read on card `1-3.2`: both QSPF0/QFSF1 AOC return `68c10000` → Supply Voltage 0x68C1 = 2.6817 V.
+  - NIC ends both return raw bytes26–27 `7f00` = 3.2512 V.
+  - Latest `i2cr16` on card1-3.2 returns temps `12f40000` and `13d50000` (~19–20°C), whereas NIC ends ~35–36°C.
+  - Passive DAC card `1-3.3` returns `ffffffff`/`00000000` for bytes22–25 (no monitor implementation).
+  - This suggests possible **under-voltage card QSFP rail (~2.68 V instead of 3.25/3.3 V)** or temp/read-offset issue; if real, explains AOC active electronics failing on cards while passive DAC works and NIC (3.25 V) AOC loop works.
+- Next diagnostic should verify pointer/offset of `i2cr16/i2cr1A` (`grep -n "sh<=" i2cr16/i2c_qsfp.v i2cr1A/i2c_qsfp.v`) and read Vcc with module low-power vs high-power mode, and possibly read `i2cr16/i2cr1A` on NIC? (can't attach FPGA design to NIC; compare raw NIC known bytes).
+- Also verify current physical setup/cages after user moves with `i2cr94` if needed; cards currently tiny readers (no e40 TX active).
+- Consider asking user if they can **power the card QSFP 3.3V rail externally/measure** or move card near NIC; but user cannot see inside card and DAC too far.
+
+## Next Step
+- Verify `i2cr1A`/`i2cr16` pointer offsets and confirm whether card QSFP supply is genuinely ~2.68 V; compare card-end Vcc under byte93 low-power/high-power writes and check `i2cr` read assembly against known bytes, then decide if root cause is board QSFP 3.3 V rail sag/under-voltage (and whether fix/document limitation while preserving measured NIC AOC 2/2 and DAC results).
+
+## Critical Context
+- User explicitly rejects blaming physical optical link, but measured AOC modules on card report Tx LOS/F squelch and card QSFP Vcc may be 2.68 V; need communicate in French with concrete evidence, distinguish software vs board power/hardware.
+- AOC works NIC↔NIC at 40G 2/2 (proven earlier); passive DAC card↔card works (3 links, E3/E3). AOC fails on all card cages/cards/transceiver banks tested.
+- Do not restore VOD10; canonical clock 312.5 MHz and QSFP standard pin mappings; keep passive/direct behavior.
+- SFF-8436/8679 report AC coupling inside module and Tx LOS threshold <50 mVpp; module has no CDR/Rx squelch disable/Page194 features; LPMode pulled up in module, byte99=0 => LPMode not TxDIS; NIC firmware writes byte93=0x03 and card ends also readback0x03.
+- Card modules could be underpowered at 2.68 V; passive DAC EEPROM/tiny load works; active AOC optical/electrical fails; card module temps ~19°C vs NIC 35°C supports low activity/brownout. Check if board QSFP Vcc supplied via diode/MOSFET/current-limited LDO (U65 AON7812 / EY1602 etc); BOM/hardware may explain.
+- Card-end AOC laser bias earlier read ~8.2–8.8 mA at bytes42–45 (card `0ff31003`/`113c1146`), so some monitor values nonzero; NIC OMA low ~-24 dBm vs working loop -1…-2 dBm; Tx LOS F0, Rx LOS variable; NIC p6p1 card-end Rx LOS F (no NIC light?) while p6p2 Rx LOS 0; better verify NIC port TX/optics before over-interpreting p6p1.
+- When committing, restore meaningful FPGA designs (canonical fast/clock/VOD50) and NIC config; explicit `git add` only our files; other session modified files untouched; hook requires staged `docs/pilotage/en-cours.md` with facts; full gates/revue doc/taille_documents/verifie_en_cours/verifie_journal/verifier_schemas before completion.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `bash tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Vérification de l’index (fichiers d’une autre session stagés ?)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | head -40; echo ---; git log --oneline -3; date", "description": "Check git index status after staging"}`
+
+  ```
+A  docs/implantation/fr-rsn.md
+M  docs/pilotage/backlog/A5.4-fpga.md
+M  docs/pilotage/capacites.md
+MM docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap-a-moteur.md
+A  docs/pilotage/roadmap-fr-rsn.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-12-21/README.md
+ M journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md
+ M journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md
+M  journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+M  journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+M  reports/INDEX.md
+M  reports/fpga-40g-horloge-loopback.json
+A  reports/fr-rsn.json
+M  reports/rapport-fpga-40g-horloge-loopback.md
+A  reports/rapport-modele-fr-rsn.md
+A  tools/fr_rsn.py
+A  tools/tests/test_fr_rsn.py
+---
+ee25e87eb T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue pe
+… [686 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Vérification de l’index et désétagement des fichiers hors A5.4 (autre session)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sha1sum /tmp/en-cours.staged; git show :docs/pilotage/en-cours.md | sha1sum; git show :reports/rapport-fpga-40g-horloge-loopback.json | sha1sum; sha1sum reports/rapport-fpga-40g-horloge-loopback.json; git diff --cached --name-only | so … [179 caractères tronqués]`
+
+  ```
+fb4e0cd5ea45be52cf4c78c8e0070e44760d1aa5  /tmp/en-cours.staged
+fb4e0cd5ea45be52cf4c78c8e0070e44760d1aa5  -
+da39a3ee5e6b4b0d3255bfef95601890afd80709  -
+docs/implantation/fr-rsn.md
+docs/pilotage/backlog/A5.4-fpga.md
+docs/pilotage/capacites.md
+docs/pilotage/en-cours.md
+docs/pilotage/roadmap-a-moteur.md
+docs/pilotage/roadmap-fr-rsn.md
+docs/pilotage/roadmap.md
+journal/2026-12-21/README.md
+journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+reports/fpga-40g-horloge-loopback.json
+reports/fr-rsn.json
+reports/INDEX.md
+reports/rapport-fpga-40g-horloge-loopback.md
+reports/rapport-modele-fr-rsn.md
+tools/fr_rsn.py
+tools/tests/test_fr_rsn.py
+---
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 3884193d7..103365a34 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-12-21, 10 h 48 HNE (priorité T — T0 et T1 faits, T1 négatif ; 1 249 fiches / 1 726 JSON)**
++**Mis à jour : 2026-12-21, 10 h 55 HNE (priorité T — T0/T1 faits ; A5.4 — rail QSFP AOC 2,68 V côté cartes vs 3,25 V NIC ; 1 249 fiches / 1 726 JSON)**
+ 
+ > **État courant, pas
+… [4194 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des processus de session concurrents et de l’index
+
+- **bash** `{"command": "ps -ef | grep -iE \"dsh|deepseek|qtrinet|agent\" | grep -v grep | head -20; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/index.lock 2>/dev/null; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git show :reports/fpga-40g-horloge-loopback.json | sha1sum; sha1sum reports … [107 caractères tronqués]`
+
+  ```
+stephane    3349    3217  0 déc09 ?       00:59:49 node /home/stephane/.local/bin/dsh web --no-open
+stephane   18288   17717 45 déc19 pts/2   21:01:34 node /home/stephane/.local/share/../bin/dsh --profile dsh-tui
+stephane  176284  176207  0 déc10 ?       00:00:05 /usr/bin/ssh-agent /usr/bin/gpg-agent --sh --daemon --keep-display /usr/libexec/xinit/xinitrc
+stephane  176285  176207  0 déc10 ?       00:00:12 /usr/bin/gpg-agent --sh --daemon --keep-display /usr/libexec/xinit/xinitrc
+stephane  176553    3217  0 déc10 ?       00:00:18 /usr/libexec/polkit-kde-authentication-agent-1
+stephane  176682    3217  0 déc10 ?       00:00:00 /usr/libexec/geoclue-2.0/demos/agent
+stephane  176926  176908  0 déc10 ?       00:00:00 /usr/bin/akonadi_indexing_agent --identifier akonadi_indexing_agent
+stephane  176928  176908  0 déc10 ?       00:00:10 /usr/bin/akonadi_maildispatcher_agent --identifier akonadi_maildispatcher_agent
+stephane  176929  176908  0 déc10 ?       00:00:09 /usr/bin/akonadi_migration_agent --identifier akonadi_migration_agent
+stephane  176930  176908  0 déc10 ?       00:00:09 /usr/bin/akonadi_newmailnotifier_agent --identifier akonadi_newmailnotifier_agent
+stephane  209883  209729  
+… [1202 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit concurrent de l’autre session
+
+- **bash** `{"command": "sleep 10; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git log --oneline -3; git status --short | head -30; ps -ef | grep -E \"session_report|git commit|journal_auto|archive_sessions\" | grep -v grep | head", "description": "Wait and re-check concurrent commit state"}`
+
+  ```
+ee25e87eb T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON
+dbed8db06 T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON
+c4b315450 PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+A  docs/implantation/fr-rsn.md
+M  docs/pilotage/backlog/A5.4-fpga.md
+M  docs/pilotage/capacites.md
+MM docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap-a-moteur.md
+A  docs/pilotage/roadmap-fr-rsn.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-12-21/README.md
+ M journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest
+… [2976 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du verrou d’index pendant le commit concurrent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls -la .git/index.lock 2>/dev/null || echo no_lock; ps -p 3238728 -o pid,etime,cmd; ps -ef | grep -E \"archive_sessions|session_report|journal_auto\" | grep -v grep | head", "description": "Check git index lock and hook progress"}`
+
+  ```
+no_lock
+    PID     ELAPSED CMD
+3238728       02:03 git commit -m MODÈLE FR-RSN — LOGIQUE FLOUE CPU, DOCUMENTS COMPLETS fr→RSN→fr : RSN valide 4/4, COMPLET EXACT 4/4 (chrF 100), SANS STRUCTURE 85,93 (signature 0/4), SÉMANTIQUE 18,63 (atomes 1,000, lignes 4/4), SONDE STYLE 81,25 % (p 0,005), PORTABILITÉ EN ; 14 TESTS ; 1 250 FICHES / 1 727 JSON / 170 DOCS -m Modèle fr-RSN en logique floue, CPU seulement, sans n-gramme ni réseau : analyse de documents complets fr→RSN (structure 8 types de blocs flous et style 7 degrés + traits typographiques réversibles, universels ; pack français POS/atomes V14/Ł3 τ 0,01), corps RSN v0 exact et identités vérifiés par rsn_codec, couches étendues dans l'annotation (hors hash). Réalisation RSN→fr en 4 modes : complet (exact 4/4), sans_style (chrF macro 99,37 ; indentation perdue sur 3 docs, hash du corps conservé 4/4), sans_structure (chrF 85,93 mais signature de structure 0/4 et hash 0/4), sémantique sans formes lexicales (table atome|POS de 49 entrées apprise sur germinal/fr.txt hors banc, overlap 0 ligne longue ; chrF 18,63, accord atomes 1,000, POS 99,2–100 %, lignes 4/4). Banc 4 documents complets (UDHR, Alice, Roméo, format-rsn.md) : 97 429 jeton
+… [1054 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Désétagement de nos fichiers pour laisser le commit F0 concurrent propre, puis on recommitera après
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cp journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md /tmp/plan.ours; git checkout -- journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md; git restore --staged docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/roadm … [368 caractères tronqués]`
+
+  ```
+docs/implantation/fr-rsn.md
+docs/pilotage/capacites.md
+docs/pilotage/en-cours.md
+docs/pilotage/roadmap-fr-rsn.md
+docs/pilotage/roadmap.md
+journal/2026-12-21/README.md
+journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+reports/INDEX.md
+reports/fr-rsn.json
+reports/rapport-modele-fr-rsn.md
+tools/fr_rsn.py
+tools/tests/test_fr_rsn.py
+---
+A  docs/implantation/fr-rsn.md
+ M docs/pilotage/backlog/A5.4-fpga.md
+M  docs/pilotage/capacites.md
+MM docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-a-moteur.md
+A  docs/pilotage/roadmap-fr-rsn.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-12-21/README.md
+ M journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md
+ M journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md
+M  journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+M  journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+ M journal/sessions/a1801d4d-74cf
+… [252 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle du plan a180 stagé par le hook concurrent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff --cached -- journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md | head -40; git log --oneline -2; ps -p 3238728 -o pid,etime,stat,cmd | cut -c1-120; ps -ef | grep -E \"session_report|journal_auto|archive_sessions\" | … [94 caractères tronqués]`
+
+  ```
+diff --git a/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md b/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+index c30d72f8f..b103b7b03 100644
+--- a/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
++++ b/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+@@ -7,6 +7,6 @@
+ - **Rôle** : reprise des chantiers FPGA (A5.4), bring-up 40G / ring
+ - **Périmètre** : A5.4
+ - **Fichiers réservés** : `reports/rapport-fpga-jtag-4-sur-4.md`, `reports/fpga-jtag-4-sur-4.json`, `reports/rapport-fpga-40g-horloge-loopback.md`, `reports/fpga-40g-horloge-loopback.json`, `docs/pilotage/backlog/A5.4-fpga.md`, `docs/pilotage/roadmap-a-moteur.md`, `docs/pilotage/en-cours.md`, `journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/`
+-- **Heartbeat** : 2026-12-19 15:20 EST
+-- **Prochaine action** : design deux ports QSFP0+QSFP1 ; isoler le couple NIC/AOC ; A5.4 reporté et session en pause le 2026-12-20 (heartbeat périmé, plus exigé)
+-- **État** : en pause
++- **Heartbeat** : 2026-12-21 11:30 EST
++- **Prochaine action** : confirmer le rail 3,3 V en alimentant une carte directement dans un slot PCIe de PC (hors rig), puis retester le lien AOC/NIC 2/2 ; ensuit
+… [849 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit F0 concurrent
+
+- **bash** `{"command": "for i in $(seq 1 30); do sleep 5; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; if ! ps -p 3238728 >/dev/null 2>&1; then echo done; break; fi; done; git log --oneline -2; git status --short | head -30", "description": "Wait for concurrent F0 commit completion"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-1088]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente commit F0 concurrent (suite)
+
+- **job_output** `{"job_id": "bash-1088", "wait": true, "timeout_ms": 180000}`
+
+  ```
+done
+94c952a7a MODÈLE FR-RSN — LOGIQUE FLOUE CPU, DOCUMENTS COMPLETS fr→RSN→fr : RSN valide 4/4, COMPLET EXACT 4/4 (chrF 100), SANS STRUCTURE 85,93 (signature 0/4), SÉMANTIQUE 18,63 (atomes 1,000, lignes 4/4), SONDE STYLE 81,25 % (p 0,005), PORTABILITÉ EN ; 14 TESTS ; 1 250 FICHES / 1 727 JSON / 170 DOCS
+ee25e87eb T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON
+ M docs/pilotage/backlog/A5.4-fpga.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M reports/fpga-40g-horloge-loopback.json
+ M reports/rapport-fpga-40g-horloge-loopback.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Restauration du plan A5.4 et vérification du diff en-cours après commit F0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cp /tmp/plan.ours journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md; git diff -- docs/pilotage/en-cours.md | head -100; echo ---; git status --short", "description": "Restore our session plan and inspect en-cours diff vs ne … [8 caractères tronqués]`
+
+  ```
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 20f88bfc4..ee93db72d 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-12-21, 11 h 00 HNE (priorité T — T0/T1 faits ; F0 fr-RSN fait ; 1 250 fiches / 1 727 JSON)**
++**Mis à jour : 2026-12-21, 10 h 55 HNE (priorité T — T0/T1 faits ; F0 fr-RSN fait ; A5.4 — rail QSFP AOC 2,68 V côté cartes vs 3,25 V NIC ; 1 250 fiches / 1 727 JSON)**
+ 
+ > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+ 
+@@ -37,14 +37,14 @@
+ 
+ - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+ - **Rôle** : FPGA (A5.4), 40G/ring.
+-- **Plan** : **A5.4 reporté (décision humaine 19/12)** ; acquis P2-lite/M2-M3 ; retest 4 JTAG/VJTAG/I2C/lien 40G en attente.
++- **Plan** : A5.4 repris 21/12 — horloge 312,5 MHz,
+… [7565 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du plan de session et de sa présence dans le commit F0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md; echo ---; git show --stat --oneline HEAD | head -30; git show --name-only --oneline HEAD | grep a180 || true", "description": "Check session plan content and recent com … [14 caractères tronqués]`
+
+  ```
+# Plan de session — a1801d4d-74cf-44ec-a409-c240e11ff56c
+
+> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+> et passe `État : terminé` quand la session se retire.
+
+- **Session** : `a1801d4d-74cf-44ec-a409-c240e11ff56c`
+- **Rôle** : reprise des chantiers FPGA (A5.4), bring-up 40G / ring
+- **Périmètre** : A5.4
+- **Fichiers réservés** : `reports/rapport-fpga-jtag-4-sur-4.md`, `reports/fpga-jtag-4-sur-4.json`, `reports/rapport-fpga-40g-horloge-loopback.md`, `reports/fpga-40g-horloge-loopback.json`, `docs/pilotage/backlog/A5.4-fpga.md`, `docs/pilotage/roadmap-a-moteur.md`, `docs/pilotage/en-cours.md`, `journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/`
+- **Heartbeat** : 2026-12-21 11:30 EST
+- **Prochaine action** : confirmer le rail 3,3 V en alimentant une carte directement dans un slot PCIe de PC (hors rig), puis retester le lien AOC/NIC 2/2 ; ensuite design deux ports QSFP0+QSFP1
+- **État** : actif (reprise 21/12)
+---
+94c952a7a MODÈLE FR-RSN — LOGIQUE FLOUE CPU, DOCUMENTS COMPLETS fr→RSN→fr : RSN valide 4/4, COMPLET EXACT 4/4 (chrF 100), SANS STRUCTURE 85,93 (signature 0/4), SÉMANTIQUE 18,63 (atomes 1,000, lignes 4/4), SONDE STYLE 81,25 %
+… [2103 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Portes de documentation, tableaux, état, journal, taille et schémas avant commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; for cmd in \"python3 tools/revue_documentation.py\" \"bash tools/porte-tableaux.sh\" \"python3 tools/verifie_en_cours.py\" \"python3 tools/verifie_journal.py\" \"python3 tools/taille_documents.py\" \"python3 tools/verifier_schemas.py\" … [175 caractères tronqués]`
+
+  ```
+=== python3 tools/revue_documentation.py
+  revue de documentation · 1250 fiche(s) · 1727 JSON · 170 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+rc=0
+=== bash tools/porte-tableaux.sh
+  ✅ 2579 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7286 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+rc=0
+=== python3 tools/verifie_en_cours.py
+  en-cours · 2004 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2004 mots > budget 2 000
+rc=1
+=== python3 tools/verifie_journal.py
+  journal · 79 jour(s) · 526 session(s) · 5281 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+rc=0
+=== python3 tools/taille_documents.py
+    5418    460 DATÉ      0  docs/pilotage/plan-travail.md
+    4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    4372    250 DATÉ      0  docs/pilotage/chantiers.md
+    4085    431 DA
+… [1561 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du calcul T0 pour réduire en-cours sous les budgets
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"T0\\|budget\\|AGENTS\\|en-cours\" tools/taille_documents.py | head -60; wc -w AGENTS.md docs/pilotage/en-cours.md; sed -n '1,120p' docs/pilotage/en-cours.md | wc -w", "description": "Check T0 doc budget calculation"}`
+
+  ```
+2:"""taille_documents.py — le budget de contexte et la cohésion des documents.
+5:  1. la taille des documents **chargeables** (T0/T1) en mots, avec un budget par catégorie ;
+11:Les fiches de `reports/` (sauf `reports/README.md`) et le `journal/` sont **hors budget** :
+12:ils ne sont pas chargés automatiquement. Le budget est en **mots** ; l'estimation de tokens
+16:elles ne comptent pas dans le budget ; le document les porte, la page montre le SVG.
+25:# (catégorie, budget en mots). Les globs sont résolus dans l'ordre ; le premier match gagne.
+27:    ("T0", "AGENTS.md", 1200),
+28:    ("T0", "docs/pilotage/en-cours.md", 2000),
+32:    ("T0", "docs/methode/*.md", 1200),
+87:#: pas dans le budget de contexte. Le rendu (docwatch) est ce que voit le lecteur ;
+100:    for cat, motif, budget in BUDGETS:
+102:            return cat, budget
+111:    for cat, motif, budget in BUDGETS:
+120:            lignes.append((n, t.count("\n") + 1, rel, cat, budget))
+122:            if cat in ("T0", "T1"):
+132:            if budget and n > budget:
+133:                violations.append(f"{rel} : {n} mots > budget {budget} ({cat})")
+150:    # T0 : la somme des trois lectures par défaut
+155:    # Le T0 est « AGE
+… [1011 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Choix des lignes à raccourcir pour ramener en-cours sous le budget T0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF'\nfor i,l in enumerate(open('docs/pilotage/en-cours.md'),1):\n n=len(l.split())\n if n>25: print(i,n,l.strip()[:140])\nEOF", "description": "List long en-cours lines and word counts"}`
+
+  ```
+3 40 **Mis à jour : 2026-12-21, 10 h 55 HNE (priorité T — T0/T1 faits ; F0 fr-RSN fait ; A5.4 — rail QSFP AOC 2,68 V côté cartes vs 3,25 V NIC ; 
+5 36 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manque
+13 43 - **Plan** : **T0 ✅** banc 16 paires / 26 321 paires 1:1 / plancher macro 23,01 ; **T1 ✅ négatif** baseline RSN/interlingua 15,87 contre pla
+17 43 - **Ce qu'elle fait** : **T0 fait** (16 paires, 26 321 paires 1:1, plancher macro **23,01**, fuite 0) ; **T1 fait — négatif** : 15,87 contre
+19 27 - **Prochaine action** : **T2** — modules langue (analyse + réalisation RSN→surface) pour en/fr puis de/es, spécifier l'implantation dans `d
+31 36 - **Ce qu'elle fait** : **F0 ✅** RSN valide 4/4, complet exact 4/4 (chrF 100), sans structure 85,93 (0/4), sémantique 18,63 (atomes 1,000), 
+40 42 - **Plan** : A5.4 repris 21/12 — horloge 312,5 MHz, 4/4 loopback, 3 liens DAC, AOC NIC↔NIC 2/2 ; cause AOC carte : rail QSFP 2,68 V vs 3,25 
+44 43 - **Ce qu'elle fait** : P2-lite MLP int8, tuile M2/M3 ; **diagnostic AOC 21/12** : Vcc module 2,68 V côté cartes (hors spec QSFP+) vs 3,25 V
+46 33 - **Prochaine action
+… [3216 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression des lignes A5.4 dans en-cours pour repasser sous les budgets T0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nrepl={\n'- **Plan** : A5.4 repris 21/12 — horloge 312,5 MHz, 4/4 loopback, 3 liens DAC, AOC NIC↔NIC 2/2 ; cause AOC carte : rail QSFP 2,68 … [2911 caractères tronqués]`
+
+  ```
+en-cours · 1917 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+    3635    293 DATÉ      0  docs/pilotage/semaine-autonome.md
+    3592    354   T1   4000  docs/pilotage/programme-r.md
+    3498    334   T1   3500  README.md
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2799    162   T1   2800  reports/README.md
+    2500    219   T1   2500  docs/pilotage/utilisation.md
+    2499    260   T1   2500  docs/implantation/format-rsn.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2106    200   T1   2500  docs/implantation/format-flux.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+  T0 max : 4045 mots (budget 4 000)
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-pa
+… [149 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression supplémentaire de en-cours (T0 ≤ 4000)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=re.sub(r'\\*\\*Mis à jour : 2026-12-21[^\\n]*\\*\\*','**Mis à jour : 2026-12-21, 10 h 55 HNE (T0/T1/F0 faits ; A5.4 : Vcc QSFP AOC 2, … [2014 caractères tronqués]`
+
+  ```
+en-cours · 1888 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+    2000    179   T1   2000  REPRISE.md
+  T0 max : 4016 mots (budget 4 000)
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · T0 : 4016 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1250 fiche(s) · 1727 JSON · 170 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2579 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7286 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier ajustement de en-cours pour T0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=re.sub(r'\\*\\*Mis à jour : 2026-12-21[^\\n]*\\*\\*','**Mis à jour : 2026-12-21, 10 h 55 HNE (T0/T1/F0 ; A5.4 : Vcc QSFP AOC 2,68 V c … [1160 caractères tronqués]`
+
+  ```
+en-cours · 1876 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · T0 : 4004 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  journal · 79 jour(s) · 526 session(s) · 5281 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  schémas · 511 document(s) · 70 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Réduction finale de 5 mots et validation T0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=re.sub(r'\\*\\*Mis à jour : 2026-12-21[^\\n]*\\*\\*','**Mis à jour : 2026-12-21, 10 h 55 HNE (A5.4 : Vcc QSFP AOC 2,68 V cartes vs 3, … [464 caractères tronqués]`
+
+  ```
+en-cours · 1872 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du récit de session et préparation du commit A5.4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat >> journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md <<'EOF'\n\n## Récit 21/12 — diagnostic AOC sous tension\n\n- Les AOC 10Gtek 40G OEM (`BCSA40OC0809`/`0842`) fonctionnent en boucle NIC↔NIC (40G 2/2,\n  carrier=1, spe … [1245 caractères tronqués]`
+
+  ```
+M docs/pilotage/backlog/A5.4-fpga.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+ M reports/fpga-40g-horloge-loopback.json
+ M reports/rapport-fpga-40g-horloge-loopback.md
+---
+ docs/pilotage/backlog/A5.4-fpga.md                 |   3 +-
+ docs/pilotage/en-cours.md                          |  16 ++--
+ docs/pilotage/roadmap-a-moteur.md                  |   2 +-
+ .../a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md   |  17 ++++
+ reports/fpga-40g-horloge-loopback.json             | 105 +++++++++++++++++++--
+ reports/rapport-fpga-40g-horloge-loopback.md       |  37 ++++++++
+ 6 files changed, 160 insertions(+), 20 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du résultat A5.4 (diagnostic tension AOC) et push
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md docs/pilotage/roadmap-a-moteur.md journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md reports/fpga-40g-horloge-loopback.json reports/rapport-fpga-40g-horlog … [381 caractères tronqués]`
+
+  ```
+started background job bash-1099
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A5.4 (hook journal)
+
+- **job_output** `{"job_id": "bash-1099", "wait": true, "timeout_ms": 120000}`

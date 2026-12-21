@@ -225,7 +225,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3d5618a0` | Tu écris un **document de | 2026-10-02 15:02 | 0.3 h | 1 | 85 | 1 | 0 | [rapport](sessions/3d5618a0-4e3a-45bb-943d-a72c753fb7da/rapport.md) |
 | `3dcb4f26` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 16:12 | 0.2 h | 1 | 15 | 1 | 0 | [rapport](sessions/3dcb4f26-9220-41dc-bcc1-ce817e3b59d7/rapport.md) |
 | `3de141c0` | Tu travailles dans le dépôt | 2026-10-29 11:32 | 0.3 h | 1 | 75 | 4 | 0 | [rapport](sessions/3de141c0-089b-4ceb-8a2e-bd6d83044a5f/rapport.md) |
-| `3e90c861` | Modèle fr-RSN en logique floue CPU | 2026-12-21 10:18 | 0.5 h | 1 | 163 | 5 | 1 | [rapport](sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) |
+| `3e90c861` | Modèle fr-RSN en logique floue CPU | 2026-12-21 10:18 | 0.6 h | 1 | 169 | 5 | 1 | [rapport](sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) |
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3eff10a6` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:35 | 0.2 h | 1 | 38 | 4 | 0 | [rapport](sessions/3eff10a6-0572-417c-8241-66bdf0d72f33/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
@@ -391,7 +391,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `a0fc05da` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:52 | 0.1 h | 1 | 39 | 1 | 0 | [rapport](sessions/a0fc05da-8094-4e4a-bbe2-3fdefbfc4d61/rapport.md) |
 | `a117a3c1` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 10:30 | 0.7 h | 1 | 83 | 4 | 0 | [rapport](sessions/a117a3c1-8325-4a63-8e8f-14fea0bce484/rapport.md) |
 | `a1627dff` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:11 | 0.2 h | 1 | 47 | 2 | 0 | [rapport](sessions/a1627dff-05ac-4792-9bb8-06ede2e6c098/rapport.md) |
-| `a1801d4d` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 46.6 h | 5 | 1461 | 10 | 7 | [rapport](sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) |
+| `a1801d4d` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 46.7 h | 5 | 1475 | 10 | 8 | [rapport](sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) |
 | `a3de771a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:33 | 0.1 h | 1 | 9 | 1 | 0 | [rapport](sessions/a3de771a-4210-4e9c-bf13-9f1c9d590642/rapport.md) |
 | `a4277668` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 54 | 0 | 0 | [rapport](sessions/a4277668-3825-4797-bf0b-d7addcbb569d/rapport.md) |
 | `a4eaa4c8` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.0 h | 1 | 38 | 0 | 0 | [rapport](sessions/a4eaa4c8-11e2-4ca3-bcb1-b28919cb601a/rapport.md) |
