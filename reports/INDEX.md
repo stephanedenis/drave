@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1250 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1251 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -983,6 +983,7 @@
 | [rapport-pont-generatif.md](rapport-pont-generatif.md) | Le pont GÉNÉRATIF : le réseau naît, l'attrition le RÉDUIT |
 | [rapport-pont-semantique.md](rapport-pont-semantique.md) | Rapport — le pont linguistique-sémantique, mesuré |
 | [rapport-pool-tampons.md](rapport-pool-tampons.md) | Le pool de tampons : neutre en temps — et l'hypothèse qui l'avait motivé est réfutée |
+| [rapport-porte-fr-rsn.md](rapport-porte-fr-rsn.md) | Porte fr-RSN (F3) — 8 cas verts en CPU : RSN, réalisation exacte, sémantique fermée, codec, refus + pack en |
 | [rapport-porte-n2-repin.md](rapport-porte-n2-repin.md) | N2 — re-pin de la porte propre sur **2,6835** (142 M q28) : val 2,6835 / test 2,7368 reproduits, seuil 2,5 manqué de **0,1835**, archive 2,7856 conservée |
 | [rapport-porte-n2.md](rapport-porte-n2.md) | N2 — la porte propre outillée : 2,7856 reproduit, `tools/porte-n2.sh` verte en non-régression, seuil 2,5 manqué de 0,2856 |
 | [rapport-porte-perturbation.md](rapport-porte-perturbation.md) | rapport porte perturbation |

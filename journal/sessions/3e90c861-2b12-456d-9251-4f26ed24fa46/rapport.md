@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 4.1 h |
+| Durée | 4.2 h |
 | Tours | 2 |
-| Messages | 135 |
-| Appels d'outils | 225 |
+| Messages | 140 |
+| Appels d'outils | 230 |
 | Fichiers touchés | 8 |
-| Commandes | 182 |
+| Commandes | 187 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -96,7 +96,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*56 appels d'outils.* Actions notables :
+*61 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +112,11 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 42 autres
+- … et 47 autres
 
 **Synthèse produite :**
 
-⏵ Commit F2 : pack anglais sur moteur universel, 3 documents, 17 tests.
+⏵ Commit F3 : porte `porte-fr-rsn.sh` verte (8 cas, 17 tests, 116 portes).
 
 ## 3. Travail accompli
 
@@ -175,7 +175,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 142 autres
+- … et 147 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -320,4 +320,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN/1 F1b — PONCTUATION + MORPHOSYNTAXE FERMÉE : SÉMANTIQUE 40,82 vs 18,63 (ABLATION NU), 4/4 COMPLETS EXACTS, 4/4 RSN VALIDES, 4/4 LIGNES, ATOMES 1,000, HAS
 - FR-RSN F1c — CODEC COMPACT FRRSNC1 : JSON 10,90 Mo → 651,6 ko (1,46× SOURCE, ÷16,73), DÉCODAGE EXACT 4/4, DÉTERMINISTE 4/4, REFUS NOMMÉS ; 15 TESTS ; 1 252 FICH
 - FR-RSN F2 — PACK EN SUR LE MÊME MOTEUR UNIVERSEL : 3 DOCUMENTS ANGLAIS COMPLETS, RSN VALIDE 3/3, COMPLET EXACT 3/3 (chrF 100), STRUCTURE/MIROIR/CODEC 3/3, SÉMAN
+- FR-RSN F3 — PORTE porte-fr-rsn VERTE : 8 CAS, 17 TESTS, 7,3 s CPU SEUL, FR+PACK EN, RÉALISATION EXACTE, SÉMANTIQUE, CODEC COMPACT, REFUS NOMMÉS ; 116 PORTES ; 1
 

@@ -13,7 +13,9 @@
 > **F2 est fait** : même moteur universel + pack `en` seul sur 3 documents anglais complets
 > (UDHR, Alice, Roméo) : RSN valide 3/3, complet exact 3/3, structure 3/3, miroir hash 3/3,
 > sémantique **48,75** contre 25,03 pour l'ablation nue ([fiche F2](../../reports/rapport-modele-fr-rsn-en.md),
-> [JSON F2](../../reports/fr-rsn-en.json)). Restent **F1a** gold structure/style, **F3** porte/intégration.
+> [JSON F2](../../reports/fr-rsn-en.json)). **F3 porte est faite** : `porte-fr-rsn.sh` verte
+> (8 cas, 17 tests, 7,3 s), 116 portes ([fiche](../../reports/rapport-porte-fr-rsn.md)).
+> Restent **F1a** gold structure/style et **F3/T2** intégration dans la traduction.
 > **Ne pas charger** pour une autre tâche : l'état courant est [`en-cours.md`](en-cours.md).
 
 ## 1. Pourquoi cette ligne
@@ -34,7 +36,7 @@ pour T2 (modules langue) et les trois mondes.
 | **F1a** (prochaine) | Gold structure/style déclaré | annoter un échantillon de blocs (8 types) et de styles (7 degrés) ; mesurer l'accord et le contrôle permuté | accord au gold mesuré vs contrôle | ⏳ à faire |
 | **F1c** ✅ | Codec compact RSN (`FRRSNC1`) | enveloppe LZMA + sha256 du JSON canonique, API/CLI, refus nommés, banc 4 documents | 10,90 Mo → **651,6 ko** (1,46× source, ÷16,73), décodage exact 4/4, déterministe 4/4, 15 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-rsn-compact.md)) |
 | **F2** ✅ | Portabilité linguistique : pack `en` | même moteur universel + POS `en`, lexique V14 Panini 7 542 mots, mots fermés/traits anglais, table anglaise 163 entrées (`germinal/en.txt`, 0 ligne partagée) ; 3 documents anglais | RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **48,75** vs nu 25,03, sonde style 100 % (p 0,005) ; 17 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-en.md)) |
-| **F3** | Intégration et porte | brancher le pack `fr-RSN` dans T2 (modules langue de traduction) ; porte `porte-fr-rsn.sh` ; trace/rejeu | porte ajoutée et verte, hors-ligne, JSON strict | ⏳ à faire |
+| **F3** ✅ / ⏳ | Porte et intégration | **porte `porte-fr-rsn.sh` faite** (8 cas, 17 tests, 7,3 s, CPU seul, refus nommés) ; reste à brancher le pack `fr-RSN` dans T2 (modules langue de traduction, session T) et trace/rejeu | porte verte ajoutée (116 portes), hors-ligne, JSON strict | porte ✅ **fait 21/12** ([fiche](../../reports/rapport-porte-fr-rsn.md)) ; intégration T2 ⏳ |
 
 ## 3. Ordre et dépendances
 
@@ -48,8 +50,8 @@ pour T2 (modules langue) et les trois mondes.
    mots fermés, traits, table) et tient le même contrat RSN sur 3 documents anglais complets ;
    la séparation universel/spécifique tient, avec un lexique anglais encore petit (33–48 %
    de couverture des mots de contenu).
-4. **F3** : l'intégration dans T2/T3 attend un pack stable et une porte ; ne pas mélanger avec
-   les seuils T1/T4.
+4. **F3 porte faite le 21/12** : le contrat fr-RSN est verrouillé par `porte-fr-rsn` (8 cas,
+   17 tests) ; l'intégration dans T2/T3 attend la session T (pack stable, porte verte).
 
 ## 4. Décisions humaines / questions ouvertes
 
@@ -69,6 +71,7 @@ pour T2 (modules langue) et les trois mondes.
 - [La fiche F1b](../../reports/rapport-modele-fr-rsn-v1.md) · [JSON F1b](../../reports/fr-rsn-v1.json)
 - [La fiche F1c](../../reports/rapport-rsn-compact.md) · [JSON F1c](../../reports/fr-rsn-compact.json)
 - [La fiche F2](../../reports/rapport-modele-fr-rsn-en.md) · [JSON F2](../../reports/fr-rsn-en.json)
+- [La fiche F3 porte](../../reports/rapport-porte-fr-rsn.md) · [JSON porte](../../reports/porte-fr-rsn.json)
 - [Spécification fr-RSN](../implantation/fr-rsn.md) · [Format RSN v0](../implantation/format-rsn.md)
 - [Roadmap maître](roadmap.md) · [En-cours](en-cours.md) · [Session F](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md)
 - [Programme T](roadmap-t-traduction.md) · [Trois mondes](../theorie/trois-mondes.md)

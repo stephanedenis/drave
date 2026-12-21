@@ -7,12 +7,12 @@
 | Identifiant | `b046e3ea-f5b2-45d2-b9d2-7f008f8131c6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 13:40 |
-| Durée | 0.8 h |
+| Durée | 0.9 h |
 | Tours | 2 |
-| Messages | 111 |
-| Appels d'outils | 160 |
+| Messages | 114 |
+| Appels d'outils | 163 |
 | Fichiers touchés | 0 |
-| Commandes | 148 |
+| Commandes | 151 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -70,7 +70,7 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 
 ### Tour 2 — la carte est directement sur slot1-cpu2. Vérifie qu'elle est bien programmée dans un mode compatible pour cet ordinateur … [84 caractères tronqués]
 
-*56 appels d'outils.* Actions notables :
+*59 appels d'outils.* Actions notables :
 
 - bash — Check whether otma_bringup was compiled with 2-HIP hack
 - bash — Read PCIe x1 and auto-width project notes
@@ -86,11 +86,11 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 - bash — Check Qsys program memory init and module instances
 - bash — List Qsys modules and exported interfaces
 - bash — Find Nios program hex integration and project sizes
-- … et 41 autres
+- … et 44 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du placement (1 HIP avec hack)
+⏵ Attente du placement/routage du 1-HIP
 
 ## 3. Travail accompli
 
@@ -141,7 +141,7 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 - **T1** Inspect PCIe link status of all root ports
 - **T1** Look for PCIe kernel logs accessible without root
 - **T1** Check boot log and sysfs link widths
-- … et 108 autres
+- … et 111 autres
 
 ## 4. Mesures et résultats marquants
 

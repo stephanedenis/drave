@@ -4,7 +4,7 @@
 > passe complète : **21/12 (04 h 10 → 06 h 16) — 115 portes, 112 vertes, 3 rouges** :
 > `indice` (875 s) et `melange` (107 s) tolérées ; `n3-court` transitoire (CV 16 % de gigue de
 > lancement) corrigée par seuil CV 25 % et rejouée verte 2× (0,69×) → **113 vertes / 2 tolérées
-> effectif**. Le disque porte **115 portes**. **Charger** dès qu'une porte est rouge ; l'état
+> effectif**. Le disque porte **116 portes** (`porte-fr-rsn` ajoutée le 21/12, verte 8 cas / 17 tests, 7,3 s ; non incluse dans la dernière passe complète de 115). **Charger** dès qu'une porte est rouge ; l'état
 > courant est dans [`en-cours.md`](en-cours.md).
 
 ## 1. Ce qui se vérifie en une commande
@@ -12,7 +12,7 @@
 | quoi | commande | attendu |
 |---|---|---|
 | tests unitaires | `cargo test --release` (dans `drave-core/`) | zéro échec ; le compte est dans la sortie |
-| toutes les portes | `bash tools/toutes-les-portes.sh` | le nombre de portes est celui du disque (`ls tools/porte-*.sh`) ; voir la dernière passe ci-dessus |
+| toutes les portes | `bash tools/toutes-les-portes.sh` | le nombre de portes est celui du disque (`ls tools/porte-*.sh`, **116**) ; voir la dernière passe ci-dessus |
 | une porte | `bash tools/porte-<nom>.sh` | sa dernière ligne dit ce qu'elle verrouille |
 
 **Ne jamais lire un verdict à travers un tube** : le registre est la source
@@ -53,6 +53,10 @@ de ce tableau est une régression : on la corrige avant de continuer.
   public rejoue la passe).
 
 ## 5. Les passes précédentes
+
+- **Porte ajoutée hors passe (21/12)** : `porte-fr-rsn.sh` — 8 cas, 17 tests, 7,3 s, CPU seul ;
+  RSN FR/EN valide, réalisation exacte, sémantique sans formes de contenu, codec compact,
+  refus nommés ; journal `reports/porte-fr-rsn.json` et [`rapport-porte-fr-rsn.md`](../../reports/rapport-porte-fr-rsn.md).
 
 - **Passe complète du 21/12 (04 h 10 → 06 h 16)** : **115 portes, 112 vertes, 3 rouges** —
   `indice` (875 s) et `melange` (107 s) tolérées ; `n3-court` (CV 16 % → seuil 25 %, rejouée

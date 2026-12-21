@@ -362,6 +362,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-17](2026-12-17/moteur.md) | — |
 | [2026-12-18](2026-12-18/moteur.md) | — |
 | [2026-12-19](2026-12-19/moteur.md) | `×6,24` · `0,5225` |
+| [2026-12-21](2026-12-21/moteur.md) | `100 %` · `0,005` |
 
 ### `mesures` — Campagnes et mesures
 

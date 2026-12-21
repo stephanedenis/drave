@@ -1,0 +1,72 @@
+{
+ "schema": "drave.porte-fr-rsn",
+ "version": 1,
+ "date": "2026-12-21",
+ "porte": "tools/porte-fr-rsn.sh",
+ "code": 0,
+ "duree_s": 7.457,
+ "derniere_ligne": "PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)",
+ "cas": [
+  {
+   "id": "P1",
+   "nom": "tests unitaires fr-RSN",
+   "attendu": "17 tests verts",
+   "obtenu": "17 tests verts",
+   "ok": true
+  },
+  {
+   "id": "P2",
+   "nom": "CLI analyse FR déterministe",
+   "attendu": "2 analyses identiques + RSN valide",
+   "obtenu": "identique + RSN valide",
+   "ok": true
+  },
+  {
+   "id": "P3",
+   "nom": "CLI réalisation FR complète",
+   "attendu": "texte UDHR exact",
+   "obtenu": "exact",
+   "ok": true
+  },
+  {
+   "id": "P4",
+   "nom": "pack en UDHR EN",
+   "attendu": "RSN valide + texte exact",
+   "obtenu": "valide + exact",
+   "ok": true
+  },
+  {
+   "id": "P5",
+   "nom": "modes sémantique et sémantique_nu",
+   "attendu": "sorties non vides, pas la source, table CLI",
+   "obtenu": "ok",
+   "ok": true
+  },
+  {
+   "id": "P6",
+   "nom": "codec compact FRRSNC1",
+   "attendu": "décodage exact + corruptions magie/version/empreinte refusées nommément",
+   "obtenu": "exact + refus nommés",
+   "ok": true
+  },
+  {
+   "id": "P7",
+   "nom": "refus CLI document corrompu",
+   "attendu": "code 3, FR_RSN_DOC",
+   "obtenu": "code 3, FR_RSN_DOC",
+   "ok": true
+  },
+  {
+   "id": "P8",
+   "nom": "document vide + CPU seul",
+   "attendu": "RSN valide, inconnu=1, pas de torch",
+   "obtenu": "conforme, torch absent",
+   "ok": true
+  }
+ ],
+ "limites": [
+  "La porte teste le contrat et les refus sur l'UDHR FR/EN, pas les 4+3 documents du banc (les fiches F0/F1b/F1c/F2 le font).",
+  "La table sémantique de la porte est construite sur l'UDHR elle-même (plomberie, pas qualité) ; les mesures de qualité utilisent geminal hors banc.",
+  "La porte n'exécute pas le banc complet (~31 s) ni la passe des 116 portes."
+ ]
+}
