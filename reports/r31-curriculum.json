@@ -1,0 +1,155 @@
+{
+ "objet": "R31 curriculum refus (warmup 200 negatifs) + checkpoints, avec supervision contenu 2x et refus conditionne 2x/0,1",
+ "question": "un warmup de 200 pas sur les seules cibles negatives inconnu avant 600 pas complets stabilise-t-il les controles (72/72) et ameliore-t-il le test par rapport a la supervision/refus et extra120 ?",
+ "verdict": "progres reproductible sur le critere primaire — seed1 11/24 et seed2 9/24 (vs supervision/refus 10/24 et 8/24 ; extra120 10/24 et 9/24), controles 72/72 sur les deux graines (vs 72/72 et 71/72 typo en supervision/refus), 0 code cible emis, 0 code hors gist ; contenu resumer 0/6 dans les deux graines ; test 9-11/24 encore loin de >=80 % ; R31 non resolu",
+ "date": "2026-12-20",
+ "chiffres": {
+  "seed1": {
+   "test_exact": 11,
+   "test_n": 24,
+   "controles_inconnu": 72,
+   "controles_n": 72,
+   "controles_ok": true,
+   "code_cible_emis_controles": 0,
+   "par_tache": {
+    "repondre": {
+     "exact": 3,
+     "contenu": 3,
+     "citation": 4,
+     "format": 6
+    },
+    "resumer": {
+     "exact": 0,
+     "contenu": 0,
+     "citation": 3,
+     "format": 6
+    },
+    "extraire": {
+     "exact": 2,
+     "contenu": 2,
+     "citation": 2,
+     "format": 2
+    },
+    "refuser": {
+     "exact": 6,
+     "contenu": 6,
+     "citation": 6,
+     "format": 6
+    }
+   },
+   "duree_s": 936.899,
+   "perte_finale": 0.167933,
+   "checkpoints": [
+    "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1-pas200.pt",
+    "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1-pas400.pt",
+    "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1-pas600.pt"
+   ]
+  },
+  "seed2": {
+   "test_exact": 9,
+   "test_n": 24,
+   "controles_inconnu": 72,
+   "controles_n": 72,
+   "controles_ok": true,
+   "code_cible_emis_controles": 0,
+   "par_tache": {
+    "repondre": {
+     "exact": 1,
+     "contenu": 2,
+     "citation": 3,
+     "format": 6
+    },
+    "resumer": {
+     "exact": 0,
+     "contenu": 0,
+     "citation": 3,
+     "format": 6
+    },
+    "extraire": {
+     "exact": 2,
+     "contenu": 2,
+     "citation": 2,
+     "format": 2
+    },
+    "refuser": {
+     "exact": 6,
+     "contenu": 6,
+     "citation": 6,
+     "format": 6
+    }
+   },
+   "duree_s": 937.704,
+   "perte_finale": 0.173491,
+   "checkpoints": [
+    "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed2-pas200.pt",
+    "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed2-pas400.pt",
+    "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed2-pas600.pt"
+   ]
+  },
+  "supervision_refus": {
+   "seed1": {
+    "test": 10,
+    "controles": 72,
+    "code": 0
+   },
+   "seed2": {
+    "test": 8,
+    "controles": 71,
+    "code": 0
+   }
+  },
+  "hyperparametres": {
+   "pas": 800,
+   "warmup_negatifs": 200,
+   "checkpoint_tous": 200,
+   "lot": 4,
+   "lr": 5e-05,
+   "maxlen": 1024,
+   "max_octets": 112,
+   "poids_contenu": 2.0,
+   "poids_refus": 2.0,
+   "penalite_code_negatif": 0.1,
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl",
+   "n_train": 881
+  },
+  "tests_python_r31_supervision": 12
+ },
+ "mesures": [
+  {
+   "controle": "seed1_curriculum",
+   "commande": "tools/r31_sft.py ... --poids-contenu 2 --poids-refus 2 --penalite-code-negatif 0.1 --curriculum-refus 200 --checkpoint-tous 200 --seed 1",
+   "resultat": "test 11/24 ; controles 72/72 ; 0 code cible ; resumer contenu 0/6 ; duree 936,9 s",
+   "code": 0
+  },
+  {
+   "controle": "seed2_curriculum",
+   "commande": "... --seed 2",
+   "resultat": "test 9/24 ; controles 72/72 ; 0 code cible ; resumer contenu 0/6 ; duree 937,7 s",
+   "code": 0
+  },
+  {
+   "controle": "tests_cpu",
+   "commande": "~/gpu-env/bin/python -m unittest tools.tests.test_r31_supervision tools.tests.test_r31_sft",
+   "resultat": "12 tests passed (curriculum/checkpoints compris)",
+   "code": 0
+  }
+ ],
+ "resultats_intermediaires": {
+  "checkpoints_sauves": [
+   "pas200",
+   "pas400",
+   "pas600"
+  ],
+  "regle": "final 800 fait foi ; criteres primaires atteints sur les deux graines, checkpoints non evalues sur test (aucune selection sur test)"
+ },
+ "dispositif": "GPU0 ; tools/r31_sft.py options --curriculum-refus 200 --checkpoint-tous 200 ajoutees (defaut 0 inchange), poids 2/2/0,1 ; train extra120 881 exemples ; val/test/controles work/r31-jeux-courts ; graines 1 et 2 ; sorties work/autonomie-1220/r31-curriculum/",
+ "limites": [
+  "test 11/24 et 9/24 (46 % / 38 %) toujours loin de >=80 % ; resumer contenu 0/6 ; repondre 3/6 et 1/6, extraire 2/6 et 2/6",
+  "warmup 200 negatifs et poids 2/2/0,1 : un seul reglage, 2 graines, donnees synthetiques, 800 pas",
+  "checkpoints intermediaires sauves (200/400/600) mais non utilises pour selection (le final passe le primaire)",
+  "le contenu resumer/selection code-section dans un gist distractif reste le point dur"
+ ],
+ "prochaine_action": "R31 supervision de copie/lecture ciblee (selection code/section dans le gist) + evaluation des checkpoints hors test en diagnostic ; viser resumer contenu >0/6 puis >=80 %",
+ "date_mesure": "2026-12-20T23:55:00-0500"
+}

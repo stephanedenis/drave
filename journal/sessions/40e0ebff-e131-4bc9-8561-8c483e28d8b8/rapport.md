@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 62.2 h |
+| Durée | 62.6 h |
 | Tours | 25 |
-| Messages | 1922 |
-| Appels d'outils | 2593 |
-| Fichiers touchés | 181 |
-| Commandes | 1670 |
+| Messages | 1931 |
+| Appels d'outils | 2606 |
+| Fichiers touchés | 184 |
+| Commandes | 1680 |
 | Sous-agents | 76 |
-| Commits | 76 |
+| Commits | 77 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*180 appels d'outils.* Actions notables :
+*193 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 155 autres
+- … et 168 autres
 
 **Synthèse produite :**
 
-⏵ Je corrige README à ≤2 800 mots, valide et committe N1 24k (1 240/1 717), puis j'attends R31 curriculum (~23:50)
+⏵ Je raccourcis la puce « Maintenant » ≤80 mots, valide et committe R31 curriculum + options checkpoints/curriculum
 
 ## 3. Travail accompli
 
@@ -1272,6 +1272,9 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/eval_val_controles.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-40k.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n1-24k-lr5e6.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n1_24k_lr5e6.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-curriculum.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1394,7 +1397,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1630 autres
+- … et 1640 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1618,4 +1621,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - P0 MODÈLE COMPLET — A/B corpus 6 prompts (1 à 31 octets, UTF-8) : écart variante Rust vs Python dense max 1,1444e-5 ≤ bruit f32 de base 1,5259e-5 ; ok true ; 1 
 - N2 LARGE 40K — val 2,7087 / test 2,7068 (vs 32k 2,7280/2,7150) : le test bat la référence 10 époques (2,7368) de 0,0300, la val reste au-dessus (2,6835) de 0,02
 - N1 24K — plateau/négatif sur l'exact réel : reel 16/61 F1 0,5366 (vs 19/61 seed1 16k, moyenne 18,5), nature 48/300 F1 0,4673, externe 55/500 F1 0,4124 (parse 49
+- R31 CURRICULUM REFUS + CHECKPOINTS — warmup 200 négatifs puis 600 pas : seed1 11/24, seed2 9/24, contrôles 72/72 sur les deux graines, 0 code cible émis, resume
 

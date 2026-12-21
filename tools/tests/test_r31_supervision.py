@@ -68,6 +68,21 @@ class TestR31Supervision(unittest.TestCase):
         self.assertEqual(y2.shape, y.shape)
         self.assertEqual(len(ex2), 2)
 
+    def test_curriculum_refus_et_checkpoints(self):
+        cfg = NativeConfig(vocab=256, d_model=16, n_blocks=1, n_heads=2,
+                           expert_hidden=8, n_experts=2, top_k=1, kwta=0.5,
+                           window=32, max_pos=256, thought_steps=1,
+                           early_blocks=(0,), rsn_dim=8)
+        torch.manual_seed(0)
+        m = NativeModel(cfg)
+        pas_ck = []
+        meta = rs.entrainer(m, [EX_POS, EX_NEG], pas=4, lot=2, lr=1e-4, maxlen=200,
+                            device="cpu", seed=1, log_tous=1,
+                            curriculum_refus=2, checkpoint_tous=1,
+                            checkpoint_fn=lambda s: pas_ck.append(s))
+        self.assertEqual(pas_ck, [1, 2, 3])
+        self.assertEqual(len(meta["pertes"]), 4)
+
     def test_entrainement_une_etape_avec_poids_et_penalite(self):
         cfg = NativeConfig(vocab=256, d_model=16, n_blocks=1, n_heads=2,
                            expert_hidden=8, n_experts=2, top_k=1, kwta=0.5,

@@ -208,18 +208,24 @@ def charger_modele(chemin: str | pathlib.Path, device: str = "cpu"):
 def entrainer(m, data: list[dict], pas: int, lot: int, lr: float, maxlen: int,
               device: str, seed: int = 1, log_tous: int = 0,
               poids_contenu: float = 1.0, poids_refus: float = 1.0,
-              penalite_code_negatif: float = 0.0) -> dict:
+              penalite_code_negatif: float = 0.0,
+              curriculum_refus: int = 0, checkpoint_tous: int = 0,
+              checkpoint_fn=None) -> dict:
     if not data and pas > 0:
         raise ValueError("train vide")
     torch.manual_seed(seed)
     opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=0.0)
     rng = random.Random(0)
+    pool_neg = [r for r in data if champ_sortie(r).strip() == "inconnu"] if curriculum_refus > 0 else []
     t0 = time.time()
     pertes: list[dict] = []
     pas_log = log_tous or (1 if pas <= 20 else 100)
     for step in range(1, pas + 1):
         m.train()
-        exemples = [rng.choice(data) for _ in range(lot)]
+        if curriculum_refus > 0 and step <= curriculum_refus and pool_neg:
+            exemples = [rng.choice(pool_neg) for _ in range(lot)]
+        else:
+            exemples = [rng.choice(data) for _ in range(lot)]
         x, y, _, w = lot_tensors_poids(exemples, maxlen=maxlen, device=device,
                                        poids_contenu=poids_contenu, poids_refus=poids_refus)
         logits = m(x)["logits"]
@@ -259,6 +265,8 @@ def entrainer(m, data: list[dict], pas: int, lot: int, lr: float, maxlen: int,
         perte.backward()
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
         opt.step()
+        if checkpoint_tous > 0 and step < pas and step % checkpoint_tous == 0 and checkpoint_fn is not None:
+            checkpoint_fn(step)
         if step % pas_log == 0 or step == pas:
             entree = {"pas": step, "perte": round(float(perte.detach()), 6),
                       "s": round(time.time() - t0, 3)}
@@ -498,6 +506,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="poids CE des cibles négatives 'inconnu'")
     ap.add_argument("--penalite-code-negatif", type=float, default=0.0,
                     help="pénalité logsumexp des octets de code (A-Z,0-9,-) sur cibles négatives")
+    ap.add_argument("--curriculum-refus", type=int, default=0,
+                    help="warmup de N pas échantillonnés uniquement sur les cibles négatives 'inconnu'")
+    ap.add_argument("--checkpoint-tous", type=int, default=0,
+                    help="sauvegarde un checkpoint intermédiaire tous les N pas (< pas final)")
     a = ap.parse_args(argv)
 
     device = a.device
@@ -507,6 +519,8 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("paramètres invalides (pas>=0, lot>=1, maxlen>=2, max_octets>=1)")
     if a.poids_contenu < 0 or a.poids_refus < 0 or a.penalite_code_negatif < 0:
         raise SystemExit("poids/pénalité doivent être >= 0")
+    if a.curriculum_refus < 0 or a.checkpoint_tous < 0:
+        raise SystemExit("curriculum/checkpoint doivent être >= 0")
     torch.manual_seed(a.seed)
     t0 = time.time()
     m, cfg = charger_modele(a.init, device)
@@ -550,6 +564,8 @@ def main(argv: list[str] | None = None) -> int:
             "max_octets": a.max_octets, "lot_eval": a.lot_eval,
             "poids_contenu": a.poids_contenu, "poids_refus": a.poids_refus,
             "penalite_code_negatif": a.penalite_code_negatif,
+            "curriculum_refus": a.curriculum_refus,
+            "checkpoint_tous": a.checkpoint_tous,
             "limite": a.limite, "eval_seulement": bool(a.eval_seulement),
             "parametres_modele": int(m.nb_parametres()),
             "nb_paires_train": len(train_rows) if train_rows is not None else 0,
@@ -574,15 +590,29 @@ def main(argv: list[str] | None = None) -> int:
     if not a.eval_seulement:
         print(f"entraînement: {len(train_rows)} exemples, {a.pas} pas, lot {a.lot}, "
               f"lr {a.lr}, maxlen {a.maxlen}, device {device}", flush=True)
+        checkpoints: list[str] = []
+        sortie_p = pathlib.Path(a.sortie)
+        sortie_p.parent.mkdir(parents=True, exist_ok=True)
+        def _sauver_checkpoint(step: int) -> None:
+            cp = sortie_p.with_name(f"{sortie_p.stem}-pas{step}{sortie_p.suffix}")
+            torch.save({"config": cfg.__dict__, "state": m.state_dict()}, str(cp))
+            checkpoints.append(_rel(cp))
+            print(f"checkpoint intermédiaire: {_rel(cp)}", flush=True)
         train_meta = entrainer(m, train_rows, a.pas, a.lot, a.lr, a.maxlen, device,
                                seed=a.seed, log_tous=a.log_tous,
                                poids_contenu=a.poids_contenu, poids_refus=a.poids_refus,
-                               penalite_code_negatif=a.penalite_code_negatif)
+                               penalite_code_negatif=a.penalite_code_negatif,
+                               curriculum_refus=a.curriculum_refus,
+                               checkpoint_tous=a.checkpoint_tous,
+                               checkpoint_fn=_sauver_checkpoint)
         data["entrainement"] = {
             "pas": a.pas, "lot": a.lot, "lr": a.lr, "maxlen": a.maxlen,
             "seed": a.seed, "duree_s": train_meta["duree_s"],
             "poids_contenu": a.poids_contenu, "poids_refus": a.poids_refus,
             "penalite_code_negatif": a.penalite_code_negatif,
+            "curriculum_refus": a.curriculum_refus,
+            "checkpoint_tous": a.checkpoint_tous,
+            "checkpoints_intermediaires": checkpoints,
             "pertes": train_meta["pertes"],
         }
         sortie_p = pathlib.Path(a.sortie)

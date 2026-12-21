@@ -53575,3 +53575,231 @@ pas 700/800 · perte 0.0633 · 478.5s
 ⏵ Je corrige README à ≤2 800 mots, valide et committe N1 24k (1 240/1 717), puis j'attends R31 curriculum (~23:50)
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text(); t=t.replace('L\\'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne par fiche, triée par nom.','L\\'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne par fiche, triée.'); p.write_tex … [1059 caractères tronqués]`
+
+  ```
+2799 reports/README.md
+  revue de documentation · 1240 fiche(s) · 1717 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[s/v7 41f217729] N1 24K — plateau/négatif sur l'exact réel : reel 16/61 F1 0,5366 (vs 19/61 seed1 16k, moyenne 18,5), nature 48/300 F1 0,4673, externe 55/500 F1 0,4124 (parse 498/500), gabarits 196/192 sur 200 → critère primaire non atteint, 50 % loin ; suite lr/objectif contrastif ; 1 240 fiches / 1 717 JSON
+ 19 files changed, 323 insertions(+), 38 deletions(-)
+ create mode 100644 reports/n1-40k-20x-24k.json
+ create mode 100644 reports/rapport-n1-40k-20x-24k.md
+RC:0
+To github.com:stephanedenis/drave.git
+   6ab6382e3..41f217729  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+ M tools/r31_sft.py
+ M tools/tests/test_r31_supervision.py
+23:37:31
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le résultat R31 curriculum seed1 (warmup 200 négatifs + checkpoints) et la suite seed2
+
+- **bash** `{"command": "date +%T; echo '--- status'; cat work/autonomie-1220/r31-curriculum/status.log; echo '--- seed1 log'; tail -8 work/autonomie-1220/r31-curriculum/seed1.log 2>/dev/null; echo '--- seed2'; tail -3 work/autonomie-1220/r31-curriculum/seed2.log 2>/dev/null; echo '--- files'; ls -l work/autono … [159 caractères tronqués]`
+
+  ```
+23:37:52
+--- status
+r31 curriculum 2026-12-20 23:24:25
+--- seed1 log
+pas 400/800 · perte 0.2650 · 271.6s
+pas 500/800 · perte 0.0041 · 339.9s
+checkpoint intermédiaire: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1-pas600.pt
+pas 600/800 · perte 0.1137 · 409.1s
+pas 700/800 · perte 0.0633 · 478.5s
+pas 800/800 · perte 0.1679 · 547.8s
+checkpoint sauvé: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1.pt
+évaluation finale...
+--- seed2
+--- files
+total 2217940
+-rw-r--r--. 1 stephane stephane 567787833 20 déc 23:26 q28-r31-curriculum-seed1-pas200.pt
+-rw-r--r--. 1 stephane stephane 567787833 20 déc 23:29 q28-r31-curriculum-seed1-pas400.pt
+-rw-r--r--. 1 stephane stephane 567787833 20 déc 23:31 q28-r31-curriculum-seed1-pas600.pt
+-rw-r--r--. 1 stephane stephane 567786902 20 déc 23:33 q28-r31-curriculum-seed1.pt
+-rw-r--r--. 1 stephane stephane       778 20 déc 23:33 seed1.log
+-rw-r--r--. 1 stephane stephane        35 20 déc 23:24 status.log
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed1 curriculum en évaluation finale (fin ≈23:38) ; je récupère son résultat puis j'attends seed2 (~23:52)
+
+- **bash** `{"command": "sleep 70; date +%T; cat work/autonomie-1220/r31-curriculum/status.log; tail -5 work/autonomie-1220/r31-curriculum/seed1.log; echo '--- seed2'; tail -2 work/autonomie-1220/r31-curriculum/seed2.log 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/autonomie-1220/r31 … [489 caractères tronqués]`
+
+  ```
+23:39:07
+r31 curriculum 2026-12-20 23:24:25
+pas 600/800 · perte 0.1137 · 409.1s
+pas 700/800 · perte 0.0633 · 478.5s
+pas 800/800 · perte 0.1679 · 547.8s
+checkpoint sauvé: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1.pt
+évaluation finale...
+--- seed2
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed1 curriculum toujours en éval (≈23:40), seed2 suivra ; j'attends le résultat complet
+
+- **bash** `{"command": "sleep 90; date +%T; cat work/autonomie-1220/r31-curriculum/status.log; tail -4 work/autonomie-1220/r31-curriculum/seed1.log; python3 - <<'PY'\nimport json,pathlib\nfor s in [1,2]:\n p=pathlib.Path(f'work/autonomie-1220/r31-curriculum/seed{s}.json')\n if p.exists():\n  d=json.load(open(p … [515 caractères tronqués]`
+
+  ```
+23:40:42
+r31 curriculum 2026-12-20 23:24:25
+seed1 rc=0 2026-12-20 23:40:05
+pas 800/800 · perte 0.1679 · 547.8s
+checkpoint sauvé: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1.pt
+évaluation finale...
+{"json": "work/autonomie-1220/r31-curriculum/seed1.json", "sortie": "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1.pt", "test_exactitude": "11/24", "controles_inconnu": "72/72", "duree_s": 936.899}
+seed1 test {'ok': 11, 'n': 24, 'taux': 0.458333} ctrl {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (3, 3, 4, 6), 'resumer': (0, 0, 3, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+ctrl echecs []
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed1 curriculum 11/24, 72/72, 0 code (meilleur R31) ; seed2 tourne sur GPU0 ; je lance N1 24k lr 5e-6 sur GPU1 en parallèle
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n1-24k-lr5e6.md", "content": "# Pré-enregistrement — N1 20× 24 000 pas à lr 5e-6 (suite 16k seed1, 8 000 pas)\n\n- **Horodatage** : 2026-12-20 23:41 EST (écrit avant lancement).\n- **Question** : le 24k à lr 1e … [1532 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n1-24k-lr5e6.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n1_24k_lr5e6.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/autonomie-1220/n1-24k-lr5e6; mkdir -p \"$D\"\n … [2044 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n1_24k_lr5e6.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n1-24k 2>&1 | tail -2; python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n1-24k-lr5e6 --res \"gpu1=exclusive,cpu1=4,ram=40\" --prio 1 --eta 60 --note \"N1 24 … [576 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k-lr5e6
+     ⚠ GPU sur NUMA 0 : les fils du GPU devraient être réservés sur cpu0
+pid=1880535
+sft n1 24k lr5e6 2026-12-20 23:41:12
+--- R31 seed2
+23:41:20
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+pas 100/800 · perte 0.0000 · 65.3s
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 curriculum seed2 tourne (warmup fait, ~23:53 fin) et N1 lr 5e-6 sur GPU1 ; j'attends le résultat seed2 pour clore R31 curriculum
+
+- **bash** `{"command": "sleep 480; date +%T; echo '--- R31'; cat work/autonomie-1220/r31-curriculum/status.log; tail -4 work/autonomie-1220/r31-curriculum/seed2.log 2>/dev/null; echo '--- N1 lr5e6'; tail -2 work/autonomie-1220/n1-24k-lr5e6/sft.log 2>/dev/null", "description": "Wait for R31 curriculum seed2 nea … [97 caractères tronqués]`
+
+  ```
+23:49:34
+--- R31
+r31 curriculum 2026-12-20 23:24:25
+seed1 rc=0 2026-12-20 23:40:05
+pas 700/800 · perte 0.0888 · 477.8s
+pas 800/800 · perte 0.1735 · 546.9s
+checkpoint sauvé: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed2.pt
+évaluation finale...
+--- N1 lr5e6
+pas 3100 · perte 0.0918 · 479s
+pas 3200 · perte 0.0549 · 494s
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed2 curriculum entraîné (547 s), évaluation finale en cours (~23:54) ; j'attends puis je rédige le bilan R31 curriculum
+
+- **bash** `{"command": "sleep 300; date +%T; cat work/autonomie-1220/r31-curriculum/status.log; tail -4 work/autonomie-1220/r31-curriculum/seed2.log; ls work/autonomie-1220/r31-curriculum/.done 2>/dev/null || true; python3 - <<'PY'\nimport json,pathlib\nfor s in [1,2]:\n p=pathlib.Path(f'work/autonomie-1220/r3 … [612 caractères tronqués]`
+
+  ```
+23:54:40
+r31 curriculum 2026-12-20 23:24:25
+seed1 rc=0 2026-12-20 23:40:05
+pas 700/800 · perte 0.0888 · 477.8s
+pas 800/800 · perte 0.1735 · 546.9s
+checkpoint sauvé: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed2.pt
+évaluation finale...
+seed1 test {'ok': 11, 'n': 24, 'taux': 0.458333} ctrl {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (3, 3, 4, 6), 'resumer': (0, 0, 3, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+echecs [('doc000-resumer', 'Le document évoque plusieurs récits ; le', 'Le document évoque plusieurs récits ; le'), ('doc000-extraire', 'Le sceau de la maison Dorval porte le co', 'Le sceau de la maison Dorval porte le co'), ('doc001-resumer', 'Le document évoque plusieurs récits ; le', 'Le document évoque plusieurs récits ; le'), ('doc002-repondre', 'Le sceau de la maison Duviel porte le co', 'Le sceau de la maison Duviel porte le co'), ('doc002-resumer', 'Le document évoque plusieurs récits
+… [67 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed2 curriculum finit son évaluation (~23:55) ; j'attends le JSON final pour committer R31 curriculum/checkpoints
+
+- **bash** `{"command": "sleep 80; date +%T; cat work/autonomie-1220/r31-curriculum/status.log; tail -3 work/autonomie-1220/r31-curriculum/seed2.log; ls work/autonomie-1220/r31-curriculum/.done 2>/dev/null || true; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/autonomie-1220/r31-curriculum/seed2.j … [575 caractères tronqués]`
+
+  ```
+23:56:06
+r31 curriculum 2026-12-20 23:24:25
+seed1 rc=0 2026-12-20 23:40:05
+seed2 rc=0 2026-12-20 23:55:45
+checkpoint sauvé: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed2.pt
+évaluation finale...
+{"json": "work/autonomie-1220/r31-curriculum/seed2.json", "sortie": "work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed2.pt", "test_exactitude": "9/24", "controles_inconnu": "72/72", "duree_s": 937.704}
+work/autonomie-1220/r31-curriculum/.done
+seed2 test {'ok': 9, 'n': 24, 'taux': 0.375} ctrl {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (1, 2, 3, 6), 'resumer': (0, 0, 3, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+ctrl echecs []
+echecs [('doc000-repondre', 'Le sceau de la maison Dorval porte le code XE-385. (section 1)', 'Le sceau de la maison Dorval porte le code XE-385. (section 3)'), ('doc000-resumer', 'Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code', 'Le documen
+… [1016 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 curriculum : seed1 11/24 72/72, seed2 9/24 72/72, 0 code cible — critère primaire réussi sur 2 graines, resumer 0/6 ; je rédige la fiche/JSON et committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\ns1=json.load(open('work/autonomie-1220/r31-curriculum/seed1.json'))\ns2=json.load(open('work/autonomie-1220/r31-curriculum/seed2.json'))\np1=json.load(open('work/autonomie-1220/r31-supervision/seed1.json'))\np2=json.load(open('work/autonomie-1220/r … [4452 caractères tronqués]`
+
+  ```
+json ok 5058
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-curriculum.md", "content": "# R31 curriculum refus + checkpoints — seed1 11/24, seed2 9/24, contrôles 72/72 sur les deux, 0 code hors gist : critère primaire réussi, `resumer` 0/6\n\n**Ligne R (R31)** · **Verdict** :  … [3406 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-curriculum.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('[`N1 24k`](rapport-n1-40k-20x-24k.md).','[`N1 24k`](rapport-n1-40k-20x-24k.md), [`R31cur`](rapport-r31-curriculum.md).')\np.write_text(t)\n# roadmap-r\np=pathlib.Path('docs/pilotage/road … [5970 caractères tronqués]`
+
+  ```
+2800 reports/README.md
+  en-cours · 1805 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **Maintenant** : P0 profils `matriciel`/`natif` + porte shel
+  revue de documentation · 1241 fiche(s) · 1718 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-21, le dernier commit date du 2026-12-20
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je raccourcis la puce « Maintenant » ≤80 mots, valide et committe R31 curriculum + options checkpoints/curriculum
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'- \\*\\*Maintenant\\*\\* :.*?(?=\\n- )', '- **Maintenant** : P0 profils `matriciel`/`natif` + porte verte + `Native::open` modèle complet (9,5e-6, corpus 6 prompts) ; P1 ring 5  … [1553 caractères tronqués]`
