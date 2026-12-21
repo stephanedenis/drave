@@ -71,7 +71,7 @@ port Rust de fr-RSN) — critère ouvert ; aucune langue hors corpus prétendue.
 | table (entrées) | 117 | 180 |
 | fuite lignes longues train/test | 0 | 0 |
 
-Durée totale : 93,1 s CPU. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact
+Durée totale : 88,5 s CPU. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact
 par construction ; table T0 = réalisation, pas traduction ; pas de gold humain.
 
 ## 5. Hors périmètre / prochaines actions

@@ -342,14 +342,25 @@ def _construire_blocs(jetons: list[dict], lignes: list[dict]) -> list[dict]:
                                           appartenance(mean_len, 0, 10, 80, 110)))
         d["code"] = max(code_fence, dense_sym)
 
-        # titre : markdown explicite, ou ligne unique courte en majuscules sans dialogue
+        # titre : markdown explicite, ligne unique courte en majuscules sans dialogue,
+        # numéral de chapitre d'une lettre, titre de section numéroté, couverture Gutenberg ;
+        # les marqueurs `*** START/END ... ***` ne sont pas des titres.
         mark_titre = 1.0 if pmt > 0 else 0.0
-        court = appartenance(mean_len, 0, 5, 60, 95)
+        texte_bloc = "\n".join(f["stripped"] for f in feats).strip()
+        marqueur_gutenberg = bool(re.match(r"^\*{2,}\s*(?:START|END)\b", texte_bloc, re.I))
+        couverture_gutenberg = bool(re.match(r"^The Project Gutenberg eBook of\b", texte_bloc))
+        titre_section = bool(re.match(
+            r"^(?:section|chapter|chapitre|part|partie|livre|acte|scene|scène)\s+"
+            r"[0-9ivxlcdm]+[\.:]?\s+\S", texte_bloc, re.I))
+        court = appartenance(mean_len, 0, 1, 60, 95)
         une = appartenance(nl, 0, 1, 2, 3.5)
         maj_m = appartenance(maj, 0.50, 0.80, 1.0, 1.0)
         sans_dialogue = 0.0 if (pd > 0 or pml > 0 or pmtb > 0) else 1.0
         d["titre"] = max(mark_titre,
+                         1.0 if (couverture_gutenberg or (nl <= 2 and titre_section)) else 0.0,
                          tn_produit(une, tn_produit(court, tn_produit(maj_m, sans_dialogue))))
+        if marqueur_gutenberg:
+            d["titre"] = 0.0
 
         # marqueurs explicites universels (markdown / mise en page)
         d["liste"] = appartenance(pml, 0.15, 0.40, 1.0, 1.0)

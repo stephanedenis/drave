@@ -40,7 +40,11 @@
 > 21,64, miroir hash 100 %, fuite 0, `de`/`es` refusés
 > ([fiche T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md),
 > [JSON T2](../../reports/fr-rsn-t2.json)) ; T2 reste partiel (`de`/`es`, parité Rust).
-> Reste **F1a-quater** (titres/couvertures/numéraux sur 6e gold aveugle).
+> **F1a-quater est fait** : titres/couvertures/numéraux/marqueurs → **6 golds à 100 %**
+> (280/280 blocs, macro F1 1,000, p 0,001), **gold6 aveugle 34/34**, style 93,75 %
+> ([fiche F1a-quater](../../reports/rapport-fr-rsn-gold-quater.md),
+> [JSON](../../reports/fr-rsn-gold-quater.json)). Restent **F5** (gold de style élargi) ou
+> **F6** (dérivation morphologique anglaise) ; **T2b** `de`/`es` + Rust côté T.
 > **Ne pas charger** pour une autre tâche : l'état courant est [`en-cours.md`](en-cours.md).
 
 ## 1. Pourquoi cette ligne
@@ -61,23 +65,27 @@ pour T2 (modules langue) et les trois mondes.
 | **F1a** ✅ | Gold structure/style déclaré | 88 blocs (15 aléatoires par document Gutenberg + 43 de format-rsn) et 16 extraits de style ; détecteur gelé avant annotation ; outils d'évaluation et tests | structure **87,50 %** (majorité 52,27 %, hasard 29,84 %, macro F1 90,54 %, p 0,001) ; style **93,75 %** (macro F1 96,43 %, p 0,001) ; erreurs nommées | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold.md)) |
 | **F1a-bis** ✅ | Correction dialogue/liste + gold tenu à l'écart | tiret `--` Gutenberg reconnu, priorité liste Markdown, gold2 de 45 blocs sur 3 nouveaux documents (Monte-Cristo, Tour du monde, Trois mondes) | gold2 64,44 → **93,33 %** (macro F1 69,16 → **95,93 %**, p 0,001), gold1 87,50 → **89,77 %** (macro F1 95,24 %), bancs F1b/F2 inchangés (hors comptes de blocs/650 872 o codec), 3 tests gold | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold-bis.md)) |
 | **F1a-ter** ✅ | Prose citée, titres 2 lignes, listes/dialogues | suppression de `quote_court` ; titre 1–2 lignes en majuscules ; puces `•▪◦‣` ; item multi-lignes ; premier tiret = dialogue ; locuteur en tête de bloc | gold1/2/3/4 **98,86/100/97,78/97,22 %** (211/214), gold5 aveugle **96,88 %** (31/32, macro F1 0,9761, p 0,001) ; 6 types hors titre/paragraphe à 100 % ; style 93,75 % | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold-ter.md)) |
-| **F1a-quater** (prochaine) | Titres/couvertures et numéraux | couvertures mixtes, « Section 1… », marqueurs Gutenberg, numéral `I` ; évaluer sur un 6e gold aveugle | gain sur gold aveugle sans régression | ⏳ à faire |
+| **F1a-quater** ✅ | Titres/couvertures et numéraux | `court` plateau bas 1 car., couverture Gutenberg, en-têtes numérotés 1–2 lignes, marqueurs `***` non titres ; gold6 aveugle 34 blocs | **6 golds 100 %** (280/280, macro F1 1,000, p 0,001), gold6 aveugle **34/34**, style 93,75 % ; bancs sémantiques/hash inchangés, titres EN/FR enrichis, codec **651 028 o**, T2 identique hors temps | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold-quater.md)) |
+| **F5** (prochaine) | Gold de style élargi | échantillon de style aléatoire (au-delà de 16 extraits ciblés), co-activation `vers/exclamatif`, calibration des seuils | accord style mesuré vs contrôle, sans régression des sondes | ⏳ à faire |
+| **F6** | Dérivation morphologique anglaise | suffixes `-er/-est/-ness/-ment/-ful/-less/-able` et irréguliers contrôlés, évalués hors lexique + banc EN/T2 | couverture EN/T2 accrue, sémantique/hash mesurés | ⏳ à faire |
 | **F4** ✅ | Extension du lexique anglais (opt-in) | repli morphologique exact (suffixes réguliers) + ridge de caractères 2–4 (1 024 dim, λ 10) évalué sur 2 découpes 80/20 (aléa/groupée), baselines constante/majorité, 20 permutations des cibles ; aval 3 documents × 3 modes | morphologie **couverture 38,76 → 46,84 %**, chrF sém. **48,75 → 49,73**, hash 3/3 ; ridge **faible** (top1 30,64 vs 26,92 %, cos 0,7807 vs 0,7654, p 0,048), mode complet 48,70 et hash 1/3 → non retenu ; défaut F2 inchangé ; 3 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-lex-en.md)) |
 | **F4-bis** ✅ | Morphologie par défaut | `EXTENSION_LEX_EN_DEFAUT = "morphologie"` ; `aucune` désactive ; F2/JSON/fiche mis à jour ; ridge non retenu | F2 **49,73** (+0,98), couverture **46,84 %** (+8,08 pts), nu 26,11, hash 3/3, table 174 entrées ; 24 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-lex-en-bis.md)) |
 | **F1c** ✅ | Codec compact RSN (`FRRSNC1`) | enveloppe LZMA + sha256 du JSON canonique, API/CLI, refus nommés, banc 4 documents | 10,90 Mo → **651,6 ko** (1,46× source, ÷16,73), décodage exact 4/4, déterministe 4/4, 15 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-rsn-compact.md)) |
 | **F2** ✅ | Portabilité linguistique : pack `en` | même moteur universel + POS `en`, lexique V14 Panini 7 542 mots, morphologie par défaut (F4-bis), table anglaise 174 entrées (`germinal/en.txt`, 0 ligne partagée) ; 3 documents anglais | RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **49,73** vs nu 26,11, sonde style 100 % (p 0,045) ; 17 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-en.md)) |
 | **F3** ✅ | Porte et intégration T2 | **porte `porte-fr-rsn.sh`** (8 cas, 17 tests, CPU seul) + **modules T2 `fr`/`en`** (`traduction_rsn_t2_fr_rsn.py`) : contrat, tables T0 train, banc test T0, refus `de`/`es` | porte verte (116 portes) ; T0 test 10 460 par. : RSN 100 %, complet 100 %, sémantique FR 44,09 / EN 49,11 vs nu 18,02 / 21,64, hash 100 %, fuite 0 ; parité Rust non faite | ✅ **fait 21/12** ([porte](../../reports/rapport-porte-fr-rsn.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)) |
-| **F1a-quater** (prochaine) | Titres/couvertures et numéraux | couvertures mixtes, « Section 1… », marqueurs Gutenberg, numéral `I` ; évaluer sur un 6e gold aveugle | gain sur gold aveugle sans régression | ⏳ à faire |
+| **F1a-quater** ✅ | Titres/couvertures et numéraux | `court` plateau bas 1 car., couverture Gutenberg, en-têtes numérotés 1–2 lignes, marqueurs `***` non titres ; gold6 aveugle 34 blocs | **6 golds 100 %** (280/280, macro F1 1,000, p 0,001), gold6 aveugle **34/34**, style 93,75 % ; bancs sémantiques/hash inchangés, titres EN/FR enrichis, codec **651 028 o**, T2 identique hors temps | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold-quater.md)) |
+| **F5** (prochaine) | Gold de style élargi | échantillon de style aléatoire (au-delà de 16 extraits ciblés), co-activation `vers/exclamatif`, calibration des seuils | accord style mesuré vs contrôle, sans régression des sondes | ⏳ à faire |
+| **F6** | Dérivation morphologique anglaise | suffixes `-er/-est/-ness/-ment/-ful/-less/-able` et irréguliers contrôlés, évalués hors lexique + banc EN/T2 | couverture EN/T2 accrue, sémantique/hash mesurés | ⏳ à faire |
 
 ## 3. Ordre et dépendances
 
 1. **F0 fait le 21/12** : le contrat de couches et le banc sont figés ; il n'y a plus de
    n-gramme, la métrique est l'aller-retour sur documents complets, et les aspects universels
    (structure, style) sont mesurés séparément de la couche française.
-2. **F1a→F1a-ter, F1b et F1c faits le 21/12** : le mode sémantique double son chrF
-   (18,63 → 40,82), le conteneur compact divise le JSON par 16,72 (1,46× source), les golds
-   de structure atteignent 98,86/100/97,78/97,22 % et 96,88 % sur gold5 aveugle, style 93,75 % ;
-   **F1a-quater** (titres/couvertures) et **F4** (lexique anglais) restent avant d'élargir.
+2. **F1a→F1a-quater, F1b et F1c faits le 21/12** : le mode sémantique double son chrF
+   (18,63 → 40,82), le conteneur compact divise le JSON par 16,75 (1,46× source), les six
+   golds de structure atteignent **100 %** (280/280 blocs, gold6 aveugle 34/34), style
+   93,75 % ; **F5** (gold de style élargi) ou **F6** (dérivation EN) restent avant d'élargir.
 3. **F2 fait le 21/12** : le pack `en` remplace seul le pack linguistique (POS, lexique,
    mots fermés, traits, table) et tient le même contrat RSN sur 3 documents anglais complets ;
    la séparation universel/spécifique tient, avec un lexique anglais encore petit (33–48 %
@@ -111,6 +119,7 @@ pour T2 (modules langue) et les trois mondes.
 - [La fiche F4](../../reports/rapport-fr-rsn-lex-en.md) · [JSON F4](../../reports/fr-rsn-lex-en.json)
 - [La fiche F4-bis](../../reports/rapport-fr-rsn-lex-en-bis.md) · [JSON F4-bis](../../reports/fr-rsn-lex-en-bis.json)
 - [La fiche F3/T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md) · [JSON T2](../../reports/fr-rsn-t2.json) · [spec T2](../../docs/implantation/modules-langue-fr-rsn.md)
+- [La fiche F1a-quater](../../reports/rapport-fr-rsn-gold-quater.md) · [JSON 6 golds](../../reports/fr-rsn-gold-quater.json) · [gold6](../../reports/fr-rsn-gold6-final.json)
 - [Spécification fr-RSN](../implantation/fr-rsn.md) · [Format RSN v0](../implantation/format-rsn.md)
 - [Roadmap maître](roadmap.md) · [En-cours](en-cours.md) · [Session F](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md)
 - [Programme T](roadmap-t-traduction.md) · [Trois mondes](../theorie/trois-mondes.md)

@@ -53,8 +53,8 @@ La spécification d'implantation est dans
 exemples) ; paragraphes uniques du split **test** : texte source `en` (tous les fichiers)
 et texte cible `fr` (12 paires en→fr) ; **tables apprises sur le split train T0**
 uniquement (3 418 152 o FR, 3 948 132 o EN), jamais sur le test ; contrôle de fuite par
-lignes longues (≥ 40 car.) **0** dans les deux langues ; durée totale **93,1 s** CPU
-(dont construction des tables 13,2 s + 15,5 s).
+lignes longues (≥ 40 car.) **0** dans les deux langues ; durée totale **88,5 s** CPU
+(dont construction des tables 12,2 s + 13,9 s).
 
 | métrique | **FR** (4 739 paragraphes) | **EN** (5 721 paragraphes) |
 |---|---:|---:|

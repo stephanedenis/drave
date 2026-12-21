@@ -74,7 +74,7 @@ et restent exacts.
   combinaisons traits × POS).
 - **Le miroir RSN** après ré-analyse : `semantique` conserve l'accord d'atomes **1,000** partout
   (les formes réalisées gardent le même atome dominant), les POS 99,2–100 %, et l'écart de
-  style maximal est plus faible qu'en `semantique_nu` (0,012–0,354 contre 0,689–1,000).
+  style maximal est plus faible qu'en `semantique_nu` (0,012–0,237 contre 0,689–1,000).
 - **Coût** : analyse **1,54 s** et réalisation **0,14 s** pour les 4 documents (total, CPU),
   contre 1,42 s + 0,13 s en F0 ; l'ajout des couches coûte **+8 %** d'analyse.
 

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-21, 17 h 20 HNE (F3/T2 : modules fr/en test T0, 10 460 par., RSN 100 %, sémantique FR 44,09 / EN 49,11 ; 1 260 fiches / 1 747 JSON / 171 docs)**
+**Mis à jour : 2026-12-21, 17 h 50 HNE (F1a-quater : 6 golds 100 %, 280 blocs, gold6 aveugle 34/34 ; 1 261 fiches / 1 750 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -24,13 +24,13 @@
 
 - **Id** : `3e90c861-2b12-456d-9251-4f26ed24fa46` — [`plan.md`](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md).
 - **Rôle** : modèle fr-RSN flou (CPU).
-- **Plan** : **F0→F4-bis ✅**, **F3/T2 fr/en ✅** ; **F1a-quater** ([F](roadmap-fr-rsn.md)).
+- **Plan** : **F0→F4-bis ✅**, **F3/T2 fr/en ✅**, **F1a-quater ✅** (6 golds 100 %) ; **F5/F6** ([F](roadmap-fr-rsn.md)).
 - **Ambition** : analyser/réaliser des documents français complets vers/depuis la RSN floue.
 - **Stratégie** : couches séparées, aller-retour + miroir, ablations, portabilité, golds tenus à l'écart.
 - **Objectif final** : modèle fr-RSN mesuré, reproductible, couches universelles portables.
-- **Ce qu'elle fait** : **F1a-ter/F4-bis/F3-T2 ✅** : structure 98,86/100/97,78/97,22 % + gold5 96,88 % ; style 93,75 % ; sémantique FR 40,82 / EN 49,73 ; codec 652 092 o ; porte 8 cas/17 ; modules T2 fr/en test T0 10 460 par. : RSN 100 %, sémantique FR 44,09 / EN 49,11 ([F4-bis](../../reports/rapport-fr-rsn-lex-en-bis.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)).
+- **Ce qu'elle fait** : **F0→F4-bis/F3-T2/F1a-quater ✅** : structure **6 golds 100 %** (280/280, gold6 aveugle 34/34) ; style 93,75 % ; sémantique FR 40,82 / EN 49,73 ; codec 651 028 o ; porte 8 cas/17 ; T2 fr/en test T0 10 460 par. : RSN 100 %, sémantique FR 44,09 / EN 49,11 ([quater](../../reports/rapport-fr-rsn-gold-quater.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)).
 - **Ce que font les autres** : T0/T1 faits ; FPGA/40e0 en pause.
-- **Prochaine action** : **F1a-quater** — titres/couvertures/numéraux sur 6e gold aveugle ([roadmap F](roadmap-fr-rsn.md)).
+- **Prochaine action** : **F5** gold de style élargi ou **F6** dérivation morphologique anglaise ([roadmap F](roadmap-fr-rsn.md)).
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/).
 ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
@@ -63,7 +63,7 @@
 
 ## Ce qui est en cours
 
-- **Maintenant** : **T/R53** T0/T1 faits, **T2 partiel fr/en via fr-RSN** ; **F1a-ter/F4-bis/F3-T2 faits** ; P0/R31/N1/N2/H ([roadmap](roadmap.md)).
+- **Maintenant** : **T/R53** T0/T1 faits, **T2 partiel fr/en via fr-RSN** ; **F1a-quater/F4-bis/F3-T2 faits** ; P0/R31/N1/N2/H ([roadmap](roadmap.md)).
 - **Priorité T — traduction RSN/Gutenberg** : **T0 ✅**, **T1 ✅ négatif** (15,87 vs 23,33, 0/30) ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, sémantique FR 44,09 / EN 49,11 vs nu 18,02 / 21,64, fuite 0 ([T0](../../reports/rapport-traduction-rsn-t0.md), [T1](../../reports/rapport-traduction-rsn-t1.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md), [T](roadmap-t-traduction.md)).
 - **Modèle fr-RSN (F3/T2) — fait 21/12** : modules T2 fr/en test T0 10 460 par., RSN 100 %, complet 100 %, sémantique FR 44,09 / EN 49,11 vs nu 18,02 / 21,64, hash 100 %, fuite 0, de/es refusés, parité Rust absente ([T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md), [JSON](../../reports/fr-rsn-t2.json)) ; F4-bis morphologie défaut F2 49,73 ([F4-bis](../../reports/rapport-fr-rsn-lex-en-bis.md)).
 - **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel`/`natif`, porte 115→116 (4,1 s), `Native::open` modèle complet (9,5e-6), A/B MLP 0,0 ; 181 Rust + 19 Python ([porte](../../reports/rapport-bloc-fonctionnel-porte-natif.md), [modèle](../../reports/rapport-bloc-fonctionnel-modele-complet.md)).
@@ -79,7 +79,7 @@
 |---|---|---|
 | portes | **116** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1260** / **1747** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1261** / **1750** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **171** | `docs/**/*.md` |
 | dernière passe complète | **21/12 04 h 10 → 06 h 16** : 115 portes, 112 vertes, 2 tolérées (`indice`, `melange`), 1 transitoire (`n3-court`, CV 25 %) corrigée/rejouée verte → 113/2 effectif | `work/portes-1221-04h10/registre.txt` (local) |
 
@@ -93,7 +93,7 @@
 | **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation neg seule 2 graines : 8/24, 72/72, 0 code ; 112 o format 6/6 contenu 0/6 ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : seed1 11/24, seed2 9/24, 72/72+72/72, 0 code, resumer 0/6 → primaire réussi** ; **copie : seed1 11/24, seed2 10/24, 72/72+72/72, 0 code, resumer 0/6 → léger +1 test** | **R31** lecture ciblée distracteurs/contrastif, test ≥ 80 %, hors synthétique ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 | **H — hors-ligne** | porte hors-ligne verte ; harnais local 9 outils ; banc 12 tâches (30B 11/12, 0.6B 4/12) ; 30B et harnais bout en bout sous unshare | **H** 30B sous porte + tâches réelles variées ; **W4** qualité native | [notice](../produit/hors-ligne.md) · [bilan 8 h](../../reports/rapport-hors-ligne-8h.md) |
 | **T — traduction RSN** | **T0/T1 ✅** ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, complet 100 %, sémantique 44/49 vs nu 18/22, fuite 0, de/es refusés | **T2b** de/es + parité Rust ; **T3** décodeur | [T](roadmap-t-traduction.md) · [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md) · [T1](../../reports/rapport-traduction-rsn-t1.md) |
-| **F — fr-RSN** | **F0→F4-bis, F3/T2 ✅** : gold5 96,88 %, style 93,75 %, sémantique FR 40,82 / EN 49,73, codec 652 092 o, porte 8 cas/17 ; modules T2 fr/en test T0 10 460 par., RSN 100 %, sémantique 44/49 | **F1a-quater** titres/couvertures | [F](roadmap-fr-rsn.md) · [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md) |
+| **F — fr-RSN** | **F0→F4-bis, F3/T2, F1a-quater ✅** : 6 golds 100 % (280 blocs, gold6 34/34), style 93,75 %, sémantique FR 40,82 / EN 49,73, codec 651 028 o, porte 8 cas/17 ; T2 fr/en 10 460 par., RSN 100 %, sémantique 44/49 | **F5** style ou **F6** dérivation EN | [F](roadmap-fr-rsn.md) · [quater](../../reports/rapport-fr-rsn-gold-quater.md) |
 
 ## Ce qui reste
 
@@ -105,7 +105,7 @@
 - **N1/N2** : N1 16k répliqué 2 graines (reel 18,5/61, F1 0,548 ; nature 48/45 ; externe 51/53 ; gabarits ≥95 %) ; 24k lr5e-6 positif partiel (reel 16,5/61) ; 50 % exact loin ; N2 large 40k val 2,7087/test 2,7068, porte 2,5 manque ~0,21, test≤val → 56k/curriculum ([manques](manques.md)).
 - **R4.4 / R31** : R31 curriculum 11/24+9/24 et copie 11/24+10/24, 72/72 sur 2 graines, 0 code cible, `resumer` 0/6 → lecture ciblée distracteurs/contrastif ; R4.4 10 pages réelles à transcrire ([manques](manques.md)).
 - **T — traduction RSN** : T0/T1 faits ; T2 partiel fr/en via fr-RSN (10 460 par., RSN 100 %, sémantique 44/49 vs nu 18/22) → restent : modules `de`/`es`, parité Rust, « simple », Qwen local ([roadmap T](roadmap-t-traduction.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)).
-- **F — fr-RSN** : titres/couvertures mixtes (4 erreurs) ; morphologie EN couvre 46,84 %, lexique Panini 7 542 mots → **F1a-quater** ([roadmap F](roadmap-fr-rsn.md)).
+- **F — fr-RSN** : style 93,75 % (16 extraits, 1 co-activation) ; morphologie EN couvre 46,84 %, lexique Panini 7 542 mots → **F5** style ou **F6** dérivation EN ([roadmap F](roadmap-fr-rsn.md)).
 
 ## La carte
 

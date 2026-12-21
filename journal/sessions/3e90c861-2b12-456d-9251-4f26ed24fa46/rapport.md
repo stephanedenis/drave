@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 5.3 h |
+| Durée | 5.5 h |
 | Tours | 2 |
-| Messages | 244 |
-| Appels d'outils | 330 |
+| Messages | 260 |
+| Appels d'outils | 348 |
 | Fichiers touchés | 12 |
-| Commandes | 283 |
+| Commandes | 300 |
 | Sous-agents | 0 |
-| Commits | 11 |
+| Commits | 12 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -96,7 +96,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*161 appels d'outils.* Actions notables :
+*179 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +112,11 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 147 autres
+- … et 165 autres
 
 **Synthèse produite :**
 
-⏵ Validation finale T2 (tests, porte) et commit F3/T2 fr/en.
+⏵ Remplacement des pipes échappés par `∣` dans la fiche F1a-quater et commit final.
 
 ## 3. Travail accompli
 
@@ -179,7 +179,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 243 autres
+- … et 260 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -307,7 +307,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ## 5. Erreurs rencontrées
 
-13 sorties en erreur ou divergentes. Les premières :
+14 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
@@ -322,6 +322,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T2** : -rw-r--r--. 1 stephane stephane  96M  8 oct 09:42 data/corpus_en.txt -rw-r--r--. 1 stephane stephane 974K  1 déc 16:05 data/livres_paralleles/germinal/en.txt -rw-r--r--. 1 stephane stephane 2,6M  1 dé
 - **T2** : random k 1 n 1500 sec 8.45 cos 0.6656 top1 0.2653 group k 1 n 1568 sec 9.0 cos 0.6437 top1 0.227 [stderr] Traceback (most recent call last):   File "<stdin>", line 43, in <module>   File "<stdin>", li
 - **T2** : ---------------------------------------------------------------------- Ran 3 tests in 1.090s  FAILED (errors=1) [stderr] Traceback (most recent call last):   File "<stdin>", line 6, in <module>   File
+- **T2** : JSON strict : reports/fr-rsn-v1.json fr-RSN pack en · {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.952
 
 ## 6. Commits
 
@@ -336,4 +337,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN F4 — EXTENSION LEXICALE ANGLAISE OPT-IN : MORPHOLOGIE COUVERTURE 38,76 → 46,84 %, chrF SÉMANTIQUE 48,75 → 49,73 (+0,98), HASH 3/3 ; RIDGE CARACTÈRES FAIB
 - FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES
 - FR-RSN F3/T2 — MODULES LANGUE T2 fr/en SUR LE TEST T0 : 10 460 PARAGRAPHES, RSN VALIDES 100 %, COMPLET EXACT 100 %, SÉMANTIQUE FR 44,09 / EN 49,11 vs NU 18,02 /
+- FR-RSN F1a-quater — TITRES/COUVERTURES/NUMÉRAUX : 6 GOLDS À 100 % (280/280 BLOCS), GOLD6 AVEUGLE 34/34, MACRO F1 1,000, p 0,001 ; STYLE 93,75 % ; BANCS SÉMANTIQ
 

@@ -1,0 +1,85 @@
+{
+ "schema": "drave.fr-rsn.gold-quater",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "golds": {
+  "gold1": {
+   "n": 88,
+   "justesse": 1.0,
+   "macro_f1": 1.0,
+   "baseline_majorite": 0.5227,
+   "hasard_stratifie": 0.3259,
+   "p": 0.001,
+   "styles": 0.9375
+  },
+  "gold2": {
+   "n": 45,
+   "justesse": 1.0,
+   "macro_f1": 1.0,
+   "baseline_majorite": 0.4889,
+   "hasard_stratifie": 0.3235,
+   "p": 0.001,
+   "styles": null
+  },
+  "gold3": {
+   "n": 45,
+   "justesse": 1.0,
+   "macro_f1": 1.0,
+   "baseline_majorite": 0.4222,
+   "hasard_stratifie": 0.2879,
+   "p": 0.001,
+   "styles": null
+  },
+  "gold4": {
+   "n": 36,
+   "justesse": 1.0,
+   "macro_f1": 1.0,
+   "baseline_majorite": 0.5,
+   "hasard_stratifie": 0.3318,
+   "p": 0.001,
+   "styles": null
+  },
+  "gold5": {
+   "n": 32,
+   "justesse": 1.0,
+   "macro_f1": 1.0,
+   "baseline_majorite": 0.375,
+   "hasard_stratifie": 0.25,
+   "p": 0.001,
+   "styles": null
+  },
+  "gold6": {
+   "n": 34,
+   "justesse": 1.0,
+   "macro_f1": 1.0,
+   "baseline_majorite": 0.4118,
+   "hasard_stratifie": 0.3097,
+   "p": 0.001,
+   "styles": null
+  }
+ },
+ "total": {
+  "blocs": 280,
+  "corrects": 280,
+  "justesse": 1.0,
+  "macro_f1_min": 1.0,
+  "p_max": 0.001
+ },
+ "style": {
+  "n": 16,
+  "justesse": 0.9375,
+  "macro_f1": 0.9643,
+  "p": 0.001
+ },
+ "controles": {
+  "gold6_aveugle": "code gelé évalué une seule fois après arrêt des règles",
+  "gold1_a_5": "utilisés pour identifier les règles (titres/couvertures/numéraux/marqueurs)"
+ },
+ "limites": [
+  "Golds d'agent déclarés, pas humains ; chaque gold1–5 a guidé une règle ; seul gold6 est aveugle (34 blocs).",
+  "Découpage en blocs du modèle ; aucune mesure de frontière.",
+  "Style inchangé 93,75 % (16 extraits, 1 co-activation vers/exclamatif).",
+  "Règles titres/couvertures dédiées aux conventions Gutenberg/sections numérotées ; validées sur gold6 mais sur 34 blocs seulement."
+ ]
+}

@@ -9355,3 +9355,340 @@ PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec 
   ```
 
 - **bash** `{"command": "git add tools/traduction_rsn_t2_fr_rsn.py tools/tests/test_traduction_rsn_t2_fr_rsn.py reports/fr-rsn-t2.json reports/rapport-traduction-rsn-t2-fr-rsn.md reports/INDEX.md docs/implantation/modules-langue-fr-rsn.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/roadma … [2144 caractères tronqués]`
+
+  ```
+[s/v7 73145bbed] FR-RSN F3/T2 — MODULES LANGUE T2 fr/en SUR LE TEST T0 : 10 460 PARAGRAPHES, RSN VALIDES 100 %, COMPLET EXACT 100 %, SÉMANTIQUE FR 44,09 / EN 49,11 vs NU 18,02 / 21,64 (+26,07 / +27,47), MIROIR HASH 100 %, FUITE 0, de/es REFUSÉS ; T2 PARTIEL ; 1 260 FICHES / 1 747 JSON / 171 DOCS
+ 27 files changed, 1412 insertions(+), 63 deletions(-)
+ create mode 100644 docs/implantation/modules-langue-fr-rsn.md
+ create mode 100644 reports/fr-rsn-t2.json
+ create mode 100644 reports/rapport-traduction-rsn-t2-fr-rsn.md
+ create mode 100644 tools/tests/test_traduction_rsn_t2_fr_rsn.py
+ create mode 100644 tools/traduction_rsn_t2_fr_rsn.py
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps et choix du dernier cycle F1a-quater avant 18 h.
+
+- **bash** `{"command": "date '+%H:%M'; git log --oneline -4; git status --short | head -20", "description": "Check time after T2 commit", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+15:39
+73145bbed FR-RSN F3/T2 — MODULES LANGUE T2 fr/en SUR LE TEST T0 : 10 460 PARAGRAPHES, RSN VALIDES 100 %, COMPLET EXACT 100 %, SÉMANTIQUE FR 44,09 / EN 49,11 vs NU 18,02 / 21,64 (+26,07 / +27,47), MIROIR HASH 100 %, FUITE 0, de/es REFUSÉS ; T2 PARTIEL ; 1 260 FICHES / 1 747 JSON / 171 DOCS
+75bfa45d5 FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES ; RIDGE NON RETENU ; 24 TESTS ; 1 259 FICHES / 1 746 JSON
+ad3dff5bf FR-RSN F4 — EXTENSION LEXICALE ANGLAISE OPT-IN : MORPHOLOGIE COUVERTURE 38,76 → 46,84 %, chrF SÉMANTIQUE 48,75 → 49,73 (+0,98), HASH 3/3 ; RIDGE CARACTÈRES FAIBLE (top1 30,64 % vs 26,92 %, cos 0,7807 vs 0,7654, p 0,048) NON RETENU ; DÉFAUT F2 INCHANGÉ ; 1 258 FICHES / 1 745 JSON
+a094cb625 FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE 93,75 %, SONDES FR 93,75 % / EN 100 % ; CODEC 652 092 o ; 17+4 TESTS ; 1 257 FICHES / 1 744 JSON
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration de la règle `titre` pour F1a-quater (numéraux, marqueurs, titres de section) et impact banc.
+
+- **bash** `{"command": "grep -n \"def _construire_blocs\" tools/fr_rsn.py; sed -n '330,455p' tools/fr_rsn.py", "description": "Read block rule code for title improvements", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+282:def _construire_blocs(jetons: list[dict], lignes: list[dict]) -> list[dict]:
+        prof_indent_min = min(f["lead_len"] for f in feats) if feats else 0
+        maj = sum(f["maj"] for f in feats) / nl
+        d: dict[str, float] = {}
+
+        # code : clôture fencée, ou lignes toutes indentées et denses en symboles
+        fence = any(f["md_code"] for f in feats)
+        code_fence = 1.0 if fence and (sum(1 for f in feats if f["md_code"]) >= 2
+                                       or (feats and feats[0]["md_code"])) else 0.0
+        sym = sum(1 for f in feats for c in f["stripped"]
+                  if c in "{}[]()=;:<>/\\|_`*#") / max(1, sum(f["len"] for f in feats))
+        dense_sym = tn_produit(appartenance(prof_indent_min, 3, 4, GRAND, GRAND),
+                               tn_produit(appartenance(sym, 0.12, 0.25, GRAND, GRAND),
+                                          appartenance(mean_len, 0, 10, 80, 110)))
+        d["code"] = max(code_fence, dense_sym)
+
+        # titre : markdown explicite, ou ligne unique courte en majuscules sans dialogue
+        mark_titre = 1.0 if pmt > 0 else 0.0
+        court = appartenance(mean_len, 0, 5, 60, 95)
+        une = appartenance(nl, 
+… [5077 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F1a-quater : test des règles titres/couvertures/numéraux/marqueurs sur les 5 golds et impact banc.
+
+- **bash** `{"command": "cp tools/fr_rsn.py /tmp/fr_rsn_before_quater.py\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nold='''        # titre : markdown explicite, ou ligne unique courte en majuscules sans dialogue\n        mark_titre = 1.0 if pmt > 0 else 0.0\n        c … [2987 caractères tronqués]`
+
+  ```
+structure · n=88 · justesse 1.0000 (majorité 0.5227, hasard stratifié 0.3259, macro F1 1.0000, p=0.001)
+style · n=16 · justesse 0.9375 (majorité 0.2500, macro F1 0.9643, p=0.001)
+structure · n=45 · justesse 1.0000 (majorité 0.4889, hasard stratifié 0.3235, macro F1 1.0000, p=0.001)
+JSON strict : /tmp/fr-rsn-gold2-q.json
+structure · n=45 · justesse 1.0000 (majorité 0.4222, hasard stratifié 0.2879, macro F1 1.0000, p=0.001)
+JSON strict : /tmp/fr-rsn-gold3-q.json
+structure · n=36 · justesse 1.0000 (majorité 0.5000, hasard stratifié 0.3318, macro F1 1.0000, p=0.001)
+JSON strict : /tmp/fr-rsn-gold4-q.json
+structure · n=32 · justesse 1.0000 (majorité 0.3750, hasard stratifié 0.2500, macro F1 1.0000, p=0.001)
+JSON strict : /tmp/fr-rsn-gold5-q.json
+/tmp/fr-q.json probe 0.9375 0.005
+  udhr_fr blocks {'paragraphe': 30} style {'vers': 0.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 1.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 1.0}
+  alice_fr blocks {'dialogue': 12, 'liste': 14, 'paragraphe': 844, 'titre': 60, 'vers': 26} style {'vers': 0.088, 'dialogue': 0.016, 'technique': 0.0, 'prose_dense': 0.3884, 'exclamatif': 0.6893, 'interrogatif': 0.5071, 'narration': 0.7591}
+  rom
+… [4598 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F1a-quater : échantillonnage d'un gold6 aveugle (blocs inédits + nouveau document Miroir) pour valider les règles gelées.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,random,json,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nrng=random.Random(20261226)\ndocs=[('monte_cristo_fr','data/livres_paralleles/monte-cristo/fr.txt',12),('tour_du_monde_fr','data/livres_paralleles/tour-du-monde-80-jours/fr.tx … [1010 caractères tronqués]`
+
+  ```
+monte_cristo_fr blocs 4203 {'paragraphe': 2162, 'titre': 35, 'dialogue': 2003, 'vers': 3}
+tour_du_monde_fr blocs 2155 {'paragraphe': 1343, 'vers': 1, 'titre': 122, 'dialogue': 685, 'liste': 4}
+miroir_md blocs 10 {'titre': 5, 'citation': 1, 'paragraphe': 2, 'liste': 2}
+n 34
+monte_cristo_fr:365 | 1 l | Fernand sourit avec pitié.
+monte_cristo_fr:636 | 6 l | --Tais-toi, malheureux! s'écria Danglars en saisissant la main de / Caderousse, ou je ne réponds pas de toi-même; qui te dit que Dantès / n'est pas véritablement coupable? Le bâtiment a touché à l'île d'El
+monte_cristo_fr:803 | 2 l | Le rendez-nous sonna révolutionnairement à l'oreille du substitut du / procureur du roi.
+monte_cristo_fr:899 | 1 l | «Et vous voyez, continua-t-il, je l'anéantis.
+monte_cristo_fr:1311 | 2 l | --Sire, il était matériellement impossible de deviner les projets que / cet homme cachait à tout le monde.
+monte_cristo_fr:1664 | 10 l | Au milieu de la chambre, dans un cercle tracé sur la terre avec un / morceau de plâtre détaché du mur, était couché un homme presque nu, tant / ses vêtements étaient tombés en lambeaux. Il dessinait dans c
+monte_cristo_fr:2454 | 1 l | Une nuit, Edmond se réveilla en sursaut, croy
+… [4043 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création et évaluation unique du gold6 aveugle pour F1a-quater.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nsample=json.load(open('/tmp/gold6_sample.json'))\nlabels={\n'monte_cristo_fr:365':'paragraphe','monte_cristo_fr:636':'dialogue','monte_cristo_fr:803':'paragraphe',\n'monte_cristo_fr:899':'paragraphe','monte_cristo_fr:1311':'dialogue','monte_cristo_ … [2712 caractères tronqués]`
+
+  ```
+structure · n=34 · justesse 1.0000 (majorité 0.4118, hasard stratifié 0.3097, macro F1 1.0000, p=0.001)
+JSON strict : reports/fr-rsn-gold6-final.json
+1.0 1.0 0.4118 0.3097 0.001
+  ```
+
+### 🤖 Assistant
+
+⏵ F1a-quater : régénération des bancs (F1b/F2/codec) et évaluations des 6 golds avec les règles gelées.
+
+- **bash** `{"command": "python3 tools/fr_rsn.py --mesurer --json reports/fr-rsn-v1.json --work work/fr-rsn-v1 >/tmp/fr-q.out && tail -2 /tmp/fr-q.out\npython3 tools/fr_rsn.py --mesurer-en --json reports/fr-rsn-en.json --work work/fr-rsn-en >/tmp/en-q.out && tail -2 /tmp/en-q.out\npython3 tools/fr_rsn.py --mesu … [2944 caractères tronqués]`
+
+  ```
+JSON strict : reports/fr-rsn-v1.json
+fr-RSN pack en · {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 49.7316, 'chrf_semantique_nu_macro': 26.11, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 1023.947}
+JSON strict : reports/fr-rsn-en.json
+codec compact · {'documents': 4, 'decode_identique': 4, 'rsn_valides': 4, 'determinisme_octets': 4, 'octets_source': 447431, 'octets_json_compact': 10904556, 'octets_compact': 651028, 'ratio_compact_source': 1.455, 'ratio_compact_json': 0.0597, 'reduction_vs_json': 16.75, 'duree_encodage_total_ms': 2902.17, 'duree_decodage_total_ms': 362.339}
+JSON strict : reports/fr-rsn-compact.json
+[stderr]
+REFUS gold : GOLD_ABSENT: gold introuvable : reports/fr-rsn-gold1.json
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/gold1-q.json'
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du nom gold1 et génération du JSON combiné F1a-quater.
+
+- **bash** `{"command": "python3 tools/fr_rsn_gold.py --gold reports/fr-rsn-gold.json --json /tmp/gold1-q.json >/dev/null\nfor i in 2 3 4 5; do python3 tools/fr_rsn_gold.py --gold reports/fr-rsn-gold$i.json --json /tmp/gold${i}-q.json >/dev/null; done\npython3 - <<'PY'\nimport json,pathlib,datetime\ngolds={}\nf … [2253 caractères tronqués]`
+
+  ```
+gold quater {'blocs': 280, 'corrects': 280, 'justesse': 1.0, 'macro_f1_min': 1.0, 'p_max': 0.001}
+gold1 {'n': 88, 'justesse': 1.0, 'macro_f1': 1.0, 'baseline_majorite': 0.5227, 'hasard_stratifie': 0.3259, 'p': 0.001, 'styles': 0.9375}
+gold2 {'n': 45, 'justesse': 1.0, 'macro_f1': 1.0, 'baseline_majorite': 0.4889, 'hasard_stratifie': 0.3235, 'p': 0.001, 'styles': None}
+gold3 {'n': 45, 'justesse': 1.0, 'macro_f1': 1.0, 'baseline_majorite': 0.4222, 'hasard_stratifie': 0.2879, 'p': 0.001, 'styles': None}
+gold4 {'n': 36, 'justesse': 1.0, 'macro_f1': 1.0, 'baseline_majorite': 0.5, 'hasard_stratifie': 0.3318, 'p': 0.001, 'styles': None}
+gold5 {'n': 32, 'justesse': 1.0, 'macro_f1': 1.0, 'baseline_majorite': 0.375, 'hasard_stratifie': 0.25, 'p': 0.001, 'styles': None}
+gold6 {'n': 34, 'justesse': 1.0, 'macro_f1': 1.0, 'baseline_majorite': 0.4118, 'hasard_stratifie': 0.3097, 'p': 0.001, 'styles': None}
+
+ reports/fr-rsn-v1.json {'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 99.3725, 'chrf_sans_structure_macro': 85.9268, 'chrf_semantique_macro': 40.8193, 'chrf_semantique_nu_macro': 18.634, 'texte_exact_complet': 4, 'documents': 4, 'rsn_valides': 4, 'structure_lignes_complet': 4, 'structu
+… [2018 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-mesure T2 en arrière-plan et extraction des valeurs F1b/F2/F1c impactées par F1a-quater.
+
+- **bash** `{"command": "python3 tools/traduction_rsn_t2_fr_rsn.py --mesurer --json /tmp/t2-q.json >/tmp/t2-q.out && tail -3 /tmp/t2-q.out", "description": "Re-run T2 benchmark with quater rules", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet", "run_in_background": true}`
+
+  ```
+started background job bash-161
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-en.json'))\nfor d in r['documents']:\n print('F2',d['id'],'octets',d['rsn']['octets'],'json/source',d['rsn']['ratio_json_source'],'compact',d['rsn']['octets_compact'],'compact/source',d['rsn']['ratio_compact_source'],'ms',d … [637 caractères tronqués]`
+
+  ```
+F2 udhr_en octets 149074 json/source 17.991 compact 12208 compact/source 1.4733 ms 22.927
+F2 alice_en octets 3738572 json/source 24.727 compact 228148 compact/source 1.509 ms 459.073
+F2 romeo_en octets 3642534 json/source 25.208 compact 226752 compact/source 1.5692 ms 541.947
+CODEC udhr_fr 9734 178829 13600 1.3972 0.0761 13.15 45.74 5.926
+CODEC alice_fr 180075 4381698 266704 1.4811 0.0609 16.43 1152.567 139.233
+CODEC romeo_fr 240768 5843351 342540 1.4227 0.0586 17.06 1575.598 187.099
+CODEC format_rsn_md 16854 500678 28184 1.6722 0.0563 17.76 128.265 30.081
+reports/rapport-modele-fr-rsn-v1.md:68:  (`semantique` et `semantique_nu`), mais la **signature de blocs** passe de 0/4 à **1/4**
+reports/rapport-modele-fr-rsn-v1.md:70:  sans encore retrouver tous les types de blocs (les mots de contenu changent les longueurs
+reports/rapport-modele-fr-rsn-v1.md:93:| blocs mélangés : auto-identique / hash différent | 4/4 / 4/4 | **4/4 / 4/4** |
+reports/rapport-modele-fr-rsn-v1.md:94:| blocs mélangés : chrF vs original | 99,56–99,85 | **99,56–99,85** |
+reports/rapport-modele-fr-rsn-v1.md:95:| blocs mélangés : lignes exactes vs original | 2,7–6,7 % | **2,7–6,7 %** |
+reports/rapport-modele-fr-rsn-v1
+… [2154 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des fiches F1b/F2/F1c et rédaction de la fiche F1a-quater (6 golds à 100 %, gold6 aveugle 34/34).
+
+- **bash** `{"command": "grep -n \"0,238\\|0,012\\|écart de style\\|style maximal\" reports/rapport-modele-fr-rsn-v1.md; python3 - <<'PY'\nimport pathlib\n# F1b report tiny updates\np=pathlib.Path('reports/rapport-modele-fr-rsn-v1.md'); t=p.read_text()\nt=t.replace('(0,012–0,238 contre 0,689–1,000)','(0,012–0,2 … [3554 caractères tronqués]`
+
+  ```
+77:  style maximal est plus faible qu'en `semantique_nu` (0,012–0,354 contre 0,689–1,000).
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction F1b et collecte du rejeu T2 en arrière-plan, puis rédaction de la fiche F1a-quater.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-modele-fr-rsn-v1.md'); t=p.read_text().replace('(0,012–0,354 contre 0,689–1,000)','(0,012–0,237 contre 0,689–1,000)'); p.write_text(t)\np=pathlib.Path('reports/rapport-modele-fr-rsn-en.md'); t=p.read_text()\nfor s in ['81 … [300 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+- **job_output** `{"job_id": "bash-161", "wait": true, "timeout_ms": 180000}`
+
+  ```
+fr n=4739 RSN 4739 cov 0.5728 exact 1.0 chrF compl 100.0 sém 44.0907 nu 18.0176
+en n=5721 RSN 5721 cov 0.4314 exact 1.0 chrF compl 100.0 sém 49.1145 nu 21.6417
+JSON strict : /tmp/t2-q.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'identité du rejeu T2 et copie du JSON courant.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\na=json.load(open('reports/fr-rsn-t2.json')); b=json.load(open('/tmp/t2-q.json'))\ndef diff(x,y,path=''):\n if isinstance(x,dict) and isinstance(y,dict):\n  for k in sorted(set(x)|set(y)):\n   if k not in x or k not in y: print('key',path+'/'+k)\n   else: d … [409 caractères tronqués]`
+
+  ```
+diff /duree_totale_s 93.07 -> 88.517
+diff /resultats/en/analyse/duree_analyse_s 4.981 -> 4.718
+diff /resultats/en/realisation_complet/duree_s 0.617 -> 0.583
+diff /resultats/en/realisation_semantique/duree_s 2.203 -> 2.121
+diff /resultats/en/table/duree_s 15.455 -> 13.921
+diff /resultats/fr/analyse/duree_analyse_s 4.15 -> 3.948
+diff /resultats/fr/realisation_complet/duree_s 0.492 -> 0.466
+diff /resultats/fr/realisation_semantique/duree_s 1.522 -> 1.475
+diff /resultats/fr/table/duree_s 13.175 -> 12.208
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F1a-quater et mise à jour du JSON T2 courant.
+
+- **bash** `{"command": "cp /tmp/t2-q.json reports/fr-rsn-t2.json\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-traduction-rsn-t2-fr-rsn.md'); t=p.read_text()\nt=t.replace('durée totale **93,1 s** CPU\\n(dont construction des tables 13,2 s + 15,5 s)','durée totale **88,5 s** CPU\\n(dont con … [11080 caractères tronqués]`
+
+  ```
+{'citation': 7, 'code': 4, 'dialogue': 66, 'liste': 17, 'paragraphe': 126, 'tableau': 12, 'titre': 47, 'vers': 1} 280
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des supports de classes et mise à jour du pilotage pour F1a-quater.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-fr-rsn-gold-quater.md'); t=p.read_text()\nt=t.replace('''**Par classe sur les 280 blocs** : les 8 types sont à précision = rappel = F1 = **1,000**\n(dialogue 54, paragraphe 119, titre 41, liste 15, tableau 9, code 4, cita … [14850 caractères tronqués]`
+
+  ```
+1258 fiches → reports/INDEX.md
+  en-cours · 1870 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1261 fiche(s) · 1750 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 2 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+     reports/rapport-fr-rsn-gold-quater.md:37 — 11 cellules ≠ 3 attendues
+     reports/rapport-fr-rsn-gold-quater.md:38 — 4 cellules ≠ 3 attendues
+  journal · 79 jour(s) · 529 session(s) · 5342 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[stderr]
+  2592 fichier(s) examiné(s)
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du tableau F1a-quater (pipes non échappés) et validation des portes.
+
+- **bash** `{"command": "sed -n '30,45p' reports/rapport-fr-rsn-gold-quater.md", "description": "Inspect malformed table rows in quater report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+règles de `titre` changent ; dialogue, liste, tableau, code, citation, vers, style,
+ponctuation, morphosyntaxe, codec et packs sont inchangés) :
+
+| correctif | règle | erreur corrigée |
+|---|---|---|
+| **numéral d'une lettre** | `court = appartenance(mean_len, 0, 1, 60, 95)` (plateau bas dès 1 caractère) | `I` (gold5) |
+| **couverture Gutenberg** | `^The Project Gutenberg eBook of\b` → `titre = 1` (bloc 1–2 lignes) | couverture Roméo (gold1) |
+| **titre de section numéroté** | `^(section|chapter|chapitre|part|partie|livre|acte|scene|scène)\s+<num>\s+\S` sur 1–2 lignes → `titre = 1` | `Section 1. General Terms…` (gold3) |
+| **marqueur Gutenberg** | `^\*{2,}\s*(START|END)\b` → `titre = 0` (le bloc reste `paragraphe`) | `*** START OF THE PROJECT GUTENBERG EBOOK 17989 ***` (gold4) |
+
+Ces règles sont des **conventions de document** (numéraux, en-têtes numérotés, marqueurs
+et couverture Gutenberg), pas des règles de langue ; elles ne lisent ni le français ni
+l'anglais.
+
+## 2. Les 6 golds (structure)
+  ```
+
+### 🤖 Assistant
+
+⏵ Échappement des pipes dans le tableau, tests et commit F1a-quater (6 golds à 100 %).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-fr-rsn-gold-quater.md'); t=p.read_text()\nt=t.replace('`^(section|chapter|chapitre|part|partie|livre|acte|scene|scène)\\\\s+<num>\\\\s+\\\\S`',\n            '`^(section\\\\|chapter\\\\|chapitre\\\\|part\\\\|partie\\\\|liv … [1122 caractères tronqués]`
+
+  ```
+❌ 1 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+     reports/rapport-fr-rsn-gold-quater.md:95 — « \| » DANS un espace de code : il s'affiche littéralement — écrire ∣ (U+2223)
+  revue de documentation · 1261 fiche(s) · 1750 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1870 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M reports/fr-rsn-compact.json
+ M reports/fr-rsn-en.json
+ M reports/fr-rsn-t2.json
+ M report
+… [489 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Remplacement des pipes échappés par `∣` dans la fiche F1a-quater et commit final.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-fr-rsn-gold-quater.md'); t=p.read_text().replace('\\\\|','∣'); p.write_text(t)\nPY\nbash tools/porte-tableaux.sh | tail -2; python3 tools/revue_documentation.py | tail -2; python3 tools/verifie_journal.py | tail -2\ngit a … [2637 caractères tronqués]`

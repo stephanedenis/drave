@@ -29,7 +29,7 @@
    "octets_train_table": 3418152,
    "table": {
     "entrees": 117,
-    "duree_s": 13.175,
+    "duree_s": 12.208,
     "fuite_lignes_longues_train_test": 0
    },
    "analyse": {
@@ -43,7 +43,7 @@
      "n": 50,
      "identiques": 50
     },
-    "duree_analyse_s": 4.15,
+    "duree_analyse_s": 3.948,
     "refus": []
    },
    "realisation_complet": {
@@ -51,7 +51,7 @@
     "taux_exact": 1.0,
     "lignes_identiques": 4739,
     "chrf_moyen": 100.0,
-    "duree_s": 0.492
+    "duree_s": 0.466
    },
    "realisation_semantique": {
     "chrf_moyen": 44.0907,
@@ -60,7 +60,7 @@
     "miroir_hash_identique": 4739,
     "taux_miroir_hash": 1.0,
     "accord_atomes_moyen": 1.0,
-    "duree_s": 1.522
+    "duree_s": 1.475
    },
    "ablation_semantique_nu": {
     "chrf_moyen": 18.0176,
@@ -74,7 +74,7 @@
    "octets_train_table": 3948132,
    "table": {
     "entrees": 180,
-    "duree_s": 15.455,
+    "duree_s": 13.921,
     "fuite_lignes_longues_train_test": 0
    },
    "analyse": {
@@ -88,7 +88,7 @@
      "n": 50,
      "identiques": 50
     },
-    "duree_analyse_s": 4.981,
+    "duree_analyse_s": 4.718,
     "refus": []
    },
    "realisation_complet": {
@@ -96,7 +96,7 @@
     "taux_exact": 1.0,
     "lignes_identiques": 5721,
     "chrf_moyen": 100.0,
-    "duree_s": 0.617
+    "duree_s": 0.583
    },
    "realisation_semantique": {
     "chrf_moyen": 49.1145,
@@ -105,7 +105,7 @@
     "miroir_hash_identique": 5721,
     "taux_miroir_hash": 1.0,
     "accord_atomes_moyen": 1.0,
-    "duree_s": 2.203
+    "duree_s": 2.121
    },
    "ablation_semantique_nu": {
     "chrf_moyen": 21.6417,
@@ -141,7 +141,7 @@
    }
   }
  },
- "duree_totale_s": 93.07,
+ "duree_totale_s": 88.517,
  "limites": [
   "Modules T2 fr/en seulement : de et es sont refusés nommément (`FR_RSN_LANGUE`) et non mesurés ; aucune langue hors corpus n'est prétendue.",
   "Parité Python/Rust non faite : aucun port Rust de fr-RSN ; le critère de parité T2 reste ouvert.",

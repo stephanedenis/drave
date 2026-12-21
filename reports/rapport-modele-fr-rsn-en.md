@@ -55,9 +55,9 @@ Aucun lexique français n'est lu par `analyser_en` / `construire_table_realisati
 
 | document | RSN valide | atomes du corps | couverture | inconnu | confiance | Ł3 vrai/inconnu/faux | JSON compact (o) | JSON/source | compact/source | ms analyse |
 |---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
-| `udhr_en` | oui | 12 | 0,5742 | 0,4258 | 0,1695 | 11 / 3 / 0 | 149 074 | 17,99× | 1,473× | 22,4 |
-| `alice_en` | oui | 12 | 0,4369 | 0,5631 | 0,1348 | 11 / 3 / 0 | 3 738 633 | 24,73× | 1,550× | 455,4 |
-| `romeo_en` | oui | 12 | 0,3940 | 0,6060 | 0,1215 | 11 / 3 / 0 | 3 642 649 | 25,21× | 1,569× | 550,9 |
+| `udhr_en` | oui | 12 | 0,5742 | 0,4258 | 0,1695 | 11 / 3 / 0 | 149 074 | 17,99× | 1,473× | 22,9 |
+| `alice_en` | oui | 12 | 0,4369 | 0,5631 | 0,1348 | 11 / 3 / 0 | 3 738 572 | 24,73× | 1,509× | 459,1 |
+| `romeo_en` | oui | 12 | 0,3940 | 0,6060 | 0,1215 | 11 / 3 / 0 | 3 642 534 | 25,21× | 1,569× | 541,9 |
 | **total / macro** | **3/3** | — | **0,3876** | **0,6124** | **0,1173** | **34 / 8 / 0** | **7 522 889** | — | **1,52× total** | **963,5** |
 
 - **RSN valide 3/3** (`rsn_codec.verifier` vide), **décodage compact identique 3/3**, JSON
@@ -68,9 +68,9 @@ Aucun lexique français n'est lu par `analyser_en` / `construire_table_realisati
   (42,6–60,6 %) est déclaré, et 2–3 atomes restent `inconnu` en Ł3. Ce n'est pas un lexique
   appris comme le français V14 (22 999 mots) : F2 mesure d'abord la **portabilité du
   moteur**, pas la qualité du lexique anglais.
-- **Blocs** : `udhr_en` 30 paragraphes ; `alice_en` 819 blocs (14 dialogue, 768 paragraphe,
-  23 vers, 9 liste, 5 titre) ; `romeo_en` 1 100 blocs (840 dialogue, 241 paragraphe,
-  13 titre, 6 vers).
+- **Blocs** : `udhr_en` 30 paragraphes ; `alice_en` 819 blocs (2 dialogue, 770 paragraphe,
+  23 vers, 9 liste, 15 titre) ; `romeo_en` 1 100 blocs (840 dialogue, 222 paragraphe,
+  32 titre, 6 vers).
 - **Degrés de style** : `udhr_en` prose dense/narration 1,00 ; `alice_en` dialogue 0,01,
   vers 0,07, exclamatif 1,00, interrogatif 0,70, prose dense 0,43, narration 0,82 ;
   `romeo_en` dialogue 0,88, vers 0,13, interrogatif 1,00. Ce sont les mêmes familles de

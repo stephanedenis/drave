@@ -1,0 +1,355 @@
+{
+ "schema": "drave.fr-rsn.gold",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "fra",
+ "role": "gold aveugle final F1a-quater : code gelé, évalué une seule fois",
+ "methode": "Gold d'agent déclaré (pas humain) : 12 blocs aléatoires (graine 20261226) dans Monte-Cristo et le Tour du monde + les 10 blocs de docs/methode/miroir.md, lus sans voir les prédictions ; code gelé avant l'évaluation, aucune règle modifiée après.",
+ "documents": {
+  "monte_cristo_fr": "data/livres_paralleles/monte-cristo/fr.txt",
+  "tour_du_monde_fr": "data/livres_paralleles/tour-du-monde-80-jours/fr.txt",
+  "miroir_md": "docs/methode/miroir.md"
+ },
+ "blocs": [
+  {
+   "id": "monte_cristo_fr:365",
+   "doc": "monte_cristo_fr",
+   "bloc": 365,
+   "debut": 1286,
+   "fin": 1287,
+   "n_lignes": 1,
+   "extrait": "Fernand sourit avec pitié.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:636",
+   "doc": "monte_cristo_fr",
+   "bloc": 636,
+   "debut": 2294,
+   "fin": 2300,
+   "n_lignes": 6,
+   "extrait": "--Tais-toi, malheureux! s'écria Danglars en saisissant la main de / Caderousse, ou je ne réponds pas de toi-même; qui te dit que Dantès / n'est pas véritablement coupable? Le bâtiment a touché à l'île d'Elbe,",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:803",
+   "doc": "monte_cristo_fr",
+   "bloc": 803,
+   "debut": 3030,
+   "fin": 3032,
+   "n_lignes": 2,
+   "extrait": "Le rendez-nous sonna révolutionnairement à l'oreille du substitut du / procureur du roi.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:899",
+   "doc": "monte_cristo_fr",
+   "bloc": 899,
+   "debut": 3421,
+   "fin": 3422,
+   "n_lignes": 1,
+   "extrait": "«Et vous voyez, continua-t-il, je l'anéantis.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1311",
+   "doc": "monte_cristo_fr",
+   "bloc": 1311,
+   "debut": 4953,
+   "fin": 4955,
+   "n_lignes": 2,
+   "extrait": "--Sire, il était matériellement impossible de deviner les projets que / cet homme cachait à tout le monde.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:1664",
+   "doc": "monte_cristo_fr",
+   "bloc": 1664,
+   "debut": 6319,
+   "fin": 6329,
+   "n_lignes": 10,
+   "extrait": "Au milieu de la chambre, dans un cercle tracé sur la terre avec un / morceau de plâtre détaché du mur, était couché un homme presque nu, tant / ses vêtements étaient tombés en lambeaux. Il dessinait dans ce cercle",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:2454",
+   "doc": "monte_cristo_fr",
+   "bloc": 2454,
+   "debut": 9604,
+   "fin": 9605,
+   "n_lignes": 1,
+   "extrait": "Une nuit, Edmond se réveilla en sursaut, croyant s'être entendu appeler.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:3099",
+   "doc": "monte_cristo_fr",
+   "bloc": 3099,
+   "debut": 12535,
+   "fin": 12539,
+   "n_lignes": 4,
+   "extrait": "«Oui, honnête homme; de cela, je puis me vanter, monsieur, dit l'hôte en / soutenant le regard de l'abbé, une main sur sa poitrine et en hochant la / tête du haut en bas; et, dans notre époque, tout le monde n'en peut pas",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:3323",
+   "doc": "monte_cristo_fr",
+   "bloc": 3323,
+   "debut": 13303,
+   "fin": 13304,
+   "n_lignes": 1,
+   "extrait": "--Et Fernand?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:3360",
+   "doc": "monte_cristo_fr",
+   "bloc": 3360,
+   "debut": 13457,
+   "fin": 13462,
+   "n_lignes": 5,
+   "extrait": "--Mercédès se maria donc, continua Caderousse; mais, quoique aux yeux / de tous elle parût calme, elle ne manqua pas moins de s'évanouir en / passant devant la Réserve, où dix-huit mois auparavant avaient été",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:3525",
+   "doc": "monte_cristo_fr",
+   "bloc": 3525,
+   "debut": 14077,
+   "fin": 14081,
+   "n_lignes": 4,
+   "extrait": "C'est dans cet état de choses que, le lendemain du jour où il avait / terminé avec M. de Boville l'importante affaire que nous avons dite, / l'envoyé de la maison Thomson et French de Rome se présenta chez M.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:3787",
+   "doc": "monte_cristo_fr",
+   "bloc": 3787,
+   "debut": 15058,
+   "fin": 15060,
+   "n_lignes": 2,
+   "extrait": "--Ainsi, Emmanuel, reprit en hésitant la jeune fille, votre avis est / donc que je me rende à cette invitation?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:38",
+   "doc": "tour_du_monde_fr",
+   "bloc": 38,
+   "debut": 110,
+   "fin": 111,
+   "n_lignes": 1,
+   "extrait": "XXVI DANS LEQUEL ON PREND LE TRAIN EXPRESS DU CHEMIN DE FER DU PACIFIQUE",
+   "type_gold": "titre"
+  },
+  {
+   "id": "tour_du_monde_fr:314",
+   "doc": "tour_du_monde_fr",
+   "bloc": 314,
+   "debut": 1346,
+   "fin": 1348,
+   "n_lignes": 2,
+   "extrait": "--Cependant, monsieur le consul, il faut bien que je retienne ici cet / homme jusqu'à ce que j'aie reçu de Londres un mandat d'arrestation.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:355",
+   "doc": "tour_du_monde_fr",
+   "bloc": 355,
+   "debut": 1466,
+   "fin": 1468,
+   "n_lignes": 2,
+   "extrait": "«Eh bien, mon ami, lui dit Fix en l'abordant, votre passeport est-il / visé?",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:427",
+   "doc": "tour_du_monde_fr",
+   "bloc": 427,
+   "debut": 1707,
+   "fin": 1713,
+   "n_lignes": 6,
+   "extrait": "Que faisait Phileas Fogg pendant ce temps? On pourrait croire que, / toujours inquiet et anxieux, il se préoccupait des changements de vent / nuisibles à la marche du navire, des mouvements désordonnés de la houle",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:470",
+   "doc": "tour_du_monde_fr",
+   "bloc": 470,
+   "debut": 1907,
+   "fin": 1913,
+   "n_lignes": 6,
+   "extrait": "Mais l'Inde anglaise proprement dite ne compte qu'une superficie de sept / cent mille milles carrés et une population de cent à cent dix millions / d'habitants. C'est assez dire qu'une notable partie du territoire",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:546",
+   "doc": "tour_du_monde_fr",
+   "bloc": 546,
+   "debut": 2315,
+   "fin": 2316,
+   "n_lignes": 1,
+   "extrait": "--Comment! il n'est point achevé?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:696",
+   "doc": "tour_du_monde_fr",
+   "bloc": 696,
+   "debut": 2954,
+   "fin": 2957,
+   "n_lignes": 3,
+   "extrait": "Sur quoi comptait donc ce froid Anglais? Voulait-il, au moment du / supplice, se précipiter vers la jeune femme et l'arracher ouvertement à / ses bourreaux?",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:742",
+   "doc": "tour_du_monde_fr",
+   "bloc": 742,
+   "debut": 3187,
+   "fin": 3189,
+   "n_lignes": 2,
+   "extrait": "--Accepte, guide, répondit Mr. Fogg, et c'est moi qui serai encore ton / débiteur.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:909",
+   "doc": "tour_du_monde_fr",
+   "bloc": 909,
+   "debut": 3997,
+   "fin": 3998,
+   "n_lignes": 1,
+   "extrait": "--Très pressé! répondit Passepartout.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1716",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1716,
+   "debut": 7708,
+   "fin": 7713,
+   "n_lignes": 5,
+   "extrait": "Le soir se fit. Le petit détachement n'était pas de retour. Où était-il / en ce moment? Avait-il pu rejoindre les Indiens? Y avait-il eu lutte, ou / ces soldats, perdus dans la brume, erraient-ils au hasard? Le capitaine",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1810",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1810,
+   "debut": 8148,
+   "fin": 8149,
+   "n_lignes": 1,
+   "extrait": "--À Liverpool? Pourquoi pas en Chine?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1994",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1994,
+   "debut": 8898,
+   "fin": 8901,
+   "n_lignes": 3,
+   "extrait": "--Madame, vous ne pouviez rester dans l'Inde, et votre salut n'était / assuré que si vous vous éloigniez assez pour que ces fanatiques ne / pussent vous reprendre.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "miroir_md:0",
+   "doc": "miroir_md",
+   "bloc": 0,
+   "debut": 0,
+   "fin": 1,
+   "n_lignes": 1,
+   "extrait": "# Le miroir de sortie renforce le modèle d'entrée",
+   "type_gold": "titre"
+  },
+  {
+   "id": "miroir_md:1",
+   "doc": "miroir_md",
+   "bloc": 1,
+   "debut": 2,
+   "fin": 4,
+   "n_lignes": 2,
+   "extrait": "> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant de concevoir un test d'entrée**, / > une correction, ou une interface post-linguistique.",
+   "type_gold": "citation"
+  },
+  {
+   "id": "miroir_md:2",
+   "doc": "miroir_md",
+   "bloc": 2,
+   "debut": 5,
+   "fin": 6,
+   "n_lignes": 1,
+   "extrait": "## Le principe",
+   "type_gold": "titre"
+  },
+  {
+   "id": "miroir_md:3",
+   "doc": "miroir_md",
+   "bloc": 3,
+   "debut": 7,
+   "fin": 10,
+   "n_lignes": 3,
+   "extrait": "Notre **sens → texte** (la sortie) sera toujours **plus léger et plus fiable** que notre **texte → sens** (l'entrée) / ✓✓ — parce que l'entrée doit gérer les **imperfections** du réel (bruit, orthographes multiples, langues mêlées, / coquil",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "miroir_md:4",
+   "doc": "miroir_md",
+   "bloc": 4,
+   "debut": 11,
+   "fin": 12,
+   "n_lignes": 1,
+   "extrait": "## Les quatre règles",
+   "type_gold": "titre"
+  },
+  {
+   "id": "miroir_md:5",
+   "doc": "miroir_md",
+   "bloc": 5,
+   "debut": 13,
+   "fin": 25,
+   "n_lignes": 12,
+   "extrait": "1. **Valider l'entrée par la sortie** ✓✓ : ce que l'entrée a compris doit pouvoir être **reproduit** par la sortie / (restitution à l'identique, ou **boucle** entrée → sortie → entrée). *Si la sortie ne peut pas le redire, l'entrée / a inve",
+   "type_gold": "liste"
+  },
+  {
+   "id": "miroir_md:6",
+   "doc": "miroir_md",
+   "bloc": 6,
+   "debut": 26,
+   "fin": 27,
+   "n_lignes": 1,
+   "extrait": "## Ce que les mesures ont ajouté (à ne pas oublier)",
+   "type_gold": "titre"
+  },
+  {
+   "id": "miroir_md:7",
+   "doc": "miroir_md",
+   "bloc": 7,
+   "debut": 28,
+   "fin": 34,
+   "n_lignes": 6,
+   "extrait": "- **La fluidité n'est pas la fidélité** ✗✗ : une correction de bruit peut produire un texte **fluide** (surprisal / basse) qui a **changé le sens** (mesure 65). Le miroir doit valider le **sens** (boucle, comparaison au sens / extrait), jam",
+   "type_gold": "liste"
+  },
+  {
+   "id": "miroir_md:8",
+   "doc": "miroir_md",
+   "bloc": 8,
+   "debut": 35,
+   "fin": 36,
+   "n_lignes": 1,
+   "extrait": "## Où cela se mesure",
+   "type_gold": "titre"
+  },
+  {
+   "id": "miroir_md:9",
+   "doc": "miroir_md",
+   "bloc": 9,
+   "debut": 37,
+   "fin": 40,
+   "n_lignes": 3,
+   "extrait": "`tools/miroir_boucle.py` (boucle entrée → sortie → entrée), `tools/bruit_entree.py` et `tools/seuil_bruit.py` / (marqueurs et seuil de bruit), `tools/traduire_bench.py` (qualité de traducteur). Les chiffres vont dans / [`reports/`](../../re",
+   "type_gold": "paragraphe"
+  }
+ ]
+}

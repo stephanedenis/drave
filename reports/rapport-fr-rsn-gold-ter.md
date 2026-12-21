@@ -1,6 +1,7 @@
 # Gold structure final (F1a-ter) — 98,86 / 100 / 97,78 / 97,22 % sur 4 golds, 96,88 % sur gold5 aveugle
 
 > **Ligne de roadmap** : **F1a-ter** (fr-RSN, structure : prose citée, titres, listes, dialogues) · **Date** : 2026-12-21
+> **Suite** : les règles de titres/couvertures/numéraux finales et le gold6 aveugle sont dans [`rapport-fr-rsn-gold-quater.md`](rapport-fr-rsn-gold-quater.md) (6 golds à 100 %, 280 blocs) ; cette fiche reste le résultat F1a-ter.
 > **Verdict** : ✅ **les règles structure corrigées placent les 4 golds à 97,22–100 %** —
 > gold1 **98,86 %** (87/88), gold2 **100 %** (45/45), gold3 **97,78 %** (44/45), gold4
 > **97,22 %** (35/36) — soit **211/214 blocs (98,60 %)** au total, avec **macro F1 0,982–1,000**
