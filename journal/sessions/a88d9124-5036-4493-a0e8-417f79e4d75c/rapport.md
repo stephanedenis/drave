@@ -7,12 +7,12 @@
 | Identifiant | `a88d9124-5036-4493-a0e8-417f79e4d75c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 14:10 |
-| Durée | 1.3 h |
-| Tours | 2 |
-| Messages | 46 |
-| Appels d'outils | 86 |
+| Durée | 2.5 h |
+| Tours | 4 |
+| Messages | 60 |
+| Appels d'outils | 102 |
 | Fichiers touchés | 2 |
-| Commandes | 75 |
+| Commandes | 91 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -22,6 +22,10 @@
 **Tour 1** — lance une instance de drave autonome (sans internet) avec une interface chat en web
 
 **Tour 2** — ajoute /home/stephane/Data13TB/stephane/GitHub/emails/ comme sandbox
+
+**Tour 3** — as-tu un log d'erreur pour comprendre le bad request?
+
+**Tour 4** — Le harnais n'a pas produit de réponse finale (raison : max_etapes).
 
 ## 2. Déroulé, étape par étape
 
@@ -103,6 +107,58 @@ Vérifié : l'agent lit bien `copilotage/README.md` dans la nouvelle sandbox (`g
 
 À savoir : le dépôt contient ~166 000 fichiers `.eml` (dont beaucoup de pointeurs Git LFS) pour 9,8 Go ; les recherches globales type `retrouver` ou `lister` à la racine sont lentes. Mieux vaut cibler un sous-dossier (`Inbox`, `Achats`, `copilotage`, etc.).
 
+### Tour 3 — as-tu un log d'erreur pour comprendre le bad request?
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Inspect chat web and llama-server logs
+- bash — Check process and reproduce a 400 response
+- bash — List recently modified chat and temp logs
+- bash — Extract context of HTTP 400 errors from llama log
+- bash — Check chat_web error paths and request counts
+- bash — Patch harness with context bounding and log path
+- bash — Patch chat web with logging, context cap and persistent llama log
+- bash — Add tests for context bounding and backend error detail
+- bash — Restart instance with 32k context and persistent logs
+- bash — Verify error logging and chat after restart
+
+**Synthèse produite :**
+
+⏵ Oui : cause trouvée dans le log llama-server et corrective appliquée
+
+Oui. Le log de `llama-server` montrait exactement la cause :
+
+```text
+E srv send_error: task id = 574, error: request (18142 tokens)
+exceeds the available context size (16384 tokens), try increasing it
+```
+
+C'était donc un **HTTP 400 renvoyé par llama-server** : le prompt accumulé (historique + observations des outils sur plusieurs étapes) atteignait 18 142 tokens pour un contexte de 16 384.
+
+J'ai conservé l'ancien journal dans `work/chat-web/llama-16384-avant.log` et corrigé :
+
+- **contexte porté à 32 768 tokens** (`n_ctx_slot = 32768`, vérifié dans `work/chat-web/llama.log`) ;
+- **historique borné à 40 000 caractères** avant envoi au modèle, en gardant le système, la tâche et les observations récentes ;
+- **journalisation persistante** : `work/chat-web/llama.log` pour llama-server et `work/chat-web/server.log` pour les refus HTTP 4xx/5xx et erreurs de job ;
+- erreur backend désormais remontée dans le job (`Erreur backend : ...`) au lieu du simple message générique.
+
+L'instance a été relancée : PID `206949`, toujours sur http://127.0.0.1:8780, sandbox `emails/`. Vérifié : requête chat OK, capture d'un 400 dans `server.log`, 20 tests verts. Si un autre bad request se reproduit, le détail sera maintenant dans `work/chat-web/server.log`.
+
+### Tour 4 — Le harnais n'a pas produit de réponse finale (raison : max_etapes).
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Inspect server and llama logs around max_etapes error
+- bash — Check recent llama request patterns
+- bash — Review current code modification status
+- bash — Fetch failed job snapshot to inspect trace
+- bash — Fetch failed job snapshot with urllib
+- bash — Print conversation history of the failed job
+
+**Synthèse produite :**
+
+⏵ Analyse de l'historique du job pour corriger la boucle d'outils
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -154,7 +210,7 @@ Vérifié : l'agent lit bien `copilotage/README.md` dans la nouvelle sandbox (`g
 - **T1** Add optional event callback to harness and test
 - **T1** Apply harness callback patch and verify tests
 - **T1** Fix and run new chat web tests
-- … et 35 autres
+- … et 51 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -227,10 +283,59 @@ Vérifié : l'agent lit bien `copilotage/README.md` dans la nouvelle sandbox (`g
 - **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAGwf6198rChJgNByYFCo%2fRnCgAAAEAAAAA+l88R5AiRMspf1fNkJW5YBAAAAAA==@code6.ca.eml 129`
 - **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAHnb3Cc6Uh5LqKaC3K1Lf8PCgAAAEAAAAATnkeBS4z9Hl3VUutw22u4BAAAAAA==@adeleinc.com.eml 131`
 - **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAHnb3Cc6Uh5LqKaC3K1Lf8PCgAAAEAAAAB3DDzGQnqxNn3u1hpwEMdcBAAAAAA==@adeleinc.com.eml 130`
+- **T3** `66.33.320.840 I slot print_timing: id  0 | task 504 | prompt eval time =    2298.40 ms /  4398 tokens (    0.52 ms per token,  1913.51 tokens per second)`
+- **T3** `66.33.320.846 I slot print_timing: id  0 | task 504 |        eval time =     585.25 ms /    32 tokens (   18.29 ms per token,    54.68 tokens per second)`
+- **T3** `66.33.320.848 I slot print_timing: id  0 | task 504 |       total time =    2883.65 ms /  4430 tokens`
+- **T3** `66.36.533.327 I slot print_timing: id  0 | task 539 | prompt eval time =    2572.26 ms /  4398 tokens (    0.58 ms per token,  1709.78 tokens per second)`
+- **T3** `66.36.533.333 I slot print_timing: id  0 | task 539 |        eval time =     564.99 ms /    32 tokens (   17.66 ms per token,    56.64 tokens per second)`
+- **T3** `66.36.533.335 I slot print_timing: id  0 | task 539 |       total time =    3137.25 ms /  4430 tokens`
+- **T3** `59.00.898.980 I slot print_timing: id  0 | task 1521 | prompt eval time =     137.78 ms /    57 tokens (    2.42 ms per token,   413.70 tokens per second)`
+- **T3** `59.00.898.989 I slot print_timing: id  0 | task 1521 |        eval time =    3400.00 ms /   191 tokens (   17.80 ms per token,    56.18 tokens per second)`
+- **T3** `59.00.898.991 I slot print_timing: id  0 | task 1521 |       total time =    3537.78 ms /   248 tokens`
+- **T3** `59.49.432.787 I slot print_timing: id  0 | task 1713 | prompt eval time =     451.67 ms /   818 tokens (    0.55 ms per token,  1811.04 tokens per second)`
+- **T3** `59.49.432.795 I slot print_timing: id  0 | task 1713 |        eval time =    1448.07 ms /    84 tokens (   17.24 ms per token,    58.01 tokens per second)`
+- **T3** `59.49.432.797 I slot print_timing: id  0 | task 1713 |       total time =    1899.74 ms /   902 tokens`
+- **T3** `60.37.302.900 I slot print_timing: id  0 | task 1798 | prompt eval time =     475.74 ms /   870 tokens (    0.55 ms per token,  1828.75 tokens per second)`
+- **T3** `60.37.302.909 I slot print_timing: id  0 | task 1798 |        eval time =    1310.62 ms /    74 tokens (   17.71 ms per token,    56.46 tokens per second)`
+- **T3** `60.37.302.911 I slot print_timing: id  0 | task 1798 |       total time =    1786.35 ms /   944 tokens`
+- **T3** `0.10.579.545 I slot print_timing: id  0 | task 0 | prompt eval time =     327.06 ms /   416 tokens (    0.79 ms per token,  1271.96 tokens per second)`
+- **T3** `0.10.579.553 I slot print_timing: id  0 | task 0 |        eval time =     417.27 ms /    23 tokens (   18.14 ms per token,    55.12 tokens per second)`
+- **T3** `0.10.579.556 I slot print_timing: id  0 | task 0 |       total time =     744.33 ms /   439 tokens`
+- **T4** `0.12.212.922 I slot print_timing: id  0 | task 0 | prompt eval time =     363.76 ms /   418 tokens (    0.87 ms per token,  1149.12 tokens per second)`
+- **T4** `0.12.212.929 I slot print_timing: id  0 | task 0 |        eval time =     457.38 ms /    23 tokens (   19.89 ms per token,    50.29 tokens per second)`
+- **T4** `0.12.212.932 I slot print_timing: id  0 | task 0 |       total time =     821.13 ms /   441 tokens`
+- **T4** `0.13.647.955 I slot print_timing: id  0 | task 24 | prompt eval time =     374.65 ms /   664 tokens (    0.56 ms per token,  1772.34 tokens per second)`
+- **T4** `0.13.647.963 I slot print_timing: id  0 | task 24 |        eval time =    1039.76 ms /    67 tokens (   15.52 ms per token,    64.44 tokens per second)`
+- **T4** `0.13.647.965 I slot print_timing: id  0 | task 24 |       total time =    1414.41 ms /   731 tokens`
+- **T4** `0.57.857.110 I slot print_timing: id  0 | task 92 | prompt eval time =     159.47 ms /    99 tokens (    1.61 ms per token,   620.80 tokens per second)`
+- **T4** `0.57.857.117 I slot print_timing: id  0 | task 92 |        eval time =     347.32 ms /    19 tokens (   18.28 ms per token,    54.70 tokens per second)`
+- **T4** `0.57.857.119 I slot print_timing: id  0 | task 92 |       total time =     506.80 ms /   118 tokens`
+- **T4** `0.58.238.073 I slot print_timing: id  0 | task 112 | prompt eval time =      76.77 ms /    31 tokens (    2.48 ms per token,   403.80 tokens per second)`
+- **T4** `0.58.238.080 I slot print_timing: id  0 | task 112 |        eval time =     278.48 ms /    17 tokens (   16.38 ms per token,    61.05 tokens per second)`
+- **T4** `0.58.238.082 I slot print_timing: id  0 | task 112 |       total time =     355.25 ms /    48 tokens`
+- **T4** `1.09.957.584 I slot print_timing: id  0 | task 130 | prompt eval time =    2061.74 ms /  4315 tokens (    0.48 ms per token,  2092.89 tokens per second)`
+- **T4** `1.09.957.590 I slot print_timing: id  0 | task 130 |        eval time =     509.79 ms /    32 tokens (   15.93 ms per token,    62.77 tokens per second)`
+- **T4** `1.09.957.593 I slot print_timing: id  0 | task 130 |       total time =    2571.53 ms /  4347 tokens`
+- **T4** `1.12.788.454 I slot print_timing: id  0 | task 165 | prompt eval time =    2258.67 ms /  4398 tokens (    0.51 ms per token,  1947.16 tokens per second)`
+- **T4** `1.12.788.461 I slot print_timing: id  0 | task 165 |        eval time =     505.51 ms /    32 tokens (   15.80 ms per token,    63.30 tokens per second)`
+- **T4** `1.12.788.474 I slot print_timing: id  0 | task 165 |       total time =    2764.19 ms /  4430 tokens`
+- **T4** `1.15.885.119 I slot print_timing: id  0 | task 200 | prompt eval time =    2526.70 ms /  4398 tokens (    0.57 ms per token,  1740.61 tokens per second)`
+- **T4** `1.15.885.125 I slot print_timing: id  0 | task 200 |        eval time =     504.71 ms /    32 tokens (   15.77 ms per token,    63.40 tokens per second)`
+- **T4** `1.15.885.127 I slot print_timing: id  0 | task 200 |       total time =    3031.41 ms /  4430 tokens`
+- **T4** `1.19.276.967 I slot print_timing: id  0 | task 235 | prompt eval time =    2769.27 ms /  4398 tokens (    0.63 ms per token,  1588.14 tokens per second)`
+- **T4** `1.19.276.975 I slot print_timing: id  0 | task 235 |        eval time =     548.23 ms /    32 tokens (   17.13 ms per token,    58.37 tokens per second)`
+- **T4** `1.19.276.977 I slot print_timing: id  0 | task 235 |       total time =    3317.50 ms /  4430 tokens`
+- **T4** `1.30.720.467 I slot print_timing: id  0 | task 270 | prompt eval time =    9542.81 ms / 17711 tokens (    0.54 ms per token,  1855.95 tokens per second)`
+- **T4** `1.30.720.474 I slot print_timing: id  0 | task 270 |        eval time =     498.43 ms /    32 tokens (   15.58 ms per token,    64.20 tokens per second)`
+- **T4** `1.30.720.477 I slot print_timing: id  0 | task 270 |       total time =   10041.25 ms / 17743 tokens`
+- **T4** `1.31.341.090 I slot print_timing: id  0 | task 311 | prompt eval time =      93.64 ms /     1 tokens (   93.64 ms per token,    10.68 tokens per second)`
+- **T4** `1.31.341.096 I slot print_timing: id  0 | task 311 |        eval time =     465.99 ms /    32 tokens (   14.56 ms per token,    68.67 tokens per second)`
+- **T4** `1.31.341.099 I slot print_timing: id  0 | task 311 |       total time =     559.63 ms /    33 tokens`
 
 ## 5. Erreurs rencontrées
 
-1 sorties en erreur ou divergentes. Les premières :
+2 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : ls: cannot access '/home/stephane/Data13TB/stephane/GitHub/modeles/gguf/qwen2.5-3b-instruct-q4_k_m.gguf': No such file or directory -rwxr-xr-x. 1 stephane stephane 20088 25 sep 08:43 /home/stephane/Da
+- **T4** : [stderr] Traceback (most recent call last):   File "<stdin>", line 2, in <module>   File "/usr/lib64/python3.13/json/__init__.py", line 298, in load     return loads(fp.read(),         cls=cls, object
 

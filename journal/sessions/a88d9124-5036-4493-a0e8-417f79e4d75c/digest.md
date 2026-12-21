@@ -2105,3 +2105,216 @@ Vérifié : l'agent lit bien `copilotage/README.md` dans la nouvelle sandbox (`g
 
 À savoir : le dépôt contient ~166 000 fichiers `.eml` (dont beaucoup de pointeurs Git LFS) pour 9,8 Go ; les recherches globales type `retrouver` ou `lister` à la racine sont lentes. Mieux vaut cibler un sous-dossier (`Inbox`, `Achats`, `copilotage`, etc.).
 
+
+## Tour 3
+
+### 👤 Utilisateur
+
+as-tu un log d'erreur pour comprendre le bad request?
+
+### 🤖 Assistant
+
+⏵ Recherche des journaux d'erreur du chat et de llama-server
+
+- **bash** `{"command": "echo '--- work/chat-web'; ls -la --time-style=full-iso work/chat-web\necho '--- server.log'; cat work/chat-web/server.log\necho '--- logs llama temp recents'; ls -lt /tmp/harnais-llama-*.log 2>/dev/null | head -10\nfor f in $(ls -t /tmp/harnais-llama-*.log 2>/dev/null | head -3); do ech … [163 caractères tronqués]`
+
+  ```
+--- work/chat-web
+total 8
+drwxr-xr-x. 1 stephane stephane    54 2026-12-21 14:17:22.698932735 -0500 .
+drwxr-xr-x. 1 stephane stephane 10306 2026-12-21 15:16:24.391143649 -0500 ..
+-rw-r--r--. 1 stephane stephane    11 2026-12-21 15:26:09.745835553 -0500 launch.pid
+drwxr-xr-x. 1 stephane stephane    94 2026-12-21 14:17:22.700091909 -0500 sandbox
+-rw-r--r--. 1 stephane stephane   307 2026-12-21 15:26:15.656852814 -0500 server.log
+--- server.log
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+--- logs llama temp recents
+-rw-------. 1 stephane stephane 17087 21 déc 16:32 /tmp/harnais-llama-mqcw5pkn.log
+-rw-------. 1 stephane stephane 25993 21 déc 15:26 /tmp/harnais-llama-o5c_yrz_.log
+-rw-------. 1 stephane stephane     0 21 déc 14:19 /tmp/harnais-llama-60da2x8m.log
+-rw-------. 1 stephane stephane     0 21 déc 14:18 /tmp/harnais-llama-uy0syxi4.log
+-rw-------. 1 stephane stephane     0 21 déc 14:18 /tmp/harnais-llama-2ac6u279.log
+-rw-------.
+… [5231 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- processus et sockets'; cat work/chat-web/launch.pid; pgrep -af 'tools/chat_web.py|llama-server.*--port 8000' | grep -v 'bash -c'; ss -ltnp 2>/dev/null | grep -E ':8780|:8000'\necho '--- sante'; curl -sS -m 3 -i http://127.0.0.1:8780/api/sante | head -20\necho '--- requete POST … [196 caractères tronqués]`
+
+  ```
+--- processus et sockets
+pid=109849
+109849 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --racine /home/stephane/Data13TB/stephane/GitHub/emails --sans-amorcer
+109899 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --host 127.0.0.1 --port 8000 -c 16384 -ngl 99 --no-webui -sm tensor -t 20 -fa on -np 1
+LISTEN 0      512        127.0.0.1:8000       0.0.0.0:*    users:(("llama-server",pid=109899,fd=55))
+LISTEN 0      64         127.0.0.1:8780       0.0.0.0:*    users:(("python3",pid=109849,fd=4))
+--- sante
+HTTP/1.1 200 OK
+Server: drave-chat-web/0.1.0 Python/3.13.18
+Date: Mon, 21 Dec 2026 21:33:37 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 435
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none'
+
+{"ok": true, "schema": "drave.chat-web", "version": 1, "hors_ligne": true, "
+… [920 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- fichiers modifies recemment dans work/chat-web'; find work/chat-web -maxdepth 2 -type f -mmin -60 -printf '%TY-%Tm-%Td %TH:%TM:%TS %p %s\\n' | sort\necho '--- logs recents /tmp lies a drave/chat'; find /tmp -maxdepth 1 -type f -mmin -60 \\( -name '*harnais*' -o -name '*llama*' … [176 caractères tronqués]`
+
+  ```
+--- fichiers modifies recemment dans work/chat-web
+--- logs recents /tmp lies a drave/chat
+2026-12-21 16:32:46.5281623580 /tmp/harnais-llama-mqcw5pkn.log 17087
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du journal llama-server pour identifier la requête refusée en 400
+
+- **bash** `{"command": "LOG=/tmp/harnais-llama-mqcw5pkn.log\necho '--- erreurs/400 dans le log llama'; grep -nE \"send_error|exceeds|400|error\" \"$LOG\" | tail -30\necho '--- debut log'; head -20 \"$LOG\"\necho '--- taille et date'; stat -c '%n %y %s' \"$LOG\"\necho '--- lignes autour de la derniere erreur';  … [197 caractères tronqués]`
+
+  ```
+--- erreurs/400 dans le log llama
+150:66.36.609.122 E srv    send_error: task id = 574, error: request (18142 tokens) exceeds the available context size (16384 tokens), try increasing it
+--- debut log
+0.00.084.123 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.558.640 I srv          init: The UI is disabled
+0.00.558.645 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.558.838 W srv  llama_server: -----------------
+0.00.558.841 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.558.843 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.558.845 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.558.848 W srv  llama_server: -----------------
+0.00.560.352 I srv    load_model: loading model '/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf'
+0.00.560.467 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.00.766.576 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in 
+… [2252 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"log_message\\|_refus\\|erreur_backend\\|HTTP Error\" tools/chat_web.py | head -50; echo '--- stats requetes recentes log'; grep -c \"processing task\" /tmp/harnais-llama-mqcw5pkn.log 2>/dev/null; grep -c \"send_error\" /tmp/harnais-llama-mqcw5pkn.log 2>/dev/null", "descriptio … [52 caractères tronqués]`
+
+  ```
+232:    } else if (ev.erreur_backend) {
+233:      li.textContent = "erreur backend : " + ev.erreur_backend;
+251:    else if (t.erreur_backend) texte = "Erreur backend : " + t.erreur_backend;
+383:    if "erreur_backend" in ev:
+384:        out["erreur_backend"] = str(ev["erreur_backend"])[:500]
+609:    def log_message(self, *args: Any) -> None:  # noqa: D401
+646:    def _refus(self, code: int, message: str, code_refus: str = "ERREUR",
+648:        self._json(code, {"ok": False, "erreur": message, "code": code_refus}, extra)
+652:            self._refus(403, "hôte ou origine non autorisé", "ACCES_REFUSE")
+674:                    self._refus(404, "job inconnu", "JOB_INCONNU")
+678:        self._refus(404, "chemin inconnu", "INTROUVABLE")
+684:            self._refus(411, "Content-Length requis", "LONGUEUR_MANQUANTE")
+690:            self._refus(400, "Content-Length invalide", "USAGE")
+694:            self._refus(413, f"corps trop grand (max {MAX_CORPS} octets)", "CORPS_TROP_GRAND")
+704:            self._refus(404, "chemin inconnu", "INTROUVABLE")
+708:            self._refus(415, "Content-Type application/json requis", "TYPE_NON_SUPPORTE")
+716:            self._refus(400, "JSON invalide", "
+… [945 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du débordement de contexte, ajout des journaux d'erreur et redémarrage
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/harnais_local.py')\nt = p.read_text(encoding='utf-8')\n\n# 1) ServeurLlamaLocal : log chemin optionnel\nold = '''    def __init__(self, modele: str, ctx: int = 4096, ngl: int = 99,\n                 args_extra: list[str] | None … [7487 caractères tronqués]`
+
+  ```
+harnais patch ok
+631:            r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
+632-                         a.max_etapes, a.timeout_s,
+633-                         max_contexte_caracteres=a.max_contexte_caracteres)
+634-        elif a.llama_modele:
+635-            with ServeurLlamaLocal(a.llama_modele, a.llama_context, a.llama_ngl, a.llama_arg) as srv:
+--
+637:                r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
+638-                             a.max_etapes, a.timeout_s,
+639-                             max_contexte_caracteres=a.max_contexte_caracteres)
+640-        else:
+641-            backend = BackendLlamaLocal(a.base_url, a.modele)
+642:            r = executer(a.tache, pathlib.Path(a.racine), backend, commandes,
+643-                         a.max_etapes, a.timeout_s,
+644-                         max_contexte_caracteres=a.max_contexte_caracteres)
+645-    except RefusHarnais as e:
+646-        print(json.dumps({"ok": False, "erreur": str(e)}, ensure_ascii=False))
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/chat_web.py')\nt = p.read_text(encoding='utf-8')\n\n# Application init / infos / traiter\nold = '''    def __init__(self, backend: H.Backend, racine: pathlib.Path, *,\n                 max_etapes: int = 8, timeout_s: int = 300, … [12281 caractères tronqués]`
+
+  ```
+chat_web patch ok
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/tests/test_harnais_local.py')\nt = p.read_text(encoding='utf-8')\nmarker = '''    def test_script_epuise_et_etapes(self):\n'''\naddition = '''    def test_borne_messages_contexte(self):\n        messages = [\n            {\"rol … [2515 caractères tronqués]`
+
+  ```
+tests ajoutes
+[stderr]
+[erreur job] 2026-12-21T16:35:02-0500 job=9b36961ef4064c05b0c99cc78da63e5f Erreur backend : RuntimeError: HTTP Error 400: Bad Request
+[erreur job] 2026-12-21T16:35:02-0500 job=56a83edb8a3f4182b74d3bccbcaff1c1 Le harnais n'a pas produit de réponse finale (raison : max_etapes).
+[http 403] 2026-12-21T16:35:02-0500 GET / code=ACCES_REFUSE client=127.0.0.1 message=hôte ou origine non autorisé
+[http 403] 2026-12-21T16:35:02-0500 POST /api/chat code=ACCES_REFUSE client=127.0.0.1 message=hôte ou origine non autorisé
+[http 400] 2026-12-21T16:35:02-0500 POST /api/chat code=USAGE client=127.0.0.1 message=champ 'message' non vide requis
+[http 400] 2026-12-21T16:35:02-0500 POST /api/chat code=USAGE client=127.0.0.1 message=historique invalide (liste de 40 max)
+[http 415] 2026-12-21T16:35:02-0500 POST /api/chat code=TYPE_NON_SUPPORTE client=127.0.0.1 message=Content-Type application/json requis
+[http 404] 2026-12-21T16:35:02-0500 GET /api/chat/00000000000000000000000000000000 code=JOB_INCONNU client=127.0.0.1 message=job inconnu
+[http 404] 2026-12-21T16:35:02-0500 GET /inconnu code=INTROUVABLE client=127.0.0.1 message=chemin inconnu
+[http 405] 2026-12-21T16:35:02-0500 PUT 
+… [315 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sauvegarde du journal, redémarrage en contexte 32k et vérification des logs
+
+- **bash** `{"command": "cp /tmp/harnais-llama-mqcw5pkn.log work/chat-web/llama-16384-avant.log 2>/dev/null || true\nOLD=$(cut -d= -f2 work/chat-web/launch.pid 2>/dev/null || true)\necho \"ancien pid=$OLD\"\nif [ -n \"$OLD\" ] && kill -0 \"$OLD\" 2>/dev/null; then kill -TERM \"$OLD\"; fi\nfor i in $(seq 1 60);  … [1144 caractères tronqués]`
+
+  ```
+ancien pid=109849
+nouveau pid=206949
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  contexte : 32768 jetons · historique borné à 40000 car.
+  log llama: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/llama.log
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+--- llama.log init
+0.05.069.258 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.05.080.118 I srv  llama_server: model loaded
+0.05.080.131 I srv  llama_server: listening on http://127.0.0.1:8000
+{
+    "ok": true,
+    "schema": "drave.chat-web",
+    "version": 1,
+    "hors_ligne": true,
+    "modele": "qwen3-30b-a3b-Q4_K_M.gguf",
+    "backend": "llama-local",
+    "backend_url": "http://127.0.0.1:8000",
+    "racine": "/home/stephane/Data13TB/stephane/GitHub/emails",
+    "outils": [
+        "lire",
+        "lister",
+        "chercher",
+        "ecrire",
+        "remplacer",
+        "retrouver",
+        "inspecter",
+        "commande",
+        "git_diff"
+    ],
+    "max_etap
+… [258 caractères tronqués]
+  ```
+

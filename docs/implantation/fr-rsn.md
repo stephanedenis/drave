@@ -153,7 +153,7 @@ codec sémantique ; l'empreinte est une intégrité, pas une signature.
   (`NOUN/ADJ`), adverbes `-ment`, conjugaisons (`VERB`), `-é/-ant` (`ADJ/VERB`) selon le
   POS heuristique et reprend le vecteur V14 exact de la base au lexique V14 (fermés
   exclus, base en `qu` refusée). CLI : `--extension-lex-fr {aucune,morphologie}`, banc :
-  `tools/fr_rsn_lex_fr.py --evaluer`. Résultats : `reports/rapport-fr-rsn-lex-fr.md`
+  `tools/fr_rsn_lex_fr.py --evaluer`. Résultats : `reports/rapport-fr-rsn-lex-fr.md` et `reports/rapport-fr-rsn-lex-fr-bis.md`
   (T2 FR légèrement positif, F1b sémantique légèrement négatif et hash UDHR perdu → non
   activé par défaut ; F7-bis).
 - **Extension lexicale anglaise (F4/F4-bis/F6)** : **`"morphologie"` est le défaut depuis

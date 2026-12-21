@@ -1,0 +1,261 @@
+{
+ "schema": "drave.fr-rsn-lex-fr",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "langue": "fra",
+ "decision": "extension morphologique française opt-in ; défaut = aucune (F1b/F1c/T2 inchangés)",
+ "f1b": {
+  "avant": {
+   "agregat": {
+    "chrf_complet_macro": 100.0,
+    "chrf_sans_style_macro": 99.3725,
+    "chrf_sans_structure_macro": 85.9268,
+    "chrf_semantique_macro": 41.3082,
+    "chrf_semantique_nu_macro": 18.5854,
+    "texte_exact_complet": 4,
+    "documents": 4,
+    "rsn_valides": 4,
+    "structure_lignes_complet": 4,
+    "structure_lignes_sans_style": 1,
+    "structure_lignes_sans_structure": 0,
+    "structure_lignes_semantique": 4,
+    "structure_lignes_semantique_nu": 4,
+    "blocs_signature_complet": 4,
+    "blocs_signature_semantique": 1,
+    "blocs_signature_semantique_nu": 0,
+    "miroir_hash_semantique": 1,
+    "miroir_hash_semantique_nu": 1,
+    "structure_signature_complet": 4,
+    "miroir_hash_complet": 4,
+    "miroir_hash_sans_style": 4,
+    "temps_analyse_total_ms": 1614.367,
+    "temps_realisation_total_ms": 134.975
+   },
+   "documents": {
+    "udhr_fr": {
+     "couverture": 0.7513,
+     "inconnu": 0.2487,
+     "confiance": 0.2031,
+     "extension": null,
+     "semantique_chrf": 38.4224,
+     "semantique_nu_chrf": 21.9491,
+     "miroir_hash_semantique": true,
+     "complet_exact": true
+    },
+    "alice_fr": {
+     "couverture": 0.6116,
+     "inconnu": 0.3884,
+     "confiance": 0.1771,
+     "extension": null,
+     "semantique_chrf": 46.5363,
+     "semantique_nu_chrf": 19.9617,
+     "miroir_hash_semantique": false,
+     "complet_exact": true
+    },
+    "romeo_fr": {
+     "couverture": 0.635,
+     "inconnu": 0.365,
+     "confiance": 0.1854,
+     "extension": null,
+     "semantique_chrf": 43.377,
+     "semantique_nu_chrf": 18.3671,
+     "miroir_hash_semantique": false,
+     "complet_exact": true
+    },
+    "format_rsn_md": {
+     "couverture": 0.5259,
+     "inconnu": 0.4741,
+     "confiance": 0.1466,
+     "extension": null,
+     "semantique_chrf": 36.8972,
+     "semantique_nu_chrf": 14.0635,
+     "miroir_hash_semantique": false,
+     "complet_exact": true
+    }
+   }
+  },
+  "apres": {
+   "agregat": {
+    "chrf_complet_macro": 100.0,
+    "chrf_sans_style_macro": 99.3725,
+    "chrf_sans_structure_macro": 85.9268,
+    "chrf_semantique_macro": 41.207,
+    "chrf_semantique_nu_macro": 18.5643,
+    "texte_exact_complet": 4,
+    "documents": 4,
+    "rsn_valides": 4,
+    "structure_lignes_complet": 4,
+    "structure_lignes_sans_style": 1,
+    "structure_lignes_sans_structure": 0,
+    "structure_lignes_semantique": 4,
+    "structure_lignes_semantique_nu": 4,
+    "blocs_signature_complet": 4,
+    "blocs_signature_semantique": 1,
+    "blocs_signature_semantique_nu": 0,
+    "miroir_hash_semantique": 0,
+    "miroir_hash_semantique_nu": 0,
+    "structure_signature_complet": 4,
+    "miroir_hash_complet": 4,
+    "miroir_hash_sans_style": 4,
+    "temps_analyse_total_ms": 1620.58,
+    "temps_realisation_total_ms": 137.169
+   },
+   "documents": {
+    "udhr_fr": {
+     "couverture": 0.8075,
+     "inconnu": 0.1925,
+     "confiance": 0.2188,
+     "extension": {
+      "mode": "morphologie",
+      "lexique": 562,
+      "morphologie": 42
+     },
+     "semantique_chrf": 38.1748,
+     "semantique_nu_chrf": 21.7747,
+     "miroir_hash_semantique": false,
+     "complet_exact": true
+    },
+    "alice_fr": {
+     "couverture": 0.628,
+     "inconnu": 0.372,
+     "confiance": 0.1827,
+     "extension": {
+      "mode": "morphologie",
+      "lexique": 9302,
+      "morphologie": 250
+     },
+     "semantique_chrf": 46.5153,
+     "semantique_nu_chrf": 20.0044,
+     "miroir_hash_semantique": false,
+     "complet_exact": true
+    },
+    "romeo_fr": {
+     "couverture": 0.6528,
+     "inconnu": 0.3472,
+     "confiance": 0.1908,
+     "extension": {
+      "mode": "morphologie",
+      "lexique": 13502,
+      "morphologie": 380
+     },
+     "semantique_chrf": 43.3515,
+     "semantique_nu_chrf": 18.4018,
+     "miroir_hash_semantique": false,
+     "complet_exact": true
+    },
+    "format_rsn_md": {
+     "couverture": 0.5483,
+     "inconnu": 0.4517,
+     "confiance": 0.1533,
+     "extension": {
+      "mode": "morphologie",
+      "lexique": 752,
+      "morphologie": 32
+     },
+     "semantique_chrf": 36.7865,
+     "semantique_nu_chrf": 14.0763,
+     "miroir_hash_semantique": false,
+     "complet_exact": true
+    }
+   }
+  }
+ },
+ "t2_fr": {
+  "avant": {
+   "n": 4739,
+   "table_entrees": 115,
+   "table_duree_s": 11.886,
+   "rsn_valides": 4739,
+   "couverture_moyenne": 0.6774,
+   "inconnu_moyen": 0.3226,
+   "confiance_moyenne": 0.1976,
+   "complet_exact": 4739,
+   "semantique_chrf_moyen": 44.0907,
+   "semantique_nu_chrf_moyen": 17.517,
+   "delta_semantique_moins_nu": 26.5737,
+   "lignes_identiques": 4739,
+   "miroir_hash_identique": 4739,
+   "accord_atomes_moyen": 1.0,
+   "duree_eval_s": 24.221
+  },
+  "apres": {
+   "n": 4739,
+   "table_entrees": 120,
+   "table_duree_s": 12.192,
+   "rsn_valides": 4739,
+   "couverture_moyenne": 0.6948,
+   "inconnu_moyen": 0.3052,
+   "confiance_moyenne": 0.203,
+   "complet_exact": 4739,
+   "semantique_chrf_moyen": 44.1386,
+   "semantique_nu_chrf_moyen": 17.5253,
+   "delta_semantique_moins_nu": 26.6134,
+   "lignes_identiques": 4739,
+   "miroir_hash_identique": 4739,
+   "accord_atomes_moyen": 1.0,
+   "duree_eval_s": 24.479
+  }
+ },
+ "controles": {
+  "exemples": {
+   "libertés": {
+    "pos": "NOUN",
+    "base": "liberté",
+    "connu_lexique": false
+   },
+   "sociale": {
+    "pos": "NOUN",
+    "base": "social",
+    "connu_lexique": false
+   },
+   "froidement": {
+    "pos": "ADV",
+    "base": "froid",
+    "connu_lexique": false
+   },
+   "dormait": {
+    "pos": "VERB",
+    "base": "dormir",
+    "connu_lexique": false
+   },
+   "partit": {
+    "pos": "VERB",
+    "base": "partir",
+    "connu_lexique": false
+   },
+   "étonné": {
+    "pos": "ADJ",
+    "base": "étonner",
+    "connu_lexique": false
+   },
+   "mangeant": {
+    "pos": "VERB",
+    "base": null,
+    "connu_lexique": false
+   },
+   "quelque": {
+    "pos": "NOUN",
+    "base": null,
+    "connu_lexique": false
+   },
+   "sans": {
+    "pos": "PREP",
+    "base": null,
+    "connu_lexique": false
+   }
+  },
+  "filtre_pos": "règles seulement pour POS NOUN/ADJ/VERB/ADV ; fermés exclus ; base ne finit pas par qu",
+  "ferme_exclu": "quelque et sans exclus (vocabulaire fermé français)",
+  "defaut_inchange": "extension_lexicale_fr='aucune' par défaut"
+ },
+ "duree_totale_s": 132.653,
+ "limites": [
+  "Extension opt-in : le pack français par défaut reste le lexique V14 seul (F1b/F1c/T2 inchangés).",
+  "Règles morphologiques régulières seulement : pas d'irréguliers (chevaux→cheval), pas de noms propres, pas de dérivation sémantique fine.",
+  "POS heuristique français ; faux positifs possibles (berline→berlin, sire→sir, subite→subit) ; aucune validation humaine.",
+  "Le vecteur V14 de la base est copié comme approximation du sens fléchi.",
+  "F1b : 4 documents FR ; T2 FR : 4 739 paragraphes uniques du test T0, tables train T0 hors test (fuite déjà contrôlée à 0 dans T2).",
+  "Le mode sémantique reste une reconstruction de la même langue, pas une traduction."
+ ]
+}

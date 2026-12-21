@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 6.1 h |
+| Durée | 6.3 h |
 | Tours | 2 |
-| Messages | 314 |
-| Appels d'outils | 405 |
+| Messages | 318 |
+| Appels d'outils | 409 |
 | Fichiers touchés | 12 |
-| Commandes | 355 |
+| Commandes | 359 |
 | Sous-agents | 0 |
-| Commits | 16 |
+| Commits | 17 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -96,7 +96,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*236 appels d'outils.* Actions notables :
+*240 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +112,11 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 220 autres
+- … et 224 autres
 
 **Synthèse produite :**
 
-⏵ Compression d'`en-cours`, validation et commit F8.
+⏵ Compression d'`en-cours`, validation et commit F7-bis.
 
 ## 3. Travail accompli
 
@@ -179,7 +179,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 315 autres
+- … et 319 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -343,4 +343,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN F5 — GOLD DE STYLE ÉLARGI MULTI-LABELS : 28 EXTRAITS, 7 DIMENSIONS, STRICT 78,57 %, ACCEPTABLE 100 %, TOP-2 100 %, p 0,001 ; 6 ERREURS STRICTES = CO-ACTI
 - FR-RSN F7 — MORPHOLOGIE FRANÇAISE OPT-IN : T2 FR COUVERTURE 57,28 → 58,68 %, SÉMANTIQUE 44,09 → 44,14 ; F1b SÉMANTIQUE 40,82 → 40,67 ET HASH UDHR PERDU (1/4 → 0
 - FR-RSN F8 — MOTS FERMÉS EXCLUS DU CONTENU FRANÇAIS : F1b SÉMANTIQUE 40,82 → 41,31, COUVERTURE UDHR 71,85 → 75,13 %, T2 FR COUVERTURE 57,28 → 67,74 %, NU 17,52, 
+- FR-RSN F7-bis — MORPHOLOGIE FRANÇAISE RE-MESURÉE APRÈS F8 : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 → 41,21 ET HASH UD
 

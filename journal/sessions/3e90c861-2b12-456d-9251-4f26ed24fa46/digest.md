@@ -10894,3 +10894,110 @@ F8 JSON written 41.3082 0.6774 17.517
 ⏵ Compression d'`en-cours`, validation et commit F8.
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('F1b sémantique **41,31**, nu 18,59, couverture UDHR 75,13 % ; T2 FR couverture **67,74 %**','F1b sémantique **41,31** ; T2 FR couverture **67,74 %**')\nt=t.replace('- **Modèle fr … [3703 caractères tronqués]`
+
+  ```
+en-cours · 1869 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M reports/fr-rsn-compact.json
+ M reports/fr-rsn-t2.json
+ M reports/fr-rsn-v1.json
+ M reports/rapport-fr-rsn-lex-fr.md
+ M reports/rapport-modele-fr-rsn-v1.md
+ M reports/rapport-rsn-compact.md
+ M reports/rapport-traduction-rsn-t2-fr-rsn.md
+ M tools/fr_rsn.py
+ M tools/harnais_local.py
+ M tools/tests/test_fr_rsn.py
+?? reports/fr-rsn-fermes-fr.json
+?? reports/rapport-fr-rsn-fermes-fr.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+[s/v7 eadbda59a] FR-RSN F8 — MOTS FERMÉS EXCLUS DU C
+… [402 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F7-bis : re-mesure de la morphologie française sur la nouvelle définition du contenu (F8).
+
+- **bash** `{"command": "date '+%H:%M'; time python3 tools/fr_rsn_lex_fr.py --evaluer --json /tmp/fr-rsn-lex-fr-f8.json", "description": "Re-measure F7 French morphology after F8", "timeoutMs": 900000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+16:31
+F1b 41.3082 -> 41.207
+T2 FR cov 0.6774 -> 0.6948 sém 44.0907 -> 44.1386
+JSON strict : /tmp/fr-rsn-lex-fr-f8.json
+[stderr]
+
+real	2m12,763s
+user	2m11,652s
+sys	0m1,061s
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des valeurs F7-bis après F8 et préparation de la fiche.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('/tmp/fr-rsn-lex-fr-f8.json'))\nprint('F1b agg avant', {k:r['f1b']['avant']['agregat'][k] for k in ('chrf_semantique_macro','chrf_semantique_nu_macro','miroir_hash_semantique','texte_exact_complet','rsn_valides','structure_lignes_complet') … [833 caractères tronqués]`
+
+  ```
+F1b agg avant {'chrf_semantique_macro': 41.3082, 'chrf_semantique_nu_macro': 18.5854, 'miroir_hash_semantique': 1, 'texte_exact_complet': 4, 'rsn_valides': 4, 'structure_lignes_complet': 4}
+F1b agg apres {'chrf_semantique_macro': 41.207, 'chrf_semantique_nu_macro': 18.5643, 'miroir_hash_semantique': 0, 'texte_exact_complet': 4, 'rsn_valides': 4, 'structure_lignes_complet': 4}
+udhr_fr cov 0.7513 -> 0.8075 conf 0.2031 -> 0.2188 sem 38.4224 -> 38.1748 nu 21.9491 -> 21.7747 hash True -> False ext {'mode': 'morphologie', 'lexique': 562, 'morphologie': 42}
+alice_fr cov 0.6116 -> 0.628 conf 0.1771 -> 0.1827 sem 46.5363 -> 46.5153 nu 19.9617 -> 20.0044 hash False -> False ext {'mode': 'morphologie', 'lexique': 9302, 'morphologie': 250}
+romeo_fr cov 0.635 -> 0.6528 conf 0.1854 -> 0.1908 sem 43.377 -> 43.3515 nu 18.3671 -> 18.4018 hash False -> False ext {'mode': 'morphologie', 'lexique': 13502, 'morphologie': 380}
+format_rsn_md cov 0.5259 -> 0.5483 conf 0.1466 -> 0.1533 sem 36.8972 -> 36.7865 nu 14.0635 -> 14.0763 hash False -> False ext {'mode': 'morphologie', 'lexique': 752, 'morphologie': 32}
+T2 avant {'n': 4739, 'table_entrees': 115, 'table_duree_s': 11.886, 'rsn_valides': 4739, 'couver
+… [745 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F7-bis : fiche et JSON après F8, mise à jour des roadmaps et de l'état.
+
+- **bash** `{"command": "cp /tmp/fr-rsn-lex-fr-f8.json reports/fr-rsn-lex-fr-bis.json\ncat > reports/rapport-fr-rsn-lex-fr-bis.md <<'MD'\n# Morphologie française après F8 (F7-bis) — T2 FR couverture 67,74 → 69,48 %, sémantique 44,09 → 44,14 ; F1b 41,31 → 41,21 et hash UDHR 1/4 → 0/4 → toujours non activée par d … [20842 caractères tronqués]`
+
+  ```
+1263 fiches → reports/INDEX.md
+  en-cours · 1877 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4005 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1266 fiche(s) · 1756 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2597 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7495 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5353 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression d'`en-cours`, validation et commit F7-bis.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(' F7-bis opt-in T2 69,48 %/44,14 mais F1b 41,21/hash perdu',' F7-bis opt-in T2 69,48 %/44,14 mais F1b 41,21/hash perdu')\nt=t.replace('- **Modèle fr-RSN (F7-bis) — fait 21/12** :  … [3835 caractères tronqués]`

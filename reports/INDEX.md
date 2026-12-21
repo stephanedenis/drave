@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1262 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1263 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -329,6 +329,7 @@
 | [rapport-fr-rsn-lex-en-bis.md](rapport-fr-rsn-lex-en-bis.md) | Morphologie anglaise par défaut (F4-bis) — F2 re-mesuré : sémantique 49,73 (+0,98), couverture 46,84 % (+8,08), hash 3/3 |
 | [rapport-fr-rsn-lex-en-derivation.md](rapport-fr-rsn-lex-en-derivation.md) | Dérivation morphologique anglaise (F6) — couverture F2 46,84 → 47,99 %, sémantique 49,73 → 49,82, hash 3/3 ; T2 EN couverture 43,14 → 43,58 %, sémantique 49,11 → 49,14 |
 | [rapport-fr-rsn-lex-en.md](rapport-fr-rsn-lex-en.md) | Extension lexicale anglaise (F4) — morphologie : couverture 38,8 → 46,8 %, chrF sémantique +0,98, hash 3/3 ; ridge de caractères : signal faible, non retenu |
+| [rapport-fr-rsn-lex-fr-bis.md](rapport-fr-rsn-lex-fr-bis.md) | Morphologie française après F8 (F7-bis) — T2 FR couverture 67,74 → 69,48 %, sémantique 44,09 → 44,14 ; F1b 41,31 → 41,21 et hash UDHR 1/4 → 0/4 → toujours non activée par défaut |
 | [rapport-fr-rsn-lex-fr.md](rapport-fr-rsn-lex-fr.md) | Extension morphologique française opt-in (F7) — T2 FR couverture 57,28 → 58,68 %, sémantique 44,09 → 44,14 ; F1b sémantique 40,82 → 40,67 et hash UDHR perdu → non activée par défaut |
 | [rapport-frontiere-coupe.md](rapport-frontiere-coupe.md) | A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |

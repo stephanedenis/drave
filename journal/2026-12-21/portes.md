@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (9)
+## Commits du jour (10)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -17,20 +17,21 @@
 | 15:26 | `75bfa45d5` | FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES ; RIDGE NON RETENU ; 24 TESTS ; 1 259 FICHES / 1 746 JSON | `fr-rsn.md`, `capacites.md`, `en-cours.md` (+28) |
 | 15:56 | `21ab62471` | FR-RSN F6 — DÉRIVATION MORPHOLOGIQUE ANGLAISE POS-GATÉE : F2 COUVERTURE 46,84 → 47,99 %, SÉMANTIQUE 49,73 → 49,82, NU 26,24, HASH 3/3 ; T2 EN COUVERTURE 43,14 → 43,58 %, SÉMANTIQUE 49,11 → 49,14 ; CONTRÔLE SANS POS REJETÉ ; 27 TESTS ; 1 262 FICHES / 1 751 JSON | `fr-rsn.md`, `modules-langue-fr-rsn.md`, `capacites.md` (+28) |
 | 16:15 | `d365e079a` | FR-RSN F7 — MORPHOLOGIE FRANÇAISE OPT-IN : T2 FR COUVERTURE 57,28 → 58,68 %, SÉMANTIQUE 44,09 → 44,14 ; F1b SÉMANTIQUE 40,82 → 40,67 ET HASH UDHR PERDU (1/4 → 0/4) → NON ACTIVÉE PAR DÉFAUT ; 2 TESTS ; 1 264 FICHES / 1 754 JSON | `fr-rsn.md`, `capacites.md`, `en-cours.md` (+22) |
+| 16:27 | `eadbda59a` | FR-RSN F8 — MOTS FERMÉS EXCLUS DU CONTENU FRANÇAIS : F1b SÉMANTIQUE 40,82 → 41,31, COUVERTURE UDHR 71,85 → 75,13 %, T2 FR COUVERTURE 57,28 → 67,74 %, NU 17,52, CODEC 647 100 o ; EN INCHANGÉ ; 30 TESTS ; 1 265 FICHES / 1 755 JSON | `modules-langue-fr-rsn.md`, `capacites.md`, `en-cours.md` (+28) |
 
 ## Chiffres du jour
 
-`58,68 %` · `47,99 %` · `43,58 %` · `46,84 %` · `97,22 %` · `96,88 %` · `100 %` · `93,75 %` · `0,9761` · `0,001` · `7,3 s` · `÷16,73`
+`75,13 %` · `67,74 %` · `58,68 %` · `47,99 %` · `43,58 %` · `46,84 %` · `97,22 %` · `96,88 %` · `100 %` · `93,75 %` · `0,9761` · `0,001`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` — Continue the task (début 2026-12-21 09:44, 1.0 h) → [rapport](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md) · [digest](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md)
-- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 6.1 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
+- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 6.3 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
 - `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 72.2 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Reprise des chantiers FPGA (début 2026-12-19 12:13, 46.7 h) → [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md)
-- `a88d9124-5036-4493-a0e8-417f79e4d75c` — Lancer une instance Drave autonome sans internet (début 2026-12-21 14:10, 1.3 h) → [rapport](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md) · [digest](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/digest.md)
+- `a88d9124-5036-4493-a0e8-417f79e4d75c` — Lancer une instance Drave autonome sans internet (début 2026-12-21 14:10, 2.5 h) → [rapport](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md) · [digest](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/digest.md)
 - `b046e3ea-f5b2-45d2-b9d2-7f008f8131c6` — FPGA branchée en USB et PCIe (début 2026-12-21 13:40, 1.8 h) → [rapport](../sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/rapport.md) · [digest](../sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/digest.md)
 - `ff6a465c-a1c6-40c2-bbe3-b58174d85e38` — Échec connexion FPGA directe au PC (début 2026-12-21 12:09, 1.2 h) → [rapport](../sessions/ff6a465c-a1c6-40c2-bbe3-b58174d85e38/rapport.md) · [digest](../sessions/ff6a465c-a1c6-40c2-bbe3-b58174d85e38/digest.md)
 
@@ -38,6 +39,7 @@
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
+- [reports/rapport-fr-rsn-fermes-fr.md](../../reports/rapport-fr-rsn-fermes-fr.md)
 - [reports/rapport-fr-rsn-gold-bis.md](../../reports/rapport-fr-rsn-gold-bis.md)
 - [reports/rapport-fr-rsn-gold-ter.md](../../reports/rapport-fr-rsn-gold-ter.md)
 - [reports/rapport-fr-rsn-gold.md](../../reports/rapport-fr-rsn-gold.md)

@@ -1,6 +1,6 @@
 # Extension morphologique française opt-in (F7) — T2 FR couverture 57,28 → 58,68 %, sémantique 44,09 → 44,14 ; F1b sémantique 40,82 → 40,67 et hash UDHR perdu → non activée par défaut
 
-> **Suite** : F8 change la définition du contenu français (mots fermés exclus) ; les valeurs F7 ci-dessous restent celles du commit F7, voir [`rapport-fr-rsn-fermes-fr.md`](rapport-fr-rsn-fermes-fr.md) pour le défaut actuel.
+> **Suite** : F8 change la définition du contenu français (mots fermés exclus) ; les valeurs F7 ci-dessous restent celles du commit F7, voir [`rapport-fr-rsn-fermes-fr.md`](rapport-fr-rsn-fermes-fr.md) pour le défaut actuel. Re-mesure après F8 : [`rapport-fr-rsn-lex-fr-bis.md`](rapport-fr-rsn-lex-fr-bis.md).
 > **Ligne de roadmap** : **F7** (fr-RSN, extension morphologique française) · **Date** : 2026-12-21
 > **Verdict** : ⚠️ **résultat mixte ; l'extension reste opt-in, le défaut français ne change
 > pas** : sur le test T0 FR (4 739 paragraphes), le repli morphologique fait passer la
