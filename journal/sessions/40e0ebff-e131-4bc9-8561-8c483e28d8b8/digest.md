@@ -53458,3 +53458,120 @@ eval template_random rc=0 23:18:16
 ⏵ README à 2 801 mots : je retire un séparateur (≤2 800), valide et committe N2 40k (1 239/1 716)
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text().replace('## Autres fiches — par famille','## Autres fiches par famille'); p.write_text(t)\nPY\nwc -w reports/README.md; python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; py … [1088 caractères tronqués]`
+
+  ```
+2800 reports/README.md
+  en-cours · 1733 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1239 fiche(s) · 1716 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7171 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+  ✅ index : aucun fait stagé sans état
+[s/v7 6ab6382e3] N2 LARGE 40K — val 2,7087 / test 2,7068 (vs 32k 2,7280/2,7150) : le test bat la référence 10 époques (2,7368) de 0,0300, la val reste au-dessus (2,6835) de 0,0252, appariée litt 2,8461 (mieux) / wiki 2,695 / mix 2,8083 (légèrement dégradés), porte 2,5 manque ~0,2087, test≤val ; 5 919 s ; 1 239 fiches / 1 716 JSON
+ 18 files changed, 434 insertions(+), 35 deletions(-)
+ create mode 100644 reports/n2-large-40k.json
+ create mode 100644 reports/rapport-n2-large-40k.md
+RC:0
+To github.com:stephanedenis/drave.git
+   172d7c8e3..6ab6382e3  s/v7
+… [153 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la fin de N1 lexical et l'avancement R31 curriculum ; si GPU1 est libre, je relance les gabarits N1 avec `--limite 200` pour comparaison stricte
+
+- **bash** `{"command": "date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; ls work/autonomie-1220/n1-24k/.done 2>/dev/null || true; ls -l work/autonomie-1220/n1-24k/q28_24k_template_lexical.json 2>/dev/null; ps -eo pid,etime,cmd | awk '/n1_neural_rsn.py eval --modele work\\/autonomie-1220\\/n1 … [406 caractères tronqués]`
+
+  ```
+23:29:41
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+eval template_random rc=0 23:18:16
+eval template_lexical rc=0 23:27:25
+work/autonomie-1220/n1-24k/.done
+-rw-r--r--. 1 stephane stephane 4296 20 déc 23:27 work/autonomie-1220/n1-24k/q28_24k_template_lexical.json
+--- R31 curriculum
+r31 curriculum 2026-12-20 23:24:25
+pas 200/800 · perte 0.0000 · 130.8s
+pas 300/800 · perte 0.3137 · 201.2s
+checkpoint intermédiaire: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1-pas400.pt
+pas 400/800 · perte 0.2650 · 271.6s
+--- GPU
+1864253, /home/stephane/gpu-env/bin/python, 8558 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 24k terminé ; je relance les gabarits avec `--limite 200` pour comparaison directe aux 16k/8k (les runs complets 1000 sont conservés)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['q28_24k_reel64.json','q28_24k_naturel.json','q28_24k_externe.json','q28_24k_template_random.json','q28_24k_template_lexical.json']:\n d=json.load(open('work/autonomie-1220/n1-24k/'+f)); print(f,{k:d.get(k) for k in ('n','exact','exact_taux','par … [1237 caractères tronqués]`
+
+  ```
+q28_24k_reel64.json {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse': 61, 'parse_taux': 1.0, 'f1_faits': 0.5366}
+q28_24k_naturel.json {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse': 300, 'parse_taux': 1.0, 'f1_faits': 0.4673}
+q28_24k_externe.json {'n': 500, 'exact': 55, 'exact_taux': 0.11, 'parse': 498, 'parse_taux': 0.996, 'f1_faits': 0.4124}
+q28_24k_template_random.json {'n': 1000, 'exact': 988, 'exact_taux': 0.988, 'parse': 1000, 'parse_taux': 1.0, 'f1_faits': 0.9925}
+q28_24k_template_lexical.json {'n': 1392, 'exact': 1341, 'exact_taux': 0.9634, 'parse': 1392, 'parse_taux': 1.0, 'f1_faits': 0.974}
+random_rc:0
+lexical_rc:0
+q28_24k_template_random_lim200.json {'n': 200, 'exact': 196, 'exact_taux': 0.98, 'parse_taux': 1.0, 'f1_faits': 0.9927}
+q28_24k_template_lexical_lim200.json {'n': 200, 'exact': 192, 'exact_taux': 0.96, 'parse_taux': 1.0, 'f1_faits': 0.9729}
+23:32:32
+--- R31
+checkpoint intermédiaire: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1-pas600.pt
+pas 600/800 · perte 0.1137 · 409.1s
+pas 700/800 · perte 0.0633 · 478.5s
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 24k : reel 16/61 (F1 0,5366), nature 48/300 F1 0,4673, externe 55/500 F1 0,4124, gabarits 196/192 sur 200 — plateau/négatif sur l'exact réel ; je rédige la fiche/JSON et committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nD=pathlib.Path('work/autonomie-1220/n1-24k')\ndef L(f): return json.load(open(D/f))\nr=L('q28_24k_reel64.json'); n=L('q28_24k_naturel.json'); e=L('q28_24k_externe.json')\ntr=L('q28_24k_template_random_lim200.json'); tl=L('q28_24k_template_l … [3696 caractères tronqués]`
+
+  ```
+json ok 4333
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k.md", "content": "# N1 20× 24 000 pas — réel 16/61 (F1 0,5366), nature 48/300 F1 0,4673, externe 55/500 : plateau/négatif sur l'exact réel\n\n**Ligne N1** · **Verdict** : ⚠️ **plateau / négatif sur l'exact r … [3285 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('## Les fiches du 18/12','## Fiches du 18/12')\nt=t.replace('[`N2 40k`](rapport-n2-large-40k.md).','[`N2 40k`](rapport-n2-large-40k.md), [`N1 24k`](rapport-n1-40k-20x-24k.md).')\np.write_ … [5523 caractères tronqués]`
+
+  ```
+docs N1 24k ok
+2801 reports/README.md
+  en-cours · 1762 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1240 fiche(s) · 1717 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · reports/README.md : 2801 mots > budget 2800 (T1)
+  ✅ 7177 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+23:33:25
+--- R31
+r31 curriculum 2026-12-20 23:24:25
+checkpoint intermédiaire: work/autonomie-1220/r31-curriculum/q28-r31-curriculum-seed1-pas600.pt
+pas 600/800 · perte 0.1137 · 409.1s
+pas 700/800 · perte 0.0633 · 478.5s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige README à ≤2 800 mots, valide et committe N1 24k (1 240/1 717), puis j'attends R31 curriculum (~23:50)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text(); t=t.replace('L\\'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne par fiche, triée par nom.','L\\'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne par fiche, triée.'); p.write_tex … [1059 caractères tronqués]`

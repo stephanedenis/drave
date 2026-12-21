@@ -1,0 +1,151 @@
+{
+ "schema": "drave.n1-40k-20x-24k",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "N1",
+ "verdict": "plateau / negatif sur l exact reel — reel 16/61 (26,23 %, F1 0,5366) contre 19/61 (seed1 16k) et 18/61 (seed2 16k), moyenne 16k 18,5/61 ; nature 48/300 F1 0,4673 (exact stable, F1 +0,03), externe 55/500 F1 0,4124 (exact +4, parse 498/500), gabarits 200 : random 196/200 (98 % vs 198/199), lexical 192/200 (96 % vs 190/192) ; critere primaire pre-enregistre non atteint ; N1 classique reste defaut ; 50 % exact loin (26,2 %)",
+ "question": "poursuivre le controle 20x de 8 000 pas depuis 16k seed1 (19/61 F1 0,5358) porte-t-il le reel vers 50 % ou montre-t-il plateau/sur-apprentissage ?",
+ "prereg": {
+  "fichier": "work/autonomie-1220/prereg-n1-24k.md"
+ },
+ "dispositif": {
+  "init": "work/nuit-1218/n1-16k/q28_nat10_40k_20x_16k.pt",
+  "train": "work/n1-naturel-20x/train_mix20.jsonl",
+  "pas": 8000,
+  "lot": 4,
+  "lr": 1e-05,
+  "seed": 1,
+  "maxlen": 300,
+  "duree_s": 1238.6,
+  "checkpoint": "work/autonomie-1220/n1-24k/q28_nat10_40k_20x_24k.pt",
+  "checkpoint_sha256": "81c57fb56829daab0500a615d83fe5d3965b439b239ba7f27ac51a60c8d3cf59",
+  "gpu": "1",
+  "eval_max_octets": 320,
+  "gabarits_lim200": true,
+  "gabarits_complets": "random 1000, lexical 1392"
+ },
+ "resultats": {
+  "reel64": {
+   "n": 61,
+   "exact": 16,
+   "exact_taux": 0.2623,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.5366
+  },
+  "naturel": {
+   "n": 300,
+   "exact": 48,
+   "exact_taux": 0.16,
+   "parse": 300,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4673
+  },
+  "externe": {
+   "n": 500,
+   "exact": 55,
+   "exact_taux": 0.11,
+   "parse": 498,
+   "parse_taux": 0.996,
+   "f1_faits": 0.4124
+  },
+  "template_random_lim200": {
+   "n": 200,
+   "exact": 196,
+   "exact_taux": 0.98,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9927
+  },
+  "template_lexical_lim200": {
+   "n": 200,
+   "exact": 192,
+   "exact_taux": 0.96,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9729
+  },
+  "template_random_complet": {
+   "n": 1000,
+   "exact": 988,
+   "exact_taux": 0.988,
+   "parse": 1000,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9925
+  },
+  "template_lexical_complet": {
+   "n": 1392,
+   "exact": 1341,
+   "exact_taux": 0.9634,
+   "parse": 1392,
+   "parse_taux": 1.0,
+   "f1_faits": 0.974
+  },
+  "comparaison": {
+   "16k_seed1": {
+    "reel": 19,
+    "reel_f1": 0.5358,
+    "naturel": 48,
+    "naturel_f1": 0.4377,
+    "externe": 51,
+    "externe_f1": 0.4058,
+    "parse_externe": 500,
+    "random200": 198,
+    "lexical200": 190
+   },
+   "16k_seed2": {
+    "reel": 18,
+    "reel_f1": 0.56,
+    "naturel": 45,
+    "naturel_f1": 0.4332,
+    "externe": 53,
+    "externe_f1": 0.417,
+    "parse_externe": 499,
+    "random200": 199,
+    "lexical200": 192
+   },
+   "16k_moyenne_2_graines": {
+    "reel": 18.5,
+    "reel_f1": 0.548,
+    "naturel_exact": 46.5
+   },
+   "8k_2_graines": {
+    "reel": [
+     16,
+     14
+    ],
+    "reel_f1": [
+     0.5225,
+     0.5165
+    ]
+   },
+   "24k_vs_16k_seed1": {
+    "reel_delta": -3,
+    "naturel_f1_delta": 0.0296,
+    "externe_exact_delta": 4,
+    "parse_externe_delta": -2,
+    "random200_delta": -2,
+    "lexical200_delta": 2
+   }
+  }
+ },
+ "controles": {
+  "critere_primaire_atteint": false,
+  "raison": "reel 16/61 <= 19/61 et nature 48/300 <= 48/300 ; gabarits >= 90 % et parse reel 61/61 mais critere primaire non satisfait",
+  "classique_reste_defaut": true,
+  "poids_sans_etat_optimiseur": true,
+  "pas_de_selection_sur_test": true,
+  "gabarits_200_reevalues_pour_comparabilite": true,
+  "gabarits_complets_conserves": true
+ },
+ "conclusion": "pas de gain d exact reel apres 8 000 pas supplementaires : 16/61 contre 19/61 et 18/61 a 16k ; F1 nature/externe legerement meilleure mais exact stable/faible et 2 echecs de parse externe ; les gabarits restent >= 96 % ; la poursuite 24k n est pas le levier vers 50 % exact",
+ "limites": [
+  "une graine 24k, un lr, continuation sans etat d optimiseur, eval gabarits 200 comparee et runs complets (1000/1392) notes separement, pas de gold humain, PPL non mesuree, 50 % exact loin"
+ ],
+ "prochaine_action": "N1 lr/objectif contrastif (pas 24k seul) pour viser 50 % exact sans perdre les gabarits ; garder N1 classique defaut",
+ "fichiers": [
+  "reports/rapport-n1-40k-20x-24k.md",
+  "reports/n1-40k-20x-24k.json",
+  "work/autonomie-1220/n1-24k/"
+ ]
+}
