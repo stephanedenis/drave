@@ -10568,3 +10568,329 @@ roadmap words 1730
 ⏵ Dernier ajustement du budget et commit F7 (morphologie française opt-in).
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text().replace('**T2b** côté T ([roadmap F](roadmap-fr-rsn.md)).','**T2b** ([roadmap F](roadmap-fr-rsn.md)).'); p.write_text(t)\nPY\npython3 tools/verifie_en_cours.py | tail -2; python3 tools/taille_ … [2922 caractères tronqués]`
+
+  ```
+en-cours · 1871 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/fr_rsn.py
+ M tools/harnais_local.py
+?? reports/fr-rsn-lex-fr.json
+?? reports/rapport-fr-rsn-lex-fr.md
+?? tools/chat_web.py
+?? tools/fr_rsn_lex_fr.py
+?? tools/tests/test_chat_web.py
+?? tools/tests/test_fr_rsn_lex_fr.py
+[s/v7 d365e079a] FR-RSN F7 — MORPHOLOGIE FRANÇAISE OPT-IN : T2 FR COUVERTURE 57,28 → 58,68 %, SÉMANTIQUE 44,09 → 44,14 ; F1b SÉMANTIQUE 40,82 → 40,67 ET HASH UDHR PERDU (1/4 → 0/4) → NON ACTIVÉE PAR DÉFAUT ; 2 TESTS ; 1 264 FICHES / 1 754 JSON
+ 25 files changed, 1231 insertions(
+… [265 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps après F7 et décision (F7-bis ou clôture).
+
+- **bash** `{"command": "date '+%H:%M'; git status --short | head -10", "description": "Check current time", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+16:19
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+  ```
+
+### 🤖 Assistant
+
+⏵ F7-bis : réduction des faux positifs (base ≥ 4 pour le féminin en -e) et re-mesure F1b/T2 FR.
+
+- **bash** `{"command": "cp tools/fr_rsn_lex_fr.py /tmp/fr_rsn_lex_fr_before_bis.py\ncp reports/fr-rsn-lex-fr.json /tmp/fr-rsn-lex-fr-before.json\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn_lex_fr.py'); s=p.read_text()\nold='''        if w.endswith(\"e\"):\n            add(w[:-1])'''\nnew='' … [374 caractères tronqués]`
+
+  ```
+F1b 40.8193 -> 40.6687
+T2 FR cov 0.5728 -> 0.5866 sém 44.0907 -> 44.1413
+JSON strict : /tmp/fr-rsn-lex-fr-bis.json
+[stderr]
+
+real	2m5,750s
+user	2m4,660s
+sys	0m1,038s
+  ```
+
+### 🤖 Assistant
+
+⏵ Décision : restaurer F7 et inspecter la définition des mots de contenu français (piste F8 fermés).
+
+- **bash** `{"command": "cp /tmp/fr_rsn_lex_fr_before_bis.py tools/fr_rsn_lex_fr.py\nsed -n '718,760p' tools/fr_rsn.py; python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nprint('STOPWORDS_FR',len(fr_rsn.STOPWORDS_FR),'vocab ferme',len(fr_rsn._vocabulaire_ferme('fr')))\nprint('tout i … [457 caractères tronqués]`
+
+  ```
+}
+    if mode != "aucune":
+        info["extension"] = {"mode": mode, "lexique": nb_connus - ext_morph,
+                             "morphologie": ext_morph}
+    return info
+
+
+_FERMES: dict[str, set[str]] = {}
+
+
+def _vocabulaire_ferme(langue: str = "fr") -> set[str]:
+    """Mots grammaticaux fermés d'une langue (repris de `bloc_linguistique`)."""
+    if langue not in _FERMES:
+        try:
+            from tools.bloc_linguistique import POS_FERME
+            mots = set()
+            for classes in POS_FERME.get(langue, {}).values():
+                mots.update(w.lower() for w in classes)
+            _FERMES[langue] = mots
+        except Exception:
+            _FERMES[langue] = set(STOPWORDS_FR) if langue == "fr" else set()
+    return _FERMES[langue]
+
+
+def _est_ferme(pos: str, raw: str) -> bool:
+    """Vrai pour un mot grammatical fermé (déterminant, préposition, pronom, conjonction,
+    auxiliaire, ou mot de la liste fermée française)."""
+    low = raw.lower().strip("’'")
+    if pos in ("DET", "PREP", "PRON", "CONJ", "AUX"):
+        return True
+    return low in _vocabulaire_ferme("fr")
+
+
+_MOTS_PLURIELS = {
+    "les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "plusi
+… [652 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Piste F8 : exclusion des mots fermés par POS dans `_info_contenu_fr` (cohérence avec le pack anglais) et test d'impact.
+
+- **bash** `{"command": "cp tools/fr_rsn.py /tmp/fr_rsn_before_f8.py\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nold='''                if len(norm) >= 2 and norm not in STOPWORDS_FR:\n                    nb += 1'''\nnew='''                if len(norm) >= 2 and norm no … [828 caractères tronqués]`
+
+  ```
+data/udhr/_fra.txt 0.7513 0.2487 0.2031 {'∃': 'vrai', '∆': 'vrai', '∼': 'vrai', '↗': 'inconnu', '⊙': 'vrai', '⧖': 'vrai', '◇': 'vrai', '№': 'vrai', '⊕': 'vrai', '⊗': 'vrai', 'λ': 'vrai', '⊞': 'vrai', '≍': 'inconnu', '≡': 'inconnu'}
+docs/implantation/format-rsn.md 0.5259 0.4741 0.1466 {'∃': 'vrai', '∆': 'vrai', '∼': 'vrai', '↗': 'inconnu', '⊙': 'vrai', '⧖': 'vrai', '◇': 'vrai', '№': 'vrai', '⊕': 'vrai', '⊗': 'vrai', 'λ': 'vrai', '⊞': 'vrai', '≍': 'inconnu', '≡': 'inconnu'}
+| format_rsn_md | 100.0 | 100.0 | 74.5838 | 36.8972 |
+
+JSON strict : /tmp/fr-f8.json
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.546s
+
+FAILED (failures=1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse de l'impact F8 (F1b) et du test en échec.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\na=json.load(open('reports/fr-rsn-v1.json')); b=json.load(open('/tmp/fr-f8.json'))\nprint('agg old', {k:a['agregat'][k] for k in ('chrf_semantique_macro','chrf_semantique_nu_macro','blocs_signature_semantique','miroir_hash_semantique','chrf_complet_macro',' … [952 caractères tronqués]`
+
+  ```
+agg old {'chrf_semantique_macro': 40.8193, 'chrf_semantique_nu_macro': 18.634, 'blocs_signature_semantique': 1, 'miroir_hash_semantique': 1, 'chrf_complet_macro': 100.0, 'texte_exact_complet': 4}
+agg new {'chrf_semantique_macro': 41.3082, 'chrf_semantique_nu_macro': 18.5854, 'blocs_signature_semantique': 1, 'miroir_hash_semantique': 1, 'chrf_complet_macro': 100.0, 'texte_exact_complet': 4}
+udhr_fr cov 0.7185 -> 0.7513 conf 0.1943 -> 0.2031 sem 37.5258 -> 38.4224 nu 21.6747 -> 21.9491 hash True -> True
+alice_fr cov 0.5336 -> 0.6116 conf 0.1543 -> 0.1771 sem 46.1771 -> 46.5363 nu 20.4931 -> 19.9617 hash False -> False
+romeo_fr cov 0.5436 -> 0.635 conf 0.1585 -> 0.1854 sem 43.019 -> 43.377 nu 18.71 -> 18.3671 hash False -> False
+format_rsn_md cov 0.507 -> 0.5259 conf 0.1414 -> 0.1466 sem 36.5552 -> 36.8972 nu 13.6583 -> 14.0635 hash False -> False
+test_analyse_udhr_rsn_valide (__main__.TestFrRSN.test_analyse_udhr_rsn_valide) ... FAIL
+test_annotation_floue_et_inconnu (__main__.TestFrRSN.test_annotation_floue_et_inconnu) ... ok
+test_codec_compact_aller_retour_et_taille (__main__.TestFrRSN.test_codec_compact_aller_retour_et_taille) ... ok
+test_controles_negatifs (__main__.TestFrRSN.test_
+… [1112 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F8 : exclusion des mots fermés par POS adoptée ; benchmarks F1b/F1c/T2 FR régénérés et test ajusté.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_fr_rsn.py'); t=p.read_text()\nt=t.replace('''        self.assertGreater(ann[\"couverture\"], 0.70)\n        self.assertLess(ann[\"couverture\"], 0.73)''','''        self.assertGreater(ann[\"couverture\"], 0.73)\n         … [549 caractères tronqués]`
+
+  ```
+OK
+
+JSON strict : reports/fr-rsn-v1.json
+codec compact · {'documents': 4, 'decode_identique': 4, 'rsn_valides': 4, 'determinisme_octets': 4, 'octets_source': 447431, 'octets_json_compact': 10900900, 'octets_compact': 647100, 'ratio_compact_source': 1.4463, 'ratio_compact_json': 0.0594, 'reduction_vs_json': 16.85, 'duree_encodage_total_ms': 2915.335, 'duree_decodage_total_ms': 357.425}
+JSON strict : reports/fr-rsn-compact.json
+  ```
+
+- **bash** `{"command": "python3 tools/traduction_rsn_t2_fr_rsn.py --mesurer --json /tmp/t2-f8.json >/tmp/t2-f8.out && tail -3 /tmp/t2-f8.out", "description": "Re-run T2 benchmark with F8 closed-class fix", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet", "run_in_background": true}`
+
+  ```
+started background job bash-217
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des nouvelles valeurs F1b/F1c après F8 pendant le rejeu T2.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-v1.json'))\nprint('agg',r['agregat']); print('probe',r['sonde_style']['justesse'],r['sonde_style']['p'])\nfor d in r['documents']:\n print(d['id'],'octets',d['rsn']['octets'],'cov',d['rsn']['couverture'],'inc',d['rsn']['inc … [1050 caractères tronqués]`
+
+  ```
+agg {'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 99.3725, 'chrf_sans_structure_macro': 85.9268, 'chrf_semantique_macro': 41.3082, 'chrf_semantique_nu_macro': 18.5854, 'texte_exact_complet': 4, 'documents': 4, 'rsn_valides': 4, 'structure_lignes_complet': 4, 'structure_lignes_sans_style': 1, 'structure_lignes_sans_structure': 0, 'structure_lignes_semantique': 4, 'structure_lignes_semantique_nu': 4, 'blocs_signature_complet': 4, 'blocs_signature_semantique': 1, 'blocs_signature_semantique_nu': 0, 'miroir_hash_semantique': 1, 'miroir_hash_semantique_nu': 1, 'structure_signature_complet': 4, 'miroir_hash_complet': 4, 'miroir_hash_sans_style': 4, 'temps_analyse_total_ms': 1487.537, 'temps_realisation_total_ms': 130.629}
+probe 0.9375 0.005
+udhr_fr octets 178771 cov 0.7513 inc 0.2487 conf 0.2031 sem 38.4224 nu 21.9491 hash True blocsig True ecart 0.0117
+alice_fr octets 4379945 cov 0.6116 inc 0.3884 conf 0.1771 sem 46.5363 nu 19.9617 hash False blocsig False ecart 0.2228
+romeo_fr octets 5841514 cov 0.635 inc 0.365 conf 0.1854 sem 43.377 nu 18.3671 hash False blocsig False ecart 0.1402
+format_rsn_md octets 500670 cov 0.5259 inc 0.4741 conf 0.1466 sem 36.8972 nu 14.0635 hash False 
+… [2714 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la table F1b et collecte du rejeu T2 F8.
+
+- **bash** `{"command": "sed -n '1,135p' reports/rapport-modele-fr-rsn-v1.md", "description": "Read F1b report to update values after F8", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 40,82)
+
+> **Ligne de roadmap** : **F1b** (fr-RSN, réalisation sémantique enrichie) · **Date** : 2026-12-21
+> **Verdict** : ✅ **le mode sémantique sans formes de contenu passe de chrF macro 18,63 à 40,82**
+> (+22,19) sur les 4 documents complets, avec les **mêmes 4/4 RSN valides**, **4/4 complets exacts**
+> (chrF 100,00), **4/4 lignes de structure**, et un **accord d'atomes de 1,000** (POS
+> 99,2–100 %). Les couches ajoutées en **annotation** — `ponctuation` exacte, `morphosyntaxe`
+> fermée (déterminants, prépositions, pronoms, conjonctions, auxiliaires) et `traits`
+> abstraits (nombre/genre pour NOM/ADJ, mode pour VERBE) — ne touchent **ni le corps RSN v0**
+> ni son hash : le hash est **identique à fr-rsn/0** sur le même texte. L'ablation
+> `semantique_nu` (squelette `atome|POS` + structure/style seuls, sans ponctuation ni
+> morphosyntaxe) reste à **18,63** de chrF, ce qui attribue le gain aux nouvelles couches.
+> **Limites** : 4 documents, pas de gold humain ; la morphosyntaxe fermée est stockée en
+> annotation (ce n'est pas une reconstruction depuis le corps seul) ; le JSON grossit
+>
+… [7802 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-217", "wait": true, "timeout_ms": 180000}`
+
+  ```
+fr n=4739 RSN 4739 cov 0.6774 exact 1.0 chrF compl 100.0 sém 44.0907 nu 17.517
+en n=5721 RSN 5721 cov 0.4358 exact 1.0 chrF compl 100.0 sém 49.1363 nu 21.6715
+JSON strict : /tmp/t2-f8.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des valeurs T2 FR après F8 et préparation des mises à jour F1b/F1c/T2.
+
+- **bash** `{"command": "cp /tmp/t2-f8.json reports/fr-rsn-t2.json\npython3 - <<'PY'\nimport json\na=json.load(open('/tmp/t2-f8.json'))\nfor l in ('fr','en'):\n r=a['resultats'][l]\n print('==',l)\n for k,v in r.items():\n  if k in ('langue','n_paragraphes_test','octets_test','octets_train_table'): print(k,v)\n … [420 caractères tronqués]`
+
+  ```
+== fr
+langue fr
+n_paragraphes_test 4739
+octets_test 1106487
+octets_train_table 3418152
+table {'entrees': 115, 'duree_s': 12.358, 'fuite_lignes_longues_train_test': 0}
+analyse {'rsn_valides': 4739, 'taux_rsn_valides': 1.0, 'jetons_corps_total': 221214, 'couverture_moyenne': 0.6774, 'inconnu_moyen': 0.3226, 'confiance_moyenne': 0.1976, 'determinisme_echantillon': {'n': 50, 'identiques': 50}, 'refus': []}
+complet {'texte_exact': 4739, 'taux_exact': 1.0, 'lignes_identiques': 4739, 'chrf_moyen': 100.0, 'duree_s': 0.476}
+sem {'chrf_moyen': 44.0907, 'lines_structure_identiques': 4739, 'taux_lignes_identiques': 1.0, 'miroir_hash_identique': 4739, 'taux_miroir_hash': 1.0, 'accord_atomes_moyen': 1.0, 'duree_s': 1.5}
+nu {'chrf_moyen': 17.517, 'delta_semantique_moins_nu': 26.5737}
+== en
+langue en
+n_paragraphes_test 5721
+octets_test 1308551
+octets_train_table 3948132
+table {'entrees': 181, 'duree_s': 15.172, 'fuite_lignes_longues_train_test': 0}
+analyse {'rsn_valides': 5721, 'taux_rsn_valides': 1.0, 'jetons_corps_total': 282342, 'couverture_moyenne': 0.4358, 'inconnu_moyen': 0.5642, 'confiance_moyenne': 0.1372, 'determinisme_echantillon': {'n': 50, 'identiques': 50}, 'refus': []}
+complet {'text
+… [731 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F8 : mise à jour des fiches F1b/F1c/T2, création du JSON et de la fiche fermés français.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,json,datetime\n# F1b report updates\np=pathlib.Path('reports/rapport-modele-fr-rsn-v1.md'); t=p.read_text()\nreps=[\n ('la réalisation sémantique double (chrF 18,63 → 40,82)','la réalisation sémantique double (chrF 18,63 → 41,31)'),\n ('passe de chrF mac … [7951 caractères tronqués]`
+
+  ```
+MISSING F1c: 'ratio **0,0597**, **÷16,75**'
+MISSING F1c: '**1,455× la source** (447 431 octets)'
+MISSING F1c: '651 028'
+MISSING T2: 'delta **+26,07**'
+MISSING T2: '18,02 / 21,67'
+MISSING T2: '17,5170'
+MISSING T2: '0,5728'
+MISSING T2: '18,0176'
+reports updated
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des valeurs résiduelles F1c/T2 après F8.
+
+- **bash** `{"command": "grep -n \"651 028\\|651,0\\|0,0597\\|16,75\\|1,455\\|0,5728\\|18,02\\|17,52\\|26,07\\|26,57\\|117\\|57,28\\|67,74\" reports/rapport-rsn-compact.md reports/rapport-traduction-rsn-t2-fr-rsn.md | head -50", "description": "Find leftover old F1c/T2 numbers", "workdir": "/home/stephane/Data1 … [29 caractères tronqués]`
+
+  ```
+reports/rapport-traduction-rsn-t2-fr-rsn.md:1:# Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,14 contre nu 17,52 / 21,67
+reports/rapport-traduction-rsn-t2-fr-rsn.md:4:> **Mise à jour F8 (21/12)** : FR couverture **0,6774**, nu 17,52, table 115 entrées ; EN inchangé ; voir [`rapport-fr-rsn-fermes-fr.md`](rapport-fr-rsn-fermes-fr.md).
+reports/rapport-traduction-rsn-t2-fr-rsn.md:10:> seulement, fuite de lignes longues **0**), chrF moyen **FR 44,09** contre **17,52** en
+reports/rapport-traduction-rsn-t2-fr-rsn.md:11:> `semantique_nu` (**+26,07**) et **EN 49,14** contre **21,67** (**+27,46**) ; lignes de
+reports/rapport-traduction-rsn-t2-fr-rsn.md:22:> construction ; couverture lexicale 67,74 % FR / 43,58 % EN ; la table T0 est une
+reports/rapport-traduction-rsn-t2-fr-rsn.md:74:| **`semantique_nu` chrF moyen** | **17,52** | **21,67** |
+reports/rapport-traduction-rsn-t2-fr-rsn.md:75:| **delta sémantique − nu** | **+26,57** | **+27,46** |
+reports/rapport-traduction-rsn-t2-fr-rsn.md:84:| ablation `semantique_nu` | **−26,57** FR, **−27,46** EN : la ponctuation + morphosyntaxe fermée porten
+… [424 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du JSON et de la fiche F8, corrections finales T2 et mise à jour du pilotage.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,json,datetime\np=pathlib.Path('reports/rapport-traduction-rsn-t2-fr-rsn.md'); t=p.read_text()\nt=t.replace('`semantique_nu` (**+26,07**)','`semantique_nu` (**+26,57**)')\nt=t.replace('57,28 % FR et 43,58 % EN','67,74 % FR et 43,58 % EN')\nt=t.replace('11 … [13904 caractères tronqués]`
+
+  ```
+F8 JSON written 41.3082 0.6774 17.517
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du pilotage pour F8, vérification des valeurs et revues.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-fr-rsn-fermes-fr.md'); t=p.read_text().replace('(covant\\n> non comparable','(couverture\\n> non comparable').replace('covant','couverture'); p.write_text(t)\n# roadmap fr-rsn\np=pathlib.Path('docs/pilotage/roadmap-fr-rsn … [16912 caractères tronqués]`
+
+  ```
+1262 fiches → reports/INDEX.md
+  en-cours · 1875 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4003 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1265 fiche(s) · 1755 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2596 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7485 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5351 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression d'`en-cours`, validation et commit F8.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('F1b sémantique **41,31**, nu 18,59, couverture UDHR 75,13 % ; T2 FR couverture **67,74 %**','F1b sémantique **41,31** ; T2 FR couverture **67,74 %**')\nt=t.replace('- **Modèle fr … [3703 caractères tronqués]`

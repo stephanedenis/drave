@@ -28,22 +28,22 @@
    "octets_test": 1106487,
    "octets_train_table": 3418152,
    "table": {
-    "entrees": 117,
-    "duree_s": 12.1,
+    "entrees": 115,
+    "duree_s": 12.358,
     "fuite_lignes_longues_train_test": 0
    },
    "analyse": {
     "rsn_valides": 4739,
     "taux_rsn_valides": 1.0,
     "jetons_corps_total": 221214,
-    "couverture_moyenne": 0.5728,
-    "inconnu_moyen": 0.4272,
-    "confiance_moyenne": 0.1665,
+    "couverture_moyenne": 0.6774,
+    "inconnu_moyen": 0.3226,
+    "confiance_moyenne": 0.1976,
     "determinisme_echantillon": {
      "n": 50,
      "identiques": 50
     },
-    "duree_analyse_s": 4.218,
+    "duree_analyse_s": 4.073,
     "refus": []
    },
    "realisation_complet": {
@@ -51,7 +51,7 @@
     "taux_exact": 1.0,
     "lignes_identiques": 4739,
     "chrf_moyen": 100.0,
-    "duree_s": 0.5
+    "duree_s": 0.476
    },
    "realisation_semantique": {
     "chrf_moyen": 44.0907,
@@ -60,11 +60,11 @@
     "miroir_hash_identique": 4739,
     "taux_miroir_hash": 1.0,
     "accord_atomes_moyen": 1.0,
-    "duree_s": 1.563
+    "duree_s": 1.5
    },
    "ablation_semantique_nu": {
-    "chrf_moyen": 18.0176,
-    "delta_semantique_moins_nu": 26.0731
+    "chrf_moyen": 17.517,
+    "delta_semantique_moins_nu": 26.5737
    }
   },
   "en": {
@@ -74,7 +74,7 @@
    "octets_train_table": 3948132,
    "table": {
     "entrees": 181,
-    "duree_s": 14.594,
+    "duree_s": 15.172,
     "fuite_lignes_longues_train_test": 0
    },
    "analyse": {
@@ -88,7 +88,7 @@
      "n": 50,
      "identiques": 50
     },
-    "duree_analyse_s": 4.896,
+    "duree_analyse_s": 5.128,
     "refus": []
    },
    "realisation_complet": {
@@ -96,7 +96,7 @@
     "taux_exact": 1.0,
     "lignes_identiques": 5721,
     "chrf_moyen": 100.0,
-    "duree_s": 0.6
+    "duree_s": 0.625
    },
    "realisation_semantique": {
     "chrf_moyen": 49.1363,
@@ -105,7 +105,7 @@
     "miroir_hash_identique": 5721,
     "taux_miroir_hash": 1.0,
     "accord_atomes_moyen": 1.0,
-    "duree_s": 2.17
+    "duree_s": 2.201
    },
    "ablation_semantique_nu": {
     "chrf_moyen": 21.6715,
@@ -123,7 +123,7 @@
    "es": 2023
   },
   "ablation_semantique_nu": {
-   "fr": 26.0731,
+   "fr": 26.5737,
    "en": 27.4648
   },
   "fuite_lignes_longues": {
@@ -141,7 +141,7 @@
    }
   }
  },
- "duree_totale_s": 92.01,
+ "duree_totale_s": 92.14,
  "limites": [
   "Modules T2 fr/en seulement : de et es sont refusés nommément (`FR_RSN_LANGUE`) et non mesurés ; aucune langue hors corpus n'est prétendue.",
   "Parité Python/Rust non faite : aucun port Rust de fr-RSN ; le critère de parité T2 reste ouvert.",

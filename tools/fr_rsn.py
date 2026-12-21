@@ -672,7 +672,7 @@ def _info_contenu_fr(jetons: list[dict], degres_lex: dict,
             low = raw.lower()
             if not low.endswith(("’", "'")):
                 norm = low.replace("’", "'")
-                if len(norm) >= 2 and norm not in STOPWORDS_FR:
+                if len(norm) >= 2 and norm not in STOPWORDS_FR and not _est_ferme(t["pos"], raw):
                     nb += 1
                     vec = degres_lex.get(low) or degres_lex.get(norm)
                     if vec is None:

@@ -1,0 +1,129 @@
+{
+ "schema": "drave.fr-rsn.fermes-fr",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "langue": "fra",
+ "decision": "exclusion des mots fermés (DET/PREP/PRON/CONJ/AUX + vocabulaire fermé) du contenu français via _est_ferme, comme le pack anglais ; défaut",
+ "f1b": {
+  "avant": {
+   "semantique_chrf_macro": 40.8193,
+   "semantique_nu_chrf_macro": 18.634,
+   "documents": {
+    "udhr_fr": {
+     "couverture": 0.7185,
+     "semantique": 37.5258
+    },
+    "alice_fr": {
+     "couverture": 0.5336,
+     "semantique": 46.1771
+    },
+    "romeo_fr": {
+     "couverture": 0.5436,
+     "semantique": 43.019
+    },
+    "format_rsn_md": {
+     "couverture": 0.507,
+     "semantique": 36.5552
+    }
+   },
+   "codec": {
+    "octets_json": 10904556,
+    "octets_compact": 651028,
+    "ratio_source": 1.455,
+    "reduction_json": 16.75
+   }
+  },
+  "apres": {
+   "semantique_chrf_macro": 41.3082,
+   "semantique_nu_chrf_macro": 18.5854,
+   "documents": {
+    "udhr_fr": {
+     "couverture": 0.7513,
+     "inconnu": 0.2487,
+     "confiance": 0.2031,
+     "semantique": 38.4224
+    },
+    "alice_fr": {
+     "couverture": 0.6116,
+     "inconnu": 0.3884,
+     "confiance": 0.1771,
+     "semantique": 46.5363
+    },
+    "romeo_fr": {
+     "couverture": 0.635,
+     "inconnu": 0.365,
+     "confiance": 0.1854,
+     "semantique": 43.377
+    },
+    "format_rsn_md": {
+     "couverture": 0.5259,
+     "inconnu": 0.4741,
+     "confiance": 0.1466,
+     "semantique": 36.8972
+    }
+   },
+   "rsn_valides": 4,
+   "complet_exact": 4,
+   "miroir_hash_semantique": 1,
+   "codec": {
+    "octets_json": 10900900,
+    "octets_compact": 647100,
+    "ratio_source": 1.4463,
+    "reduction_json": 16.85
+   }
+  }
+ },
+ "t2_fr": {
+  "avant": {
+   "couverture": 0.5728,
+   "inconnu": 0.4272,
+   "confiance": 0.1665,
+   "semantique": 44.0907,
+   "semantique_nu": 18.0176,
+   "delta": 26.0731,
+   "table_entrees": 117,
+   "miroir_hash": 1.0
+  },
+  "apres": {
+   "couverture": 0.6774,
+   "inconnu": 0.3226,
+   "confiance": 0.1976,
+   "semantique": 44.0907,
+   "semantique_nu": 17.517,
+   "delta": 26.5737,
+   "table_entrees": 115,
+   "miroir_hash": 1.0,
+   "rsn_valides": 4739,
+   "complet_exact": 4739
+  },
+  "en_inchange": {
+   "couverture": 0.4358,
+   "semantique": 49.1363,
+   "semantique_nu": 21.6715
+  }
+ },
+ "controles": {
+  "meme_filtre_que_pack_en": "_est_ferme(pos, raw) exclut DET/PREP/PRON/CONJ/AUX + vocabulaire fermé",
+  "test_couverture_udhr": "borne du test ajustée de 0,70–0,73 à 0,73–0,78 (couverture UDHR 0,7513)",
+  "miroir_hash_semantique_f1b": 1,
+  "complet_exact_f1b": 4,
+  "rns_valides_f1b": 4,
+  "t2_de_es_refuses": {
+   "de": "FR_RSN_LANGUE",
+   "es": "FR_RSN_LANGUE"
+  },
+  "fuite_t2": {
+   "fr": 0,
+   "en": 0
+  }
+ },
+ "limites": [
+  "Changement de définition du contenu français : les mots fermés ne comptent plus dans le dénominateur (couverture non comparable directement aux fiches F1b/F0 antérieures ; F1b JSON et fiche mis à jour).",
+  "Le corps français perd les atomes de mots fermés qui étaient parfois résolus par le lexique (d'où le gain sémantique et la baisse de taille compacte) ; les RSN français antérieurs diffèrent.",
+  "NUM reste compté comme contenu ; la liste fermée vient de l'heuristique POS + _vocabulaire_ferme('fr') ; pas de gold humain.",
+  "semantique_nu baisse légèrement (18,63 → 18,59 F1b ; 18,02 → 17,52 T2 FR) : le squelette nu perd les atomes de mots fermés, le delta sémantique augmente (26,07 → 26,57 T2 FR).",
+  "Le pack anglais n'est pas affecté (déjà _est_ferme_en) ; F1c/F2/T2 EN inchangés hors FR ; les fiches F1b/F1c/T2/F7 sont mises à jour ou notées historiques.",
+  "F7 opt-in n'a pas été rejoué après F8 : ses valeurs restent celles du commit F7, voir la note de suite."
+ ]
+}

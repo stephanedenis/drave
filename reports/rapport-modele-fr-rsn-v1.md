@@ -1,15 +1,16 @@
-# FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 40,82)
+# FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 41,31)
 
 > **Ligne de roadmap** : **F1b** (fr-RSN, réalisation sémantique enrichie) · **Date** : 2026-12-21
-> **Verdict** : ✅ **le mode sémantique sans formes de contenu passe de chrF macro 18,63 à 40,82**
-> (+22,19) sur les 4 documents complets, avec les **mêmes 4/4 RSN valides**, **4/4 complets exacts**
+> **Mise à jour F8 (21/12)** : les mots fermés sont exclus du contenu par POS (`_est_ferme`) ; couverture UDHR 71,85 → 75,13 %, Alice 53,36 → 61,16 %, Roméo 54,36 → 63,50 %, sémantique **40,82 → 41,31** ; voir [`rapport-fr-rsn-fermes-fr.md`](rapport-fr-rsn-fermes-fr.md).
+> **Verdict** : ✅ **le mode sémantique sans formes de contenu passe de chrF macro 18,63 à 41,31**
+> (+22,68) sur les 4 documents complets, avec les **mêmes 4/4 RSN valides**, **4/4 complets exacts**
 > (chrF 100,00), **4/4 lignes de structure**, et un **accord d'atomes de 1,000** (POS
 > 99,2–100 %). Les couches ajoutées en **annotation** — `ponctuation` exacte, `morphosyntaxe`
 > fermée (déterminants, prépositions, pronoms, conjonctions, auxiliaires) et `traits`
 > abstraits (nombre/genre pour NOM/ADJ, mode pour VERBE) — ne touchent **ni le corps RSN v0**
 > ni son hash : le hash est **identique à fr-rsn/0** sur le même texte. L'ablation
 > `semantique_nu` (squelette `atome|POS` + structure/style seuls, sans ponctuation ni
-> morphosyntaxe) reste à **18,63** de chrF, ce qui attribue le gain aux nouvelles couches.
+> morphosyntaxe) reste à **18,59** de chrF, ce qui attribue le gain aux nouvelles couches.
 > **Limites** : 4 documents, pas de gold humain ; la morphosyntaxe fermée est stockée en
 > annotation (ce n'est pas une reconstruction depuis le corps seul) ; le JSON grossit
 > (**10,90 Mo**, ratio **18,4–29,7×** la source contre 14,4–23,6× en v0) — un codec compact
@@ -25,7 +26,7 @@ En F0, le mode `semantique` ne lisait que le corps RSN (`atome`, POS), la struct
 style : chaque `(atome, POS)` était réalisé par la forme la plus fréquente de la table
 (`atome|POS → forme`). Il perdait donc **tous les mots grammaticaux** (déterminants,
 prépositions, pronoms, conjonctions, auxiliaires) et **toute la ponctuation** : chrF macro
-**18,63** (13,66–21,67). La question F1b : *si la RSN porte en annotation la ponctuation et
+**18,63** (13,66–21,67) ; l'ablation F1b `semantique_nu` reste à **18,59** (14,06–21,95). La question F1b : *si la RSN porte en annotation la ponctuation et
 la morphosyntaxe fermée — sans aucune forme de mot de contenu —, quelle part de la surface
 revient, et à quel coût de taille ?*
 
@@ -56,13 +57,13 @@ et restent exacts.
 
 | document | F0 sémantique | **F1b `semantique`** | ablation `semantique_nu` | gain vs F0 | jetons | ponctuation / fermé / traits |
 |---|---:|---:|---:|---:|---:|---|
-| `udhr_fr` | 21,67 | **37,53** | 21,67 | +15,85 | 1 746 | 160 / 793 / 758 |
-| `alice_fr` | 20,49 | **46,18** | 20,49 | +25,68 | 38 475 | 7 841 / 14 794 / 15 321 |
-| `romeo_fr` | 18,71 | **43,02** | 18,71 | +24,31 | 52 451 | 11 402 / 18 973 / 21 075 |
-| `format_rsn_md` | 13,66 | **36,56** | 13,66 | +22,90 | 4 757 | 2 401 / 782 / 1 413 |
-| **macro** | **18,63** | **40,82** | **18,63** | **+22,19** | **97 429** | — |
+| `udhr_fr` | 21,67 | **38,42** | 21,95 | +16,75 | 1 746 | 160 / 793 / 758 |
+| `alice_fr` | 20,49 | **46,54** | 19,96 | +26,05 | 38 475 | 7 841 / 14 794 / 15 321 |
+| `romeo_fr` | 18,71 | **43,38** | 18,37 | +24,67 | 52 451 | 11 402 / 18 973 / 21 075 |
+| `format_rsn_md` | 13,66 | **36,90** | 14,06 | +23,24 | 4 757 | 2 401 / 782 / 1 413 |
+| **macro** | **18,63** | **41,31** | **18,59** | **+22,68** | **97 429** | — |
 
-- **Le gain est net et partout** : +15,85 à +25,68 par document ; le mode `semantique` **double**
+- **Le gain est net et partout** : +16,75 à +26,05 par document ; le mode `semantique` **double**
   le chrF macro de F0 sans lire une seule forme de mot de contenu.
 - **Ce qui reste** : la structure de lignes est **4/4** dans les deux modes sémantiques
   (`semantique` et `semantique_nu`), mais la **signature de blocs** passe de 0/4 à **1/4**
@@ -74,9 +75,9 @@ et restent exacts.
   combinaisons traits × POS).
 - **Le miroir RSN** après ré-analyse : `semantique` conserve l'accord d'atomes **1,000** partout
   (les formes réalisées gardent le même atome dominant), les POS 99,2–100 %, et l'écart de
-  style maximal est plus faible qu'en `semantique_nu` (0,012–0,237 contre 0,689–1,000).
-- **Coût** : analyse **1,54 s** et réalisation **0,14 s** pour les 4 documents (total, CPU),
-  contre 1,42 s + 0,13 s en F0 ; l'ajout des couches coûte **+8 %** d'analyse.
+  style maximal est plus faible qu'en `semantique_nu` (0,012–0,223 contre 0,689–1,000).
+- **Coût** : analyse **1,49 s** et réalisation **0,13 s** pour les 4 documents (total, CPU),
+  contre 1,42 s + 0,13 s en F0 ; l'ajout des couches coûte **+5 %** d'analyse.
 
 ## 4. Ce qui est inchangé (contrôles de non-régression)
 
@@ -102,7 +103,7 @@ sont les lignes exactes, la signature de structure et le hash du corps qui le vo
 1. **Le mode `semantique` lit de nouvelles couches d'annotation** (`ponctuation`,
    `morphosyntaxe.ferme`, `morphosyntaxe.traits`) : ce n'est pas une reconstruction depuis le
    corps seul. L'ablation `semantique_nu` (sans ces couches) est mesurée au même protocole
-   et reste à **18,63** ; le gain de 22 points est attribué à ces couches, pas à une
+   et reste à **18,59** ; le gain de 22,7 points est attribué à ces couches, pas à une
    meilleure génération depuis le corps.
 2. **La morphosyntaxe fermée est stockée, pas générée** : les déterminants, prépositions,
    pronoms, conjonctions et auxiliaires sont recopiés en annotation (forme canonique + marque
@@ -114,7 +115,7 @@ sont les lignes exactes, la signature de structure et le hash du corps qui le vo
    table.
 4. **La table de réalisation reste petite** : 103 entrées, apprises sur **un** document
    (`germinal/fr.txt`) ; 0 ligne longue partagée avec le banc, mais le lexique V14 vient
-   d'OpenSubtitles. Les formes de contenu choisies restent souvent fausses (chrF 40,82 et non
+   d'OpenSubtitles. Les formes de contenu choisies restent souvent fausses (chrF 41,31 et non
    100) ; le squelette RSN ne prétend pas reconstruire le lexique.
 5. **Le JSON grossit** : les couches ajoutent 27 % d'octets (8,57 → 10,90 Mo pour le banc,
    ratio 18,4–29,7× la source). La fiche F1c devra mesurer un codec compact ; la taille
@@ -125,7 +126,7 @@ sont les lignes exactes, la signature de structure et le hash du corps qui le vo
 ## 6. Décision et prochaine action
 
 **F1b est mesuré, écrit et rejouable** : fr-rsn/1 ajoute les couches ponctuation et
-morphosyntaxe fermée, double le chrF sémantique (18,63 → 40,82) sans toucher au corps RSN,
+morphosyntaxe fermée, double le chrF sémantique (18,63 → 41,31) sans toucher au corps RSN,
 et conserve tous les contrôles de F0. **Prochaine action F1c** : réduire le JSON par un
 codec compact (sans changer le corps ni les couches) puis **F1a** : gold structure/style
 déclaré et mesure de l'accord des 8 types de blocs ; ensuite **F2** : pack `en`.
@@ -150,7 +151,7 @@ python3 tools/fr_rsn.py --realiser /tmp/udhr.rsn.json --mode semantique --table 
 
 ## 8. Verdict
 
-- **Le mode sémantique double** : chrF macro **18,63 → 40,82** (+22,19), sans aucune forme de
+- **Le mode sémantique double** : chrF macro **18,63 → 41,31** (+22,68), sans aucune forme de
   mot de contenu ; gains +15,85 à +25,68 sur les quatre documents ; accord d'atomes 1,000.
 - **Le corps RSN est intact** : même corps/hash qu'en fr-rsn/0 sur le même texte, RSN valide
   4/4, complet exact 4/4, déterminisme 4/4, tous les contrôles F0 inchangés.

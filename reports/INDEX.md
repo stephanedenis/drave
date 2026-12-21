@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1261 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1262 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -320,6 +320,7 @@
 | [rapport-format-rsn.md](rapport-format-rsn.md) | Le format RSN v0 — le sens devient un fichier qu'on refuse |
 | [rapport-fpga-40g-horloge-loopback.md](rapport-fpga-40g-horloge-loopback.md) | Le lien 40G FPGA était bloqué par l'horloge MAC/PCS à 125 MHz — corrigé à 312,5 MHz |
 | [rapport-fpga-jtag-4-sur-4.md](rapport-fpga-jtag-4-sur-4.md) | 4/4 JTAG, 4 cartes reprogrammées, 8 cages avec module — le lien NIC reste à 0/2 |
+| [rapport-fr-rsn-fermes-fr.md](rapport-fr-rsn-fermes-fr.md) | Mots fermés exclus du contenu français (F8) — F1b sémantique 40,82 → 41,31, T2 FR couverture 57,28 → 67,74 %, hash 3/3 conservé (F1b 1/4 inchangé) |
 | [rapport-fr-rsn-gold-bis.md](rapport-fr-rsn-gold-bis.md) | Gold tenu à l'écart et correctif dialogue/liste (F1a-bis) — gold1 89,77 %, gold2 93,33 %, macro F1 95,24–95,93 % |
 | [rapport-fr-rsn-gold-quater.md](rapport-fr-rsn-gold-quater.md) | Titres, couvertures et numéraux (F1a-quater) — les 6 golds à 100 % (280/280), gold6 aveugle 34/34, style 93,75 % |
 | [rapport-fr-rsn-gold-style.md](rapport-fr-rsn-gold-style.md) | Gold de style élargi (F5) — 28 extraits, 7 dimensions : stricte 78,57 %, acceptable 100 %, top-2 100 %, p 0,001 |
@@ -512,7 +513,7 @@
 | [rapport-mode4-lot-listes.md](rapport-mode4-lot-listes.md) | Mode 4 — le lot en listes : ÷2,3 sur les octets, et ce qu'il coûte |
 | [rapport-modele-drave.md](rapport-modele-drave.md) | DÉVELOPPER UN MODÈLE **NATIF DRAVE** — étude, et le plan pour le mesurer |
 | [rapport-modele-fr-rsn-en.md](rapport-modele-fr-rsn-en.md) | FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 49,82 |
-| [rapport-modele-fr-rsn-v1.md](rapport-modele-fr-rsn-v1.md) | FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 40,82) |
+| [rapport-modele-fr-rsn-v1.md](rapport-modele-fr-rsn-v1.md) | FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 41,31) |
 | [rapport-modele-fr-rsn.md](rapport-modele-fr-rsn.md) | FR-RSN — le modèle linguistique français en logique floue (CPU) : analyse fr→RSN→fr de documents complets |
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
 | [rapport-modele-moteur.md](rapport-modele-moteur.md) | Le modèle produit ici tourne dans Drave — et se découpe |
@@ -1223,7 +1224,7 @@
 | [rapport-trace-v3.md](rapport-trace-v3.md) | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 %, pour +0,12 % de PPL au rejeu |
 | [rapport-traduction-rsn-t0.md](rapport-traduction-rsn-t0.md) | T0 — Le banc Gutenberg multilingue au paragraphe est figé : 16 paires, 26 321 paires 1:1, plancher chrF macro 23,01, fuite 0 |
 | [rapport-traduction-rsn-t1.md](rapport-traduction-rsn-t1.md) | T1 — La baseline RSN/interlingua est négative sur les 30 directions du banc V1 : chrF 15,87 contre plancher 23,33 (−7,46) ; le pivot interlingua est fidèle (11 180/11 180) mais ne transfère pas la langue |
-| [rapport-traduction-rsn-t2-fr-rsn.md](rapport-traduction-rsn-t2-fr-rsn.md) | Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,14 contre nu 18,02 / 21,67 |
+| [rapport-traduction-rsn-t2-fr-rsn.md](rapport-traduction-rsn-t2-fr-rsn.md) | Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,14 contre nu 17,52 / 21,67 |
 | [rapport-translation.md](rapport-translation.md) | Traduction mgmt → UIF confirmée : `ADDR_XR_MIF_BASE = 0x38` |
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |

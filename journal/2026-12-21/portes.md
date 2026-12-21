@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (8)
+## Commits du jour (9)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -16,17 +16,18 @@
 | 15:03 | `a094cb625` | FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE 93,75 %, SONDES FR 93,75 % / EN 100 % ; CODEC 652 092 o ; 17+4 TESTS ; 1 257 FICHES / 1 744 JSON | `capacites.md`, `en-cours.md`, `roadmap-fr-rsn.md` (+35) |
 | 15:26 | `75bfa45d5` | FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 174 ENTRÉES ; RIDGE NON RETENU ; 24 TESTS ; 1 259 FICHES / 1 746 JSON | `fr-rsn.md`, `capacites.md`, `en-cours.md` (+28) |
 | 15:56 | `21ab62471` | FR-RSN F6 — DÉRIVATION MORPHOLOGIQUE ANGLAISE POS-GATÉE : F2 COUVERTURE 46,84 → 47,99 %, SÉMANTIQUE 49,73 → 49,82, NU 26,24, HASH 3/3 ; T2 EN COUVERTURE 43,14 → 43,58 %, SÉMANTIQUE 49,11 → 49,14 ; CONTRÔLE SANS POS REJETÉ ; 27 TESTS ; 1 262 FICHES / 1 751 JSON | `fr-rsn.md`, `modules-langue-fr-rsn.md`, `capacites.md` (+28) |
+| 16:15 | `d365e079a` | FR-RSN F7 — MORPHOLOGIE FRANÇAISE OPT-IN : T2 FR COUVERTURE 57,28 → 58,68 %, SÉMANTIQUE 44,09 → 44,14 ; F1b SÉMANTIQUE 40,82 → 40,67 ET HASH UDHR PERDU (1/4 → 0/4) → NON ACTIVÉE PAR DÉFAUT ; 2 TESTS ; 1 264 FICHES / 1 754 JSON | `fr-rsn.md`, `capacites.md`, `en-cours.md` (+22) |
 
 ## Chiffres du jour
 
-`47,99 %` · `43,58 %` · `46,84 %` · `97,22 %` · `96,88 %` · `100 %` · `93,75 %` · `0,9761` · `0,001` · `7,3 s` · `÷16,73` · `10,90 Mo`
+`58,68 %` · `47,99 %` · `43,58 %` · `46,84 %` · `97,22 %` · `96,88 %` · `100 %` · `93,75 %` · `0,9761` · `0,001` · `7,3 s` · `÷16,73`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` — Continue the task (début 2026-12-21 09:44, 1.0 h) → [rapport](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md) · [digest](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md)
-- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 5.9 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
+- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 6.1 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
 - `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 72.2 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Reprise des chantiers FPGA (début 2026-12-19 12:13, 46.7 h) → [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md)
 - `a88d9124-5036-4493-a0e8-417f79e4d75c` — Lancer une instance Drave autonome sans internet (début 2026-12-21 14:10, 1.3 h) → [rapport](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md) · [digest](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/digest.md)
@@ -43,6 +44,7 @@
 - [reports/rapport-fr-rsn-lex-en-bis.md](../../reports/rapport-fr-rsn-lex-en-bis.md)
 - [reports/rapport-fr-rsn-lex-en-derivation.md](../../reports/rapport-fr-rsn-lex-en-derivation.md)
 - [reports/rapport-fr-rsn-lex-en.md](../../reports/rapport-fr-rsn-lex-en.md)
+- [reports/rapport-fr-rsn-lex-fr.md](../../reports/rapport-fr-rsn-lex-fr.md)
 - [reports/rapport-modele-fr-rsn-en.md](../../reports/rapport-modele-fr-rsn-en.md)
 - [reports/rapport-modele-fr-rsn-v1.md](../../reports/rapport-modele-fr-rsn-v1.md)
 - [reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md](../../reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md)

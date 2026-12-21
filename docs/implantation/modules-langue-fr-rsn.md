@@ -62,16 +62,16 @@ port Rust de fr-RSN) — critère ouvert ; aucune langue hors corpus prétendue.
 | métrique | FR (4 739 par.) | EN (5 721 par.) |
 |---|---:|---:|
 | RSN valides | 100 % | 100 % |
-| couverture lexicale moyenne | 0,5728 | 0,4358 |
+| couverture lexicale moyenne | 0,6774 | 0,4358 |
 | réalisation complète exacte | 100 % | 100 % |
 | réalisation sémantique chrF moyen | 44,09 | 49,14 |
-| `semantique_nu` chrF moyen | 18,02 | 21,67 |
+| `semantique_nu` chrF moyen | 17,52 | 21,67 |
 | lignes identiques (sém.) | 100 % | 94,49 % |
 | miroir hash (sém.) | 100 % | 100 % |
-| table (entrées) | 117 | 181 |
+| table (entrées) | 115 | 181 |
 | fuite lignes longues train/test | 0 | 0 |
 
-Durée totale : 92,0 s CPU. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact
+Durée totale : 92,1 s CPU. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact
 par construction ; table T0 = réalisation, pas traduction ; pas de gold humain.
 
 ## 5. Hors périmètre / prochaines actions
