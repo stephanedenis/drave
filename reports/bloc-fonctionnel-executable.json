@@ -1,0 +1,98 @@
+{
+ "objet": "premier profil executable P0 : profil matriciel dense Rust, surface native, trace/rejeu DRVF v4 de surface, refus des couches internes",
+ "question": "le contrat bloc_fonctionnel est-il execute par un premier profil Rust reel (matriciel dense), avec trace/rejeu de surface identique et refus nommes des couches internes ?",
+ "verdict": "oui — profil matriciel Rust execute le MLP reel 224->2304->224 avec ecart max 0,0 vs reference Python f64, trace/rejeu DRVF v4 SHA identique, couches internes refusees",
+ "date": "2026-12-20",
+ "chiffres": {
+  "tests_rust_avant": 176,
+  "tests_rust_apres": 181,
+  "tests_rust_echecs": 0,
+  "tests_rust_nouveaux": 5,
+  "tests_python_p0": 18,
+  "tests_python_nouveaux": 4,
+  "dimensions": [
+   224,
+   2304,
+   224
+  ],
+  "couches": 2,
+  "parametres": 1034720,
+  "ecart_max_rust_vs_python": 0.0,
+  "tolerance": 0.0001,
+  "ecart_max_rejeu": 0,
+  "trace_version": 4,
+  "trace_octets": 3620,
+  "trace_sha256_identique": true,
+  "duree_exec_millisecondes": 14.523,
+  "fixture_persistante_sha256": "ccb22490229175f255b181e72837418f40c95f0066fda0854ab6ba24bad175db",
+  "fixture_octets": 4140188,
+  "source_sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880"
+ },
+ "mesures": [
+  {
+   "controle": "tests_rust_complet",
+   "commande": "cargo test --release (drave-core)",
+   "resultat": "181 passed; 0 failed; 0 ignored; finished in 0.35s",
+   "code": 0
+  },
+  {
+   "controle": "tests_python_p0",
+   "commande": "python3 -m unittest tools.tests.test_bloc_fonctionnel tools.tests.test_drvm_bloc_fonctionnel tools.tests.test_bloc_fonctionnel_executable",
+   "resultat": "18 tests passed",
+   "code": 0
+  },
+  {
+   "controle": "ab_reel_224_2304_224",
+   "commande": "python3 tools/bloc_fonctionnel_exec.py --ab-reel --json reports/bloc-fonctionnel-executable.json",
+   "resultat": "ecart max Rust vs Python f64 = 0.0 ; duree 14.523 ms (processus compris)",
+   "code": 0
+  },
+  {
+   "controle": "trace_rejeu_drvf_v4",
+   "commande": "drave --drvm-bloc-executer ... --trace surface.drvf ; drave --drvm-bloc-rejouer ... --trace-sortie surface2.drvf",
+   "resultat": "ecart rejeu 0 ; SHA original = rejeu = 993ec1cd...e7d9 ; 3 620 o ; version 4",
+   "code": 0
+  },
+  {
+   "controle": "refus_couche_interne_reel",
+   "commande": "drave --drvm-bloc-executer base-propre-bf.drvm b0 --entree ... --couche ffn_up",
+   "resultat": "couche non exposee a la surface du bloc fonctionnel b0 : ffn_up ...",
+   "code": 3
+  },
+  {
+   "controle": "refus_profil_natif",
+   "commande": "python3 -m unittest ... (fixture profil_actif=natif)",
+   "resultat": "profil non execute par le premier profil du bloc fonctionnel b0 : natif (seul matriciel est branche)",
+   "code": 3
+  }
+ ],
+ "refus_nommes": [
+  "profil non execute par le premier profil du bloc fonctionnel b0 : natif (seul matriciel est branche)",
+  "couche non exposee a la surface du bloc fonctionnel b0 : ffn_up ... ; les couches internes ne sont pas adressables",
+  "dimension d'entree invalide pour le bloc fonctionnel b0 : 1 != 2",
+  "entree non finie pour le bloc fonctionnel b0",
+  "tenseur absent pour le bloc fonctionnel b0 : bf.b0.h1.bias",
+  "activation non executee pour b0.h0 : tanh (relu, identite)",
+  "dimension incoherente entre couches du bloc b0 : h1 entree 4 != sortie precedente 2",
+  "trace DRVF de surface : version 99 non supportee (4 attendue)",
+  "trace DRVF de surface tronquee",
+  "rejeu hors tolerance du bloc fonctionnel b0 : ecart max ... > 0.0001"
+ ],
+ "champ_trace": {
+  "format": "DRVF v4 surface",
+  "en_tete": "DRVF (4) + version u16=4 + n_ports u32=2 + reserve u32=0 (14 octets)",
+  "enregistrements": "port u16 (0 entree, 1 sortie) + position u32=0 + n u32 + n x f64 LE",
+  "fin": "sentinelle u16=0xFFFF",
+  "lecteurs": "bloc_fonctionnel::lire_trace_surface (Rust) ; les lecteurs de flux v1-v3 refusent v4 nommement"
+ },
+ "dispositif": "CPU seul ; drave-core/src/bloc_fonctionnel.rs + CLI main.rs (--drvm-bloc-executer/--drvm-bloc-rejouer) ; tools/bloc_fonctionnel_exec.py ; fixture reelle work/bloc-fonctionnel-moteur/base-propre-bf.drvm (4 138 880 o payload) ; source work/n2h/base-propre.drvm ; tests tools/tests/test_bloc_fonctionnel_executable.py",
+ "limites": [
+  "seul le profil matriciel est execute (matmul dense + biais + relu/identite, poids f32, calcul f64) ; le profil natif est refuse nommement",
+  "execution de surface autonome par CLI dedie : Native::open et Drvm::en_gguf refusent encore nommement un bloc fonctionnel dans un modele complet",
+  "DRVF v4 est une extension surface exacte f64, non lue par les lecteurs de flux v1-v3 ; trace d un appel a position 0 seulement",
+  "pas de porte shell porte-bloc-fonctionnel.sh ; A/B reel compare une seule entree deterministe sur le MLP b0 (pas le modele complet ni le corpus)",
+  "le temps 14,5 ms inclut le demarrage du processus et le chargement DRVM, non comparable a une latence de noyau"
+ ],
+ "prochaine_action": "etendre le profil au modele complet (Native::open/GGUF surface), brancher le profil natif, ajouter la porte shell et un A/B sur corpus ; puis noyau GPU/FPGA",
+ "date_mesure": "2026-12-20T19:34:38-0500"
+}

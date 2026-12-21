@@ -76,6 +76,18 @@ nommant. Le rejeu annonce désormais ce qu'il a servi — `24 576 listes servies
 0 manquantes` — parce qu'une trace dont les clés ne correspondent plus se
 rejouait en silence avec une [perplexité](../theorie/glossaire/entrees/perplexite.md) fausse.
 
+## Version 4 — trace de surface d'un bloc fonctionnel (P0)
+
+La version 4 est **additive** et réservée aux traces de surface des blocs fonctionnels
+(`docs/theorie/blocs-fonctionnels.md`) : elle enregistre les faits aux ports, en f64 exact,
+sans couche interne. En-tête : `DRVF`, version `u16 = 4`, `n_ports u32 = 2`, réservé `u32 = 0`
+(14 octets). Puis un enregistrement par port : `port u16` (0 = `surface_entree`, 1 =
+`surface_sortie`), `position u32 = 0`, `n u32`, `n × f64 LE` ; fin par sentinelle `u16 = 0xFFFF`.
+Le lecteur de surface (`bloc_fonctionnel::lire_trace_surface`, Rust) refuse version, port
+inconnu/dupliqué, position non nulle, troncature, octets après sentinelle et valeurs non
+finies. Les lecteurs de flux v1–v3 continuent de refuser toute autre version en la nommant ;
+`--drvm-bloc-executer` / `--drvm-bloc-rejouer` sont les producteurs/consommateurs P0.
+
 ## Le point qui a coûté un bug
 
 `jeton` est un **compteur global**, pas la [position](../theorie/glossaire/entrees/position.md) dans la fenêtre de [contexte](../theorie/glossaire/entrees/contexte.md).

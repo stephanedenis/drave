@@ -47434,3 +47434,3023 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md'); t=p.read_text(); t=t.replace('- **Heartbeat** : 2026-12-20 17:05 EST','- **Heartbeat** : 2026-12-20 18:05 EST')\nt=t.replace(\"- **Prochaine action** : passe complète 114 p … [1758 caractères tronqués]`
+
+  ```
+en-cours · 1598 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1234 fiche(s) · 1711 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7140 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+json strict ok
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 journal/sessions/38c7e53b-fd13-4c30-882e-34cc35c01892/digest.md
+ create mode 100644 journal/sessions/38c7e53b-fd13-4c30-882e-34cc35c01892/rapport.md
+ create mode 100644 reports/hors-ligne-8h.json
+ create mode 100644 reports/rapport-hors-ligne-8h.md
+RC:0
+To github.com:stephanedenis/drave.git
+   9f3862038..e32bb824d  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1234 fiche(s) · 1711 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navig
+… [159 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan 8 h poussé (`e32bb824d`) ; j'attends 18:10 pour clôturer la fenêtre et le goal
+
+- **bash** `{"command": "sleep 390; date +%T; git log --oneline -2; git status -sb | head -4; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/hors-ligne-8h/etat.json'); d=json.loads(p.read_text())\nd['statut']='termine'; d['etat']='fenetre 8h tenue (10:10 -> 18:10) ; bilan 8h commit e32bb824d ; arbr … [344 caractères tronqués]`
+
+  ```
+18:10:15
+e32bb824d BILAN 8H HORS-LIGNE — porte verte + harnais 9 outils + 30B/0.6B bout en bout sous unshare + banc 12 tâches (30B 11/12) + passe 114 portes 112/2 effectif + natif N1 16k répliqué, N2 32k test > réf10, R31 mitigé ; 1 234 fiches / 1 711 JSON
+9f3862038 FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)
+## s/v7...origin/s/v7
+état final ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Fenêtre 8 h atteinte (18:10) ; dépôt propre, tous les livrables poussés ; je clôture le goal
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-00ceb495-bdb0-4bf2-905b-212c6642b28c","revision":1,"objective":"8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs/rapports/commits/push, validations Drave ; état persistant dans work/hors-ligne-8h/.","phase":"active","roundsStarted":5,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-00ceb495-bdb0-4bf2-905b-212c6642b28c", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : 8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs/rapports/commits/push, validations Drave ; état persistant dans work/hors-ligne-8h/.
+
+
+  ```
+{"goal":{"id":"goal-00ceb495-bdb0-4bf2-905b-212c6642b28c","revision":2,"objective":"8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs/rapports/commits/push, validations Drave ; état persistant dans work/hors-ligne-8h/.","phase":"complete","roundsStarted":5,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs/rapports/commits/push, validations Drave ; état persistant dans work/hors-ligne-8h/."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+⏵ Fenêtre 8 h (10:10 → 18:10 EST) terminée : prérequis réglés, harnais et 30B hors-ligne validés, natif N1/N2/R31 documenté, tout est poussé (`e32bb824d`)
+
+## Résultat
+
+La mission « Drave utilisable sans Internet » a une **base opérationnelle validée** : porte hors-ligne, harnais local allowlisté, banc 12 tâches, Qwen3-30B/0.6B vérifiés sous `unshare -rn`, documentation et validations Drave. **Limite assumée** : le cerveau du harnais reste un **Qwen3 local** (béquille), pas encore le modèle natif Drave ; le natif progresse mais n'atteint pas ses portes.
+
+### Prérequis humains tranchés
+- **Modèles locaux** : Qwen3-30B-A3B-Q4_K_M (18,56 Go, SHA `6c997b8a…774d0`) et Qwen3-0.6B-Q8_0 (639 Mo, SHA `9465e63a…b031`), **Apache-2.0** vérifiés, métadonnées archivées `work/hors-ligne-8h/licences/`.
+- **Backend** : `llama.cpp` CUDA local, écoute `127.0.0.1` uniquement, `enable_thinking=false`.
+- **Sécurité/autonomie** : Internet autorisé pour le développement ; runtime/harnais **strictement hors ligne** (`unshare -rn` + loopback), sandbox, 9 outils allowlistés, refus nommés, budget étapes/temps, trace SHA, commits/push aux jalons.
+- **A5.4 reporté** (décision humaine 19/12) ; session FPGA `a1801d4d` mise **en pause** (heartbeat périmé).
+- Manifeste `tools/modeles_locaux.json` + vérificateur `tools/verifier_modele_local.py` ; état persistant `work/hors-ligne-8h/`.
+
+### Offline livré (W0–W3 / H)
+- **Porte hors-ligne** (`bash tools/porte-hors-ligne.sh`, `tools/porte_hors_ligne.py`) : **verte en 3 s** sous `unshare -rn` — réseau externe `Network is unreachable`, sockets produit interdites, CLI produit par défaut, `drave --drvm-inspect` 19 blocs, harnais scripté, Qwen3-0.6B loopback.
+- **30B sous `unshare -rn`** : santé 5 s, réponse `OK`, externe bloqué ; **harnais + Qwen3-0.6B et Qwen3-30B-A3B auto-démarrés** sous `unshare -rn` : lit `note.md`, répond « Le chat dort et la cle est bleue. » en 2 étapes, **même trace SHA `a9201caa…`**.
+- **Harnais local** (`tools/harnais_local.py`) : 9 outils (`lire`, `lister`, `chercher`, `ecrire`, `remplacer`, `retrouver` BM25 local, `inspecter` DRVM Rust, `commande` sur manifeste, `git_diff`), sandbox, multi-actions, backend loopback strict, auto-démarrage `llama-server`, `--llama-arg`, journal JSON strict.
+- **Banc 12 tâches** (`tools/banc_harnais_local.py`, 8 synthétiques + 2 Drave + 2 réelles) : **oracle 12/12**, **sans-outil 0/12**, **Qwen3-0.6B 4/12**, **Qwen3-30B-A3B 11/12** (seul échec `editer_ajout`, édition infidèle du modèle).
+- **Démo/emballage** : `tools/hors-ligne-demo.sh` ; notice `docs/produit/hors-ligne.md` ; rapports `rapport-hors-ligne-porte.md`, `rapport-harnais-local.md` + JSON stricts.
+
+### W4 natif hors-ligne
+- **R31** : neg seuls 2 graines 8/24+8/24, 72/72, 0 code ; +57 docs neufs **9/24+9/24, 72/72, 0 code** ; +127 docs **mitigé** (seed1 10/24 mais 71/72 + 1 code émis, seed2 9/24) ; **lr 1e-4 négatif** (9/24+9/24, seed2 69/72 + 1 code) → garder 5e-5 ; `resumer` reste **0/6 contenu** → priorité supervision lecture + refus conditionné, pas volume/lr.
+- **N1** : 8k 2 graines 16/61 F1 0,5225 et 14/61 F1 0,5165 ; **16k 2 graines répliqué** : reel **19/61 F1 0,5358** et **18/61 F1 0,560** (moyenne 18,5/61 = 30,3 %, F1 0,548), nature 48/45, externe 51/53, gabarits 99,0–99,5/95,0–96,0 % ; **50 % exact encore loin**, classique reste défaut.
+- **N2** : 16k 2,8532/2,8355 ; 24k 2,7709/2,7541 ; **32k val 2,7280 / test 2,7150**, appariée 2,86/2,68/2,80 — le **test bat la référence 10 époques (2,7368)**, la val reste au-dessus (2,6835), porte < 2,5 manque ~0,22, `test ≤ val` signalé.
+
+### Validation
+- **Passe complète 20/12 14:52 → 16:57** : **114 portes, 109 vertes, 5 rouges** = 2 tolérées (`indice` 870 s, `melange` 109 s) + **3 transitoires corrigées et rejouées vertes** : `lecteur` (golds restaurés), `n3-refus` (fixtures P0 réparée/quarantaine), `sessions` (heartbeat 40e0, a1801d4d en pause) → **112 vertes / 2 tolérées effectif** ; `porte-hors-ligne` verte 3 s. Journal `work/portes-1220-14h52/registre.txt`.
+- **Validateurs verts** : `revue_documentation`, `taille_documents`, `porte-tableaux`, `porte-etat`, `verifie_en_cours`, `verifie_etat_a_jour`, `verifie_journal`, `verifie_backlog`, `verifier_schemas`, 17 tests hors-ligne, démo rejouée verte.
+- **Compteurs** : **1 234 fiches / 1 711 JSON / 166 docs / 114 portes**.
+- **Dernier commit poussé** : **`e32bb824d`** sur `s/v7`, arbre propre. Bilan complet : [`reports/rapport-hors-ligne-8h.md`](reports/rapport-hors-ligne-8h.md) · [`reports/hors-ligne-8h.json`](reports/hors-ligne-8h.json).
+
+## À revoir / suite
+1. **R31** : choisir la piste contenu (cible/supervision `resumer`, codes hors gist) et refus conditionné ; généraliser hors synthétique.
+2. **N2** : poursuivre 40k/curriculum pour viser la val 2,6835 puis la porte 2,5 ; vérifier le split `test ≤ val`.
+3. **N1** : lr/contrastif ou 24k pour viser 50 % exact sans perdre les gabarits.
+4. **P0** : brancher le premier profil exécutable (matriciel surface + trace DRVF).
+5. **Hors-ligne** : ajouter des tâches réelles plus variées, tester le 30B sous la porte, et décider du poids/portabilité des modèles locaux (~25 Go, 2 GPU) ; A5.4 reste en attente d'intervention matérielle.
+
+
+## Tour 24
+
+### 👤 Utilisateur
+
+P0
+
+### 🤖 Assistant
+
+⏵ Je reprends P0 : j'inspecte le contrat `bloc_fonctionnel`, le moteur natif et les tests pour brancher le premier profil exécutable
+
+- **bash** `{"command": "date; git log --oneline -5; git status -sb | head -10; echo '--- docs blocs fonctionnels'; sed -n '1,240p' docs/theorie/blocs-fonctionnels.md; echo '--- rapport P0 moteur'; sed -n '1,120p' reports/rapport-bloc-fonctionnel-moteur.md", "description": "Inspect P0 contract docs, last commit … [84 caractères tronqués]`
+
+  ```
+dim 20 déc 2026 19:20:02 EST
+e32bb824d BILAN 8H HORS-LIGNE — porte verte + harnais 9 outils + 30B/0.6B bout en bout sous unshare + banc 12 tâches (30B 11/12) + passe 114 portes 112/2 effectif + natif N1 16k répliqué, N2 32k test > réf10, R31 mitigé ; 1 234 fiches / 1 711 JSON
+9f3862038 FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)
+30ff93feb HORS-LIGNE BOUT EN BOUT 30B — harnais + Qwen3-30B-A3B auto-démarré sous unshare -rn : lit note.md, réponse correcte en 2 étapes, même trace SHA que 0,6B, réseau externe Network unreachable ; --llama-arg ajouté au harnais
+abafb47f4 PASSE COMPLÈTE 114 PORTES — 109 vertes, 2 tolérées (indice, melange), 3 transitoires corrigées et rejouées vertes : lecteur (golds 2,6998/sous 2,5/51 pages/type blanc restaurés, N5 déplacé), n3-refus (fixture P0 synthétique réparée, invalide en .invalide), sessions (heartbeat 40e0, a1801d4d en pause) ; porte-hors-ligne verte 3 s
+915f7a71a FIX en-cours — puce Maintenant <= 80 mots (N1 16k répliqué, N2 32k, hors-ligne H, passe des 114 portes)
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-
+… [16471 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- drvm struct/parsing'; sed -n '1,140p' drave-core/src/drvm.rs; sed -n '140,300p' drave-core/src/drvm.rs; echo '--- native open/refus'; grep -n 'bloc_fonctionnel\\|BlocFonctionnel\\|non exécuté\\|Refus\\|refus' drave-core/src/drvm.rs drave-core/src/native.rs drave-core/src/engin … [159 caractères tronqués]`
+
+  ```
+--- drvm struct/parsing
+//! DRVM v0 — lecteur du conteneur natif de modèle Drave.
+//!
+//! Ce n'est pas un GGUF amélioré : le manifeste porte un **graphe** (blocs,
+//! ports, routes, têtes, pont) et le payload porte des tenseurs alignés par
+//! bloc. Le lecteur refuse une version, un type de bloc ou une section qu'il ne
+//! connaît pas ; il n'exécute jamais un fichier à moitié compris.
+//!
+//! Le crate reste **std seul** : le JSON minimal est analysé à la main.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::Path;
+
+pub const MAGIC: &[u8; 4] = b"DRVM";
+pub const VERSION: u16 = 0;
+pub const HEADER_SIZE: usize = 92;
+pub const ALIGNEMENT: usize = 64;
+pub const BLOCS_CONNUS: &[&str] = &[
+    "input", "local_mixer", "sparse_ffn", "state", "early_head",
+    "thought", "bridge", "output",
+];
+
+#[derive(Debug, Clone)]
+pub enum Json {
+    Null,
+    Bool(bool),
+    Nombre(f64),
+    Chaine(String),
+    Tableau(Vec<Json>),
+    Objet(Vec<(String, Json)>),
+}
+
+impl Json {
+    pub fn get(&self, cle: &str) -> Option<&Json> {
+        match self {
+            Json::Objet(v) => v.iter().find(|(k, _)| k == cle).map(|(_, v)| v),
+            _ => None,
+        }
+    }
+    pub fn as_
+… [21637 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- tools bloc fonctionnel'; ls -l tools/bloc_fonctionnel*.py tools/tests/test_bloc_fonctionnel*.py tools/tests/test_drvm_bloc_fonctionnel.py 2>/dev/null; sed -n '1,160p' tools/bloc_fonctionnel.py; echo '--- python drvm validation'; grep -n 'bloc_fonctionnel\\|VALIDE\\|def valide' … [266 caractères tronqués]`
+
+  ```
+--- tools bloc fonctionnel
+-rw-------. 1 stephane stephane 16026 19 déc 15:35 tools/bloc_fonctionnel_ab.py
+-rw-------. 1 stephane stephane 13589 19 déc 15:37 tools/bloc_fonctionnel.py
+-rw-------. 1 stephane stephane  6352 19 déc 15:38 tools/tests/test_bloc_fonctionnel.py
+-rw-------. 1 stephane stephane  6555 19 déc 15:38 tools/tests/test_drvm_bloc_fonctionnel.py
+#!/usr/bin/env python3
+"""bloc_fonctionnel.py — POC du contrat de bloc fonctionnel Drave.
+
+Surface native : seules les couches de surface (entrée/sortie typées, trace DRVF de
+surface, rejeu) sont exposées au bus. Intérieur multicouche : pile de couches
+exécutée soit en profil `matriciel` (listes denses standard), soit en profil `natif`
+(listes valuées creuses d'événements), sans exposer les couches internes.
+
+Voir docs/theorie/blocs-fonctionnels.md. Aucun poids n'est entraîné ici : POC du
+contrat, des chemins d'exécution et des contrôles P1–P6.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+from typing import Any
+
+
+class RefusBloc(ValueError):
+    """Refus nommé du contrat de bloc fonctionnel."""
+
+
+def _activation(nom: str | None, x: float) -> float:
+    if nom i
+… [10438 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'examine l'API DRVM/native et l'A/B Python pour définir le premier profil exécutable Rust (poids, surface, trace DRVF)
+
+- **bash** `{"command": "sed -n '430,820p' drave-core/src/drvm.rs; echo '--- native open'; sed -n '1,190p' drave-core/src/native.rs; echo '--- native tensor accessors'; grep -n 'fn tend\\|fn tenseur\\|fn bloc\\|data\\|poids\\|matvec\\|forward\\|fn executer' drave-core/src/native.rs | head -100", "description":  … [134 caractères tronqués]`
+
+  ```
+};
+        routes.push(Route { id: id.to_string(), bloc: bloc.to_string(), seuil: seuil as u64,
+                            alors: alors.to_string(), sinon });
+    }
+    Ok(routes)
+}
+
+fn verifie_execution(m: &Json) -> Result<(), ErreurDrvm> {
+    let ex = m.get("execution").ok_or_else(|| ErreurDrvm("section execution absente".into()))?;
+    cles_fermees("execution", ex, CLES_EXECUTION)?;
+    for c in ["activation", "placement"] {
+        if ex.get(c).and_then(Json::as_str).is_none() {
+            return Err(ErreurDrvm(format!("execution.{c} absent")));
+        }
+    }
+    for c in ["cache", "replay", "import"] {
+        if let Some(v) = ex.get(c) {
+            if !matches!(v, Json::Objet(_)) {
+                return Err(ErreurDrvm(format!("execution.{c} doit être un objet")));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Une route conditionnelle : le profil du bloc `bloc` change à partir de la
+/// position `seuil` (condition `position >= seuil`). Déterministe, déclarée, et
+/// sans apprentissage : la POLITIQUE (quand router) reste une question mesurée.
+#[derive(Debug, Clone)]
+pub struct Route {
+    pub id: String,
+    pub bloc: String,
+    pub seuil: u64,
+    pub alors: String,
+
+… [28535 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,240p' tools/bloc_fonctionnel_ab.py; echo '--- suite'; sed -n '240,420p' tools/bloc_fonctionnel_ab.py; echo '--- POC exec suite'; sed -n '160,360p' tools/bloc_fonctionnel.py", "description": "Read functional block A/B and POC execution details", "workdir": "/home/stephane/Data1 … [29 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""bloc_fonctionnel_ab.py — A/B réel matriciel dense vs natif événementiel (CPU).
+
+Lit un MLP réel à deux couches dans un DRVM local (par défaut le FFN du bloc b0 de
+`work/n2h/base-propre.drvm`), exécute la même fonction en profil `matriciel`
+(numpy.matmul dense) et en profil `natif` (listes valuées creuses [indice, valeur]),
+compare la sortie à la tolérance déclarée, mesure le temps médian et les
+octets/événements, et vérifie des contrôles négatifs nommés. Aucun GPU.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+import statistics
+import time
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+try:
+    from tools import drvm
+except ImportError:  # exécution directe : python3 tools/bloc_fonctionnel_ab.py
+    import drvm  # type: ignore
+
+
+class RefusAB(ValueError):
+    """Refus nommé d'un profil ou d'une entrée de l'A/B."""
+
+
+def sha256_fichier(chemin: str | Path) -> str:
+    h = hashlib.sha256()
+    with open(chemin, "rb") as f:
+        for bloc in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloc)
+    return h.hexdigest()
+
+
+def charger_mlp(chemin: str | Path, bloc: str
+… [21403 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1080,1180p' drave-core/src/drvm.rs; echo '--- main drvm commands'; sed -n '260,430p' drave-core/src/main.rs; echo '--- native tests/fonctions'; grep -n '^pub fn\\|^fn \\|^pub struct\\|^impl ' drave-core/src/native.rs | head -100; echo '--- trace drvf'; ls drave-core/src; grep -R … [204 caractères tronqués]`
+
+  ```
+r#","trace":{"surface":true,"interne":false}"#, "")),
+            "clé absente : bloc_fonctionnel du bloc b0.trace");
+    }
+
+    /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont
+    /// seules les couches de surface sont exposées (trace interne interdite,
+    /// profil actif connu) est refusé nommément par le moteur natif et par la
+    /// conversion GGUF tant que le contrat n'est pas branché. Un bloc ordinaire
+    /// reste accepté par le moteur natif (comportement inchangé).
+    #[test]
+    fn le_moteur_refuse_un_bloc_fonctionnel_non_branche() {
+        let d = std::env::temp_dir().join("drave_drvm_bf_moteur.bin");
+        let bf_ok = r#"{"surface":{"entree":"surface","sortie":"rsn"},"profils":["matriciel","natif"],"profil_actif":"matriciel","couches":[{"nom":"h0","activation":"relu"},{"nom":"h1"}],"surface_exposee":["surface_entree","surface_sortie"],"trace":{"surface":true,"interne":false},"tolerance":0.0001}"#;
+        std::fs::write(&d, entete(VERSION, &manifeste_graphe(&graphe_bf(bf_ok)))).unwrap();
+        let m = Drvm::open(&d).expect("DRVM valide");
+        let e = match crate::native::Native::open(&m) {
+            Err(e) => e.to_string(),
+  
+… [25650 caractères tronqués]
+  ```
+
+
+  ```
+tools/taille_documents.py:6:  2. la cohésion minimale : un titre, un résumé en tête, et pour les documents datés un
+tools/taille_documents.py:7:     « Résumé » + « ne pas charger par défaut » ;
+tools/taille_documents.py:126:                    violations.append(f"{rel} : pas de résumé (blockquote) dans les 20 premières lignes")
+tools/taille_documents.py:128:                if "Résumé" not in tete:
+tools/taille_documents.py:129:                    violations.append(f"{rel} : document daté sans « Résumé » en tête")
+tools/taille_documents.py:184:    print("\n  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.")
+--- docs README produit table
+| [`implantation/plan-blocs-fpga.md`](implantation/plan-blocs-fpga.md) | plan des blocs fonctionnels candidats au FPGA (P0–P5, J0–J5) |
+
+## Produit — ce qui s'utilise aujourd'hui
+
+| document | pour quoi |
+|---|---|
+| [`produit/demarrage.md`](produit/demarrage.md) | **quickstart** : trois commandes |
+| [`produit/README.md`](produit/README.md) | **premier produit** : analyser un texte |
+| [`produit/README.md` § 8](produit/README.md#8-faq--dix-questions) | **FAQ** : dix questions vérifiées |
+| [`produit/exemples.md`](produit/exe
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- r31 files
+work/r31-ablation:
+total 2773048
+-rw-r--r--. 1 stephane stephane     26508 20 déc 00:43 early400-seed1.json
+-rw-r--r--. 1 stephane stephane       508 20 déc 00:43 early400-seed1.log
+-rw-r--r--. 1 stephane stephane     26501 20 déc 00:53 early400-seed2.json
+-rw-r--r--. 1 stephane stephane       508 20 déc 00:53 early400-seed2.log
+-rw-r--r--. 1 stephane stephane        70 20 déc 00:53 early400.status
+-rw-r--r--. 1 stephane stephane     26098 20 déc 00:21 eval-112-g1.json
+-rw-r--r--. 1 stephane stephane       162 20 déc 00:21 eval-112-g1.log
+-rw-r--r--. 1 stephane stephane     26073 20 déc 00:27 eval-112-g2.json
+-rw-r--r--. 1 stephane stephane       161 20 déc 00:27 eval-112-g2.log
+-rwxr-xr-x. 1 stephane stephane       694 20 déc 00:15 eval-112.sh
+-rw-r--r--. 1 stephane stephane        64 20 déc 00:27 eval-112.status
+-rwxr-xr-x. 1 stephane stephane       772 20 déc 00:32 lancer_early400.sh
+-rwx--x--x. 1 stephane stephane       724 19 déc 23:37 lancer_neg_seed2.sh
+-rwxr-xr-x. 1 stephane stephane       767 19 déc 23:09 lancer.sh
+-rw-r--r--. 1 stephane stephane       348 19 déc 23:09 meta-neg.json
+-rw-r--r--. 1 stephane stephane       348 19 déc 23:09 meta-pos.json
+-rw-----
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- r31 diagnostic report
+# Rapport de diagnostic — SFT R31 courts (graines 1 et 2)
+- Date : 2026-12-19 · Outil : `tools/r31_diagnostic.py` · JSON : `reports/r31-diagnostic-sft.json` · Plan : `work/r31-diagnostic/preregistrement.md`
+- Sources : `reports/r31-sft-court{,-seed2}.json`, `work/r31-jeux-courts/*.jsonl`, `work/r31-jeux-difficiles/*.jsonl`, `work/nuit-1218/prereg-r31-sft-court*.md` (hash dans le JSON).
+- Statut : diagnostic factuel, aucun entraînement, aucune donnée ni critère modifié, aucun commit.
+- **Chiffre** : graine 1 test 8/24, contrôles 62/72 inconnu, 3 code(s) cible(s) ; graine 2 test 8/24, contrôles 70/72 inconnu, 1 code cible ; `resumer` test 0/6 aux deux graines ; cibles `resumer` 36/36 > 96 octets.
+- **Mesure** : échecs test graine 1 {'extraire': 4, 'repondre': 6, 'resumer': 6} causes {'citation_seule': 1, 'contenu': 5, 'span_hors_contexte': 4, 'troncature_generation': 6} ; graine 2 {'extraire': 6, 'repondre': 4, 'resumer': 6} causes {'citation_seule': 1, 'contenu': 3, 'span_hors_contexte': 6, 'troncature_generation': 6} ; contrôles échecs par type graine 1 {'closed_book': 1, 'wrong_gist': 9}, graine 2 {'wrong_gist': 2}.
+- **Dispositif** : SFT q28 142 M, 800 p
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux_courts.py — R3.1 variante courte : gist seul + question, prompt ≤ 1 024 octets.
+
+Réutilise par import `r31_jeux.py` (constantes, mesurer), `r31_jeux_bornes.py` (phrases,
+estimateur de jetons) et `r31_jeux_difficiles.py` (doc_num, distracteur, extraction de
+maison) sans les modifier. Lit les 4 JSONL de `work/r31-jeux-difficiles/` (lecture seule)
+et écrit `work/r31-jeux-courts/{train,val,test,controles_negatifs}.jsonl` : mêmes 36
+documents/splits, mêmes 4 instructions, mêmes réponses/citations/sections, contrôles
+closed_book/wrong_gist conservés, mais `entree` = gist seul (phrase du fait ± 1 phrase,
+sans région compagnonne) + question d'origine. Troncature à frontière de phrase des
+phrases optionnelles si le prompt SFT `Q: <instruction>\\n<entree>\\nR:` dépasse 1 024 octets.
+Mesure le baseline classique `tools/r31_baseline.py` (subprocess paramétré, non modifié)
+et écrit `reports/r31-jeux-courts.json` strict (sans NaN). Pré-enregistrement
+`work/r31-jeux-courts/preregistrement.md` obligatoire avant toute génération.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import statistics
+import sub
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+"""Variante difficile des jeux R31 bornés — transformation déterministe CPU.
+
+Lit en streaming les JSONL de `work/r31-jeux-bornes/` et écrit ceux de
+`work/r31-jeux-difficiles/` en cassant l'appariement de surface : questions
+paraphrasées sans nommer la maison (section ou pronom « elle » avec antécédent),
+distracteur de code dans le contexte borné, formats de code variés dans les
+distracteurs ; réponse, citation et partition par document conservées.
+Le pré-enregistrement `work/r31-jeux-difficiles/preregistrement.md` doit exister
+avant toute génération. Aucun fichier source modifié.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+
+RACINE = pathlib.Path(__file__).resolve().parents[1]
+SOURCE_DEFAUT = RACINE / "work" / "r31-jeux-bornes"
+SORTIE_DEFAUT = RACINE / "work" / "r31-jeux-difficiles"
+PREREG = SORTIE_DEFAUT / "preregistrement.md"
+NOMS = ("train", "val", "test", "controles_negatifs")
+
+import re  # noqa: E402
+
+RE_MAISON = re.compile(r"\bmaison\s+([^\W\d_][\w'’\-]*)")
+RE_FAIT_MAISON = re.compile(r"Le sceau de la maison ([^\W\d_][\w'’\-]*) porte le code")
+RE_SECTION = re.compile(r"(?m)^Section\s+(\d+)\.\s*")
+
+INSTR_REPONDRE = (
+    "Réponds brièveme
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- r31_jeux core generator
+    raise RuntimeError("impossible de trouver un nom unique dans le corpus")
+
+
+def construire_document(paras: list[str], i: int, rng: random.Random, pps: int,
+                        sec_min: int, sec_max: int, vus_codes: set[str],
+                        noms_utilises: set[str]) -> dict:
+    n = rng.randint(sec_min, sec_max)
+    besoin = n * pps
+    debut = i * (sec_max * pps)
+    blocs = list(paras[debut:debut + besoin])
+    if len(blocs) < besoin:
+        raise ValueError(
+            f"corpus trop court : {len(blocs)} paragraphes pour le document {i}, "
+            f"il en faut {besoin} (index de départ {debut})"
+        )
+    textes_sources = list(blocs)
+    nom = nom_unique(rng, noms_utilises, [" ".join(blocs)])
+    noms_utilises.add(nom)
+    fait = code_unique(rng, vus_codes)
+    phrase_fait = f"Le sceau de la maison {nom} porte le code {fait}."
+    section_fait = rng.randint(1, n)
+    idx_fait = (section_fait - 1) * pps + (pps // 2)
+    blocs[idx_fait] = r21.inserer_au_milieu(blocs[idx_fait], phrase_fait)
+
+    libres = [k for k in range(1, n + 1) if k != section_fait]
+    rng.shuffle(libres)
+    while len(libres) < 4:
+        libres.append(rng.ch
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux.py — R3.1 étape 1 : jeux de restitution SFT (répondre, résumer, extraire, refuser).
+
+Construit des documents synthétiques français multi-sections à partir de paragraphes réels
+du corpus, avec un fait planté (code unique), des distracteurs (dont quasi-appariements),
+un partage strict par document train/val/test, et des contrôles négatifs marqués
+(closed-book et wrong-gist) qui doivent échouer par construction.
+
+Réutilise par import tools/r21_gist.py (paragraphes, inserer_au_milieu, code) sans le modifier.
+Sorties : work/r31-jeux/{train,val,test,controles_negatifs}.jsonl + reports/r31-jeux.json strict.
+
+Usage :
+  python3 tools/r31_jeux.py --documents 36 --val 6 --test 6
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import json
+import pathlib
+import random
+import re
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+OUTILS = RACINE / "tools"
+if str(OUTILS) not in sys.path:
+    sys.path.insert(0, str(OUTILS))
+
+import r21_gist as r21  # noqa: E402  (réutilisation par import, sans modification)
+
+CORPUS_DEFAUT = RACINE / "data" / "corpus_fr_litterature.txt"
+SORTIE_DEFAUT = RACINE / "work" /
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+train docs 60 ok after collision 60 collisions 0
+raw ex 240 neg 120
+ERR doc1000-repondre repondre ValueError contexte absent
+ERR doc1000-resumer resumer ValueError contexte absent
+ERR doc1000-extraire extraire ValueError contexte absent
+ERR doc1000-refuser refuser ValueError contexte absent
+ERR doc1001-repondre repondre ValueError contexte absent
+ERR doc1001-resumer resumer ValueError contexte absent
+ERR doc1001-extraire extraire ValueError contexte absent
+ERR doc1001-refuser refuser ValueError contexte absent
+ERR doc1002-repondre repondre ValueError contexte absent
+ERR doc1002-resumer resumer ValueError contexte absent
+ERR doc1002-extraire extraire ValueError contexte absent
+ERR doc1002-refuser refuser ValueError contexte absent
+ERR doc1003-repondre repondre ValueError contexte absent
+ERR doc1003-resumer resumer ValueError contexte absent
+ERR doc1003-extraire extraire ValueError contexte absent
+ERR doc1003-refuser refuser ValueError contexte absent
+ERR doc1004-repondre repondre ValueError contexte absent
+ERR doc1004-resumer resumer ValueError contexte absent
+ERR doc1004-extraire extraire ValueError contexte absent
+ERR doc1004-refuser refuser ValueError contexte absent
+ERR doc1005-
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""r31_jeux_bornes.py — R3.1 étape 1b : variante bornée des jeux de restitution SFT.
+
+Mêmes documents et splits que `tools/r31_jeux.py` (régénérés à l'identique par import de
+`r31.generer` avec la même graine), mêmes 4 instructions et mêmes sorties, mais l'entrée
+n'est plus le document entier : c'est un contexte borné de type gist + région :
+  - gist extractif de la section du fait (phrase du fait ± 1 phrase) ;
+  - région compagnonne : dernière section du document (ou section 1 si le fait est dans la
+    dernière), tronquée à la frontière de phrase pour tenir dans le budget de jetons ;
+  - question d'origine (même texte que R31).
+Les contrôles négatifs closed-book et wrong-gist sont conservés (le wrong-gist utilise
+l'entrée bornée d'un autre document du même split).
+
+Les critères de contrôle sont PRÉ-ENREGISTRÉS dans `CRITERES_PRE_ENREGISTRES` (ci-dessous),
+gelés avant l'exécution, et le JSON écrit contient leur empreinte SHA-256 et le verdict.
+
+Réutilise par import `tools/r31_jeux.py` (lui-même réutilise `tools/r21_gist.py`) sans les
+modifier. Sorties : work/r31-jeux-bornes/{train,val,test,controles_negatifs}.jsonl +
+reports/r31-jeux-bornes.json strict (sans
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+test_backend_loopback_seulement (tools.tests.test_harnais_local.TestHarnaisLocal.test_backend_loopback_seulement) ... ok
+test_boucle_outils_et_trace (tools.tests.test_harnais_local.TestHarnaisLocal.test_boucle_outils_et_trace) ... ok
+test_commande_non_autorisee (tools.tests.test_harnais_local.TestHarnaisLocal.test_commande_non_autorisee) ... ok
+test_extraction_json_tolere (tools.tests.test_harnais_local.TestHarnaisLocal.test_extraction_json_tolere) ... ok
+test_plusieurs_actions_dans_une_reponse (tools.tests.test_harnais_local.TestHarnaisLocal.test_plusieurs_actions_dans_une_reponse) ... ok
+test_refus_hors_sandbox_et_outil_inconnu (tools.tests.test_harnais_local.TestHarnaisLocal.test_refus_hors_sandbox_et_outil_inconnu) ... ok
+test_script_epuise_et_etapes (tools.tests.test_harnais_local.TestHarnaisLocal.test_script_epuise_et_etapes) ... ok
+test_serveur_llama_refuse_modele_absent (tools.tests.test_harnais_local.TestHarnaisLocal.test_serveur_llama_refuse_modele_absent) ... ok
+test_oracle_passe_toutes_les_taches (tools.tests.test_banc_harnais_local.TestBancHarnaisLocal.test_oracle_passe_toutes_les_taches) ... FAIL
+test_taches_uniques_et_en_allowlist (tools.tests.test_banc_harnais_local
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+16:08:50
+=== 1. modèles A (normal) et B (pont nul) ===
+  A/B : 428888 paramètres
+=== 2. client A contre aval B : REFUS ===
+  ✅ REFUS (code 4) sans logits
+=== 3. client A contre aval A : succès ===
+  ✅ succès bit-exact
+=== 4. le manifeste : le lecteur REFUSE ce qu'il n'exécute pas ===
+Traceback (most recent call last):
+  File "<stdin>", line 120, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm.py", line 483, in read_drvm
+    raise DRVMError("hash du manifeste invalide")
+tools.drvm.DRVMError: hash du manifeste invalide
+--- script
+#!/bin/bash
+# porte-n3-refus.sh — N3.5d : le protocole REFUSE un aval qui n'a pas le même modèle.
+#
+# 2ᵉ partie (17/11) — le LECTEUR DRVM refuse ce qu'il n'exécute pas. Le format
+# déclarait `routes`, `regions`, `heads`, `thought`, `bridge` et les ignorait en
+# silence : une clé inconnue, une région/tête/pont vers un bloc absent, une route
+# mal formée (bloc inconnu ou non mixeur, condition inconnue, deux routes pour un
+# bloc, `alors` absent) sont maintenant refusés, nommés, par les DEUX lecteurs
+# (Python et Rust). Une route VALIDE, elle, s'écrit et se lit — c'est le moteur qui
+# l'exécute (porte-n3-route). Contrôle négatif :
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-20, 14 h 45 HNE (N1 16k répliqué 2 graines ; passe complète des portes ; 1 233 fiches / 1 710 JSON)**
+4: 
+5: > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+6: 
+7: ## Sessions en cours
+8: 
+9: ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
+10: 
+11: - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+12: - **Rôle** : FPGA (A5.4), 40G/ring.
+13: - **Plan** : **A5.4 reporté (décision humaine 19/12)** ; acquis P2-lite/M2-M3 ; retest 4 JTAG/VJTAG/I2C/lien 40G en attente.
+14: - **Ambition** : lien 40G.
+15: - **Stratégie** : mesurer, consigner, isoler.
+16: - **Objectif final** : lien NIC mesuré.
+17: - **Ce qu'elle fait** : **horlo
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+dim 20 déc 2026 19:20:02 EST
+e32bb824d BILAN 8H HORS-LIGNE — porte verte + harnais 9 outils + 30B/0.6B bout en bout sous unshare + banc 12 tâches (30B 11/12) + passe 114 portes 112/2 effectif + natif N1 16k répliqué, N2 32k test > réf10, R31 mitigé ; 1 234 fiches / 1 711 JSON
+9f3862038 FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)
+30ff93feb HORS-LIGNE BOUT EN BOUT 30B — harnais + Qwen3-30B-A3B auto-démarré sous unshare -rn : lit note.md, réponse correcte en 2 étapes, même trace SHA que 0,6B, réseau externe Network unreachable ; --llama-arg ajouté au harnais
+abafb47f4 PASSE COMPLÈTE 114 PORTES — 109 vertes, 2 tolérées (indice, melange), 3 transitoires corrigées et rejouées vertes : lecteur (golds 2,6998/sous 2,5/51 pages/type blanc restaurés, N5 déplacé), n3-refus (fixture P0 synthétique réparée, invalide en .invalide), sessions (heartbeat 40e0, a1801d4d en pause) ; porte-hors-ligne verte 3 s
+915f7a71a FIX en-cours — puce Maintenant <= 80 mots (N1 16k répliqué, N2 32k, hors-ligne H, passe des 114 portes)
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- drvm struct/parsing
+//! DRVM v0 — lecteur du conteneur natif de modèle Drave.
+//!
+//! Ce n'est pas un GGUF amélioré : le manifeste porte un **graphe** (blocs,
+//! ports, routes, têtes, pont) et le payload porte des tenseurs alignés par
+//! bloc. Le lecteur refuse une version, un type de bloc ou une section qu'il ne
+//! connaît pas ; il n'exécute jamais un fichier à moitié compris.
+//!
+//! Le crate reste **std seul** : le JSON minimal est analysé à la main.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::Path;
+
+pub const MAGIC: &[u8; 4] = b"DRVM";
+pub const VERSION: u16 = 0;
+pub const HEADER_SIZE: usize = 92;
+pub const ALIGNEMENT: usize = 64;
+pub const BLOCS_CONNUS: &[&str] = &[
+    "input", "local_mixer", "sparse_ffn", "state", "early_head",
+    "thought", "bridge", "output",
+];
+
+#[derive(Debug, Clone)]
+pub enum Json {
+    Null,
+    Bool(bool),
+    Nombre(f64),
+    Chaine(String),
+    Tableau(Vec<Json>),
+    Objet(Vec<(String, Json)>),
+}
+
+impl Json {
+    pub fn get(&self, cle: &str) -> Option<&Json> {
+        match self {
+            Json::Objet(v) => v.iter().find(|(k, _)| k == cle).map(|(_, v)| v),
+            _ => None,
+        }
+    }
+    pub fn as_
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- tools bloc fonctionnel
+-rw-------. 1 stephane stephane 16026 19 déc 15:35 tools/bloc_fonctionnel_ab.py
+-rw-------. 1 stephane stephane 13589 19 déc 15:37 tools/bloc_fonctionnel.py
+-rw-------. 1 stephane stephane  6352 19 déc 15:38 tools/tests/test_bloc_fonctionnel.py
+-rw-------. 1 stephane stephane  6555 19 déc 15:38 tools/tests/test_drvm_bloc_fonctionnel.py
+#!/usr/bin/env python3
+"""bloc_fonctionnel.py — POC du contrat de bloc fonctionnel Drave.
+
+Surface native : seules les couches de surface (entrée/sortie typées, trace DRVF de
+surface, rejeu) sont exposées au bus. Intérieur multicouche : pile de couches
+exécutée soit en profil `matriciel` (listes denses standard), soit en profil `natif`
+(listes valuées creuses d'événements), sans exposer les couches internes.
+
+Voir docs/theorie/blocs-fonctionnels.md. Aucun poids n'est entraîné ici : POC du
+contrat, des chemins d'exécution et des contrôles P1–P6.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+from typing import Any
+
+
+class RefusBloc(ValueError):
+    """Refus nommé du contrat de bloc fonctionnel."""
+
+
+def _activation(nom: str | None, x: float) -> float:
+    if nom i
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+};
+        routes.push(Route { id: id.to_string(), bloc: bloc.to_string(), seuil: seuil as u64,
+                            alors: alors.to_string(), sinon });
+    }
+    Ok(routes)
+}
+
+fn verifie_execution(m: &Json) -> Result<(), ErreurDrvm> {
+    let ex = m.get("execution").ok_or_else(|| ErreurDrvm("section execution absente".into()))?;
+    cles_fermees("execution", ex, CLES_EXECUTION)?;
+    for c in ["activation", "placement"] {
+        if ex.get(c).and_then(Json::as_str).is_none() {
+            return Err(ErreurDrvm(format!("execution.{c} absent")));
+        }
+    }
+    for c in ["cache", "replay", "import"] {
+        if let Some(v) = ex.get(c) {
+            if !matches!(v, Json::Objet(_)) {
+                return Err(ErreurDrvm(format!("execution.{c} doit être un objet")));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Une route conditionnelle : le profil du bloc `bloc` change à partir de la
+/// position `seuil` (condition `position >= seuil`). Déterministe, déclarée, et
+/// sans apprentissage : la POLITIQUE (quand router) reste une question mesurée.
+#[derive(Debug, Clone)]
+pub struct Route {
+    pub id: String,
+    pub bloc: String,
+    pub seuil: u64,
+    pub alors: String,
+
+… [3950 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""bloc_fonctionnel_ab.py — A/B réel matriciel dense vs natif événementiel (CPU).
+
+Lit un MLP réel à deux couches dans un DRVM local (par défaut le FFN du bloc b0 de
+`work/n2h/base-propre.drvm`), exécute la même fonction en profil `matriciel`
+(numpy.matmul dense) et en profil `natif` (listes valuées creuses [indice, valeur]),
+compare la sortie à la tolérance déclarée, mesure le temps médian et les
+octets/événements, et vérifie des contrôles négatifs nommés. Aucun GPU.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import random
+import statistics
+import time
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+try:
+    from tools import drvm
+except ImportError:  # exécution directe : python3 tools/bloc_fonctionnel_ab.py
+    import drvm  # type: ignore
+
+
+class RefusAB(ValueError):
+    """Refus nommé d'un profil ou d'une entrée de l'A/B."""
+
+
+def sha256_fichier(chemin: str | Path) -> str:
+    h = hashlib.sha256()
+    with open(chemin, "rb") as f:
+        for bloc in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloc)
+    return h.hexdigest()
+
+
+def charger_mlp(chemin: str | Path, bloc: str
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+r#","trace":{"surface":true,"interne":false}"#, "")),
+            "clé absente : bloc_fonctionnel du bloc b0.trace");
+    }
+
+    /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont
+    /// seules les couches de surface sont exposées (trace interne interdite,
+    /// profil actif connu) est refusé nommément par le moteur natif et par la
+    /// conversion GGUF tant que le contrat n'est pas branché. Un bloc ordinaire
+    /// reste accepté par le moteur natif (comportement inchangé).
+    #[test]
+    fn le_moteur_refuse_un_bloc_fonctionnel_non_branche() {
+        let d = std::env::temp_dir().join("drave_drvm_bf_moteur.bin");
+        let bf_ok = r#"{"surface":{"entree":"surface","sortie":"rsn"},"profils":["matriciel","natif"],"profil_actif":"matriciel","couches":[{"nom":"h0","activation":"relu"},{"nom":"h1"}],"surface_exposee":["surface_entree","surface_sortie"],"trace":{"surface":true,"interne":false},"tolerance":0.0001}"#;
+        std::fs::write(&d, entete(VERSION, &manifeste_graphe(&graphe_bf(bf_ok)))).unwrap();
+        let m = Drvm::open(&d).expect("DRVM valide");
+        let e = match crate::native::Native::open(&m) {
+            Err(e) => e.to_string(),
+  
+… [3946 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis les structures `BlocFonctionnel`, la garde `Native::open`, les tests P0 et les critères P1–P6 du POC pour cadrer le profil exécutable
+
+- **bash** `{"command": "grep -n 'struct BlocFonctionnel\\|impl BlocFonctionnel\\|fn lit_bloc_fonctionnel\\|fn verifie_bloc' drave-core/src/drvm.rs; sed -n '200,430p' drave-core/src/drvm.rs; echo '--- Native open guard'; grep -n 'bloc fonctionnel non exécuté' -B25 -A25 drave-core/src/native.rs; echo '--- Native … [202 caractères tronqués]`
+
+  ```
+161:pub struct BlocFonctionnel {
+173:impl BlocFonctionnel {
+202:fn lit_bloc_fonctionnel(bf: &Json, id: &str) -> Result<BlocFonctionnel, ErreurDrvm> {
+/// la trace interne refusée par défaut et la tolérance > 0 ; tout écart est
+/// refusé en nommant la cause. Le résultat structuré est conservé dans `Bloc`.
+fn lit_bloc_fonctionnel(bf: &Json, id: &str) -> Result<BlocFonctionnel, ErreurDrvm> {
+    let ou = format!("bloc_fonctionnel du bloc {id}");
+    cles_fermees(&ou, bf, CLES_BLOC_FONCTIONNEL)?;
+    for c in CLES_BLOC_FONCTIONNEL {
+        if bf.get(c).is_none() {
+            return Err(ErreurDrvm(format!("clé absente : {ou}.{c}")));
+        }
+    }
+    let surface = bf.get("surface").unwrap();
+    cles_fermees(&format!("{ou}.surface"), surface, CLES_BF_SURFACE)?;
+    for c in CLES_BF_SURFACE {
+        if surface.get(c).and_then(Json::as_str).filter(|s| !s.is_empty()).is_none() {
+            return Err(ErreurDrvm(format!("{ou}.surface.{c} invalide")));
+        }
+    }
+    let surface_entree = surface.get("entree").and_then(Json::as_str).unwrap().to_string();
+    let surface_sortie = surface.get("sortie").and_then(Json::as_str).unwrap().to_string();
+    let profils = bf.get("profils")
+… [18949 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,240p' tools/tests/test_drvm_bloc_fonctionnel.py; echo '--- POC tests'; sed -n '1,220p' tools/tests/test_bloc_fonctionnel.py; echo '--- POC porte'; grep -n 'def porte' -A120 tools/bloc_fonctionnel.py", "description": "Read P0 tests and POC gates P1-P6", "workdir": "/home/stepha … [37 caractères tronqués]`
+
+  ```
+"""Tests du champ optionnel `bloc_fonctionnel` dans DRVM (validation stricte)."""
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import drvm
+from tools.drvm import DRVMError, TensorSpec, read_drvm, valide_bloc_fonctionnel, write_drvm
+
+RACINE = Path(__file__).resolve().parents[2]
+
+
+def _bf():
+    return {
+        "surface": {"entree": "surface", "sortie": "rsn"},
+        "profils": ["matriciel", "natif"],
+        "profil_actif": "matriciel",
+        "couches": [{"nom": "h0", "activation": "relu"}, {"nom": "h1"}],
+        "surface_exposee": ["surface_entree", "surface_sortie"],
+        "trace": {"surface": True, "interne": False},
+        "tolerance": 1e-4,
+    }
+
+
+def _manifeste(bf=None):
+    bloc = {"id": "b0", "kind": "local_mixer", "inputs": [], "outputs": []}
+    if bf is not None:
+        bloc["bloc_fonctionnel"] = bf
+    return {
+        "format": "DRVM", "version": 0, "model": {"name": "t"},
+        "graph": {
+            "blocks": [bloc],
+            "regions": [{"id": "r0", "blocks": ["b0"]}],
+            "routes": [], "heads": [], "thought": None, "bridge": None,
+        },
+        "execution": {"activation": "DRVF", "placement": "local"},
+… [15948 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,220p' drave-core/src/engine.rs; echo '--- trace/drvf files'; grep -Rni 'struct Trace\\|pub struct.*Trace\\|DRVF\\|trace_flux' drave-core/src/*.rs | head -80; echo '--- formats.rs'; sed -n '1,200p' drave-core/src/formats.rs", "description": "Inspect trace/DRVF data structures i … [77 caractères tronqués]`
+
+  ```
+//! Moteur d'exécution par événements — version optimisée (4 optimisations).
+//!
+//! 1. **Réduction incrémentale** : chaque worker ne remet à zéro que les
+//!    destinations qu'il a touchées, et le demandeur ne réduit que la fenêtre
+//!    utile. Fini le memset de 114 Ko (16 × 896 × 8 o) par appel.
+//! 2. **Traitement par blocs + décodage SWAR** : les écarts d'un octet sont
+//!    décodés 8 à la fois dans un mot de 64 bits (`word & 0x8080…` = test
+//!    vectoriel), et l'accumulation se fait sans contrôle de borne.
+//! 3. **Vecteur d'activation creux explicite** (`SparseVec`) : indices et valeurs
+//!    contigus, plus aucun test de zéro ni accès indirect au tableau dense.
+//! 4. **Listes fusionnées** (`FusedSign`) : une seule liste triée par destination
+//!    au lieu de deux (+, −) — l'accès à l'accumulateur devient **monotone**.
+//!
+//! Barrière par *spin* (atomiques) au lieu de canaux : le coût fixe d'un appel
+//! passe de quelques dizaines de microsecondes à quelques microsecondes.
+
+use crate::list::{DenseQ4, DenseQ8, FusedSign, PushMat, SignedDelta, BLOC_Q4};
+use std::sync::atomic::{AtomicBool, AtomicPtr, AtomicUsize, Ordering};
+use std::sync::Arc;
+
+// -----------------------
+… [14609 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le schéma du contrat et la représentation des poids attendue pour le profil `matriciel`
+
+- **bash** `{"command": "sed -n '35,230p' docs/theorie/blocs-fonctionnels.md; echo '--- POC manifeste/executer'; sed -n '60,210p' tools/bloc_fonctionnel.py; echo '--- POC A/B executer'; sed -n '120,320p' tools/bloc_fonctionnel_ab.py", "description": "Read functional block manifest schema and execution model", " … [60 caractères tronqués]`
+
+  ```
+"surface": {"entree": "surface", "sortie": "rsn"},
+  "profils": ["native", "matriciel"],
+  "profil_actif": "matriciel",
+  "couches": [
+    {"nom": "matmul_0", "entree": 512, "sortie": 512},
+    {"nom": "norm_0"},
+    {"nom": "matmul_1", "entree": 512, "sortie": 128}
+  ],
+  "surface_exposee": ["embedding", "readout"],
+  "trace": {"surface": true, "interne": false},
+  "tolerance": {"sortie": 1e-4},
+  "couts": {"octets_lus": null, "latence_ms": null, "energie_nj": null}
+}
+```
+
+Règles :
+
+1. **Seules les couches de surface** apparaissent dans le graphe DRVM/bus ; `couches` internes restent dans le bloc et ne sont pas adressables par un routeur.
+2. **DRVF de surface** enregistre les faits aux ports du bloc (même format qu'aujourd'hui) ; une trace interne (`interne: true`) est opt-in pour le diagnostic, jamais le défaut.
+3. Le **rejeu** se fait à la surface : mêmes entrées, même profil, même sortie (à tolérance près) ; le rejeu interne est un outil de mise au point.
+4. Les **niveaux N1/N2/N3** sont inchangés : un bloc N2/N3 ne lit jamais la surface ; le contrat vérifie ses types comme avant.
+5. Le **profil `matriciel`** est une implémentation du même contrat ; il n'a pas le droit d'introd
+… [19818 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis les méthodes `Drvm::tensor`/`BlocFonctionnel` et le CLI pour brancher un profil `matriciel` exécutable sans casser les anciens DRVM
+
+- **bash** `{"command": "sed -n '140,230p' drave-core/src/drvm.rs; echo '--- Drvm tensor/open/resume'; grep -n 'impl Drvm\\|pub fn tensor\\|pub fn tenseur\\|pub fn bloc\\|pub fn resume\\|fn open(' drave-core/src/drvm.rs; sed -n '760,1030p' drave-core/src/drvm.rs", "description": "Read BlocFonctionnel impl and D … [94 caractères tronqués]`
+
+  ```
+.ok_or_else(|| ErreurDrvm("bloc rsn mal typé".into()))?;
+        if !ids.insert(id.to_string()) {
+            return Err(ErreurDrvm(format!("bloc rsn dupliqué : {id}")));
+        }
+        if !RSN_KINDS.contains(&kind) {
+            return Err(ErreurDrvm(format!("kind de bloc rsn inconnu : {kind}")));
+        }
+    }
+    Ok(())
+}
+
+/// Couche interne déclarée par un champ `bloc_fonctionnel` (jamais adressable
+/// par le graphe : seules les couches de surface le sont).
+#[derive(Debug, Clone, PartialEq)]
+pub struct CoucheBlocFonctionnel {
+    pub nom: String,
+    pub activation: Option<String>,
+}
+
+/// Contrat structuré d'un bloc fonctionnel, lu et validé au chargement.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BlocFonctionnel {
+    pub surface_entree: String,
+    pub surface_sortie: String,
+    pub profils: Vec<String>,
+    pub profil_actif: String,
+    pub couches: Vec<CoucheBlocFonctionnel>,
+    pub surface_exposee: Vec<String>,
+    pub trace_surface: bool,
+    pub trace_interne: bool,
+    pub tolerance: f64,
+}
+
+impl BlocFonctionnel {
+    /// Résumé lisible du contrat (une ligne).
+    pub fn resume(&self) -> String {
+        let couches: Vec<String> = self.couches.iter().map(|c|
+… [17576 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,180p' drave-core/src/native.rs; sed -n '180,360p' drave-core/src/native.rs; echo '--- main drvm-inspect & generate'; sed -n '280,430p' drave-core/src/main.rs; sed -n '680,730p' drave-core/src/main.rs", "description": "Read Native::open and CLI DRVM command dispatch", "workdir" … [52 caractères tronqués]`
+
+  ```
+//! Exécution native d'un `drave-n0` DRVM : les tenseurs sont lus dans le
+//! conteneur, sans GGUF intermédiaire. C'est volontairement simple (f32, une
+//! séquence, pas de cache KV) : le but est de prouver que le format natif
+//! s'exécute, pas d'être rapide.
+
+use std::collections::HashMap;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use crate::drvm::{Drvm, ErreurDrvm, Json};
+
+/// Le profil d'implémentation d'un bloc : le NOM est public (manifeste → hash
+/// → trace), l'ALGORITHME est privé. `Defaut` et `Bloque` calculent la même
+/// fonction dans un autre ordre d'accumulation (substituables dans la tolérance
+/// du contrat) ; `Flou` remplace le seuil net du k-WTA par une appartenance
+/// sigmoïde — AUTRE fonction sous la même signature, donc à router, pas à
+/// substituer. Le moteur numpy ne connaît que `Defaut` et refuse le reste.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Profil { Defaut, Bloque, Flou, Court }
+
+impl Profil {
+    pub fn depuis(s: &str) -> Option<Profil> {
+        match s {
+            "defaut" => Some(Profil::Defaut),
+            "bloque" => Some(Profil::Bloque),
+            "flou" => Some(Profil::Flou),
+            "court" => Some(Profil::Court)
+… [28922 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- model.rs trace DRVF'; sed -n '2520,2740p' drave-core/src/model.rs; echo '--- search trace flux writer'; grep -Rni 'TraceFlux\\|trace_flux\\|ecrire.*DRVF\\|DRVF' drave-core/src/main.rs drave-core/src/model.rs drave-core/src/trace_globale.rs | head -80; echo '--- Cargo tests'; g … [202 caractères tronqués]`
+
+  ```
+--- model.rs trace DRVF
+}
+
+/// f16 → f32, l'inverse exact de la fonction ci-dessus (dénormalisés compris).
+pub fn f32_depuis_f16(h: u16) -> f32 {
+    let s = ((h >> 15) & 1) as u32;
+    let e = ((h >> 10) & 0x1f) as u32;
+    let m = (h & 0x3ff) as u32;
+    let bits = if e == 0 {
+        if m == 0 { s << 31 } else {
+            let (mut e2, mut m2) = (127 - 15 + 1i32, m);
+            while m2 & 0x400 == 0 { m2 <<= 1; e2 -= 1; }
+            (s << 31) | ((e2 as u32) << 23) | ((m2 & 0x3ff) << 13)
+        }
+    } else if e == 31 { (s << 31) | 0x7f80_0000 | (m << 13) }
+    else { (s << 31) | ((e + 127 - 15) << 23) | (m << 13) };
+    f32::from_bits(bits)
+}
+
+/// Trace du **flux d'activation** : par (couche, position), la liste des
+/// neurones actifs — indice, valeur — avec son échelle. C'est le cœur de la
+/// vision mis sur disque : on peut rejouer, comparer, et c'est aussi le format
+/// qu'un nœud distant devrait recevoir pour continuer le calcul.
+pub struct TraceFlux {
+    /// Version écrite : 2 (indices par écarts, valeurs i16 — SANS PERTE) ou
+    /// 3 (`DRAVE_TRACE_BLOCS=1` : valeurs i8 et une échelle f16 par bloc de 32
+    /// canaux, ~22 % plus petit, avec perte).
+    pub version: 
+… [13078 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'examine le format DRVF existant pour définir une trace de surface compatible sans casser les lecteurs v1–v3
+
+- **bash** `{"command": "sed -n '1,220p' docs/implantation/format-flux.md; echo '--- DRVF tests/py codec'; grep -Rni 'DRVF' tools/*.py drave-core/src/liste_h.rs drave-core/src/main.rs | head -60", "description": "Read DRVF format specification and codecs", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtr … [6 caractères tronqués]`
+
+  ```
+# Le format de flux ([DRVF](../theorie/glossaire/entrees/drvf.md)) — spécification
+
+> **Ce que ce document est.** La **spécification** du format de flux : une [trace](../theorie/glossaire/entrees/trace.md), un [rejeu](../theorie/glossaire/entrees/rejeu.md), un
+> transport et une analyse dans les mêmes octets. **Chargement :** T1 — lire ce résumé, puis la
+> section utile ; le protocole réseau est détaillé plus bas.
+
+Ce format sert **quatre choses à la fois**, et c'est délibéré :
+
+1. la **trace** d'exécution (`--trace-flux`) : ce qui s'est passé, [couche](../theorie/glossaire/entrees/couche.md) par
+   couche ;
+2. le **rejeu** (`--flux-forcer`) : on réinjecte les activations enregistrées et
+   le calcul repart de là ;
+3. le **transport** (phase 3, `--flux-serveur` / `--ppl-reparti`) : ce qu'un nœud
+   distant reçoit pour continuer le calcul ;
+4. l'**analyse** : les mêmes octets, relus par `tools/profil_flux.py`,
+   `tools/analyse_flux.py` et `tools/diff_flux.py`, disent quels neurones
+   travaillent — c'est la donnée qui permet d'adapter l'architecture à la tâche,
+   et c'est la finalité du projet (`docs/theorie/vision.md` §2).
+
+Un seul format pour les quatre, parce que ce sont les mê
+… [16950 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- drvm resume/open'; sed -n '639,775p' drave-core/src/drvm.rs; echo '--- Native tests'; sed -n '597,760p' drave-core/src/native.rs; echo '--- main tests structure'; sed -n '8960,9020p' drave-core/src/main.rs", "description": "Read DRVM open/resume, Native tests and main test str … [70 caractères tronqués]`
+
+  ```
+--- drvm resume/open
+impl Drvm {
+    pub fn open<P: AsRef<Path>>(path: P) -> Result<Self, ErreurDrvm> {
+        let b = fs::read(path).map_err(|e| ErreurDrvm(format!("lecture : {e}")))?;
+        if b.len() < HEADER_SIZE { return Err(ErreurDrvm("fichier trop court".into())); }
+        if &b[0..4] != MAGIC { return Err(ErreurDrvm("mauvaise magie".into())); }
+        let version = u16le(&b, 4);
+        if version != VERSION { return Err(ErreurDrvm(format!("version non supportée : {version}"))); }
+        let hsize = u16le(&b, 6) as usize;
+        let mlen = u32le(&b, 8) as usize;
+        let poff = u64le(&b, 12) as usize;
+        let total = u64le(&b, 20) as usize;
+        if hsize != HEADER_SIZE || poff < hsize + mlen || total != b.len() {
+            return Err(ErreurDrvm("en-tête incohérent".into()));
+        }
+        if poff > b.len() { return Err(ErreurDrvm("payload hors fichier".into())); }
+        let manifeste = parse_json(&b[hsize..hsize + mlen])?;
+        verifie_racine(&manifeste)?;
+        let mut blocs = Vec::new();
+        let graph = manifeste.get("graph").ok_or_else(|| ErreurDrvm("section graph absente".into()))?;
+        cles_fermees("graph", graph, CLES_GRAPHE)?;
+  
+… [15535 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- POC DRVM manifest example / tests'; grep -n 'bloc_fonctionnel\\|manifeste_drvm\\|executer' tools/bloc_fonctionnel_ab.py tools/tests/test_bloc_fonctionnel.py | head -80; echo '--- docs plan bloc FPGA P0 status'; grep -n 'P0\\|premier profil\\|matriciel\\|trace' docs/implantatio … [329 caractères tronqués]`
+
+  ```
+--- POC DRVM manifest example / tests
+tools/bloc_fonctionnel_ab.py:2:"""bloc_fonctionnel_ab.py — A/B réel matriciel dense vs natif événementiel (CPU).
+tools/bloc_fonctionnel_ab.py:26:except ImportError:  # exécution directe : python3 tools/bloc_fonctionnel_ab.py
+tools/bloc_fonctionnel_ab.py:88:def champ_bloc_fonctionnel(modele: dict[str, Any], tolerance: float = 1e-4,
+tools/bloc_fonctionnel_ab.py:110:def executer_matriciel(couches: list[dict[str, Any]],
+tools/bloc_fonctionnel_ab.py:141:def executer_natif(couches: list[dict[str, Any]], events: Any,
+tools/bloc_fonctionnel_ab.py:186:def executer(couches: list[dict[str, Any]], entree: Any, profil: str) -> Any:
+tools/bloc_fonctionnel_ab.py:188:        return executer_matriciel(couches, entree)
+tools/bloc_fonctionnel_ab.py:190:        return executer_natif(couches, entree)
+tools/bloc_fonctionnel_ab.py:231:    out_mat = executer_matriciel(modifiees, x)
+tools/bloc_fonctionnel_ab.py:232:    out_nat = evenements_vers_dense(executer_natif(modifiees, events), n_out)
+tools/bloc_fonctionnel_ab.py:239:    out_mat2 = executer_matriciel(couches, x2)
+tools/bloc_fonctionnel_ab.py:240:    out_nat2 = evenements_vers_dense(executer_natif(couches, events
+… [10026 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les modules/`sha256` Rust et la structure CLI avant d'ajouter `bloc_fonctionnel.rs`
+
+- **bash** `{"command": "sed -n '1,70p' drave-core/src/main.rs; echo '--- Cargo'; cat drave-core/Cargo.toml; echo '--- sha256 API'; sed -n '1,110p' drave-core/src/sha256.rs; echo '--- drvm tests end'; tail -40 drave-core/src/drvm.rs; echo '--- python drvm write'; grep -n 'def write_drvm\\|class TensorSpec\\|def … [198 caractères tronqués]`
+
+  ```
+//! drave-core — moteur d'exécution par listes d'événements.
+//!
+//! Usage :
+//!   drave-core <modele.gguf> [--matrix blk.0.ffn_gate.weight] [--threads 8]
+//!
+//! Mesure sur le VRAI modèle :
+//!   1. taille exacte de chaque encodage de liste (bits/poids),
+//!   2. débit du moteur d'événements selon la densité des activations,
+//!   3. exécution sans multiplieur (décalages + additions) vs multiplication.
+
+/// Variables d'environnement que le moteur lit, **sans** le préfixe `DRAVE_`.
+///
+/// Sert à traduire un ancien nom `QT_*` resté dans un script, et à rien d'autre.
+/// Le test `les_vars_lues_sont_completes` vérifie cette liste contre le source :
+/// une variable lue mais absente d'ici rendrait le message muet, et une variable
+/// listée mais jamais lue annoncerait une option qui n'existe pas.
+const VARS_LUES: &[&str] = &[
+    "BANC_KV_DEBUG", "BANC_KV_GPU_SEUL", "BANC_KV_GRAD", "BANC_KV_K0",
+    "BANC_KV_KUNIT", "BANC_KV_UNIT", "BANC_KV_V1", "BANC_SANS_PUITS",
+    "CLUSTERS", "DEBUG_ETAT", "DEBUG_FLUX", "DEBUG_MLA", "DEBUG_FUSION", "DEBUG_YARN",
+    "DUMP_COUCHES",
+    "ETAT_ENTREE",
+    "FLUX_VERIF", "GPU", "GPU_EXPERTS",
+    "GPU_EXPERTS_GO", "GPU_KV", "GPU_TETE", "GPU_TOPK", "H
+… [11063 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,130p' tools/drvm.py; sed -n '180,380p' tools/drvm.py; sed -n '520,700p' tools/drvm.py", "description": "Read Python DRVM schema validation and tensor writer details", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""drvm.py — DRVM v0, le conteneur natif du modèle Drave.
+
+DRVM n'est pas un GGUF amélioré : c'est un conteneur de **graphe** et de **blocs**.
+Le manifeste porte les blocs, les ports, les routes, les têtes, le pont et la
+cellule de pensée ; le payload porte les tenseurs alignés, lisibles par bloc et
+mmap-ables. Le lecteur refuse une version ou un type de bloc qu'il ne connaît pas.
+
+Structure :
+  en-tête 92 o (magie, version, tailles, offsets, deux SHA-256)
+  manifeste JSON canonique, aligné sur 64 o
+  payload de tenseurs, chaque tenseur aligné sur 64 o
+
+CLI :
+  python3 tools/drvm.py inspect MODELE.drvm
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import mmap
+import os
+import struct
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+MAGIC = b"DRVM"
+VERSION = 0
+ALIGNEMENT = 64
+HEADER = struct.Struct("<4sHH I Q Q 32s 32s")  # 92 octets
+BLOCS_CONNUS = {
+    "input", "local_mixer", "sparse_ffn", "state", "early_head",
+    "thought", "bridge", "output",
+}
+SECTIONS = ("model", "graph", "tensors", "execution")
+
+# Les clés sont des listes FERMÉES : une clé inconnue est refusée, ja
+… [13642 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n 'DRVF\\|version 4\\|surface' docs/theorie/blocs-fonctionnels.md docs/implantation/format-flux.md | tail -30; echo '--- test real MLP tensor shapes'; python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nfrom tools import drvm\nwith drvm.read_drvm('work/n2h/base-propre.drvm') as  … [392 caractères tronqués]`
+
+  ```
+docs/theorie/blocs-fonctionnels.md:1:# Blocs fonctionnels — surface native Drave, intérieur multicouche natif ou matriciel
+docs/theorie/blocs-fonctionnels.md:3:> **Résumé.** Un **bloc fonctionnel** est l'unité que le bus expose : seules ses **couches de surface** sont dans le graphe natif Drave (ports typés, DRVM/DRVF, trace et rejeu de surface) ; son **intérieur multicouche** reste opaque au bus et peut être exécuté soit en **natif Drave** (blocs événementiels/creux), soit par une **version matricielle standard** (noyaux denses CPU/GPU, puis FPGA), sous le même contrat et les mêmes portes. On peut ainsi optimiser une pile de couches (fusion, quantification, dense vs creux, backend) sans changer le bus ni la surface observable.
+docs/theorie/blocs-fonctionnels.md:11:- déporter une pile sur FPGA sans réécrire les contrats, les portes et les traces de surface ;
+docs/theorie/blocs-fonctionnels.md:18:| **surface native Drave** | les entrées/sorties typées du bloc (surface, RSN, code, flux), les **couches de surface** qui les transforment (embedding/lecture, normalisation, port, route), leur entrée dans le manifeste DRVM et leur trace **DRVF de surface** ; seules ces couches sont adressa
+… [4700 caractères tronqués]
+  ```
+
+
+  ```
+161:pub struct BlocFonctionnel {
+173:impl BlocFonctionnel {
+202:fn lit_bloc_fonctionnel(bf: &Json, id: &str) -> Result<BlocFonctionnel, ErreurDrvm> {
+/// la trace interne refusée par défaut et la tolérance > 0 ; tout écart est
+/// refusé en nommant la cause. Le résultat structuré est conservé dans `Bloc`.
+fn lit_bloc_fonctionnel(bf: &Json, id: &str) -> Result<BlocFonctionnel, ErreurDrvm> {
+    let ou = format!("bloc_fonctionnel du bloc {id}");
+    cles_fermees(&ou, bf, CLES_BLOC_FONCTIONNEL)?;
+    for c in CLES_BLOC_FONCTIONNEL {
+        if bf.get(c).is_none() {
+            return Err(ErreurDrvm(format!("clé absente : {ou}.{c}")));
+        }
+    }
+    let surface = bf.get("surface").unwrap();
+    cles_fermees(&format!("{ou}.surface"), surface, CLES_BF_SURFACE)?;
+    for c in CLES_BF_SURFACE {
+        if surface.get(c).and_then(Json::as_str).filter(|s| !s.is_empty()).is_none() {
+            return Err(ErreurDrvm(format!("{ou}.surface.{c} invalide")));
+        }
+    }
+    let surface_entree = surface.get("entree").and_then(Json::as_str).unwrap().to_string();
+    let surface_sortie = surface.get("sortie").and_then(Json::as_str).unwrap().to_string();
+    let profils = bf.get("profils")
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+"""Tests du champ optionnel `bloc_fonctionnel` dans DRVM (validation stricte)."""
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import drvm
+from tools.drvm import DRVMError, TensorSpec, read_drvm, valide_bloc_fonctionnel, write_drvm
+
+RACINE = Path(__file__).resolve().parents[2]
+
+
+def _bf():
+    return {
+        "surface": {"entree": "surface", "sortie": "rsn"},
+        "profils": ["matriciel", "natif"],
+        "profil_actif": "matriciel",
+        "couches": [{"nom": "h0", "activation": "relu"}, {"nom": "h1"}],
+        "surface_exposee": ["surface_entree", "surface_sortie"],
+        "trace": {"surface": True, "interne": False},
+        "tolerance": 1e-4,
+    }
+
+
+def _manifeste(bf=None):
+    bloc = {"id": "b0", "kind": "local_mixer", "inputs": [], "outputs": []}
+    if bf is not None:
+        bloc["bloc_fonctionnel"] = bf
+    return {
+        "format": "DRVM", "version": 0, "model": {"name": "t"},
+        "graph": {
+            "blocks": [bloc],
+            "regions": [{"id": "r0", "blocks": ["b0"]}],
+            "routes": [], "heads": [], "thought": None, "bridge": None,
+        },
+        "execution": {"activation": "DRVF", "placement": "local"},
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+//! Moteur d'exécution par événements — version optimisée (4 optimisations).
+//!
+//! 1. **Réduction incrémentale** : chaque worker ne remet à zéro que les
+//!    destinations qu'il a touchées, et le demandeur ne réduit que la fenêtre
+//!    utile. Fini le memset de 114 Ko (16 × 896 × 8 o) par appel.
+//! 2. **Traitement par blocs + décodage SWAR** : les écarts d'un octet sont
+//!    décodés 8 à la fois dans un mot de 64 bits (`word & 0x8080…` = test
+//!    vectoriel), et l'accumulation se fait sans contrôle de borne.
+//! 3. **Vecteur d'activation creux explicite** (`SparseVec`) : indices et valeurs
+//!    contigus, plus aucun test de zéro ni accès indirect au tableau dense.
+//! 4. **Listes fusionnées** (`FusedSign`) : une seule liste triée par destination
+//!    au lieu de deux (+, −) — l'accès à l'accumulateur devient **monotone**.
+//!
+//! Barrière par *spin* (atomiques) au lieu de canaux : le coût fixe d'un appel
+//! passe de quelques dizaines de microsecondes à quelques microsecondes.
+
+use crate::list::{DenseQ4, DenseQ8, FusedSign, PushMat, SignedDelta, BLOC_Q4};
+use std::sync::atomic::{AtomicBool, AtomicPtr, AtomicUsize, Ordering};
+use std::sync::Arc;
+
+// -----------------------
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+"surface": {"entree": "surface", "sortie": "rsn"},
+  "profils": ["native", "matriciel"],
+  "profil_actif": "matriciel",
+  "couches": [
+    {"nom": "matmul_0", "entree": 512, "sortie": 512},
+    {"nom": "norm_0"},
+    {"nom": "matmul_1", "entree": 512, "sortie": 128}
+  ],
+  "surface_exposee": ["embedding", "readout"],
+  "trace": {"surface": true, "interne": false},
+  "tolerance": {"sortie": 1e-4},
+  "couts": {"octets_lus": null, "latence_ms": null, "energie_nj": null}
+}
+```
+
+Règles :
+
+1. **Seules les couches de surface** apparaissent dans le graphe DRVM/bus ; `couches` internes restent dans le bloc et ne sont pas adressables par un routeur.
+2. **DRVF de surface** enregistre les faits aux ports du bloc (même format qu'aujourd'hui) ; une trace interne (`interne: true`) est opt-in pour le diagnostic, jamais le défaut.
+3. Le **rejeu** se fait à la surface : mêmes entrées, même profil, même sortie (à tolérance près) ; le rejeu interne est un outil de mise au point.
+4. Les **niveaux N1/N2/N3** sont inchangés : un bloc N2/N3 ne lit jamais la surface ; le contrat vérifie ses types comme avant.
+5. Le **profil `matriciel`** est une implémentation du même contrat ; il n'a pas le droit d'introd
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+.ok_or_else(|| ErreurDrvm("bloc rsn mal typé".into()))?;
+        if !ids.insert(id.to_string()) {
+            return Err(ErreurDrvm(format!("bloc rsn dupliqué : {id}")));
+        }
+        if !RSN_KINDS.contains(&kind) {
+            return Err(ErreurDrvm(format!("kind de bloc rsn inconnu : {kind}")));
+        }
+    }
+    Ok(())
+}
+
+/// Couche interne déclarée par un champ `bloc_fonctionnel` (jamais adressable
+/// par le graphe : seules les couches de surface le sont).
+#[derive(Debug, Clone, PartialEq)]
+pub struct CoucheBlocFonctionnel {
+    pub nom: String,
+    pub activation: Option<String>,
+}
+
+/// Contrat structuré d'un bloc fonctionnel, lu et validé au chargement.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BlocFonctionnel {
+    pub surface_entree: String,
+    pub surface_sortie: String,
+    pub profils: Vec<String>,
+    pub profil_actif: String,
+    pub couches: Vec<CoucheBlocFonctionnel>,
+    pub surface_exposee: Vec<String>,
+    pub trace_surface: bool,
+    pub trace_interne: bool,
+    pub tolerance: f64,
+}
+
+impl BlocFonctionnel {
+    /// Résumé lisible du contrat (une ligne).
+    pub fn resume(&self) -> String {
+        let couches: Vec<String> = self.couches.iter().map(|c|
+… [3946 caractères tronqués]
+  ```
+
+
+  ```
+//! Exécution native d'un `drave-n0` DRVM : les tenseurs sont lus dans le
+//! conteneur, sans GGUF intermédiaire. C'est volontairement simple (f32, une
+//! séquence, pas de cache KV) : le but est de prouver que le format natif
+//! s'exécute, pas d'être rapide.
+
+use std::collections::HashMap;
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use crate::drvm::{Drvm, ErreurDrvm, Json};
+
+/// Le profil d'implémentation d'un bloc : le NOM est public (manifeste → hash
+/// → trace), l'ALGORITHME est privé. `Defaut` et `Bloque` calculent la même
+/// fonction dans un autre ordre d'accumulation (substituables dans la tolérance
+/// du contrat) ; `Flou` remplace le seuil net du k-WTA par une appartenance
+/// sigmoïde — AUTRE fonction sous la même signature, donc à router, pas à
+/// substituer. Le moteur numpy ne connaît que `Defaut` et refuse le reste.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Profil { Defaut, Bloque, Flou, Court }
+
+impl Profil {
+    pub fn depuis(s: &str) -> Option<Profil> {
+        match s {
+            "defaut" => Some(Profil::Defaut),
+            "bloque" => Some(Profil::Bloque),
+            "flou" => Some(Profil::Flou),
+            "court" => Some(Profil::Court)
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- model.rs trace DRVF
+}
+
+/// f16 → f32, l'inverse exact de la fonction ci-dessus (dénormalisés compris).
+pub fn f32_depuis_f16(h: u16) -> f32 {
+    let s = ((h >> 15) & 1) as u32;
+    let e = ((h >> 10) & 0x1f) as u32;
+    let m = (h & 0x3ff) as u32;
+    let bits = if e == 0 {
+        if m == 0 { s << 31 } else {
+            let (mut e2, mut m2) = (127 - 15 + 1i32, m);
+            while m2 & 0x400 == 0 { m2 <<= 1; e2 -= 1; }
+            (s << 31) | ((e2 as u32) << 23) | ((m2 & 0x3ff) << 13)
+        }
+    } else if e == 31 { (s << 31) | 0x7f80_0000 | (m << 13) }
+    else { (s << 31) | ((e + 127 - 15) << 23) | (m << 13) };
+    f32::from_bits(bits)
+}
+
+/// Trace du **flux d'activation** : par (couche, position), la liste des
+/// neurones actifs — indice, valeur — avec son échelle. C'est le cœur de la
+/// vision mis sur disque : on peut rejouer, comparer, et c'est aussi le format
+/// qu'un nœud distant devrait recevoir pour continuer le calcul.
+pub struct TraceFlux {
+    /// Version écrite : 2 (indices par écarts, valeurs i16 — SANS PERTE) ou
+    /// 3 (`DRAVE_TRACE_BLOCS=1` : valeurs i8 et une échelle f16 par bloc de 32
+    /// canaux, ~22 % plus petit, avec perte).
+    pub version: 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le format de flux ([DRVF](../theorie/glossaire/entrees/drvf.md)) — spécification
+
+> **Ce que ce document est.** La **spécification** du format de flux : une [trace](../theorie/glossaire/entrees/trace.md), un [rejeu](../theorie/glossaire/entrees/rejeu.md), un
+> transport et une analyse dans les mêmes octets. **Chargement :** T1 — lire ce résumé, puis la
+> section utile ; le protocole réseau est détaillé plus bas.
+
+Ce format sert **quatre choses à la fois**, et c'est délibéré :
+
+1. la **trace** d'exécution (`--trace-flux`) : ce qui s'est passé, [couche](../theorie/glossaire/entrees/couche.md) par
+   couche ;
+2. le **rejeu** (`--flux-forcer`) : on réinjecte les activations enregistrées et
+   le calcul repart de là ;
+3. le **transport** (phase 3, `--flux-serveur` / `--ppl-reparti`) : ce qu'un nœud
+   distant reçoit pour continuer le calcul ;
+4. l'**analyse** : les mêmes octets, relus par `tools/profil_flux.py`,
+   `tools/analyse_flux.py` et `tools/diff_flux.py`, disent quels neurones
+   travaillent — c'est la donnée qui permet d'adapter l'architecture à la tâche,
+   et c'est la finalité du projet (`docs/theorie/vision.md` §2).
+
+Un seul format pour les quatre, parce que ce sont les mê
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- drvm resume/open
+impl Drvm {
+    pub fn open<P: AsRef<Path>>(path: P) -> Result<Self, ErreurDrvm> {
+        let b = fs::read(path).map_err(|e| ErreurDrvm(format!("lecture : {e}")))?;
+        if b.len() < HEADER_SIZE { return Err(ErreurDrvm("fichier trop court".into())); }
+        if &b[0..4] != MAGIC { return Err(ErreurDrvm("mauvaise magie".into())); }
+        let version = u16le(&b, 4);
+        if version != VERSION { return Err(ErreurDrvm(format!("version non supportée : {version}"))); }
+        let hsize = u16le(&b, 6) as usize;
+        let mlen = u32le(&b, 8) as usize;
+        let poff = u64le(&b, 12) as usize;
+        let total = u64le(&b, 20) as usize;
+        if hsize != HEADER_SIZE || poff < hsize + mlen || total != b.len() {
+            return Err(ErreurDrvm("en-tête incohérent".into()));
+        }
+        if poff > b.len() { return Err(ErreurDrvm("payload hors fichier".into())); }
+        let manifeste = parse_json(&b[hsize..hsize + mlen])?;
+        verifie_racine(&manifeste)?;
+        let mut blocs = Vec::new();
+        let graph = manifeste.get("graph").ok_or_else(|| ErreurDrvm("section graph absente".into()))?;
+        cles_fermees("graph", graph, CLES_GRAPHE)?;
+  
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- POC DRVM manifest example / tests
+tools/bloc_fonctionnel_ab.py:2:"""bloc_fonctionnel_ab.py — A/B réel matriciel dense vs natif événementiel (CPU).
+tools/bloc_fonctionnel_ab.py:26:except ImportError:  # exécution directe : python3 tools/bloc_fonctionnel_ab.py
+tools/bloc_fonctionnel_ab.py:88:def champ_bloc_fonctionnel(modele: dict[str, Any], tolerance: float = 1e-4,
+tools/bloc_fonctionnel_ab.py:110:def executer_matriciel(couches: list[dict[str, Any]],
+tools/bloc_fonctionnel_ab.py:141:def executer_natif(couches: list[dict[str, Any]], events: Any,
+tools/bloc_fonctionnel_ab.py:186:def executer(couches: list[dict[str, Any]], entree: Any, profil: str) -> Any:
+tools/bloc_fonctionnel_ab.py:188:        return executer_matriciel(couches, entree)
+tools/bloc_fonctionnel_ab.py:190:        return executer_natif(couches, entree)
+tools/bloc_fonctionnel_ab.py:231:    out_mat = executer_matriciel(modifiees, x)
+tools/bloc_fonctionnel_ab.py:232:    out_nat = evenements_vers_dense(executer_natif(modifiees, events), n_out)
+tools/bloc_fonctionnel_ab.py:239:    out_mat2 = executer_matriciel(couches, x2)
+tools/bloc_fonctionnel_ab.py:240:    out_nat2 = evenements_vers_dense(executer_natif(couches, events
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+//! drave-core — moteur d'exécution par listes d'événements.
+//!
+//! Usage :
+//!   drave-core <modele.gguf> [--matrix blk.0.ffn_gate.weight] [--threads 8]
+//!
+//! Mesure sur le VRAI modèle :
+//!   1. taille exacte de chaque encodage de liste (bits/poids),
+//!   2. débit du moteur d'événements selon la densité des activations,
+//!   3. exécution sans multiplieur (décalages + additions) vs multiplication.
+
+/// Variables d'environnement que le moteur lit, **sans** le préfixe `DRAVE_`.
+///
+/// Sert à traduire un ancien nom `QT_*` resté dans un script, et à rien d'autre.
+/// Le test `les_vars_lues_sont_completes` vérifie cette liste contre le source :
+/// une variable lue mais absente d'ici rendrait le message muet, et une variable
+/// listée mais jamais lue annoncerait une option qui n'existe pas.
+const VARS_LUES: &[&str] = &[
+    "BANC_KV_DEBUG", "BANC_KV_GPU_SEUL", "BANC_KV_GRAD", "BANC_KV_K0",
+    "BANC_KV_KUNIT", "BANC_KV_UNIT", "BANC_KV_V1", "BANC_SANS_PUITS",
+    "CLUSTERS", "DEBUG_ETAT", "DEBUG_FLUX", "DEBUG_MLA", "DEBUG_FUSION", "DEBUG_YARN",
+    "DUMP_COUCHES",
+    "ETAT_ENTREE",
+    "FLUX_VERIF", "GPU", "GPU_EXPERTS",
+    "GPU_EXPERTS_GO", "GPU_KV", "GPU_TETE", "GPU_TOPK", "H
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""drvm.py — DRVM v0, le conteneur natif du modèle Drave.
+
+DRVM n'est pas un GGUF amélioré : c'est un conteneur de **graphe** et de **blocs**.
+Le manifeste porte les blocs, les ports, les routes, les têtes, le pont et la
+cellule de pensée ; le payload porte les tenseurs alignés, lisibles par bloc et
+mmap-ables. Le lecteur refuse une version ou un type de bloc qu'il ne connaît pas.
+
+Structure :
+  en-tête 92 o (magie, version, tailles, offsets, deux SHA-256)
+  manifeste JSON canonique, aligné sur 64 o
+  payload de tenseurs, chaque tenseur aligné sur 64 o
+
+CLI :
+  python3 tools/drvm.py inspect MODELE.drvm
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import mmap
+import os
+import struct
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+MAGIC = b"DRVM"
+VERSION = 0
+ALIGNEMENT = 64
+HEADER = struct.Struct("<4sHH I Q Q 32s 32s")  # 92 octets
+BLOCS_CONNUS = {
+    "input", "local_mixer", "sparse_ffn", "state", "early_head",
+    "thought", "bridge", "output",
+}
+SECTIONS = ("model", "graph", "tensors", "execution")
+
+# Les clés sont des listes FERMÉES : une clé inconnue est refusée, ja
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les signatures `Drvm::tenseur` et `sha256` Rust avant d'écrire le module exécutable
+
+- **bash** `{"command": "grep -n 'pub fn tenseur\\|pub fn bloc\\|pub fn manifeste\\|fn tenseur' -A12 drave-core/src/drvm.rs | head -60; echo '--- sha'; sed -n '1,100p' drave-core/src/sha256.rs; echo '--- main DRVM dispatch end'; sed -n '300,440p' drave-core/src/main.rs", "description": "Inspect Rust tensor acce … [97 caractères tronqués]`
+
+  ```
+748:    pub fn bloc(&self, id: &str) -> Option<&Bloc> { self.blocs.iter().find(|b| b.id == id) }
+749-
+750:    pub fn tenseur(&self, name: &str) -> Option<&[u8]> {
+751-        let t = self.tenseurs.iter().find(|t| t.name == name)?;
+752-        let a = self.payload_offset + t.offset as usize;
+753-        Some(&self.data[a..a + t.nbytes as usize])
+754-    }
+755-
+756-    pub fn resume(&self) -> String {
+757-        let mut s = format!("DRVM v{} · {} blocs · {} tenseurs · payload {} o",
+758-                VERSION, self.blocs.len(), self.tenseurs.len(),
+759-                self.data.len() - self.payload_offset);
+760-        // Un manifeste sans `bloc_fonctionnel` garde exactement la ligne d'avant.
+761-        let n = self.blocs.iter().filter(|b| b.bloc_fonctionnel.is_some()).count();
+762-        if n > 0 {
+--- sha
+//! sha256.rs — SHA-256 pur `std` (FIPS 180-4), la première brique de la parité Rust de la porte RSN.
+//!
+//! POURQUOI. `drave-core` est **std-seul** (aucune crate, choix du dépôt). Le codec RSN calcule un
+//! SHA-256 du corps canonique ; pour que le moteur Rust puisse vérifier un `rsn` comme le moteur
+//! numpy, il lui faut ce SHA-256 **sans hashlib ni crate**. C'est cette br
+… [12470 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n '^mod \\|^pub mod \\|^use ' drave-core/src/main.rs | head -60; echo '--- DRVF reader version checks'; grep -n 'version.*DRVF\\|version > 3\\|version != 2\\|version != 3\\|version inconnue\\|version 1' drave-core/src/model.rs | head -30; echo '--- modele TraceFlux read'; grep -n  … [216 caractères tronqués]`
+
+  ```
+75:mod clusters;
+76:mod kimi_k3;
+77:mod drvm;
+78:mod native;
+79:mod liste_h;
+80:mod engine;
+81:mod engram;
+82:mod formats;
+83:mod gguf;
+84:mod list;
+85:mod materiel;
+86:mod model;
+87:mod gpu;
+88:mod placement;
+89:mod tokenizer;
+90:mod topologie;
+91:mod trace_globale;
+92:mod episodique;
+93:mod bus;
+94:mod sha256;
+95:mod rsn;
+96:mod rsn_blocs;
+97:mod cic;
+99:use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
+100:use gguf::Gguf;
+101:use list::{dense_bits, BitmapSign, DenseQ4, DenseQ8, FusedSign, PushMat, SignedDelta, SparseK};
+102:use std::time::Instant;
+8960:mod tests_niveaux {
+8981:mod tests_flux {
+9053:mod tests_plafond {
+9321:mod tests_vars {
+--- DRVF reader version checks
+2709:        if version != 1 && version != 2 && version != 3 {
+--- modele TraceFlux read
+2562:        f.write_all(b"DRVF")?;
+2680:pub struct FluxRelecteur {
+2704:        if &entete[0..4] != b"DRVF" {
+2706:                                           "ce n'est pas une trace DRVF"));
+2711:                format!("trace DRVF en version {version} : ce lecteur lit la 1, la 2 et la 3")));
+9177:                // vecteur de `hc` valeurs par jeton que le protocole DRVF ne
+  ```
+
+### 🤖 Assistant
+
+⏵ Je regarde les helpers de test DRVM Rust pour construire un fixture exécutable valide dans les tests unitaires
+
+- **bash** `{"command": "grep -n 'fn entete\\|fn graphe_bf\\|fn manifeste_graphe\\|fn graphe_valide' -A45 drave-core/src/drvm.rs | head -140", "description": "Read Rust DRVM test fixture builders", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+778:    fn graphe_valide(bloc: &str) -> String {
+779-        format!(
+780-            r#"{{"blocks":[{{"id":"b0","kind":"{bloc}","inputs":[],"outputs":[]}}],"regions":[{{"id":"r0","blocks":["b0"]}}],"routes":[],"heads":[],"thought":null,"bridge":null}}"#
+781-        )
+782-    }
+783-
+784:    fn manifeste_graphe(graphe: &str) -> String {
+785-        format!(
+786-            r#"{{"format":"DRVM","version":0,"model":{{"name":"t"}},"graph":{graphe},"tensors":[{{"name":"b0.w","bloc":"b0","dtype":"f32","shape":[1],"offset":0,"nbytes":4,"quant":null,"sparsity":0.0}}],"execution":{{"activation":"DRVF","placement":"local"}}}}"#
+787-        )
+788-    }
+789-
+790:    fn entete(version: u16, manifeste: &str) -> Vec<u8> {
+791-        let mlen = manifeste.len();
+792-        let mut m = manifeste.as_bytes().to_vec();
+793-        while m.len() % ALIGNEMENT != 0 { m.push(0); }
+794-        let poff = HEADER_SIZE + m.len();
+795-        let mut b = vec![0u8; HEADER_SIZE];
+796-        b[0..4].copy_from_slice(MAGIC);
+797-        b[4..6].copy_from_slice(&version.to_le_bytes());
+798-        b[6..8].copy_from_slice(&(HEADER_SIZE as u16).to_le_bytes());
+799-        b[8..12].copy_from_slice(&(mlen as u32).to_l
+… [5046 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -Rni 'target/release/drave\\|target/debug/drave' tools/tests tools/*.py 2>/dev/null | head -30; echo '--- main drvm inspect code'; sed -n '690,760p' drave-core/src/main.rs; echo '--- format-flux end'; tail -80 docs/implantation/format-flux.md", "description": "Inspect binary usage  … [108 caractères tronqués]`
+
+  ```
+tools/tests/documents/corpus/code/format-clusters.md:99:DRAVE_TRACE_EXPERTS=/tmp/routage.txt ./drave-core/target/release/drave <modele.gguf> \
+tools/tests/documents/corpus/code/utilisation.md:119:./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl TEXTE.txt --limit 1024 --ctx 1024 --threads 8
+tools/tests/documents/corpus/code/utilisation.md:138:  ./drave-core/target/release/drave models/vision/mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf --banc-vision sortie.bin
+tools/tests/test_rsn_preuve.py:35:RUST_BIN = RACINE / "drave-core/target/release/drave"
+tools/aiguille.py:41:Q = "./drave-core/target/release/drave"
+tools/analyse_empreinte.py:5:    DRAVE_TRACE_EXPERTS=/tmp/routage.txt ./drave-core/target/release/drave \\
+tools/calibre_modes.py:85:    cmd = ["./drave-core/target/release/drave", modele, "--infer", "--ctx", str(ctx),
+tools/cycle_sensibilite.py:97:    ap.add_argument("--moteur", default="./drave-core/target/release/drave")
+tools/derouler.py:147:    ap.add_argument("--moteur", default="./drave-core/target/release/drave")
+tools/drave_lot.py:55:    rust = RACINE / "drave-core/target/release/drave"
+tools/drave_quotidien.py:133:        rust = RACINE / "drave-core/target/
+… [11540 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'implémente le premier profil exécutable Rust (`bloc_fonctionnel.rs`) : profil `matriciel`, tenseurs `bf.<bloc>.<couche>`, trace/rejeu DRVF v4 de surface, refus internes
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "content": "//! Blocs fonctionnels P0 — premier profil exécutable : **matriciel dense**, surface native.\n//!\n//! Le contrat DRVM `bloc_fonctionnel` (docs/theorie/blocs-fonctionnels.md) décrit la\n// … [28638 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+
+  ```
+748:    pub fn bloc(&self, id: &str) -> Option<&Bloc> { self.blocs.iter().find(|b| b.id == id) }
+749-
+750:    pub fn tenseur(&self, name: &str) -> Option<&[u8]> {
+751-        let t = self.tenseurs.iter().find(|t| t.name == name)?;
+752-        let a = self.payload_offset + t.offset as usize;
+753-        Some(&self.data[a..a + t.nbytes as usize])
+754-    }
+755-
+756-    pub fn resume(&self) -> String {
+757-        let mut s = format!("DRVM v{} · {} blocs · {} tenseurs · payload {} o",
+758-                VERSION, self.blocs.len(), self.tenseurs.len(),
+759-                self.data.len() - self.payload_offset);
+760-        // Un manifeste sans `bloc_fonctionnel` garde exactement la ligne d'avant.
+761-        let n = self.blocs.iter().filter(|b| b.bloc_fonctionnel.is_some()).count();
+762-        if n > 0 {
+--- sha
+//! sha256.rs — SHA-256 pur `std` (FIPS 180-4), la première brique de la parité Rust de la porte RSN.
+//!
+//! POURQUOI. `drave-core` est **std-seul** (aucune crate, choix du dépôt). Le codec RSN calcule un
+//! SHA-256 du corps canonique ; pour que le moteur Rust puisse vérifier un `rsn` comme le moteur
+//! numpy, il lui faut ce SHA-256 **sans hashlib ni crate**. C'est cette br
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+tools/tests/documents/corpus/code/format-clusters.md:99:DRAVE_TRACE_EXPERTS=/tmp/routage.txt ./drave-core/target/release/drave <modele.gguf> \
+tools/tests/documents/corpus/code/utilisation.md:119:./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl TEXTE.txt --limit 1024 --ctx 1024 --threads 8
+tools/tests/documents/corpus/code/utilisation.md:138:  ./drave-core/target/release/drave models/vision/mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf --banc-vision sortie.bin
+tools/tests/test_rsn_preuve.py:35:RUST_BIN = RACINE / "drave-core/target/release/drave"
+tools/aiguille.py:41:Q = "./drave-core/target/release/drave"
+tools/analyse_empreinte.py:5:    DRAVE_TRACE_EXPERTS=/tmp/routage.txt ./drave-core/target/release/drave \\
+tools/calibre_modes.py:85:    cmd = ["./drave-core/target/release/drave", modele, "--infer", "--ctx", str(ctx),
+tools/cycle_sensibilite.py:97:    ap.add_argument("--moteur", default="./drave-core/target/release/drave")
+tools/derouler.py:147:    ap.add_argument("--moteur", default="./drave-core/target/release/drave")
+tools/drave_lot.py:55:    rust = RACINE / "drave-core/target/release/drave"
+tools/drave_quotidien.py:133:        rust = RACINE / "drave-core/target/
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'API `sha256::hex_digest` et j'ajoute les commandes CLI `--drvm-bloc-executer` / `--drvm-bloc-rejouer`
+
+- **bash** `{"command": "grep -n 'fn hex_digest\\|pub fn hex' drave-core/src/sha256.rs; grep -n 'pub fn main\\|fn main' drave-core/src/main.rs | head; sed -n '460,620p' drave-core/src/main.rs | head -80; grep -n 'args.len()\\|args\\[1\\]' drave-core/src/main.rs | head -30", "description": "Inspect sha256 hex he … [87 caractères tronqués]`
+
+  ```
+94:pub fn hex_digest(data: &[u8]) -> String {
+127:fn main() {
+        s.write_all(&nat.empreinte().to_le_bytes()).unwrap();
+        let desync = std::env::var("DRAVE_POS_DESYNC").is_ok();
+        let mut b4 = [0u8; 4];
+        let mut st = [0u8; 1];
+        let mut logits = vec![0.0f32; nat.vocab_size()];
+        for (pos, &id) in ids.clone().iter().enumerate() {
+            let envoye = if desync && pos == 0 { 1 } else { pos };
+            s.write_all(&(envoye as u32).to_le_bytes()).unwrap();
+            let h = nat.pas_amont(id as u32, pos, &mut ca, k);
+            for v in &h { s.write_all(&v.to_le_bytes()).unwrap(); }
+            s.read_exact(&mut st).unwrap();
+            if st[0] != 1 {
+                eprintln!("[split] REFUS : position désynchronisée");
+                std::process::exit(4);
+            }
+            for v in logits.iter_mut() { s.read_exact(&mut b4).unwrap(); *v = f32::from_le_bytes(b4); }
+        }
+        for _ in 0..n {
+            let suivant = logits.iter().enumerate()
+                .max_by(|a, b| a.1.partial_cmp(b.1).unwrap()).map(|(i, _)| i as u8).unwrap_or(32);
+            ids.push(suivant);
+            let pos = ids.len() - 1;
+            let en
+… [4297 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '70,145p' drave-core/src/main.rs; sed -n '270,335p' drave-core/src/main.rs; sed -n '760,800p' drave-core/src/main.rs", "description": "Read main entry layout and help block", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+// déclarées ici. Le test les a attrapées à la compilation suivante ; sans
+    // cette ligne, un ancien nom QT_* resterait muet.
+    "NATIVE_PROFONDEUR", "POS_DESYNC",
+];
+
+mod clusters;
+mod kimi_k3;
+mod drvm;
+mod native;
+mod liste_h;
+mod engine;
+mod engram;
+mod formats;
+mod gguf;
+mod list;
+mod materiel;
+mod model;
+mod gpu;
+mod placement;
+mod tokenizer;
+mod topologie;
+mod trace_globale;
+mod episodique;
+mod bus;
+mod sha256;
+mod rsn;
+mod rsn_blocs;
+mod cic;
+
+use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
+use gguf::Gguf;
+use list::{dense_bits, BitmapSign, DenseQ4, DenseQ8, FusedSign, PushMat, SignedDelta, SparseK};
+use std::time::Instant;
+
+fn fmt_bits(b: u64, n: usize) -> String {
+    format!("{:8.3} b/poids  ({:7.2} Mo)", b as f64 / n as f64, b as f64 / 8.0 / 1e6)
+}
+
+
+/// **Le rapport de l'adaptateur hebbien différentiel, en UN SEUL endroit.**
+///
+/// Il était posé dans `run_infer` seulement : en `--ppl` il ne s'imprimait pas,
+/// donc `D` n'était jamais sauvé, donc le test hors échantillon chargeait un
+/// adaptateur NUL et rendait deux perplexités identiques. Un moteur à deux
+/// chemins qui doivent porter la même chose finit par n'en porter qu'un — et le
+/// défaut
+… [9388 caractères tronqués]
+  ```
+
+
+  ```
+// déclarées ici. Le test les a attrapées à la compilation suivante ; sans
+    // cette ligne, un ancien nom QT_* resterait muet.
+    "NATIVE_PROFONDEUR", "POS_DESYNC",
+];
+
+mod clusters;
+mod kimi_k3;
+mod drvm;
+mod native;
+mod liste_h;
+mod engine;
+mod engram;
+mod formats;
+mod gguf;
+mod list;
+mod materiel;
+mod model;
+mod gpu;
+mod placement;
+mod tokenizer;
+mod topologie;
+mod trace_globale;
+mod episodique;
+mod bus;
+mod sha256;
+mod rsn;
+mod rsn_blocs;
+mod cic;
+
+use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
+use gguf::Gguf;
+use list::{dense_bits, BitmapSign, DenseQ4, DenseQ8, FusedSign, PushMat, SignedDelta, SparseK};
+use std::time::Instant;
+
+fn fmt_bits(b: u64, n: usize) -> String {
+    format!("{:8.3} b/poids  ({:7.2} Mo)", b as f64 / n as f64, b as f64 / 8.0 / 1e6)
+}
+
+
+/// **Le rapport de l'adaptateur hebbien différentiel, en UN SEUL endroit.**
+///
+/// Il était posé dans `run_infer` seulement : en `--ppl` il ne s'imprimait pas,
+/// donc `D` n'était jamais sauvé, donc le test hors échantillon chargeait un
+/// adaptateur NUL et rendait deux perplexités identiques. Un moteur à deux
+/// chemins qui doivent porter la même chose finit par n'en porter qu'un — et le
+/// défaut
+… [3954 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute `mod bloc_fonctionnel` et les deux commandes CLI d'exécution/rejeu de surface dans `main.rs`
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "mod drvm;\nmod native;", "new_string": "mod drvm;\nmod bloc_fonctionnel;\nmod native;"}`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs": file has not been read — read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "fn main() {\n    let mut args: Vec<String> = std::env::args().collect();", "new_string": "fn json_echappe(s: &str) -> String {\n    let mut out = String::new();\n    for c in s.chars() {\n        m … [7092 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs": file has not been read — read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    if args.len() < 2 {\n        eprintln!(\"usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]\");", "new_string": "    if args.get(1).map(|s| s.as_str()) == Some(\"--drvm … [611 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs": file has not been read — read the file, then retry
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml bloc_fonctionnel 2>&1 | tail -60", "description": "Compile and run new Rust functional block tests", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+626 |     pub fn kv_ecrire(&self, m: &mut KvGpu, kvh: usize, pos: usize,
+     |            ^^^^^^^^^
+...
+1567 |     pub fn proj_lot(&self, m: &MatriceGpu, x: &[i32], b: usize, sx: f32) -> Option<Vec<f32>> {
+     |            ^^^^^^^^
+...
+1639 |     pub fn proj_lot_dp4a(&self, m: &MatriceGpu, x: &[i8], b: usize, sx: f32) -> Option<Vec<f32>> {
+     |            ^^^^^^^^^^^^^
+
+warning: method `est_vide` is never used
+   --> src/trace_globale.rs:110:12
+    |
+ 89 | impl TraceGlobale {
+    | ----------------- method in this implementation
+...
+110 |     pub fn est_vide(&self) -> bool { self.lignes.is_empty() }
+    |            ^^^^^^^^
+
+warning: function `existe` is never used
+   --> src/trace_globale.rs:400:8
+    |
+400 | pub fn existe(chemin: &str) -> bool { Path::new(chemin).is_file() }
+    |        ^^^^^^
+
+warning: method `est_vide` is never used
+   --> src/episodique.rs:193:12
+    |
+187 | impl Episodique {
+    | --------------- method in this implementation
+...
+193 |     pub fn est_vide(&self) -> bool { self.episodes.is_empty() }
+    |            ^^^^^^^^
+
+warning: field `jetons` is never read
+   --> src/rsn_blocs.rs:102:5
+    |
+ 95 | struct Entree {
+    |        ------ field in this 
+… [930 caractères tronqués]
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Original audit/enchaînement: “vérifie l'état du projet vs vision et roadmap. Pourrait-on commencer à utiliser Drave pour faire évoluer Drave?”; documentation refonte `en-cours.md`/`manques.md`/roadmaps; suites immédiates P0/R31/N1/N2/A6.2; A5.4 reported by human decision.
+- Latest direct user instruction: “tu as accès à Internet pour ton développement. La mission est que Drave puisse fonctionner sans Internet. Commence par régler les prérequis qui demandent une intervention humaine afin de pouvoir travailler un minimum de 8h en autonomi (sans intervention humaine, mais toujours en ayant accès Internet)”.
+- Active goal: `goal-00ceb495-bdb0-4bf2-905b-212c6642b28c` (created revision 1, active, max 1000 rounds): 8 h autonomous 2026-12-20 10:10 → ≥18:10 EST to make Drave usable offline: prereqs, W0 offline gate/network audit, W1 local harness (allowlisted tools, sandbox, trace, zero Internet), W3 repo task benchmark, W2 Drave tools, docs/reports/commits/push, Drave validations; state in `work/hors-ligne-8h/`.
+- User allows Internet during development, not runtime; no human intervention during window; goal must not be marked complete before ≥18:10 EST and before evidence/validations.
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`; AGENTS rules: docs/ reports/ journal/ data/, explicit `git add`, writer of `en-cours` unique, subagents never touch docs/pilotage/roadmap/journal/AGENTS and never commit.
+- Every assistant response must start with exactly one standalone status line `⏵ ...` (≤20 words).
+- Offline contract: runtime/harness zero external network, loopback only; proof via `unshare -rn` + `ip link set lo up` (external `OSError [Errno 101] Network is unreachable`); development Internet allowed; local models Qwen3-30B-A3B-Q4_K_M and Qwen3-0.6B-Q8_0 (both Apache-2.0) via local `llama.cpp` CUDA; `enable_thinking=false`.
+- Harness design: stdlib Python, OpenAI-compatible local llama backend strictly loopback (`127.0.0.1`/`localhost`/`::1`), JSON tool-call loop, multi-actions per response, sandbox root, allowlist tools, manifest-limited commands, trace SHA, strict JSON.
+- Local tool contract: 9 tools `lire, lister, chercher, ecrire, remplacer, retrouver (BM25 local), inspecter (drave --drvm-inspect), commande (manifest allowlist), git_diff`; named refusals `CHEMIN_REFUSE`, `OUTIL_INCONNU`, `COMMANDE_NON_AUTORISEE`, `HOTE_NON_LOCAL`.
+- Gate conventions: `tools/porte-*.sh`; full pass `bash tools/toutes-les-portes.sh` serial, registry in `work/portes-<date>/registre.txt`; previously 113 gates sum 7189 s, 111 green / 2 tolerated red (`indice`, `melange`) in `docs/pilotage/references-non-regression.md`; new gate makes 114.
+- Native W4 context: R31 q28 142 M SFT; N1 neural 20× 8k/16k; N2 large RoPE 16k/24k/32k continuation; N2 gate <2.5 not reached; reference 10 epochs 2.6835/2.7368.
+- Budgets: `en-cours` ≤2000 words, ≤80 words/bullet; `reports/README.md` ≤2800; `docs/README.md` ≤1000 T1; all loadable docs title+blockquote summary.
+- Status of prior programs (still true): A5.4 reported (0/2 link, hardware NIC/AOC); P0 `Bloc.bloc_fonctionnel` structured, inspect summary, Native/open guard, 176 Rust tests; P1 ring host simulation; A6.2 policy.
+
+## Files and Code
+- `work/hors-ligne-8h/prerequis.md`: resolved human prereqs/decisions: models/paths/SHA/licenses, llama.cpp, network policy, sandbox/security, commits/push allowed, A5.4 excluded, 8h window, scope.
+- `work/hors-ligne-8h/plan.md`, `etat.json`: persistent task state; commits list currently through `457626500` (needs update with `aa2ca4b19`, `915f7a71a` and final pass).
+- `work/hors-ligne-8h/licences/Qwen_Qwen3-30B-A3B.json`, `...0.6B.json`: HF metadata Apache-2.0; `logs/sha-modeles.txt`: 0.6B `9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031`, 30B `6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0`.
+- `tools/porte_hors_ligne.py`, `tools/porte-hors-ligne.sh`, `tools/tests/t
+… [9721 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Original audit/enchaînement: “vérifie l'état du projet vs vision et roadmap. Pourrait-on commencer à utiliser Drave pour faire évoluer Drave?”; documentation refonte `en-cours.md`/`manques.md`/roadmaps; suites immédiates P0/R31/N1/N2/A6.2; A5.4 reported by human decision.
+- Latest direct user instruction: “tu as accès à Internet pour ton développement. La mission est que Drave puisse fonctionner sans Internet. Commence par régler les prérequis qui demandent une intervention humaine afin de pouvoir travailler un minimum de 8h en autonomi (sans intervention humaine, mais toujours en ayant accès Internet)”.
+- Active goal: `goal-00ceb495-bdb0-4bf2-905b-212c6642b28c` (created revision 1, active, max 1000 rounds): 8 h autonomous 2026-12-20 10:10 → ≥18:10 EST to make Drave usable offline: prereqs, W0 offline gate/network audit, W1 local harness (allowlisted tools, sandbox, trace, zero Internet), W3 repo task benchmark, W2 Drave tools, docs/reports/commits/push, Drave validations; state in `work/hors-ligne-8h/`.
+- User allows Internet during development, not runtime; no human intervention during window; goal must not be marked complete before ≥18:10 EST and before evidence/validations.
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`; AGENTS rules: docs/ reports/ journal/ data/, explicit `git add`, writer of `en-cours` unique, subagents never touch docs/pilotage/roadmap/journal/AGENTS and never commit.
+- Every assistant response must start with exactly one standalone status line `⏵ ...` (≤20 words).
+- Offline contract: runtime/harness zero external network, loopback only; proof via `unshare -rn` + `ip link set lo up` (external `OSError [Errno 101] Network is unreachable`); development Internet allowed; local models Qwen3-30B-A3B-Q4_K_M and Qwen3-0.6B-Q8_0 (both Apache-2.0) via local `llama.cpp` CUDA; `enable_thinking=false`.
+- Harness design: stdlib Python, OpenAI-compatible local llama backend strictly loopback (`127.0.0.1`/`localhost`/`::1`), JSON tool-call loop, multi-actions per response, sandbox root, allowlist tools, manifest-limited commands, trace SHA, strict JSON.
+- Local tool contract: 9 tools `lire, lister, chercher, ecrire, remplacer, retrouver (BM25 local), inspecter (drave --drvm-inspect), commande (manifest allowlist), git_diff`; named refusals `CHEMIN_REFUSE`, `OUTIL_INCONNU`, `COMMANDE_NON_AUTORISEE`, `HOTE_NON_LOCAL`.
+- Gate conventions: `tools/porte-*.sh`; full pass `bash tools/toutes-les-portes.sh` serial, registry in `work/portes-<date>/registre.txt`; previously 113 gates sum 7189 s, 111 green / 2 tolerated red (`indice`, `melange`) in `docs/pilotage/references-non-regression.md`; new gate makes 114.
+- Native W4 context: R31 q28 142 M SFT; N1 neural 20× 8k/16k; N2 large RoPE 16k/24k/32k continuation; N2 gate <2.5 not reached; reference 10 epochs 2.6835/2.7368.
+- Budgets: `en-cours` ≤2000 words, ≤80 words/bullet; `reports/README.md` ≤2800; `docs/README.md` ≤1000 T1; all loadable docs title+blockquote summary.
+- Status of prior programs (still true): A5.4 reported (0/2 link, hardware NIC/AOC); P0 `Bloc.bloc_fonctionnel` structured, inspect summary, Native/open guard, 176 Rust tests; P1 ring host simulation; A6.2 policy.
+
+## Files and Code
+- `work/hors-ligne-8h/prerequis.md`: resolved human prereqs/decisions: models/paths/SHA/licenses, llama.cpp, network policy, sandbox/security, commits/push allowed, A5.4 excluded, 8h window, scope.
+- `work/hors-ligne-8h/plan.md`, `etat.json`: persistent task state; commits list currently through `457626500` (needs update with `aa2ca4b19`, `915f7a71a` and final pass).
+- `work/hors-ligne-8h/licences/Qwen_Qwen3-30B-A3B.json`, `...0.6B.json`: HF metadata Apache-2.0; `logs/sha-modeles.txt`: 0.6B `9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031`, 30B `6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0`.
+- `tools/porte_hors_ligne.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_porte_hors_ligne.py`: gate 114: product CLI socket-block test + `unshare -rn` checks external blocked/loopback/CLI/drave inspect/harness script/local model (0.6B CPU); outputs strict JSON; 3 tests.
+- `tools/harnais_local.py` (8 tests in `tools/tests/test_harnais_local.py`): `BackendScript`, `BackendLlamaLocal`, `ServeurLlamaLocal` auto-start; `--llama-modele`, `--llama-ngl`, `--journal`; multi-action `extraire_jsons`; 9 tools.
+- `tools/banc_harnais_local.py` (3 tests in `tools/tests/test_banc_harnais_local.py`): 12 tasks (8 synthetic, 2 Drave tools, 2 real docs), backend oracle/vide/llama; `--llama-modele`, `--llama-ngl`, `--json`; strict JSON.
+- `tools/hors-ligne-demo.sh`: gate + oracle/vide + 0.6B bench; `tools/modeles_locaux.json` (paths/SHA/octets/Apache-2.0/backend); `tools/verifier_modele_local.py` (2 tests).
+- `tools/r31_docs_extra.py` + `tools/tests/test_r31_docs_extra.py`: deterministic local extra R31 train docs (chain bornes→difficiles→courts), collision/exclusion filters, `NOMS_EXTRA` (81) and `NOMS_LONG` (160), `--graine`, `--documents`, `--jeu-noms long/court`; default extra57 graine 20261221 64→57 docs; extra120 graine 20261223 132→127 docs.
+- `docs/produit/hors-ligne.md`: offline notice with guarantees, commands, manifest, decisions/prereqs, limits; mentions 12 tasks, 30B and end-to-end under `unshare`.
+- `reports/rapport-hors-ligne-porte.md`/`hors-ligne-porte.json`: gate + 30B `unshare` evidence; `reports/hors-ligne-porte.json` has `resultats.30b_offline`.
+- `reports/rapport-harnais-local.md`/`harnais-local.json`: version 2, 12 tasks, oracle 12/12, vide 0/12, 0.6B 4/12, 30B 11/12, end-to-end smoke `offline_namespace_smoke`.
+- `reports/rapport-r31-extra-docs.md`/`r31-extra-docs.json`; `rapport-r31-extra120.md`/`r31-extra120.json`; `rapport-r31-extra57-lr1e4.md`/`r31-extra57-lr1e4.json`.
+- `reports/rapport-n2-large-24k.md`/`n2-large-24k.json`; `rapport-n2-large-32k.md`/`n2-large-32k.json`.
+- `reports/rapport-n1-40k-20x-16k.md`/`n1-40k-20x-16k.json`; `rapport-n1-40k-20x-16k-seed2.md`/`n1-40k-20x-16k-seed2.json`.
+- Docs updated: `docs/pilotage/en-cours.md` (counts 1233 fiches / 1710 JSON / 166 docs / 114 portes / 8 chapitres; word 1574 after fix), `capacites.md`, `manques.md`, `roadmap.md`, `roadmap-n-natif.md`, `roadmap-r-lecteur.md`, `reports/README.md` (2794 words), `docs/README.md`, `docs/produit/README.md`, `reports/INDEX.md`.
+- Work outputs:
+  - `work/nuit-1218/n2-large-24k/`, `n2-large-32k/`, `n2-3mo/val-{litt,wiki,mix}/`.
+  - `work/nuit-1218/n1-16k/`, `n1-16k-seed2/`.
+  - `work/hors-ligne-8h/r31-extra/` (57 docs, 459 examples), `r31-extra120/` (127 docs, 881 examples), `r31-extra57-lr1e4/`.
+  - Logs `work/hors-ligne-8h/logs/`: `porte-w0.json`, `banc-{oracle,vide,0.6b,30b}.json`, `30b-offline.json`, `harnais-0.6b-offline.json`, `passe-complete-1214.log`.
+- Full gate running logs/registry: `work/portes-1220-14h52/registre.txt`, log `work/hors-ligne-8h/logs/passe-complete-1214.log`.
+
+## Errors and Fixes
+- Qwen3-0.6B chat empty content: fixed with `chat_template_kwargs {"enable_thinking": false}` and enough tokens.
+- Local model returned tool name `" lire"` with leading space: strip tool name in harness.
+- 30B emitted two JSON actions in one response: implemented `extraire_jsons` multi-action loop; 30B benchmark 8/10→9/10 (later 11/12 after real tasks).
+- `NameError: re` in `banc_harnais_local.py` real task: added `import re`.
+- Oracle test failed after doc updated 10→12 tasks (oracle final static “10 tâches”): updated oracle to “12 tâches”; reran oracle 12/12/vide 0/12 and 0.6B/30B.
+- Incomplete heredoc warning for 30B offline test script: script still executed correctly; result OK.
+- `verifie_en_cours.py` flagged `Maintenant` bullet >80 words but commit chain still committed `aa2ca4b19`; fixed bullet and committed `915f7a71a`; validators green.
+- Earlier fixes retained: README budgets trimmed, `docs/README.md` 1001→≤1000, dead `tools/bloc_fonctionnel.py` link etc.
+- Full gate pass must not have repo edits while running (documentation gates may race); only monitor; `a1801d4d` stale-session warnings expected.
+
+## Pending Jobs
+- Background full gate pass job `bash-5401`: `bash tools/toutes-les-portes.sh > work/hors-ligne-8h/logs/passe-complete-1214.log 2>&1`; started ~14:52:31; currently at 37/114 gates, all green, running `porte-greffe` (~6 min at 15:23); registry `work/portes-1220-14h52/registre.txt`; ETA ~16:30–17:00 (sum prior pass 7189 s). Must inspect all reds against `docs/pilotage/references-non-regression.md` (expected tolerated: `indice`, `melange` only; new gate `porte-hors-ligne` should be green).
+- No active N1/N2/R31 training jobs remain; all completed; GPU0/GPU1 free; resource claims released for N1/N2/R31 jobs.
+- Final closure tasks: update state/plan, final synthesis `reports/rapport-hors-ligne-8h.md` + `hors-ligne-8h.json` (planned; would increment counts to 1234/1711 and require README/en-cours/docs count updates), record full-pass result in en-cours/capacites/references if needed, commit/push, wait until ≥18:10 EST, then read goal and mark complete only after evidence and time window.
+
+## Current Work
+- Full gate pass running (37/114 all green at 15:23:49 EST; `porte-gain` 228 s green; `porte-greffe` in progress). Repo tree clean at commit `915f7a71a`; latest commits: `5aa4a6d0d` W0–W3, `1dcc3e3d1` emballage, `fd303ff44` R31 extra57, `50081f096` N2 24k, `ffca8a906` R31 extra120, `8cf1411eb` N1 16k + banc 12, `41e82b763` 30B offline, `8b60b5000` harness+0.6B end-to-end, `e8ecff161` R31 lr1e-4, `457626500` N2 32k, `aa2ca4b19` N1 16k seed2, `915f7a71a` en-cours fix.
+- Current counts: 1233 fiches / 1710 JSON / 166 docs / 114 portes / 8 chapters; `reports/README.md` 2794 words; `en-cours` 1574 words.
+- Latest validations before pass: `verifie_en_cours` green, `revue_documentation` green, `taille_documents` green, `porte-tableaux` green, `verifie_journal`/`verifie_backlog`/`verifier_schemas` green, tests (17) green, `porte-hors-ligne` green.
+
+## Next Step
+- Continue monitoring full gate pass (`sleep 500` + tail registry/log; do not edit repo files until pass finishes); when done inspect reds vs tolerated list, record result, run final validations, create/commit final 8h synthesis if time, then wait until ≥18:10 EST before marking goal complete.
+
+## Critical Context
+- Offline prereqs resolved: Internet works for dev; local Qwen3-0.6B/30B Apache-2.0 with licenses archived; llama.cpp CUDA at `/home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server`; `unshare -rn` works; security policy sandbox/allowlist/no external runtime; A5.4 excluded; stale session `a1801d4d` ignored; 8h window start 10:10, minimum end 18:10 EST.
+- W0/W1/W2/W3 results: gate 6 namespace checks + sockets test green (~2.6 s with 0.6B CPU); 30B under `unshare -rn` health 5 s, response `OK`, external unreachable; harness+0.6B auto-start under `unshare -rn` 2 steps, `lire` note.md, final “Le chat dort et la cle est bleue.”, trace SHA `a9201caa…`; benchmark 12 tasks: oracle 12/12 (0.13 s), vide 0/12, 0.6B 4/12 (25.3 s CPU), 30B 11/12 (21.8 s GPU); only 30B failure `editer_ajout` (model rewrites existing line missing final period/newline); real tasks `reel_lire_titre` (title of `docs/produit/exemples.md` = “Dix exemples d'analyse, commentés”) and `reel_chercher_banc` (12) pass on 30B, fail 0.6B; models Qwen3-30B local not Drave native.
+- R31 results:
+  - neg-only 800: 2 seeds 8/24+8/24, 72/72+72/72, 0 code/cible; at 112 o same primary, `resumer` format 6/6 content 0/6; early400 8/24, 72/72, 0 code content 0/6.
+  - extra57 (57 docs, 459 examples): 9/24+9/24, 72/72, 0 code, resumer content 0/6 citation 3/5, repondre1-2/6, extraire2/1.
+  - extra120 (127 docs, 881 examples): seed1 10/24 but controls 71/72 + 1 code émis `MC-344` wrong_gist doc004 (code cible 0) → primary fail; seed2 9/24 72/72 0 code; mitigated/negative replication.
+  - extra57 lr1e-4: seed1 9/24 72/72 0 code; seed2 9/24 69/72 1 code `LF-953` + 2 “inconu” → negative, keep lr 5e-5.
+  - Conclusion: volume/lr not enough; need reading supervision + refusal conditioning (penalize out-of-gist codes), curriculum/checkpoints; R31 unsolved, test 9–10/24 far from ≥80%.
+- N1 results: 8k seed1 16/61 F1 0.5225 (48/300, 43/500, 198/193), seed2 14/61 F1 0.5165 (43/300, 38/500, 199/192); 16k seed1 19/61 F1 0.5358 (48/300 F1 0.4377, 51/500 F1 0.4058, random 198, lexical 190), seed2 18/61 F1 0.56 (45/300 F1 0.4332, 53/500 F1 0.417, random 199, lexical 192); 16k 2-seed mean 18.5/61 (30.3%) F1 0.548, external 52/500, nature 46.5; replicated positive prereg criterion, 50% exact still far, templates 99.0–99.5/95.0–96.0, N1 classique remains default; next lr/contrastif/24k.
+- N2 results: 8k 3.0255/3.0011; 16k 2.8532/2.8355 (matched 2.9825/2.6571/2.8682); 24k 2.7709/2.7541 (matched 2.9008/2.6627/2.8211); 32k 2.7280/2.7150 (matched 2.8562/2.6846/2.7977); ref10 2.6835/2.7368 (matched 30.686/9.2688/18.5614); 32k test beats ref10 by 0.0218 but val above by 0.0445; gate 2.5 missing ~0.215; `test ≤ val` warning every large run; 3mo seeds 3.5783/3.6374; next 40k/curriculum.
+- Earlier results retained: A5.4 reported/0/2; P0 `Bloc`/guard 176 tests; P1 ring; A6.2 policy; counts/docs state before this window preserved.
+- Full pass timing: prior 113-gate registry sum 7189 s (long gates: indice 841 s, greffe 627 s, vision 592 s, profondeur-routee 527 s, homeostasie 504 s, ocr-scans 415 s, poids-creux 322 s, gain 209 s); expected to take ~2h; don't write repo while running; latest pass started 14:52:31 with 114 gates.
+- Always write status line at start; `en-cours` bullet limit 80 words; explicit `git add`; commit/push milestones; goal remains active until ≥18:10 EST and full pass/final evidence.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `bash tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Les éditions de `main.rs` ont été refusées faute de lecture outillée ; je lis les sections puis je réapplique `mod` + CLI
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "offset": 74, "limit": 60}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "offset": 262, "limit": 28}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+74: 
+75: mod clusters;
+76: mod kimi_k3;
+77: mod drvm;
+78: mod native;
+79: mod liste_h;
+80: mod engine;
+81: mod engram;
+82: mod formats;
+83: mod gguf;
+84: mod list;
+85: mod materiel;
+86: mod model;
+87: mod gpu;
+88: mod placement;
+89: mod tokenizer;
+90: mod topologie;
+91: mod trace_globale;
+92: mod episodique;
+93: mod bus;
+94: mod sha256;
+95: mod rsn;
+96: mod rsn_blocs;
+97: mod cic;
+98: 
+99: use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
+100: use gguf::Gguf;
+101: use list::{dense_bits, BitmapSign, DenseQ4, DenseQ8, FusedSign, PushMat, SignedDelta, SparseK};
+102: use std::time::Instant;
+103: 
+104: fn fmt_bits(b: u64, n: usize) -> String {
+105:     format!("{:8.3} b/poids  ({:7.2} Mo)", b as f64 / n as f64, b as f64 / 8.0 / 1e6)
+106: }
+107: 
+108: 
+109: /// **Le rapport de l'adaptateur hebbien différentiel, en UN SEUL endroit.**
+110: ///
+111: /// Il était posé dans `run_infer` seulement : en `--ppl` il ne s'imprimait pas,
+112: /// donc `D` n'était jamais sauvé, donc le test hors échantillon chargeait un
+113: /// adaptateur NUL et rendait deux perplexités identi
+… [1481 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+262:             (args.get(3).cloned().unwrap_or_default().into_bytes(), "texte".to_string())
+263:         } else {
+264:             let f = match args.get(2) {
+265:                 Some(f) => f.clone(),
+266:                 None => { eprintln!("usage: drave --sha256 FICHIER | --sha256 --texte TEXTE"); std::process::exit(2); }
+267:             };
+268:             let d = std::fs::read(&f).unwrap_or_else(|e| { eprintln!("lecture {f} : {e}"); std::process::exit(2); });
+269:             (d, f)
+270:         };
+271:         println!("{}  {}", sha256::hex_digest(&data), nom);
+272:         return;
+273:     }
+274:     if args.len() < 2 {
+275:         eprintln!("usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]");
+276:         eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");
+277:         eprintln!("       drave <modele> --infer (--ids 1,2,3 | --prompt TEXTE | --ids-file F)");
+278:         eprintln!("             [--n 32] [--temp 0] [--ctx 512] [--threads N]");
+279:         eprintln!("       drave <modele> --ppl FICHI
+… [1089 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Je réapplique le module et les commandes CLI dans `main.rs`, puis je compile les tests Rust P0
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "mod drvm;\nmod native;", "new_string": "mod drvm;\nmod bloc_fonctionnel;\nmod native;"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "fn main() {\n    let mut args: Vec<String> = std::env::args().collect();", "new_string": "fn json_echappe(s: &str) -> String {\n    let mut out = String::new();\n    for c in s.chars() {\n        m … [6973 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    if args.len() < 2 {\n        eprintln!(\"usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]\");", "new_string": "    if args.get(1).map(|s| s.as_str()) == Some(\"--drvm … [611 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml bloc_fonctionnel 2>&1 | tail -80", "description": "Compile and run functional block Rust tests", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+6200 |         let mut attn_idx: Vec<u32> = Vec::with_capacity(ctx);
+     |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_attn_idx`
+
+warning: unused variable: `mg`
+    --> src/model.rs:8669:25
+     |
+8669 |                     let mg = moe.gate[kexp].expert(loc);
+     |                         ^^ help: if this is intentional, prefix it with an underscore: `_mg`
+
+warning: unused variable: `mu`
+    --> src/model.rs:8692:25
+     |
+8692 |                     let mu = moe.up[kexp].expert(loc);
+     |                         ^^ help: if this is intentional, prefix it with an underscore: `_mu`
+
+warning: unused variable: `md`
+    --> src/model.rs:8712:25
+     |
+8712 |                     let md = moe.down[kexp].expert(loc);
+     |                         ^^ help: if this is intentional, prefix it with an underscore: `_md`
+
+warning: variable does not need to be mutable
+    --> src/model.rs:9494:13
+     |
+9494 |         let mut fait = |o: u32, out: &mut Vec<f32>, calcules: &mut Vec<bool>, n: &mut usize| {
+     |             ----^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: value assigned to `p_out` is never read
+    --
+… [1961 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je récupère les 3 erreurs de compilation du nouveau module pour les corriger
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml bloc_fonctionnel 2>&1 | grep -A12 '^error' | head -80", "description": "Show compile errors for functional block module", "timeoutMs": 120000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+error[E0308]: mismatched types
+   --> src/bloc_fonctionnel.rs:548:31
+    |
+548 |             ("bf.b0.h0.bias", &[2usize], vec![0.0; 2]),
+    |                               ^^^^^^^^^ expected an array with a size of 2, found one with a size of 1
+
+error[E0308]: mismatched types
+   --> src/bloc_fonctionnel.rs:550:31
+    |
+550 |             ("bf.b0.h1.bias", &[2usize], vec![0.0; 2]),
+    |                               ^^^^^^^^^ expected an array with a size of 2, found one with a size of 1
+
+error[E0277]: a value of type `Vec<(&str, &[usize], &[f32])>` cannot be built from an iterator over elements of type `(&str, &[usize; 2], &[{float}])`
+   --> src/bloc_fonctionnel.rs:553:54
+    |
+553 |             .map(|(n, s, v)| (*n, *s, v.as_slice())).collect();
+    |                                                      ^^^^^^^ value of type `Vec<(&str, &[usize], &[f32])>` cannot be built from `std::iter::Iterator<Item=(&str, &[usize; 2], &[{float}])>`
+    |
+help: the trait `FromIterator<(&_, &[usize; 2], &[{float}])>` is not implemented for `Vec<(&str, &[usize], &[f32])>`
+      but trait `FromIterator<(&_, &[usize], &[f32])>` is implemented for it
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e
+… [352 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige les fixtures du test Rust (shapes et cas de dimension incohérente) puis relance
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "        let bf_dim = BF_MATRICIEL.replace(r#\"\"nom\":\"h0\",\"activation\":\"relu\"\"#,\n                                          r#\"\"nom\":\"h0\",\"activation\":\"relu\"\"#);\n     … [1979 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml bloc_fonctionnel 2>&1 | tail -30; echo '--- build bin'; cargo build --release --manifest-path drave-core/Cargo.toml 2>&1 | tail -5", "description": "Run new Rust tests and rebuild release binary", "timeoutMs": 300000, "workdir": … [51 caractères tronqués]`
+
+  ```
+|
+ 95 | struct Entree {
+    |        ------ field in this struct
+...
+102 |     jetons: u64,
+    |     ^^^^^^
+
+warning: the `ids:` in this pattern is redundant
+    --> src/main.rs:2095:9
+     |
+2095 |         ids: mut ids, ids_file, prompt, n: n_new, temp, top_p, topk, rep_pen, hist,
+     |         ^^^^^^^^^^^^ help: use shorthand field pattern: `mut ids`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave" test) generated 66 warnings (run `cargo fix --bin "drave" -p drave-core --tests` to apply 38 suggestions)
+    Finished `release` profile [optimized] target(s) in 40.01s
+     Running unittests src/main.rs (drave-core/target/release/deps/drave-2883b962ccfc0848)
+
+running 7 tests
+test drvm::tests::le_moteur_refuse_un_bloc_fonctionnel_non_branche ... ok
+test bloc_fonctionnel::tests::execute_profil_matriciel_et_compare_reference ... ok
+test bloc_fonctionnel::tests::refuse_couche_interne_et_profil_natif ... ok
+test bloc_fonctionnel::tests::trace_surface_et_rejeu_identiques ... ok
+test bloc_fonctionnel::tests::refuse_tenseur_absent_activation_et_dimension ... ok
+test bloc_fonctionnel::tests::refuse_trace_invalide_et_rejeu_hors_tole
+… [465 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris l'outil Python de fixtures/A-B réel et les tests d'intégration CLI du profil exécutable
+
+- **bash** `{"command": "sed -n '90,120p' tools/drvm.py; sed -n '415,470p' tools/drvm.py", "description": "Check TensorSpec and write_drvm signature", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+class DRVMError(ValueError):
+    """Erreur de format DRVM."""
+
+
+@dataclass
+class TensorSpec:
+    name: str
+    data: bytes
+    dtype: str = "f32"
+    shape: tuple[int, ...] = ()
+    bloc: str = ""
+    quant: str | None = None
+    sparsity: float = 0.0
+
+
+@dataclass
+class DrvmFile:
+    manifest: dict[str, Any]
+    _mm: mmap.mmap
+    _fichier: Any
+    payload_offset: int = 0
+    tensors: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    def tensor(self, name: str) -> memoryview:
+        t = self.tensors.get(name)
+        if t is None:
+            raise DRVMError(f"tenseur inconnu : {name}")
+        off = self.payload_offset + int(t["offset"])
+        n = int(t["nbytes"])
+        return memoryview(self._mm)[off:off + n]
+
+
+
+def write_drvm(path: str | os.PathLike, manifest: dict[str, Any],
+               tensors: list[TensorSpec]) -> str:
+    """Écrit un DRVM et retourne le SHA-256 du fichier."""
+    manifest = json.loads(json.dumps(manifest))  # copie
+    manifest.setdefault("format", "DRVM")
+    manifest.setdefault("version", VERSION)
+    if not tensors:
+        raise DRVMError("aucun tenseur")
+    noms = set()
+    specs = []
+    offset = 0
+    for t in tensors:
+        if t
+… [1600 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris `tools/bloc_fonctionnel_exec.py` (fixture, référence f64, A/B réel CLI, refus) et ses tests Python
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", "content": "#!/usr/bin/env python3\n\"\"\"bloc_fonctionnel_exec.py — fixtures DRVM et A/B pour le premier profil exécutable P0.\n\nLe moteur Rust exécute le profil `matriciel` d'un bloc fonctionnel\n(`dra … [14780 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py", "content": "\"\"\"Tests d'intégration du premier profil exécutable P0 (Rust + CLI).\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport os\nimport struct\nimport tempfile\nim … [6811 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance les tests Python du profil exécutable et l'A/B réel 224→2304→224
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_bloc_fonctionnel_executable -v 2>&1 | tail -50", "description": "Run Python integration tests for functional block executor", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+test_ab_reel_224_2304_224 (tools.tests.test_bloc_fonctionnel_executable.TestBlocFonctionnelExecutable.test_ab_reel_224_2304_224) ... ok
+test_outil_ab_reel_rapport (tools.tests.test_bloc_fonctionnel_executable.TestBlocFonctionnelExecutable.test_outil_ab_reel_rapport) ... ok
+test_petit_bloc_execute_trace_rejoue_et_refuse_interne (tools.tests.test_bloc_fonctionnel_executable.TestBlocFonctionnelExecutable.test_petit_bloc_execute_trace_rejoue_et_refuse_interne) ... FAIL
+test_refus_profil_natif_et_entree_non_finie (tools.tests.test_bloc_fonctionnel_executable.TestBlocFonctionnelExecutable.test_refus_profil_natif_et_entree_non_finie) ... ok
+
+======================================================================
+FAIL: test_petit_bloc_execute_trace_rejoue_et_refuse_interne (tools.tests.test_bloc_fonctionnel_executable.TestBlocFonctionnelExecutable.test_petit_bloc_execute_trace_rejoue_et_refuse_interne)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py", line 52, in test_petit_bloc_execute_trace_rejoue_et_refuse_interne
+    self.asser
+… [279 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le petit test compare des poids f32 à une référence f64 (écart 1,5e-9) ; je corrige le seuil, puis je génère l'evidence A/B réel et le fixture
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py", "old_string": "            for a, b in zip(res[\"sortie\"], ref):\n                self.assertAlmostEqual(a, b, places=9)", "new_string": "            for a, b in zip(res[\"sortie\"], ref … [141 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_bloc_fonctionnel_executable 2>&1 | tail -6; mkdir -p work/bloc-fonctionnel-moteur; python3 tools/bloc_fonctionnel_exec.py --fixture-reelle work/bloc-fonctionnel-moteur/base-propre-bf.drvm | head -20; echo '--- inspect'; ./drave-core/target/release/dr … [372 caractères tronqués]`
+
+  ```
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.690s
+
+OK
+--- inspect
+--- ab reel
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", line 301, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", line 284, in main
+    r = ecrire_drvm_reel(a.fixture_reelle, source=a.source, tolerance=a.tolerance)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", line 177, in ecrire_drvm_reel
+    from tools import drvm
+ModuleNotFoundError: No module named 'tools'
+DRVM invalide : lecture : No such file or directory (os error 2)
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", line 301, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", line 288, in main
+    r = ab_reel(binaire=a.binaire, source=a.source, tolerance=a.tolerance)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/b
+… [312 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le script lancé directement n'avait pas la racine dans `sys.path` ; je l'ajoute et relance fixture/A-B réel
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", "old_string": "RACINE = Path(__file__).resolve().parents[1]\nBINAIRE = RACINE / \"drave-core/target/release/drave\"", "new_string": "RACINE = Path(__file__).resolve().parents[1]\nif str(RACINE) not in sys … [101 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/bloc_fonctionnel_exec.py --fixture-reelle work/bloc-fonctionnel-moteur/base-propre-bf.drvm | head -20; echo '--- inspect'; ./drave-core/target/release/drave --drvm-inspect work/bloc-fonctionnel-moteur/base-propre-bf.drvm | head -12; echo '--- ab reel'; python3 tools/bloc_f … [237 caractères tronqués]`
+
+  ```
+{
+ "chemin": "work/bloc-fonctionnel-moteur/base-propre-bf.drvm",
+ "sha256": "ccb22490229175f255b181e72837418f40c95f0066fda0854ab6ba24bad175db",
+ "source": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm",
+ "source_sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+ "modele": "drave-n0",
+ "dimensions": [
+  224,
+  2304,
+  224
+ ]
+}
+--- inspect
+DRVM v0 · 1 blocs · 4 tenseurs · payload 4138880 o · 1 bloc(s) fonctionnel(s)
+  bloc_fonctionnel b0 : surface surface->rsn · profils [matriciel,natif] actif=matriciel · couches [ffn_up:relu,ffn_down:identite] · exposee [surface_entree,surface_sortie] · trace surface=true interne=false · tol=0.0001
+  bloc b0           local_mixer  impl=defaut  tol=0
+  tenseur bf.b0.ffn_up.weight      bloc b0         2064384 o  f32
+  tenseur bf.b0.ffn_up.bias        bloc b0         9216 o  f32
+  tenseur bf.b0.ffn_down.weight    bloc b0         2064384 o  f32
+  tenseur bf.b0.ffn_down.bias      bloc b0         896 o  f32
+--- ab reel
+{
+ "schema": "drave.bloc-fonctionnel-executable-ab",
+ "version": 1,
+ "ok": true,
+ "binaire": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/target/release/drave",
+ "source
+… [1279 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le format des fiches P0 existantes et lance la suite Rust complète avant de rédiger le rapport et les docs
+
+- **bash** `{"command": "sed -n '1,90p' reports/rapport-bloc-fonctionnel-moteur.md; echo '--- json'; head -40 reports/bloc-fonctionnel-moteur.json; echo '--- README entry H/P0'; grep -n 'bloc-fonctionnel\\|Bloc fonctionnel\\|P0' reports/README.md | head -20; echo '--- counting tool'; grep -n 'compte_fiches\\|co … [219 caractères tronqués]`
+
+  ```
+Objet : exposer le champ optionnel `bloc_fonctionnel` dans la structure Rust `Bloc` et poser la première règle moteur/chargeur sur son contrat (surface seule).  
+Question : le contrat `bloc_fonctionnel` est-il conservé structuré dans `Bloc` avec un résumé lisible, sans changer les anciens manifestes, et le moteur refuse-t-il nommément un bloc fonctionnel non encore branché ?  
+Verdict : oui — champ structuré lu et exposé (`Bloc.bloc_fonctionnel: Option<BlocFonctionnel>`, 9 champs), résumé dans `resume()`/`--drvm-inspect`, 176 tests Rust verts, ancien DRVM réel inchangé (diff vide), moteur natif et conversion GGUF refusent nommément un bloc fonctionnel (code 3).  
+Date : 2026-12-19  
+Chiffre : 176 tests Rust verts (0 échec, +1 test et assertions ajoutées, contre 175 avant) ; 19 blocs / 126 tenseurs / 47 259 392 o relus avec un diff de 0 ligne ; DRVM synthétique de 800 o (manifeste 674 o) → 1 bloc fonctionnel exposé (`surface->rsn`, `profils [matriciel,natif]`, `actif=matriciel`, `couches [h0:relu,h1]`, `trace interne=false`, `tol=0.0001`) ; refus moteur et trace interne en code 3.  
+Mesure : `cargo test --release` dans `drave-core` → `test result: ok. 176 passed; 0 failed` ; `cargo 
+… [9286 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml 2>&1 | tail -12; echo '--- python P0'; python3 -m unittest tools.tests.test_bloc_fonctionnel tools.tests.test_drvm_bloc_fonctionnel tools.tests.test_bloc_fonctionnel_executable 2>&1 | tail -6", "description": "Run full Rust and  … [106 caractères tronqués]`
+
+  ```
+test episodique::tests::consolider_est_un_rejeu_deterministe ... ok
+test cic::tests::corpus_sha_et_environnement ... ok
+test rsn_blocs::tests::preuve_executee_et_refus_nommes ... ok
+test cic::tests::corpus_42_verdicts_et_codes ... ok
+test episodique::tests::le_cout_annonce_est_le_cout_paye ... ok
+test materiel::tests::detection_coherente ... ok
+test materiel::tests::plan_dans_les_bornes ... ok
+test engine::tests_gemm::gemm_bat_le_matvec ... ok
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+--- python P0
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 2.467s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests verts (181 Rust, 18 Python P0) ; je génère le JSON/la fiche du profil exécutable et j'actualise les docs P0/DRVF/compteurs
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,time\nsrc=pathlib.Path('work/bloc-fonctionnel-moteur/ab-reel.json')\nd=json.loads(src.read_text())\nfixture=pathlib.Path('work/bloc-fonctionnel-moteur/base-propre-bf.drvm')\nimport hashlib\nfsha=hashlib.sha256(fixture.read_bytes()).hexdigest()\nout= … [5759 caractères tronqués]`
+
+  ```
+json ok 5125
+| [`rapport-native-prof20k-8.md`](rapport-native-prof20k-8.md) | **N2.25** — lr 1e-6 : PPL 2,758, arrêté |
+| [`rapport-native-plafond.md`](rapport-native-plafond.md) | **N2 synthèse** — plafond 2,708, six essais, porte 2,5 |
+| [`07-mesures-couche-commune.md`](07-mesures-couche-commune.md) | hub des 168 mesures de la couche commune (10 parties) |
+| [`fiche-nuit-17-10.md`](fiche-nuit-17-10.md) | synthèse de la nuit du 17–18/10 (couche commune) |
+| [`alignement-verne.md`](alignement-verne.md) | alignement phrase à phrase du *Tour du monde*, validé aux ancres |
+| [`INDEX.md`](INDEX.md) | index exhaustif généré : une ligne par fiche |
+
+## Les fiches du 17/12
+
+- **17/12** — `preuve` Python 42/42 et CIC Rust parité 42/42 : [`rapport-rsn-preuve.md`](rapport-rsn-preuve.md) · [`rapport-rsn-preuve-rust.md`](rapport-rsn-preuve-rust.md) ; N1 [`rapport-n1-neural-adapter.md`](rapport-n1-neural-adapter.md) (9/61) · [`rapport-n1-neural-decode.md`](rapport-n1-neural-decode.md)  · [`rapport-n1-surface-v2.md`](rapport-n1-surface-v2.md) (miroir 28/64) ; N4.9 [`rapport-n4-9-regles-analogues.md`](rapport-n4-9-regles-analogues.md)  ; palier 1 non validé [`palier1-critere-v4.md`](palier1-crite
+… [16649 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rédige la fiche P0 exécutable et mets à jour contrat, format DRVF v4, roadmap/capacités/manques/plan et en-cours
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-executable.md", "content": "Objet : brancher le premier profil exécutable du contrat `bloc_fonctionnel` dans le moteur Rust — profil `matriciel` dense, surface native, trace/rejeu DRVF v4 de surface et re … [7795 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-executable.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# README reports : ajouter le lien (budget 2800)\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('[`H-8h`](rapport-hors-ligne-8h.md).','[`H-8h`](rapport-hors-ligne-8h.md), [`P0 exec`](rapport-bloc-fonctionnel-executable.md).')\np.writ … [7561 caractères tronqués]`
+
+  ```
+docs ok
+--- counts
+fiches/json 1235 1712
+2797 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige le titre v4 inséré inline dans `format-flux.md`, puis je mets à jour le contrat, `en-cours` et le plan
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-flux.md", "offset": 60, "limit": 45}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md", "offset": 74, "limit": 20}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "offset": 1, "limit": 75}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-flux.md</path>
+<type>file</type>
+<content>
+60: 
+61: Encore une échelle par **bloc de 32 canaux**, mais en f16, et des valeurs sur un
+62: octet. C'est **avec perte**, donc la v3 n'est pas le défaut :
+63: 
+64: | | version 2 | version 3 |
+65: |---|---|---|
+66: | trace dense, 512 jetons | 66 370 408 o | **45 079 930 o (−32,1 %)** |
+67: | rejeu `--flux-forcer` | 19,3885 | **19,4029 (+0,074 %)** |
+68: | neurones actifs | 22 008 776 | 21 630 645 (−1,7 % : les valeurs qui s'arrondissent à zéro ne sont pas écrites) |
+69: | erreur par valeur | nulle | RMS **0,085 %** du max de la liste (max 0,394 %) |
+70: 
+71: Le rejeu par LOTS n'accepte pas la v3 (il réinjecte les entiers d'origine, que la
+72: v3 n'a plus) : il le dit au lieu de compter des listes manquantes en silence.
+73: 
+74: Le lecteur lit **les trois versions** (1, 2 et 3) ; une version inconnue est refusée en la
+75: nommant. ## Version 4 — trace de surface d'un bloc fonctionnel (P0)
+76: 
+77: La version 4 est **additive** et réservée aux traces de surface des blocs fonctionnels
+78: (`docs/theorie/blocs-fonctionnels.md`) : elle enregistre les faits aux ports,
+… [2082 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md</path>
+<type>file</type>
+<content>
+74: | **P6 — N1/N2/N3** | la règle de non-fuite de surface reste vérifiée par le chargeur |
+75: 
+76: La porte shell `porte-bloc-fonctionnel.sh` reste à créer (voir [`roadmap.md`](../pilotage/roadmap.md) « Priorités ») ; en attendant, les tests unitaires du prototype doivent couvrir P1–P6.
+77: 
+78: ## 6. Premier pas (mis à jour 19/12)
+79: 
+80: 1. **POC livré** : [`tools/bloc_fonctionnel.py`](../../tools/bloc_fonctionnel.py) et [`tools/tests/test_bloc_fonctionnel.py`](../../tools/tests/test_bloc_fonctionnel.py) (pile 2 couches, profils `matriciel` et `natif`, surface exposée, trace/rejeu de surface, contrôles P1–P6 ; 6 tests verts, `--porte` code 0).
+81: 2. **DRVM/moteur — fait** : champ optionnel validé strictement dans `drave-core/src/drvm.rs` et `tools/drvm.py` (clés fermées, 10 refus nommés, anciens manifestes inchangés) ; **`Bloc.bloc_fonctionnel: Option<BlocFonctionnel>`** structuré (surface, profils, profil actif, couches, surface_exposee, trace, tolérance), résumé dans `Drvm::resume()`/`--drvm-inspect`, garde `Native::open` et `Drvm::en_gguf` refusant no
+… [1331 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-20, 18 h 05 HNE (bilan 8 h livré ; passe complète 114 portes 112/2 ; 1 234 fiches / 1 711 JSON)**
+4: 
+5: > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+6: 
+7: ## Sessions en cours
+8: 
+9: ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
+10: 
+11: - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+12: - **Rôle** : FPGA (A5.4), 40G/ring.
+13: - **Plan** : **A5.4 reporté (décision humaine 19/12)** ; acquis P2-lite/M2-M3 ; retest 4 JTAG/VJTAG/I2C/lien 40G en attente.
+14: - **Ambition** : lien 40G.
+15: - **Stratégie** : mesurer, consigner, isoler.
+16: - **Objectif final** : lien NIC mesuré.
+17: - **Ce qu'elle fait** : **horloge M
+… [9738 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n 'Nom\\|étât\\|Version 4' reports/rapport-bloc-fonctionnel-executable.md docs/implantation/format-flux.md | head -20; cat journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md | tail -8", "description": "Locate typo, v4 heading and plan fields", "workdir": "/home/stephane … [35 caractères tronqués]`
+
+  ```
+reports/rapport-bloc-fonctionnel-executable.md:15:- `BlocFonctionnelMatriciel::executer(entree)` : matmul dense f64, biais, `relu` ou `identite` ; refuse profil non exécuté, dimension fausse, entrée/sortie non finie. Aucune méthode n'expose un étât interne : `verifier_couche` n'accepte que `surface_exposee` et refuse une couche interne en la nommant.
+docs/implantation/format-flux.md:75:nommant. ## Version 4 — trace de surface d'un bloc fonctionnel (P0)
+
+- **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
+- **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire, suites immédiates et harnais hors-ligne
+- **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/produit/hors-ligne.md, docs/README.md, tools de porte hors-ligne + harnais local + banc, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
+- **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_b
+… [331 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le plan de session puis je corrige les docs (v4, contrat, en-cours, plan) et le tiret du rapport
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+1: # Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+2: 
+3: > **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+4: > et passe `État : terminé` quand la session se retire.
+5: 
+6: - **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
+7: - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire, suites immédiates et harnais hors-ligne
+8: - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/produit/hors-ligne.md, docs/README.md, tools de porte hors-ligne + harnais local + banc, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
+9: - **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_banc_harnais_local.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d
+… [312 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'applique les corrections finales de documentation P0 (DRVF v4, contrat, en-cours, plan, compteurs 1235/1712)
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-flux.md", "old_string": "Le lecteur lit **les trois versions** (1, 2 et 3) ; une version inconnue est refusée en la\nnommant. ## Version 4 — trace de surface d'un bloc fonctionnel (P0)\n\nLa version 4 est **addit … [2286 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-flux.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md", "old_string": "## 6. Premier pas (mis à jour 19/12)\n\n1. **POC livré** : [`tools/bloc_fonctionnel.py`](../../tools/bloc_fonctionnel.py) et [`tools/tests/test_bloc_fonctionnel.py`](../../tools/tests/t … [3898 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/blocs-fonctionnels.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-executable.md", "old_string": "Aucune méthode n'expose un étât interne", "new_string": "Aucune méthode n'expose un état interne"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-executable.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 18 h 05 HNE (bilan 8 h livré ; passe complète 114 portes 112/2 ; 1 234 fiches / 1 711 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 19 h 50 HNE (P0 profil exécut … [58 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Plan** : refonte docs (capacités/manques/roadmap/archive) ; P0/M1 DRVM/MLP ; P1 ring hôte ; A6.2/N1/N2/R31 ; suivi A5.4 via session a1801d4d.", "new_string": "- **Plan** : refonte docs (capa … [137 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur (176 tests Rust) ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seu … [1867 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Prochaine action** : passe complète 114 portes faite (corrections rejouées vertes) ; R31 supervision/refus conditionné (pas lr/volume) ; N2 40k/curriculum ; N1 lr/contrastif ou 24k ; P0 prem … [295 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 DRVM/MLP ×6,24 + Bloc/garde (176 tests) ; P1 ring 5 hops bit-exact ; A6.2 (+0,006 PPL) ; R31 lr1e-4 négatif ; N1 16k 2 graines : reel 19/61 et 18/61 (F1 0,536/0,560), exter … [1490 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| fichiers / JSON de résultats | **1234** / **1711** | `reports/*.md` / `reports/*.json` |", "new_string": "| fichiers / JSON de résultats | **1235** / **1712** | `reports/*.md` / `reports/*.jso … [6 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **A — le moteur** | A1–A8 mesurés ; P0 `Bloc`/garde + A/B MLP réel ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2, P2-lite/M2-M3 ; A6.2 ÷10 local + politique quantifiée | **P0** premier profil exéc … [577 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **passe complète 114 portes** faite (corrections rejouées vertes) ; **R31** supervision + refus conditionné ; **N2** 40k/curriculum ; **N1** lr/contrastif ou 24k ; **P0**  … [382 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc … [1310 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -4; python3 tools/taille_documents.py 2>&1 | tail -4; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifier_schemas.py 2>&1 | tail -2; python3 too … [290 caractères tronqués]`
+
+  ```
+en-cours · 1629 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1235 fiche(s) · 1712 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7142 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  journal · 78 jour(s) · 524 session(s) · 5233 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+--- git status
+ M docs/implantation/format-flux.md
+ M docs/implantation/plan-blocs-fpga.md
+ M 
+… [821 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Docs/validateurs verts (1 235 fiches / 1 712 JSON) ; je rejoue les portes ciblées puis je committe et pousse P0
+
+- **bash** `{"command": "PORTES=\"document format etat tableaux sessions bloc-tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -14; echo rc:${PIPESTATUS[0]}; echo '--- status'; git diff --stat; date +%T", "description": "Replay targeted gates after P0 changes", "timeoutMs": 300000, "workdir": "/home/steph … [38 caractères tronqués]`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (6 portes, borne 1800 s) ===
+    journaux : work/portes-1220-19h37
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-format           ✅                           1 s  ✅ porte format verte
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-12-20)
+--- 6 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1220-19h37
+rc:0
+--- status
+ docs/implantation/format-flux.md                   |  12 +
+ docs/implantation/plan-blocs-fpga.md               |   4 +-
+ docs/pilotage/capacites.md                         |   2 +-
+ docs/pilotage/en-cours.md                          |  18 +-
+ docs/pilotage/manques.md                           |   2 +-
+ docs
+… [814 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige l'horodatage, puis je committe et pousse le profil exécutable P0 avec sa fiche et ses tests
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 19 h 50 HNE (P0 profil exécutable matriciel Rust livré ; 1 235 fiches / 1 712 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 19 h 40 HNE (P0 profil exécutable mat … [50 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-20 19:50 EST", "new_string": "- **Heartbeat** : 2026-12-20 19:40 EST"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; git add drave-core/src/bloc_fonctionnel.rs drave-core/src/main.rs tools/bloc_fonctionnel_exec.py tools/tests/test_bloc_fonctionnel_executable.py repo … [1235 caractères tronqués]`

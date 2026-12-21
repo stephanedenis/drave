@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1231 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1232 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -141,6 +141,7 @@
 | [rapport-bilan-nuit.md](rapport-bilan-nuit.md) | Le bilan de la nuit du 14 au 15/11 — le tagger, la base honnête, la phase C/B |
 | [rapport-bilan-semaine.md](rapport-bilan-semaine.md) | Le bilan de la semaine (07 → 15/11) — le produit gagne 3,7 points, Panini est borné, le harnais tient |
 | [rapport-bloc-fonctionnel-drvm.md](rapport-bloc-fonctionnel-drvm.md) | rapport bloc fonctionnel drvm |
+| [rapport-bloc-fonctionnel-executable.md](rapport-bloc-fonctionnel-executable.md) | rapport bloc fonctionnel executable |
 | [rapport-bloc-fonctionnel-moteur.md](rapport-bloc-fonctionnel-moteur.md) | rapport bloc fonctionnel moteur |
 | [rapport-bloc-linguistique.md](rapport-bloc-linguistique.md) | Le bloc linguistique — 398 langues au niveau langue, un contrat pour l'heuristique et le neuronal |
 | [rapport-bloc-preuve.md](rapport-bloc-preuve.md) | Le bloc `preuve` — le monde mathématique a son contrat |

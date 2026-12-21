@@ -75,6 +75,7 @@ const VARS_LUES: &[&str] = &[
 mod clusters;
 mod kimi_k3;
 mod drvm;
+mod bloc_fonctionnel;
 mod native;
 mod liste_h;
 mod engine;
@@ -122,6 +123,160 @@ fn rapport_hebb_diff(mdl: &model::Model) {
 {} canaux-événements sur {} vus ({:.2} %)",
              hd.layer, hd.pas, norme, hd.norme_maj, hd.n_evenements, hd.n_canaux, part);
     if let Ok(c) = std::env::var("DRAVE_HEBB_SAUVER") { hd.sauver(&c); }
+}
+
+fn json_echappe(s: &str) -> String {
+    let mut out = String::new();
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+fn json_vecteur(v: &[f64]) -> String {
+    let xs: Vec<String> = v.iter().map(|x| format!("{x}")).collect();
+    format!("[{}]", xs.join(","))
+}
+
+fn bloc_fonctionnel_executer_cli(args: &[String]) -> i32 {
+    let mut modele: Option<String> = None;
+    let mut bloc: Option<String> = None;
+    let mut entree_s: Option<String> = None;
+    let mut trace: Option<String> = None;
+    let mut couche: Option<String> = None;
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--entree" if i + 1 < args.len() => { entree_s = Some(args[i + 1].clone()); i += 2; }
+            "--trace" if i + 1 < args.len() => { trace = Some(args[i + 1].clone()); i += 2; }
+            "--couche" if i + 1 < args.len() => { couche = Some(args[i + 1].clone()); i += 2; }
+            "--json" => { i += 1; }
+            a if a.starts_with("--") => {
+                eprintln!("option inconnue pour --drvm-bloc-executer : {a}");
+                return 2;
+            }
+            a => {
+                if modele.is_none() { modele = Some(a.to_string()); }
+                else if bloc.is_none() { bloc = Some(a.to_string()); }
+                else {
+                    eprintln!("usage: drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie]");
+                    return 2;
+                }
+                i += 1;
+            }
+        }
+    }
+    let (modele, bloc, entree_s) = match (modele, bloc, entree_s) {
+        (Some(m), Some(b), Some(e)) => (m, b, e),
+        _ => {
+            eprintln!("usage: drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie]");
+            return 2;
+        }
+    };
+    let mut entree = Vec::new();
+    for x in entree_s.split(',') {
+        match x.trim().parse::<f64>() {
+            Ok(v) => entree.push(v),
+            Err(_) => {
+                eprintln!("--entree invalide : « {x} » n'est pas un f64");
+                return 2;
+            }
+        }
+    }
+    let d = match drvm::Drvm::open(&modele) {
+        Ok(d) => d,
+        Err(e) => { eprintln!("{e}"); return 3; }
+    };
+    let bf = match bloc_fonctionnel::charger(&d, &bloc) {
+        Ok(b) => b,
+        Err(e) => { eprintln!("{e}"); return 3; }
+    };
+    let couche_nom = couche.as_deref().unwrap_or("surface_sortie");
+    if let Err(e) = bf.verifier_couche(couche_nom) {
+        eprintln!("{e}");
+        return 3;
+    }
+    let sortie_bloc = match bf.executer(&entree) {
+        Ok(y) => y,
+        Err(e) => { eprintln!("{e}"); return 3; }
+    };
+    let sortie = if couche_nom == "surface_entree" { entree.clone() } else { sortie_bloc.clone() };
+    let mut trace_sha: Option<String> = None;
+    if let Some(p) = &trace {
+        match bloc_fonctionnel::ecrire_trace_surface(std::path::Path::new(p), &entree, &sortie_bloc) {
+            Ok(sha) => trace_sha = Some(sha),
+            Err(e) => { eprintln!("{e}"); return 3; }
+        }
+    }
+    println!(
+        "{{\"schema\":\"drave.bloc-fonctionnel-execution\",\"version\":1,\"bloc\":\"{}\",\"profil\":\"{}\",\"surface_entree\":\"{}\",\"surface_sortie\":\"{}\",\"couche\":\"{}\",\"entree\":{},\"sortie\":{},\"tolerance\":{},\"trace\":{},\"trace_sha256\":{}}}",
+        json_echappe(&bf.bloc_id), json_echappe(&bf.profil),
+        json_echappe(&bf.surface_entree), json_echappe(&bf.surface_sortie),
+        json_echappe(couche_nom), json_vecteur(&entree), json_vecteur(&sortie),
+        bf.tolerance,
+        match &trace { Some(p) => format!("\"{}\"", json_echappe(p)), None => "null".to_string() },
+        match &trace_sha { Some(s) => format!("\"{}\"", s), None => "null".to_string() });
+    0
+}
+
+fn bloc_fonctionnel_rejouer_cli(args: &[String]) -> i32 {
+    let mut pos: Vec<String> = Vec::new();
+    let mut trace_sortie: Option<String> = None;
+    let mut i = 0usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--trace-sortie" if i + 1 < args.len() => { trace_sortie = Some(args[i + 1].clone()); i += 2; }
+            "--json" => { i += 1; }
+            a if a.starts_with("--") => {
+                eprintln!("option inconnue pour --drvm-bloc-rejouer : {a}");
+                return 2;
+            }
+            a => { pos.push(a.to_string()); i += 1; }
+        }
+    }
+    if pos.len() != 3 {
+        eprintln!("usage: drave --drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F]");
+        return 2;
+    }
+    let (modele, bloc, trace) = (&pos[0], &pos[1], &pos[2]);
+    let d = match drvm::Drvm::open(modele) {
+        Ok(d) => d,
+        Err(e) => { eprintln!("{e}"); return 3; }
+    };
+    let rj = match bloc_fonctionnel::rejouer(&d, bloc, std::path::Path::new(trace)) {
+        Ok(r) => r,
+        Err(e) => { eprintln!("{e}"); return 3; }
+    };
+    let sha_orig = match std::fs::read(trace) {
+        Ok(b) => sha256::hex_digest(&b),
+        Err(e) => { eprintln!("lecture trace : {e}"); return 3; }
+    };
+    let mut sha_rejeu: Option<String> = None;
+    if let Some(p) = &trace_sortie {
+        match bloc_fonctionnel::ecrire_trace_surface(std::path::Path::new(p),
+                                                     &rj.entree, &rj.sortie_rejeu) {
+            Ok(s) => sha_rejeu = Some(s),
+            Err(e) => { eprintln!("{e}"); return 3; }
+        }
+    }
+    let identique = match &sha_rejeu { Some(s) => *s == sha_orig, None => false };
+    println!(
+        "{{\"schema\":\"drave.bloc-fonctionnel-rejeu\",\"version\":1,\"bloc\":\"{}\",\"ecart_max\":{},\"tolerance\":{},\"entree\":{},\"sortie_trace\":{},\"sortie_rejeu\":{},\"trace_sha256_original\":\"{}\",\"trace_sha256_rejeu\":{},\"trace_sha256_identique\":{},\"trace_sortie\":{}}}",
+        json_echappe(bloc), rj.ecart_max, rj.tolerance,
+        json_vecteur(&rj.entree), json_vecteur(&rj.sortie_trace), json_vecteur(&rj.sortie_rejeu),
+        sha_orig,
+        match &sha_rejeu { Some(s) => format!("\"{}\"", s), None => "null".to_string() },
+        if identique { "true" } else { "false" },
+        match &trace_sortie { Some(p) => format!("\"{}\"", json_echappe(p)), None => "null".to_string() });
+    0
 }
 
 fn main() {
@@ -271,8 +426,16 @@ fn main() {
         println!("{}  {}", sha256::hex_digest(&data), nom);
         return;
     }
+    if args.get(1).map(|s| s.as_str()) == Some("--drvm-bloc-executer") {
+        std::process::exit(bloc_fonctionnel_executer_cli(&args[2..]));
+    }
+    if args.get(1).map(|s| s.as_str()) == Some("--drvm-bloc-rejouer") {
+        std::process::exit(bloc_fonctionnel_rejouer_cli(&args[2..]));
+    }
     if args.len() < 2 {
         eprintln!("usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]");
+        eprintln!("       drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b [--trace F] [--couche surface_sortie]");
+        eprintln!("       drave --drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F]");
         eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");
         eprintln!("       drave <modele> --infer (--ids 1,2,3 | --prompt TEXTE | --ids-file F)");
         eprintln!("             [--n 32] [--temp 0] [--ctx 512] [--threads N]");

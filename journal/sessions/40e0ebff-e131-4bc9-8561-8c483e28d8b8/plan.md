@@ -6,7 +6,7 @@
 - **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
 - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire, suites immédiates et harnais hors-ligne
 - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/produit/hors-ligne.md, docs/README.md, tools de porte hors-ligne + harnais local + banc, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
-- **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_banc_harnais_local.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`, `work/hors-ligne-8h/`
-- **Heartbeat** : 2026-12-20 18:05 EST
-- **Prochaine action** : bilan 8 h livré (rapport-hors-ligne-8h + JSON, compteurs 1 234/1 711, passe 114 portes 112/2 effectif) ; clôture à ≥18:10 ; A5.4 reporté/en pause
+- **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `drave-core/src/bloc_fonctionnel.rs`, `tools/bloc_fonctionnel_exec.py`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_banc_harnais_local.py`, `tools/tests/test_bloc_fonctionnel_executable.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`, `work/hors-ligne-8h/`
+- **Heartbeat** : 2026-12-20 19:40 EST
+- **Prochaine action** : P0 profil exécutable `matriciel` Rust livré (trace/rejeu DRVF v4 de surface, refus couches internes, A/B réel écart 0,0, 181 tests Rust, 18 Python P0) ; suite : intégration `Native::open`/GGUF modèle complet + profil `natif` + porte shell ; A5.4 reporté/en pause
 - **État** : actif
