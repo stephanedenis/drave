@@ -1,0 +1,327 @@
+{
+ "schema": "drave.fr-rsn-rendement",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "machine": {
+  "cpu_logiques": 40,
+  "modele": "Intel(R) Xeon(R) CPU E5-2687W v3 @ 3.10GHz",
+  "plateforme": "Linux-7.3.0-1-default-x86_64-with-glibc2.44",
+  "python": "3.13.18",
+  "ram_go": 125.8
+ },
+ "dispositif": {
+  "commande": "python3 tools/fr_rsn_parallele.py --mesurer --jobs 1,8,16 --json reports/fr-rsn-rendement.json",
+  "principe": "multiprocessus fork Linux par blocs de paragraphes (table et lexiques hérités en copy-on-write) ; agrégation ordonnée par index ; comparaison stricte au banc T2 séquentiel ; jobs = 1, 8, 16.",
+  "jobs": [
+   1,
+   32
+  ],
+  "limite": null,
+  "taille_bloc": 64,
+  "phase_non_parallelisee": "construction des tables de réalisation (mesurée à part)",
+  "cache_tables": "work/traduction-rsn/cache/tables"
+ },
+ "langues": {
+  "fr": {
+   "n_paragraphes": 4739,
+   "table_entrees": 120,
+   "table_duree_s": 0.0,
+   "runs": {
+    "1": {
+     "resultat": {
+      "langue": "fr",
+      "n_paragraphes_test": 4739,
+      "octets_test": 1106487,
+      "octets_train_table": 3418152,
+      "table": {
+       "entrees": 120,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 4739,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 221214,
+       "couverture_moyenne": 0.6948,
+       "inconnu_moyen": 0.3052,
+       "confiance_moyenne": 0.203,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 4739,
+       "taux_exact": 1.0,
+       "lignes_identiques": 4739,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 44.1386,
+       "lines_structure_identiques": 4739,
+       "taux_lignes_identiques": 1.0,
+       "miroir_hash_identique": 4739,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 17.5253,
+       "delta_semantique_moins_nu": 26.6133
+      }
+     },
+     "wall_eval_s": 29.617,
+     "cpu_s": 29.608,
+     "cpu_par_wall": 1.0,
+     "speedup_vs_1": 1.0,
+     "efficacite": 1.0,
+     "egal_sequentiel_1": true
+    },
+    "32": {
+     "resultat": {
+      "langue": "fr",
+      "n_paragraphes_test": 4739,
+      "octets_test": 1106487,
+      "octets_train_table": 3418152,
+      "table": {
+       "entrees": 120,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 4739,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 221214,
+       "couverture_moyenne": 0.6948,
+       "inconnu_moyen": 0.3052,
+       "confiance_moyenne": 0.203,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 4739,
+       "taux_exact": 1.0,
+       "lignes_identiques": 4739,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 44.1386,
+       "lines_structure_identiques": 4739,
+       "taux_lignes_identiques": 1.0,
+       "miroir_hash_identique": 4739,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 17.5253,
+       "delta_semantique_moins_nu": 26.6133
+      }
+     },
+     "wall_eval_s": 1.901,
+     "cpu_s": 49.677,
+     "cpu_par_wall": 26.13,
+     "speedup_vs_1": 15.58,
+     "efficacite": 0.487,
+     "egal_sequentiel_1": true
+    }
+   },
+   "egal_reference_t2": true,
+   "cache": {
+    "fichier": "work/traduction-rsn/cache/tables/table-fr-857b224e6d7de39d.json",
+    "octets": 3293,
+    "sha256_code": "9b1d8aa140543511390b782b2c21be1621a7b329a608af57038264c5a414a447",
+    "entrees": 120,
+    "duree_construction_froide_s": 12.882,
+    "duree_ecriture_cache_s": 0.0,
+    "duree_chargement_chaud_s": 0.0,
+    "tables_equivalentes": true,
+    "total_froid_1job_s": 42.499,
+    "total_chaud_1job_s": 29.617,
+    "total_froid_dernier_job_s": 14.783,
+    "total_chaud_dernier_job_s": 1.901
+   }
+  },
+  "en": {
+   "n_paragraphes": 5721,
+   "table_entrees": 181,
+   "table_duree_s": 0.0,
+   "runs": {
+    "1": {
+     "resultat": {
+      "langue": "en",
+      "n_paragraphes_test": 5721,
+      "octets_test": 1308551,
+      "octets_train_table": 3948132,
+      "table": {
+       "entrees": 181,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 5721,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 282342,
+       "couverture_moyenne": 0.4358,
+       "inconnu_moyen": 0.5642,
+       "confiance_moyenne": 0.1372,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 5721,
+       "taux_exact": 1.0,
+       "lignes_identiques": 5721,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 49.1363,
+       "lines_structure_identiques": 5406,
+       "taux_lignes_identiques": 0.9449,
+       "miroir_hash_identique": 5721,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 21.6715,
+       "delta_semantique_moins_nu": 27.4648
+      }
+     },
+     "wall_eval_s": 34.566,
+     "cpu_s": 34.548,
+     "cpu_par_wall": 1.0,
+     "speedup_vs_1": 1.0,
+     "efficacite": 1.0,
+     "egal_sequentiel_1": true
+    },
+    "32": {
+     "resultat": {
+      "langue": "en",
+      "n_paragraphes_test": 5721,
+      "octets_test": 1308551,
+      "octets_train_table": 3948132,
+      "table": {
+       "entrees": 181,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 5721,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 282342,
+       "couverture_moyenne": 0.4358,
+       "inconnu_moyen": 0.5642,
+       "confiance_moyenne": 0.1372,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 5721,
+       "taux_exact": 1.0,
+       "lignes_identiques": 5721,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 49.1363,
+       "lines_structure_identiques": 5406,
+       "taux_lignes_identiques": 0.9449,
+       "miroir_hash_identique": 5721,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 21.6715,
+       "delta_semantique_moins_nu": 27.4648
+      }
+     },
+     "wall_eval_s": 2.211,
+     "cpu_s": 59.985,
+     "cpu_par_wall": 27.13,
+     "speedup_vs_1": 15.63,
+     "efficacite": 0.488,
+     "egal_sequentiel_1": true
+    }
+   },
+   "egal_reference_t2": true,
+   "cache": {
+    "fichier": "work/traduction-rsn/cache/tables/table-en-f141bdbdb1ba7a28.json",
+    "octets": 4269,
+    "sha256_code": "9b1d8aa140543511390b782b2c21be1621a7b329a608af57038264c5a414a447",
+    "entrees": 181,
+    "duree_construction_froide_s": 14.51,
+    "duree_ecriture_cache_s": 0.001,
+    "duree_chargement_chaud_s": 0.0,
+    "tables_equivalentes": true,
+    "total_froid_1job_s": 49.076,
+    "total_chaud_1job_s": 34.566,
+    "total_froid_dernier_job_s": 16.721,
+    "total_chaud_dernier_job_s": 2.211
+   }
+  }
+ },
+ "cache": {
+  "dossier": "work/traduction-rsn/cache/tables",
+  "langues": {
+   "fr": {
+    "fichier": "work/traduction-rsn/cache/tables/table-fr-857b224e6d7de39d.json",
+    "octets": 3293,
+    "sha256_code": "9b1d8aa140543511390b782b2c21be1621a7b329a608af57038264c5a414a447",
+    "entrees": 120,
+    "duree_construction_froide_s": 12.882,
+    "duree_ecriture_cache_s": 0.0,
+    "duree_chargement_chaud_s": 0.0,
+    "tables_equivalentes": true
+   },
+   "en": {
+    "fichier": "work/traduction-rsn/cache/tables/table-en-f141bdbdb1ba7a28.json",
+    "octets": 4269,
+    "sha256_code": "9b1d8aa140543511390b782b2c21be1621a7b329a608af57038264c5a414a447",
+    "entrees": 181,
+    "duree_construction_froide_s": 14.51,
+    "duree_ecriture_cache_s": 0.001,
+    "duree_chargement_chaud_s": 0.0,
+    "tables_equivalentes": true
+   }
+  }
+ },
+ "controles": {
+  "egalite_strict_entre_jobs": true,
+  "egalite_strict_reference_t2": {
+   "fr": true,
+   "en": true
+  },
+  "egalite_tables_froide_chaude": {
+   "fr": true,
+   "en": true
+  },
+  "invalidation_code": {
+   "schema": "fr-rsn-table-cache/v2",
+   "cle": "version+langue+sha256(fr_rsn.py,fr_rsn_lex_en.py,fr_rsn_lex_fr.py,traduction_rsn_t2_fr_rsn.py)+sha256(train)",
+   "ecriture": "temporaire + os.replace",
+   "sha256_code": "9b1d8aa140543511390b782b2c21be1621a7b329a608af57038264c5a414a447"
+  },
+  "determinisme_analyse": {
+   "fr": {
+    "n": 50,
+    "identiques": 50
+   },
+   "en": {
+    "n": 50,
+    "identiques": 50
+   }
+  }
+ },
+ "duree_totale_banc_s": 96.23,
+ "limites": [
+  "La construction des tables (12–15 s par langue) reste séquentielle dans ce cycle ; elle peut être mise en cache ou parallélisée en F9-bis.",
+  "Pool fork Linux uniquement (pas de portabilité Windows/macOS testée) ; tables et lexiques hérités en copy-on-write, mémoire par processus non mesurée.",
+  "Gain mesuré sur l'évaluation seule (jobs = 1, 8, 16) ; le speedup inclut la fusion et l'agrégation dans le processus principal.",
+  "Aucune modification du modèle : l'égalité stricte des métriques scientifiques (hors temps) est exigée et contrôlée.",
+  "La machine peut être partagée avec d'autres sessions ; les temps muraux varient, le CPU par wall et le speedup sont des mesures ponctuelles."
+ ]
+}

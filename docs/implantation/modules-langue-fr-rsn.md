@@ -90,7 +90,7 @@ des tables (F9-bis)** : 115/181 entrées sérialisées en JSON (3,1–4,2 Ko), l
 tables strictement équivalentes ; total à chaud 32 jobs **4,12 s** pour 10 460 paragraphes
 (FR 1,86 s + EN 2,26 s), ×22,5 vs séquentiel froid. Détails :
 [`rapport-fr-rsn-rendement.md`](../../reports/rapport-fr-rsn-rendement.md) et
-[`rapport-fr-rsn-rendement-bis.md`](../../reports/rapport-fr-rsn-rendement-bis.md).
+[`rapport-fr-rsn-rendement-bis.md`](../../reports/rapport-fr-rsn-rendement-bis.md). **F9-ter** : clé v2 avec empreinte SHA-256 des sources de table (`fr_rsn.py`, `fr_rsn_lex_en.py`, `fr_rsn_lex_fr.py`, `traduction_rsn_t2_fr_rsn.py`), écriture temporaire + `os.replace` ; T2 courant F7-ter, total à chaud 4,11 s (×22,3 vs 91,6 s froid) ; [`rapport-fr-rsn-rendement-ter.md`](../../reports/rapport-fr-rsn-rendement-ter.md).
 
 ## 5. Hors périmètre / prochaines actions
 

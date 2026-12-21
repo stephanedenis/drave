@@ -254,29 +254,55 @@ def _cpu_machine() -> dict:
     }
 
 
+def _empreinte_code_tables() -> str:
+    """Empreinte SHA-256 des sources qui déterminent la table (invalidation auto)."""
+    fichiers = ("tools/fr_rsn.py", "tools/fr_rsn_lex_en.py", "tools/fr_rsn_lex_fr.py",
+                "tools/traduction_rsn_t2_fr_rsn.py")
+    h = hashlib.sha256()
+    for rel in fichiers:
+        p = RACINE / rel
+        h.update(rel.encode("utf-8"))
+        h.update(b"\0")
+        h.update(p.read_bytes() if p.exists() else b"")
+    return h.hexdigest()
+
+
 def table_avec_cache(langue: str, texte_train: str,
                      cache_dir: pathlib.Path) -> tuple[dict, dict]:
-    """Construit la table, écrit le cache disque, puis la recharge pour mesurer le chaud."""
-    sha = hashlib.sha256(("fr-rsn-table-v1|" + langue + "|" + texte_train).encode()).hexdigest()
+    """Construit la table, écrit le cache disque (atomique), puis la recharge (chaud).
+
+    La clé inclut la version du format, la langue, l'empreinte SHA-256 du code des
+    constructeurs de tables et le SHA-256 du texte d'entraînement : toute modification
+    de code invalide donc automatiquement les anciens fichiers.
+    """
+    empreinte_code = _empreinte_code_tables()
+    sha = hashlib.sha256(("fr-rsn-table-v2|" + langue + "|" + empreinte_code + "|"
+                          + texte_train).encode()).hexdigest()
     chemin = cache_dir / f"table-{langue}-{sha[:16]}.json"
     t0 = time.perf_counter()
     table = t2.table_depuis_textes(texte_train, langue)
     d_froide = time.perf_counter() - t0
-    obj = {"schema": "fr-rsn.table-cache", "version": 1, "langue": langue,
-           "sha256_train": sha, "entrees": len(table),
-           "table": fr_rsn.table_serialisable(table)}
+    obj = {"schema": "fr-rsn.table-cache", "version": 2, "langue": langue,
+           "sha256_code": empreinte_code, "sha256_train": sha,
+           "entrees": len(table), "table": fr_rsn.table_serialisable(table)}
     cache_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
-    chemin.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True,
-                                 separators=(",", ":"), allow_nan=False) + "\n",
-                      encoding="utf-8")
+    temporaire = cache_dir / f".table-{langue}-{os.getpid()}-{time.time_ns()}.tmp"
+    temporaire.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":"), allow_nan=False) + "\n",
+                          encoding="utf-8")
+    os.replace(temporaire, chemin)
     d_ecriture = time.perf_counter() - t0
     t0 = time.perf_counter()
+    obj_lu = json.loads(chemin.read_text(encoding="utf-8"))
+    if obj_lu.get("sha256_code") != empreinte_code:
+        raise fr_rsn.RefusFrRSN("FR_RSN_CACHE", "empreinte de code du cache périmée")
     table_chaude = fr_rsn.charger_table(chemin)
     d_chaude = time.perf_counter() - t0
     equivalentes = fr_rsn._normaliser_table(table) == table_chaude
     return table, {
         "fichier": str(chemin), "octets": chemin.stat().st_size,
+        "sha256_code": empreinte_code,
         "table_froide": table, "duree_froide_s": d_froide, "duree_ecriture_s": d_ecriture,
         "duree_chaude_s": d_chaude, "entrees": len(table),
         "tables_equivalentes": equivalentes, "table_chaude": table_chaude,
@@ -302,6 +328,7 @@ def mesurer(work: pathlib.Path, jobs_list: tuple[int, ...] = (1, 8, 16),
             duree_table = ci["duree_chaude_s"]
             cache_info[langue] = {
                 "fichier": ci["fichier"], "octets": ci["octets"],
+                "sha256_code": ci["sha256_code"],
                 "entrees": ci["entrees"],
                 "duree_construction_froide_s": round(ci["duree_froide_s"], 3),
                 "duree_ecriture_cache_s": round(ci["duree_ecriture_s"], 3),
@@ -384,6 +411,11 @@ def mesurer(work: pathlib.Path, jobs_list: tuple[int, ...] = (1, 8, 16),
             },
             "egalite_tables_froide_chaude": (None if cache_dir is None else {
                 l: cache_info[l]["tables_equivalentes"] for l in cache_info}),
+            "invalidation_code": (None if cache_dir is None else {
+                "schema": "fr-rsn-table-cache/v2",
+                "cle": "version+langue+sha256(fr_rsn.py,fr_rsn_lex_en.py,fr_rsn_lex_fr.py,traduction_rsn_t2_fr_rsn.py)+sha256(train)",
+                "ecriture": "temporaire + os.replace",
+                "sha256_code": cache_info[next(iter(cache_info))]["sha256_code"] if cache_info else None}),
             "determinisme_analyse": {
                 l: langues[l]["runs"][str(jobs_list[0])]["resultat"]["analyse"]["determinisme_echantillon"]
                 for l in langues

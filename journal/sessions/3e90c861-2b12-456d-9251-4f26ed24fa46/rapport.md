@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 6.9 h |
+| Durée | 7.0 h |
 | Tours | 3 |
-| Messages | 352 |
-| Appels d'outils | 440 |
+| Messages | 358 |
+| Appels d'outils | 447 |
 | Fichiers touchés | 12 |
-| Commandes | 390 |
+| Commandes | 396 |
 | Sous-agents | 0 |
-| Commits | 22 |
+| Commits | 23 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -142,7 +142,7 @@ Non, pas encore pleinement — et c'est mesurable.
 
 ### Tour 3 — <goal_round> Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalis … [793 caractères tronqués]
 
-*27 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - bash — Read T2 evaluation loop to refactor parallel version
 - bash — Implement parallel T2 benchmark module and test on 256 paragraphs
@@ -158,11 +158,11 @@ Non, pas encore pleinement — et c'est mesurable.
 - bash — Implement table disk cache and test on 32 paragraphs
 - bash — Run F9-bis cached table benchmark with jobs 1 and 32
 - bash — Read F9-bis cache metrics
-- … et 13 autres
+- … et 20 autres
 
 **Synthèse produite :**
 
-⏵ Correction de la note F8 de la fiche T2, horodatage, et commit F7-ter.
+⏵ Validation finale F9-ter et commit.
 
 ## 3. Travail accompli
 
@@ -225,7 +225,7 @@ Non, pas encore pleinement — et c'est mesurable.
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 350 autres
+- … et 356 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -395,4 +395,5 @@ Non, pas encore pleinement — et c'est mesurable.
 - python3 - <<'PY' import pathlib p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text() t=t.replace('**F1a-quater/F4-bis/F3-T2/F6/F5/F7/F8/F7-bis/F9/F9-bis
 - python3 - <<'PY' import pathlib p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text() t=t.replace('- **Modèle fr-RSN (F8) — fait 21/12** : mots fermés ex
 - FR-RSN F7-ter — MORPHOLOGIE FRANÇAISE ACTIVÉE DANS T2 FR SEULEMENT : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 ET T2 EN 
+- FR-RSN F9-ter — CACHE TABLES V2 FIABLE : INVALIDATION AUTOMATIQUE PAR SHA-256 DU CODE, ÉCRITURE ATOMIQUE, TOTAL À CHAUD 4,11 s POUR 10 460 PARAGRAPHES (×22,3 vs
 

@@ -11840,3 +11840,162 @@ PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec 
 ⏵ Correction de la note F8 de la fiche T2, horodatage, et commit F7-ter.
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-traduction-rsn-t2-fr-rsn.md'); t=p.read_text()\nt=t.replace('> **Mise à jour F8 (21/12)** : FR couverture **0,6948**, nu 17,52, table 115 entrées ; EN inchangé ; voir [`rapport-fr-rsn-fermes-fr.md`](rapport-fr-rsn-fermes- … [2841 caractères tronqués]`
+
+  ```
+en-cours · 1853 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1269 fiche(s) · 1759 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 7528 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5359 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[s/v7 d69c85d5b] FR-RSN F7-ter — MORPHOLOGIE FRANÇAISE ACTIVÉE DANS T2 FR SEULEMENT : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 ET T2 EN INCHANGÉS ; 2 TESTS ; 1 269 FICHES / 1 759 JSON
+ 27 files changed, 448 insertions(+), 92 deletions(-)
+ create mode 100644 reports/fr-rsn-lex-fr-ter.json
+ create mode 100644 reports/rapport-fr-rsn-lex-fr-ter.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte des preuves finales et lecture de l'objectif avant clôture.
+
+- **bash** `{"command": "date '+%H:%M'; git log --oneline -20 | wc -l; git log --oneline -5; git status --short | head -20; python3 tools/verifie_en_cours.py | tail -2; python3 tools/taille_documents.py | tail -2; python3 tools/revue_documentation.py | tail -2; bash tools/porte-fr-rsn.sh | tail -1", "descriptio … [138 caractères tronqués]`
+
+  ```
+17:18
+20
+d69c85d5b FR-RSN F7-ter — MORPHOLOGIE FRANÇAISE ACTIVÉE DANS T2 FR SEULEMENT : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 ET T2 EN INCHANGÉS ; 2 TESTS ; 1 269 FICHES / 1 759 JSON
+9a5eb655e FR-RSN F9-bis — CACHE DISQUE DES TABLES : 3,1–4,2 Ko, LECTURE < 1 ms, TABLES ÉQUIVALENTES ; TOTAL À CHAUD 4,12 s POUR 10 460 PARAGRAPHES (×22,5 vs 92,8 s SÉQUENTIEL FROID, ×7,9 vs 32,4 s PARALLÈLE FROID), ÉGALITÉ STRICTE T2 ; 2 TESTS ; 1 268 FICHES / 1 758 JSON
+9c513dc27 FR-RSN F9 — RENDEMENT T2 PARALLÈLE : ÉVALUATION ×11,64–15,40 FR / ×12,06–15,45 EN SUR 40 THREADS (16–32 JOBS), ÉGALITÉ STRICTE DES MÉTRIQUES T2, TABLES 28,03 s RESTANTES (TOTAL À FROID 92,8 → 32,4 s, ×2,86) ; 1 TEST ; 1 267 FICHES / 1 757 JSON
+a29b2f5c7 FR-RSN F7-bis — MORPHOLOGIE FRANÇAISE RE-MESURÉE APRÈS F8 : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 → 41,21 ET HASH UDHR 1/4 → 0/4 → OPT-IN MAINTENU ; 1 266 FICHES / 1 756 JSON
+eadbda59a FR-RSN F8 — MOTS FERMÉS EXCLUS DU CONTENU FRANÇAIS : F1b SÉMANTIQUE 40,82 → 41,31, COUVERTURE UDHR 71,85 → 75,13 %, T2 FR COUVERTURE 57,28 → 67,74 %, NU 17,52, CODEC 647 100 o ; EN INCHANGÉ ; 30 TESTS ; 1 265
+… [757 caractères tronqués]
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-a4e55e97-8b99-4688-ac62-e8232ba2faec","revision":1,"objective":"Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit.","phase":"active","roundsStarted":1,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du fichier journal de session auto-modifié avant clôture.
+
+- **bash** `{"command": "git diff -- journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md | head -40; git status --short journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/", "description": "Inspect modified session journal file", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+diff --git a/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md b/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+index f48c033f3..f92a4648b 100644
+--- a/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
++++ b/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+@@ -7,7 +7,7 @@
+ | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
+ | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+ | Début | 2026-12-21 10:18 |
+-| Durée | 6.9 h |
++| Durée | 7.0 h |
+ | Tours | 3 |
+ | Messages | 352 |
+ | Appels d'outils | 440 |
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F9-ter : invalidation automatique du cache des tables par empreinte de code et écriture atomique.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn_parallele.py'); s=p.read_text()\ndef rep(old,new,label):\n global s\n assert old in s, 'MISSING '+label\n s=s.replace(old,new,1)\nrep('''def table_avec_cache(langue: str, texte_train: str,\n                     cache_dir: pa … [6696 caractères tronqués]`
+
+  ```
+Ran 1 test in 1.115s
+
+OK
+fr : table 0.0 s ; j1 29.617 s x1.0 ; j32 1.901 s x15.58
+en : table 0.0 s ; j1 34.566 s x1.0 ; j32 2.211 s x15.63
+égalité référence T2 : {'fr': True, 'en': True}
+JSON strict : reports/fr-rsn-rendement-ter.json
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 111, in <module>
+AssertionError
+
+real	1m36,697s
+user	3m19,306s
+sys	0m2,904s
+  ```
+
+### 🤖 Assistant
+
+⏵ F9-ter : inspection du test et des résultats du cache invalidé par empreinte de code.
+
+- **bash** `{"command": "cat tools/tests/test_fr_rsn_parallele.py; python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-rendement-ter.json'))\nprint('controles',r['controles'])\nfor l,v in r['langues'].items():\n print(l,'cache',v.get('cache'))\n for k,run in v['runs'].items(): print(' j',k,'wall',ru … [196 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""test_fr_rsn_parallele.py — banc T2 parallèle : égalité stricte jobs=1 vs jobs=2."""
+from __future__ import annotations
+
+import pathlib
+import sys
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+
+from tools import fr_rsn_parallele as par  # noqa: E402
+from tools import traduction_rsn_t2_fr_rsn as t2  # noqa: E402
+
+
+class TestParallele(unittest.TestCase):
+    def test_egalite_stricte_jobs_1_2(self):
+        train = ["The cat sleeps on the roof. The children are playing in the garden.\n"]
+        tests = [
+            "The cat sleeps on the roof; the children are playing in the garden.\n",
+            "A dog runs in the field and the bird flies.\n",
+            "The man eats bread and the woman drinks water.\n",
+            "It is a sunny day and the children are happy.\n",
+        ]
+        table = t2.table_depuis_textes("\n\n".join(train) + "\n", "en")
+        r1 = par.evaluer_langue_parallele("en", train, tests, jobs=1, table=table, taille_bloc=2)
+        r2 = par.evaluer_langue_parallele("en", train, tests, jobs=2, table=table, taille_bloc=2)
+        s1 = par._scientifique(r1)
+        s2 = par._scienti
+… [2030 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F9-ter : ajout du test cache (2 tests), fiche, pilotage et commit.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_fr_rsn_parallele.py'); t=p.read_text()\nt=t.replace('''import pathlib\nimport sys\nimport unittest''','''import pathlib\nimport sys\nimport tempfile\nimport unittest''')\nold='''if __name__ == \"__main__\":'''\nnew='''   … [24304 caractères tronqués]`
+
+  ```
+Ran 2 tests in 1.211s
+
+OK
+  1267 fiches → reports/INDEX.md
+  en-cours · 1864 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1270 fiche(s) · 1760 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2601 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7538 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5361 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale F9-ter et commit.
+
+- **bash** `{"command": "date '+%H:%M'; python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_en.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_fr.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_paral … [2410 caractères tronqués]`
