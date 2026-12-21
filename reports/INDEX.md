@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1232 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1233 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -143,6 +143,7 @@
 | [rapport-bloc-fonctionnel-drvm.md](rapport-bloc-fonctionnel-drvm.md) | rapport bloc fonctionnel drvm |
 | [rapport-bloc-fonctionnel-executable.md](rapport-bloc-fonctionnel-executable.md) | rapport bloc fonctionnel executable |
 | [rapport-bloc-fonctionnel-moteur.md](rapport-bloc-fonctionnel-moteur.md) | rapport bloc fonctionnel moteur |
+| [rapport-bloc-fonctionnel-porte-natif.md](rapport-bloc-fonctionnel-porte-natif.md) | P0 — profil `natif` événementiel et porte shell `porte-bloc-fonctionnel` (P1–P6) : équivalence bit à bit, 115 portes |
 | [rapport-bloc-linguistique.md](rapport-bloc-linguistique.md) | Le bloc linguistique — 398 langues au niveau langue, un contrat pour l'heuristique et le neuronal |
 | [rapport-bloc-preuve.md](rapport-bloc-preuve.md) | Le bloc `preuve` — le monde mathématique a son contrat |
 | [rapport-boucle-raisonnement.md](rapport-boucle-raisonnement.md) | 27 h dans deux pas de raisonnement — la boucle se paie en délai, pas en jetons |

@@ -84,18 +84,43 @@ class TestBlocFonctionnelExecutable(unittest.TestCase):
             self.assertEqual(rc, 3)
             self.assertIn("dimension d'entrée invalide", err)
 
-    def test_refus_profil_natif_et_entree_non_finie(self):
+    def test_profil_natif_et_refus_inconnu_entree_non_finie(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             modele = td / "natif.drvm"
             ecrire_drvm_executable(modele, _petit(), profil="natif")
-            rc, _, err = lancer(BINAIRE, [
-                "--drvm-bloc-executer", str(modele), "b0", "--entree", "0.5,-1.0"])
-            self.assertEqual(rc, 3)
-            self.assertIn("profil non exécuté", err)
-            self.assertIn("seul matriciel est branché", err)
+            ref = executer_reference(_petit(), [0.5, -1.0])
+            trace = td / "natif.drvf"
+            rc, out, err = lancer(BINAIRE, [
+                "--drvm-bloc-executer", str(modele), "b0", "--entree", "0.5,-1.0",
+                "--trace", str(trace)])
+            self.assertEqual(rc, 0, err)
+            res = json.loads(out)
+            self.assertEqual(res["profil"], "natif")
+            for a, b in zip(res["sortie"], ref):
+                self.assertLessEqual(abs(a - b), 1e-6)
+            rc, out2, err2 = lancer(BINAIRE, [
+                "--drvm-bloc-rejouer", str(modele), "b0", str(trace),
+                "--profil", "natif", "--trace-sortie", str(td / "natif2.drvf")])
+            self.assertEqual(rc, 0, err2)
+            rep = json.loads(out2)
+            self.assertEqual(rep["profil"], "natif")
+            self.assertTrue(rep["trace_sha256_identique"])
             modele2 = td / "ok.drvm"
             ecrire_drvm_executable(modele2, _petit())
+            rc, out_mat, err = lancer(BINAIRE, [
+                "--drvm-bloc-executer", str(modele2), "b0", "--entree", "0.5,-1.0"])
+            self.assertEqual(rc, 0, err)
+            rc, out_nat, err = lancer(BINAIRE, [
+                "--drvm-bloc-executer", str(modele2), "b0", "--profil", "natif",
+                "--entree", "0.5,-1.0"])
+            self.assertEqual(rc, 0, err)
+            self.assertEqual(json.loads(out_mat)["sortie"], json.loads(out_nat)["sortie"])
+            rc, _, err = lancer(BINAIRE, [
+                "--drvm-bloc-executer", str(modele2), "b0", "--profil", "inconnu",
+                "--entree", "0.5,-1.0"])
+            self.assertEqual(rc, 3)
+            self.assertIn("profil inconnu", err)
             rc, _, err = lancer(BINAIRE, [
                 "--drvm-bloc-executer", str(modele2), "b0", "--entree", "nan,1"])
             self.assertEqual(rc, 3)
@@ -143,6 +168,9 @@ class TestBlocFonctionnelExecutable(unittest.TestCase):
         self.assertEqual(r["trace_version"], 4)
         self.assertEqual(r["refus_couche_interne"]["code"], 3)
         self.assertTrue(r["refus_couche_interne"]["nomme"])
+        self.assertLessEqual(r["profil_natif"]["ecart_max_rust_vs_python"], r["tolerance"])
+        self.assertTrue(r["profil_natif"]["trace_sha256_identique"])
+        self.assertTrue(r["profil_natif"]["sha_identique_au_matriciel"])
         json.dumps(r, allow_nan=False)
 
 

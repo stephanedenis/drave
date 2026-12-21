@@ -7,12 +7,12 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 31.4 h |
+| Durée | 33.7 h |
 | Tours | 4 |
-| Messages | 1005 |
-| Appels d'outils | 1291 |
+| Messages | 1040 |
+| Appels d'outils | 1324 |
 | Fichiers touchés | 10 |
-| Commandes | 966 |
+| Commandes | 985 |
 | Sous-agents | 3 |
 | Commits | 6 |
 | Compactages de contexte | 3 |
@@ -144,7 +144,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ### Tour 4 — <goal_round> Objective: "Résoudre complètement le lien 40G A5.4 : diagnostiquer et corriger le lien NIC/AOC, obtenir les … [706 caractères tronqués]
 
-*157 appels d'outils.* Actions notables :
+*190 appels d'outils.* Actions notables :
 
 - job_output
 - bash — Build tiny I2C writer for AOC control byte 93
@@ -160,11 +160,11 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - bash — Show e40 IP parameters in historical and current designs
 - bash — Read our current e40 wrapper/top parameters
 - bash — Read our e40.v generated wrapper parameters
-- … et 102 autres
+- … et 122 autres
 
 **Synthèse produite :**
 
-⏵ Attente compilation e40rst2
+⏵ Attente résultat test QSF0 sur carte 1-3.2
 
 ## 3. Travail accompli
 
@@ -231,7 +231,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 926 autres
+- … et 945 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -359,7 +359,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ## 5. Erreurs rencontrées
 
-25 sorties en erreur ou divergentes. Les premières :
+27 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
 - **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 

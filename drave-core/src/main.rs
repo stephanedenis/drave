@@ -152,12 +152,14 @@ fn bloc_fonctionnel_executer_cli(args: &[String]) -> i32 {
     let mut entree_s: Option<String> = None;
     let mut trace: Option<String> = None;
     let mut couche: Option<String> = None;
+    let mut profil: Option<String> = None;
     let mut i = 0usize;
     while i < args.len() {
         match args[i].as_str() {
             "--entree" if i + 1 < args.len() => { entree_s = Some(args[i + 1].clone()); i += 2; }
             "--trace" if i + 1 < args.len() => { trace = Some(args[i + 1].clone()); i += 2; }
             "--couche" if i + 1 < args.len() => { couche = Some(args[i + 1].clone()); i += 2; }
+            "--profil" if i + 1 < args.len() => { profil = Some(args[i + 1].clone()); i += 2; }
             "--json" => { i += 1; }
             a if a.starts_with("--") => {
                 eprintln!("option inconnue pour --drvm-bloc-executer : {a}");
@@ -167,7 +169,7 @@ fn bloc_fonctionnel_executer_cli(args: &[String]) -> i32 {
                 if modele.is_none() { modele = Some(a.to_string()); }
                 else if bloc.is_none() { bloc = Some(a.to_string()); }
                 else {
-                    eprintln!("usage: drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie]");
+                    eprintln!("usage: drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie] [--profil matriciel|natif]");
                     return 2;
                 }
                 i += 1;
@@ -177,7 +179,7 @@ fn bloc_fonctionnel_executer_cli(args: &[String]) -> i32 {
     let (modele, bloc, entree_s) = match (modele, bloc, entree_s) {
         (Some(m), Some(b), Some(e)) => (m, b, e),
         _ => {
-            eprintln!("usage: drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie]");
+            eprintln!("usage: drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie] [--profil matriciel|natif]");
             return 2;
         }
     };
@@ -199,12 +201,16 @@ fn bloc_fonctionnel_executer_cli(args: &[String]) -> i32 {
         Ok(b) => b,
         Err(e) => { eprintln!("{e}"); return 3; }
     };
+    let profil_nom = match bf.profil_effectif(profil.as_deref()) {
+        Ok(p) => p,
+        Err(e) => { eprintln!("{e}"); return 3; }
+    };
     let couche_nom = couche.as_deref().unwrap_or("surface_sortie");
     if let Err(e) = bf.verifier_couche(couche_nom) {
         eprintln!("{e}");
         return 3;
     }
-    let sortie_bloc = match bf.executer(&entree) {
+    let sortie_bloc = match bf.executer_profil(&entree, &profil_nom) {
         Ok(y) => y,
         Err(e) => { eprintln!("{e}"); return 3; }
     };
@@ -218,7 +224,7 @@ fn bloc_fonctionnel_executer_cli(args: &[String]) -> i32 {
     }
     println!(
         "{{\"schema\":\"drave.bloc-fonctionnel-execution\",\"version\":1,\"bloc\":\"{}\",\"profil\":\"{}\",\"surface_entree\":\"{}\",\"surface_sortie\":\"{}\",\"couche\":\"{}\",\"entree\":{},\"sortie\":{},\"tolerance\":{},\"trace\":{},\"trace_sha256\":{}}}",
-        json_echappe(&bf.bloc_id), json_echappe(&bf.profil),
+        json_echappe(&bf.bloc_id), json_echappe(&profil_nom),
         json_echappe(&bf.surface_entree), json_echappe(&bf.surface_sortie),
         json_echappe(couche_nom), json_vecteur(&entree), json_vecteur(&sortie),
         bf.tolerance,
@@ -230,10 +236,12 @@ fn bloc_fonctionnel_executer_cli(args: &[String]) -> i32 {
 fn bloc_fonctionnel_rejouer_cli(args: &[String]) -> i32 {
     let mut pos: Vec<String> = Vec::new();
     let mut trace_sortie: Option<String> = None;
+    let mut profil: Option<String> = None;
     let mut i = 0usize;
     while i < args.len() {
         match args[i].as_str() {
             "--trace-sortie" if i + 1 < args.len() => { trace_sortie = Some(args[i + 1].clone()); i += 2; }
+            "--profil" if i + 1 < args.len() => { profil = Some(args[i + 1].clone()); i += 2; }
             "--json" => { i += 1; }
             a if a.starts_with("--") => {
                 eprintln!("option inconnue pour --drvm-bloc-rejouer : {a}");
@@ -243,7 +251,7 @@ fn bloc_fonctionnel_rejouer_cli(args: &[String]) -> i32 {
         }
     }
     if pos.len() != 3 {
-        eprintln!("usage: drave --drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F]");
+        eprintln!("usage: drave --drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F] [--profil matriciel|natif]");
         return 2;
     }
     let (modele, bloc, trace) = (&pos[0], &pos[1], &pos[2]);
@@ -251,7 +259,8 @@ fn bloc_fonctionnel_rejouer_cli(args: &[String]) -> i32 {
         Ok(d) => d,
         Err(e) => { eprintln!("{e}"); return 3; }
     };
-    let rj = match bloc_fonctionnel::rejouer(&d, bloc, std::path::Path::new(trace)) {
+    let rj = match bloc_fonctionnel::rejouer_profil(&d, bloc, std::path::Path::new(trace),
+                                                     profil.as_deref()) {
         Ok(r) => r,
         Err(e) => { eprintln!("{e}"); return 3; }
     };
@@ -269,8 +278,8 @@ fn bloc_fonctionnel_rejouer_cli(args: &[String]) -> i32 {
     }
     let identique = match &sha_rejeu { Some(s) => *s == sha_orig, None => false };
     println!(
-        "{{\"schema\":\"drave.bloc-fonctionnel-rejeu\",\"version\":1,\"bloc\":\"{}\",\"ecart_max\":{},\"tolerance\":{},\"entree\":{},\"sortie_trace\":{},\"sortie_rejeu\":{},\"trace_sha256_original\":\"{}\",\"trace_sha256_rejeu\":{},\"trace_sha256_identique\":{},\"trace_sortie\":{}}}",
-        json_echappe(bloc), rj.ecart_max, rj.tolerance,
+        "{{\"schema\":\"drave.bloc-fonctionnel-rejeu\",\"version\":1,\"bloc\":\"{}\",\"profil\":\"{}\",\"ecart_max\":{},\"tolerance\":{},\"entree\":{},\"sortie_trace\":{},\"sortie_rejeu\":{},\"trace_sha256_original\":\"{}\",\"trace_sha256_rejeu\":{},\"trace_sha256_identique\":{},\"trace_sortie\":{}}}",
+        json_echappe(bloc), json_echappe(&rj.profil), rj.ecart_max, rj.tolerance,
         json_vecteur(&rj.entree), json_vecteur(&rj.sortie_trace), json_vecteur(&rj.sortie_rejeu),
         sha_orig,
         match &sha_rejeu { Some(s) => format!("\"{}\"", s), None => "null".to_string() },
@@ -434,8 +443,8 @@ fn main() {
     }
     if args.len() < 2 {
         eprintln!("usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]");
-        eprintln!("       drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b [--trace F] [--couche surface_sortie]");
-        eprintln!("       drave --drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F]");
+        eprintln!("       drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b [--trace F] [--couche surface_sortie] [--profil matriciel|natif]");
+        eprintln!("       drave --drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F] [--profil matriciel|natif]");
         eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");
         eprintln!("       drave <modele> --infer (--ids 1,2,3 | --prompt TEXTE | --ids-file F)");
         eprintln!("             [--n 32] [--temp 0] [--ctx 512] [--threads N]");

@@ -4,7 +4,8 @@
 > passe complète : **20/12 (14 h 52 → 16 h 57) — 114 portes, 109 vertes, 5 rouges** :
 > `indice` (870 s) et `melange` (109 s) tolérées ; 3 transitoires corrigées et rejouées vertes
 > (`lecteur` golds restaurés, `n3-refus` fixtures P0, `sessions` pause/heartbeat) → **112
-> vertes / 2 tolérées après correction**. Le disque porte **114 portes**.
+> vertes / 2 tolérées après correction**. Le disque porte **115 portes** : `porte-bloc-fonctionnel`
+> ajoutée le 20/12 après la passe 114, **verte en 4,1 s** (P1–P6), à inclure dans la prochaine passe.
 > **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
 ## 1. Ce qui se vérifie en une commande

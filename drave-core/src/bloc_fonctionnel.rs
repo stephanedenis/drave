@@ -71,6 +71,7 @@ pub struct BlocFonctionnelMatriciel {
     pub surface_entree: String,
     pub surface_sortie: String,
     pub profil: String,
+    pub profils: Vec<String>,
     pub tolerance: f64,
     pub entree: usize,
     pub sortie: usize,
@@ -154,9 +155,9 @@ pub fn charger(d: &Drvm, bloc_id: &str) -> Result<BlocFonctionnelMatriciel, Erre
         return Err(ErreurDrvm(format!(
             "contrat de surface invalide pour le bloc fonctionnel {bloc_id} (surface seule, trace surface seulement)")));
     }
-    if bf.profil_actif != "matriciel" {
+    if !matches!(bf.profil_actif.as_str(), "matriciel" | "natif") {
         return Err(ErreurDrvm(format!(
-            "profil non exécuté par le premier profil du bloc fonctionnel {bloc_id} : {} (seul matriciel est branché)",
+            "profil non exécuté pour le bloc fonctionnel {bloc_id} : {} (profils branchés : matriciel, natif)",
             bf.profil_actif)));
     }
     if !bf.tolerance.is_finite() || bf.tolerance <= 0.0 {
@@ -222,6 +223,7 @@ pub fn charger(d: &Drvm, bloc_id: &str) -> Result<BlocFonctionnelMatriciel, Erre
         surface_entree: bf.surface_entree.clone(),
         surface_sortie: bf.surface_sortie.clone(),
         profil: bf.profil_actif.clone(),
+        profils: bf.profils.clone(),
         tolerance: bf.tolerance,
         entree, sortie,
         surface_exposee: bf.surface_exposee.clone(),
@@ -230,8 +232,24 @@ pub fn charger(d: &Drvm, bloc_id: &str) -> Result<BlocFonctionnelMatriciel, Erre
 }
 
 impl BlocFonctionnelMatriciel {
-    /// Exécute la pile dense sur une entrée de surface (f64) et retourne la sortie.
-    pub fn executer(&self, entree: &[f64]) -> Result<Vec<f64>, ErreurDrvm> {
+    /// Profil effectif : celui demandé (ou le profil actif du manifeste), qui doit
+    /// être déclaré dans `profils` et branché (`matriciel` ou `natif`).
+    pub fn profil_effectif(&self, profil: Option<&str>) -> Result<String, ErreurDrvm> {
+        let p = profil.unwrap_or(&self.profil);
+        if !self.profils.iter().any(|x| x == p) {
+            return Err(ErreurDrvm(format!(
+                "profil inconnu pour le bloc fonctionnel {} : {p} (profils [{}])",
+                self.bloc_id, self.profils.join(","))));
+        }
+        match p {
+            "matriciel" | "natif" => Ok(p.to_string()),
+            _ => Err(ErreurDrvm(format!(
+                "profil non exécuté pour le bloc fonctionnel {} : {p} (profils branchés : matriciel, natif)",
+                self.bloc_id))),
+        }
+    }
+
+    fn valider_entree(&self, entree: &[f64]) -> Result<(), ErreurDrvm> {
         if !self.surface_exposee.iter().any(|s| s == "surface_sortie") {
             return Err(ErreurDrvm(format!(
                 "surface_sortie non exposée par le bloc fonctionnel {}", self.bloc_id)));
@@ -245,6 +263,10 @@ impl BlocFonctionnelMatriciel {
             return Err(ErreurDrvm(format!(
                 "entrée non finie pour le bloc fonctionnel {}", self.bloc_id)));
         }
+        Ok(())
+    }
+
+    fn executer_matriciel(&self, entree: &[f64]) -> Result<Vec<f64>, ErreurDrvm> {
         let mut x = entree.to_vec();
         for c in &self.couches {
             let mut y = vec![0.0f64; c.sortie];
@@ -258,11 +280,56 @@ impl BlocFonctionnelMatriciel {
             }
             x = y;
         }
-        if x.iter().any(|v| !v.is_finite()) {
+        Ok(x)
+    }
+
+    /// Profil `natif` : listes valuées creuses (indice, valeur) sur les seules
+    /// activations non nulles ; même fonction que le dense, sans les zéros.
+    fn executer_natif(&self, entree: &[f64]) -> Result<Vec<f64>, ErreurDrvm> {
+        let mut events: Vec<(usize, f64)> = entree.iter().enumerate()
+            .filter(|(_, v)| **v != 0.0)
+            .map(|(i, v)| (i, *v)).collect();
+        for c in &self.couches {
+            let mut suivants: Vec<(usize, f64)> = Vec::new();
+            for o in 0..c.sortie {
+                let mut acc = c.biais[o];
+                let row = &c.poids[o * c.entree..(o + 1) * c.entree];
+                for &(i, v) in &events {
+                    acc += row[i] * v;
+                }
+                let y = c.activation.appliquer(acc);
+                if y.to_bits() != 0 {
+                    suivants.push((o, y));
+                }
+            }
+            events = suivants;
+        }
+        let mut y = vec![0.0f64; self.sortie];
+        for (i, v) in events { y[i] = v; }
+        Ok(y)
+    }
+
+    /// Exécute la pile selon le profil demandé (`matriciel` dense ou `natif`
+    /// événementiel) sur une entrée de surface (f64).
+    pub fn executer_profil(&self, entree: &[f64], profil: &str) -> Result<Vec<f64>, ErreurDrvm> {
+        let p = self.profil_effectif(Some(profil))?;
+        self.valider_entree(entree)?;
+        let y = match p.as_str() {
+            "matriciel" => self.executer_matriciel(entree)?,
+            "natif" => self.executer_natif(entree)?,
+            _ => unreachable!(),
+        };
+        if y.iter().any(|v| !v.is_finite()) {
             return Err(ErreurDrvm(format!(
                 "sortie non finie pour le bloc fonctionnel {}", self.bloc_id)));
         }
-        Ok(x)
+        Ok(y)
+    }
+
+    /// Exécute la pile sur le profil actif déclaré par le manifeste.
+    pub fn executer(&self, entree: &[f64]) -> Result<Vec<f64>, ErreurDrvm> {
+        let p = self.profil.clone();
+        self.executer_profil(entree, &p)
     }
 
     /// Seules les couches de surface déclarées sont adressables ; une couche
@@ -391,6 +458,7 @@ pub fn lire_trace_surface(chemin: &Path) -> Result<TraceSurface, ErreurDrvm> {
 
 #[derive(Debug, Clone)]
 pub struct RejeuSurface {
+    pub profil: String,
     pub entree: Vec<f64>,
     pub sortie_rejeu: Vec<f64>,
     pub sortie_trace: Vec<f64>,
@@ -398,12 +466,20 @@ pub struct RejeuSurface {
     pub tolerance: f64,
 }
 
-/// Rejoue une trace de surface sur le même bloc : mêmes entrées, même profil,
-/// sortie comparée à la tolérance déclarée. Refus nommé hors tolérance.
+/// Rejoue une trace de surface sur le même bloc avec le profil actif.
 pub fn rejouer(d: &Drvm, bloc_id: &str, trace: &Path) -> Result<RejeuSurface, ErreurDrvm> {
+    rejouer_profil(d, bloc_id, trace, None)
+}
+
+/// Rejoue une trace de surface sur le même bloc avec un profil choisi (défaut :
+/// profil actif du manifeste) : mêmes entrées, même profil, sortie comparée à la
+/// tolérance déclarée. Refus nommé hors tolérance.
+pub fn rejouer_profil(d: &Drvm, bloc_id: &str, trace: &Path,
+                      profil: Option<&str>) -> Result<RejeuSurface, ErreurDrvm> {
     let bloc = charger(d, bloc_id)?;
+    let p = bloc.profil_effectif(profil)?;
     let t = lire_trace_surface(trace)?;
-    let sortie = bloc.executer(&t.entree)?;
+    let sortie = bloc.executer_profil(&t.entree, &p)?;
     if sortie.len() != t.sortie.len() {
         return Err(ErreurDrvm(format!(
             "rejeu : dimension sortie {} != trace {}", sortie.len(), t.sortie.len())));
@@ -415,7 +491,7 @@ pub fn rejouer(d: &Drvm, bloc_id: &str, trace: &Path) -> Result<RejeuSurface, Er
             "rejeu hors tolérance du bloc fonctionnel {bloc_id} : écart max {ecart_max:e} > {}",
             bloc.tolerance)));
     }
-    Ok(RejeuSurface { entree: t.entree, sortie_rejeu: sortie,
+    Ok(RejeuSurface { profil: p, entree: t.entree, sortie_rejeu: sortie,
                       sortie_trace: t.sortie, ecart_max, tolerance: bloc.tolerance })
 }
 
@@ -496,7 +572,7 @@ mod tests {
     }
 
     #[test]
-    fn refuse_couche_interne_et_profil_natif() {
+    fn refuse_couche_interne_et_profil_inconnu_mais_execute_natif() {
         let dpath = std::env::temp_dir().join("drave_bf_refus_test.drvm");
         ecrire_exemple(&dpath);
         let d = Drvm::open(&dpath).expect("drvm");
@@ -504,6 +580,12 @@ mod tests {
         let e = bloc.verifier_couche("h0").unwrap_err().to_string();
         assert!(e.contains("couche non exposée à la surface"), "{e}");
         bloc.verifier_couche("surface_sortie").expect("surface");
+        let e_inconnu = bloc.profil_effectif(Some("inconnu")).unwrap_err().to_string();
+        assert!(e_inconnu.contains("profil inconnu"), "{e_inconnu}");
+        // P1 : même entrée, natif événementiel == matriciel dense (sans perte).
+        let a = bloc.executer_profil(&[0.5, -1.0], "matriciel").expect("mat");
+        let b = bloc.executer_profil(&[0.5, -1.0], "natif").expect("natif");
+        assert_eq!(a, b, "matriciel {a:?} != natif {b:?}");
         let _ = std::fs::remove_file(&dpath);
 
         let bf_natif = BF_MATRICIEL.replace(r#""profil_actif":"matriciel""#,
@@ -514,8 +596,11 @@ mod tests {
             .map(|(n, s, v)| (*n, *s, v.as_slice())).collect();
         drvm_test(&dpath2, &bf_natif, &refs);
         let d2 = Drvm::open(&dpath2).expect("drvm natif");
-        let e2 = charger(&d2, "b0").unwrap_err().to_string();
-        assert!(e2.contains("profil non exécuté"), "{e2}");
+        let bloc_natif = charger(&d2, "b0").expect("profil natif chargé");
+        assert_eq!(bloc_natif.profil, "natif");
+        let y = bloc_natif.executer(&[0.5, -1.0]).expect("exécution natif");
+        assert!((y[0] - 3.1).abs() < 1e-6, "{y:?}");
+        assert!((y[1] + 2.2).abs() < 1e-6, "{y:?}");
         let _ = std::fs::remove_file(&dpath2);
     }
 

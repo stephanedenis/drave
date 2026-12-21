@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 58.2 h |
-| Tours | 24 |
-| Messages | 1836 |
-| Appels d'outils | 2412 |
-| Fichiers touchés | 160 |
-| Commandes | 1576 |
+| Durée | 60.4 h |
+| Tours | 25 |
+| Messages | 1854 |
+| Appels d'outils | 2471 |
+| Fichiers touchés | 165 |
+| Commandes | 1596 |
 | Sous-agents | 76 |
-| Commits | 70 |
+| Commits | 71 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -51,6 +51,8 @@
 … [160 caractères tronqués]
 - **complete** — 8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sa
 … [160 caractères tronqués]
+- **create** — Continuer en mode autonome du 2026-12-20 ~19:45 EST jusqu'à ≥2026-12-21 08:00 EST : enchaîner des prochaines actions mesurées, écrites, committées et poussées (P0 intégration/profil natif/porte shell, puis R31 supervision/refus conditionné, N2 40k/curriculum, N1 24k/contrastif, validations/portes co
+… [181 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -101,6 +103,8 @@
 **Tour 23** — <goal_round> Objective: "8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sandbox, trace, zéro Internet), W3 banc de tâches repo, W2 outils Drave, docs … [630 caractères tronqués]
 
 **Tour 24** — P0
+
+**Tour 25** — continue jusqu'à 8h demain en mode autonome
 
 ## 2. Déroulé, étape par étape
 
@@ -1012,7 +1016,7 @@ La mission « Drave utilisable sans Internet » a une **base opérationnelle val
 
 ### Tour 24 — P0
 
-*74 appels d'outils.* Actions notables :
+*75 appels d'outils.* Actions notables :
 
 - bash — Inspect P0 contract docs, last commits and current status
 - bash — Inspect Rust DRVM functional block structs and engine guards
@@ -1028,11 +1032,58 @@ La mission « Drave utilisable sans Internet » a une **base opérationnelle val
 - bash — Read Native::open and CLI DRVM command dispatch
 - bash — Inspect DRVF trace writer/reader and test structure
 - bash — Read DRVF format specification and codecs
-- … et 55 autres
+- … et 56 autres
 
 **Synthèse produite :**
 
-⏵ Je corrige l'horodatage, puis je committe et pousse le profil exécutable P0 avec sa fiche et ses tests
+⏵ P0 exécutable livré et poussé (`d6479f535`) : profil `matriciel` Rust, trace/rejeu DRVF v4, refus internes, A/B réel écart 0,0
+
+\## Résultat P0
+
+Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dans le moteur Rust : profil **`matriciel` dense** sur la surface, trace/rejeu **DRVF v4 de surface**, refus nommés des couches internes et du profil `natif`.
+
+\### Ce qui a été ajouté
+- **`drave-core/src/bloc_fonctionnel.rs`** :
+  - `charger(d, bloc_id)` lit les couches depuis le payload DRVM via la convention `bf.<bloc>.<couche>.weight` (shape `[sortie, entree]`, f32) et `bf.<bloc>.<couche>.bias` (shape `[sortie]`, f32) ;
+  - `BlocFonctionnelMatriciel::executer` : matmul dense f64 + biais + `relu`/`identite` ;
+  - `verifier_couche` : seules les surfaces déclarées sont adressables, une couche interne est refusée en la nommant ;
+  - trace/rejeu **DRVF v4 de surface** (`ecrire_trace_surface`, `lire_trace_surface`, `rejouer`) : ports `surface_entree`/`surface_sortie` en f64 exact, sentinelle, validation stricte.
+- **CLI `drave`** :
+  - `--drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie]` ;
+  - `--drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F]`.
+- **Documentation** : contrat [`blocs-fonctionnels.md`](docs/theorie/blocs-fonctionnels.md) et format [`format-flux.md`](docs/implantation/format-flux.md) complétés (DRVF v4 additif, non lu par les flux v1–v3), roadmap/capacités/manques/plan FPGA/en-cours à jour.
+- **Fiche + JSON** : [`reports/rapport-bloc-fonctionnel-executable.md`](reports/rapport-bloc-fonctionnel-executable.md) · [`reports/bloc-fonctionnel-executable.json`](reports/bloc-fonctionnel-executable.json).
+
+\### Résultats mesurés
+- **A/B réel MLP 224→2304→224** (source `work/n2h/base-propre.drvm`) : **écart max Rust vs Python f64 = 0,0** (tolérance 1e-4), **14,523 ms** processus et chargement DRVM compris.
+- **Trace/rejeu** : DRVF v4 de **3 620 o**, SHA original = rejeu = `993ec1cd…e7d9`, écart de rejeu 0, **identique = true**.
+- **Refus** : `--couche ffn_up` → code 3, `couche non exposée à la surface …` ; profil `natif` → `profil non exécuté … (seul matriciel est branché)` ; entrée non finie, dimension fausse, tenseur absent, activation inconnue, dimension incohérente, trace en version 99/tronquée, sortie altérée hors tolérance → refus nommés.
+- **Tests** : `cargo test --release` → **181 passed, 0 failed** (+5 tests Rust) ; tests Python P0 → **18 passed** (+4 CLI/A-B réel).
+… [780 caractères tronqués]
+
+### Tour 25 — continue jusqu'à 8h demain en mode autonome
+
+*58 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Inspect full model DRVM and Native engine structure for P0 integration
+- bash — Inspect GPU state, N2/N1/R31 scripts and resource registry
+- bash — Read Native forward, resource rules and current time
+- bash — Inspect P0 backlog and next tasks
+- bash — Inspect N2 large continuation command and report
+- bash — Inspect N1 and R31 scripts/reports for next experiments
+- bash — Inspect N2 32k launcher, prereg and resource claim CLI
+- bash — Inspect N1 run details and R31 training/eval script interface
+- bash — Inspect R31 docs/SFT code for supervision and refusal conditioning options
+- bash — Verify GPU0/GPU1 are free before starting N2 40k
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
+- bash — Claim GPU0 and launch N2 40k training in background
+- … et 42 autres
+
+**Synthèse produite :**
+
+⏵ Je committe et pousse P0 natif + porte 115 (7 portes ciblées vertes), puis j'attaque R31 supervision/refus conditionné
 
 ## 3. Travail accompli
 
@@ -1047,8 +1098,8 @@ La mission « Drave utilisable sans Internet » a une **base opérationnelle val
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 2 | 20 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 2 | 23 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 4 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 154 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 4 | 162 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
@@ -1114,7 +1165,7 @@ La mission « Drave utilisable sans Internet » a une **base opérationnelle val
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 19 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md` | 7 | 20 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-3mo-seed2.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_3mo_seed2.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-20x.md` | 2 | 0 |
@@ -1194,12 +1245,17 @@ La mission « Drave utilisable sans Internet » a une **base opérationnelle val
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/test_harnais_30b_offline.sh` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/bilan-draft.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-hors-ligne-8h.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs` | 0 | 6 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs` | 1 | 8 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs` | 0 | 15 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-executable.md` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-flux.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_bloc_fonctionnel.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-bloc-fonctionnel.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-porte-natif.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1322,7 +1378,7 @@ La mission « Drave utilisable sans Internet » a une **base opérationnelle val
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1536 autres
+- … et 1556 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1540,4 +1596,5 @@ La mission « Drave utilisable sans Internet » a une **base opérationnelle val
 - FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare)" | tail -3; git push origin s/v7 2>&1 | tail -2; git status -sb | head -4; da
 - BILAN 8H HORS-LIGNE — porte verte + harnais 9 outils + 30B/0.6B bout en bout sous unshare + banc 12 tâches (30B 11/12) + passe 114 portes 112/2 effectif + natif
 - P0 EXÉCUTABLE — profil matriciel dense Rust : tenseurs bf.<bloc>.<couche> (f32), CLI --drvm-bloc-executer/--drvm-bloc-rejouer, trace/rejeu DRVF v4 de surface (S
+- P0 NATIF + PORTE 115 — profil natif événementiel creux (listes des non-nuls) : A/B réel MLP 224→2304→224 écart 0,0, SHA de trace identique au matriciel, rejeu i
 

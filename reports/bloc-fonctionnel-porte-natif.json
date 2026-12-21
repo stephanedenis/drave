@@ -1,0 +1,76 @@
+{
+ "objet": "profil natif evenementiel + porte shell P0 P1-P6 du contrat bloc_fonctionnel",
+ "question": "le profil natif evenementiel egalise-t-il le profil matriciel et la porte shell P0 couvre-t-elle P1-P6 sans silence ?",
+ "verdict": "oui — matrice/natif identiques bit a bit sur le MLP reel 224->2304->224 (ecart 0,0, meme SHA de trace), refus nommes, porte-bloc-fonctionnel verte en 4,1 s ; 115 portes sur le disque",
+ "date": "2026-12-20",
+ "chiffres": {
+  "porte_bloc_fonctionnel_verte": true,
+  "porte_duree_s": 4.1,
+  "portes_disque": 115,
+  "tests_rust_cibles_passes": 7,
+  "tests_python_p0": 18,
+  "p1": true,
+  "p2": true,
+  "p3": true,
+  "p4": true,
+  "p5": true,
+  "p6": true,
+  "ab_reel_ecart_matriciel": 0.0,
+  "ab_reel_ecart_natif": 0.0,
+  "ab_reel_trace_sha": "993ec1cd3431d6b7282ff0295f167f3e3910798568654f4aaaeaf6cda3d7e7d9",
+  "ab_reel_trace_sha_natif": "993ec1cd3431d6b7282ff0295f167f3e3910798568654f4aaaeaf6cda3d7e7d9",
+  "ab_reel_sha_identique_matriciel_natif": true,
+  "ab_reel_rejeu_sha_identique": true,
+  "ab_reel_duree_ms": 14.501,
+  "gate_json": "work/autonomie-1220/porte-bloc-fonctionnel.json"
+ },
+ "mesures": [
+  {
+   "controle": "porte_shell_p0",
+   "commande": "bash tools/porte-bloc-fonctionnel.sh --json ...",
+   "resultat": "P1..P6 true ; 7 tests Rust cibles, 18 tests Python P0 ; 4,1 s",
+   "code": 0
+  },
+  {
+   "controle": "profil_natif_ab_reel",
+   "commande": "python3 tools/bloc_fonctionnel_exec.py --ab-reel --json work/autonomie-1220/ab-reel-natif.json",
+   "resultat": "matriciel ecart 0,0 vs Python f64 ; natif ecart 0,0 ; SHA trace natif = matriciel = 993ec1cd...e7d9 ; rejeu SHA identique",
+   "code": 0
+  },
+  {
+   "controle": "profil_natif_rejeu",
+   "commande": "drave --drvm-bloc-rejouer ... --profil natif --trace-sortie ...",
+   "resultat": "ecart_max 0 ; SHA identique true ; profil natif",
+   "code": 0
+  },
+  {
+   "controle": "refus_internes",
+   "commande": "drave --drvm-bloc-executer ... --couche ffn_up/h0",
+   "resultat": "couche non exposee a la surface ... ; code 3",
+   "code": 3
+  },
+  {
+   "controle": "refus_profil",
+   "commande": "drave --drvm-bloc-executer ... --profil inconnu",
+   "resultat": "profil inconnu ... (profils [matriciel,natif]) ; code 3",
+   "code": 3
+  }
+ ],
+ "refus_nommes": [
+  "profil inconnu pour le bloc fonctionnel b0 : inconnu (profils [matriciel,natif])",
+  "couche non exposee a la surface du bloc fonctionnel b0 : h0 ... les couches internes ne sont pas adressables",
+  "profil non execute pour le bloc fonctionnel b0 : magique (profils branches : matriciel, natif)",
+  "entree non finie pour le bloc fonctionnel b0",
+  "dimension d'entree invalide pour le bloc fonctionnel b0 : 1 != 2",
+  "rejeu hors tolerance du bloc fonctionnel b0 : ecart max ... > 0.0001"
+ ],
+ "dispositif": "CPU seul ; drave-core/src/bloc_fonctionnel.rs (executer_natif evenements creux + profil_effectif), CLI main.rs (--profil), tools/porte_bloc_fonctionnel.py + tools/porte-bloc-fonctionnel.sh, tools/bloc_fonctionnel_exec.py, tests Python/Rust P0 ; source work/n2h/base-propre.drvm ; aucun acces Internet",
+ "limites": [
+  "le profil natif est un chemin evenementiel dense sans perte (listes (indice,valeur) des non-nuls), pas encore un noyau quantifie/creux GPU/FPGA",
+  "la porte P0 reste sur le MLP b0 224->2304->224 et un petit bloc synthetique ; pas de modele complet ni de corpus",
+  "integration Native::open / Drvm::en_gguf d un modele complet toujours en reste ; pas de porte-bloc-fonctionnel.sh dans la passe complete 114 (ajoutee apres, a passer dans la prochaine passe)",
+  "une seule entree deterministe pour l A/B reel ; pas de gold humain"
+ ],
+ "prochaine_action": "integrer le profil executable au modele complet (Native::open/GGUF), etendre l A/B a un corpus et aux noyaux GPU/FPGA ; passer la porte 115 dans la prochaine passe complete",
+ "date_mesure": "2026-12-20T21:46:35-0500"
+}

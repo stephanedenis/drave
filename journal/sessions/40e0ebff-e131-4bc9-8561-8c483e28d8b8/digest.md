@@ -50454,3 +50454,818 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0eb
   ```
 
 - **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; git add drave-core/src/bloc_fonctionnel.rs drave-core/src/main.rs tools/bloc_fonctionnel_exec.py tools/tests/test_bloc_fonctionnel_executable.py repo … [1235 caractères tronqués]`
+
+  ```
+en-cours · 1629 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1235 fiche(s) · 1712 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+ create mode 100644 drave-core/src/bloc_fonctionnel.rs
+ create mode 100644 reports/bloc-fonctionnel-executable.json
+ create mode 100644 reports/rapport-bloc-fonctionnel-executable.md
+ create mode 100644 tools/bloc_fonctionnel_exec.py
+ create mode 100644 tools/tests/test_bloc_fonctionnel_executable.py
+RC:0
+To github.com:stephanedenis/drave.git
+   e32bb824d..d6479f535  s/v7 -> s/v7
+PUSH:0
+--- post
+  revue de documentation · 1235 fiche(s) · 1712 JSON · 166 doc(s) · 114 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+## s/v7...origin/s/v7
+19:42:04
+[stderr]
+  ✅ index : aucun fait stagé san
+… [6 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ P0 exécutable poussé (`d6479f535`) ; je rejoue les portes d'état/document après commit pour clore proprement
+
+- **bash** `{"command": "PORTES=\"etat tableaux sessions document\" bash tools/toutes-les-portes.sh 2>&1 | tail -10; echo rc:${PIPESTATUS[0]}; git status -sb | head -4; git log --oneline -1; date +%T", "description": "Verify post-commit gates and clean tree", "timeoutMs": 180000, "workdir": "/home/stephane/Data … [30 caractères tronqués]`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (5 portes, borne 1800 s) ===
+    journaux : work/portes-1220-19h42
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           1 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-12-20)
+--- 5 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1220-19h42
+rc:0
+## s/v7...origin/s/v7
+d6479f535 P0 EXÉCUTABLE — profil matriciel dense Rust : tenseurs bf.<bloc>.<couche> (f32), CLI --drvm-bloc-executer/--drvm-bloc-rejouer, trace/rejeu DRVF v4 de surface (SHA identique), refus couches internes/profil natif ; A/B réel MLP 224→2304→224 écart max 0,0 vs Python f64, 14,5 ms processus compris ; 181 tests Rust (+5), 18 tests Python P0 (+4) ; 1 235 fiches / 1 712 JSO
+… [10 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ P0 exécutable livré et poussé (`d6479f535`) : profil `matriciel` Rust, trace/rejeu DRVF v4, refus internes, A/B réel écart 0,0
+
+## Résultat P0
+
+Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dans le moteur Rust : profil **`matriciel` dense** sur la surface, trace/rejeu **DRVF v4 de surface**, refus nommés des couches internes et du profil `natif`.
+
+### Ce qui a été ajouté
+- **`drave-core/src/bloc_fonctionnel.rs`** :
+  - `charger(d, bloc_id)` lit les couches depuis le payload DRVM via la convention `bf.<bloc>.<couche>.weight` (shape `[sortie, entree]`, f32) et `bf.<bloc>.<couche>.bias` (shape `[sortie]`, f32) ;
+  - `BlocFonctionnelMatriciel::executer` : matmul dense f64 + biais + `relu`/`identite` ;
+  - `verifier_couche` : seules les surfaces déclarées sont adressables, une couche interne est refusée en la nommant ;
+  - trace/rejeu **DRVF v4 de surface** (`ecrire_trace_surface`, `lire_trace_surface`, `rejouer`) : ports `surface_entree`/`surface_sortie` en f64 exact, sentinelle, validation stricte.
+- **CLI `drave`** :
+  - `--drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie]` ;
+  - `--drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F]`.
+- **Documentation** : contrat [`blocs-fonctionnels.md`](docs/theorie/blocs-fonctionnels.md) et format [`format-flux.md`](docs/implantation/format-flux.md) complétés (DRVF v4 additif, non lu par les flux v1–v3), roadmap/capacités/manques/plan FPGA/en-cours à jour.
+- **Fiche + JSON** : [`reports/rapport-bloc-fonctionnel-executable.md`](reports/rapport-bloc-fonctionnel-executable.md) · [`reports/bloc-fonctionnel-executable.json`](reports/bloc-fonctionnel-executable.json).
+
+### Résultats mesurés
+- **A/B réel MLP 224→2304→224** (source `work/n2h/base-propre.drvm`) : **écart max Rust vs Python f64 = 0,0** (tolérance 1e-4), **14,523 ms** processus et chargement DRVM compris.
+- **Trace/rejeu** : DRVF v4 de **3 620 o**, SHA original = rejeu = `993ec1cd…e7d9`, écart de rejeu 0, **identique = true**.
+- **Refus** : `--couche ffn_up` → code 3, `couche non exposée à la surface …` ; profil `natif` → `profil non exécuté … (seul matriciel est branché)` ; entrée non finie, dimension fausse, tenseur absent, activation inconnue, dimension incohérente, trace en version 99/tronquée, sortie altérée hors tolérance → refus nommés.
+- **Tests** : `cargo test --release` → **181 passed, 0 failed** (+5 tests Rust) ; tests Python P0 → **18 passed** (+4 CLI/A-B réel). Fixture persistante : `work/bloc-fonctionnel-moteur/base-propre-bf.drvm` (SHA `ccb22490…75db`).
+- **Validations** : `revue_documentation`, `taille_documents`, `porte-document`, `porte-format`, `porte-etat`, `porte-tableaux`, `porte-sessions` vertes ; compteurs **1 235 fiches / 1 712 JSON**, arbre propre, commit **`d6479f535`** poussé sur `s/v7`.
+
+### Limites / suite
+Le profil est encore une **surface autonome** : `Native::open` et `Drvn::en_gguf` refusent toujours nommément un bloc fonctionnel dans un modèle complet ; seuls `matriciel` dense (`relu`/`identite`) est branché ; pas encore de porte shell `porte-bloc-fonctionnel.sh`. Prochaine action : intégrer ce profil au modèle complet, brancher le profil `natif`, créer la porte shell et étendre l'A/B au corpus/GPU/FPGA.
+
+
+## Tour 25
+
+### 👤 Utilisateur
+
+continue jusqu'à 8h demain en mode autonome
+
+### 🤖 Assistant
+
+⏵ Je crée le goal autonome jusqu'à 08:00 demain et j'enchaîne P0 (intégration/porte shell) puis R31/N2/N1 mesurés et validés
+
+- **create_goal** `{"objective": "Continuer en mode autonome du 2026-12-20 ~19:45 EST jusqu'à ≥2026-12-21 08:00 EST : enchaîner des prochaines actions mesurées, écrites, committées et poussées (P0 intégration/profil natif/porte shell, puis R31 supervision/refus conditionné, N2 40k/curriculum, N1 24k/contrastif, valida … [223 caractères tronqués]`
+
+> **Objectif** (create) : Continuer en mode autonome du 2026-12-20 ~19:45 EST jusqu'à ≥2026-12-21 08:00 EST : enchaîner des prochaines actions mesurées, écrites, committées et poussées (P0 intégration/profil natif/porte shell, puis R31 supervision/refus conditionné, N2 40k/curriculum, N1 24k/contrastif, validations/portes complètes), sans intervention humaine, en respectant AGENTS.md, avec état persistant dans work/autonomie-1220/ ; ne marquer complete qu'après ≥08:00 EST et validations/commits à jour.
+
+
+  ```
+{"goal":{"id":"goal-8ee511e2-9f0a-4261-9fd4-9aaa3ae7ce98","revision":1,"objective":"Continuer en mode autonome du 2026-12-20 ~19:45 EST jusqu'à ≥2026-12-21 08:00 EST : enchaîner des prochaines actions mesurées, écrites, committées et poussées (P0 intégration/profil natif/porte shell, puis R31 supervision/refus conditionné, N2 40k/curriculum, N1 24k/contrastif, validations/portes complètes), sans intervention humaine, en respectant AGENTS.md, avec état persistant dans work/autonomie-1220/ ; ne marquer complete qu'après ≥08:00 EST et validations/commits à jour.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ J'inspecte le modèle complet `base-propre.drvm` et `Native::open/forward` pour cadrer l'intégration P0, tout en préparant l'état autonome
+
+- **bash** `{"command": "mkdir -p work/autonomie-1220; python3 - <<'PY'\nimport json,pathlib,time\netat={\n 'mission':'poursuite autonome jusqu a 2026-12-21 08:00 EST',\n 'debut':'2026-12-20T19:45:00-05:00','fin_minimale':'2026-12-21T08:00:00-05:00',\n 'statut':'en_cours','tache_courante':'P0 suite : integratio … [1293 caractères tronqués]`
+
+  ```
+model {'architecture': {'d_model': 224, 'early_blocks': [1, 3, 5], 'expert_hidden': 288, 'kind': 'drave-n0', 'kwta': 0.25, 'n_blocks': 6, 'n_experts': 8, 'n_heads': 4, 'thought_steps': 2, 'top_k': 2, 'vocab': 256, 'window': 256}, 'name': 'drave-n0', 'parametres': 11814792, 'tokenizer': {'kind': 'bytes', 'vocab': 256}}
+arch keys ['architecture', 'name', 'parametres', 'tokenizer']
+graph blocs [('input', 'input'), ('b0', 'local_mixer'), ('local0', 'early_head'), ('b1', 'local_mixer'), ('local1', 'early_head'), ('b2', 'local_mixer'), ('local2', 'early_head'), ('b3', 'local_mixer'), ('local3', 'early_head'), ('b4', 'local_mixer'), ('local4', 'early_head'), ('b5', 'local_mixer'), ('local5', 'early_head'), ('early0', 'early_head'), ('early1', 'early_head'), ('early2', 'early_head'), ('bridge', 'bridge'), ('thought', 'thought'), ('output', 'output')]
+head/thought/bridge {'steps': 2} None
+tensors sample ['blocks.0.ffn.down.bias', 'blocks.0.ffn.down.weight', 'blocks.0.ffn.gate.bias', 'blocks.0.ffn.gate.weight', 'blocks.0.ffn.router.bias', 'blocks.0.ffn.router.weight', 'blocks.0.ffn.up.bias', 'blocks.0.ffn.up.weight', 'blocks.0.ln1.bias', 'blocks.0.ln1.weight', 'blocks.0.ln2.bias', 'blocks.0.
+… [9582 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- work n2h scripts'; ls -l tools/*n2* tools/*large* 2>/dev/null | head -30; echo '--- recent N2 32k commands/logs'; ls -l work/nuit-1218/n2-large-32k/ | head -20; cat work/nuit-1218/n2-large-32k/rapport.json 2>/dev/null | head -30; echo '--- N1 16k seed2 dir'; ls -l work/nuit-12 … [575 caractères tronqués]`
+
+  ```
+--- work n2h scripts
+-rw-------. 1 stephane stephane 18438 18 déc 12:31 tools/a62_int4_robustesse_en2.py
+-rw-------. 1 stephane stephane 20314 18 déc 19:33 tools/corpus_propre_large.py
+-rw-------. 1 stephane stephane  8898 31 oct 17:57 tools/eval_n2_budget.py
+-rw-------. 1 stephane stephane  6787  1 nov 07:17 tools/eval_n2_propre.py
+-rwxr-xr-x. 1 stephane stephane  3676 31 oct 16:37 tools/eval_n2.py
+-rw-------. 1 stephane stephane 35386 18 déc 23:59 tools/n2_large_diagnostic.py
+-rw-------. 1 stephane stephane 35386 18 déc 23:59 tools/n2_large_diagnostic.py
+-rw-------. 1 stephane stephane 47249 17 déc 10:08 tools/n2_plongement_probe.py
+-rw-r--r--. 1 stephane stephane 25399 17 déc 09:35 tools/n2_plongement.py
+-rw-r--r--. 1 stephane stephane 23303 17 déc 08:55 tools/porte_n2.py
+-rwxr-xr-x. 1 stephane stephane  6518 17 déc 08:55 tools/porte-n2.sh
+--- recent N2 32k commands/logs
+total 1109000
+-rw-r--r--. 1 stephane stephane 567761628 20 déc 13:54 142m_large_32k.drvm
+-rw-r--r--. 1 stephane stephane 567785444 20 déc 13:54 142m_large_32k.pt
+-rw-r--r--. 1 stephane stephane       570 20 déc 13:54 142m_large_32k.pt.json
+-rw-r--r--. 1 stephane stephane       156 20 déc 13:55 courbe.json
+-rw-r-
+… [3120 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '250,430p' drave-core/src/native.rs; echo '--- resource usage guide'; grep -n 'GPU\\|ressources\\|claim' docs/methode/ressources.md | head -50; echo '--- gates list count'; ls tools/porte-*.sh | wc -l; date +%T", "description": "Read Native forward, resource rules and current tim … [65 caractères tronqués]`
+
+  ```
+fn ffn(&self, x: &[f32], b: usize, p: Profil) -> Vec<f32> {
+        let c = &self.cfg;
+        self.appels_ffn.fetch_add(1, Ordering::Relaxed);
+        let rout = self.matvec(p, &format!("blocks.{b}.ffn.router.weight"),
+                              &format!("blocks.{b}.ffn.router.bias"), x, c.n_experts);
+        let mut idx: Vec<usize> = (0..c.n_experts).collect();
+        idx.sort_by(|&a, &z| rout[z].partial_cmp(&rout[a]).unwrap());
+        idx.truncate(c.top_k);
+        self.experts_actifs.fetch_add(idx.len(), Ordering::Relaxed);
+        let mx = idx.iter().map(|&e| rout[e]).fold(f32::NEG_INFINITY, f32::max);
+        let ex: Vec<f32> = idx.iter().map(|&e| (rout[e] - mx).exp()).collect();
+        let se: f32 = ex.iter().sum();
+        let g = self.matvec(p, &format!("blocks.{b}.ffn.gate.weight"),
+                            &format!("blocks.{b}.ffn.gate.bias"), x, c.n_experts * c.expert_hidden);
+        let u = self.matvec(p, &format!("blocks.{b}.ffn.up.weight"),
+                            &format!("blocks.{b}.ffn.up.bias"), x, c.n_experts * c.expert_hidden);
+        let mut h = vec![0.0f32; c.n_experts * c.expert_hidden];
+        let k = ((c.expert_hidden as f64 * c.kwta).round
+… [9160 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je consulte le backlog P0 et les tâches suivantes pour choisir les prochains incréments mesurables pendant la nuit
+
+- **bash** `{"command": "grep -Rni 'P0\\|bloc fonctionnel' docs/pilotage/backlog | head -40; echo '--- docs plan P0'; grep -n 'P0\\|premier profil\\|modèle complet\\|profil natif\\|porte-bloc' docs/pilotage/roadmap.md docs/theorie/blocs-fonctionnels.md docs/implantation/plan-blocs-fpga.md | head -60; echo '---  … [221 caractères tronqués]`
+
+  ```
+docs/pilotage/backlog/R03-banc-lecture-rapide.md:3:> **Statut** : mesurée · **Priorité** : P0 · **Programme** : R · **Dépend de** : R01, R02
+docs/pilotage/backlog/R02-controleur-lecture.md:3:> **Statut** : mesurée · **Priorité** : P0 · **Programme** : R · **Dépend de** : R01 (son schéma de manifeste)
+docs/pilotage/backlog/R01-graphe-document.md:3:> **Statut** : mesurée · **Priorité** : P0 · **Programme** : R · **Dépend de** : —
+docs/pilotage/backlog/I01-formats.md:3:> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : —
+docs/pilotage/backlog/I02-actions.md:3:> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : —
+docs/pilotage/backlog/I03-interaction.md:3:> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I02
+docs/pilotage/backlog/I10-interfaces.md:3:> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I01, I02, I03
+docs/pilotage/backlog/index.md:40:**P0** = prochaine action non bloquée ; **P1** = après P0 ou dépend d'une ligne en cours ; **P2** = utile mais
+docs/pilotage/backlog/index.md:51:| R01 | [Graphe de document et registre de régions](R01-graphe-document.md) | me
+… [9944 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- N2 training commands'; grep -Rni 'n2_large\\|large-32k\\|large_32k\\|32k' tools/n2_large_diagnostic.py reports/rapport-n2-large-32k.md | head -40; echo '--- N2 report'; sed -n '1,100p' reports/rapport-n2-large-32k.md; echo '--- N2 script args'; grep -n 'add_argument\\|def main … [172 caractères tronqués]`
+
+  ```
+--- N2 training commands
+tools/n2_large_diagnostic.py:2:"""n2_large_diagnostic.py — audit du split val/test propre et sous-corpus apparié 3,24 Mo.
+tools/n2_large_diagnostic.py:17:  python3 tools/n2_large_diagnostic.py audit --json work/n2-large-diagnostic/audit.json
+tools/n2_large_diagnostic.py:18:  python3 tools/n2_large_diagnostic.py sous-corpus --json work/n2-large-diagnostic/sous-corpus.json
+tools/n2_large_diagnostic.py:19:  python3 tools/n2_large_diagnostic.py tout   # écrit reports/n2-large-diagnostic.json
+reports/rapport-n2-large-32k.md:1:# N2 large 32k — val 2,7280 / test 2,7150 : le test bat la référence 10 époques, la val reste au-dessus, porte 2,5 non atteinte
+reports/rapport-n2-large-32k.md:5:- **Mesure** : `work/hors-ligne-8h/lancer_n2_large_32k.sh` — `work/n2ac/entrainer_rope.py` 142 M q28 RoPE, init poids 24k (`work/nuit-1218/n2-large-24k/142m_large_24k.pt`, optimiseur réinitialisé), corpus local `data/corpus_propre_large/` + canal, seq/window 512, lot 8, lr 1e-4, graine 1, **8 000 pas supplémentaires** (4 519,4 s), total 32 000 pas (~4,51 époques) ; `porte-n2 --mode mesure`, `eval_longueurs.py --rope`, val appariée litt/wiki/mix ; JSON strict [`n2-large-32k.json`](n
+… [3579 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- N1 training scripts'; ls tools/*n1* 2>/dev/null | head -30; grep -Rni 'n1_40k\\|n1-neural\\|q28_nat10' reports/rapport-n1-40k-20x-16k.md tools/*.py | head -40; echo '--- N1 report'; sed -n '1,80p' reports/rapport-n1-40k-20x-16k.md; echo '--- R31 report'; sed -n '1,70p' reports … [162 caractères tronqués]`
+
+  ```
+--- N1 training scripts
+tools/n1_decodage_beam.py
+tools/n1_decodage_roles.py
+tools/n1_decodage_souschaines.py
+tools/n1_neural_adapter.py
+tools/n1_neural_decode.py
+tools/n1_neural_naturel.py
+tools/n1_neural_rsn.py
+tools/n1_surface_neutre.py
+tools/n1_surface.py
+reports/rapport-n1-40k-20x-16k.md:5:- **Mesure** : `tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt --train work/n1-naturel-20x/train_mix20.jsonl --pas 16000 --lr 1e-5 --seed 1 --device cuda --maxlen 300` (3 129,7 s) puis 5 évals `eval` (max_octets 320) ; JSON strict [`n1-40k-20x-16k.json`](n1-40k-20x-16k.json) ; pré-enregistrement `work/hors-ligne-8h/prereg-n1-16k.md`.
+tools/n1_decodage_beam.py:19:      --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt \\
+tools/n1_decodage_beam.py:20:      --data work/n1-neural/test_reel_64.jsonl --limite 61 --largeur 4 \\
+tools/n1_decodage_beam.py:401:                    default="work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt")
+tools/n1_decodage_beam.py:402:    ap.add_argument("--data", default="work/n1-neural/test_reel_64.jsonl")
+tools/n1_decodage_roles.py:20:      --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt 
+… [9605 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare la suite : je regarde le lanceur N2 32k et les claims GPU pour lancer N2 40k en fond pendant que je fais P0/R31
+
+- **bash** `{"command": "cat work/hors-ligne-8h/lancer_n2_large_32k.sh 2>/dev/null; echo '--- prereg n2 32k'; cat work/hors-ligne-8h/prereg-n2-large-32k.md 2>/dev/null; echo '--- n2 32k json head'; python3 - <<'PY'\nimport json\nd=json.load(open('reports/n2-large-32k.json'))\nprint(list(d.keys()))\nfor k in ('m … [392 caractères tronqués]`
+
+  ```
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=1
+D=work/nuit-1218/n2-large-32k; mkdir -p "$D"
+PY=~/gpu-env/bin/python
+echo "sft large 32k $(date '+%F %T')" > "$D/status.log"
+$PY work/n2ac/entrainer_rope.py --corpus data/corpus_propre_large/train.txt --canal data/corpus_propre_large/train.canal \
+  --seq 512 --window 512 --lot 8 --lr 1e-4 --graine 1 \
+  --dim 896 --expert-hidden 896 --init work/nuit-1218/n2-large-24k/142m_large_24k.pt --pas 8000 \
+  --sortie "$D/142m_large_32k.pt" --drvm "$D/142m_large_32k.drvm" > "$D/train.log" 2>&1
+rc=$?; echo "train rc=$rc $(date '+%F %T')" >> "$D/status.log"
+if [ "$rc" -eq 0 ]; then
+  bash tools/porte-n2.sh "$D/142m_large_32k.pt" --mode mesure --json "$D/mesure.json" > "$D/mesure.log" 2>&1
+  echo "mesure rc=$? $(date '+%T')" >> "$D/status.log"
+  $PY work/n2ac/eval_longueurs.py "$D/142m_large_32k.pt" --longueurs 128,256,512,1024 --rope \
+    --val data/corpus_propre --sortie "$D/courbe.json" > "$D/courbe.log" 2>&1
+  echo "courbe rc=$? $(date '+%T')" >> "$D/status.log"
+  for v in val-litt val-wiki val-mix; do
+    $PY work/n2ac/eval_longueurs.py "$D/142m_large_32k.pt" --longu
+… [4917 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- N1 seed2 launch/logs'; ls -l work/nuit-1218/n1-16k-seed2/ work/nuit-1218/n1-16k/ | head -30; echo '--- N1 16k json'; python3 - <<'PY'\nimport json\nfor f in ['reports/n1-40k-20x-16k.json','reports/n1-40k-20x-16k-seed2.json']:\n d=json.load(open(f)); print(f,list(d.keys()));\n  … [469 caractères tronqués]`
+
+  ```
+--- N1 seed2 launch/logs
+work/nuit-1218/n1-16k/:
+total 554552
+-rw-r--r--. 1 stephane stephane      5322 20 déc 12:27 q28_nat10_40k_20x_16k_externe.json
+-rw-r--r--. 1 stephane stephane       218 20 déc 12:27 q28_nat10_40k_20x_16k_externe.log
+-rw-r--r--. 1 stephane stephane      5169 20 déc 12:06 q28_nat10_40k_20x_16k_naturel.json
+-rw-r--r--. 1 stephane stephane       219 20 déc 12:06 q28_nat10_40k_20x_16k_naturel.log
+-rw-r--r--. 1 stephane stephane 567786439 20 déc 11:54 q28_nat10_40k_20x_16k.pt
+-rw-r--r--. 1 stephane stephane      9885 20 déc 11:54 q28_nat10_40k_20x_16k.pt.json
+-rw-r--r--. 1 stephane stephane      4084 20 déc 11:55 q28_nat10_40k_20x_16k_reel64.json
+-rw-r--r--. 1 stephane stephane       212 20 déc 11:55 q28_nat10_40k_20x_16k_reel64.log
+-rw-r--r--. 1 stephane stephane      3754 20 déc 12:30 q28_nat10_40k_20x_16k_template_lexical.json
+-rw-r--r--. 1 stephane stephane       226 20 déc 12:30 q28_nat10_40k_20x_16k_template_lexical.log
+-rw-r--r--. 1 stephane stephane      1307 20 déc 12:28 q28_nat10_40k_20x_16k_template_random.json
+-rw-r--r--. 1 stephane stephane       225 20 déc 12:28 q28_nat10_40k_20x_16k_template_random.log
+-rw-r--r--. 1 stephane stephane      5921 20 d
+… [5091 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- R31 docs extra CLI'; sed -n '1,80p' tools/r31_docs_extra.py; grep -n 'def main\\|add_argument' tools/r31_docs_extra.py | tail -40; echo '--- R31 SFT loss / masking'; grep -n 'loss\\|code\\|poids\\|weight\\|penal\\|mask\\|refus\\|controle' tools/r31_sft.py | head -100", "descri … [147 caractères tronqués]`
+
+  ```
+--- R31 docs extra CLI
+#!/usr/bin/env python3
+"""r31_docs_extra.py — documents R31 supplémentaires pour le SFT, générs hors-ligne.
+
+Génère des documents synthétiques avec le même générateur `r31_jeux` (corpus local),
+une liste de maisons disjointes, puis applique la chaîne bornes → difficiles → courts.
+Les splits val/test d'origine ne sont pas touchés : seuls des documents `train` neufs
+(identifiants `doc1000+`) sont exportés. Tout code/maison déjà présent dans les jeux
+courts d'origine est exclu ; un document dont une transformation échoue est exclu entier.
+
+Sorties (dossier `--sortie`) : `extra-pos.jsonl`, `extra-neg.jsonl`, `extra-train.jsonl`,
+`meta.json` (JSON strict, SHA-256 des fichiers et des sources).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import pathlib
+import re
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+OUTILS = RACINE / "tools"
+if str(OUTILS) not in sys.path:
+    sys.path.insert(0, str(OUTILS))
+
+import r31_jeux as r31  # noqa: E402
+import r31_jeux_bornes as rb  # noqa: E402
+import r31_jeux_courts as rc  # noqa: E402
+import r31_jeux_difficiles as jd  # noqa: E402
+
+SOURCE_DEFAUT = RAC
+… [6541 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance N2 40k (GPU0, ~75 min) en arrière-plan après pré-enregistrement et claim, puis j'attaque P0/R31 sur CPU/GPU1
+
+- **bash** `{"command": "nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader; date +%T; ls -l work/nuit-1218/n2-large-32k/142m_large_32k.pt; free -g | head -3", "description": "Verify GPU0/GPU1 are free before starting N2 40k", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Q … [8 caractères tronqués]`
+
+  ```
+21:41:42
+-rw-r--r--. 1 stephane stephane 567785444 20 déc 13:54 work/nuit-1218/n2-large-32k/142m_large_32k.pt
+               total        used        free      shared  buff/cache   available
+Mem:             125          26           5           9         104          99
+Swap:             62           1          61
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md", "content": "# Pré-enregistrement — N2 large 40k pas (suite 32k, ~5,6 époques, hors-ligne)\n\n- **Horodatage** : 2026-12-20 21:45 EST (écrit avant lancement).\n- **Question** : poursuivre le la … [1276 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=0\nD=work/autonomie-1220/n2-large-40k; mkdir -p \"$D\"\n … [1353 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 40k : je réserve GPU0 et lance l'entraînement en arrière-plan, puis je passe à P0 (porte shell + profil natif)
+
+- **bash** `{"command": "python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n2-large-40k --res \"gpu0=exclusive,cpu0=4,ram=40\" --prio 1 --eta 90 --note \"N2 large 40k : 8000 pas depuis 32k\" 2>&1 | tail -5; nohup bash work/autonomie-1220/lancer_n2_large_40k.sh > work/auton … [380 caractères tronqués]`
+
+  ```
+✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n2-large-40k
+pid=1772407
+sft large 40k 2026-12-20 21:41:47
+total 4
+-rw-r--r--. 1 stephane stephane 34 20 déc 21:41 status.log
+-rw-r--r--. 1 stephane stephane  0 20 déc 21:41 train.log
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis `executer_natif` du POC pour brancher le profil `natif` événementiel dans le moteur Rust avec équivalence P1
+
+- **bash** `{"command": "sed -n '90,210p' tools/bloc_fonctionnel.py; echo '--- POC manifeste/DRVM'; sed -n '210,270p' tools/bloc_fonctionnel.py; echo '--- N2 progress'; date +%T; cat work/autonomie-1220/n2-large-40k/status.log; tail -3 work/autonomie-1220/n2-large-40k/train.log 2>/dev/null", "description": "Rea … [118 caractères tronqués]`
+
+  ```
+def graphe_expose(self) -> list[dict[str, str]]:
+        """Seules les couches de surface sont exposées au bus (P2)."""
+        return [{"nom": "surface_entree", "type": self.surface_entree},
+                {"nom": "surface_sortie", "type": self.surface_sortie}]
+
+    def manifeste(self) -> dict[str, Any]:
+        return {
+            "id": self.nom, "type": "bloc_fonctionnel",
+            "surface": {"entree": self.surface_entree, "sortie": self.surface_sortie},
+            "profils": list(self.PROFILS), "profil_actif": self.profil,
+            "couches": [{"nom": c["nom"], "activation": c["activation"]} for c in self.couches],
+            "surface_exposee": list(self.surface_exposee),
+            "trace": {"surface": True, "interne": False},
+            "tolerance": {"sortie": self.tolerance},
+        }
+
+    def manifeste_drvm(self) -> dict[str, Any]:
+        """Champ `bloc_fonctionnel` embarquable dans un bloc DRVM (clés fermées)."""
+        return {
+            "surface": {"entree": self.surface_entree, "sortie": self.surface_sortie},
+            "profils": list(self.PROFILS),
+            "profil_actif": self.profil,
+            "couches": [{"nom": c["nom"], "activation": c["ac
+… [8444 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute le profil `natif` événementiel (sans perte) au moteur Rust, avec sélection CLI `--profil` et équivalence P1 vs `matriciel`
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "    pub surface_entree: String,\n    pub surface_sortie: String,\n    pub profil: String,\n    pub tolerance: f64,", "new_string": "    pub surface_entree: String,\n    pub surface_sort … [94 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "    if bf.profil_actif != \"matriciel\" {\n        return Err(ErreurDrvm(format!(\n            \"profil non exécuté par le premier profil du bloc fonctionnel {bloc_id} : {} (seul matric … [345 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "        surface_entree: bf.surface_entree.clone(),\n        surface_sortie: bf.surface_sortie.clone(),\n        profil: bf.profil_actif.clone(),\n        tolerance: bf.tolerance,", "new … [229 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "impl BlocFonctionnelMatriciel {\n    /// Exécute la pile dense sur une entrée de surface (f64) et retourne la sortie.\n    pub fn executer(&self, entree: &[f64]) -> Result<Vec<f64>, Err … [5634 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "#[derive(Debug, Clone)]\npub struct RejeuSurface {\n    pub entree: Vec<f64>,\n    pub sortie_rejeu: Vec<f64>,\n    pub sortie_trace: Vec<f64>,\n    pub ecart_max: f64,\n    pub toleran … [1384 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "    Ok(RejeuSurface { entree: t.entree, sortie_rejeu: sortie,\n                      sortie_trace: t.sortie, ecart_max, tolerance: bloc.tolerance })", "new_string": "    Ok(RejeuSurface … [142 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs", "old_string": "    #[test]\n    fn refuse_couche_interne_et_profil_natif() {\n        let dpath = std::env::temp_dir().join(\"drave_bf_refus_test.drvm\");\n        ecrire_exemple(&dpath);\n        let … [3032 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/bloc_fonctionnel.rs has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je branche `--profil` dans les CLI exécuter/rejouer et je compile/tests le profil natif
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    let mut entree_s: Option<String> = None;\n    let mut trace: Option<String> = None;\n    let mut couche: Option<String> = None;\n    let mut i = 0usize;\n    while i < args.len() {\n        mat … [1074 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "                    eprintln!(\"usage: drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b,c [--trace TRACE.drvf] [--couche surface_sortie]\");\n                    return 2;\n                 … [1029 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    let bf = match bloc_fonctionnel::charger(&d, &bloc) {\n        Ok(b) => b,\n        Err(e) => { eprintln!(\"{e}\"); return 3; }\n    };\n    let couche_nom = couche.as_deref().unwrap_or(\"surfa … [899 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "        json_echappe(&bf.bloc_id), json_echappe(&bf.profil),\n        json_echappe(&bf.surface_entree), json_echappe(&bf.surface_sortie),", "new_string": "        json_echappe(&bf.bloc_id), json_ec … [98 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    let mut pos: Vec<String> = Vec::new();\n    let mut trace_sortie: Option<String> = None;\n    let mut i = 0usize;\n    while i < args.len() {\n        match args[i].as_str() {\n            \"-- … [624 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    if pos.len() != 3 {\n        eprintln!(\"usage: drave --drvm-bloc-rejouer MODELE.drvm BLOC TRACE.drvf [--trace-sortie F]\");\n        return 2;\n    }", "new_string": "    if pos.len() != 3 {\n … [158 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    let rj = match bloc_fonctionnel::rejouer(&d, bloc, std::path::Path::new(trace)) {\n        Ok(r) => r,\n        Err(e) => { eprintln!(\"{e}\"); return 3; }\n    };", "new_string": "    let rj = … [237 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "        \"{{\\\"schema\\\":\\\"drave.bloc-fonctionnel-rejeu\\\",\\\"version\\\":1,\\\"bloc\\\":\\\"{}\\\",\\\"ecart_max\\\":{},\\\"tolerance\\\":{},\\\"entree\\\":{},\\\"sortie_trace\\\":{},\\\"sor … [683 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "        eprintln!(\"       drave --drvm-bloc-executer MODELE.drvm BLOC --entree a,b [--trace F] [--couche surface_sortie]\");\n        eprintln!(\"       drave --drvm-bloc-rejouer MODELE.drvm BLOC  … [337 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml bloc_fonctionnel 2>&1 | tail -25; cargo build --release --manifest-path drave-core/Cargo.toml 2>&1 | tail -3", "description": "Compile and test native profile in Rust", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/st … [23 caractères tronqués]`
+
+  ```
+|     ^^^^^^
+
+warning: the `ids:` in this pattern is redundant
+    --> src/main.rs:2104:9
+     |
+2104 |         ids: mut ids, ids_file, prompt, n: n_new, temp, top_p, topk, rep_pen, hist,
+     |         ^^^^^^^^^^^^ help: use shorthand field pattern: `mut ids`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave" test) generated 66 warnings (run `cargo fix --bin "drave" -p drave-core --tests` to apply 38 suggestions)
+    Finished `release` profile [optimized] target(s) in 41.19s
+     Running unittests src/main.rs (drave-core/target/release/deps/drave-2883b962ccfc0848)
+
+running 7 tests
+test bloc_fonctionnel::tests::trace_surface_et_rejeu_identiques ... ok
+test bloc_fonctionnel::tests::execute_profil_matriciel_et_compare_reference ... ok
+test bloc_fonctionnel::tests::refuse_tenseur_absent_activation_et_dimension ... ok
+test drvm::tests::le_moteur_refuse_un_bloc_fonctionnel_non_branche ... ok
+test bloc_fonctionnel::tests::refuse_couche_interne_et_profil_inconnu_mais_execute_natif ... ok
+test bloc_fonctionnel::tests::refuse_trace_invalide_et_rejeu_hors_tolerance ... ok
+test drvm::tests::le_champ_bloc_fonctionnel_est_optionnel_et_v
+… [302 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'étends l'outil A/B et les tests Python au profil `natif` (équivalence P1 et trace/rejeu), puis je vérifie
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", "old_string": "        rc_int, _, err_int = lancer(binaire, [\"--drvm-bloc-executer\", str(modele), \"b0\",\n                                              \"--entree\", \",\".join(repr(v) for v in entree) … [3302 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py", "old_string": "            \"refus_couche_interne\": {\"code\": rc_int, \"nomme\": \"couche non exposée\" in err_int,\n                                     \"message\": err_int.strip()[:200]},\n           … [1002 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_exec.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py", "old_string": "    def test_refus_profil_natif_et_entree_non_finie(self):\n        with tempfile.TemporaryDirectory() as td:\n            td = Path(td)\n            modele = td / \"natif. … [3011 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py", "old_string": "        self.assertTrue(r[\"trace_sha256_identique\"])\n        self.assertEqual(r[\"trace_version\"], 4)\n        self.assertEqual(r[\"refus_couche_interne\"][\"code\"], 3 … [655 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_bloc_fonctionnel tools.tests.test_drvm_bloc_fonctionnel tools.tests.test_bloc_fonctionnel_executable 2>&1 | tail -8; echo '--- ab reel'; python3 tools/bloc_fonctionnel_exec.py --ab-reel --json work/autonomie-1220/ab-reel-natif.json | python3 -c 'impo … [399 caractères tronqués]`
+
+  ```
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 2.778s
+
+OK
+--- ab reel
+{
+ "ok": true,
+ "ecart_max_rust_vs_python": 0.0,
+ "profil_natif": {
+  "ecart_max_rust_vs_python": 0.0,
+  "ecart_max_rejeu": 0,
+  "trace_sha256": "993ec1cd3431d6b7282ff0295f167f3e3910798568654f4aaaeaf6cda3d7e7d9",
+  "trace_sha256_rejeu": "993ec1cd3431d6b7282ff0295f167f3e3910798568654f4aaaeaf6cda3d7e7d9",
+  "trace_sha256_identique": true,
+  "sha_identique_au_matriciel": true
+ },
+ "trace_sha256_original": "993ec1cd3431d6b7282ff0295f167f3e3910798568654f4aaaeaf6cda3d7e7d9",
+ "trace_sha256_identique": true,
+ "duree_exec_millisecondes": 14.501
+}
+21:46:35
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris la porte shell P0 (`porte-bloc-fonctionnel.sh`) couvrant P1–P6 : Rust, Python, natif, trace/rejeu, refus et A/B réel
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_bloc_fonctionnel.py", "content": "#!/usr/bin/env python3\n\"\"\"porte_bloc_fonctionnel.py — porte shell P0 du contrat de bloc fonctionnel (P1–P6).\n\nVérifie, sans réseau :\n  P1 équivalence : profil `matriciel` Rust == référ … [12403 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_bloc_fonctionnel.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-bloc-fonctionnel.sh", "content": "#!/bin/bash\n# porte-bloc-fonctionnel.sh — P0 : contrat de bloc fonctionnel, profils matriciel/natif,\n# trace/rejeu DRVF v4 de surface, refus couches internes/profil inconnu, P1–P6.\nset -u\ … [486 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-bloc-fonctionnel.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-bloc-fonctionnel.sh; time bash tools/porte-bloc-fonctionnel.sh --json work/autonomie-1220/porte-bloc-fonctionnel.json 2>&1 | tail -8; echo rc:${PIPESTATUS[0]}; echo '--- N2'; date +%T; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-l … [165 caractères tronqués]`
+
+  ```
+=== PORTE P0 — BLOC FONCTIONNEL (P1–P6) ===
+PORTE TENUE : P1 équivalence (matriciel==réf, natif==matriciel) · P2 surface seule · P3 trace/rejeu DRVF v4 SHA identique · P4 substitution · P5 refus nommés · P6 non-fuite ; 7 tests Rust ciblés, 18 tests Python P0
+✅ porte bloc fonctionnel verte
+rc:0
+--- N2
+21:47:54
+sft large 40k 2026-12-20 21:41:47
+pas    400 · perte 1.0288 · PPL val 2.980 · 294 s
+pas    450 · perte 0.9803 · PPL val 3.007 · 330 s
+[stderr]
+
+real	0m4,114s
+user	0m3,479s
+sys	0m0,650s
+  ```
+
+### 🤖 Assistant
+
+⏵ Porte P0 verte en 4,1 s (P1–P6, 18 tests Python, 7 Rust, A/B natif) ; je rédige la fiche/JSON et mets à jour docs/compteurs (115 portes)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,time\nporte=json.load(open('work/autonomie-1220/porte-bloc-fonctionnel.json'))\nab=json.load(open('work/autonomie-1220/ab-reel-natif.json'))\nout={\n 'objet':'profil natif evenementiel + porte shell P0 P1-P6 du contrat bloc_fonctionnel',\n 'question … [4309 caractères tronqués]`
+
+  ```
+json ok 3877
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-porte-natif.md", "content": "# P0 — profil `natif` événementiel et porte shell `porte-bloc-fonctionnel` (P1–P6) : équivalence bit à bit, 115 portes\n\n**Ligne A (P0)** · **Verdict** : ✅ **profil `natif` b … [3542 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-porte-natif.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# README reports\np=pathlib.Path('reports/README.md'); t=p.read_text(); t=t.replace('[`P0 exec`](rapport-bloc-fonctionnel-executable.md).','[`P0 exec`](rapport-bloc-fonctionnel-executable.md), [`P0 natif`](rapport-bloc-fonctionnel-porte-natif.md).'); p. … [8359 caractères tronqués]`
+
+  ```
+docs ok
+2799 reports/README.md
+fiches/json 1236 1713
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour `en-cours` (115 portes, 1 236/1 713), `references-non-regression` et le plan, puis je valide et committe P0 natif+porte
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "offset": 1, "limit": 70}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md", "offset": 1, "limit": 25}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-20, 19 h 40 HNE (P0 profil exécutable matriciel Rust livré ; 1 235 fiches / 1 712 JSON)**
+4: 
+5: > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+6: 
+7: ## Sessions en cours
+8: 
+9: ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
+10: 
+11: - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
+12: - **Rôle** : FPGA (A5.4), 40G/ring.
+13: - **Plan** : **A5.4 reporté (décision humaine 19/12)** ; acquis P2-lite/M2-M3 ; retest 4 JTAG/VJTAG/I2C/lien 40G en attente.
+14: - **Ambition** : lien 40G.
+15: - **Stratégie** : mesurer, consigner, isoler.
+16: - **Objectif final** : lien NIC mesuré.
+17: - **Ce qu'elle fait** : **horloge MAC/PCS 3
+… [9088 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md</path>
+<type>file</type>
+<content>
+1: # Références de non-régression
+2: 
+3: > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
+4: > passe complète : **20/12 (14 h 52 → 16 h 57) — 114 portes, 109 vertes, 5 rouges** :
+5: > `indice` (870 s) et `melange` (109 s) tolérées ; 3 transitoires corrigées et rejouées vertes
+6: > (`lecteur` golds restaurés, `n3-refus` fixtures P0, `sessions` pause/heartbeat) → **112
+7: > vertes / 2 tolérées après correction**. Le disque porte **114 portes**.
+8: > **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).
+9: 
+10: ## 1. Ce qui se vérifie en une commande
+11: 
+12: | quoi | commande | attendu |
+13: |---|---|---|
+14: | tests unitaires | `cargo test --release` (dans `drave-core/`) | zéro échec ; le compte est dans la sortie |
+15: | toutes les portes | `bash tools/toutes-les-portes.sh` | le nombre de portes est celui du disque (`ls tools/porte-*.sh`) ; voir la dernière passe ci-dessus |
+16: | une porte | `bash tools/porte-<nom>.sh` | sa dernière ligne dit ce qu'elle verrouille
+… [521 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md</path>
+<type>file</type>
+<content>
+1: # Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+2: 
+3: > **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+4: > et passe `État : terminé` quand la session se retire.
+5: 
+6: - **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
+7: - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire, suites immédiates et harnais hors-ligne
+8: - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/produit/hors-ligne.md, docs/README.md, tools de porte hors-ligne + harnais local + banc, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
+9: - **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `drave-core/src/bloc_fonctionnel.rs`, `tools/bloc_fonctionnel_exec.py`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_ban
+… [552 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour `en-cours`/`references`/plan (115 portes, 1 236/1 713), puis je valide et committe P0 natif + porte shell
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-12-20, 19 h 40 HNE (P0 profil exécutable matriciel Rust livré ; 1 235 fiches / 1 712 JSON)**", "new_string": "**Mis à jour : 2026-12-20, 21 h 55 HNE (P0 profils matriciel+nat … [47 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur + **profil exécutable `matriciel` Rust (tenseurs `bf.*`, trace/rejeu DRVF v4 de surface SHA identique, A/B réel écart … [2075 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Prochaine action** : P0 intégration au modèle complet (`Native::open`/GGUF), profil `natif`, porte shell ; R31 supervision/refus conditionné (pas lr/volume) ; N2 40k/curriculum ; N1 lr/contr … [273 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Maintenant** : P0 profil exécutable matriciel Rust (trace v4, A/B réel écart 0,0, 181 tests) ; P1 ring 5 hops ; A6.2 politique quantifiée ; R31 lr1e-4 négatif ; N1 16k 2 graines répliqué (re … [1718 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "- **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; **114 portes** (passe 20/12 14:52→16:57 : 109 vertes, 2 tolé … [514 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| portes | **114** | `tools/porte-*.sh` |\n| chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |\n| fichiers / JSON de résultats | **1235** / **1712** | `reports/*.md` / `reports/ … [232 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "| **A — le moteur** | A1–A8 mesurés ; P0 `Bloc`/garde + **profil exécutable matriciel Rust** + A/B MLP réel ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2, P2-lite/M2-M3 ; A6.2 ÷10 local + politique  … [671 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Prochaine action** : **P0** intégration modèle complet/profil `natif`/porte shell ; **R31** supervision + refus conditionné ; **N2** 40k/curriculum ; **N1** lr/contrastif ou 24k ; **A5.4 repor … [347 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md", "old_string": "> vertes / 2 tolérées après correction**. Le disque porte **114 portes**.\n> **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).", "ne … [314 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md", "old_string": "- **Heartbeat** : 2026-12-20 19:40 EST\n- **Prochaine action** : P0 profil exécutable `matriciel` Rust livré (trace/rejeu DRVF v4 de surface, refus couches in … [530 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2; PORTES=\"document format etat tableaux sessions bloc-fonction … [359 caractères tronqués]`
+
+  ```
+en-cours · 1665 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1236 fiche(s) · 1713 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7150 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+=== PASSE COMPLÈTE DES PORTES (7 portes, borne 1800 s) ===
+    journaux : work/portes-1220-21h49
+  porte-bloc-fonctionnel ✅                           4 s  ✅ porte bloc fonctionnel verte
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-format           ✅                           1 s  ✅ porte format verte
+  porte-sessions         ✅                           0 s  PORTE TEN
+… [499 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe et pousse P0 natif + porte 115 (7 portes ciblées vertes), puis j'attaque R31 supervision/refus conditionné
+
+- **bash** `{"command": "git add drave-core/src/bloc_fonctionnel.rs drave-core/src/main.rs tools/bloc_fonctionnel_exec.py tools/tests/test_bloc_fonctionnel_executable.py tools/porte_bloc_fonctionnel.py tools/porte-bloc-fonctionnel.sh reports/rapport-bloc-fonctionnel-porte-natif.md reports/bloc-fonctionnel-porte … [1551 caractères tronqués]`

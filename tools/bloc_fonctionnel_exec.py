@@ -244,13 +244,32 @@ def ab_reel(binaire: str | Path = BINAIRE, source: str | Path = SOURCE_MLP,
         if rc_rep != 0:
             raise RuntimeError(f"rejeu Rust code {rc_rep} : {err_rep.strip()}")
         rep = json.loads(out_rep)
+        # Profil natif événementiel sur le même MLP réel (profils déclarés : matriciel,natif).
+        trace_nat = td / "surface-natif.drvf"
+        trace_nat2 = td / "surface-natif-rejeu.drvf"
+        rc_nat, out_nat, err_nat = lancer(binaire, [
+            "--drvm-bloc-executer", str(modele), "b0", "--profil", "natif",
+            "--entree", ",".join(repr(v) for v in entree), "--trace", str(trace_nat)])
+        if rc_nat != 0:
+            raise RuntimeError(f"exécution natif Rust code {rc_nat} : {err_nat.strip()}")
+        res_nat = json.loads(out_nat)
+        sortie_nat = [float(v) for v in res_nat["sortie"]]
+        ecart_nat = max(abs(a - b) for a, b in zip(reference, sortie_nat))
+        rc_rep_nat, out_rep_nat, err_rep_nat = lancer(binaire, [
+            "--drvm-bloc-rejouer", str(modele), "b0", str(trace_nat),
+            "--profil", "natif", "--trace-sortie", str(trace_nat2)])
+        if rc_rep_nat != 0:
+            raise RuntimeError(f"rejeu natif Rust code {rc_rep_nat} : {err_rep_nat.strip()}")
+        rep_nat = json.loads(out_rep_nat)
         brut = trace.read_bytes()
         trace_v4 = len(brut) >= 6 and brut[:4] == b"DRVF" and struct.unpack("<H", brut[4:6])[0] == 4
         resultat = {
             "schema": "drave.bloc-fonctionnel-executable-ab", "version": 1,
             "ok": bool(ecart <= tolerance and rep.get("trace_sha256_identique")
                        and rep.get("ecart_max", 1.0) <= tolerance and trace_v4
-                       and rc_int == 3 and "couche non exposée" in err_int),
+                       and rc_int == 3 and "couche non exposée" in err_int
+                       and ecart_nat <= tolerance and rep_nat.get("trace_sha256_identique")
+                       and res_nat.get("profil") == "natif"),
             "binaire": str(binaire), "source": fixture["source"],
             "source_sha256": fixture["source_sha256"], "modele_drvm_sha256": fixture["sha256"],
             "profil": res.get("profil"), "dimensions": fixture["dimensions"],
@@ -266,8 +285,18 @@ def ab_reel(binaire: str | Path = BINAIRE, source: str | Path = SOURCE_MLP,
             "duree_exec_millisecondes": round(duree_ms, 3),
             "refus_couche_interne": {"code": rc_int, "nomme": "couche non exposée" in err_int,
                                      "message": err_int.strip()[:200]},
+            "profil_natif": {
+                "ecart_max_rust_vs_python": ecart_nat,
+                "ecart_max_rejeu": rep_nat.get("ecart_max"),
+                "trace_sha256": res_nat.get("trace_sha256"),
+                "trace_sha256_rejeu": rep_nat.get("trace_sha256_rejeu"),
+                "trace_sha256_identique": bool(rep_nat.get("trace_sha256_identique")),
+                "sha_identique_au_matriciel": bool(
+                    res_nat.get("trace_sha256") == res.get("trace_sha256")),
+            },
             "extrait_sortie_reference": reference[:4],
             "extrait_sortie_rust": sortie[:4],
+            "extrait_sortie_natif": sortie_nat[:4],
             "date": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         }
         return resultat
