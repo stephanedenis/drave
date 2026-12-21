@@ -1,0 +1,85 @@
+{
+ "schema": "drave.n2-large-48k",
+ "version": 1,
+ "date": "2026-12-21",
+ "ligne": "N2",
+ "verdict": "progres continu et split test>val retabli — val 2,6898 / test 2,6904 (vs 40k 2,7087/2,7068), test bat la reference 10 epoques (2,7368) de 0,0464, val reste 0,0063 au-dessus de 2,6835, test > val (+0,0006) ; appariee litt 2,8332 (mieux), wiki 2,7182 (degrade), mix 2,8052 (leger mieux) ; porte 2,5 manque ~0,1898",
+ "question": "poursuivre 8 000 pas depuis 40k (2,7087/2,7068) rapproche-t-il la val de 2,6835 et la porte <2,5 sans degrader hors depot, et le split test<=val se resout-il ?",
+ "prereg": {
+  "fichier": "work/autonomie-1220/prereg-n2-large-48k.md"
+ },
+ "dispositif": {
+  "outil": "work/n2ac/entrainer_rope.py",
+  "init": "work/autonomie-1220/n2-large-40k/142m_large_40k.pt (optimiseur reinitialise)",
+  "corpus": "data/corpus_propre_large/ + canal",
+  "seq": 512,
+  "window": 512,
+  "lot": 8,
+  "lr": 0.0001,
+  "graine": 1,
+  "pas_supplementaires": 8000,
+  "total_pas": 48000,
+  "epochs": 6.77,
+  "gpu": "0",
+  "duree_train_s": null,
+  "checkpoint": "work/autonomie-1220/n2-large-48k/142m_large_48k.pt",
+  "checkpoint_sha256": "7f7cbd20387c09960304d642863a065e72e06e8ab1fbfda958cc1187e4ee7a99"
+ },
+ "resultats": {
+  "val": 2.6898,
+  "val_bis": 2.6898,
+  "test": 2.6904,
+  "permute": 524.007,
+  "courbe": {
+   "L128": 3.0643,
+   "L256": 2.8661,
+   "L512": 2.7762,
+   "L1024": 2.6898
+  },
+  "val_appariee": {
+   "litt": 2.8332,
+   "wiki": 2.7182,
+   "mix": 2.8052
+  },
+  "comparaison": {
+   "40k": {
+    "val": 2.7087,
+    "test": 2.7068,
+    "appariee": [
+     2.8461,
+     2.695,
+     2.8083
+    ]
+   },
+   "32k": {
+    "val": 2.728,
+    "test": 2.715
+   },
+   "reference_10ep": {
+    "val": 2.6835,
+    "test": 2.7368
+   },
+   "ecart_val_ref10": 0.0063,
+   "ecart_test_ref10": -0.0464,
+   "manque_porte_2_5": 0.1898,
+   "test_moins_val": -0.0006
+  }
+ },
+ "controles": {
+  "determinisme": "val == val bis (2,6898)",
+  "permutation": 524.007,
+  "permutation_seuil": 100.0,
+  "test_superieur_val": true,
+  "avertissements": []
+ },
+ "conclusion": "le 48k continue la baisse (val -0,0189, test -0,0164 vs 40k), test > val (+0,0006) retablit le split, la val approche la reference 10 epoques (2,6835 a 0,0063) ; mais wiki appariee se degrade (2,7182 vs 2,695) et la porte 2,5 manque ~0,19",
+ "limites": [
+  "une graine, un lr, reprise sans etat d optimiseur, pas de curriculum, marge test-val 0,0006 fragile, eval appariee 180 ko, PPL != lecture"
+ ],
+ "prochaine_action": "poursuivre 56k/curriculum vers la val 2,6835 puis la porte <2,5 ; surveiller la val appariee wiki et la marge test>val",
+ "fichiers": [
+  "reports/rapport-n2-large-48k.md",
+  "reports/n2-large-48k.json",
+  "work/autonomie-1220/n2-large-48k/"
+ ]
+}

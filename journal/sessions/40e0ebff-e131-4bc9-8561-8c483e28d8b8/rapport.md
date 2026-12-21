@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 63.6 h |
+| Durée | 64.4 h |
 | Tours | 25 |
-| Messages | 1953 |
-| Appels d'outils | 2636 |
-| Fichiers touchés | 190 |
-| Commandes | 1704 |
+| Messages | 1963 |
+| Appels d'outils | 2648 |
+| Fichiers touchés | 192 |
+| Commandes | 1714 |
 | Sous-agents | 76 |
-| Commits | 79 |
+| Commits | 80 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*223 appels d'outils.* Actions notables :
+*235 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 198 autres
+- … et 209 autres
 
 **Synthèse produite :**
 
-⏵ Je committe et pousse R31 copie/lecture (1 243/1 720), puis j'attends N1 lr 5e-6 seed2 et N2 48k (~01:45) pour lancer la passe complète 115 portes
+⏵ Je corrige les compteurs (1 245/1 722), raccourcis la puce Maintenant et README, valide et committe N2 48k + N1 seed2
 
 ## 3. Travail accompli
 
@@ -1281,6 +1281,8 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_copie.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k-lr5e6.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-copie.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-48k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1403,7 +1405,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1664 autres
+- … et 1674 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1531,7 +1533,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ## 5. Erreurs rencontrées
 
-99 sorties en erreur ou divergentes. Les premières :
+101 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -1630,4 +1632,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - R31 CURRICULUM REFUS + CHECKPOINTS — warmup 200 négatifs puis 600 pas : seed1 11/24, seed2 9/24, contrôles 72/72 sur les deux graines, 0 code cible émis, resume
 - N1 24K LR 5E-6 — positif partiel : reel 16/61 F1 0,5394 stable, nature 57/300 (19 %, F1 0,4757) vs 48/45, externe 59/500 (parse 500/500), gabarits 199/192 sur 2
 - R31 COPIE/LECTURE CIBLÉE — 508 exemples directs (127 docs × 4, train 1 389, 0 collision) : seed1 11/24, seed2 10/24, contrôles 72/72 sur les deux graines, 0 cod
+- N2 48K + N1 LR 5E-6 SEED2 — N2 48k val 2,6898 / test 2,6904 (test>val rétabli, réf. 10 époques val à 0,0063, porte 2,5 manque ~0,19, wiki appariée dégradée) ; N
 

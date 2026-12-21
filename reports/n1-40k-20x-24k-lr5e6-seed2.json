@@ -1,0 +1,135 @@
+{
+ "schema": "drave.n1-40k-20x-24k-lr5e6-seed2",
+ "version": 1,
+ "date": "2026-12-21",
+ "ligne": "N1",
+ "verdict": "positif partiel replique sur nature/externe/gabarits et F1 — reel 17/61 (27,87 %, F1 0,5671 ; vs 16k seed2 18/61 F1 0,560 : -1 exact, +0,0071 F1), nature 47/300 (15,7 %, F1 0,4648 ; vs 45/300 F1 0,4332), externe 58/500 (11,6 %, F1 0,4124, parse 497/500 ; vs 53/500), gabarits 199/193 sur 200 (vs 199/192) ; 2 graines lr5e-6 : reel moyen 16,5/61 F1 0,553 (vs 16k 18,5/61 F1 0,548), nature moyenne 52/300 (vs 46,5), externe 58,5/500 (vs 52) ; reel exact moyen sous 16k, 50 % loin ; N1 classique reste defaut",
+ "question": "le lr 5e-6 depuis 16k seed2 replique-t-il le positif partiel nature/externe/gabarits observe depuis 16k seed1 sans degrader le reel ?",
+ "prereg": {
+  "fichier": "work/autonomie-1220/prereg-n1-24k-lr5e6-seed2.md"
+ },
+ "dispositif": {
+  "init": "work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt",
+  "train": "work/n1-naturel-20x/train_mix20.jsonl",
+  "pas": 8000,
+  "lot": 4,
+  "lr": 5e-06,
+  "seed": 2,
+  "maxlen": 300,
+  "duree_s": 1242.0,
+  "checkpoint": "work/autonomie-1220/n1-24k-lr5e6-seed2/q28_nat10_40k_20x_24k_lr5e6_seed2.pt",
+  "checkpoint_sha256": "03b814b556c8a8e08443f31484bd1014b69b684a9beab48a4f2924bbd4cdbaeb",
+  "gpu": "1",
+  "eval_max_octets": 320,
+  "gabarits_lim200": true
+ },
+ "resultats": {
+  "reel64": {
+   "n": 61,
+   "exact": 17,
+   "exact_taux": 0.2787,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.5671
+  },
+  "naturel": {
+   "n": 300,
+   "exact": 47,
+   "exact_taux": 0.1567,
+   "parse": 300,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4648
+  },
+  "externe": {
+   "n": 500,
+   "exact": 58,
+   "exact_taux": 0.116,
+   "parse": 497,
+   "parse_taux": 0.994,
+   "f1_faits": 0.4124
+  },
+  "template_random_lim200": {
+   "n": 200,
+   "exact": 199,
+   "exact_taux": 0.995,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9982
+  },
+  "template_lexical_lim200": {
+   "n": 200,
+   "exact": 193,
+   "exact_taux": 0.965,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.979
+  },
+  "comparaison": {
+   "16k_seed2": {
+    "reel": 18,
+    "reel_f1": 0.56,
+    "naturel": 45,
+    "naturel_f1": 0.4332,
+    "externe": 53,
+    "externe_f1": 0.417,
+    "random200": 199,
+    "lexical200": 192
+   },
+   "16k_seed1": {
+    "reel": 19,
+    "reel_f1": 0.5358,
+    "naturel": 48,
+    "naturel_f1": 0.4377,
+    "externe": 51,
+    "random200": 198,
+    "lexical200": 190
+   },
+   "lr5e6_seed1": {
+    "reel": 16,
+    "reel_f1": 0.5394,
+    "naturel": 57,
+    "naturel_f1": 0.4757,
+    "externe": 59,
+    "random200": 199,
+    "lexical200": 192
+   },
+   "lr5e6_moyenne_2_graines": {
+    "reel": 16.5,
+    "reel_f1": 0.553,
+    "naturel": 52,
+    "externe": 58.5,
+    "random200": 199,
+    "lexical200": 192.5
+   },
+   "16k_moyenne_2_graines": {
+    "reel": 18.5,
+    "reel_f1": 0.548,
+    "naturel": 46.5,
+    "externe": 52,
+    "random200": 198.5,
+    "lexical200": 191
+   }
+  }
+ },
+ "controles": {
+  "critere_reel_atteint": false,
+  "raison_reel": "17/61 < 18/61 mais F1 0,5671 > 0,560",
+  "critere_nature_atteint": true,
+  "nature": "47/300 > 45/300 (moyenne 2 graines 52 > 46,5)",
+  "externe": "58/500 > 53/500 (moyenne 58,5 > 52)",
+  "gabarits_ok": true,
+  "parse_reel": "61/61",
+  "poids_sans_etat_optimiseur": true,
+  "pas_de_selection_sur_test": true
+ },
+ "conclusion": "le lr 5e-6 replique un gain nature/externe/gabarits/F1 sur 2 graines et 2 checkpoints 16k differents, mais l exact reel moyen baisse (16,5 vs 18,5) et reste loin de 50 % ; le reel exact reste le verrou ; N1 classique reste defaut",
+ "limites": [
+  "2 graines, un lr, continuation sans etat d optimiseur, gabarits 200, pas de gold humain, PPL non mesuree, 50 % exact loin"
+ ],
+ "prochaine_action": "N1 objectif contrastif ou corpus reel cible pour viser reel >19/61 sans perdre nature/externe/gabarits ; garder N1 classique defaut",
+ "fichiers": [
+  "reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md",
+  "reports/n1-40k-20x-24k-lr5e6-seed2.json",
+  "work/autonomie-1220/n1-24k-lr5e6-seed2/"
+ ]
+}

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-21, 01 h 00 HNE (R31 copie 11/24+10/24, 72/72 sur 2 graines ; 1 243 fiches / 1 720 JSON)**
+**Mis à jour : 2026-12-21, 01 h 55 HNE (N2 48k 2,6898/2,6904 ; N1 lr5e-6 répliqué ; 1 244 fiches / 1 721 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -36,7 +36,7 @@
 
 ## Ce qui est en cours
 
-- **Maintenant** : P0 profils `matriciel`/`natif` + porte verte + `Native::open` modèle complet (9,5e-6, corpus 6 prompts) ; P1 ring 5 hops ; A6.2 ; R31 curriculum 11/24+9/24, 72/72 sur 2 graines, resumer 0/6 ; N1 16k répliqué, 24k plateau 16/61, lr5e-6 positif partiel (nature 57/300, externe 59/500, gabarits 199/192, reel 16/61) ; N2 40k 2,7087/2,7068 ; H 30B 11/12 ; passe 114 portes (109 vertes, 2 tolérées, 3 corrigées) ([roadmap](roadmap.md)).
+- **Maintenant** : P0 profils `matriciel`/`natif` + porte 115 + `Native::open` modèle complet (9,5e-6) ; P1 ring ; A6.2 ; R31 curriculum 11/24+9/24 et copie 11/24+10/24, 72/72 sur 2 graines, resumer 0/6 ; N1 16k répliqué, lr5e-6 positif partiel répliqué (nature 57/47, reel 16/17), N1 24k plateau 16/61 ; N2 48k 2,6898/2,6904 (test>val, porte 2,5 manque ~0,19) ; H 30B 11/12 ; passe 114 portes (2 tolérées, 3 corrigées) ([roadmap](roadmap.md)).
 - **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel` dense et `natif` creux, trace/rejeu DRVF v4 de surface SHA identique, refus nommés, porte verte 4,1 s (P1–P6) ; `Native::open` intégré au modèle complet (variante `b0` FFN dense, 256 logits écart 9,5e-6, GGUF refusé) ; A/B MLP 0,0 ; corpus 6 prompts modèle (1,14e-5 ≤ bruit 1,53e-5) ; 181 tests Rust + 19 Python P0 ([porte/natif](../../reports/rapport-bloc-fonctionnel-porte-natif.md), [modèle](../../reports/rapport-bloc-fonctionnel-modele-complet.md)) ; reste trace modèle, GGUF, A/B corpus/GPU.
 - **Hors-ligne (H) — fait 20/12** : porte verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + 0,6 B local) ; **30 B et harnais+0,6B/30B auto-démarrés vérifiés sous `unshare -rn`** (lecture `note.md`, réponse correcte, externe bloqué) ; harnais 9 outils allowlistés/sandbox/trace SHA ; banc 12 tâches : oracle 12/12, vide 0/12, 0,6B 4/12, 30B 11/12 ([notice](../produit/hors-ligne.md), [porte](../../reports/rapport-hors-ligne-porte.md), [harnais](../../reports/rapport-harnais-local.md)).
 - **A5.4 — reporté (décision humaine 19/12)** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; tuile M2/M3 bit-exact, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz ; lien 40G en attente d'intervention NIC/AOC/optique ([plan FPGA](../implantation/plan-blocs-fpga.md)).
@@ -50,7 +50,7 @@
 |---|---|---|
 | portes | **115** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1243** / **1720** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1245** / **1722** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **166** | `docs/**/*.md` |
 | dernière passe complète | **20/12 14 h 52 → 16 h 57** : 114 portes, 109 vertes, 2 tolérées + 3 transitoires corrigées/rejouées vertes | `work/portes-1220-14h52/registre.txt` (local) |
 
@@ -66,13 +66,13 @@
 
 ## Ce qui reste
 
-**Prochaine action** : **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **R31** lecture ciblée distracteurs/contrastif ; **N2** 48k/curriculum (48k en cours) ; **N1** objectif contrastif/corpus réel ciblé (lr5e-6 positif partiel nature/externe) ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **R31** lecture ciblée distracteurs/contrastif ; **N2** 56k/curriculum ; **N1** objectif contrastif/corpus réel ciblé (lr5e-6 répliqué positif partiel nature/externe/gabarits) ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 
 - **A5.4 / FPGA** : **reporté (décision humaine 19/12)** — horloge 312,5 MHz et 3 liens DAC acquis ; lien NIC 0/2 → intervention matérielle NIC/AOC/optique pour le lien 40G ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md), [backlog A5.4](backlog/A5.4-fpga.md)) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
 - **A3.4 / Colab** : compte fourni le 19/12 → valider l'accès/runtime et lancer la recette ([roadmap A](roadmap-a-moteur.md)).
-- **N1/N2** : N1 16k **répliqué 2 graines** : reel 19/61 F1 0,5358 et 18/61 F1 0,560 (moyenne 18,5/61, F1 0,548), externe 51/53, nature 48/45, gabarits ≥95 % — **24k lr1e-5 reel 16/61 plateau ; 24k lr5e-6 : reel 16/61 F1 0,5394, nature 57/300 F1 0,4757, externe 59/500, gabarits 199/192 → positif partiel** ; 50 % exact loin ; N2 large **32k : 2,7280/2,7150, val appariée 2,86/2,68/2,80**, test bat la référence 10 époques (2,7368) mais val au-dessus (2,6835) ; porte 2,5 manque ~0,22, test≤val → 40k/curriculum ([manques](manques.md)).
+- **N1/N2** : N1 16k **répliqué 2 graines** : reel 19/61 F1 0,5358 et 18/61 F1 0,560 (moyenne 18,5/61, F1 0,548), externe 51/53, nature 48/45, gabarits ≥95 % — **24k lr1e-5 plateau (16/61) ; 24k lr5e-6 2 graines : reel 16/17 (moyenne 16,5, F1 0,553), nature 57/47 (moyenne 52), externe 59/58 (58,5), gabarits 199/199-192/193 → positif partiel répliqué nature/externe/gabarits/F1, reel sous 16k** ; 50 % exact loin ; N2 large **32k : 2,7280/2,7150, val appariée 2,86/2,68/2,80**, test bat la référence 10 époques (2,7368) mais val au-dessus (2,6835) ; porte 2,5 manque ~0,22, test≤val → 40k/curriculum ([manques](manques.md)).
 - **Pensée / J4** : gold de pensée T15 et 41 désaccords → décision humaine ([manques](manques.md)).
 - **R4.4 / R31** : R31 ablation neg seule 2 graines (8/24, 72/72, 0 code) ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : 11/24+9/24, 72/72 sur 2 graines, 0 code cible, resumer 0/6 → primaire réussi** ; **copie/lecture : 11/24+10/24, 72/72, 0 code, resumer 0/6 → léger +1 test** → lecture ciblée distracteurs/contrastif ; R4.4 : 10 pages à transcrire ([manques](manques.md)).
 

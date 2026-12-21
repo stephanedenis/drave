@@ -54343,3 +54343,243 @@ Created file
 ⏵ Je committe et pousse R31 copie/lecture (1 243/1 720), puis j'attends N1 lr 5e-6 seed2 et N2 48k (~01:45) pour lancer la passe complète 115 portes
 
 - **bash** `{"command": "git add tools/r31_copie_lecture.py tools/tests/test_r31_copie_lecture.py reports/rapport-r31-copie.md reports/r31-copie.json reports/README.md reports/INDEX.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/manques.md journal/sessio … [913 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+ create mode 100644 reports/r31-copie.json
+ create mode 100644 reports/rapport-r31-copie.md
+ create mode 100644 tools/r31_copie_lecture.py
+ create mode 100644 tools/tests/test_r31_copie_lecture.py
+RC:0
+To github.com:stephanedenis/drave.git
+   2bb3199a9..d45925fea  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+01:00:45
+--- N1 seed2
+sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+pas 1600 · perte 0.0778 · 248s
+pas 1700 · perte 0.0945 · 264s
+--- N2 48k
+pas   4750 · perte 1.0477 · PPL val 3.041 · 3507 s
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Préflight avant la passe 115 : validateurs docs/journal/schémas et tests ciblés pendant N1 seed2/N2 48k (~01:45)
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2; python … [456 caractères tronqués]`
+
+  ```
+en-cours · 1850 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1243 fiche(s) · 1720 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7197 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 524 session(s) · 5241 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+----------------------------------------------------------------------
+Ran 6 tests in 2.039s
+
+OK
+--- status jobs
+01:01:23
+pas 1900 · perte 0.0198 · 295s
+pas   4800 · perte 0.9367 · PPL val 3.077 · 3544 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Préflight vert (docs, journal, backlog, schémas, 6 tests R31) ; j'attends N1 seed2 (~01:45) et N2 48k (~01:45) avant la passe complète 115
+
+- **bash** `{"command": "sleep 560; date +%T; python3 - <<'PY'\nimport json,pathlib\nfor name,p in [('N1s2','work/autonomie-1220/n1-24k-lr5e6-seed2/sft.log'),('N2_48k','work/autonomie-1220/n2-large-48k/train.log')]:\n q=pathlib.Path(p); print(name, q.read_text().splitlines()[-1] if q.exists() and q.read_text(). … [404 caractères tronqués]`
+
+  ```
+01:10:50
+N1s2 pas 5600 · perte 0.0391 · 869s
+N2_48k pas   5600 · perte 0.9671 · PPL val 3.108 · 4134 s
+N1s2_status sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+N2_status sft large 48k 2026-12-21 00:01:41
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 à 5 600/8 000 (entraînement fin ≈01:17), N2 48k à 5 600/8 000 (fin ≈01:40) ; j'attends leurs évals (~01:45)
+
+- **bash** `{"command": "sleep 560; date +%T; python3 - <<'PY'\nimport pathlib\nfor name,p in [('N1s2_train','work/autonomie-1220/n1-24k-lr5e6-seed2/sft.log'),('N2_48k','work/autonomie-1220/n2-large-48k/train.log')]:\n q=pathlib.Path(p); print(name, q.read_text().splitlines()[-1] if q.exists() and q.read_text() … [405 caractères tronqués]`
+
+  ```
+01:20:18
+N1s2_train {"sortie": "work/autonomie-1220/n1-24k-lr5e6-seed2/q28_nat10_40k_20x_24k_lr5e6_seed2.pt", "pas": 8000, "lr": 5e-06, "duree_s": 1242.0}
+N2_48k pas   6350 · perte 1.0488 · PPL val 3.101 · 4687 s
+N1s2_status sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+sft rc=0 2026-12-21 01:16:57
+eval reel64 rc=0 01:17:40
+N2_status sft large 48k 2026-12-21 00:01:41
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 entraînement fini (reel64 dispo), N2 48k à 6 350/8 000 ; je regarde le premier signal puis j'attends ~01:45
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/autonomie-1220/n1-24k-lr5e6-seed2/q28_24k_lr5e6_s2_reel64.json')\nif p.exists():\n d=json.load(open(p)); print('N1 seed2 lr5e6 reel64',{k:d.get(k) for k in ('n','exact','exact_taux','parse_taux','f1_faits')})\nPY\nsleep 520; da … [333 caractères tronqués]`
+
+  ```
+N1 seed2 lr5e6 reel64 {'n': 61, 'exact': 17, 'exact_taux': 0.2787, 'parse_taux': 1.0, 'f1_faits': 0.5671}
+01:29:04
+sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+sft rc=0 2026-12-21 01:16:57
+eval reel64 rc=0 01:17:40
+eval naturel rc=0 01:26:06
+pas   7050 · perte 1.0188 · PPL val 3.103 · 5204 s
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 lr 5e-6 : reel 17/61 F1 0,5671 (meilleure F1 réelle) ; nature évaluée, externe/gabarits ~01:46 ; N2 48k à 7 050/8 000 (fin ≈01:40)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nfor f in ['q28_24k_lr5e6_s2_reel64.json','q28_24k_lr5e6_s2_naturel.json']:\n p=pathlib.Path('work/autonomie-1220/n1-24k-lr5e6-seed2')/f\n if p.exists():\n  d=json.load(open(p)); print(f,{k:d.get(k) for k in ('n','exact','exact_taux','parse_taux','f … [462 caractères tronqués]`
+
+  ```
+q28_24k_lr5e6_s2_reel64.json {'n': 61, 'exact': 17, 'exact_taux': 0.2787, 'parse_taux': 1.0, 'f1_faits': 0.5671}
+q28_24k_lr5e6_s2_naturel.json {'n': 300, 'exact': 47, 'exact_taux': 0.1567, 'parse_taux': 1.0, 'f1_faits': 0.4648}
+01:36:53
+--- N1
+sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+sft rc=0 2026-12-21 01:16:57
+eval reel64 rc=0 01:17:40
+eval naturel rc=0 01:26:06
+--- N2
+sft large 48k 2026-12-21 00:01:41
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 seed2 nature 47/300 F1 0,4648 (mieux que 45/0,4332) ; j'attends les derniers gabarits N1 et l'éval N2 48k (~01:46), puis je lance la passe complète 115 portes
+
+- **bash** `{"command": "sleep 540; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k-lr5e6-seed2/status.log; ls work/autonomie-1220/n1-24k-lr5e6-seed2/.done 2>/dev/null || true; echo '--- N2'; cat work/autonomie-1220/n2-large-48k/status.log; ls work/autonomie-1220/n2-large-48k/.done 2>/dev/null || true;  … [316 caractères tronqués]`
+
+  ```
+01:46:01
+--- N1
+sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+sft rc=0 2026-12-21 01:16:57
+eval reel64 rc=0 01:17:40
+eval naturel rc=0 01:26:06
+eval externe rc=0 01:43:30
+eval template_random rc=0 01:44:47
+--- N2
+sft large 48k 2026-12-21 00:01:41
+train rc=0 2026-12-21 01:40:23
+mesure rc=0 01:41:24
+courbe rc=0 01:41:47
+val val-litt rc=0 01:42:06
+val val-wiki rc=0 01:42:26
+val val-mix rc=0 01:42:45
+work/autonomie-1220/n2-large-48k/.done
+  sha256       : 7f7cbd20387c0996…7a99  (HORS RÉFÉRENCE)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre_large/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,6898   (14.9 s)
+  val   1 024 : 2,6898   (14.9 s, exécution 2)
+  test  1 024 : 2,6904   (15.1 s)
+  perm. 1 024 : 524,0070   (14.9 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 2,6898 ; aucun seuil appliqué
+  json        
+… [108 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 48k : val 2,6898 / test 2,6904 (test > val, réf. 10 époques 2,6835 à 0,0063, porte 2,5 manque ~0,19) ; j'attends N1 seed2 lexical (~01:47), libère les claims et prépare les deux fiches
+
+- **bash** `{"command": "sleep 70; date +%T; cat work/autonomie-1220/n1-24k-lr5e6-seed2/status.log; ls work/autonomie-1220/n1-24k-lr5e6-seed2/.done 2>/dev/null || true; python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n1-24k-lr5e6-seed2 2>&1 | tail -1; python3 tools/res … [995 caractères tronqués]`
+
+  ```
+01:47:31
+sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+sft rc=0 2026-12-21 01:16:57
+eval reel64 rc=0 01:17:40
+eval naturel rc=0 01:26:06
+eval externe rc=0 01:43:30
+eval template_random rc=0 01:44:47
+eval template_lexical rc=0 01:46:11
+work/autonomie-1220/n1-24k-lr5e6-seed2/.done
+  ✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k-lr5e6-seed2
+  ✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n2-large-48k
+q28_24k_lr5e6_s2_reel64.json {'n': 61, 'exact': 17, 'exact_taux': 0.2787, 'parse': 61, 'parse_taux': 1.0, 'f1_faits': 0.5671}
+q28_24k_lr5e6_s2_naturel.json {'n': 300, 'exact': 47, 'exact_taux': 0.1567, 'parse': 300, 'parse_taux': 1.0, 'f1_faits': 0.4648}
+q28_24k_lr5e6_s2_externe.json {'n': 500, 'exact': 58, 'exact_taux': 0.116, 'parse': 497, 'parse_taux': 0.994, 'f1_faits': 0.4124}
+q28_24k_lr5e6_s2_template_random.json {'n': 200, 'exact': 199, 'exact_taux': 0.995, 'parse': 200, 'parse_taux': 1.0, 'f1_faits': 0.9982}
+q28_24k_lr5e6_s2_template_lexical.json {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse': 200, 'parse_taux': 1.0, 'f1_faits': 0.979}
+courbe.json {'fichier': '142m_large_48k.pt', 'val': 'data/corpus_propre', 'positions': '
+… [531 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 48k : val 2,6898 / test 2,6904 (test > val, réf. 10 à 0,0063, porte 2,5 manque ~0,19) ; N1 lr 5e-6 seed2 : reel 17/61 F1 0,5671, nature 47/300, externe 58/500, gabarits 199/193 → positif partiel répliqué ; je rédige les deux fiches/JSON et committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\n# N2 48k\nD=pathlib.Path('work/autonomie-1220/n2-large-48k'); m=json.load(open(D/'mesure.json'))\nsha=hashlib.sha256((D/'142m_large_48k.pt').read_bytes()).hexdigest()\nn2={\n 'schema':'drave.n2-large-48k','version':1,'date':'2026-12-21','li … [6649 caractères tronqués]`
+
+  ```
+2 json ok
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-48k.md", "content": "# N2 large 48k — val 2,6898 / test 2,6904 : progrès et split test > val rétabli, référence 10 époques à 0,0063, porte 2,5 manque ~0,19\n\n**Ligne N2** · **Verdict** : ✅ **progrès continu et s … [2715 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-48k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md", "content": "# N1 20× 24 000 pas lr 5e-6 seed2 — réel 17/61 F1 0,5671, nature 47/300, externe 58/500, gabarits 199/193 : positif partiel répliqué\n\n**Ligne N1** · **Verdict** : ✅ **positif  … [3209 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour docs/compteurs (1 244/1 721) pour N2 48k et N1 lr 5e-6 seed2, valide, committe, puis lance la passe complète 115 portes
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('[`R31copie`](rapport-r31-copie.md).','[`R31copie`](rapport-r31-copie.md), [`N2 48k`](rapport-n2-large-48k.md), [`N1 lr s2`](rapport-n1-40k-20x-24k-lr5e6-seed2.md).')\nt=t.replace(\"L'ind … [7648 caractères tronqués]`
+
+  ```
+2802 reports/README.md
+  en-cours · 1872 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **Maintenant** : P0 profils `matriciel`/`natif` + porte vert
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1244 fichiers, le disque en a 1245
+     · compteurs : en-cours.md dit 1721 JSON, le disque en a 1722
+     · reports/README.md : 2802 mots > budget 2800 (T1)
+  ✅ 7209 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige les compteurs (1 245/1 722), raccourcis la puce Maintenant et README, valide et committe N2 48k + N1 seed2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('**1 244 fiches / 1 721 JSON**','**1 245 fiches / 1 722 JSON**')\nt=t.replace('| fichiers / JSON de résultats | **1244** / **1721** |','| fichiers / JSON de résultats | **1245* … [2021 caractères tronqués]`

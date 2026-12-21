@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1240 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1242 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -517,6 +517,7 @@
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
 | [rapport-n1-40k-20x-16k-seed2.md](rapport-n1-40k-20x-16k-seed2.md) | N1 16k seed2 — 18/61 réel (F1 0,560), externe 53/500 (F1 0,417), nature 45/300 : réplication positive 2 graines |
 | [rapport-n1-40k-20x-16k.md](rapport-n1-40k-20x-16k.md) | N1 20× contrôle 16k — réel 19/61 (F1 0,5358), externe 51/500 (F1 0,4058), nature 48/300 : positif, 50 % exact toujours loin |
+| [rapport-n1-40k-20x-24k-lr5e6-seed2.md](rapport-n1-40k-20x-24k-lr5e6-seed2.md) | N1 20× 24 000 pas lr 5e-6 seed2 — réel 17/61 F1 0,5671, nature 47/300, externe 58/500, gabarits 199/193 : positif partiel répliqué |
 | [rapport-n1-40k-20x-24k-lr5e6.md](rapport-n1-40k-20x-24k-lr5e6.md) | N1 20× 24 000 pas lr 5e-6 — réel 16/61 F1 0,5394, nature 57/300 (19 %, F1 0,4757), externe 59/500, gabarits 199/192 : positif partiel nature/externe/gabarits |
 | [rapport-n1-40k-20x-24k.md](rapport-n1-40k-20x-24k.md) | N1 20× 24 000 pas — réel 16/61 (F1 0,5366), nature 48/300 F1 0,4673, externe 55/500 : plateau/négatif sur l'exact réel |
 | [rapport-n1-40k-20x-seed2.md](rapport-n1-40k-20x-seed2.md) | N1 20× graine 2 — réplication positive du critère pré-enregistré (14/61, F1 0,5165) |
@@ -567,6 +568,7 @@
 | [rapport-n2-large-24k.md](rapport-n2-large-24k.md) | N2 large 24k — val 2,7709 / test 2,7541, progrès vs 16k, test proche de la référence 10 époques, porte 2,5 non atteinte |
 | [rapport-n2-large-32k.md](rapport-n2-large-32k.md) | N2 large 32k — val 2,7280 / test 2,7150 : le test bat la référence 10 époques, la val reste au-dessus, porte 2,5 non atteinte |
 | [rapport-n2-large-40k.md](rapport-n2-large-40k.md) | N2 large 40k — val 2,7087 / test 2,7068 : progrès vers la référence 10 époques, porte 2,5 manque ~0,21 |
+| [rapport-n2-large-48k.md](rapport-n2-large-48k.md) | N2 large 48k — val 2,6898 / test 2,6904 : progrès et split test > val rétabli, référence 10 époques à 0,0063, porte 2,5 manque ~0,19 |
 | [rapport-n2-large-diagnostic.md](rapport-n2-large-diagnostic.md) | N2 large — audit du split val/test et sous-corpus apparié 3,24 Mo |
 | [rapport-n2-large.md](rapport-n2-large.md) | N2 142 M sur corpus propre élargi — verdict négatif nommé |
 | [rapport-n2-longueur-reelle.md](rapport-n2-longueur-reelle.md) | N2.j2 — Positions aléatoires sur 186 Mo : le verrou de longueur tombe encore (÷2,4 à 512) |
