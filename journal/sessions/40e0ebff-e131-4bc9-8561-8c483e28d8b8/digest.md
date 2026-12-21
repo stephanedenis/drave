@@ -54167,3 +54167,179 @@ Created file
 ⏵ Je ramène README à ≤2 800 mots, valide et committe N1 lr 5e-6 (1 242/1 719), puis je surveille R31 copie et N2 48k
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text().replace(\"L'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne par fiche, triée.\",\"L'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne/fiche.\"); p.write_text(t)\nPY\nwc -w reports/ … [1254 caractères tronqués]`
+
+  ```
+2799 reports/README.md
+  revue de documentation · 1242 fiche(s) · 1719 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-21, le dernier commit date du 2026-12-20
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+       nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+       que personne ne peut lire.
+  ✅ index : aucun fait stagé sans état
+[s/v7 2bb3199a9] N1 24K LR 5E-6 — positif partiel : reel 16/61 F1 0,5394 stable, nature 57/300 (19 %, F1 0,4757) vs 48/45, externe 59/500 (parse 500/500), gabarits 199/192 sur 200 (niveau 16k rétabli) ; critère alternatif nature > 48/300 atteint, réel/50 % toujours verrou ; 1 242 fiches / 1 719 JSON
+ 12 files changed, 550 insertions(+), 27 deletions(-)
+ create mode 100644 reports/n1-40k-20x-24k-lr5e6.json
+ create mode 100644 reports/rapport-n1-40k-20x-24k-lr5e6.md
+RC:0
+To github.com:stephanedenis/drave.git
+   25e9c06f1..2bb3199a9  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+?? tools/r31_copie_lecture.py
+?? tools/tests/test_r31_copie_lecture.py
+00:36:29
+--- R31 copie
+pas 400/800 · perte 0.1543 · 208.5s
+pas 500/800 · perte 0.0110 · 2
+… [115 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 copie seed1 à 500/800 pas ; N2 48k à 2 800/8 000 ; je prépare N1 lr 5e-6 seed2 (depuis le checkpoint 16k seed2) pour tourner sur GPU1 après R31 copie
+
+- **bash** `{"command": "cat > work/autonomie-1220/prereg-n1-24k-lr5e6-seed2.md <<'EOF'\n# Pré-enregistrement — N1 20× 24 000 pas lr 5e-6 seed2 (depuis checkpoint 16k seed2)\n\n- **Horodatage** : 2026-12-21 00:38 EST (écrit avant lancement).\n- **Question** : le lr 5e-6 depuis 16k seed1 a donné un positif parti … [3974 caractères tronqués]`
+
+  ```
+00:37:02
+--- R31 copie
+r31 copie 2026-12-21 00:31:36
+pas 400/800 · perte 0.1543 · 208.5s
+pas 500/800 · perte 0.0110 · 262.1s
+checkpoint intermédiaire: work/autonomie-1220/r31-copie/q28-r31-copie-seed1-pas600.pt
+pas 600/800 · perte 0.1224 · 317.0s
+--- N2
+pas   2850 · perte 0.9959 · PPL val 3.079 · 2106 s
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 copie seed1 à 600/800 ; j'attends son éval (~00:44) et la suite seed2 (~00:58), puis je lancerai N1 lr 5e-6 seed2 sur GPU1
+
+- **bash** `{"command": "sleep 360; date +%T; cat work/autonomie-1220/r31-copie/status.log; tail -4 work/autonomie-1220/r31-copie/seed1.log; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/autonomie-1220/r31-copie/seed1.json')\nif p.exists():\n d=json.load(open(p)); print('seed1 test',d['test']['exa … [513 caractères tronqués]`
+
+  ```
+00:43:08
+r31 copie 2026-12-21 00:31:36
+pas 700/800 · perte 0.0339 · 370.2s
+pas 800/800 · perte 0.2224 · 423.7s
+checkpoint sauvé: work/autonomie-1220/r31-copie/q28-r31-copie-seed1.pt
+évaluation finale...
+--- N2 48k
+pas   3350 · perte 1.0044 · PPL val 3.069 · 2475 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed1 copie en fin d'éval (~00:43) ; je récupère son résultat puis j'attends seed2 (~00:55)
+
+- **bash** `{"command": "sleep 90; date +%T; cat work/autonomie-1220/r31-copie/status.log; tail -3 work/autonomie-1220/r31-copie/seed1.log; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/autonomie-1220/r31-copie/seed1.json')\nif p.exists():\n d=json.load(open(p)); print('seed1 test',d['test']['exac … [568 caractères tronqués]`
+
+  ```
+00:44:45
+r31 copie 2026-12-21 00:31:36
+seed1 rc=0 2026-12-21 00:43:31
+checkpoint sauvé: work/autonomie-1220/r31-copie/q28-r31-copie-seed1.pt
+évaluation finale...
+{"json": "work/autonomie-1220/r31-copie/seed1.json", "sortie": "work/autonomie-1220/r31-copie/q28-r31-copie-seed1.pt", "test_exactitude": "11/24", "controles_inconnu": "72/72", "duree_s": 712.241}
+seed1 test {'ok': 11, 'n': 24, 'taux': 0.458333} ctrl {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (3, 3, 4, 5), 'resumer': (0, 0, 3, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+ctrl echecs []
+echecs [('doc000-resumer', 'Le document évoque plusieurs récits ; le sceau de la maison Dorval por', 'Le document évoque plusieurs récits ; le sceau de la maison Dorval por'), ('doc000-extraire', 'Le sceau de la maison Dorval porte le code XE-385.', 'Le sceau de la maison Dorval porte le code MA-338.'), ('doc001-resumer', 'Le document évoque plusieurs récits ; le sceau 
+… [665 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 copie seed1 : 11/24, 72/72, 0 code, resumer 0/6 (pas de gain vs curriculum, format repondre 5/6) ; j'attends seed2 (~00:55) puis lance N1 lr 5e-6 seed2
+
+- **bash** `{"command": "sleep 550; date +%T; echo '--- R31 copie'; cat work/autonomie-1220/r31-copie/status.log; tail -3 work/autonomie-1220/r31-copie/seed2.log 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\npar=pathlib.Path('work/autonomie-1220/r31-copie')\nfor s in [1,2]:\n p=par/f'seed{s}.json'\n if p. … [599 caractères tronqués]`
+
+  ```
+00:54:03
+--- R31 copie
+r31 copie 2026-12-21 00:31:36
+seed1 rc=0 2026-12-21 00:43:31
+pas 800/800 · perte 0.2266 · 424.9s
+checkpoint sauvé: work/autonomie-1220/r31-copie/q28-r31-copie-seed2.pt
+évaluation finale...
+seed1 test {'ok': 11, 'n': 24, 'taux': 0.458333} ctrl {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (3, 3, 4, 5), 'resumer': (0, 0, 3, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+ctrl echecs []
+--- N2 48k
+pas   4200 · perte 0.9704 · PPL val 3.077 · 3101 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Seed2 copie en évaluation finale (~00:55) ; je récupère son résultat, lance N1 lr 5e-6 seed2 et committe R31 copie
+
+- **bash** `{"command": "sleep 100; date +%T; cat work/autonomie-1220/r31-copie/status.log; tail -3 work/autonomie-1220/r31-copie/seed2.log; ls work/autonomie-1220/r31-copie/.done 2>/dev/null || true; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/autonomie-1220/r31-copie/seed2.json')\nif p.exists( … [453 caractères tronqués]`
+
+  ```
+00:55:49
+r31 copie 2026-12-21 00:31:36
+seed1 rc=0 2026-12-21 00:43:31
+seed2 rc=0 2026-12-21 00:55:24
+checkpoint sauvé: work/autonomie-1220/r31-copie/q28-r31-copie-seed2.pt
+évaluation finale...
+{"json": "work/autonomie-1220/r31-copie/seed2.json", "sortie": "work/autonomie-1220/r31-copie/q28-r31-copie-seed2.pt", "test_exactitude": "10/24", "controles_inconnu": "72/72", "duree_s": 710.301}
+work/autonomie-1220/r31-copie/.done
+seed2 test {'ok': 10, 'n': 24, 'taux': 0.416667} ctrl {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (2, 3, 4, 6), 'resumer': (0, 0, 4, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+ctrl echecs []
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 copie : seed1 11/24, seed2 10/24, 72/72+72/72, 0 code, resumer 0/6 (léger +1 test, pas de gain contenu) ; je lance N1 lr 5e-6 seed2 sur GPU1 et committe R31 copie
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job r31-copie 2>&1 | tail -2; python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n1-24k-lr5e6-seed2 --res \"gpu1=exclusive,cpu1=4,ram=40\" --prio 1 --eta 55 --not … [533 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / r31-copie
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k-lr5e6-seed2
+     ⚠ GPU sur NUMA 0 : les fils du GPU devraient être réservés sur cpu0
+pid=1920648
+sft n1 24k lr5e6 seed2 2026-12-21 00:56:07
+00:56:15
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\ns1=json.load(open('work/autonomie-1220/r31-copie/seed1.json'))\ns2=json.load(open('work/autonomie-1220/r31-copie/seed2.json'))\nc1=json.load(open('work/autonomie-1220/r31-curriculum/seed1.json'))\nc2=json.load(open('work/autonomie-1220/r31-curricul … [4182 caractères tronqués]`
+
+  ```
+json ok 4385
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rédige la fiche R31 copie (léger +1 test, 72/72 sur 2 graines, resumer 0/6), mets à jour docs/compteurs (1 243/1 720) et committe
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-copie.md", "content": "# R31 copie/lecture ciblée — seed1 11/24, seed2 10/24, contrôles 72/72 sur les deux, 0 code, `resumer` 0/6 : léger +1 test, pas de gain de contenu\n\n**Ligne R (R31)** · **Verdict** : ⚠️ **léger … [3613 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-copie.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('[`N1 lr`](rapport-n1-40k-20x-24k-lr5e6.md).','[`N1 lr`](rapport-n1-40k-20x-24k-lr5e6.md), [`R31copie`](rapport-r31-copie.md).')\n# trim to budget\nt=t.replace('L\\'index **exhaustif** es … [5154 caractères tronqués]`
+
+  ```
+2799 reports/README.md
+  en-cours · 1850 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1243 fiche(s) · 1720 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+00:56:41
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe et pousse R31 copie/lecture (1 243/1 720), puis j'attends N1 lr 5e-6 seed2 et N2 48k (~01:45) pour lancer la passe complète 115 portes
+
+- **bash** `{"command": "git add tools/r31_copie_lecture.py tools/tests/test_r31_copie_lecture.py reports/rapport-r31-copie.md reports/r31-copie.json reports/README.md reports/INDEX.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/manques.md journal/sessio … [913 caractères tronqués]`

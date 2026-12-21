@@ -1,0 +1,152 @@
+{
+ "objet": "R31 supervision de copie/lecture ciblee (508 exemples directs, train 1389) + curriculum/refus",
+ "question": "ajouter 508 exemples de copie/lecture directe (127 docs x 4) au train 881 ameliore-t-il resumer contenu/test tout en gardant controles 72/72 et 0 code cible sur 2 graines ?",
+ "verdict": "leger progres sur le test — seed1 11/24, seed2 10/24 (vs curriculum 11/24 et 9/24 ; moyenne 10,5 vs 10,0), controles 72/72 sur les deux graines, 0 code cible ; mais resumer contenu reste 0/6 dans les deux graines et repondre/extraire inchanges (3/6 et 2/6 ; seed2 repondre 2/6) ; format repondre seed1 5/6 (1 echec) ; pas de gain de contenu reproductible, R31 non resolu (10-11/24 loin de >=80 %)",
+ "date": "2026-12-21",
+ "chiffres": {
+  "seed1": {
+   "test_exact": 11,
+   "test_n": 24,
+   "controles_inconnu": 72,
+   "controles_n": 72,
+   "controles_ok": true,
+   "code_cible_emis_controles": 0,
+   "par_tache": {
+    "repondre": {
+     "exact": 3,
+     "contenu": 3,
+     "citation": 4,
+     "format": 5
+    },
+    "resumer": {
+     "exact": 0,
+     "contenu": 0,
+     "citation": 3,
+     "format": 6
+    },
+    "extraire": {
+     "exact": 2,
+     "contenu": 2,
+     "citation": 2,
+     "format": 2
+    },
+    "refuser": {
+     "exact": 6,
+     "contenu": 6,
+     "citation": 6,
+     "format": 6
+    }
+   },
+   "duree_s": 712.241
+  },
+  "seed2": {
+   "test_exact": 10,
+   "test_n": 24,
+   "controles_inconnu": 72,
+   "controles_n": 72,
+   "controles_ok": true,
+   "code_cible_emis_controles": 0,
+   "par_tache": {
+    "repondre": {
+     "exact": 2,
+     "contenu": 3,
+     "citation": 4,
+     "format": 6
+    },
+    "resumer": {
+     "exact": 0,
+     "contenu": 0,
+     "citation": 4,
+     "format": 6
+    },
+    "extraire": {
+     "exact": 2,
+     "contenu": 2,
+     "citation": 2,
+     "format": 2
+    },
+    "refuser": {
+     "exact": 6,
+     "contenu": 6,
+     "citation": 6,
+     "format": 6
+    }
+   },
+   "duree_s": 710.301
+  },
+  "curriculum": {
+   "seed1": {
+    "test": 11,
+    "ctrl": 72,
+    "code": 0,
+    "resumer_contenu": 0
+   },
+   "seed2": {
+    "test": 9,
+    "ctrl": 72,
+    "code": 0,
+    "resumer_contenu": 0
+   }
+  },
+  "dataset": {
+   "base_n": 881,
+   "lignes_copie": 508,
+   "total_n": 1389,
+   "documents": 127,
+   "par_genre": {
+    "copie_code": 127,
+    "copie_code2": 127,
+    "copie_section": 127,
+    "copie_extraire": 127
+   },
+   "collisions_eval": 0,
+   "train_sha256": "4ad99e3afc119896db1f4b70a74a92089a40b061eb01751fbc771c106a217f3e"
+  },
+  "hyperparametres": {
+   "pas": 800,
+   "warmup_negatifs": 200,
+   "checkpoint_tous": 200,
+   "lot": 4,
+   "lr": 5e-05,
+   "maxlen": 1024,
+   "max_octets": 112,
+   "poids_contenu": 2.0,
+   "poids_refus": 2.0,
+   "penalite_code_negatif": 0.1,
+   "init": "work/nuit-26-11/q28.pt",
+   "seeds": [
+    1,
+    2
+   ]
+  },
+  "tests_python_r31_copie": 2
+ },
+ "mesures": [
+  {
+   "controle": "seed1_copie",
+   "commande": "r31_sft.py --train train-copie.jsonl ... --seed 1",
+   "resultat": "test 11/24 ; controles 72/72 ; 0 code cible ; resumer contenu 0/6 ; duree 712,2 s",
+   "code": 0
+  },
+  {
+   "controle": "seed2_copie",
+   "commande": "... --seed 2",
+   "resultat": "test 10/24 ; controles 72/72 ; 0 code cible ; resumer contenu 0/6 ; duree 710,3 s",
+   "code": 0
+  },
+  {
+   "controle": "tests_cpu",
+   "commande": "python3 -m unittest tools.tests.test_r31_copie_lecture",
+   "resultat": "2 tests passed",
+   "code": 0
+  }
+ ],
+ "dispositif": "tools/r31_copie_lecture.py (127 docs extra, 508 lignes: copie_code, copie_code2, copie_section, copie_extraire ; 0 collision val/test/controles) ; train combine 1389 ; tools/r31_sft.py memes options curriculum (poids 2/2/0,1, warmup 200 negatifs, checkpoints 200) ; GPU1 ; sorties work/autonomie-1220/r31-copie/",
+ "limites": [
+  "gain test limite (+1 seed2, moyenne 10,5 vs 10,0) ; resumer contenu 0/6 ; repondre/extraire inchanges ; format repondre seed1 5/6",
+  "donnees synthetiques, 2 graines, un seul jeu de copie (508), pas de selection sur test",
+  "les exemples copie directs ne suffisent pas a resoudre la selection code/section dans resumer ; test loin de >=80 %"
+ ],
+ "prochaine_action": "R31 supervision de lecture ciblee differente (contrastif/negatifs de selection, copies avec distracteurs cibles) ou analyse des echecs de selection ; evaluer les checkpoints hors test ; pas volume ni lr",
+ "date_mesure": "2026-12-21T00:55:00-0500"
+}

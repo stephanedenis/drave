@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-21, 00 h 35 HNE (N1 lr5e-6 nature 57/300 ; R31 copie en cours ; 1 242 fiches / 1 719 JSON)**
+**Mis à jour : 2026-12-21, 01 h 00 HNE (R31 copie 11/24+10/24, 72/72 sur 2 graines ; 1 243 fiches / 1 720 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -50,7 +50,7 @@
 |---|---|---|
 | portes | **115** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1242** / **1719** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1243** / **1720** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **166** | `docs/**/*.md` |
 | dernière passe complète | **20/12 14 h 52 → 16 h 57** : 114 portes, 109 vertes, 2 tolérées + 3 transitoires corrigées/rejouées vertes | `work/portes-1220-14h52/registre.txt` (local) |
 
@@ -61,12 +61,12 @@
 | **A — le moteur** | A1–A8 mesurés ; P0 `Bloc`/garde + **profils `matriciel`/`natif` Rust** + **porte shell P1–P6 (115 portes)** + **intégration `Native::open` modèle complet** (logits 9,5e-6) + A/B MLP réel ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2, P2-lite/M2-M3 ; A6.2 ÷10 local + politique quantifiée | **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **A5.4 reporté** (NIC/AOC/optique, intervention matérielle) ; **A6.2** robustesse/30B ; **A3.4** runtime Colab | [A](roadmap-a-moteur.md) |
 | **B — l'intelligence** | étage 1 : R0.7, B1–B12, I13 ; étage 2 : B13 partiel | **B10.3** encodeur ; **B13** T15/T132/T133 | [B](roadmap-b-intelligence.md) |
 | **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 20× **8k 2 graines (16/61, 14/61) + 16k 2 graines (19/61 F1 0,5358 ; 18/61 F1 0,560 ; nature 48/45 ; externe 51/53 ; gabarits 99,0–99,5/95,0–96,0 %) — répliqué ; 24k lr1e-5 reel 16/61 (plateau) ; 24k lr5e-6 reel 16/61, nature 57/300 F1 0,4757, externe 59/500, gabarits 199/192 (positif partiel)** ; **N2 large 32k : 2,7280/2,7150 ; 40k : 2,7087/2,7068, appariée 2,846/2,695/2,808 (test bat réf. 10 époques, val manque 0,0252)** | **N1** lr/contrastif ou 24k (50 % exact loin, 30,3 %) ; **N2** 40k/curriculum (porte 2,5 manque ~0,22, test≤val), 3mo épuisé ; **N4** zéro-shot ; **N6.6f** intégration ; N5 gelé | [N](roadmap-n-natif.md) |
-| **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation neg seule 2 graines : 8/24, 72/72, 0 code ; 112 o format 6/6 contenu 0/6 ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : seed1 11/24, seed2 9/24, 72/72+72/72, 0 code, resumer 0/6 → primaire réussi sur 2 graines** | **R31** copie/lecture ciblée, test ≥ 80 %, hors synthétique ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
+| **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation neg seule 2 graines : 8/24, 72/72, 0 code ; 112 o format 6/6 contenu 0/6 ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : seed1 11/24, seed2 9/24, 72/72+72/72, 0 code, resumer 0/6 → primaire réussi** ; **copie : seed1 11/24, seed2 10/24, 72/72+72/72, 0 code, resumer 0/6 → léger +1 test** | **R31** lecture ciblée distracteurs/contrastif, test ≥ 80 %, hors synthétique ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 | **H — hors-ligne** | porte hors-ligne verte ; harnais local 9 outils ; banc 12 tâches (30B 11/12, 0.6B 4/12) ; 30B et harnais bout en bout sous unshare | **H** 30B sous porte + tâches réelles variées ; **W4** qualité native | [notice](../produit/hors-ligne.md) · [bilan 8 h](../../reports/rapport-hors-ligne-8h.md) |
 
 ## Ce qui reste
 
-**Prochaine action** : **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **R31** copie/lecture ciblée ; **N2** 48k/curriculum ; **N1** objectif contrastif/corpus réel ciblé (lr5e-6 positif partiel nature/externe) ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **R31** lecture ciblée distracteurs/contrastif ; **N2** 48k/curriculum (48k en cours) ; **N1** objectif contrastif/corpus réel ciblé (lr5e-6 positif partiel nature/externe) ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 
@@ -74,7 +74,7 @@
 - **A3.4 / Colab** : compte fourni le 19/12 → valider l'accès/runtime et lancer la recette ([roadmap A](roadmap-a-moteur.md)).
 - **N1/N2** : N1 16k **répliqué 2 graines** : reel 19/61 F1 0,5358 et 18/61 F1 0,560 (moyenne 18,5/61, F1 0,548), externe 51/53, nature 48/45, gabarits ≥95 % — **24k lr1e-5 reel 16/61 plateau ; 24k lr5e-6 : reel 16/61 F1 0,5394, nature 57/300 F1 0,4757, externe 59/500, gabarits 199/192 → positif partiel** ; 50 % exact loin ; N2 large **32k : 2,7280/2,7150, val appariée 2,86/2,68/2,80**, test bat la référence 10 époques (2,7368) mais val au-dessus (2,6835) ; porte 2,5 manque ~0,22, test≤val → 40k/curriculum ([manques](manques.md)).
 - **Pensée / J4** : gold de pensée T15 et 41 désaccords → décision humaine ([manques](manques.md)).
-- **R4.4 / R31** : R31 ablation neg seule 2 graines (8/24, 72/72, 0 code) ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : seed1 11/24, seed2 9/24, 72/72 sur 2 graines, 0 code cible, resumer 0/6 → primaire réussi** → copie/lecture ciblée ; R4.4 : 10 pages à transcrire ([manques](manques.md)).
+- **R4.4 / R31** : R31 ablation neg seule 2 graines (8/24, 72/72, 0 code) ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : 11/24+9/24, 72/72 sur 2 graines, 0 code cible, resumer 0/6 → primaire réussi** ; **copie/lecture : 11/24+10/24, 72/72, 0 code, resumer 0/6 → léger +1 test** → lecture ciblée distracteurs/contrastif ; R4.4 : 10 pages à transcrire ([manques](manques.md)).
 
 ## La carte
 

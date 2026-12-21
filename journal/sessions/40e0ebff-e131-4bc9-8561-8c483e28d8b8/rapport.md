@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 63.1 h |
+| Durée | 63.6 h |
 | Tours | 25 |
-| Messages | 1945 |
-| Appels d'outils | 2626 |
-| Fichiers touchés | 189 |
-| Commandes | 1695 |
+| Messages | 1953 |
+| Appels d'outils | 2636 |
+| Fichiers touchés | 190 |
+| Commandes | 1704 |
 | Sous-agents | 76 |
-| Commits | 78 |
+| Commits | 79 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*213 appels d'outils.* Actions notables :
+*223 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 188 autres
+- … et 198 autres
 
 **Synthèse produite :**
 
-⏵ Je ramène README à ≤2 800 mots, valide et committe N1 lr 5e-6 (1 242/1 719), puis je surveille R31 copie et N2 48k
+⏵ Je committe et pousse R31 copie/lecture (1 243/1 720), puis j'attends N1 lr 5e-6 seed2 et N2 48k (~01:45) pour lancer la passe complète 115 portes
 
 ## 3. Travail accompli
 
@@ -1280,6 +1280,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-copie.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_copie.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k-lr5e6.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-copie.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1402,7 +1403,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1655 autres
+- … et 1664 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1628,4 +1629,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - N1 24K — plateau/négatif sur l'exact réel : reel 16/61 F1 0,5366 (vs 19/61 seed1 16k, moyenne 18,5), nature 48/300 F1 0,4673, externe 55/500 F1 0,4124 (parse 49
 - R31 CURRICULUM REFUS + CHECKPOINTS — warmup 200 négatifs puis 600 pas : seed1 11/24, seed2 9/24, contrôles 72/72 sur les deux graines, 0 code cible émis, resume
 - N1 24K LR 5E-6 — positif partiel : reel 16/61 F1 0,5394 stable, nature 57/300 (19 %, F1 0,4757) vs 48/45, externe 59/500 (parse 500/500), gabarits 199/192 sur 2
+- R31 COPIE/LECTURE CIBLÉE — 508 exemples directs (127 docs × 4, train 1 389, 0 collision) : seed1 11/24, seed2 10/24, contrôles 72/72 sur les deux graines, 0 cod
 

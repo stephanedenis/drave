@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1239 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1240 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1052,6 +1052,7 @@
 | [rapport-r31-ablation.md](rapport-r31-ablation.md) | R31 — ablation positives/négatifs : les négatifs seuls portent les contrôles à 72/72 (8/24 test, 0 code cible, répliqué 2 graines) |
 | [rapport-r31-baseline.md](rapport-r31-baseline.md) | R31 — Baseline classique sans modèle sur les jeux bornés (étape 1b) |
 | [rapport-r31-contraste.md](rapport-r31-contraste.md) | R31 — jeu contrastif apparié (lr 5e-5) : mitigé, contrôles encore sous l'ablation |
+| [rapport-r31-copie.md](rapport-r31-copie.md) | R31 copie/lecture ciblée — seed1 11/24, seed2 10/24, contrôles 72/72 sur les deux, 0 code, `resumer` 0/6 : léger +1 test, pas de gain de contenu |
 | [rapport-r31-curriculum.md](rapport-r31-curriculum.md) | R31 curriculum refus + checkpoints — seed1 11/24, seed2 9/24, contrôles 72/72 sur les deux, 0 code hors gist : critère primaire réussi, `resumer` 0/6 |
 | [rapport-r31-diagnostic-sft.md](rapport-r31-diagnostic-sft.md) | Rapport de diagnostic — SFT R31 courts (graines 1 et 2) |
 | [rapport-r31-early400.md](rapport-r31-early400.md) | R31 — early stop 400 pas (neg seul, 112 o) : critère primaire maintenu, contenu inchangé |
