@@ -70,6 +70,7 @@ from tools.llm.mesure import chrf  # noqa: E402
 
 VERSION_MODELE = "fr-rsn/1"
 ATOMES = [s for s, _ in rsn_codec.ATOMES]
+IDX_ATOME = {a: i for i, a in enumerate(ATOMES)}
 TAU_VRAI = 0.01                    # seuil Ł3 mesuré (flou-calibration, N6.2c)
 GRAND = 1e9                        # borne haute des trapèzes à plateau ouvert
 SEUIL_COUVERTURE = 0.90            # garde documentée de calibration_v14
@@ -90,6 +91,14 @@ DOCS_PORTABILITE = (
     ("alice_en", "data/livres_paralleles/alice-au-pays-des-merveilles/en.txt"),
     ("romeo_en", "data/livres_paralleles/romeo-et-juliette/en.txt"),
 )
+DOCS_BANC_EN = (
+    ("udhr_en", "data/udhr/_eng.txt", "juridique / prose dense"),
+    ("alice_en", "data/livres_paralleles/alice-au-pays-des-merveilles/en.txt",
+     "roman / vers / dialogue"),
+    ("romeo_en", "data/livres_paralleles/romeo-et-juliette/en.txt",
+     "théâtre / dialogue"),
+)
+DOC_ENTRAINEMENT_EN = "data/livres_paralleles/germinal/en.txt"
 
 TYPES_BLOCS = ("code", "tableau", "liste", "titre", "citation", "vers", "dialogue",
                "paragraphe")
@@ -673,22 +682,21 @@ def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
     }
 
 
-_FERME = None
+_FERMES: dict[str, set[str]] = {}
 
 
-def _vocabulaire_ferme() -> set[str]:
-    """Mots grammaticaux fermés du pack français (repris de `bloc_linguistique`)."""
-    global _FERME
-    if _FERME is None:
+def _vocabulaire_ferme(langue: str = "fr") -> set[str]:
+    """Mots grammaticaux fermés d'une langue (repris de `bloc_linguistique`)."""
+    if langue not in _FERMES:
         try:
             from tools.bloc_linguistique import POS_FERME
             mots = set()
-            for classes in POS_FERME.get("fr", {}).values():
+            for classes in POS_FERME.get(langue, {}).values():
                 mots.update(w.lower() for w in classes)
-            _FERME = mots
+            _FERMES[langue] = mots
         except Exception:
-            _FERME = set(STOPWORDS_FR)
-    return _FERME
+            _FERMES[langue] = set(STOPWORDS_FR) if langue == "fr" else set()
+    return _FERMES[langue]
 
 
 def _est_ferme(pos: str, raw: str) -> bool:
@@ -697,7 +705,7 @@ def _est_ferme(pos: str, raw: str) -> bool:
     low = raw.lower().strip("’'")
     if pos in ("DET", "PREP", "PRON", "CONJ", "AUX"):
         return True
-    return low in _vocabulaire_ferme()
+    return low in _vocabulaire_ferme("fr")
 
 
 _MOTS_PLURIELS = {
@@ -1052,26 +1060,31 @@ def realiser_fr(doc: dict, mode: str = "complet", table=None) -> str:
                     or len(espaces) != len(idxs) + 1):
                 raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne malformée")
             s = (unite * indent) if (unite and indent > 0) else ""
+            dernier = ""
             for k, idx in enumerate(idxs):
                 if not isinstance(idx, int) or idx < 0 or idx >= len(ordre):
                     raise RefusFrRSN("FR_RSN_CORPS", f"indice de jeton hors corps : {idx!r}")
                 if idx in vus:
                     raise RefusFrRSN("FR_RSN_CORPS", f"jeton référencé deux fois : {idx}")
                 vus.add(idx)
-                s += espaces[k]
                 if mode == "semantique" and idx in ponct_map:
-                    s += _rendre_forme(_unite_depuis_record(ponct_map[idx]), traits)
+                    forme = _rendre_forme(_unite_depuis_record(ponct_map[idx]), traits)
                 elif mode == "semantique" and idx in ferme_map:
                     rec = ferme_map[idx]
-                    f = rec.get("f", "")
-                    if not isinstance(f, str) or not f:
+                    forme = rec.get("f", "")
+                    if not isinstance(forme, str) or not forme:
                         raise RefusFrRSN("FR_RSN_MORPHOSYNTAXE", f"mot fermé invalide : {rec!r}")
                     if rec.get("a"):
-                        f = f.replace("'", traits["apostrophe"])
-                    s += f
+                        forme = forme.replace("'", traits["apostrophe"])
                 else:
-                    s += _forme_table(ordre[idx], niveaux[idx], table_n,
-                                      traits_map.get(idx, "") if mode == "semantique" else "")
+                    forme = _forme_table(ordre[idx], niveaux[idx], table_n,
+                                         traits_map.get(idx, "") if mode == "semantique" else "")
+                gap = espaces[k]
+                if k > 0 and gap == "" and dernier.isalnum() and forme[:1].isalnum():
+                    gap = " "
+                s += gap + forme
+                if forme:
+                    dernier = forme[-1]
             s += espaces[len(idxs)] + fin
             out.append(s)
         if vus != set(range(len(ordre))):
@@ -1199,6 +1212,429 @@ def charger_table(chemin) -> dict:
     if isinstance(obj, dict) and "table" in obj and isinstance(obj["table"], dict):
         obj = obj["table"]
     return _normaliser_table(obj)
+
+
+# --------------------------------------------------------------------------- pack anglais
+
+_INSTRUMENT_EN = None
+STOPWORDS_EN = set(
+    "a an the and or but nor for so yet of to in on at by with from as into over under "
+    "between through during without since above below near behind across along beside "
+    "beyond despite except inside toward towards until upon within is are was were be "
+    "been being have has had do does did not no never this that these those i you he "
+    "she it we they me him her us them my your his its our their who whom which what "
+    "where when why how all any both each few more most other some such only own same "
+    "than too very can could may might must shall should will would".split()
+)
+
+
+def _instrument_en() -> dict:
+    """Lexique V14 anglais du décomposeur Panini (7 542 mots), normalisé en distributions."""
+    global _INSTRUMENT_EN
+    if _INSTRUMENT_EN is None:
+        import contextlib
+        import io
+        try:
+            from tools.rsn_atomes import charger_decomposeur
+            with contextlib.redirect_stdout(io.StringIO()):
+                decomp, graphe = charger_decomposeur()
+        except Exception as e:
+            raise RefusFrRSN("FR_RSN_LEXIQUE_EN", f"décomposeur Panini indisponible : {e}") from e
+        brut = getattr(decomp, "lexicon_en", None)
+        if not isinstance(brut, dict):
+            brut = getattr(getattr(decomp, "v14_projector", None), "lexicon_en", None)
+        if not isinstance(brut, dict) or not brut:
+            raise RefusFrRSN("FR_RSN_LEXIQUE_EN", "lexicon_en absent du décomposeur Panini")
+        degres: dict[str, tuple[float, ...]] = {}
+        for mot, vec in brut.items():
+            if not isinstance(mot, str) or not mot or not isinstance(vec, dict):
+                continue
+            vals = [0.0] * len(ATOMES)
+            for a, v in vec.items():
+                if a in IDX_ATOME:
+                    try:
+                        vals[IDX_ATOME[a]] = max(0.0, float(v))
+                    except (TypeError, ValueError):
+                        pass
+            s = sum(vals)
+            if s > 0:
+                degres[mot.lower()] = tuple(x / s for x in vals)
+        _INSTRUMENT_EN = {
+            "degres": degres, "mots": len(degres), "graphe": str(graphe),
+            "source": "Panini V14 lexicon_en (7 542 mots, décomposeur Panini/Nipada)",
+        }
+    return _INSTRUMENT_EN
+
+
+def _est_ferme_en(pos: str, raw: str) -> bool:
+    low = raw.lower().strip("’'")
+    if pos in ("DET", "PREP", "PRON", "CONJ", "AUX"):
+        return True
+    if low in STOPWORDS_EN:
+        return True
+    return low in _vocabulaire_ferme("en")
+
+
+def _info_contenu_en(jetons: list[dict]) -> dict:
+    inst = _instrument_en()
+    degres_lex = inst["degres"]
+    k = len(ATOMES)
+    degsum = [0.0] * k
+    nb = nb_connus = 0
+    confs: list[float] = []
+    hors: list[str] = []
+    for t in jetons:
+        raw = t["brut"]
+        typ = t["type"]
+        if typ == "ponctuation":
+            t["pos"] = "PONCT"
+        elif typ in ("url", "emoji"):
+            t["pos"] = "SYM"
+        else:
+            t["pos"] = _heuristique()._pos("en", raw)[0]
+        atome = "·"
+        if typ == "mot":
+            low = raw.lower().strip("’'")
+            if len(low) >= 2 and not _est_ferme_en(t["pos"], raw):
+                nb += 1
+                vec = degres_lex.get(low)
+                if vec is None:
+                    hors.append(low)
+                else:
+                    nb_connus += 1
+                    for i, x in enumerate(vec):
+                        degsum[i] += x
+                    confs.append(_concentration(vec))
+                    atome = ATOMES[max(range(k), key=lambda i: (vec[i], -i))]
+        t["atome"] = atome
+    if nb_connus > 0:
+        tot = sum(degsum)
+        degres_bruts = {a: (degsum[i] / tot if tot > 0 else 0.0)
+                        for i, a in enumerate(ATOMES)}
+    else:
+        degres_bruts = {a: 0.0 for a in ATOMES}
+    couverture = nb_connus / nb if nb else 0.0
+    inconnu = 1.0 - couverture if nb else 1.0
+    confiance = (sum(confs) / nb) if nb else None
+    statut = {}
+    for a in ATOMES:
+        v = degres_bruts[a]
+        if nb > 0 and v >= TAU_VRAI:
+            statut[a] = "vrai"
+        elif v > 0 or nb == 0 or nb_connus < nb:
+            statut[a] = "inconnu"
+        else:
+            statut[a] = "faux"
+    return {
+        "degres": {a: round(v, 6) for a, v in degres_bruts.items()},
+        "confiance": round(confiance, 4) if confiance is not None else None,
+        "inconnu": round(inconnu, 4), "couverture": round(couverture, 4),
+        "statut_l3": statut, "contenus": nb, "connus": nb_connus, "hors": hors,
+    }
+
+
+def _traits_morpho_en(jetons: list[dict], i: int) -> dict:
+    t = jetons[i]
+    if t.get("type") != "mot" or not t.get("pos"):
+        return {}
+    pos = t["pos"]
+    norm = t["brut"].lower().strip("’'")
+    if pos in ("NOUN", "ADJ"):
+        prev = ""
+        for j in range(i - 1, max(-1, i - 4), -1):
+            if jetons[j].get("type") == "ponctuation":
+                continue
+            prev = jetons[j]["brut"].lower().strip("’'")
+            break
+        pluriels = {"these", "those", "many", "some", "all", "both", "several", "few",
+                    "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                    "their", "our", "your", "his", "her", "its"}
+        if prev in pluriels or (norm.endswith("s") and not norm.endswith(("ss", "us", "is"))):
+            n = "p"
+        else:
+            n = "s"
+        return {"n": n}
+    if pos == "VERB":
+        if norm.endswith("ing"):
+            m = "ing"
+        elif norm.endswith("ed"):
+            m = "past"
+        elif norm.endswith(("s", "es")):
+            m = "pres3"
+        elif norm.endswith(("e", "en", "y")):
+            m = "pres"
+        else:
+            m = "autre"
+        return {"m": m}
+    return {}
+
+
+def _morphosyntaxe_et_ponctuation_en(jetons: list[dict]) -> tuple[dict, dict]:
+    ponct, ferme, traits = [], [], []
+    for i, t in enumerate(jetons):
+        typ = t["type"]
+        if typ == "ponctuation":
+            rec = {"i": i, "f": t["forme"]}
+            if t["style_typ"] == "guillemets":
+                rec["st"] = "g"; rec["or"] = t["orient"]
+            elif t["style_typ"] == "tiret":
+                rec["st"] = "t"
+            ponct.append(rec)
+            continue
+        if typ != "mot":
+            continue
+        if _est_ferme_en(t["pos"], t["brut"]):
+            rec = {"i": i, "f": t["forme"]}
+            if t["style_apos"]:
+                rec["a"] = 1
+            ferme.append(rec)
+        else:
+            tr = _traits_morpho_en(jetons, i)
+            if tr:
+                rec = {"i": i}; rec.update(tr); traits.append(rec)
+    return ({"version": 0, "jetons": ponct},
+            {"version": 0, "ferme": ferme, "traits": traits})
+
+
+def analyser_en_detaille(texte: str) -> tuple[dict, dict]:
+    """Analyse un document anglais complet avec le même moteur universel → (RSN, contexte)."""
+    ctx = preparer_document(texte)
+    jetons = ctx["jetons"]
+    info = _info_contenu_en(jetons)
+    atomes_counts = collections.Counter()
+    ordre: list[str] = []
+    niveaux: list[str] = []
+    unites: list[dict] = []
+    for t in jetons:
+        atome = t["atome"]
+        ordre.append(atome)
+        if atome != "·":
+            atomes_counts[atome] += 1
+        niveaux.append(t["pos"])
+        u = {"forme": t["forme"], "type": t["type"], "pos": t["pos"], "atome": atome}
+        if t["style_typ"] == "guillemets":
+            u["style_typ"] = "guillemets"; u["orient"] = t["orient"]
+        elif t["style_typ"] == "tiret":
+            u["style_typ"] = "tiret"
+        if t["style_apos"]:
+            u["style_apos"] = True
+        unites.append(u)
+    corps = {"atomes": dict(atomes_counts), "ordre": "".join(ordre), "niveaux": niveaux}
+    ponctuation, morphosyntaxe = _morphosyntaxe_et_ponctuation_en(jetons)
+    annotation = {
+        "degres": info["degres"], "confiance": info["confiance"],
+        "inconnu": info["inconnu"], "couverture": info["couverture"],
+        "langue": "eng", "statut_l3": info["statut_l3"], "modele": VERSION_MODELE,
+        "structure": _structure_rsn(ctx["lignes"], ctx["blocs"]),
+        "style": ctx["style"], "ponctuation": ponctuation,
+        "morphosyntaxe": morphosyntaxe, "linguistique": {"version": 0, "unites": unites},
+    }
+    doc = rsn_codec.encoder(corps, annotation)
+    refus = rsn_codec.verifier(doc)
+    if refus:
+        raise RefusFrRSN("FR_RSN_DOC", "document RSN invalide : " + ",".join(refus))
+    ctx["info"] = info
+    return doc, ctx
+
+
+def analyser_en(texte: str) -> dict:
+    doc, _ = analyser_en_detaille(texte)
+    return doc
+
+
+def construire_table_realisation_en(texte: str) -> dict:
+    """Table de réalisation anglaise `(atome, POS[, traits]) → forme`, hors banc."""
+    jetons, _ = parser_document(texte)
+    _info_contenu_en(jetons)
+    traits_par_idx = {}
+    for i, t in enumerate(jetons):
+        if t["type"] == "mot" and not _est_ferme_en(t["pos"], t["brut"]):
+            tr = _traits_morpho_en(jetons, i)
+            if tr:
+                traits_par_idx[i] = _chaine_traits(tr)
+    cnt: dict[tuple, collections.Counter] = collections.defaultdict(collections.Counter)
+    for i, t in enumerate(jetons):
+        raw, typ = t["brut"], t["type"]
+        if not _auto_tokenisable(raw):
+            continue
+        pos = t["pos"] if t["pos"] else ("PONCT" if typ == "ponctuation" else "SYM")
+        if typ == "mot" and _heuristique()._pos("en", raw)[0] != pos:
+            continue
+        if typ == "ponctuation" and pos != "PONCT":
+            continue
+        atom = t["atome"] or "·"
+        cnt[(atom, pos)][raw] += 1
+        feats = traits_par_idx.get(i)
+        if feats:
+            cnt[(atom, pos, feats)][raw] += 1
+    table = {}
+    for k, c in cnt.items():
+        table[k] = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    degres_lex = _instrument_en()["degres"]
+    par_cle: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
+    for mot in sorted(degres_lex):
+        if not mot.isalpha() or len(mot) < 2 or not _auto_tokenisable(mot):
+            continue
+        vec = degres_lex[mot]
+        atom = ATOMES[max(range(len(ATOMES)), key=lambda i: (vec[i], -i))]
+        par_cle[(atom, _heuristique()._pos("en", mot)[0])].append(mot)
+    for k in sorted(par_cle):
+        if k not in table and par_cle[k]:
+            table[k] = par_cle[k][0]
+    return dict(sorted(table.items()))
+
+
+def mesurer_en(work: pathlib.Path | None = None) -> dict:
+    """Banc fr-rsn/1 avec le pack anglais sur les documents complets anglais."""
+    chemin_train = RACINE / DOC_ENTRAINEMENT_EN
+    if not chemin_train.exists():
+        raise RefusFrRSN("FR_RSN_TRAIN", f"document d'entraînement anglais introuvable : {chemin_train}")
+    texte_train = chemin_train.read_text(encoding="utf-8")
+    inst = _instrument_en()
+    t0 = time.perf_counter()
+    table = construire_table_realisation_en(texte_train)
+    t_table = time.perf_counter() - t0
+    if work is not None:
+        work.mkdir(parents=True, exist_ok=True)
+        _ecrire_json_strict(work / "table-realisation-en.json",
+                            {"schema": "fr-rsn.table-realisation", "version": 2,
+                             "langue": "eng", "table": table_serialisable(table)})
+    docs_res = []
+    chunks_style: list[tuple[str, str]] = []
+    for doc_id, rel, genre in DOCS_BANC_EN:
+        chemin = RACINE / rel
+        if not chemin.exists():
+            raise RefusFrRSN("FR_RSN_CORPUS", f"document anglais introuvable : {chemin}")
+        texte = chemin.read_text(encoding="utf-8")
+        st = _stats_texte(texte)
+        t0 = time.perf_counter()
+        doc, ctx = analyser_en_detaille(texte)
+        dt_analyse = time.perf_counter() - t0
+        brut = json.dumps(doc, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")
+        t0 = time.perf_counter()
+        blob = encoder_compact(doc)
+        dt_enc = time.perf_counter() - t0
+        doc_dec = decoder_compact(blob)
+        verif = rsn_codec.verifier(doc)
+        if work is not None:
+            _ecrire_json_strict(work / f"{doc_id}.rsn.json", doc)
+            (work / f"{doc_id}.frrsn").write_bytes(blob)
+        m_complet = mesurer_rejeu(texte, realiser_fr(doc, "complet"), doc,
+                                  analyser_en(realiser_fr(doc, "complet")))
+        m_complet["determinisme_rsn"] = (analyser_en(realiser_fr(doc, "complet")) == doc)
+        ablations = {}
+        for mode in ("sans_style", "sans_structure"):
+            o = realiser_fr(doc, mode)
+            d_o = analyser_en(o)
+            ablations[mode] = mesurer_rejeu(texte, o, doc, d_o)
+        for mode in ("semantique", "semantique_nu"):
+            o = realiser_fr(doc, mode, table=table)
+            d_o = analyser_en(o)
+            ablations[mode] = mesurer_rejeu(texte, o, doc, d_o)
+        texte_mel = _blocs_melanges(texte, graine=20261221)
+        doc_mel, _ = analyser_en_detaille(texte_mel)
+        out_mel = realiser_fr(doc_mel, "complet")
+        mel_orig = mesurer_rejeu(texte, out_mel, doc, doc_mel)
+        mel = {
+            "auto_identique": out_mel == texte_mel,
+            "rsn_valide": rsn_codec.verifier(doc_mel) == [],
+            "hash_different_original": doc_mel.get("sha256") != doc.get("sha256"),
+            "chrf_vs_original": mel_orig["chrf"],
+            "lignes_exactes_vs_original": mel_orig["lignes_exactes"],
+            "structure_lignes_identique_vs_original": mel_orig["structure_lignes_identique"],
+            "accord_atomes_vs_original": mel_orig["accord_atomes"],
+        }
+        blocs = ctx["blocs"]
+        types = collections.Counter(b["type"] for b in blocs)
+        docs_res.append({
+            "id": doc_id, "chemin": rel, "genre": genre, "source": st,
+            "rsn": {
+                "octets": len(brut), "ratio_json_source": round(len(brut) / max(1, st["octets"]), 3),
+                "octets_compact": len(blob), "ratio_compact_source": round(len(blob) / max(1, st["octets"]), 4),
+                "sha256_canonique": hashlib.sha256(brut).hexdigest(),
+                "refus": verif, "jetons_corps": len(doc["corps"]["ordre"]),
+                "atomes": doc["corps"]["atomes"], "blocs": len(blocs),
+                "blocs_types": dict(sorted(types.items())),
+                "couverture": doc["annotation"]["couverture"],
+                "inconnu": doc["annotation"]["inconnu"],
+                "confiance": doc["annotation"]["confiance"],
+                "statut_l3": {k: sum(1 for v in doc["annotation"]["statut_l3"].values() if v == k)
+                              for k in ("vrai", "inconnu", "faux")},
+                "style_degres": doc["annotation"]["style"]["degres"],
+                "style_traits": doc["annotation"]["style"]["traits"],
+                "couches": {
+                    "ponctuation": len(doc["annotation"]["ponctuation"]["jetons"]),
+                    "ferme": len(doc["annotation"]["morphosyntaxe"]["ferme"]),
+                    "traits": len(doc["annotation"]["morphosyntaxe"]["traits"]),
+                },
+                "features": ctx["features"],
+            },
+            "codec": {"decode_identique": doc_dec == doc,
+                      "determinisme": encoder_compact(doc) == blob,
+                      "duree_encodage_ms": round(dt_enc * 1000, 3)},
+            "cout_ms": {"analyse": round(dt_analyse * 1000, 3)},
+            "rejeu": {"complet": m_complet, "ablations": ablations,
+                      "controles": {"blocs_melanges": mel}},
+        })
+        for ch in _chunks_document(texte, 8):
+            chunks_style.append((doc_id, ch))
+
+    def moyenne(vals):
+        vals = [v for v in vals if isinstance(v, (int, float))]
+        return round(sum(vals) / len(vals), 4) if vals else None
+
+    agr = {
+        "documents": len(docs_res),
+        "rsn_valides": sum(1 for d in docs_res if d["rsn"]["refus"] == []),
+        "decode_compact_identique": sum(1 for d in docs_res if d["codec"]["decode_identique"]),
+        "complet_exact": sum(1 for d in docs_res if d["rejeu"]["complet"]["texte_exact"]),
+        "chrf_complet_macro": moyenne([d["rejeu"]["complet"]["chrf"] for d in docs_res]),
+        "chrf_sans_style_macro": moyenne([d["rejeu"]["ablations"]["sans_style"]["chrf"] for d in docs_res]),
+        "chrf_sans_structure_macro": moyenne([d["rejeu"]["ablations"]["sans_structure"]["chrf"] for d in docs_res]),
+        "chrf_semantique_macro": moyenne([d["rejeu"]["ablations"]["semantique"]["chrf"] for d in docs_res]),
+        "chrf_semantique_nu_macro": moyenne([d["rejeu"]["ablations"]["semantique_nu"]["chrf"] for d in docs_res]),
+        "structure_lignes_complet": sum(1 for d in docs_res if d["rejeu"]["complet"]["structure_lignes_identique"]),
+        "structure_lignes_semantique": sum(1 for d in docs_res if d["rejeu"]["ablations"]["semantique"]["structure_lignes_identique"]),
+        "miroir_hash_complet": sum(1 for d in docs_res if d["rejeu"]["complet"]["hash_identique"]),
+        "miroir_hash_semantique": sum(1 for d in docs_res if d["rejeu"]["ablations"]["semantique"]["hash_identique"]),
+        "temps_analyse_total_ms": round(sum(d["cout_ms"]["analyse"] for d in docs_res), 3),
+    }
+    probe = sonde_style(chunks_style)
+    lignes_train = {l.strip() for l in texte_train.splitlines() if len(l.strip()) >= 40}
+    chevauchements = {}
+    for doc_id, rel, _ in DOCS_BANC_EN:
+        ls = {l.strip() for l in (RACINE / rel).read_text(encoding="utf-8").splitlines()
+              if len(l.strip()) >= 40}
+        chevauchements[doc_id] = len(ls & lignes_train)
+    return {
+        "schema": "drave.fr-rsn-en", "version": 1,
+        "date": __import__("datetime").date.today().isoformat(),
+        "modele": VERSION_MODELE, "langue": "eng", "pack": "en",
+        "dispositif": {
+            "principe": "même moteur universel structure/style + pack anglais (POS en, lexique V14 "
+                        "anglais Panini, morphosyntaxe/traits en) ; fr → RSN → fr sur documents complets.",
+            "commande": "python3 tools/fr_rsn.py --mesurer-en --json reports/fr-rsn-en.json --work work/fr-rsn-en",
+            "lexique_en": {"source": inst["source"], "mots": inst["mots"], "graphe": inst["graphe"]},
+            "entrainement_table": {
+                "chemin": DOC_ENTRAINEMENT_EN,
+                "octets": len(texte_train.encode("utf-8")),
+                "sha256": _sha256_texte(texte_train),
+                "duree_ms": round(t_table * 1000, 3), "entrees": len(table),
+                "chevauchement_lignes_longues_avec_banc": chevauchements,
+            },
+            "table_realisation": table_serialisable(table),
+        },
+        "documents": docs_res, "agregat": agr, "sonde_style": probe,
+        "limites": [
+            "Pack anglais : POS heuristique `_pos('en')`, lexique V14 Panini de 7 542 mots (couverture partielle) ; "
+            "aucun lexique français n'est utilisé.",
+            "Trois documents anglais (UDHR, Alice, Roméo), un par genre ; pas de gold humain structure/style.",
+            "Le mode complet reste réversible par construction ; le mode sémantique lit ponctuation et "
+            "morphosyntaxe fermée anglaises en annotation, sans formes de mots de contenu.",
+            "Le lexique V14 anglais est externe au dépôt (Panini) et chargé une fois ; le modèle ne l'embarque pas.",
+        ],
+    }
 
 
 # --------------------------------------------------------------------------- codec compact RSN
@@ -1924,6 +2360,9 @@ def _main(argv=None) -> int:
     ap.add_argument("--compacter", metavar="DOC", help="encoder un document RSN en conteneur compact")
     ap.add_argument("--decompacter", metavar="BLOB", help="décoder un conteneur compact en document RSN")
     ap.add_argument("--mesurer-codec", action="store_true", help="mesurer le codec compact sur le banc")
+    ap.add_argument("--analyser-en", metavar="TEXTE", help="analyser un document anglais → RSN (pack en)")
+    ap.add_argument("--construire-table-en", metavar="TEXTE", help="table de réalisation anglaise")
+    ap.add_argument("--mesurer-en", action="store_true", help="banc anglais (pack en)")
     ap.add_argument("--mesurer", action="store_true", help="lancer le banc complet")
     ap.add_argument("--json", default=str(RACINE / "reports/fr-rsn.json"))
     ap.add_argument("--work", help="répertoire de travail (documents RSN complets)")
@@ -1949,6 +2388,30 @@ def _main(argv=None) -> int:
                 pathlib.Path(a.sortie).write_text(texte, encoding="utf-8")
             else:
                 sys.stdout.write(texte)
+            return 0
+        if a.analyser_en:
+            texte = pathlib.Path(a.analyser_en).read_text(encoding="utf-8")
+            doc = analyser_en(texte)
+            sortie = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            if a.sortie:
+                pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
+                pathlib.Path(a.sortie).write_text(sortie + "\n", encoding="utf-8")
+            else:
+                print(sortie)
+            return 0
+        if a.construire_table_en:
+            p = pathlib.Path(a.construire_table_en)
+            texte = p.read_text(encoding="utf-8")
+            table = construire_table_realisation_en(texte)
+            obj = {"schema": "fr-rsn.table-realisation", "version": 2, "langue": "eng",
+                   "source": str(p), "sha256_source": _sha256_texte(texte),
+                   "entrees": len(table), "table": table_serialisable(table)}
+            texte_json = json.dumps(obj, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
+            if a.sortie:
+                pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
+                pathlib.Path(a.sortie).write_text(texte_json, encoding="utf-8")
+            else:
+                sys.stdout.write(texte_json)
             return 0
         if a.construire_table:
             p = pathlib.Path(a.construire_table)
@@ -1991,6 +2454,14 @@ def _main(argv=None) -> int:
             chemin = pathlib.Path(a.json)
             _ecrire_json_strict(chemin, res)
             print(f"codec compact · {res['agregat']}")
+            print(f"JSON strict : {chemin}")
+            return 0
+        if a.mesurer_en:
+            work = pathlib.Path(a.work) if a.work else None
+            res = mesurer_en(work=work)
+            chemin = pathlib.Path(a.json)
+            _ecrire_json_strict(chemin, res)
+            print(f"fr-RSN pack en · {res['agregat']}")
             print(f"JSON strict : {chemin}")
             return 0
         if a.mesurer:

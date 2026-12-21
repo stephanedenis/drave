@@ -4905,3 +4905,386 @@ OK
 ⏵ Commit F1c : codec compact FRRSNC1, 651,6 ko, décodage exact 4/4, 15 tests.
 
 - **bash** `{"command": "git status --short | head -30; git add tools/fr_rsn.py tools/tests/test_fr_rsn.py reports/fr-rsn-compact.json reports/rapport-rsn-compact.md reports/INDEX.md docs/implantation/fr-rsn.md docs/pilotage/roadmap-fr-rsn.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md docs/pilotage/capa … [1331 caractères tronqués]`
+
+  ```
+M docs/implantation/fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/fr_rsn.py
+ M tools/tests/test_fr_rsn.py
+?? reports/fr-rsn-compact.json
+?? reports/rapport-rsn-compact.md
+[s/v7 314410324] FR-RSN F1c — CODEC COMPACT FRRSNC1 : JSON 10,90 Mo → 651,6 ko (1,46× SOURCE, ÷16,73), DÉCODAGE EXACT 4/4, DÉTERMINISTE 4/4, REFUS NOMMÉS ; 15 TESTS ; 1 252 FICHES / 1 729 JSON
+ 27 files changed, 2856 insertions(+), 85 deletions(-)
+ create mode 100644 journal/sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/digest.md
+ create mode 100644 reports/fr-rsn-compact.json
+ create mode 100644 reports/rapport-rsn-compact.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation F2 : inspection du lexique V14 anglais du décomposeur Panini et test de couverture.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time\nsys.path.insert(0,'.')\nfrom tools.rsn_atomes import charger_decomposeur\nd,g=charger_decomposeur()\nprint(type(d), [a for a in dir(d) if 'v14' in a.lower() or 'lex' in a.lower()][:20])\np=d.v14_projector\nprint(type(p), [a for a in dir(p) if not a.sta … [394 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+<class 'nipada.compute.multilevel_decomposer.MultiLevelDecomposer'> ['lexicon_en', 'v14_projector']
+<class 'nipada.compute.multilevel_decomposer.V14Projector'> ['cosine', 'graph', 'lexicon_en', 'mwe_lexicon', 'project']
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,pathlib\nsys.path.insert(0,'.')\nfrom tools.rsn_atomes import charger_decomposeur\nd,g=charger_decomposeur()\nfor txt in ['Hello, world! The cat sleeps.', \"Don't stop! It's Alice's book.\"]:\n r=d.decompose(txt)\n print('TXT',repr(txt),'ntokens',len(r. … [283 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+TXT 'Hello, world! The cat sleeps.' ntokens 4 tokens ['hello', 'the', 'cat', 'sleeps']
+keys ['atoms_per_token', 'dominant_speech_act', 'global_tradition', 'l1_morphology', 'l2_syntax', 'l3_v14', 'l3b_qualia', 'l4_lf', 'l5_pragmatics', 'l6_context', 'text', 'tokens', 'total_atoms']
+l1 [{'token': 'hello', 'lower': 'hello', 'is_function': False, 'pos_candidates': [{'pos': 'NOUN', 'confidence': 0.5, 'suffix': None}], 'prefix_v14': {}, 'tense': None, 'number': None, 'length': 5}, {'token': 'the', 'lower': 'the', 'is_function': True, 'pos_candidates': [{'pos': 'FUNC', 'confidence': 0.95, 'suffix': None}], 'prefix_v14': {}, 'tense': None, 'number': None, 'length': 3}, {'token': 'cat', 'lower': 'cat', 'is_function': False, 'pos_candidates': [{'pos': 'NOUN', 'confidence': 0.5, 'suffix': None}], 'prefix_v14': {}, 'tense': None, 'number': None, 'length': 3}]
+l3 [{'token': 'hello', 'v14': {'∃': 0.697, '⊙': 0.1818, '⊕': 0.1212}, 'source': 'morphological', 'confidence': 0.4, 'atoms': 3}, {'token': 'the', 'v14': {'∃': 1.0}, 'source': 'morphological', 'confidence': 0.4, 'atoms': 1}, {'token': 'cat', 'v14': {'∃': 0.2688, 'λ': 0.194, '⊙': 0.1912, '⊕': 0.1
+… [817 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"class MultiLevelDecomposer\\|def decompose\\|lexicon\" ../Panini/research/nipada/compute/multilevel_decomposer.py | head -80; grep -n \"class V14\\|lexicon\\|def project\" ../Panini/research/nipada/compute/*.py | head -80", "description": "Inspect Panini decomposer source for  … [78 caractères tronqués]`
+
+  ```
+[stderr]
+grep: ../Panini/research/nipada/compute/multilevel_decomposer.py: No such file or directory
+grep: ../Panini/research/nipada/compute/*.py: No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du lexique anglais `lexicon_en` et de sa couverture sur Alice/Roméo EN.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,pathlib,re,unicodedata\nsys.path.insert(0,'.')\nfrom tools.rsn_atomes import charger_decomposeur\nd,_=charger_decomposeur()\nlex=d.lexicon_en or d.v14_projector.lexicon_en\nprint(type(lex),len(lex))\nitems=list(lex.items())[:5]\nfor k,v in items: print( … [286 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+<class 'dict'> 7542
+'being' <class 'dict'> {'∃': 0.3961, '⧖': 0.1508, '◇': 0.1379, '⊞': 0.1073, '∼': 0.104, '⊕': 0.0282, '№': 0.0188, '⊙': 0.0357, '⊗': 0.0211}
+'beings' <class 'dict'> {'∃': 0.3998, '⧖': 0.1414, '◇': 0.1426, '⊞': 0.1119, '∼': 0.0978, '⊕': 0.0377, '№': 0.0188, '⊙': 0.05}
+'existence' <class 'dict'> {'∃': 0.3703, '⧖': 0.1414, '◇': 0.1426, '⊕': 0.126, '⊞': 0.1119, '∼': 0.0389, '№': 0.0188, '⊙': 0.05}
+'existent' <class 'dict'> {'∃': 1.0}
+'exist' <class 'dict'> {'∃': 0.4484, '⧖': 0.2453, '◇': 0.1702, '⊕': 0.0528, '⊞': 0.0528, '⊗': 0.0211, '∼': 0.0094}
+cat {'∃': 0.2688, 'λ': 0.194, '⊙': 0.1912, '⊕': 0.1191, '⊞': 0.084, '∼': 0.0214, '∆': 0.0387, '◇': 0.0344, '⧖': 0.019, '№': 
+dog {'∃': 0.3218, '⊙': 0.2491, '⊕': 0.1709, 'λ': 0.078, '⊞': 0.0212, '∼': 0.021, '№': 0.0141, '◇': 0.0069, '⊗': 0.0583, '∆':
+book {'λ': 0.2581, '⊞': 0.1752, '∼': 0.1271, '⊙': 0.1616, '⊗': 0.1242, '◇': 0.0144, '∃': 0.0652, '∆': 0.0311, '⊕': 0.0354, '⧖
+run None
+runs None
+the None
+and None
+alice None
+children None
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,pathlib,re,unicodedata,collections\nsys.path.insert(0,'.')\nfrom tools.rsn_atomes import charger_decomposeur\nfrom tools import fr_rsn\nd,_=charger_decomposeur(); lex=d.lexicon_en or d.v14_projector.lexicon_en\nfor p in ['data/livres_paralleles/alice-au … [606 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+data/livres_paralleles/alice-au-pays-des-merveilles/en.txt tokens 33951 mots 26654 cov 0.229 types cov 0.282
+data/livres_paralleles/romeo-et-juliette/en.txt tokens 32930 mots 26131 cov 0.242 types cov 0.277
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,pathlib\nsys.path.insert(0,'.')\nfrom tools.rsn_atomes import charger_decomposeur\nd,_=charger_decomposeur()\nfor p in ['data/livres_paralleles/alice-au-pays-des-merveilles/en.txt','data/livres_paralleles/romeo-et-juliette/en.txt']:\n t=pathlib.Path(p). … [352 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+data/livres_paralleles/alice-au-pays-des-merveille 20000 sec 0.81 tokens 3332 l3 3332
+data/livres_paralleles/romeo-et-juliette/en.txt 20000 sec 0.81 tokens 3273 l3 3273
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du pack anglais : vérification des documents et de l'absence de fuite avec l'entraînement.
+
+- **bash** `{"command": "ls -lh data/udhr/_eng.txt data/livres_paralleles/alice-au-pays-des-merveilles/en.txt data/livres_paralleles/romeo-et-juliette/en.txt data/livres_paralleles/germinal/en.txt data/livres_paralleles/pride_prejudice/en.txt 2>&1; python3 - <<'PY'\nimport pathlib\nbench=['data/udhr/_eng.txt',' … [749 caractères tronqués]`
+
+  ```
+ls: cannot access 'data/livres_paralleles/pride_prejudice/en.txt': No such file or directory
+-rw-r--r--. 1 stephane stephane 148K  1 déc 15:02 data/livres_paralleles/alice-au-pays-des-merveilles/en.txt
+-rw-r--r--. 1 stephane stephane 974K  1 déc 16:05 data/livres_paralleles/germinal/en.txt
+-rw-r--r--. 1 stephane stephane 142K  1 déc 15:02 data/livres_paralleles/romeo-et-juliette/en.txt
+-rw-r--r--. 1 stephane stephane 8,1K 17 oct 23:49 data/udhr/_eng.txt
+TRAIN data/livres_paralleles/germinal/en.txt 996801
+  data/udhr/_eng.txt shared 0
+  data/livres_paralleles/alice-au-pays-des-merveilles/en.txt shared 0
+  data/livres_paralleles/romeo-et-juliette/en.txt shared 0
+TRAIN data/livres_paralleles/bel-ami/en.txt 610942
+  data/udhr/_eng.txt shared 0
+  data/livres_paralleles/alice-au-pays-des-merveilles/en.txt shared 0
+  data/livres_paralleles/romeo-et-juliette/en.txt shared 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation du pack anglais (POS, lexique V14 Panini, table EN, banc) dans `fr_rsn.py`.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\ns=s.replace('ATOMES = [s for s, _ in rsn_codec.ATOMES]','ATOMES = [s for s, _ in rsn_codec.ATOMES]\\nIDX_ATOME = {a: i for i, a in enumerate(ATOMES)}')\ns=s.replace('''DOCS_PORTABILITE = (\n    (\"alic … [26711 caractères tronqués]`
+
+  ```
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Test rapide du pack anglais sur l'UDHR anglais et un extrait.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,time,json\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nt=pathlib.Path('data/udhr/_eng.txt').read_text(encoding='utf-8')\nt0=time.perf_counter(); doc=fr_rsn.analyser_en(t); dt=time.perf_counter()-t0\nprint('analyse ms',round(dt*1000,1),'refus',f … [1366 caractères tronqués]`
+
+  ```
+analyse ms 1105.5 refus [] langue eng model fr-rsn/1
+tokens 1505 atomes {'∃': 80, '⊙': 93, '∼': 46, '№': 35, '∆': 2, '◇': 4, '⊞': 3, '⧖': 10, '⊕': 8, '⊗': 36, 'λ': 1, '≍': 1} cov 0.4833 inconnu 0.5167 couches {'ponctuation': {'jetons': 139}, 'morphosyntaxe': {'ferme': 706, 'traits': 631}}
+complet exact True chrf 100.0
+sans_style exact True chrf 100.0
+sans_structure exact False chrf 95.44
+table EN 163 [(('·', 'ADJ'), 'good'), (('·', 'ADJ', 'n=p'), 'sous'), (('·', 'ADJ', 'n=s'), 'good'), (('·', 'ADV'), 'not')]
+semantique chrf 41.9528 linesig True blocsig True hash True atoms 1.0 pos 1.0
+ sample 'All head head are thought taken and young in air and thousand. They are called with thought and like'
+semantique_nu chrf 24.3984 linesig True blocsig False hash True atoms 1.0 pos 1.0
+ sample 'up head head was hands taken and young of head and little , he was made of hands and like and was ta'
+style {'degres': {'vers': 0.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 1.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 1.0}, 'traits': {'apostrophe': "'", 'guillemets': {'ouvrant': '"', 'fermant': '"'}, 'tiret': '-', 'indentation_unite': ''}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des tests du pack anglais (RSN valide, aller-retour, sémantique fermé/nu).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_fr_rsn.py'); s=p.read_text()\nold='''    def test_codec_compact_aller_retour_et_taille(self):'''\nnew='''    def test_pack_anglais_rsn_et_aller_retour(self):\n        texte = (RACINE / \"data/udhr/_eng.txt\").read_text(e … [2222 caractères tronqués]`
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lexique_v14.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexique-v14-30k.meta.json' mode='r' encoding='utf-8'>
+  meta = json.load(open(meta_chemin, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_ablations_style_structure (__main__.TestFrRSN.test_ablations_style_structure) ... ok
+test_aller_retour_complet_exact (__main__.TestFrRSN.test_aller_retour_complet_exact) ... ok
+test_analyse_udhr_rsn_valide (__main__.TestFrRSN.test_analyse_udhr_rsn_valide) ... ok
+test_annotation_floue_et_inconnu (__main__.TestFrRSN.test_annotation_floue_et_inconnu) ... ok
+test_codec_compact_aller_retour_et_taille (__main__.TestFrRSN.test_codec_compact_aller_retour_et_taille) ... ok
+test_controles_negatifs (__main__.TestFrRSN.test_controles_negatifs) ... ok
+test_determinisme_et_json_strict (__main__.TestFrRSN.test_determinisme_et_json_strict) ... ok
+test_mode_semantique_sans_formes_lexicales (__main__.TestFrRSN.test_mode_semantique_sans_formes_lexicales) ... ok
+test_pack_anglais_determinisme_et_traces (__main__.TestFrRSN.test_pack_a
+… [894 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du banc anglais (pack en) et extraction des mesures F2.
+
+- **bash** `{"command": "date '+%H:%M'; time python3 tools/fr_rsn.py --mesurer-en --json reports/fr-rsn-en.json --work work/fr-rsn-en; python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-en.json'))\nprint('agg',r['agregat'])\nprint('lex',r['dispositif']['lexique_en']); print('train',r['dispositif'][ … [1289 caractères tronqués]`
+
+  ```
+14:21
+fr-RSN pack en · {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 48.7549, 'chrf_semantique_nu_macro': 25.0309, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 2, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 2, 'temps_analyse_total_ms': 901.629}
+JSON strict : reports/fr-rsn-en.json
+agg {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 48.7549, 'chrf_semantique_nu_macro': 25.0309, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 2, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 2, 'temps_analyse_total_ms': 901.629}
+lex {'source': 'Panini V14 lexicon_en (7 542 mots, décomposeur Panini/Nipada)', 'mots': 7542, 'graphe': '/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json'}
+train {'chemin': 'data/livres_paralleles/germinal/en.txt', 'octets': 996801, 'sha256': '8045
+… [4838 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des écarts de tokenisation anglais (`sans_style`, `semantique` sur Roméo).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ntable=json.loads(pathlib.Path('reports/fr-rsn-en.json').read_text())['dispositif']['table_realisation']\ntable=fr_rsn._normaliser_table(table)\nfor p,modes in [('data/livres_parallel … [1350 caractères tronqués]`
+
+  ```
+=== data/livres_paralleles/alice-au-pays-des-merveilles/en.txt
+sans_style len orig/out 144696 144484 tokens orig/out 33951 33685
+ first diff token 16 orig (68, 75, 'Alice’s', 'mot') out (68, 75, "Alice's", 'mot') context orig 'ENBERG EBOOK 11 ***\n\n[Illustration]\n\n\n\n\nAlice’s Adventures in Wonderland\n\nby Lewis Carr' out "ENBERG EBOOK 11 ***\n\n[Illustration]\n\n\n\n\nAlice's Adventures in Wonderland\n\nby Lewis Carr"
+
+=== data/livres_paralleles/romeo-et-juliette/en.txt
+sans_style len orig/out 142570 142337 tokens orig/out 32930 32918
+ first diff token 46 orig (209, 218, 'Capulet’s', 'mot') out (209, 218, "Capulet's", 'mot') context orig '\nScene II. A Street.\nScene III. Room in Capulet’s House.\nScene IV. A Street.\nScene V. A H' out "\nScene II. A Street.\nScene III. Room in Capulet's House.\nScene IV. A Street.\nScene V. A H"
+semantique len orig/out 142570 117872 tokens orig/out 32930 32929
+ first diff token 3 orig (4, 9, 'START', 'mot') out (4, 9, 'sleep', 'mot') context orig '*** START OF THE PROJECT GUTENBERG EBOOK 1513 ***' out '*** sleep OF THE up up up one ***\n\n\n\n\nTHE up OF u'
+  ```
+
+### 🤖 Assistant
+
+⏵ Localisation précise des divergences de jetons (Roméo sémantique, Alice sans_style).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ntable=fr_rsn._normaliser_table(json.loads(pathlib.Path('reports/fr-rsn-en.json').read_text())['dispositif']['table_realisation'])\nfor p,m in [('data/livres_paralleles/romeo-et-julie … [1013 caractères tronqués]`
+
+  ```
+data/livres_paralleles/romeo-et-juliette/en.txt semantique tokens 32930 32929
+ op replace orig 3 4 ['*', '*', '*', 'START', 'OF', 'THE', 'PROJECT'] mine 3 4 ['*', '*', '*', 'sleep', 'OF', 'THE', 'up']
+  orig ctx '*** START OF THE PROJECT GUTENBERG EBOOK 1'
+  out ctx '*** sleep OF THE up up up one ***\n\n\n\n\nTHE '
+
+ data/livres_paralleles/alice-au-pays-des-merveilles/en.txt sans_style tokens 33951 33685
+ op replace orig 16 17 ['[', 'Illustration', ']', 'Alice’s', 'Adventures', 'in', 'Wonderland'] mine 16 17 ['[', 'Illustration', ']', "Alice's", 'Adventures', 'in', 'Wonderland']
+  orig ctx '1 ***\n\n[Illustration]\n\n\n\n\nAlice’s Adventures in Wonderland\n\nby Lewis Carro'
+  out ctx "1 ***\n\n[Illustration]\n\n\n\n\nAlice's Adventures in Wonderland\n\nby Lewis Carro"
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nfor s in [\"Alice’s\",\"Alice's\",\"don’t\",\"don't\",\"’Tis\",\"'Tis\",\"O’er\",\"o'er\",\"n’t\", \"n't\", 'people’s', \"people's\"]:\n print(repr(s), fr_rsn.decouper_jetons(s))\nPY\npython3 - <<'PY'\nimpor … [1068 caractères tronqués]`
+
+  ```
+'Alice’s' [(0, 7, 'Alice’s', 'mot')]
+"Alice's" [(0, 7, "Alice's", 'mot')]
+'don’t' [(0, 5, 'don’t', 'mot')]
+"don't" [(0, 5, "don't", 'mot')]
+'’Tis' [(0, 1, '’', 'ponctuation'), (1, 4, 'Tis', 'mot')]
+"'Tis" [(0, 1, "'", 'ponctuation'), (1, 4, 'Tis', 'mot')]
+'O’er' [(0, 4, 'O’er', 'mot')]
+"o'er" [(0, 4, "o'er", 'mot')]
+'n’t' [(0, 2, 'n’', 'mot'), (2, 3, 't', 'mot')]
+"n't" [(0, 2, "n'", 'mot'), (2, 3, 't', 'mot')]
+'people’s' [(0, 8, 'people’s', 'mot')]
+"people's" [(0, 8, "people's", 'mot')]
+
+=== data/livres_paralleles/romeo-et-juliette/en.txt semantique lines 5273 5273
+ line 2420 tokens 16 15
+  orig 'My back o’ t’other side,—O my back, my back!\n'
+  out  'My up up’ upother up,—up my up, my up!\n'
+
+=== data/livres_paralleles/alice-au-pays-des-merveilles/en.txt sans_style lines 3384 3384
+ line 91 tokens 17 15
+  orig 'practice to say it over) “—yes, that’s about the right distance—but\n'
+  out  'practice to say it over) "-yes, that\'s about the right distance-but\n'
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\na='practice to say it over) “—yes, that’s about the right distance—but'\nb='practice to say it over) \"-yes, that\\'s about the right distance-but'\nta=[x[2] for x in fr_rsn.decouper_jetons(a)]; tb=[x[2] for … [368 caractères tronqués]`
+
+  ```
+17 ['practice', 'to', 'say', 'it', 'over', ')', '“', '—', 'yes', ',', 'that’s', 'about', 'the', 'right', 'distance', '—', 'but']
+15 ['practice', 'to', 'say', 'it', 'over', ')', '"', '-', 'yes', ',', "that's", 'about', 'the', 'right', 'distance-but']
+'“—yes' [(0, 1, '“', 'ponctuation'), (1, 2, '—', 'ponctuation'), (2, 5, 'yes', 'mot')]
+'“' [(0, 1, '“', 'ponctuation')]
+'—' [(0, 1, '—', 'ponctuation')]
+'"-yes' [(0, 1, '"', 'ponctuation'), (1, 2, '-', 'ponctuation'), (2, 5, 'yes', 'mot')]
+'"-' [(0, 1, '"', 'ponctuation'), (1, 2, '-', 'ponctuation')]
+'—but' [(0, 1, '—', 'ponctuation'), (1, 4, 'but', 'mot')]
+'-but' [(0, 1, '-', 'ponctuation'), (1, 4, 'but', 'mot')]
+'distance—but' [(0, 8, 'distance', 'mot'), (8, 9, '—', 'ponctuation'), (9, 12, 'but', 'mot')]
+'distance-but' [(0, 12, 'distance-but', 'mot')]
+"that's" [(0, 6, "that's", 'mot')]
+'that’s' [(0, 6, 'that’s', 'mot')]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du merge de jetons en réalisation sémantique (frontière sans espace) et re-test anglais.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nold='''            s = (unite * indent) if (unite and indent > 0) else \"\"\n            for k, idx in enumerate(idxs):\n                if not isinstance(idx, int) or idx < 0 or idx >= len(ordre):\n   … [3814 caractères tronqués]`
+
+  ```
+Ran 17 tests in 2.612s
+
+OK
+romeo-et-juliette tokens 32930 32930 chrf 46.8039 linesig True blocsig False hash True atoms 1.0 pos 1.0
+udhr tokens 1505 1505 chrf 41.9528 linesig True blocsig True hash True atoms 1.0 pos 1.0
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance du banc anglais après correction et vérification de non-régression française.
+
+- **bash** `{"command": "python3 tools/fr_rsn.py --mesurer-en --json reports/fr-rsn-en.json --work work/fr-rsn-en >/tmp/en.out && cat /tmp/en.out; python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-en.json')); print(r['agregat'])\nfor d in r['documents']:\n print(d['id'])\n for m in ['complet','san … [1030 caractères tronqués]`
+
+  ```
+fr-RSN pack en · {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 48.7549, 'chrf_semantique_nu_macro': 25.0309, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 963.538}
+JSON strict : reports/fr-rsn-en.json
+{'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 48.7549, 'chrf_semantique_nu_macro': 25.0309, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 963.538}
+udhr_en
+  complet 100.0 True True True True 1.0 1.0
+  sans_style 100.0 True True True True 1.0 1.0
+  sans_structure 95.4388 False False False True 1.0 1.0
+  semantique 41.9528 False True True True 1.0 1.0
+  semantique_nu 24.3984 False True False True 1.0 1.0
+alice_en
+  complet 100.0 True True True True 1.0 1.0
+  sans_s
+… [535 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F2 (pack anglais) et mise à jour des documents.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn-en.md", "content": "# FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 48,75\n\n> **Ligne de roadmap** : **F2** (fr-RSN, portabilité linguistique) · **Dat … [12799 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn-en.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des chiffres/hashes de la fiche anglaise et mise à jour de la spécification/roadmap.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nr=json.load(open('reports/fr-rsn-en.json'))\nfor d in r['documents']:\n print(d['id'], d['source']['sha256'][:12], d['rsn']['octets_compact'], d['rsn']['ratio_compact_source'])\nprint('tot compact',sum(d['rsn']['octets_compact'] for d in r['documen … [1723 caractères tronqués]`
+
+  ```
+udhr_en 64d0d54d9257 11968 1.4444
+alice_en a3a27f8edbf7 226780 1.5
+romeo_en 754d169a16d1 224156 1.5512
+tot compact 462904 tot src 303978 ratio 1.5228
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des hashes anglais exacts et intégration F2 dans les documents de pilotage.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-modele-fr-rsn-en.md'); t=p.read_text()\nt=t.replace('`a5197b1a9b6d`','`64d0d54d9257`').replace('`fcc7d1e52f9a`','`a3a27f8edbf7`').replace('`d6e4f0bf7e2b`','`754d169a16d1`')\np.write_text(t)\n# spec add English pack\np=pat … [7349 caractères tronqués]`
+
+  ```
+22:| **F — fr-RSN** | **F0 fait 21/12** : modèle fr→RSN→fr documentaire en logique floue CPU (structure/style universels + pack français, RSN v0 étendue en annotation, réalisation 4 modes, table hors banc) ; **4 documents complets**, RSN valide 4/4, complet exact 4/4 (chrF 100,00), sans structure 85,93 (signature 0/4), sonde style 81,25 % (p 0,005), portabilité EN ; **F1b fait 21/12** : fr-rsn/1 ponctuation + morphosyntaxe fermée + traits, sémantique **40,82** (contre 18,63 ; ablation nu 18,63), corps/hash inchangés, 4/4 exacts ; **F1c fait 21/12** : codec compact `FRRSNC1` 10,90 Mo → **651,6 ko** (1,46× source, ÷16,73), décodage exact 4/4 ; **F2 fait 21/12** : pack `en` seul sur 3 documents anglais complets, RSN valide 3/3, complet exact 3/3, structure 3/3, miroir hash 3/3, sémantique **48,75** vs nu 25,03, sonde style 100 % (p 0,005) ; 17 tests | **F1a** gold structure/style ; **F3** intégration T2/porte | [F](roadmap-fr-rsn.md) |
+28:2. **F — fr-RSN (nouvelle ligne 21/12)** : modèle linguistique **fr-RSN** en logique floue **CPU**, sans n-gramme : analyse de **documents complets** `fr→RSN` (structure et style universels flous + couche linguistique française V14/Ł3), réalisation `
+… [1484 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état/journal pour F2 et vérification des budgets.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('**Mis à jour : 2026-12-21, 14 h 25 HNE (F1c codec compact : JSON 10,90 Mo → 651,6 ko ; 1 252 fiches / 1 729 JSON)**',\n            '**Mis à jour : 2026-12-21, 14 h 35 HNE (F2 pac … [7635 caractères tronqués]`
+
+  ```
+1250 fiches → reports/INDEX.md
+  en-cours · 1902 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · T0 : 4030 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1253 fiche(s) · 1730 JSON · 170 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+Ran 17 tests in 2.631s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression d'`en-cours` après F2 pour le budget T0.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('- **Plan** : **F0 ✅**, **F1b ✅** sémantique 40,82, **F1c ✅** codec compact 651,6 ko, **F2 ✅** pack `en` (exact 3/3, sémantique 48,75) ; **F1a** gold, **F3** porte ([F](roadmap-fr … [1703 caractères tronqués]`
+
+  ```
+en-cours · 1846 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1253 fiche(s) · 1730 JSON · 170 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit F2 : pack anglais sur moteur universel, 3 documents, 17 tests.
+
+- **bash** `{"command": "git status --short | head -35; git add tools/fr_rsn.py tools/tests/test_fr_rsn.py reports/fr-rsn-en.json reports/rapport-modele-fr-rsn-en.md reports/INDEX.md docs/implantation/fr-rsn.md docs/pilotage/roadmap-fr-rsn.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md docs/pilotage/capa … [1817 caractères tronqués]`

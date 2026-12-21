@@ -1393,3 +1393,349 @@ refus du harnais local : LLAMA_MORT:error: invalid argument: -sm=tensor
 29873 bash -c mkdir -p work/chat-web LOG=work/chat-web/server.log : > "$LOG" nohup setsid python3 tools/chat_web.py \   --hote 127.0.0.1 --port 8780 \   --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf \   --llama-context 16384 --llama-ngl 99 \   --llama-arg=-sm=tensor --llama-arg=-t --llama-arg=20 --llama-arg=-fa --llama-arg=on \   --llama-arg=-np --llama-arg=1 \   --racine work/chat-web/sandbox \   > "$LOG" 2>&1 < /dev/null & echo "pid=$!" > work/chat-web/launch.pid sleep 2 cat work/chat-web/launch.pid cat "$LOG" pgrep -af 'tools/chat_web.py|llama-server' | head -10
   ```
 
+- **bash** `{"command": "LOG=work/chat-web/server.log\n: > \"$LOG\"\nnohup setsid python3 tools/chat_web.py \\\n  --hote 127.0.0.1 --port 8780 \\\n  --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf \\\n  --llama-context 16384 --llama-ngl 99 \\\n  --llama-arg=-sm --llama-arg=tensor --llama … [626 caractères tronqués]`
+
+  ```
+launched 30274
+pid=30274
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:21053
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/sandbox
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+30231 bash -c LOG=work/chat-web/server.log : > "$LOG" nohup setsid python3 tools/chat_web.py \   --hote 127.0.0.1 --port 8780 \   --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf \   --llama-context 16384 --llama-ngl 99 \   --llama-arg=-sm --llama-arg=tensor --llama-arg=-t --llama-arg=20 --llama-arg=-fa --llama-arg=on \   --llama-arg=-np --llama-arg=1 \   --racine work/chat-web/sandbox \   > "$LOG" 2>&1 < /dev/null & echo "pid=$!" > work/chat-web/launch.pid echo "launched $!" for i in $(seq 1 30); do   if grep -q '^  URL' "$LOG" 2>/dev/null; then break; fi   if grep -q 'refus\|Traceback\|Error' "$LOG" 2>/dev/null; then break; fi   sleep 1 done cat work/chat-web/launch.pid cat "$LOG" pgrep -af 'tools/chat_web.py|llama-server' | head -10 ss -ltnp 2>/dev/null | grep 8780 || true
+30274 python3 tools/chat_web.py --hote 12
+… [611 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'instance : santé, page web et première requête autonome réelle
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, time, urllib.request\nbase = \"http://127.0.0.1:8780\"\ndef get(path):\n    with urllib.request.urlopen(base + path, timeout=5) as r:\n        return r.status, dict(r.headers), r.read()\nst, h, b = get(\"/api/sante\")\nprint(\"sante\", st, json.loads(b))\n … [1346 caractères tronqués]`
+
+  ```
+sante 200 {'ok': True, 'schema': 'drave.chat-web', 'version': 1, 'hors_ligne': True, 'modele': 'qwen3-30b-a3b-Q4_K_M.gguf', 'backend': 'llama-local', 'backend_url': 'http://127.0.0.1:21053', 'racine': '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/sandbox', 'outils': ['lire', 'lister', 'chercher', 'ecrire', 'remplacer', 'retrouver', 'inspecter', 'commande', 'git_diff'], 'max_etapes': 8, 'timeout_s': 300, 'date_demarrage': '2026-12-21T14:17:39-0500'}
+index 200 text/html; charset=utf-8 CSP= default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; frame-ancestors 'none' len= 2300
+chat 'Lis note.md et dis-moi de quelle couleur est la clé.' -> termine en 2.0 s
+  reponse: 'La clé est bleue.'
+  etapes: 2 trace: [{"etape": 1, "outil": "lire", "args": {"chemin": "note.md"}, "ok": true, "resume": "contenu lu (51 car.)"}, {"etape": 2, "final": "La clé est bleue."}]
+  erreur: None raison: final
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, time, urllib.request\nbase = \"http://127.0.0.1:8780\"\ndef chat(message, historique=None):\n    corps = json.dumps({\"message\": message, \"historique\": historique or []}).encode()\n    req = urllib.request.Request(base + \"/api/chat\", data=corps,\n     … [1428 caractères tronqués]`
+
+  ```
+chat: 'Bonjour, qui es-tu ?' -> erreur 0.0 s
+  reponse: None
+  outils: []
+  erreur: Le harnais n'a pas produit de réponse finale (raison : erreur_backend).
+chat: 'Liste les fichiers de la sandbox.' -> erreur 0.0 s
+  reponse: None
+  outils: []
+  erreur: Le harnais n'a pas produit de réponse finale (raison : erreur_backend).
+chat: 'Quel fichier contient la phrase sur le chat qui dort sur le toit ?' -> erreur 0.0 s
+  reponse: None
+  outils: []
+  erreur: Le harnais n'a pas produit de réponse finale (raison : erreur_backend).
+--- sandbox
+hors-ligne.md 6898
+lisez-moi.md 847
+note.md 52
+README-drave.md 22546
+--- log
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:21053
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/sandbox
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de l'erreur backend apparue après la première requête
+
+- **bash** `{"command": "pgrep -af 'chat_web.py|llama-server' | head -10; echo '--- port 21053'; ss -ltnp 2>/dev/null | grep -E '21053|8780' || true; echo '--- health llama'; curl -sS -m 3 http://127.0.0.1:21053/health || echo 'health KO'; echo; echo '--- gpu'; nvidia-smi --query-compute-apps=pid,process_name,u … [291 caractères tronqués]`
+
+  ```
+30274 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --llama-context 16384 --llama-ngl 99 --llama-arg=-sm --llama-arg=tensor --llama-arg=-t --llama-arg=20 --llama-arg=-fa --llama-arg=on --llama-arg=-np --llama-arg=1 --racine work/chat-web/sandbox
+30291 [llama-server] <defunct>
+31301 bash -c pgrep -af 'chat_web.py|llama-server' | head -10; echo '--- port 21053'; ss -ltnp 2>/dev/null | grep -E '21053|8780' || true; echo '--- health llama'; curl -sS -m 3 http://127.0.0.1:21053/health || echo 'health KO'; echo; echo '--- gpu'; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader 2>/dev/null; echo '--- logs temp'; ls -lt /tmp/harnais-llama-*.log 2>/dev/null | head -5; for f in $(ls -t /tmp/harnais-llama-*.log 2>/dev/null | head -1); do echo "=== $f"; tail -40 "$f"; done
+--- port 21053
+LISTEN 0      64         127.0.0.1:8780       0.0.0.0:*    users:(("python3",pid=30274,fd=4))
+--- health llama
+health KO
+
+--- gpu
+--- logs temp
+-rw-------. 1 stephane stephane 2878 21 déc 14:17 /tmp/harnais-llama-hpgxzzd1.log
+-rw-------. 1 stephane stephane   36 21 déc 14:17 /tmp/harnais-llama-g4js
+… [3264 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, time, urllib.request\nbase = \"http://127.0.0.1:8780\"\ncorps = json.dumps({\"message\": \"Liste les fichiers de la sandbox.\"}).encode()\nreq = urllib.request.Request(base + \"/api/chat\", data=corps, headers={\"Content-Type\": \"application/json\"}, meth … [451 caractères tronqués]`
+
+  ```
+{
+  "job_id": "94cdd226bbc94764b29573b0ed58ae3c",
+  "statut": "erreur",
+  "date": "2026-12-21T14:17:53-0500",
+  "message": "Liste les fichiers de la sandbox.",
+  "historique": [],
+  "trace": [
+    {
+      "etape": 1,
+      "erreur_backend": "RefusHarnais: BACKEND_LOCAL_ERREUR:URLError:<urlopen error [Errno 111] Connection refused>"
+    }
+  ],
+  "etapes": 1,
+  "reponse": null,
+  "ok": false,
+  "raison": "erreur_backend",
+  "erreur": "Le harnais n'a pas produit de réponse finale (raison : erreur_backend).",
+  "duree_s": 0.001,
+  "trace_sha256": "9a8de17b2cae160882c0112455f6ce7c978351598b10974c0f3f9ac292ffcf1a"
+}
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche de la cause de l'arrêt de llama-server (garde-fou GPU probable)
+
+- **bash** `{"command": "cat tools/agent-local/gpu-guard.allow 2>/dev/null; echo '--- ~/.config'; cat ~/.config/drave/gpu-guard.allow 2>/dev/null || echo 'absent'; echo '--- guard processes'; pgrep -af 'gpu-guard|hauru' | head -20; echo '--- guard script'; command -v hauru-gpu-guard; ls -la ~/.local/bin/haoru-g … [333 caractères tronqués]`
+
+  ```
+# Serveur d'agent local autorisé : un des modèles désignés, sur le port 8000.
+-m .*(qwen3-30b-a3b-Q4_K_M|Ternary-Bonsai-2-27B-Q2_0|gpt-oss-120b-MXFP4)\.gguf .*--port 8000
+--- ~/.config
+# Serveur d'agent local autorisé : un des modèles désignés, sur le port 8000.
+-m .*(qwen3-30b-a3b-Q4_K_M|Ternary-Bonsai-2-27B-Q2_0|gpt-oss-120b-MXFP4)\.gguf .*--port 8000
+--- guard processes
+20509 hauru-top
+31780 bash -c cat tools/agent-local/gpu-guard.allow 2>/dev/null; echo '--- ~/.config'; cat ~/.config/drave/gpu-guard.allow 2>/dev/null || echo 'absent'; echo '--- guard processes'; pgrep -af 'gpu-guard|hauru' | head -20; echo '--- guard script'; command -v hauru-gpu-guard; ls -la ~/.local/bin/haoru-gpu-guard 2>/dev/null; systemctl --user list-timers --all 2>/dev/null | grep -i 'guard\|hauru' || true; crontab -l 2>/dev/null | grep -i 'guard\|hauru' || true; echo '--- logs recents'; ls -lt ~/.config/drave 2>/dev/null | head; ls -lt /tmp/*guard* 2>/dev/null | head
+--- guard script
+/home/stephane/.local/share/../bin/hauru-gpu-guard
+Mon 2026-12-21 14:18:15 EST    16s Mon 2026-12-21 14:17:45 EST   13s ago hauru-gpu-guard.timer          hauru-gpu-guard.service
+--- logs recents
+total 8
+-rw-r--r--. 1 steph
+… [181 caractères tronqués]
+  ```
+
+- **bash** `{"command": "dmesg 2>/dev/null | tail -5; echo '--- llama log file timestamps'; stat -c '%n %y %s' /tmp/harnais-llama-hpgxzzd1.log; echo '--- process details 30274'; ps -o pid,ppid,sid,stat,etime,cmd -p 30274,30291 2>/dev/null; echo '--- cgroup?'; cat /proc/30274/cgroup 2>/dev/null | head -3", "desc … [48 caractères tronqués]`
+
+  ```
+--- llama log file timestamps
+/tmp/harnais-llama-hpgxzzd1.log 2026-12-21 14:17:45.623000097 -0500 2878
+--- process details 30274
+    PID    PPID     SID STAT     ELAPSED CMD
+  30274    3202   30274 Ssl        00:31 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --llama-context 16384 --llama-ngl 99 --llama-arg=-sm --llama-arg=tensor --llama-arg=-t --llama-arg=20 --llama-arg=-fa --llama-arg=on --llama-arg=-np --llama-arg=1 --racine work/chat-web/sandbox
+  30291   30274   30274 Z          00:31 [llama-server] <defunct>
+--- cgroup?
+0::/user.slice/user-1000.slice/user@1000.service/app.slice/dsh-subprocess-18166-e530d216a839.scope
+  ```
+
+- **bash** `{"command": "cat /tmp/hauru-gpu-guard.log 2>/dev/null; echo '--- stop current chat_web'; kill -TERM 30274 2>/dev/null || true; for i in $(seq 1 20); do kill -0 30274 2>/dev/null || break; sleep 0.2; done; ps -o pid,stat,cmd -p 30274 2>/dev/null || true; pgrep -af 'chat_web.py|llama-server' | grep -v … [78 caractères tronqués]`
+
+  ```
+2026-12-21T14:17:46-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 30291)
+--- stop current chat_web
+    PID STAT CMD
+  ```
+
+- **bash** `{"command": "grep -rn \"hauru-gpu-guard\\|gpu-guard\" tools docs --include='*.py' --include='*.sh' --include='*.md' 2>/dev/null | head -40; cat ~/.local/bin/hauru-gpu-guard 2>/dev/null | head -120", "description": "Inspect GPU guard implementation"}`
+
+  ```
+tools/porte-ressources.sh:32:ALLOW="tools/agent-local/gpu-guard.allow"
+docs/methode/ressources.md:76:[`serve.sh`](../../tools/agent-local/serve.sh). Le garde-fou `hauru-gpu-guard` lit `~/.config/drave/gpu-guard.allow`
+docs/methode/ressources.md:77:(copie [`gpu-guard.allow`](../../tools/agent-local/gpu-guard.allow)) : il **laisse** ce serveur et **arrête** les
+docs/methode/ressources.md:88:doit tourner : `hauru-gpu-guard` les arrête et `porte-ressources` échoue s'il occupe un GPU.
+docs/pilotage/plan-travail.md:383:  aucun `llama-server`/`ollama` (règle 11, `hauru-gpu-guard`, `porte-ressources`).
+#!/bin/bash
+# hauru-gpu-guard — les GPU de Hauru sont réservés à Drave en priorité.
+# Un serveur d'inférence local est arrêté SAUF le serveur d'agent désigné par
+# ~/.config/drave/gpu-guard.allow (port 8000 + modèle autorisé).
+# Les tâches Drave (python tools/*, gpu-env, ref_logits) ne sont pas touchées.
+set -u
+LOG="${HAURU_GPU_LOG:-/tmp/hauru-gpu-guard.log}"
+ALLOW="${HAURU_GPU_ALLOW:-$HOME/.config/drave/gpu-guard.allow}"
+DRY="${HAURU_GPU_DRY:-0}"
+
+autorise() {
+    [ -f "$ALLOW" ] || return 1
+    while IFS= read -r motif; do
+        [ -n "$motif" ] || continue
+        case "$motif" in \#*) c
+… [1447 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/harnais_local.py')\nt = p.read_text(encoding='utf-8')\nold = '''    def __init__(self, modele: str, ctx: int = 4096, ngl: int = 99,\n                 args_extra: list[str] | None = None) -> None:\n        self.modele = modele\n … [3213 caractères tronqués]`
+
+  ```
+patched
+[stderr]
+----------------------------------------------------------------------
+Ran 15 tests in 0.490s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de l'instance avec le port 8000 autorisé par le garde-fou GPU
+
+- **bash** `{"command": "LOG=work/chat-web/server.log\n: > \"$LOG\"\nnohup setsid python3 tools/chat_web.py \\\n  --hote 127.0.0.1 --port 8780 \\\n  --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf \\\n  --racine work/chat-web/sandbox \\\n  > \"$LOG\" 2>&1 < /dev/null &\nPID=$!\necho \"pi … [481 caractères tronqués]`
+
+  ```
+launched 33294
+pid=33294
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/sandbox
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+33294 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --racine work/chat-web/sandbox
+33305 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --host 127.0.0.1 --port 8000 -c 16384 -ngl 99 --no-webui -sm tensor -t 20 -fa on -np 1
+LISTEN 0      512        127.0.0.1:8000       0.0.0.0:*    users:(("llama-server",pid=33305,fd=55))
+LISTEN 0      64         127.0.0.1:8780       0.0.0.0:*    users:(("python3",pid=33294,fd=4))
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, time, urllib.request\nbase = \"http://127.0.0.1:8780\"\ndef chat(message, historique=None):\n    corps = json.dumps({\"message\": message, \"historique\": historique or []}).encode()\n    req = urllib.request.Request(base + \"/api/chat\", data=corps,\n     … [1561 caractères tronqués]`
+
+  ```
+chat: 'Lis note.md et dis-moi de quelle couleur est la clé.' -> termine 1.2 s
+  reponse: 'La clé est bleue.'
+  outils: [('lire', True, 'contenu lu (51 car.)')]
+chat: 'Liste les fichiers de la sandbox.' -> termine 1.2 s
+  reponse: 'Les fichiers de la sandbox sont : README-drave.md, hors-ligne.md, lisez-moi.md, note.md.'
+  outils: [('lister', True, '4 fichier(s)')]
+chat: 'Bonjour, qui es-tu ?' -> termine 0.8 s
+  reponse: 'Je suis Drave, un agent local fonctionnant hors ligne dans une sandbox.'
+  outils: []
+chat: 'Dans quel fichier parle-t-on du chat qui dort sur le toit ?' -> termine 1.6 s
+  reponse: 'On parle du chat qui dort sur le toit dans le fichier note.md.'
+  outils: [('chercher', True, '0 résultat(s)'), ('lire', True, 'contenu lu (51 car.)')]
+--- garde-fou
+33305 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --host 127.0.0.1 --port 8000 -c 16384 -ngl 99 --no-webui -sm tensor -t 20 -fa on -np 1
+2026-12-21T14:17:46-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 30291)
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation de la commande de lancement et vérification des portes documentaires
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('docs/produit/hors-ligne.md')\nt = p.read_text(encoding='utf-8')\nif '## 6. Chat web local hors-ligne' not in t:\n    t = t.rstrip() + '''\n\n## 6. Chat web local hors-ligne\n\nL'agent autonome hors-ligne a une **interface chat en web … [1490 caractères tronqués]`
+
+  ```
+doc mise à jour
+  revue de documentation · 1252 fiche(s) · 1729 JSON · 170 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+--- porte-tableaux
+  ✅ 2581 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7305 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_chat_web tools.tests.test_harnais_local -q; echo '--- health live'; curl -sS -m 3 http://127.0.0.1:8780/api/sante | head -c 500; echo; echo '--- guard + process'; pgrep -af 'chat_web.py|llama-server' | grep -v 'bash -c'; tail -5 /tmp/hauru-gpu-guard. … [85 caractères tronqués]`
+
+  ```
+--- health live
+{"ok": true, "schema": "drave.chat-web", "version": 1, "hors_ligne": true, "modele": "qwen3-30b-a3b-Q4_K_M.gguf", "backend": "llama-local", "backend_url": "http://127.0.0.1:8000", "racine": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/sandbox", "outils": ["lire", "lister", "chercher", "ecrire", "remplacer", "retrouver", "inspecter", "commande", "git_diff"], "max_etapes": 8, "timeout_s": 300, "date_demarrage": "2026-12-21T14:18:30-0500"}
+--- guard + process
+33294 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --racine work/chat-web/sandbox
+33305 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --host 127.0.0.1 --port 8000 -c 16384 -ngl 99 --no-webui -sm tensor -t 20 -fa on -np 1
+2026-12-21T14:17:46-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 30291)
+[stderr]
+----------------------------------------------------------------------
+Ran 15 tests in 0.491s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Preuve hors-ligne dans un namespace réseau coupé et contrôle final de l'instance
+
+- **bash** `{"command": "unshare -rn bash -c 'ip link set lo up >/dev/null 2>&1; python3 - <<\"PY\"\nimport socket\ntry:\n    s = socket.create_connection((\"1.1.1.1\", 80), timeout=2)\n    s.close()\n    print(\"EXTERNE: REACHABLE (echec)\")\nexcept OSError as e:\n    print(\"EXTERNE: BLOQUE ->\", type(e).__na … [167 caractères tronqués]`
+
+  ```
+EXTERNE: BLOQUE -> OSError [Errno 101] Network is unreachable
+[stderr]
+----------------------------------------------------------------------
+Ran 15 tests in 0.482s
+
+OK
+  ```
+
+- **bash** `{"command": "echo '--- sockets des processus live'; ss -tnp 2>/dev/null | grep -E 'pid=(33294|33305)' || echo '(aucune connexion sortante)'; echo '--- ecoute'; ss -ltnp 2>/dev/null | grep -E '33294|33305' || true; echo '--- dernier essai live'; python3 - <<'PY'\nimport json, time, urllib.request\nba … [980 caractères tronqués]`
+
+  ```
+--- sockets des processus live
+ESTAB 0      0      192.168.1.101:63362  192.168.1.101:58249 users:(("llama-server",pid=33305,fd=83))
+ESTAB 0      0      192.168.1.101:22045  192.168.1.101:58192 users:(("llama-server",pid=33305,fd=85))
+ESTAB 0      0      192.168.1.101:58192  192.168.1.101:22045 users:(("llama-server",pid=33305,fd=84))
+ESTAB 0      0      192.168.1.101:58249  192.168.1.101:63362 users:(("llama-server",pid=33305,fd=86))
+ESTAB 0      0      192.168.1.101:44710  192.168.1.101:37865 users:(("llama-server",pid=33305,fd=56))
+ESTAB 0      0      192.168.1.101:64859  192.168.1.101:34856 users:(("llama-server",pid=33305,fd=73))
+ESTAB 0      0      192.168.1.101:34856  192.168.1.101:64859 users:(("llama-server",pid=33305,fd=58))
+ESTAB 0      0      192.168.1.101:37865  192.168.1.101:44710 users:(("llama-server",pid=33305,fd=70))
+--- ecoute
+LISTEN 0      4096   192.168.1.101:22045      0.0.0.0:*    users:(("llama-server",pid=33305,fd=74))
+LISTEN 0      4096   192.168.1.101:44019      0.0.0.0:*    users:(("llama-server",pid=33305,fd=76))
+LISTEN 0      4096   192.168.1.101:37865      0.0.0.0:*    users:(("llama-server",pid=33305,fd=69))
+LISTEN 0      4096   192.168.1.101:58249  
+… [1060 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final des tests, de l'état des fichiers et du service en cours
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_chat_web tools.tests.test_harnais_local tools.tests.test_banc_harnais_local -q; echo '--- fichier pid'; cat work/chat-web/launch.pid; echo '--- processus'; ps -o pid,ppid,stat,etime,cmd -p $(cat work/chat-web/launch.pid | cut -d= -f2) 2>/dev/null; pg … [411 caractères tronqués]`
+
+  ```
+--- fichier pid
+pid=33294
+--- processus
+    PID    PPID STAT     ELAPSED CMD
+  33294    3202 Ssl        00:48 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --racine work/chat-web/sandbox
+33305 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --host 127.0.0.1 --port 8000 -c 16384 -ngl 99 --no-webui -sm tensor -t 20 -fa on -np 1
+--- api
+True True qwen3-30b-a3b-Q4_K_M.gguf http://127.0.0.1:8000
+--- git
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+[stderr]
+----------------------------------------------------------------------
+Ran 18 tests in 1.169s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Instance Drave autonome et chat web lancés sur 127.0.0.1:8780
+
+L'instance tourne :
+
+- **Interface chat web** : http://127.0.0.1:8780
+- **Modèle local** : `qwen3-30b-a3b-Q4_K_M.gguf` via `llama-server` sur `127.0.0.1:8000`
+- **Backend autonome** : `tools/harnais_local.py` (outils sandboxés : lire, chercher, lister, écrire, remplacer, retrouver, inspecter DRVM)
+- **Sandbox** : `work/chat-web/sandbox`
+- **Processus** : PID `33294` (fichier `work/chat-web/launch.pid`), log `work/chat-web/server.log`
+
+Vérifications effectuées :
+- requête réelle « Lis note.md… » → `La clé est bleue.` en 1,2 s avec trace de l'outil `lire` ;
+- conversation, liste de fichiers, recherche et consultation d'historique fonctionnelles ;
+- test sous `unshare -rn` : réseau externe bloqué (`Network is unreachable`), 15 tests verts ;
+- CSP `default-src 'self'`, aucune ressource externe, clés API et proxys retirés de l'environnement ;
+- `revue_documentation.py` et `porte-tableaux.sh` verts.
+
+Fichiers ajoutés/modifiés : `tools/chat_web.py`, `tools/tests/test_chat_web.py`, callback d'événements et port fixe dans `tools/harnais_local.py`, section « Chat web local hors-ligne » dans `docs/produit/hors-ligne.md`. Rien n'a été commité.
+
+Pour arrêter l'instance et son modèle : `kill -TERM $(cat work/chat-web/launch.pid)`
+

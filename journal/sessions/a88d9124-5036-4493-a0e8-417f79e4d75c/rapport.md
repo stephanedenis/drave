@@ -9,10 +9,10 @@
 | Début | 2026-12-21 14:10 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 33 |
-| Appels d'outils | 65 |
+| Messages | 36 |
+| Appels d'outils | 69 |
 | Fichiers touchés | 2 |
-| Commandes | 54 |
+| Commandes | 58 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — lance une instance de drave autonome (sans internet) avec une interface chat en web
 
-*65 appels d'outils.* Actions notables :
+*69 appels d'outils.* Actions notables :
 
 - bash — List repository root and docs directory
 - grep
@@ -41,11 +41,30 @@
 - bash — Check offline work directory and search chat UI references
 - bash — Inspect local chat scripts
 - bash — Search docs and tools for local chat references
-- … et 45 autres
+- … et 49 autres
 
 **Synthèse produite :**
 
-⏵ Documentation de la commande de lancement et vérification des portes documentaires
+⏵ Instance Drave autonome et chat web lancés sur 127.0.0.1:8780
+
+L'instance tourne :
+
+- **Interface chat web** : http://127.0.0.1:8780
+- **Modèle local** : `qwen3-30b-a3b-Q4_K_M.gguf` via `llama-server` sur `127.0.0.1:8000`
+- **Backend autonome** : `tools/harnais_local.py` (outils sandboxés : lire, chercher, lister, écrire, remplacer, retrouver, inspecter DRVM)
+- **Sandbox** : `work/chat-web/sandbox`
+- **Processus** : PID `33294` (fichier `work/chat-web/launch.pid`), log `work/chat-web/server.log`
+
+Vérifications effectuées :
+- requête réelle « Lis note.md… » → `La clé est bleue.` en 1,2 s avec trace de l'outil `lire` ;
+- conversation, liste de fichiers, recherche et consultation d'historique fonctionnelles ;
+- test sous `unshare -rn` : réseau externe bloqué (`Network is unreachable`), 15 tests verts ;
+- CSP `default-src 'self'`, aucune ressource externe, clés API et proxys retirés de l'environnement ;
+- `revue_documentation.py` et `porte-tableaux.sh` verts.
+
+Fichiers ajoutés/modifiés : `tools/chat_web.py`, `tools/tests/test_chat_web.py`, callback d'événements et port fixe dans `tools/harnais_local.py`, section « Chat web local hors-ligne » dans `docs/produit/hors-ligne.md`. Rien n'a été commité.
+
+Pour arrêter l'instance et son modèle : `kill -TERM $(cat work/chat-web/launch.pid)`
 
 ## 3. Travail accompli
 
@@ -98,7 +117,7 @@
 - **T1** Add optional event callback to harness and test
 - **T1** Apply harness callback patch and verify tests
 - **T1** Fix and run new chat web tests
-- … et 14 autres
+- … et 18 autres
 
 ## 4. Mesures et résultats marquants
 

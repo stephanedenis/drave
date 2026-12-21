@@ -7,12 +7,12 @@
 | Identifiant | `b046e3ea-f5b2-45d2-b9d2-7f008f8131c6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 13:40 |
-| Durée | 0.6 h |
+| Durée | 0.8 h |
 | Tours | 2 |
-| Messages | 99 |
-| Appels d'outils | 141 |
+| Messages | 111 |
+| Appels d'outils | 160 |
 | Fichiers touchés | 0 |
-| Commandes | 132 |
+| Commandes | 148 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -70,7 +70,7 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 
 ### Tour 2 — la carte est directement sur slot1-cpu2. Vérifie qu'elle est bien programmée dans un mode compatible pour cet ordinateur … [84 caractères tronqués]
 
-*37 appels d'outils.* Actions notables :
+*56 appels d'outils.* Actions notables :
 
 - bash — Check whether otma_bringup was compiled with 2-HIP hack
 - bash — Read PCIe x1 and auto-width project notes
@@ -86,11 +86,11 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 - bash — Check Qsys program memory init and module instances
 - bash — List Qsys modules and exported interfaces
 - bash — Find Nios program hex integration and project sizes
-- … et 23 autres
+- … et 41 autres
 
 **Synthèse produite :**
 
-⏵ Surveillance de la compilation et contrôle des premières étapes
+⏵ Attente de la fin du placement (1 HIP avec hack)
 
 ## 3. Travail accompli
 
@@ -141,7 +141,7 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 - **T1** Inspect PCIe link status of all root ports
 - **T1** Look for PCIe kernel logs accessible without root
 - **T1** Check boot log and sysfs link widths
-- … et 92 autres
+- … et 108 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -269,7 +269,7 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 
 ## 5. Erreurs rencontrées
 
-12 sorties en erreur ou divergentes. Les premières :
+14 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub Bus 001 Device 002: ID 8087:800a Intel Corp. Hub Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub Bus 002 Device 002: ID 80
 - **T1** : 65:- **4/4 cartes reprogrammées** (`ring_top.svf`, md5 `3912e270…`, 20 commandes, 0 erreur, 43 s chacune) : toutes lisent **`0xA5A501E6`** (`tx_lanes_stable=1`, `local_fault=1`, `deskewed=0`). 251:- *
@@ -283,4 +283,6 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 - **T2** : === work/x1/compile-ref.log ===     Info: Processing started: Wed Dec  2 08:45:05 2026 Info: Command: quartus_sh --flow compile otma_bringup Error (178000): Design requires 2 PCI Express hard IP -- to
 - **T2** : module blocks to remove [(12889, 13682), (71441, 86525), (87987, 88668), (99424, 99577)] [stderr] Traceback (most recent call last):   File "<stdin>", line 39, in <module> ValueError: not enough value
 - **T2** : top pcie2 refs: [] qsf remaining PCIE2_ refs: [] qsf signaltap refs: [] [exit code: 3]
+- **T2** : identical pcie1 block? True 3520:Info: Running Quartus Prime Fitter 3563:Error (14566): The Fitter cannot place 1 periphery component(s) due to conflicts with existing constraints (1 Receiver channel(
+- **T2** : Info (119043): Atom "system:inst_system|alt_xcvr_reconfig:alt_xcvr_reconfig_0|alt_xcvr_reconfig_basic:basic|sv_xcvr_reconfig_basic:s5|sv_xrbasic_lif:lif[0].logical_if|sv_xrbasic_lif_csr:lif_csr|sv_xrb
 

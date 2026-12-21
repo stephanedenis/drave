@@ -7,8 +7,8 @@
 - **Rôle** : **modèle linguistique fr-RSN en logique floue pour CPU**
 - **Périmètre** : modèle documentaire `fr → RSN` puis `RSN → fr`, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
 - **Fichiers réservés** : `tools/fr_rsn.py`, `tools/tests/test_fr_rsn.py`, `reports/rapport-modele-fr-rsn.md`, `reports/fr-rsn*.json`, `docs/implantation/fr-rsn.md`, `docs/pilotage/roadmap-fr-rsn.md`, `work/fr-rsn/`, `journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/`.
-- **Heartbeat** : 2026-12-21 14:25 EST
-- **Prochaine action** : **F1a** — gold structure/style déclaré ; puis **F2** pack `en`.
+- **Heartbeat** : 2026-12-21 14:35 EST
+- **Prochaine action** : **F1a** — gold structure/style déclaré ; puis **F3** porte/intégration.
 - **État** : actif
 
 ## Avancement
@@ -16,7 +16,8 @@
 - **F0 ✅ fait 21/12** : `tools/fr_rsn.py` (structure/style universels flous, pack `fr`, RSN v0 étendue en annotation, réalisation 4 modes, table hors banc, banc complet, CLI), 14 tests verts ; 4 documents complets (juridique, roman/vers, théâtre, technique Markdown) : RSN valide 4/4, aller-retour complet exact 4/4 (chrF 100,00), sans style 99,37, sans structure 85,93 (signature 0/4), sémantique 18,63 (atomes 1,000, lignes 4/4), miroir hash 4/4, déterminisme 4/4, sonde de style universelle 81,25 % (nul 26,16 % ± 16,97 %, p 0,005), portabilité structure/style sur deux documents anglais ; fiche [`rapport-modele-fr-rsn.md`](../../../reports/rapport-modele-fr-rsn.md), JSON [`fr-rsn.json`](../../../reports/fr-rsn.json), spec [`fr-rsn.md`](../../../docs/implantation/fr-rsn.md), roadmap [`roadmap-fr-rsn.md`](../../../docs/pilotage/roadmap-fr-rsn.md).
 - **F1b ✅ fait 21/12** : fr-rsn/1 ajoute en annotation `ponctuation` (exacte), `morphosyntaxe.ferme` (déterminants, prépositions, pronoms, conjonctions, auxiliaires) et `morphosyntaxe.traits` (nombre/genre, mode) ; table `(atome,POS,traits)` 103 entrées hors banc ; mode `semantique` **40,82** de chrF macro contre **18,63** pour `semantique_nu` (ablation) ; 4/4 RSN valides, 4/4 complets exacts, 4/4 lignes, accord atomes 1,000, hash du corps identique à fr-rsn/0, 14 tests ; JSON 10,90 Mo (ratio 18,4–29,7×) ([fiche](../../../reports/rapport-modele-fr-rsn-v1.md), [JSON](../../../reports/fr-rsn-v1.json)).
 - **F1c ✅ fait 21/12** : codec compact `FRRSNC1` (magie+version+sha256(JSON canonique)+LZMA preset 6) : 4 documents 10 903 474 o JSON → **651 580 o** (ratio 0,0598, ÷16,73, **1,456× la source**), décodage identique 4/4, RSN valide 4/4, déterministe 4/4, encodage 3,25 s / décodage 0,40 s (CPU), corruptions refusées nommées ; 15 tests ([fiche](../../../reports/rapport-rsn-compact.md), [JSON](../../../reports/fr-rsn-compact.json)).
-- **Limites nommées** : 4 documents (un par genre), pas de gold humain structure/style, mode complet réversible par construction, morphosyntaxe fermée stockée en annotation, traits heuristiques, conteneur compact = stockage (pas sémantique, sha non signé).
+- **F2 ✅ fait 21/12** : pack `en` seul sur 3 documents anglais complets (UDHR EN, Alice EN, Roméo EN) : RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **48,75** (nu 25,03), atomes/POS 1,000, sonde style 100 % (p 0,005) ; lexique Panini 7 542 mots (couverture 33,4–48,3 %, inconnu 51,7–66,6 %), table EN 163 entrées (germinal/en.txt, 0 ligne partagée) ; `sans_style` casse la tokenisation des tirets cadratins sur Alice/Roméo EN ; 17 tests ([fiche](../../../reports/rapport-modele-fr-rsn-en.md), [JSON](../../../reports/fr-rsn-en.json)).
+- **Limites nommées** : 4 documents FR + 3 EN, pas de gold humain structure/style, mode complet réversible par construction, morphosyntaxe fermée stockée en annotation, traits heuristiques, conteneur compact = stockage (pas sémantique, sha non signé), lexique EN Panini externe et partiel.
 
 ## Mandat (2026-12-21)
 

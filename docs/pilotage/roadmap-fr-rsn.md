@@ -10,7 +10,10 @@
 > [JSON F1b](../../reports/fr-rsn-v1.json)). **F1c est fait** : le JSON compact de 10,90 Mo
 > tombe à **651,6 ko** (1,46× la source, ÷16,73), décodage exact 4/4, refus nommés
 > ([fiche F1c](../../reports/rapport-rsn-compact.md), [JSON](../../reports/fr-rsn-compact.json)).
-> Restent **F1a** gold structure/style, **F2** pack `en`, **F3** porte/intégration.
+> **F2 est fait** : même moteur universel + pack `en` seul sur 3 documents anglais complets
+> (UDHR, Alice, Roméo) : RSN valide 3/3, complet exact 3/3, structure 3/3, miroir hash 3/3,
+> sémantique **48,75** contre 25,03 pour l'ablation nue ([fiche F2](../../reports/rapport-modele-fr-rsn-en.md),
+> [JSON F2](../../reports/fr-rsn-en.json)). Restent **F1a** gold structure/style, **F3** porte/intégration.
 > **Ne pas charger** pour une autre tâche : l'état courant est [`en-cours.md`](en-cours.md).
 
 ## 1. Pourquoi cette ligne
@@ -30,7 +33,7 @@ pour T2 (modules langue) et les trois mondes.
 | **F1b** ✅ | Réalisation sémantique enrichie (fr-rsn/1) | couches `ponctuation`, `morphosyntaxe` fermée et traits abstraits en annotation ; table `(atome, POS, traits)` de 103 entrées ; modes `semantique` et `semantique_nu` | chrF sémantique 18,63 → **40,82** ; 4/4 complets exacts, 4/4 RSN valides ; 14 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-v1.md)) |
 | **F1a** (prochaine) | Gold structure/style déclaré | annoter un échantillon de blocs (8 types) et de styles (7 degrés) ; mesurer l'accord et le contrôle permuté | accord au gold mesuré vs contrôle | ⏳ à faire |
 | **F1c** ✅ | Codec compact RSN (`FRRSNC1`) | enveloppe LZMA + sha256 du JSON canonique, API/CLI, refus nommés, banc 4 documents | 10,90 Mo → **651,6 ko** (1,46× source, ÷16,73), décodage exact 4/4, déterministe 4/4, 15 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-rsn-compact.md)) |
-| **F2** | Portabilité linguistique | ajouter un **pack `en`** (et un test `de` ou `es`) au même moteur universel ; pack `fr` inchangé ; RSN valide dans la nouvelle langue | même banc d'aller-retour sur documents anglais ; structure/style identiques ; pas de fuite du pack français | ⏳ à faire |
+| **F2** ✅ | Portabilité linguistique : pack `en` | même moteur universel + POS `en`, lexique V14 Panini 7 542 mots, mots fermés/traits anglais, table anglaise 163 entrées (`germinal/en.txt`, 0 ligne partagée) ; 3 documents anglais | RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **48,75** vs nu 25,03, sonde style 100 % (p 0,005) ; 17 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-en.md)) |
 | **F3** | Intégration et porte | brancher le pack `fr-RSN` dans T2 (modules langue de traduction) ; porte `porte-fr-rsn.sh` ; trace/rejeu | porte ajoutée et verte, hors-ligne, JSON strict | ⏳ à faire |
 
 ## 3. Ordre et dépendances
@@ -41,8 +44,10 @@ pour T2 (modules langue) et les trois mondes.
 2. **F1b et F1c faits le 21/12** : le mode sémantique double son chrF (18,63 → 40,82) et le
    conteneur compact divise le JSON par 16,73 (1,46× source) ; **F1a** (gold structure/style)
    reste avant d'élargir.
-3. **F2** : la portabilité est le test qui dit si la séparation universel/spécifique tient ;
-   elle ne demande que le pack linguistique de la nouvelle langue, pas de réécrire le moteur.
+3. **F2 fait le 21/12** : le pack `en` remplace seul le pack linguistique (POS, lexique,
+   mots fermés, traits, table) et tient le même contrat RSN sur 3 documents anglais complets ;
+   la séparation universel/spécifique tient, avec un lexique anglais encore petit (33–48 %
+   de couverture des mots de contenu).
 4. **F3** : l'intégration dans T2/T3 attend un pack stable et une porte ; ne pas mélanger avec
    les seuils T1/T4.
 
@@ -51,8 +56,9 @@ pour T2 (modules langue) et les trois mondes.
 - **Gold structure/style** : un échantillon annoté par l'humain (ou une validation d'un
   tirage) est-il disponible ? Sinon, un gold semi-automatique déclaré (règles de mise en
   page) serait un contrôle plus faible — à trancher en F1.
-- **Langue suivante** : `en` d'abord (déjà deux documents anglais testés en structure/style)
-  ou `de`/`es` selon le corpus T0 ? Proposition : `en` d'abord.
+- **Langue suivante** : `en` est fait (F2) avec un lexique Panini de 7 542 mots ; faut-il un
+  lexique anglais appris comme le V14 français (couverture 33–48 % à relever), ou passer à
+  `de`/`es` selon le corpus T0 ?
 - **Compression** : F1c a mesuré le conteneur `FRRSNC1` (1,46× la source) ; reste à décider
   s'il faut le brancher dans T2/le stockage versionné ou garder le JSON canonique comme
   source d'analyse.
@@ -62,6 +68,7 @@ pour T2 (modules langue) et les trois mondes.
 - [La fiche F0](../../reports/rapport-modele-fr-rsn.md) · [JSON F0](../../reports/fr-rsn.json)
 - [La fiche F1b](../../reports/rapport-modele-fr-rsn-v1.md) · [JSON F1b](../../reports/fr-rsn-v1.json)
 - [La fiche F1c](../../reports/rapport-rsn-compact.md) · [JSON F1c](../../reports/fr-rsn-compact.json)
+- [La fiche F2](../../reports/rapport-modele-fr-rsn-en.md) · [JSON F2](../../reports/fr-rsn-en.json)
 - [Spécification fr-RSN](../implantation/fr-rsn.md) · [Format RSN v0](../implantation/format-rsn.md)
 - [Roadmap maître](roadmap.md) · [En-cours](en-cours.md) · [Session F](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md)
 - [Programme T](roadmap-t-traduction.md) · [Trois mondes](../theorie/trois-mondes.md)

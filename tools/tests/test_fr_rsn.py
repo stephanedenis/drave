@@ -337,6 +337,39 @@ class TestFrRSN(unittest.TestCase):
             obj = json.loads(p.read_text(encoding="utf-8"))
             self.assertEqual(obj["doc"]["identites"], d1["identites"])
 
+    def test_pack_anglais_rsn_et_aller_retour(self):
+        texte = (RACINE / "data/udhr/_eng.txt").read_text(encoding="utf-8")
+        doc = fr_rsn.analyser_en(texte)
+        self.assertEqual(rsn_codec.verifier(doc), [])
+        self.assertEqual(doc["annotation"]["langue"], "eng")
+        self.assertEqual(doc["annotation"]["modele"], fr_rsn.VERSION_MODELE)
+        self.assertGreater(len(doc["corps"]["atomes"]), 0)
+        self.assertTrue(doc["annotation"]["ponctuation"]["jetons"])
+        self.assertTrue(doc["annotation"]["morphosyntaxe"]["ferme"])
+        self.assertEqual(fr_rsn.realiser_fr(doc, "complet"), texte)
+        self.assertEqual(fr_rsn.analyser_en(texte), doc)
+        self.assertFalse(fr_rsn.realiser_fr(doc, "sans_structure").count("\n") > 5)
+        # mode sémantique anglais : table apprise sur un texte minuscule hors UDHR
+        table = fr_rsn.construire_table_realisation_en(
+            "The cat sleeps on the roof. The children are playing in the garden.\n")
+        self.assertTrue(table)
+        self.assertTrue(any(k.count("|") == 2 for k in fr_rsn.table_serialisable(table)))
+        sem = fr_rsn.realiser_fr(doc, "semantique", table=table)
+        sem_nu = fr_rsn.realiser_fr(doc, "semantique_nu", table=table)
+        self.assertNotEqual(sem, texte)
+        self.assertGreater(fr_rsn.chrf(sem, texte), fr_rsn.chrf(sem_nu, texte))
+        m = fr_rsn.mesurer_rejeu(texte, sem, doc, fr_rsn.analyser_en(sem))
+        self.assertTrue(m["structure_lignes_identique"])
+        self.assertGreater(m["accord_atomes"], 0.95)
+
+    def test_pack_anglais_determinisme_et_traces(self):
+        petit = "Don't stop! The cat sleeps; the dogs are running?\nIt's a sunny day.\n"
+        d1 = fr_rsn.analyser_en(petit)
+        d2 = fr_rsn.analyser_en(petit)
+        self.assertEqual(d1, d2)
+        self.assertEqual(fr_rsn.realiser_fr(d1, "complet"), petit)
+        self.assertEqual(rsn_codec.verifier(d1), [])
+
     def test_codec_compact_aller_retour_et_taille(self):
         import lzma
         blob = fr_rsn.encoder_compact(self.doc)

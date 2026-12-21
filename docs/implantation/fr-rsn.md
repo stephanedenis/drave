@@ -139,9 +139,15 @@ codec sémantique ; l'empreinte est une intégrité, pas une signature.
 - **Universel** : `analyser_structure_style(texte)` n'importe ni lexique ni POS français ;
   il tourne tel quel sur l'anglais (voir la fiche).
 - **Spécifique** : le pack français ajoute tokens/POS/atomes V14 et l'annotation standard.
-  Pour une autre langue, il faut un **pack** qui fournit les unités (forme, POS, atome/étiquette)
-  et saute le corps/annotation V14 ; la structure, le style et la réalisation typographique
-  restent les mêmes.
+  Un **pack** fournit les unités (forme, POS, atome/étiquette) ; la structure, le style et la
+  réalisation typographique restent les mêmes.
+- **`fr`** : POS `Heuristique._pos("fr")`, lexique V14 français consolidé (22 999 mots,
+  `reports/lexique-v14-30k`), morphosyntaxe fermée française, table française (`germinal/fr.txt`).
+- **`en`** : même moteur ; POS `Heuristique._pos("en")`, lexique V14 anglais du décomposeur
+  Panini (`lexicon_en`, 7 542 mots, externe au dépôt), mots fermés anglais, traits anglais,
+  table anglaise (`germinal/en.txt`). API : `analyser_en`, `construire_table_realisation_en`,
+  `mesurer_en` ; CLI : `--analyser-en`, `--construire-table-en`, `--mesurer-en`. Le pack
+  français n'est pas lu par le pack anglais.
 - **Ce que le modèle ne fait pas** : prédire le mot suivant, apprendre des poids, produire
   une traduction, ou reconstruire le lexique sans formes de contenu. Le mode `semantique`
   restaure la grammaire fermée et la ponctuation mais réalise les mots de contenu depuis une
