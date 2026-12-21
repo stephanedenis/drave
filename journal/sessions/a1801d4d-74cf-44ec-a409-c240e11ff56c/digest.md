@@ -34918,3 +34918,1684 @@ T 49 : 00000005
 T 50 : 00000005
   ```
 
+### 🤖 Assistant
+
+⏵ Inspection log programmation SVF et bitstream sur carte unique
+
+- **bash** `{"command": "ssh rig 'tail -60 /tmp/prog_x.log' 2>&1", "description": "Inspect latest SVF programming log on rig"}`
+
+  ```
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+adapter usb location: 1-3.1
+
+adapter speed: 6000 kHz
+
+jtag
+Info : clock speed 6000 kHz
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+Warn : gdb services need one or more targets defined
+svf processing file: "/tmp/i2cr1A.svf"
+FREQUENCY 6.00E+06 HZ;
+adapter speed: 6000 kHz
+
+TRST ABSENT;
+ENDDR IDLE;
+ENDIR IRPAUSE;
+STATE IDLE;
+RUNTEST IDLE 200 TCK ENDSTATE IDLE;
+SIR 10 TDI (281);
+RUNTEST 6000000 TCK;
+SIR 10 TDI (002);
+RUNTEST 6000 TCK;
+	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF);
+SIR 10 TDI (004);
+RUNTEST 30 TCK;
+	0000000000000000000000000000000000000000000000000000000000000000000000000000);
+SIR 10 TDI (003);
+RUNTEST 24576 TCK;
+RUNTEST 512 TCK;
+SIR 10 TDI (3FF);
+RUNTEST 6000 TCK;
+STATE IDLE;
+
+Time used: 0m42s899ms 
+svf file programmed successfully for 20 commands with 0 errors
+
+shutdown command invoked
+  ```
+
+### 🤖 Assistant
+
+⏵ Balayage des 128 valeurs du registre hub VJTAG pour retrouver la sélection du mini-design
+
+- **bash** `{"command": "ssh rig 'cat > /tmp/vjfind.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nfor {set v 0} {$v < 128} {incr v} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 7 $v\n  irscan auto0.tap 0x00C\n  set d [drscan auto0.tap … [271 caractères tronqués]`
+
+  ```
+F 68 : 68b40000
+F 69 : 68b40000
+F 70 : 68b40000
+F 71 : 68b40000
+F 72 : 68c10000
+F 73 : 68c10000
+F 74 : 68c10000
+F 75 : 68c10000
+F 84 : 68b40000
+F 85 : 68b40000
+F 86 : 68b40000
+F 87 : 68b40000
+F 88 : 68c10000
+F 89 : 68c10000
+F 90 : 68c10000
+F 91 : 68c10000
+F 100 : 68b40000
+F 101 : 68b40000
+F 102 : 68b40000
+F 103 : 68b40000
+F 104 : 68c10000
+F 105 : 68c10000
+F 106 : 68c10000
+F 107 : 68c10000
+F 116 : 68b40000
+F 117 : 68b40000
+F 118 : 68b40000
+F 119 : 68b40000
+F 120 : 68c10000
+F 121 : 68c10000
+F 122 : 68c10000
+F 123 : 68c10000
+  ```
+
+### 🤖 Assistant
+
+⏵ Test définitif : TxDisable vérifié (byte86=0x0F) et mesure Vcc AOC sur carte unique
+
+- **bash** `{"command": "cat > /tmp/vj2.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {68 72} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 7 $v\n  irscan auto0.tap 0x00C\n  set d [drscan auto0.tap 32 0x0]\n  echo \"V $v : $d\" … [846 caractères tronqués]`
+
+  ```
+wr=1
+rd86=1
+== byte86-89:
+V 68 : 68b40000
+V 72 : 68c10000
+[still running after 60000ms; moved to background job bash-1026]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification accès capteurs alimentation rig (sudo/hwmon)
+
+- **bash** `{"command": "ssh rig 'id; sudo -n true 2>&1 && echo sudo_ok || echo no_sudo; ls /sys/class/hwmon; lsmod 2>/dev/null | grep -iE \"nct|it87|coretemp\" | head' 2>&1", "description": "Check rig sudo/hwmon access for 3.3V rail telemetry"}`
+
+  ```
+uid=1100(lab) gid=1100(lab) groups=1100(lab),20(dialout),27(sudo),44(video),46(plugdev)
+sudo_ok
+hwmon0
+hwmon1
+coretemp               16384  0
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1026 (bash: cat > /tmp/vj2.cfg <<'EOF'
+adapter speed 2000
+transport select jtag
+jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd
+init
+foreach v {68 72} {
+  irscan auto0.tap 0x00E
+  drscan auto0.tap 7 $v
+  irscan auto0.tap 0x00C
+  set d [drscan auto0.tap 32 0x0]
+  echo "V $v : $d"
+}
+shutdown
+EOF
+scp -q /tmp/vj2.cfg rig:/tmp/vj2.cfg; ssh rig 'prog() { timeout 300 openocd -f interface/ftdi/um232h.cfg -c "adapter usb location 1-3.1" -c "adapter speed 6000" -c "transport select jtag" -c "jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd" -c "init" -c "svf $1" -c "shutdown" >/tmp/prog_t.log 2>&1; }
+prog /tmp/i2cw560F.svf; echo wr=$?; sleep 1
+prog /tmp/i2cr56.svf; echo rd86=$?; sleep 1; echo "== byte86-89:"; timeout 50 openocd -f interface/ftdi/um232h.cfg -c "adapter usb location 1-3.1" -f /tmp/vj2.cfg 2>&1 | grep -E "^V "
+prog /tmp/i2cr1A.svf; echo rdvcc=$?; sleep 1; echo "== byte26-29:"; timeout 50 openocd -f interface/ftdi/um232h.cfg -c "adapter usb location 1-3.1" -f /tmp/vj2.cfg 2>&1 | grep -E "^V "') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture des rails 3,3 V/12 V de la carte mère rig via capteurs SuperIO
+
+- **bash** `{"command": "ssh rig 'sudo modprobe nct6775 2>&1; sudo modprobe it87 2>&1; sensors 2>&1 | head -100; for h in /sys/class/hwmon/hwmon*; do echo ===$h $(cat $h/name 2>/dev/null); for f in $h/in*_input; do printf \"%s=%s \" \"$(basename $f)\" \"$(cat $f)\"; done; echo; done' 2>&1", "description": "Load … [53 caractères tronqués]`
+
+  ```
+modprobe: ERROR: could not insert 'nct6775': No such device
+modprobe: ERROR: could not insert 'it87': No such device
+acpitz-acpi-0
+Adapter: ACPI interface
+temp1:        +27.8 C  
+temp2:        +29.8 C  
+
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0:  +23.0 C  (high = +80.0 C, crit = +100.0 C)
+Core 0:        +22.0 C  (high = +80.0 C, crit = +100.0 C)
+Core 1:        +23.0 C  (high = +80.0 C, crit = +100.0 C)
+
+===/sys/class/hwmon/hwmon0 acpitz
+in*_input= 
+cat: '/sys/class/hwmon/hwmon0/in*_input': No such file or directory
+===/sys/class/hwmon/hwmon1 coretemp
+in*_input= 
+cat: '/sys/class/hwmon/hwmon1/in*_input': No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Détection capteurs tension carte mère rig (sensors-detect)
+
+- **bash** `{"command": "ssh rig 'timeout 40 sudo sensors-detect --auto 2>&1 | tail -80; sensors 2>&1 | head -80' 2>&1", "description": "Auto-detect rig motherboard voltage sensors"}`
+
+  ```
+Probing for `Texas Instruments AMC6821'...                  No
+Probing for `National Semiconductor LM95235'...             No
+Probing for `National Semiconductor LM95245'...             No
+Probing for `National Semiconductor LM63'...                No
+Probing for `National Semiconductor LM96163'...             No
+Probing for `Fintek F75363SG'...                            No
+Probing for `National Semiconductor LM73'...                No
+Probing for `Maxim MAX6633/MAX6634/MAX6635'...              No
+Probing for `Analog Devices ADT7461'...                     No
+Probing for `Analog Devices ADT7461A, ON Semiconductor NCT1008'... No
+Probing for `NXP/Philips SA56004'...                        No
+Probing for `Analog Devices ADT7481'...                     No
+Probing for `Fintek F75383S/M'...                           No
+Probing for `SMSC EMC1002'...                               No
+Probing for `SMSC EMC1023'...                               No
+Probing for `SMSC EMC1033'...                               No
+Probing for `SMSC EMC1043'...                               No
+Probing for `SMSC EMC1046'...                               No
+Probing for `SMSC EMC1053'...                              
+… [2453 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test fiable : écrire TxDisable byte86=0x0F, vérifier byte86 et relire Vcc (limite de courant 50 mA ?)
+
+- **bash** `{"command": "for f in i2cw560F/ring_top.svf i2cr56/ring_top.svf i2cr1A/ring_top.svf; do scp -q /home/stephane/fpga-work/$f rig:/tmp/$(basename $f); done; scp -q /tmp/vj2.cfg rig:/tmp/vj2.cfg; ssh rig 'prog() { timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"adapter usb location 1-3.1\" -c \"ad … [674 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1030]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente test TxDisable/Vcc
+
+- **job_output** `{"job_id": "bash-1030", "wait": true, "timeout_ms": 120000}`
+
+  ```
+wr=1
+rd86=1
+== bytes86-89:
+V 68 : 68b40000
+V 72 : 68b50000
+rdvcc=0
+== bytes26-29:
+V 68 : 68b40000
+V 72 : 68b50000
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction copie SVF distincts et relance test TxDisable/Vcc
+
+- **bash** `{"command": "scp -q /home/stephane/fpga-work/i2cw560F/ring_top.svf rig:/tmp/w560F.svf; scp -q /home/stephane/fpga-work/i2cr56/ring_top.svf rig:/tmp/r56.svf; scp -q /home/stephane/fpga-work/i2cr1A/ring_top.svf rig:/tmp/r1A.svf; ssh rig 'prog() { timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"a … [695 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1031]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vérification byte86/Vcc
+
+- **job_output** `{"job_id": "bash-1031", "wait": true, "timeout_ms": 120000}`
+
+  ```
+wr=0
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vérification byte86/Vcc (suite)
+
+- **job_output** `{"job_id": "bash-1031", "wait": true, "timeout_ms": 120000}`
+
+  ```
+rd86=0
+== bytes86-89:
+V 68 : 0f000000
+V 72 : 0f000000
+rdvcc=0
+== bytes26-29:
+V 68 : 68c10000
+V 72 : 68c10000
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Construction mini-sonde : scan banque 3C + lecture Vcc AOC pour trouver l’enable alimentation QSFP
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; rm -rf tinyb3c; cp -a e40b3c tinyb3c; rm -rf tinyb3c/db tinyb3c/incremental_db tinyb3c/output_files; python3 - <<'EOF'\nimport pathlib,re\n# new ring_top: VJTAG pin probe B3C + tiny i2c Vcc reader\ntop=pathlib.Path('tinyb3c/ring_top.v').read_text()\n# extrac … [4317 caractères tronqués]`
+
+  ```
+102:                if (wait_cnt==27'd10000) st<=S_IDLE; else wait_cnt<=wait_cnt+27'd1;
+[still running after 60000ms; moved to background job bash-1032]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du pointeur I2C dans tinyb3c (offset 0x1A)
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/tinyb3c; grep -n \"8'h\\|wait_cnt\" i2c_qsfp.v | head -20", "description": "Check tinyb3c I2C pointer value"}`
+
+  ```
+25:    reg [31:0] acc; reg [26:0] wait_cnt;
+27:    wire [7:0] wdata = (widx==2'd0)?8'hA0:(widx==2'd1)?8'h2A:8'hA1;
+32:            sh<=8'd0; widx<=2'd0; rbidx<=3'd0; acc<=32'd0; data<=32'd0; wait_cnt<=27'd0; done<=1'b0;
+37:                widx<=2'd0; rbidx<=3'd0; acc<=32'd0; wait_cnt<=27'd0; done<=1'b0;
+61:                    if (widx==2'd0) begin widx<=2'd1; sh<=8'h00; st<=S_TX; end
+71:                default: begin sda_oe<=1'b1; ph<=2'd0; sh<=8'hA1; bitn<=3'd0; st<=S_TX; end
+102:                if (wait_cnt==27'd10000) st<=S_IDLE; else wait_cnt<=wait_cnt+27'd1;
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction offset I2C à 0x1A et recompilation mini-sonde
+
+- **job_kill** `{"job_id": "bash-1032", "reason": "Offset I2C incorrect"}`
+
+  ```
+requested cancellation of job bash-1032
+  ```
+
+### 🤖 Assistant
+
+⏵ Modification offset 0x1A et compilation tinyb3c
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/tinyb3c; sed -i \"s/sh<=8'h00;/sh<=8'h1A;/\" i2c_qsfp.v; grep -n \"sh<=8'h\" i2c_qsfp.v; pkill -f 'quartus.*tinyb3c' 2>/dev/null; sleep 1; rm -rf db incremental_db output_files; source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.s … [425 caractères tronqués]`
+
+  ```
+61:                    if (widx==2'd0) begin widx<=2'd1; sh<=8'h1A; st<=S_TX; end
+71:                default: begin sda_oe<=1'b1; ph<=2'd0; sh<=8'hA1; bitn<=3'd0; st<=S_TX; end
+[killed by signal: SIGTERM]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recompilation tinyb3c (offset corrigé) sans pkill
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/tinyb3c; rm -rf db incremental_db output_files; source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_sh --flow compile ring_top > build.log 2>&1; echo exit=$?; grep -E \"Error|Quartus Prime (A … [325 caractères tronqués]`
+
+  ```
+started background job bash-1035
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente compilation tinyb3c
+
+- **job_output** `{"job_id": "bash-1035", "wait": true, "timeout_ms": 180000}`
+
+  ```
+exit=0
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 10 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 25 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
+cpf=3
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Scan banque 3C (sortie basse) avec lecture live Vcc AOC pour trouver enable alim
+
+- **bash** `{"command": "scp -q /tmp/vj2.cfg rig:/tmp/vj2.cfg 2>/dev/null; ssh rig 'prog() { timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"adapter usb location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" -c \"init\" -c \"s … [1049 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1036]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente scan Vcc banque 3C bas
+
+- **job_output** `{"job_id": "bash-1036", "wait": true, "timeout_ms": 120000}`
+
+  ```
+prog=0
+INIT q0=0d00000f q1=0d00000f
+L 0 : 0d00000f / 0d00000f
+L 1 : 0d00000f / 0d00000f
+L 2 : 0d00000f / 0d00000f
+L 3 : 0d00000f / 0d00000f
+L 4 : 0d00000f / 0d00000f
+L 5 : 0d00000f / 0d00000f
+L 6 : 0d00000f / 0d00000f
+L 7 : 0d00000f / 0d00000f
+L 8 : 0d00000f / 0d00000f
+L 9 : 0d00000f / 0d00000f
+L 10 : 0d00000f / 0d00000f
+L 11 : 0d00000f / 0d00000f
+L 12 : 0d00000f / 0d00000f
+L 13 : 0d00000f / 0d00000f
+L 14 : 0d00000f / 0d00000f
+L 15 : 0d00000f / 0d00000f
+L 16 : 0d00000f / 0d00000f
+L 17 : 0d00000f / 0d00000f
+L 18 : 0d00000f / 0d00000f
+L 19 : 0d00000f / 0d00000f
+L 20 : 0d00000f / 0d00000f
+L 21 : 0d00000f / 0d00000f
+L 22 : 0d00000f / 0d00000f
+L 23 : 0d00000f / 0d00000f
+L 24 : 0d00000f / 0d00000f
+L 25 : 0d00000f / 0d00000f
+L 26 : 0d00000f / 0d00000f
+L 27 : 0d00000f / 0d00000f
+L 28 : 0d00000f / 0d00000f
+L 29 : 0d00000f / 0d00000f
+L 30 : 0d00000f / 0d00000f
+L 31 : 0d00000f / 0d00000f
+L 32 : 0d00000f / 0d00000f
+L 33 : 0d00000f / 0d00000f
+L 34 : 0d00000f / 0d00000f
+L 35 : 0d00000f / 0d00000f
+L 36 : 0d00000f / 0d00000f
+L 37 : 0d00000f / 0d00000f
+L 38 : 0d00000f / 0d00000f
+L 39 : 0d00000f / 0d00000f
+L 40 : 0d00000f / 0d00000f
+L 41 : 0d00000f / 0d00000f
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification offset réel du i2c_qsfp compilé dans tinyb3c
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/tinyb3c; grep -n \"sh<=\\|wdata\\|i2c_qsfp\" i2c_qsfp.v ring_top.v ring_top.qsf | head -30; grep -n \"sh<=8'h\" i2c_qsfp.v; ls -la ring_top.svf output_files/ring_top_time_limited.sof", "description": "Inspect tinyb3c I2C pointer and SVF timestamp"}`
+
+  ```
+i2c_qsfp.v:2:// i2c_qsfp — lit 4 octets (0x50, offset 0) d'un module QSFP. 100 kHz.
+i2c_qsfp.v:3:module i2c_qsfp(
+i2c_qsfp.v:27:    wire [7:0] wdata = (widx==2'd0)?8'hA0:(widx==2'd1)?8'h2A:8'hA1;
+i2c_qsfp.v:32:            sh<=8'd0; widx<=2'd0; rbidx<=3'd0; acc<=32'd0; data<=32'd0; wait_cnt<=27'd0; done<=1'b0;
+i2c_qsfp.v:44:                default: begin sda_oe<=1'b1; ph<=2'd0; sh<=wdata; bitn<=3'd0; st<=S_TX; end
+i2c_qsfp.v:51:                default: begin scl_oe<=1'b1; sh<={sh[6:0],1'b0}; ph<=2'd0;
+i2c_qsfp.v:61:                    if (widx==2'd0) begin widx<=2'd1; sh<=8'h1A; st<=S_TX; end
+i2c_qsfp.v:71:                default: begin sda_oe<=1'b1; ph<=2'd0; sh<=8'hA1; bitn<=3'd0; st<=S_TX; end
+ring_top.v:22:    i2c_qsfp u_i2c0 (.clk(CLK_125M), .rst(rst), .scl_oe(q0_scl_oe), .sda_oe(q0_sda_oe),
+ring_top.v:24:    i2c_qsfp u_i2c1 (.clk(CLK_125M), .rst(rst), .scl_oe(q1_scl_oe), .sda_oe(q1_sda_oe),
+ring_top.qsf:77:set_global_assignment -name VERILOG_FILE i2c_qsfp.v
+61:                    if (widx==2'd0) begin widx<=2'd1; sh<=8'h1A; st<=S_TX; end
+71:                default: begin sda_oe<=1'b1; ph<=2'd0; sh<=8'hA1; bitn<=3'd0; st<=S_TX; end
+-rw-r--r--. 1 stephane stephane 53874157 20 dé
+… [130 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du fichier SOF généré par tinyb3c et conversion SVF correcte
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/tinyb3c; ls -la output_files | head; cat /tmp/cpf_tinyb3c.log 2>/dev/null; grep -n \"time_limited\\|OUTPUT\" ring_top.qsf | head", "description": "Find tinyb3c compiled SOF filename"}`
+
+  ```
+total 25604
+drwxr-xr-x. 1 stephane stephane      472 21 déc 09:49 .
+drwxr-xr-x. 1 stephane stephane      282 21 déc 09:47 ..
+-rw-r--r--. 1 stephane stephane     3993 21 déc 09:49 ring_top.asm.rpt
+-rw-r--r--. 1 stephane stephane       25 21 déc 09:49 ring_top.done
+-rw-r--r--. 1 stephane stephane   589202 21 déc 09:48 ring_top.fit.rpt
+-rw-r--r--. 1 stephane stephane      476 21 déc 09:48 ring_top.fit.smsg
+-rw-r--r--. 1 stephane stephane      969 21 déc 09:48 ring_top.fit.summary
+-rw-r--r--. 1 stephane stephane     7670 21 déc 09:49 ring_top.flow.rpt
+-rw-r--r--. 1 stephane stephane     8885 21 déc 09:49 ring_top.jdi
+Info: *******************************************************************
+Info: Running Quartus Prime Convert_programming_file
+    Info: Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition
+    Info: Copyright (C) 2022  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or in
+… [1184 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Liste des fichiers .sof dans tinyb3c
+
+- **bash** `{"command": "ls /home/stephane/fpga-work/tinyb3c/output_files/*.sof", "description": "Find SOF output"}`
+
+  ```
+/home/stephane/fpga-work/tinyb3c/output_files/ring_top.sof
+  ```
+
+### 🤖 Assistant
+
+⏵ Conversion/programmation tinyb3c correcte et scan Vcc banque 3C
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/tinyb3c && source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top.sof ring_top.svf >/tmp/cpf_tinyb3c2.log 2>&1; echo cpf=$?; md5sum ring_top.svf; … [1332 caractères tronqués]`
+
+  ```
+cpf=0
+db76e30594aab660eb226dcccb8b98f9  ring_top.svf
+[still running after 60000ms; moved to background job bash-1040]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente scan Vcc banque 3C bas (correct)
+
+- **job_output** `{"job_id": "bash-1040", "wait": true, "timeout_ms": 120000}`
+
+  ```
+prog=0
+INIT q0=00000004 q1=00000004
+L 0 : 00000004 / 00000004
+L 1 : 00000004 / 00000004
+L 2 : 00000004 / 00000004
+L 3 : 00000004 / 00000004
+L 4 : 00000004 / 00000004
+L 5 : 00000004 / 00000004
+L 6 : 00000004 / 00000004
+L 7 : 00000004 / 00000004
+L 8 : 00000004 / 00000004
+L 9 : 00000004 / 00000004
+L 10 : 00000004 / 00000004
+L 11 : 00000004 / 00000004
+L 12 : 00000004 / 00000004
+L 13 : 00000004 / 00000004
+L 14 : 00000004 / 00000004
+L 15 : 00000004 / 00000004
+L 16 : 00000004 / 00000004
+L 17 : 00000004 / 00000004
+L 18 : 00000004 / 00000004
+L 19 : 00000004 / 00000004
+L 20 : 00000004 / 00000004
+L 21 : 00000004 / 00000004
+L 22 : 00000004 / 00000004
+L 23 : 00000004 / 00000004
+L 24 : 00000004 / 00000004
+L 25 : 00000004 / 00000004
+L 26 : 00000004 / 00000004
+L 27 : 00000004 / 00000004
+L 28 : 00000004 / 00000004
+L 29 : 00000004 / 00000004
+L 30 : 00000004 / 00000004
+L 31 : 00000004 / 00000004
+L 32 : 00000004 / 00000004
+L 33 : 00000004 / 00000004
+L 34 : 00000004 / 00000004
+L 35 : 00000004 / 00000004
+L 36 : 00000004 / 00000004
+L 37 : 00000004 / 00000004
+L 38 : 00000004 / 00000004
+L 39 : 00000004 / 00000004
+L 40 : 00000004 / 00000004
+L 41 : 00000004 / 00000004
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche valeur hub VJTAG du tinyb3c (scan 0..127)
+
+- **bash** `{"command": "ssh rig 'cat > /tmp/vjfind2.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nfor {set v 0} {$v < 128} {incr v} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 7 $v\n  irscan auto0.tap 0x00C\n  set d [drscan auto0.ta … [271 caractères tronqués]`
+
+  ```
+F 68 : 29694003
+F 69 : 29694003
+F 70 : 29694003
+F 71 : 29694003
+F 72 : 68c10000
+F 73 : 68c10000
+F 74 : 68c10000
+F 75 : 68c10000
+F 76 : 68c10000
+F 77 : 68c10000
+F 78 : 68c10000
+F 79 : 68c10000
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du mapping VIR du tinyb3c (statut/q0/q1)
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/tinyb3c; grep -n \"vj_ir ==\\|vj_status\" ring_top.v; sed -n '35,55p' ring_top.v", "description": "Inspect tinyb3c VJTAG status mapping"}`
+
+  ```
+35:    wire [31:0] vj_status = (vj_ir == 4'd1) ? {16'hA5A5, 12'd0, q1_done, q0_done} :
+36:                        (vj_ir == 4'd2) ? q0_data :
+37:                        (vj_ir == 4'd3) ? q1_data :
+38:                        (vj_ir == 4'd6) ? oe_lo :
+39:                        (vj_ir == 4'd7) ? {22'd0, oe_hi} :
+45:        if (vj_cdr)          vj_sr <= vj_status;
+50:            if (vj_ir == 4'd4) oe_lo <= vj_sr;
+51:            else if (vj_ir == 4'd5) oe_hi <= vj_sr[9:0];
+    wire [31:0] vj_status = (vj_ir == 4'd1) ? {16'hA5A5, 12'd0, q1_done, q0_done} :
+                        (vj_ir == 4'd2) ? q0_data :
+                        (vj_ir == 4'd3) ? q1_data :
+                        (vj_ir == 4'd6) ? oe_lo :
+                        (vj_ir == 4'd7) ? {22'd0, oe_hi} :
+                        32'd0;
+    wire [3:0]  vj_ir;
+    wire        vj_tck, vj_tdi, vj_tdo, vj_cdr, vj_sdr, vj_udr;
+    reg  [31:0] vj_sr;
+    always @(posedge vj_tck) begin
+        if (vj_cdr)          vj_sr <= vj_status;
+        else if (vj_sdr)     vj_sr <= {vj_tdi, vj_sr[31:1]};
+    end
+    always @(posedge vj_tck) begin
+        if (vj_udr) begin
+            if (vj_ir == 4'd4) oe_lo <= vj_sr;
+            else if (vj_ir 
+… [127 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Scan complet des sélecteurs VJTAG du tinyb3c
+
+- **bash** `{"command": "ssh rig 'cat > /tmp/vjfind3.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nfor {set v 0} {$v < 128} {incr v} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 7 $v\n  irscan auto0.tap 0x00C\n  set d [drscan auto0.ta … [242 caractères tronqués]`
+
+  ```
+ALL 0 : 00000004
+ALL 1 : 00000004
+ALL 2 : 00000004
+ALL 3 : 00000004
+ALL 4 : 00000000
+ALL 5 : 00000000
+ALL 6 : 00000000
+ALL 7 : 00000000
+ALL 8 : 00000000
+ALL 9 : 00000000
+ALL 10 : 00000000
+ALL 11 : 00000000
+ALL 12 : 00000000
+ALL 13 : 00000000
+ALL 14 : 00000000
+ALL 15 : 00000000
+ALL 16 : 00000005
+ALL 17 : 00000005
+ALL 18 : 00000005
+ALL 19 : 00000005
+ALL 20 : 00000000
+ALL 21 : 00000000
+ALL 22 : 00000000
+ALL 23 : 00000000
+ALL 24 : 00000000
+ALL 25 : 00000000
+ALL 26 : 00000000
+ALL 27 : 00000000
+ALL 28 : 00000004
+ALL 29 : 00000004
+ALL 30 : 00000004
+ALL 31 : 00000004
+ALL 32 : 00000004
+ALL 33 : 00000004
+ALL 34 : 00000004
+ALL 35 : 00000004
+ALL 36 : 00000000
+ALL 37 : 00000000
+ALL 38 : 00000000
+ALL 39 : 00000000
+ALL 40 : 00000000
+ALL 41 : 00000000
+ALL 42 : 00000000
+ALL 43 : 00000000
+ALL 44 : 00000000
+ALL 45 : 00000000
+ALL 46 : 00000000
+ALL 47 : 00000000
+ALL 48 : 00000005
+ALL 49 : 00000005
+ALL 50 : 00000005
+ALL 51 : 00000005
+ALL 52 : 00000000
+ALL 53 : 00000000
+ALL 54 : 00000000
+ALL 55 : 00000000
+ALL 56 : 00000000
+ALL 57 : 00000000
+ALL 58 : 00000000
+ALL 59 : 00000000
+ALL 60 : 00000004
+ALL 61 : 00000004
+ALL 62 : 00000004
+ALL 63 : 00000004
+ALL 64 : 00000000
+ALL 65 : 00000000
+ALL 66 : 00000000
+ALL 
+… [1121 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche scripts/configs VJTAG existants dans les dépôts pour le format hub exact
+
+- **bash** `{"command": "grep -RIn \"0x00E\\|drscan 7\\|sld_virtual_jtag\\|vj_status\" /home/stephane/Data13TB/stephane/GitHub/Qtrinet /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V 2>/dev/null | head -80", "description": "Search repo for VJTAG config examples/hub encoding"}`
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:179:| [rapport-cartes-133-134.md](rapport-cartes-133-134.md) | Cartes 1-3.3 et 1-3.4 : `0x00E01400` (et non `0xA5A5…`) |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:207:| [rapport-comparaison.md](rapport-comparaison.md) | Comparaison `0x2840` (reconfig) vs `0x00E01400` (status) : ni ID ni verrou |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:364:| [rapport-hypothese-e01400.md](rapport-hypothese-e01400.md) | Hypothèse : `0x00E01400` = la valeur du bus status sur 1-3.3/1-3.4 |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:746:| [rapport-pdn.md](rapport-pdn.md) | Adresse 33 (calibration PDN) : aussi `0x00E01400` — le status bus ignore l'adresse |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:1180:| [rapport-status-0xE01400.md](rapport-status-0xE01400.md) | `0x00E01400` décodé : bits 10, 12, 21, 22, 23 (octets `E0 14 00`) |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:1185:| [rapport-status-read.md](rapport-status-read.md) | Le bus status répond : `0x00E01400` (adresses 0, 6, 7) |
+/home/stephane/Data13TB/stephane/GitHub/Qtri
+… [13360 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test protocole VJTAG 5 bits (addr<<3|VIR) sur tinyb3c
+
+- **bash** `{"command": "ssh rig 'cat > /tmp/vj5test.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 5 $v\n  irscan auto0.tap 0x00C … [264 caractères tronqués]`
+
+  ```
+B 16 : 00000000
+B 17 : 29694003
+B 18 : 68c10000
+B 19 : 68b50000
+B 20 : 00000000
+B 21 : 00000000
+B 22 : 00000000
+B 23 : 00000000
+B 24 : 00000000
+B 25 : 00000000
+B 26 : 00000000
+B 27 : 00000000
+B 28 : 00000000
+B 29 : 00000000
+B 30 : 00000000
+B 31 : 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Scan banque 3C bas avec protocole VJTAG 5 bits et lecture Vcc
+
+- **bash** `{"command": "ssh rig 'cat > /tmp/scanvcc2.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nproc wr32 {vir val} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 5 [expr {16 | $vir}]\n  irscan auto0.tap 0x00C\n  drscan auto0.tap 32 … [669 caractères tronqués]`
+
+  ```
+INIT q0=68b40000 q1=68b50000
+L 0 : 68b40000 / 68a90000
+L 1 : 68c10000 / 68b50000
+L 2 : 68b40000 / 68c10000
+L 3 : 68b40000 / 68c10000
+L 4 : 68b40000 / 68c10000
+L 5 : 68b40000 / 68b50000
+L 6 : 68c10000 / 68b50000
+L 7 : 68b40000 / 68c10000
+L 8 : 68c10000 / 68a90000
+L 9 : 68b40000 / 68b50000
+L 10 : 68b40000 / 68b50000
+L 11 : 68c10000 / 68b50000
+L 12 : 68b40000 / 68c10000
+L 13 : 68b40000 / 68c10000
+L 14 : 68b40000 / 68b50000
+L 15 : 68b40000 / 68b50000
+L 16 : 68b40000 / 68c10000
+L 17 : 68b40000 / 68b50000
+L 18 : 68c10000 / 68c10000
+L 19 : 68c10000 / 68c10000
+L 20 : 68b40000 / 68b50000
+L 21 : 68b40000 / 68b50000
+L 22 : 68b40000 / 68b50000
+L 23 : 68b40000 / 68b50000
+L 24 : 68c10000 / 68c10000
+L 25 : 68b40000 / 68c10000
+L 26 : 68c10000 / 68a90000
+L 27 : 68c10000 / 68b50000
+L 28 : 68b40000 / 68b50000
+L 29 : 68b40000 / 68c10000
+L 30 : 68c10000 / 68b50000
+L 31 : 68b40000 / 68b50000
+L 32 : 68b40000 / 68b50000
+L 33 : 68b40000 / 68c10000
+L 34 : 68b40000 / 68b50000
+L 35 : 68a80000 / 68c10000
+L 36 : 68b40000 / 68b50000
+L 37 : 68c10000 / 68b50000
+L 38 : 68a80000 / 68b50000
+L 39 : 68c10000 / 68b50000
+L 40 : 68b40000 / 689c0000
+L 41 : 68b40000 / 68b50000
+  ```
+
+### 🤖 Assistant
+
+⏵ Scan banque 3C sortie haute avec lecture Vcc (recherche enable actif haut)
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; rm -rf tinyb3chi; cp -a tinyb3c tinyb3chi; rm -rf tinyb3chi/db tinyb3chi/incremental_db tinyb3chi/output_files tinyb3chi/ring_top.svf; sed -i \"s/assign B3C\\[bg\\] = oe_mask\\[bg\\] ? 1'b0 : 1'bz;/assign B3C[bg] = oe_mask[bg] ? 1'b1 : 1'bz;/\" tinyb3chi/rin … [1710 caractères tronqués]`
+
+  ```
+32:            assign B3C[bg] = oe_mask[bg] ? 1'b1 : 1'bz;
+[still running after 60000ms; moved to background job bash-1047]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+
+  ```
+102:	alt_e40_top #(
+426:// RELATED_FILES: fortygig_eth_mac.v, alt_e40_top.v, alt_e40_bridge.v, alt_e40_lock_timer.v, alt_e40_status_sync.v, alt_e40_sticky_flag.v, alt_e40_sync_arst.v, alt_e40_user_mode_det.v, alt_e40_adapter_rx.v, alt_e40_wide_l4if_rx2to4.v, alt_e40_wide_l4if_rx2to4fifo.v, alt_e40_wide_l4if_rxfifo.v, alt_e40_wide_l4if_sopfifo.v, alt_e40_adapter_tx.v, alt_e40_wide_l4if_tx4to2.v, alt_e40_wide_l4if_tx4to2fifo.v, alt_e40_wide_l4if_txfifo.v, alt_e40_mac.v, alt_e40_crc32_d64_sig.v, alt_e40_crc32_rev_1.v, alt_e40_crc32_rev_2.v, alt_e40_crc32_rev_4.v, alt_e40_crc32_z64_x1.v, alt_e40_crc32_z64_x2.v, alt_e40_fcs_40g.v, alt_e40_insert_parity.v, alt_e40_mlab_delay.v, alt_e40_mlab_sr_cells.v, alt_e40_remove_parity.v, alt_e40_reverse_words.v, alt_e40_six_three_comp.v, alt_e40_stat_cntr_1port.v, alt_e40_stat_cntr_2port.v, alt_e40_mac_addr_regs.v, alt_e40_mac_csr.v, alt_e40_status_cntr_pause_sync.v, alt_e40_doe_cmd_fifo.v, alt_e40_doe_fifo.v, alt_e40_doe_storage_ram.v, alt_e40_dst_addr_chk.v, alt_e40_m9k_with_par.v, alt_e40_mac_link_fault_det.v, alt_e40_mac_link_fault_det_ns.v, alt_e40_mac_rx.v, alt_e40_mac_rx_stats.v, alt_e40_pause_chk.v, alt_e40_runt_comparator.v, alt_e40_runt_d
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+output wire [31:0]  status_readdata,                         //                    .readdata
+		output wire         status_readdatavalid,                    //                    .readdatavalid
+		output wire         tx_lanes_stable_tx_lanes_stable,         //     tx_lanes_stable.tx_lanes_stable
+		output wire [3:0]   tx_serial_tx_serial                      //           tx_serial.tx_serial
+	);
+
+	wire        e40_tx_lanes_stable_phy; // port fragment
+	wire        e40_lanes_deskewed_phy;  // port fragment
+	wire  [3:0] e40_tx_serial_reg;       // port fragment
+
+	alt_e40_top #(
+		.DEVICE_FAMILY          ("Stratix V"),
+		.VARIANT                (3),
+		.PHY_PLL                ("ATX"),
+		.REF_CLK_FREQ           ("644.53125 MHz"),
+		.ENABLE_STATISTICS_CNTR (1),
+		.en_synce_support       (0),
+		.HAS_ADAPTERS           (1),
+		.IS_CAUI4               (0),
+		.TO_XCVR_WIDTH          (560),
+		.FROM_XCVR_WIDTH        (368),
+		.FAST_SIMULATION        (0),
+		.STATUS_CLK_KHZ         (125000),
+		.HAS_MAC                (1),
+		.HAS_PHY                (1),
+		.ENA_KR4                (0),
+		.SYNTH_SEQ              (1),
+		.SYNTH_FEC              (0),
+		.SYNTH_AN               (1),
+		.SYNTH_LT               (
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Name                                                                                                      ;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ;
++-----------------------------------------------------------------------------------------------------------+-------------------------
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+; TX[0]~output                                                                                                                                                                      
+;     -- Transmitter Channel Location                                                                                                                                               
+;     -- Transmitter Serializer                                                                                                                                                     
+;         -- Name                                                                                                                                                                   
+;         -- Transmitter Serializer Location                                                                                                                                        
+;         -- Serializer Loopback                                                                                                                                                    
+;         -- Pre Tap Enable                                                                                       
+… [3799 caractères tronqués]
+  ```
+
+
+  ```
+TX[0]~output | 
+-- Transmitter Channel Location | IOOBUF_X202_Y68_N40
+-- Transmitter Serializer | 
+-- Name | e40:u_e40|alt_e40_top:e40|alt_e40_phy:GEN_PHY.phy|alt_e40_phy_pma_sv:GEN_40BIT_PMA_SV.pma|alt_e40_e4x10:BLD_PMA_SV_FULLDUP.sv_pma_full|altera_xcvr_low_latency_phy:alt_e40_e4x10|sv_xcvr_low_latency_phy_nr:sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native:sv_xcvr_10g_custom_native_inst|sv_xcvr_native:sv_xcvr_native_insts[0].gen_bonded_group_native.sv_xcvr_native_inst|sv_pma:inst_sv_pma|sv_tx_pma:tx_pma.sv_tx_pma_inst|sv_tx_pma_ch:tx_pma_insts[0].sv_tx_pma_ch_inst|tx_pma_ch.tx_pma_ser
+-- Transmitter Serializer Location | HSSIPMATXSER_X202_Y68_N35
+-- Serializer Loopback | Off
+-- Pre Tap Enable | On
+-- Post Tap 1 Enable | On
+-- Post Tap 2 Enable | On
+-- Auto Negotiation | Off
+-- Mode | 40
+-- Clock Divider | 
+-- e40:u_e40|alt_e40_top:e40|alt_e40_phy:GEN_PHY.phy|alt_e40_phy_pma_sv:GEN_40BIT_PMA_SV.pma|alt_e40_e4x10:BLD_PMA_SV_FULLDUP.sv_pma_full|altera_xcvr_low_latency_phy:alt_e40_e4x10|sv_xcvr_low_latency_phy_nr:sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native:sv_xcvr_10g_custom_native_inst|sv_xcvr_native:sv_xcvr_native_insts[0].gen_bonded_group_native.sv_xcvr_nat
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+Management Interface for Cabled Environments                               Page 66
+    Working Draft                                                         SFF-8636 Rev 2.9.2
+
+1                TABLE 7-6   LANE-SPECIFIC STATUS INTERRUPT FLAGS (PAGE 00H BYTES 3-5)
+    Byte   Bit           Name                          Description                   PC   AC   AO   SM
+     3      7    L-Tx4 LOS              Latched Tx LOS indicator, per host lane       -    O    O    O
+            6    L-Tx3 LOS              See Page 00h Byte 195 bit 1 (Table 7-23)      -    O    O    O
+            5    L-Tx2 LOS              for implementation indicator                  -    O    O    O
+            4    L-Tx1 LOS                                                            -    O    O    O
+            3    L-Rx4 LOS              Latched Rx LOS indicator, per media lane      -    O    O    O
+            2    L-Rx3 LOS              We have no implementation indicator           -    O    O    O
+            1    L-Rx2 LOS                                                            -    O    O    O
+            0    L-Rx1 LOS                                                            -    O    O    O
+     4  
+… [3951 caractères tronqués]
+  ```
+
+
+  ```
+===== 670759
+0 41 31 04 06 09 00 46 27 rc = 0 | 00 00 00 00 36 43 32 32 31 32 30 37 36 58 20 20 rc = 0 | 20 20 20 20 31 32 30 33 32 37 20 20 00 00 00 64 rc = 0 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 rc = 0 | 00 00 00 00 00 00 00 00 00 00 02 00 00 30 00 00 The cable is correctly identified as Mellanox 670759-B23 cable. 40G Ethernet MAC To implement the physical layer of the Ethernet protocol I used 40- and 100-Gbps Ethernet MAC and PHY MegaCore . Without an appropriate license this IP can be evaluated for an hour, which is not a lot, but enough to test the hardware capabilities of the FPGA board. To clock the transceiver part I have used the 644.53125 MHz on-board oscillator which I have explored in detail in my previous post . The application part is clocked at 312.5 MHz, generated from the same 644 MHz oscillator. In the Qsys I have added a Transceiver Reconfiguration Controller and connected it to a JTAG to Avalon Master Bridge , so that I can perform Eye Scan measurements and change o
+===== X710
+> --> --> j-marjanovic.io About CV Atom feed Stratix V accelerator card from eBay, part 4 by Jan Marjanovic on Sun 11 October 2020 In the part 4 of the Odyssey with the Starti
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+e40/synthesis/submodules/alt_e40_e4x10.v:40:		parameter tx_common_mode              = "0.65V",
+e40/synthesis/submodules/alt_e40_e4x10.v:42:		parameter rx_common_mode              = "0.82V",
+e40/synthesis/submodules/alt_e40_e4x10.v:392:		if (tx_common_mode != "0.65V")
+e40/synthesis/submodules/alt_e40_e4x10.v:399:					tx_common_mode_check ( .error(1'b1) );
+e40/synthesis/submodules/alt_e40_e4x10.v:410:		if (rx_common_mode != "0.82V")
+e40/synthesis/submodules/alt_e40_e4x10.v:417:					rx_common_mode_check ( .error(1'b1) );
+e40/synthesis/submodules/alt_e40_e4x10.v:617:		.tx_common_mode              ("0.65V"),
+e40/synthesis/submodules/alt_e40_e4x10.v:619:		.rx_common_mode              ("0.82V"),
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:60:    parameter tx_common_mode = "0.65V",
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:62:    parameter rx_common_mode = "0.82v",
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:337:            .tx_common_mode             (tx_common_mode),
+e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv:339:            .rx_common_mode             (rx_common_mode),
+e40/e40.xml:272:   parameterizationKey="e40:1.0:AUTO_DEVICE=5SGSMD5K
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+bash-27 [bash] completed — ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf "%s prog: " "$loc"; t0=$(date +%s); timeout 400 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location $loc" -c "adapter speed 6000" -c "transport select jtag" -c "jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd" -c "init" -c "svf /tmp/p1_l4.svf" -c "shutdown" > /tmp/prog_$loc.log 2>&1; rc=$?; echo "rc=$rc $(( $(date +%s) - t0 )) s"; done; echo ---; for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf "%s: " "$loc"; grep -c "Error" /tmp/prog_$loc.log; tail -3 /tmp/prog_$loc.log | tr "\n" " "; echo; done'
+bash-94 [bash] completed — ssh rig 'printf "1-3.1 prog: "; t0=$(date +%s); timeout 400 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.1" -c "adapter speed 6000" -c "transport select jtag" -c "jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd" -c "init" -c "svf /tmp/p1_l4.svf" -c "shutdown" > /tmp/prog_1-3.1b.log 2>&1; echo "rc=$? $(( $(date +%s) - t0 ))s"; tail -2 /tmp/prog_1-3.1b.log; for k in 1 2 3; do printf "t%s: " "$k"; timeout 50 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.1" -f /tmp/vjstat.cfg 2>&1 | grep -E "^S " | awk "{printf \$3\" \"}"; echo; sleep 5; done'
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+docs/checkpoints/2026-10-18-gen2-native128.json:58:    "physical QSFP links/CSR/cage routing",
+docs/SOLVED_MYSTERIES.md:87:See the [controlled cage-identification record](QSFP_CAGE_MAPPING.md).
+docs/SOLVED_MYSTERIES.md:140:**CONFIRMED with a QSFP DAC between the two cages:** all eight logical
+docs/QSFP_MANAGEMENT_READ.md:9:**2026-10-25 cage identification:** [NIC is QSF QSFP0; Switch is QSF QSFP1](QSFP_CAGE_MAPPING.md).
+docs/QSFP_MANAGEMENT_READ.md:13:**CONFIRMED on our card:** both documented QSFP management pairs acknowledge
+docs/QSFP_CAGE_MAPPING.md:1:# QSFP cage identification
+docs/QSFP_CAGE_MAPPING.md:14:| Switch | QSFP1 | AA25 | AB25 | Address NACK; cage empty |
+docs/QSFP_CAGE_MAPPING.md:33:| 0 | QSFP0, QSF direction | E008 | Done, address ACK, STOP feedback complete, no error; byte 08 |
+docs/QSFP_CAGE_MAPPING.md:34:| 1 | QSFP0, reversed | A200 | Done, address NACK, STOP feedback complete |
+docs/QSFP_CAGE_MAPPING.md:35:| 2 | QSFP1, QSF direction | A200 | Done, address NACK, STOP feedback complete |
+docs/QSFP_CAGE_MAPPING.md:36:| 3 | QSFP1, reversed | A200 | Done, address NACK, STOP feedback complete |
+docs/QSFP_CAGE_MAPPING.md:41:DMA engine or QSFP sideband control. The curre
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+.status_write                           (1'b0),
+        .status_writedata                       (32'd0),
+        .status_readdata                        (st_rdata),
+        .status_readdatavalid                   (st_rvalid),
+        .reconfig_to_reconfig_to_xcvr           (rc_to),
+        .reconfig_from_reconfig_from_xcvr       (rc_from),
+        .tx_serial_tx_serial                    (TX)
+    );
+
+    // Controleur de reconfiguration : calibration des transceivers au demarrage.
+    alt_e40_e_reco u_rc (
+        .reconfig_busy           (reconfig_busy),
+        .mgmt_clk_clk            (CLK_125M),
+        .mgmt_rst_reset          (rst),
+        .reconfig_mgmt_address   (ra),
+        .reconfig_mgmt_read      (rd),
+        .reconfig_mgmt_readdata  (u_rdata),
+        .reconfig_mgmt_waitrequest(u_wrq),
+        .reconfig_mgmt_write     (wr),
+        .reconfig_mgmt_writedata (wd),
+        .reconfig_to_xcvr        (rc_to),
+        .reconfig_from_xcvr      (rc_from),
+        .reconfig_mif_address    (mif_addr),
+        .reconfig_mif_read       (mif_rd),
+        .reconfig_mif_readdata   (mif_rdata),
+        .reconfig_mif_waitrequest(mif_wrq)
+    );
+
+    // LED0 = lanes deskewees, LED1 = TX
+… [3950 caractères tronqués]
+  ```
+
+
+  ```
+reco/alt_e40_e_reco.qip
+reco/alt_e40_e_reco.v
+===
+20:		output wire [31:0] reconfig_mif_address,       //      reconfig_mif.address
+21:		output wire        reconfig_mif_read,          //                   .read
+22:		input  wire [15:0] reconfig_mif_readdata,      //                   .readdata
+23:		input  wire        reconfig_mif_waitrequest    //                   .waitrequest
+26:	alt_xcvr_reconfig #(
+38:		.enable_mif                    (1),
+55:		.reconfig_mif_address      (reconfig_mif_address),      //      reconfig_mif.address
+56:		.reconfig_mif_read         (reconfig_mif_read),         //                   .read
+57:		.reconfig_mif_readdata     (reconfig_mif_readdata),     //                   .readdata
+58:		.reconfig_mif_waitrequest  (reconfig_mif_waitrequest)   //                   .waitrequest
+88:// Retrieval info: <instance entity-name="alt_xcvr_reconfig" version="14.1" >
+100:// Retrieval info: 	<generic name="enable_mif" value="0" />
+106:// RELATED_FILES: alt_e40_e_reco.v, altera_xcvr_functions.sv, sv_xcvr_h.sv, alt_xcvr_resync.sv, alt_xcvr_reconfig_h.sv, sv_xcvr_dfe_cal_sweep_h.sv, alt_xcvr_reconfig.sv, alt_xcvr_reconfig_sv.sv, alt_xcvr_reconfig_cal_seq.sv, alt_xreconf_cif.
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== channel.mif
+
+-- File Name = /home/stephane/fpga-work/e40vdef/reconfig_mif/alt_e40_e4x10_channel.mif.mif
+WIDTH=16;
+DEPTH=164;
+
+ADDRESS_RADIX=UNS;
+DATA_RADIX=BIN;
+
+CONTENT BEGIN
+	0    :   0000000001000001; -- Start of MIF opcode - FAMILY - Stratix V
+	1    :   0000000000000010; -- Type of MIF opcode
+	2    :   0000000000000011; -- RefClk switch opcode
+	3    :   0000000000000100; -- CGB PLL switch opcode
+	4    :   0011000000000000; -- PMA - TX
+	5    :   0010100001000000;
+	6    :   0000001111100000;
+	7    :   1000000111010100;
+	8    :   0000000000000000;
+	9    :   0000001111000000;
+	10   :   0100000000110010;
+	11   :   0010100000001100; -- PMA - RX (PLL section)
+	12   :   0110000000000000;
+	13   :   0000000000000000;
+	14   :   0000110101101000;
+	15   :   0000000001000110;
+	16   :   0100000000000000;
+	17   :   0100000000010110; -- PMA - RX
+	18   :   0000011010010110;
+	19   :   0100000000010001;
+	20   :   0000000000000000;
+	21   :   0000000000001000;
+	22   :   0010110000000000;
+	23   :   1000000110000001;
+	24   :   0100000100001111;
+	25   :   0001000101110011;
+	26   :   0000100000110000; -- PMA - COM
+	27   :   0000000000000000;
+	28   :   0000100111000010; -- PCS PLD IF - TX
+	29   :   0
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+2353:Error: Quartus Prime Fitter was unsuccessful. 5 errors, 260 warnings
+2354:    Error: Peak virtual memory: 2713 megabytes
+2355:    Error: Processing ended: Sun Dec 20 16:44:14 2026
+2356:    Error: Elapsed time: 00:01:09
+2357:    Error: Total CPU time (on all processors): 00:01:10
+2359:Error: Flow compile (for project /home/stephane/fpga-work/e40txcm80/ring_top) was not successful
+2360:Error: ERROR: Error(s) found while running an executable. See report file(s) for error message(s). Message log indicates which executable was run last.
+2362:Error (23031): Evaluation of Tcl script /home/stephane/intelFPGA/21.1/quartus/common/tcl/internal/qsh_flow.tcl unsuccessful
+2363:Error: Quartus Prime Shell was unsuccessful. 14 errors, 528 warnings
+2364:    Error: Peak virtual memory: 500 megabytes
+2365:    Error: Processing ended: Sun Dec 20 16:44:15 2026
+2366:    Error: Elapsed time: 00:03:25
+2367:    Error: Total CPU time (on all processors): 00:05:22
+    Info (332111):    3.877 u_e40|e40|GEN_PHY.phy|GEN_40BIT_PMA_SV.pma|BLD_PMA_SV_FULLDUP.sv_pma_full|alt_e40_e4x10|sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native_inst|sv_xcvr_native_insts[2].gen_bonded_group_native.sv_xcvr_native_i
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+primitive connectivity. Candidate SOF SHA256:
+`5f44e49dddc63624e08bb2c3f8687d69b953f05cd364f58bd6d60da651ea39fe`;
+assembler/live USERCODE `02B8F5DA`.
+
+## Validation and next target
+
+Paired Icarus/Verilator tests pass all24 ordered pointers and distinct returned
+bytes, a pointer NACK at7 followed by continued reads, and24 bounded preflight
+timeouts with a stuck-low SCL. Four host tests check the guide's625-MHz example,
+shared P/MINT coding, even-divider coding, bypass, undefined divider and malformed
+or failed captures. The saved-data decoder (internal record, not published)
+requires six matching completed reports and rejects any unsuccessful read.
+Ordinary `make check` includes both tests and cannot program hardware.
+Full portable job `fpga-mcp-job-p03logt8` passes, exit0,609.62s.
+
+**CONFIRMED:** exact ABI07 is restored READY at Gen1x1, with fresh allocation0,
+PCI command0 and root policy `auto`. This startup scan excludes2 pages /
+1048574 usable; scan counts vary. Adaptec `aacraid` and `<host-storage>` remain
+intact. Saved kernel delta shows expected FPGA enumeration/resource assignment,
+with no new RAID error. The observer is no longer loaded. No reboot was needed.
+
+Restoration a
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+; CLK_QSFP    ; T7    ; B2R      ; 202          ; 80           ; 55           ; 1                     ; 0                  ; no     ; no             ; no       ; Off          ; 1.5-V PCML   ; DC Coupling External Termination ; --                        ; User                 ; no        ;
+; CLK_QSFP(n) ; T6    ; B2R      ; 202          ; 80           ; 53           ; 0                     ; 0                  ; no     ; no             ; no       ; Off          ; 1.5-V PCML   ; DC Coupling External Termination ; --                        ; User                 ; no        ;
+; AA7      ;            ; --                 ; VCCT_GXBR1                      ; power  ;              ; 1.0V           ; --           ;                 ; --       ; --           ;
+; AB7      ;            ; --                 ; VCCT_GXBR1                      ; power  ;              ; 1.0V           ; --           ;                 ; --       ; --           ;
+; AC6      ;            ; --                 ; VCCR_GXBR1                      ; power  ;              ; 1.0V           ; --           ;                 ; --       ; --           ;
+; AE7      ;            ; --                 ; VCCT_GXBR0                    
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+Working Draft                                                           SFF-8636 Rev 2.9.2
+
+               6    Tx3 CDR control        0b=CDR bypassed                               -    O    O    O
+               5    Tx2 CDR control        1b=CDR enabled                                -    O    O    O
+               4    Tx1 CDR control        See Page 00h Byte 194 bit 7 (Table 7-23)      -    O    O    O
+                                           for implementation indicator
+               3    Rx4 CDR control        Bypass of Rx CDR, per host lane               -    O    O    O
+               2    Rx3 CDR control        0b=CDR bypassed                               -    O    O    O
+               1    Rx2 CDR control        1b=CDR enabled                                -    O    O    O
+               0    Rx1 CDR control        See Page 00h Byte 194 bit 6 (Table 7-23)      -    O    O    O
+                                           for implementation indicator
+     99       7-3   Reserved                                                             -    -    -    -
+               2    State Machine          0b=use legacy module initialization           -    O    O    O
+          
+… [3952 caractères tronqués]
+  ```
+
+
+  ```
+===== sff8679.pdf
+41                         o Replaced “pin” by “pad” throughout
+16             A. pink;
+ 9   mate late break) staggered contacts, and long pin/short pin.
+18   shown in Figure 3-1. Plugs typically contain stationary contacts. Other common terms include male, pin connector,
+    17     CML-O           Rx1p           Receiver Non-Inverted Data Output                      3
+    18     CML-O           Rx1n           Receiver Inverted Data Output                          3
+    21     CML-O           Rx2n           Receiver Inverted Data Output                          3
+    22     CML-O           Rx2p           Receiver Non-Inverted Data Output                      3
+                           100 Ω                    Rx1p/n
+                           100 Ω                    Rx2p/n
+ 6   the two-wire interface as an alternative to monitoring/setting signal values. Asserting either the “hard pin” or “soft
+                         limited by current rating of power supply pins.
+37   modes (high power, low power etc.) while keeping the operating point stable across every power state transition.
+21   JESD22-A114-B for all pins.
+7    1). The central four fibers may be physica
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== e40q0vdef pins
+23:set_location_assignment PIN_U4 -to "TX[0]"
+24:set_location_assignment PIN_U3 -to "TX[0](n)"
+25:set_location_assignment PIN_R4 -to "TX[1]"
+26:set_location_assignment PIN_R3 -to "TX[1](n)"
+27:set_location_assignment PIN_N4 -to "TX[2]"
+28:set_location_assignment PIN_N3 -to "TX[2](n)"
+29:set_location_assignment PIN_L4 -to "TX[3]"
+30:set_location_assignment PIN_L3 -to "TX[3](n)"
+38:set_location_assignment PIN_V2 -to "RX[0]"
+39:set_location_assignment PIN_V1 -to "RX[0](n)"
+40:set_location_assignment PIN_T2 -to "RX[1]"
+41:set_location_assignment PIN_T1 -to "RX[1](n)"
+42:set_location_assignment PIN_P2 -to "RX[2]"
+43:set_location_assignment PIN_P1 -to "RX[2](n)"
+44:set_location_assignment PIN_M2 -to "RX[3]"
+45:set_location_assignment PIN_M1 -to "RX[3](n)"
+=== historical
+# QSFP 0
+
+set_location_assignment PIN_U4 -to XCVR_QSFP0_TX[0]
+set_location_assignment PIN_R4 -to XCVR_QSFP0_TX[1]
+set_location_assignment PIN_N4 -to XCVR_QSFP0_TX[2]
+set_location_assignment PIN_L4 -to XCVR_QSFP0_TX[3]
+set_location_assignment PIN_V2 -to XCVR_QSFP0_RX[0]
+set_location_assignment PIN_T2 -to XCVR_QSFP0_RX[1]
+set_location_assignment PIN_P2 -to XCVR_QSFP0_RX[2]
+set_location_assignment PIN_M2 -
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+TP5       Input to host ASIC
+         TP5a       Far end module output through a reference channel
+      Note: Individual standards may specify unique reference points
+12
+     QSFP+4X Hardware and Electrical Specification                                                                     Page 17
+                                                                                    Copyright © 2025 SNIA. All rights reserved.
+     DRAFT                                                                                        SFF-8679 Rev 1.8.54
+
+
+ 1     6.3.                                                           Electrical Specification
+ 2   This chapter contains pad definition data for the module. The pad definition data is generic for high speed datacom
+ 3   applications such as Fibre Channel, Ethernet and SONET/ATM. Reference points for high-speed electrical
+ 4   measurements are defined in Table 5-1 and illustrated in Figure 5-1. Reference points for all other electrical signals
+ 5   are at comparable points at the host card edge connector.
+ 6   6.1 Electrical Connector
+ 7   Figure 6-1 shows the signal symbols and pad numbering for the module edge connector. The diagram shows the
+
+… [3948 caractères tronqués]
+  ```
+
+
+  ```
+4032-5   Use of the Power Mode controls in byte 93 is described in Section 6.2.
+4033-6
+4034-7                     TABLE 7-11     CONTROL FUNCTION BYTES (PAGE 00H BYTES 86-99)
+4035-    Byte   Bit   Name                    Description                                   PC   AC   AO   SM
+4036-     86    7-4   Reserved                                                               -    -    -    -
+4037-            3    Tx4 Disable control     Software disable of transmitter output,        -    O    O    R
+4038-            2    Tx3 Disable control     per media lane. Note that the transmitter      -    O    O    R
+4039-            1    Tx2 Disable control     output may be squelched if this field is       -    O    O    R
+4040-            0    Tx1 Disable control     set to 0                                       -    O    O    R
+4041-                                         0b=Tx output enabled
+4042:                                         1b=Tx output disabled
+4043-                                         See Page 00h Byte 195 bit 4 (Table 7-23)
+4044-                                         for implementation indicator
+4045-     87    7-6   Rx4 Rate Select ctrl    Rate select, per Rx me
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+308:                     monitoring PHY signal integrity.
+1355:    VMAXRULE                  Integer     0–63          60          Specifies the maximum VOD. The default value, 60,
+1358:    VMINRULE                  Integer     0–63          9           Specifies the minimum VOD. The default value, 9, represents
+1377:     VODMINRULE           Integer    0–63         24        Specifies the minimum VOD for the first tap. The default
+1381:                                                            pre-emphasis will ever test in determining the optimum post-
+1385:                                                            pre-emphasis will ever test in determining the optimum pre-
+1388:     PREMAINVAL           Integer    0–63         60        Specifies the Preset VOD value. This value is set by the Preset
+1396:     INITMAINVAL          Integer    0–63         52        Specifies the initial VOD value. This value is set by the
+1416:     equalization                    •    False             part of the link training module. This part of the link training
+1417:                                                            configures local receiver RX Continuous Linear Time Equalizer
+1418
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+152-34               content.
+153-35           - Section 3 General Description – Rewrote most of this section to reflect updated content. Added
+154-36               several relevant applications to Table 3-1.
+155-37           - Section 4 Compliance Testing – updated Figure 4-1 and corrected test point descriptions in Table 4-1.
+156-38           - Section 5 Electrical Specification –
+157:39                         o Updated Figure 5-1 and Table 5-1 to show the new dual-purpose signals LPMode/TxDis
+158-40                             and IntL/RxLOSL on pads 31 and 28 respectively. Rewrote Note 2 of Table 5-1 for clarity.
+159-41                         o Replaced “pin” by “pad” throughout
+160-42                         o Replaced Figures 5-2 and 5-3 to better reflect current applications.
+161-43                         o Extensive updates of Section 5.3 describing Low Speed Signals.
+162-44                         o Updates to Table 5-2 to explain SCL and SDA electrical requirements and maximum pull-
+163-45                             up resistor values for 400 kHz operation.
+164-46                         o Significant revisions to text in 5.4 Low Speed Signal Electrical Specifications
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+===e40fast
+;         -- Termination                                                                                    ; 100 Ohms                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ;
+;         -- Termination                                                                                    ; 100 Ohms                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Provenance
+
+This repository is an independent implementation.
+It is not clean-room work, and it does not claim to be.
+
+## Sources of knowledge
+
+| Source | Use | Label in records |
+| --- | --- | --- |
+| Measurements on one X930613-001 card | Board facts and hardware results | CONFIRMED |
+| Public community projects and reports | Pin maps, BOM and comparison | COMMUNITY-CONFIRMED |
+| Intel and component vendor documentation | Device and interface behaviour | Cited per statement |
+
+The wider research also analysed the card's factory configuration image and Intel Quartus Prime 25.1 Standard files.
+It also analysed a Microsoft host library from a public third-party repository.
+Those analyses informed some design choices and test plans.
+From the factory image analysis this release contains only the PCIe transceiver settings and the Gen3 equalisation table described below.
+It does not contain other decoded factory facts, decompiled code, decoded vendor tables, firmware bytes, vendor binaries, generated IP or bitstreams.
+It does not contain results that depend on a modified Quartus fitter.
+Timing, placement and resource results from unmodified Quartus runs of our own designs are included
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Power component identification
+
+2026-10-22. User inspection plus vendor documents. No hardware access.
+
+| Board reference | User report | Vendor-supported identification |
+| --- | --- | --- |
+|PU10, PU15, PU16|EN2342QI, named as a group|**CONFIRMED reported identity:** Enpirion 4-A buck converter with integrated inductor.|
+|PU8|`3105XXHC1547`|**CONFIRMED raw marking/vendor match:** `3105` identifies ER3105DI, a 500-mA wide-input synchronous buck.|
+|PU13|`Y1602AV548224`|**CONFIRMED raw marking/vendor match:** `Y1602A` identifies EY1602SI-ADJ, an adjustable 50-mA linear regulator.|
+
+The [Intel marking specification](https://docs.altera.com/api/khub/documents/XnsyKxXLQCCNscXc5s~RZw/content)
+explicitly supplies the 3105/Y1602A matches. This corrects the community BOM's
+PU8 `ER2105DI` entry to **ER3105DI** for this card. The remaining characters
+are retained exactly as supplied; their line grouping and individual lot/date
+fields have not been established.
+
+## October27 ownership audit
+
+The reset/power map (internal record, not published) adds a separate external
+protection branch: both community BOMs identify PU12 as ES1010SI. Its vendor
+sheet is now archived. Installed identity and w
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Direct-slot FPGA management access
+
+2026-10-22. Same card and boot as host SMBus discovery (internal record, not published).
+The user installed the card directly in the motherboard x16 slot. No persistent
+firmware, EEPROM, sensor configuration or clock configuration write occurred.
+
+## Reusable service follow-up
+
+The new board service (internal record, not published) now passes an isolated live
+batch through its real publisher and read-only BRD1 register bank. It reports
+TMP41131°C local/33.1875°C remote(unqualified), sensed bus12.196V and shunt400uV,
+error_count0. All16 registers are captured in two immutable debug halves, then
+the bus lease is withdrawn. Exact ABI07 restores READY at Gen1x8 with4 pages
+quarantined in this latest startup. Whole-card PCIe mapping is still separate.
+
+## Measured bus map
+
+**CONFIRMED on our card:** our finite FPGA observer reaches all four management
+targets after replacing factory firmware. Every one of28 slots finishes with
+STOP, with7 ACK and21 address NACK results. There are no preflight failures,
+arbitration failures, deadline errors or quarantined slots. All four SCL/SDA
+pairs read high at the end. Current-pointer bytes are not device identit
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:179:| [rapport-cartes-133-134.md](rapport-cartes-133-134.md) | Cartes 1-3.3 et 1-3.4 : `0x00E01400` (et non `0xA5A5…`) |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:207:| [rapport-comparaison.md](rapport-comparaison.md) | Comparaison `0x2840` (reconfig) vs `0x00E01400` (status) : ni ID ni verrou |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:364:| [rapport-hypothese-e01400.md](rapport-hypothese-e01400.md) | Hypothèse : `0x00E01400` = la valeur du bus status sur 1-3.3/1-3.4 |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:746:| [rapport-pdn.md](rapport-pdn.md) | Adresse 33 (calibration PDN) : aussi `0x00E01400` — le status bus ignore l'adresse |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:1180:| [rapport-status-0xE01400.md](rapport-status-0xE01400.md) | `0x00E01400` décodé : bits 10, 12, 21, 22, 23 (octets `E0 14 00`) |
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/INDEX.md:1185:| [rapport-status-read.md](rapport-status-read.md) | Le bus status répond : `0x00E01400` (adresses 0, 6, 7) |
+/home/stephane/Data13TB/stephane/GitHub/Qtri
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente scan Vcc banque 3C haut
+
+- **job_output** `{"job_id": "bash-1047", "wait": true, "timeout_ms": 120000}`
+
+  ```
+exit=0
+cpf=0
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente scan Vcc banque 3C haut (suite)
+
+- **job_output** `{"job_id": "bash-1047", "wait": true, "timeout_ms": 120000}`
+
+  ```
+prog=0
+INIT q0=68b40000 q1=68b50000
+H 0 : 68b40000 / 68b50000
+H 1 : 68b40000 / 68c10000
+H 2 : 68b40000 / 68b50000
+H 3 : 68b40000 / 68b50000
+H 4 : 68b40000 / 68a90000
+H 5 : 68c10000 / 68b50000
+H 6 : 68c10000 / 68b50000
+H 7 : 68b40000 / 68c10000
+H 8 : 68b40000 / 68b50000
+H 9 : 68b40000 / 68b50000
+H 10 : 68b40000 / 68b50000
+H 11 : 68b40000 / 68c10000
+H 12 : 68c10000 / 68b50000
+H 13 : 68b40000 / 68b50000
+H 14 : 68b40000 / 68b50000
+H 15 : 68b40000 / 68b50000
+H 16 : 68b40000 / 68b50000
+H 17 : 68c10000 / 68b50000
+H 18 : 68a80000 / 68a90000
+H 19 : 68c10000 / 68b50000
+H 20 : 689c0000 / 68b50000
+H 21 : 68b40000 / 68b50000
+H 22 : 68c10000 / 68b50000
+H 23 : 68b40000 / 68b50000
+H 24 : 689c0000 / 68c10000
+H 25 : 68c10000 / 68b50000
+H 26 : 68b40000 / 68b50000
+H 27 : 68a80000 / 68b50000
+H 28 : 68b40000 / 68b50000
+H 29 : 68b40000 / 68b50000
+H 30 : 68b40000 / 68b50000
+H 31 : 68c10000 / 68b50000
+H 32 : 68b40000 / 68b50000
+H 33 : 68b40000 / 68b50000
+H 34 : 68b40000 / 68b50000
+H 35 : 68b40000 / 68c10000
+H 36 : 68b40000 / 68c10000
+H 37 : 68b40000 / 68b50000
+H 38 : 68b40000 / 68b50000
+H 39 : 68b40000 / 68b50000
+H 40 : 68c10000 / 68c10000
+H 41 : 68b40000 / 68b50000
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification carte mère rig pour lire capteur 3,3 V SuperIO
+
+- **bash** `{"command": "ssh rig 'sudo dmidecode -t baseboard -t system 2>/dev/null | grep -E \"Manufacturer|Product Name|Version|Serial\"; grep -iE \"nct|it87|hwmon|superio|acpi.*conflict\" /var/log/dmesg 2>/dev/null | head; dmesg 2>/dev/null | grep -iE \"nct|it87|hwmon|superio\" | head' 2>&1", "description":  … [54 caractères tronqués]`
+
+  ```
+Manufacturer: Default string
+	Product Name: Default string
+	Version: Default string
+	Serial Number: Default string
+	Manufacturer: INTEL
+	Product Name: B85
+	Version: V5.51
+	Serial Number: MB-202101252021
+[    0.508860] pinctrl core: initialized pinctrl subsystem
+  ```
+
+### 🤖 Assistant
+
+⏵ Essai driver SuperIO IT87 forcé pour lire rails 3,3 V/12 V rig
+
+- **bash** `{"command": "ssh rig 'sudo modprobe -r it87 2>/dev/null; sudo modprobe it87 force_id=0x8620 ignore_resource_conflict=1 2>&1; sleep 1; sensors 2>&1 | head -60; ls /sys/class/hwmon; for h in /sys/class/hwmon/hwmon*; do echo $h $(cat $h/name); done' 2>&1", "description": "Force IT87 SuperIO driver on r … [21 caractères tronqués]`
+
+  ```
+modprobe: ERROR: could not insert 'it87': No such device
+acpitz-acpi-0
+Adapter: ACPI interface
+temp1:        +27.8 C  
+temp2:        +29.8 C  
+
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0:  +23.0 C  (high = +80.0 C, crit = +100.0 C)
+Core 0:        +21.0 C  (high = +80.0 C, crit = +100.0 C)
+Core 1:        +23.0 C  (high = +80.0 C, crit = +100.0 C)
+
+hwmon0
+hwmon1
+/sys/class/hwmon/hwmon0 acpitz
+/sys/class/hwmon/hwmon1 coretemp
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des « six pads inconnus » de l’image d’usine (candidat enable alim QSFP)
+
+- **bash** `{"command": "cd /tmp/x930repo/x930613-board-reference-main; grep -RIn -i \"unnamed\\|six.*pad\\|unknown.*pad\\|uncovered\" docs evidence manual | head -100", "description": "Search x930613 docs for unnamed factory-used pads"}`
+
+  ```
+docs/checkpoints/2026-10-21-u5-monitor.json:322:    "Unknown-pad drive",
+docs/checkpoints/2026-10-21-passive-activity.json:67:  "next": "Factory configuration mapping for uncovered bank3/4/7 pins, validated on known exact-part images; independent routing evidence. No arbitrary pin drive."
+docs/U5_MONITOR_BRINGUP.md:111:Do not repeat this test or toggle any of the six unnamed factory pads without
+docs/PLATFORM_INTEGRATION.md:585:The first live `read-board-inventory.py` attempt uncovered a host-reader bounds
+docs/PIN_MAP.md:21:**INFERRED/UNKNOWN**. Keep these pads input-only in discovery designs.
+docs/FIRMWARE_IMAGES.md:77:| ACT | Passive activity; PASC, 160 bits, 134 pages | Finite 1 ms and 1 s observations; 19 detailed channels | First 32 events retained. Overflow truncates events; counters continue. Unknown pad identities remain unknown. |
+docs/ENGINEERING_2026-10-15_ABI07.md:126:illegal channel-4 RX PCS clocks, no unconstrained clocks, 90 uncovered input
+docs/ENGINEERING_2026-10-15_ABI07.md:127:paths (TDI/TMS), and six uncovered output paths (TDO/LED0). The generated-clock
+docs/CLOCK_REGISTER_SNAPSHOT.md:105:routing, six unnamed used pads and QSFP sidebands. Physical FSEL/OE wiri
+… [233 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture détails des six pads inconnus d’usine
+
+- **bash** `{"command": "cd /tmp/x930repo/x930613-board-reference-main; sed -n '1,140p' docs/U5_MONITOR_BRINGUP.md; echo ====; sed -n '1,80p' docs/PIN_MAP.md", "description": "Read unknown pad details and pin map"}`
+
+  ```
+# U5 monitor-path test — 2026-10-21
+
+**Direct-slot follow-up,2026-10-22:** [FPGA temperature reads now work](DIRECT_SLOT_FPGA_MANAGEMENT.md).
+Host access identified TMP41155/12. The old FPGA pointer reader received55 then
+12 with its final-NACK-low flag and stopped before temperatures. A target model
+with40ns delayed data release reproduced the failure. Adding a complete low
+phase before the final NACK passes both simulators, a fresh fitted review and
+all8 live reads: manufacturer55/device12, config00/rate08, local31.5°C and
+remote33.3125°C. Remote diode route/fault status remains unqualified. Pads are
+high in all8 subsequent passive samples. This supersedes the old low-line
+blocker; that report below describes the earlier riser setup. No persistent write.
+
+**CONFIRMED on our card in the earlier riser setup:** AW26/AV26 remain digitally low with fitted weak
+pull-ups On in a reviewed volatile observer. The probe aborts at bus preflight,
+before START or any address/pointer transmission. No U5 identity or temperature
+was read. Exact ABI07 is restored READY; Adaptec and RAID remain intact.
+This is a failed device-access prerequisite, not a temperature-sensor failure.
+
+## Source evidenc
+… [13065 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification si le module AOC carte est réellement alimenté : lecture OMA Rx et réponse à l’extinction des ports NIC
+
+- **bash** `{"command": "ls -la /home/stephane/fpga-work/i2cr22/ring_top.svf; scp -q /home/stephane/fpga-work/i2cr22/ring_top.svf rig:/tmp/r22.svf; ssh rig 'prog() { timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"adapter usb location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jta … [923 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 53874131 19 déc 17:42 /home/stephane/fpga-work/i2cr22/ring_top.svf
+[still running after 60000ms; moved to background job bash-1052]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente test OMA carte/NIC
+
+- **job_output** `{"job_id": "bash-1052", "wait": true, "timeout_ms": 120000}`
+
+  ```
+rc=0
+== card Rx power bytes34-37 NIC up:
+V 68 : 0bbe0c23
+V 72 : 0cd60d13
+== card Rx power after NIC down:
+V 68 : 0bbe0c23
+V 72 : 0cd60d13
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection complète des feuilles du xlsx fpga_io (signaux de contrôle alimentation/QSFP)
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport zipfile,xml.etree.ElementTree as ET\nz=zipfile.ZipFile('/tmp/fpga_io.xlsx'); ns={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}\nprint(z.namelist())\nss=[]\nr=ET.fromstring(z.read('xl/sharedStrings.xml'))\nfor si in r.findall('m:si',ns): ss.ap … [642 caractères tronqués]`
+
+  ```
+['_rels/.rels', 'xl/sharedStrings.xml', 'xl/_rels/workbook.xml.rels', 'xl/worksheets/sheet1.xml', 'xl/workbook.xml', 'xl/styles.xml', 'docProps/app.xml', 'docProps/core.xml', '[Content_Types].xml', 'xl/worksheets/sheet2.xml']
+=== xl/worksheets/sheet1.xml 18
+['Description', 'Notes', 'Node Name', 'Direction', 'Location', 'I/O Bank', 'VREF Group', 'I/O Standard']
+['125 MHz, RefDes: OSC2', '', 'clk125_in', 'Input', 'PIN_M23', '8D', 'B8D_N0', '2.5 V']
+['Temp sensor (U5), ROM (U16), OCS Tray Connector', 'Enable ‘Weak pull-up’ if working in standalone mode', 'i2c0_scl', 'Bidir', 'PIN_AW26', '3C', 'B3C_N0', '2.5 V']
+['', '', 'i2c0_sda', 'Bidir', 'PIN_AV26', '3C', 'B3C_N0', '2.5 V']
+['IDT PLL (OSC3)', '', 'i2c1_scl', 'Bidir', 'PIN_N7', '7A', 'B7A_N0', '2.5 V']
+['', '', 'i2c1_sda', 'Bidir', 'PIN_P7', '7A', 'B7A_N0', '2.5 V']
+['QSFP A SFF-8636 I2C', '', 'i2c2_scl', 'Bidir', 'PIN_AB25', '3C', 'B3C_N0', '2.5 V']
+['', '', 'i2c2_sda', 'Bidir', 'PIN_AA25', '3C', 'B3C_N0', '2.5 V']
+['QSFP B SFF-8636 I2C', '', 'i2c3_scl', 'Bidir', 'PIN_AC24', '3C', 'B3C_N0', '2.5 V']
+['', '', 'i2c3_sda', 'Bidir', 'PIN_AB24', '3C', 'B3C_N0', '2.5 V']
+['Green LEDs', '', 'led[8]', 'Output', 'PIN_A8', '7B', 'B7B_N0', '2
+… [2979 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Comparaison des pins assignés historique vs notre QSF (pins libres / banques)
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport re\nfor name,f in [('hist','/tmp/eb/otma_bringup.qsf'),('ours','/home/stephane/fpga-work/e40q0fast/ring_top.qsf')]:\n s=open(f).read(); pins=set(re.findall(r'set_location_assignment\\s+PIN_([A-Z]+\\d+)',s)); sigs=re.findall(r'set_location_assignment\\s+PIN_[A-Z … [232 caractères tronqués]`
+
+  ```
+hist pins 58 assignments 58 unique sigs 58
+sample sigs ['"CLK_R_REFCLK0(n)"', '"CLK_R_REFCLK1(n)"', '"CLK_R_REFCLK2(n)"', '"CLK_R_REFCLK3(n)"', '"CLK_R_REFCLK4(n)"', '"CLK_R_REFCLK5(n)"', '"XCVR_QSFP0_RX[0](n)"', '"XCVR_QSFP0_RX[1](n)"', '"XCVR_QSFP0_RX[2](n)"', '"XCVR_QSFP0_TX[0](n)"', '"XCVR_QSFP0_TX[1](n)"', '"XCVR_QSFP0_TX[2](n)"', '"XCVR_QSFP0_TX[3](n)"', '"XCVR_QSFP1_RX[0](n)"', '"XCVR_QSFP1_RX[1](n)"', '"XCVR_QSFP1_RX[2](n)"', '"XCVR_QSFP1_RX[3](n)"', '"XCVR_QSFP1_TX[0](n)"', '"XCVR_QSFP1_TX[1](n)"', '"XCVR_QSFP1_TX[2](n)"']
+ours pins 31 assignments 31 unique sigs 31
+sample sigs ['"CLK_QSFP(n)"', '"LEDS[0]"', '"LEDS[1]"', '"LEDS[2]"', '"LEDS[3]"', '"LEDS[4]"', '"LEDS[5]"', '"LEDS[6]"', '"LEDS[7]"', '"RX[0]"', '"RX[0](n)"', '"RX[1]"', '"RX[1](n)"', '"RX[2]"', '"RX[2](n)"', '"RX[3]"', '"RX[3](n)"', '"TX[0]"', '"TX[0](n)"', '"TX[1]"']
+  ```
+
+### 🤖 Assistant
+
+⏵ Test : TxDisable 0x0F réduit-il le biais laser AOC carte ? (contrôle alimentation module)
+
+- **bash** `{"command": "scp -q /home/stephane/fpga-work/i2cr2A/ring_top.svf rig:/tmp/r2A.svf; ssh rig 'prog() { timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"adapter usb location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ … [604 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1055]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente test biais après TxDisable
+
+- **job_output** `{"job_id": "bash-1055", "wait": true, "timeout_ms": 120000}`
+
+  ```
+wr=0
+r56=0
+== byte86-89 (TxDisable=0F attendu):
+V 68 : 0f000000
+V 72 : 0f000000
+r2A=0
+== bytes42-45 (Tx bias lane1-2):
+V 68 : 15dc15dc
+V 72 : 164c1651
+[status: completed, exit code: 0]
+  ```
+
+
+> **Objectif** (pause) : Résoudre complètement le lien 40G A5.4 : diagnostiquer et corriger le lien NIC/AOC, obtenir les liens 40G mesurés (NIC 2/2 et/ou ring 4 cartes), consigner fiche/JSON/journal, mettre à jour en-cours/roadmap/backlog, passer les portes et pousser les commits.
+
+
+## Tour 5
+
+### 👤 Utilisateur
+
+je viens de faire changement matériel. la ccarte est maintenant alimenté par un riser qui a son propre 12v avec ses dc-dc pour les autres voltages. le rig a été redémarré. tu peux tester
+
+### 🤖 Assistant
+
+⏵ Vérification de l’alimentation Vcc AOC après changement de riser
+
+- **bash** `{"command": "ssh rig 'uptime; lsusb -t; for d in /sys/bus/usb/devices/*; do [ -f $d/idVendor ] && [ \"$(cat $d/idVendor)\" = \"0403\" ] && echo \"$(basename $d) $(cat $d/idProduct)\"; done; ls -la /tmp/*.svf 2>/dev/null | head' 2>&1", "description": "Inspect rig USB/JTAG state after hardware/riser c … [7 caractères tronqués]`
+
+  ```
+ssh: connect to host 10.42.0.21 port 22: Connection refused
+[exit code: 255]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du redémarrage rig
+
+- **bash** `{"command": "for i in $(seq 1 12); do sleep 5; if ssh -o ConnectTimeout=3 rig 'hostname; uptime' 2>/dev/null; then break; fi; done; ssh rig 'lsusb -t; for d in /sys/bus/usb/devices/*; do [ -f $d/idVendor ] && [ \"$(cat $d/idVendor)\" = \"0403\" ] && echo \"$(basename $d) $(cat $d/idProduct)\"; done' … [70 caractères tronqués]`
+
+  ```
+gw-b856d
+ 10:14:07 up 0 min,  0 users,  load average: 0.10, 0.03, 0.01
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 003: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 004, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+    |__ Port 004: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 004: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 5000M
+    |__ Port 002: Dev 002, If 0, Class=Hub, Driver=hub/4p, 5000M
+1-3.1 6014
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture Vcc AOC après changement de riser/alimentation (rig redémarré)
+
+- **bash** `{"command": "scp -q /home/stephane/fpga-work/i2cr1A/ring_top.svf rig:/tmp/r1A.svf; scp -q /home/stephane/fpga-work/i2cr94/ring_top.svf rig:/tmp/r94.svf; cat > /tmp/vjmono5.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v … [989 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1058]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente lecture Vcc après riser
+
+- **job_output** `{"job_id": "bash-1058", "wait": true, "timeout_ms": 120000}`
+
+  ```
+det=0
+== modules
+V 17 : 4f454d20
+V 18 : 4f454d20
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente Vcc après riser (suite)
+
+- **job_output** `{"job_id": "bash-1058", "wait": true, "timeout_ms": 120000}`
+
+  ```
+vcc=0
+== Vcc bytes26-29
+V 17 : 68b40000
+V 18 : 68b50000
+V 17 : 68b40000
+V 18 : 68b50000
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test lien AOC après changement de riser (programmation e40fast QSF1)
+
+- **bash** `{"command": "scp -q /home/stephane/fpga-work/e40fast/ring_top.svf rig:/tmp/p1_fast.svf; cat > /tmp/vjstat.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nirscan auto0.tap 0x00E\ndrscan auto0.tap 5 17\nirscan auto0.tap 0x00C\nfor  … [1413 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1059]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente test e40fast après riser
+
+- **job_output** `{"job_id": "bash-1059", "wait": true, "timeout_ms": 120000}`

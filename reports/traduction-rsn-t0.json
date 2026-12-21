@@ -1,0 +1,2353 @@
+{
+  "banc": {
+    "paires": {
+      "alice-au-pays-des-merveilles_en-fr": {
+        "alignement": {
+          "beads": 740,
+          "chapitres_src": 12,
+          "chapitres_tgt": 12,
+          "mode": "par_chapitre",
+          "n_grams_score": 996,
+          "n_grams_valid": 975,
+          "num_occ": 0,
+          "num_r0": 0.0,
+          "paires_1_1": 659,
+          "paires_multi": 68,
+          "paragraphes_src": 785,
+          "paragraphes_src_bruts": 817,
+          "paragraphes_tgt": 774,
+          "paragraphes_tgt_bruts": 895,
+          "paras_src_multi": 116,
+          "paras_src_non_apparies": 10,
+          "paras_tgt_multi": 112,
+          "paras_tgt_non_apparies": 3,
+          "src_non_apparies": 10,
+          "tgt_non_apparies": 3,
+          "unites_detectees": 12,
+          "valid_ctrl": 0.0232,
+          "valid_occ": 6173,
+          "valid_r0": 0.2705,
+          "valid_r1": 0.2935
+        },
+        "bench": "work/traduction-rsn/bench/alice-au-pays-des-merveilles_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "alice-au-pays-des-merveilles",
+        "plancher": {
+          "test": {
+            "copie_source": 19.59,
+            "ic95": [
+              18.7,
+              20.52
+            ],
+            "inverse_moyenne": 20.45,
+            "moyenne": 19.59,
+            "n": 104,
+            "reference_decalee_moyenne": 13.65,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 19.64,
+            "ic95": [
+              19.25,
+              20.03
+            ],
+            "inverse_moyenne": 20.49,
+            "moyenne": 19.64,
+            "n": 472,
+            "reference_decalee_moyenne": 13.79,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 18.11,
+            "ic95": [
+              17.23,
+              18.98
+            ],
+            "inverse_moyenne": 19.36,
+            "moyenne": 18.11,
+            "n": 83,
+            "reference_decalee_moyenne": 12.94,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [],
+        "sha256_bench": "dec94dd045cd76adbef1843dd736b610ae46f9f28544fc76c2730b942b711a09",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 104,
+          "total": 659,
+          "train": 472,
+          "unites": 12,
+          "unites_par_split": {
+            "test": 2,
+            "train": 9,
+            "val": 1
+          },
+          "val": 83
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "bel-ami_en-fr": {
+        "alignement": {
+          "beads": 2432,
+          "chapitres_src": 18,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 2205,
+          "n_grams_valid": 2213,
+          "num_occ": 20,
+          "num_r0": 0.6,
+          "paires_1_1": 1485,
+          "paires_multi": 724,
+          "paragraphes_src": 2350,
+          "paragraphes_src_bruts": 2490,
+          "paragraphes_tgt": 3236,
+          "paragraphes_tgt_bruts": 3345,
+          "paras_src_multi": 842,
+          "paras_src_non_apparies": 23,
+          "paras_tgt_multi": 1551,
+          "paras_tgt_non_apparies": 200,
+          "src_non_apparies": 23,
+          "tgt_non_apparies": 200,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0049,
+          "valid_occ": 14934,
+          "valid_r0": 0.354,
+          "valid_r1": 0.374
+        },
+        "bench": "work/traduction-rsn/bench/bel-ami_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "bel-ami",
+        "plancher": {
+          "test": {
+            "copie_source": 22.38,
+            "ic95": [
+              21.76,
+              23.03
+            ],
+            "inverse_moyenne": 22.77,
+            "moyenne": 22.38,
+            "n": 413,
+            "reference_decalee_moyenne": 13.6,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 22.41,
+            "ic95": [
+              21.98,
+              22.84
+            ],
+            "inverse_moyenne": 22.61,
+            "moyenne": 22.41,
+            "n": 894,
+            "reference_decalee_moyenne": 13.98,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 20.8,
+            "ic95": [
+              19.93,
+              21.65
+            ],
+            "inverse_moyenne": 21.16,
+            "moyenne": 20.8,
+            "n": 178,
+            "reference_decalee_moyenne": 13.06,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "source EN = Standard Ebooks (Vizetelly 1889), FR = Wikisource ; en_wikisource_partiel.txt (51 672 mots) écarté comme doublon partiel"
+        ],
+        "sha256_bench": "5d780ac53175eb8c66e990e898da92226ee72d9618e6130a5f36514b0d9d7f11",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 413,
+          "total": 1485,
+          "train": 894,
+          "unites": 18,
+          "unites_par_split": {
+            "test": 4,
+            "train": 12,
+            "val": 2
+          },
+          "val": 178
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "crime-et-chatiment_en-es": {
+        "alignement": {
+          "beads": 3512,
+          "chapitres_src": 41,
+          "chapitres_tgt": 40,
+          "mode": "crime_custom",
+          "n_grams_score": 1595,
+          "n_grams_valid": 1527,
+          "num_occ": 8,
+          "num_r0": 0.375,
+          "paires_1_1": 2230,
+          "paires_multi": 792,
+          "paragraphes_src": 3719,
+          "paragraphes_src_bruts": 3968,
+          "paragraphes_tgt": 3856,
+          "paragraphes_tgt_bruts": 4099,
+          "paras_src_multi": 1282,
+          "paras_src_non_apparies": 207,
+          "paras_tgt_multi": 1343,
+          "paras_tgt_non_apparies": 283,
+          "src_non_apparies": 207,
+          "tgt_non_apparies": 283,
+          "unites_detectees": 34,
+          "valid_ctrl": 0.0067,
+          "valid_occ": 11585,
+          "valid_r0": 0.1211,
+          "valid_r1": 0.1401
+        },
+        "bench": "work/traduction-rsn/bench/crime-et-chatiment_en-es.jsonl",
+        "genre": "prose",
+        "oeuvre": "crime-et-chatiment",
+        "plancher": {
+          "test": {
+            "copie_source": 19.49,
+            "ic95": [
+              19.04,
+              19.97
+            ],
+            "inverse_moyenne": 19.62,
+            "moyenne": 19.49,
+            "n": 701,
+            "reference_decalee_moyenne": 12.32,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 19.18,
+            "ic95": [
+              18.83,
+              19.52
+            ],
+            "inverse_moyenne": 19.55,
+            "moyenne": 19.18,
+            "n": 1322,
+            "reference_decalee_moyenne": 12.11,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 18.68,
+            "ic95": [
+              17.92,
+              19.43
+            ],
+            "inverse_moyenne": 18.73,
+            "moyenne": 18.68,
+            "n": 205,
+            "reference_decalee_moyenne": 13.01,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "parties 1–5 appariées chapitre à chapitre (31 unités) ; partie 6 (8 chapitres EN contre 7 ES) alignée en bloc ; épilogue apparié en 2 unités ; découpage des chapitres différent"
+        ],
+        "sha256_bench": "5cff4214d2299330d98a98500f163f36833edc56a890515264b114d1e6730f85",
+        "splits": {
+          "retires_train_fuite": 2,
+          "test": 701,
+          "total": 2228,
+          "train": 1322,
+          "unites": 34,
+          "unites_par_split": {
+            "test": 7,
+            "train": 24,
+            "val": 3
+          },
+          "val": 205
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "es"
+      },
+      "frankenstein_en-de": {
+        "alignement": {
+          "beads": 651,
+          "chapitres_src": 28,
+          "chapitres_tgt": 28,
+          "mode": "par_chapitre",
+          "n_grams_score": 1328,
+          "n_grams_valid": 1327,
+          "num_occ": 11,
+          "num_r0": 0.5455,
+          "paires_1_1": 524,
+          "paires_multi": 102,
+          "paragraphes_src": 736,
+          "paragraphes_src_bruts": 797,
+          "paragraphes_tgt": 701,
+          "paragraphes_tgt_bruts": 782,
+          "paras_src_multi": 194,
+          "paras_src_non_apparies": 18,
+          "paras_tgt_multi": 170,
+          "paras_tgt_non_apparies": 7,
+          "src_non_apparies": 18,
+          "tgt_non_apparies": 7,
+          "unites_detectees": 28,
+          "valid_ctrl": 0.0268,
+          "valid_occ": 11037,
+          "valid_r0": 0.1278,
+          "valid_r1": 0.1538
+        },
+        "bench": "work/traduction-rsn/bench/frankenstein_en-de.jsonl",
+        "genre": "prose",
+        "oeuvre": "frankenstein",
+        "plancher": {
+          "test": {
+            "copie_source": 21.95,
+            "ic95": [
+              21.48,
+              22.41
+            ],
+            "inverse_moyenne": 22.96,
+            "moyenne": 21.95,
+            "n": 128,
+            "reference_decalee_moyenne": 17.83,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 22.58,
+            "ic95": [
+              22.25,
+              22.92
+            ],
+            "inverse_moyenne": 23.11,
+            "moyenne": 22.58,
+            "n": 346,
+            "reference_decalee_moyenne": 18.15,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 23.1,
+            "ic95": [
+              22.33,
+              23.84
+            ],
+            "inverse_moyenne": 23.79,
+            "moyenne": 23.1,
+            "n": 50,
+            "reference_decalee_moyenne": 18.34,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "source Panini vérifiée : EN Gutenberg #84, DE Projekt Gutenberg-DE (Heinz Widtmann, 1908) ; 28 unités (4 lettres + 24 chapitres) appariées"
+        ],
+        "sha256_bench": "327c43f7a5837c585fe095fa4b46166b9d9e635785ac3e0a5ddd6aaf10d01964",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 128,
+          "total": 524,
+          "train": 346,
+          "unites": 27,
+          "unites_par_split": {
+            "test": 5,
+            "train": 19,
+            "val": 3
+          },
+          "val": 50
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "de"
+      },
+      "germinal_en-fr": {
+        "alignement": {
+          "beads": 2812,
+          "chapitres_src": 40,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 1850,
+          "n_grams_valid": 1794,
+          "num_occ": 30,
+          "num_r0": 0.4333,
+          "paires_1_1": 2430,
+          "paires_multi": 355,
+          "paragraphes_src": 3083,
+          "paragraphes_src_bruts": 3199,
+          "paragraphes_tgt": 2902,
+          "paragraphes_tgt_bruts": 2942,
+          "paras_src_multi": 640,
+          "paras_src_non_apparies": 13,
+          "paras_tgt_multi": 458,
+          "paras_tgt_non_apparies": 14,
+          "src_non_apparies": 13,
+          "tgt_non_apparies": 14,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0042,
+          "valid_occ": 14011,
+          "valid_r0": 0.4154,
+          "valid_r1": 0.424
+        },
+        "bench": "work/traduction-rsn/bench/germinal_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "germinal",
+        "plancher": {
+          "test": {
+            "copie_source": 24.98,
+            "ic95": [
+              24.36,
+              25.58
+            ],
+            "inverse_moyenne": 25.13,
+            "moyenne": 24.98,
+            "n": 415,
+            "reference_decalee_moyenne": 14.16,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 24.25,
+            "ic95": [
+              23.95,
+              24.57
+            ],
+            "inverse_moyenne": 24.52,
+            "moyenne": 24.25,
+            "n": 1748,
+            "reference_decalee_moyenne": 13.42,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 24.75,
+            "ic95": [
+              24.04,
+              25.47
+            ],
+            "inverse_moyenne": 25.08,
+            "moyenne": 24.75,
+            "n": 267,
+            "reference_decalee_moyenne": 13.67,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "FR Wikisource : coupures de page fusionnées par heuristique, lettrines retirées par l'extraction Wikisource (mots initiaux manquants dans certaines lignes)"
+        ],
+        "sha256_bench": "11bb77b5532ff59b6517c1134fbbbc21d8ab44a0f1d030abce56fd074885907f",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 415,
+          "total": 2430,
+          "train": 1748,
+          "unites": 40,
+          "unites_par_split": {
+            "test": 8,
+            "train": 28,
+            "val": 4
+          },
+          "val": 267
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "la-mare-au-diable_en-fr": {
+        "alignement": {
+          "beads": 611,
+          "chapitres_src": 20,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 1671,
+          "n_grams_valid": 1683,
+          "num_occ": 1,
+          "num_r0": 0.0,
+          "paires_1_1": 537,
+          "paires_multi": 67,
+          "paragraphes_src": 673,
+          "paragraphes_src_bruts": 728,
+          "paragraphes_tgt": 636,
+          "paragraphes_tgt_bruts": 643,
+          "paras_src_multi": 130,
+          "paras_src_non_apparies": 6,
+          "paras_tgt_multi": 98,
+          "paras_tgt_non_apparies": 1,
+          "src_non_apparies": 6,
+          "tgt_non_apparies": 1,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0168,
+          "valid_occ": 9730,
+          "valid_r0": 0.2929,
+          "valid_r1": 0.332
+        },
+        "bench": "work/traduction-rsn/bench/la-mare-au-diable_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "la-mare-au-diable",
+        "plancher": {
+          "test": {
+            "copie_source": 22.24,
+            "ic95": [
+              21.27,
+              23.25
+            ],
+            "inverse_moyenne": 22.74,
+            "moyenne": 22.24,
+            "n": 114,
+            "reference_decalee_moyenne": 16.43,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 21.65,
+            "ic95": [
+              21.12,
+              22.15
+            ],
+            "inverse_moyenne": 22.09,
+            "moyenne": 21.65,
+            "n": 351,
+            "reference_decalee_moyenne": 15.46,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 20.19,
+            "ic95": [
+              19.21,
+              21.21
+            ],
+            "inverse_moyenne": 20.8,
+            "moyenne": 20.19,
+            "n": 72,
+            "reference_decalee_moyenne": 14.49,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "FR : « Avis au lecteur » (lignes 0–30) exclu ; texte à partir du chapitre I ; EN = 20 unités (16 chapitres + annexes)"
+        ],
+        "sha256_bench": "21c1199f6b1b9c2d2d5fc3238bfbacc984ca9ab039b55a15ee3581127c890a26",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 114,
+          "total": 537,
+          "train": 351,
+          "unites": 20,
+          "unites_par_split": {
+            "test": 4,
+            "train": 14,
+            "val": 2
+          },
+          "val": 72
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "le-pere-goriot_en-fr": {
+        "alignement": {
+          "beads": 1580,
+          "chapitres_src": 0,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 2486,
+          "n_grams_valid": 2460,
+          "num_occ": 13,
+          "num_r0": 0.6154,
+          "paires_1_1": 1314,
+          "paires_multi": 207,
+          "paragraphes_src": 1728,
+          "paragraphes_src_bruts": 1803,
+          "paragraphes_tgt": 1645,
+          "paragraphes_tgt_bruts": 1715,
+          "paras_src_multi": 373,
+          "paras_src_non_apparies": 41,
+          "paras_tgt_multi": 313,
+          "paras_tgt_non_apparies": 18,
+          "src_non_apparies": 41,
+          "tgt_non_apparies": 18,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0052,
+          "valid_occ": 16476,
+          "valid_r0": 0.2717,
+          "valid_r1": 0.3046
+        },
+        "bench": "work/traduction-rsn/bench/le-pere-goriot_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "le-pere-goriot",
+        "plancher": {
+          "test": {
+            "copie_source": 24.33,
+            "ic95": [
+              23.5,
+              25.09
+            ],
+            "inverse_moyenne": 23.59,
+            "moyenne": 24.33,
+            "n": 267,
+            "reference_decalee_moyenne": 13.46,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 24.13,
+            "ic95": [
+              23.7,
+              24.56
+            ],
+            "inverse_moyenne": 23.55,
+            "moyenne": 24.13,
+            "n": 926,
+            "reference_decalee_moyenne": 13.12,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 25.2,
+            "ic95": [
+              24.1,
+              26.3
+            ],
+            "inverse_moyenne": 24.33,
+            "moyenne": 25.2,
+            "n": 121,
+            "reference_decalee_moyenne": 13.58,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "FR : titre/dédicace (lignes 0–5) et index/table finale de l'édition (lignes 2049+) exclus ; aucun titre de chapitre détecté dans les deux langues → blocs synthétiques de 20 paragraphes"
+        ],
+        "sha256_bench": "af459b98ae7603d27b5c7e31519fba122fa19850fcfcb086bd84984df4c1a345",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 267,
+          "total": 1314,
+          "train": 926,
+          "unites": 86,
+          "unites_par_split": {
+            "test": 17,
+            "train": 60,
+            "val": 9
+          },
+          "val": 121
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "le-rouge-et-le-noir_en-fr": {
+        "alignement": {
+          "beads": 3044,
+          "chapitres_src": 74,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 2177,
+          "n_grams_valid": 2148,
+          "num_occ": 109,
+          "num_r0": 0.6606,
+          "paires_1_1": 2472,
+          "paires_multi": 525,
+          "paragraphes_src": 3373,
+          "paragraphes_src_bruts": 3588,
+          "paragraphes_tgt": 3319,
+          "paragraphes_tgt_bruts": 3330,
+          "paras_src_multi": 869,
+          "paras_src_non_apparies": 32,
+          "paras_tgt_multi": 832,
+          "paras_tgt_non_apparies": 15,
+          "src_non_apparies": 32,
+          "tgt_non_apparies": 15,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0045,
+          "valid_occ": 16704,
+          "valid_r0": 0.437,
+          "valid_r1": 0.4429
+        },
+        "bench": "work/traduction-rsn/bench/le-rouge-et-le-noir_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "le-rouge-et-le-noir",
+        "plancher": {
+          "test": {
+            "copie_source": 28.0,
+            "ic95": [
+              27.52,
+              28.45
+            ],
+            "inverse_moyenne": 27.27,
+            "moyenne": 28.0,
+            "n": 587,
+            "reference_decalee_moyenne": 17.16,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 28.05,
+            "ic95": [
+              27.76,
+              28.35
+            ],
+            "inverse_moyenne": 27.31,
+            "moyenne": 28.05,
+            "n": 1656,
+            "reference_decalee_moyenne": 16.91,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 27.65,
+            "ic95": [
+              26.94,
+              28.34
+            ],
+            "inverse_moyenne": 26.92,
+            "moyenne": 27.65,
+            "n": 229,
+            "reference_decalee_moyenne": 17.22,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "FR : pages éditeur (lignes 0–6) exclues ; EN = 75 chapitres, FR sans titres (alignement global)"
+        ],
+        "sha256_bench": "4028e886f40313a58230f5a89aeecba3c5bcddced22bd18524546d634641c15d",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 587,
+          "total": 2472,
+          "train": 1656,
+          "unites": 74,
+          "unites_par_split": {
+            "test": 15,
+            "train": 52,
+            "val": 7
+          },
+          "val": 229
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "madame-bovary_en-fr": {
+        "alignement": {
+          "beads": 2318,
+          "chapitres_src": 35,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 2852,
+          "n_grams_valid": 2830,
+          "num_occ": 57,
+          "num_r0": 0.2456,
+          "paires_1_1": 1810,
+          "paires_multi": 495,
+          "paragraphes_src": 2637,
+          "paragraphes_src_bruts": 2820,
+          "paragraphes_tgt": 2560,
+          "paragraphes_tgt_bruts": 2680,
+          "paras_src_multi": 820,
+          "paras_src_non_apparies": 7,
+          "paras_tgt_multi": 744,
+          "paras_tgt_non_apparies": 6,
+          "src_non_apparies": 7,
+          "tgt_non_apparies": 6,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0058,
+          "valid_occ": 18198,
+          "valid_r0": 0.4524,
+          "valid_r1": 0.4616
+        },
+        "bench": "work/traduction-rsn/bench/madame-bovary_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "madame-bovary",
+        "plancher": {
+          "test": {
+            "copie_source": 23.34,
+            "ic95": [
+              22.71,
+              23.98
+            ],
+            "inverse_moyenne": 23.76,
+            "moyenne": 23.34,
+            "n": 454,
+            "reference_decalee_moyenne": 13.77,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 22.94,
+            "ic95": [
+              22.57,
+              23.3
+            ],
+            "inverse_moyenne": 23.45,
+            "moyenne": 22.94,
+            "n": 1215,
+            "reference_decalee_moyenne": 13.77,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 22.3,
+            "ic95": [
+              21.19,
+              23.41
+            ],
+            "inverse_moyenne": 22.41,
+            "moyenne": 22.3,
+            "n": 140,
+            "reference_decalee_moyenne": 13.26,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "FR : notice biographique (lignes 0–74) et appareil critique/jugement (lignes 3385+) exclus ; corps du roman lignes 75–3384 (une lettrine « Nous » manquante au premier paragraphe)"
+        ],
+        "sha256_bench": "81d32295c41ba600e70dcf481584af062e39d06c10bf812fbebb4eeaddee22ec",
+        "splits": {
+          "retires_train_fuite": 1,
+          "test": 454,
+          "total": 1809,
+          "train": 1215,
+          "unites": 35,
+          "unites_par_split": {
+            "test": 7,
+            "train": 24,
+            "val": 4
+          },
+          "val": 140
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "metamorphosis_en-de": {
+        "alignement": {
+          "beads": 95,
+          "chapitres_src": 3,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 778,
+          "n_grams_valid": 793,
+          "num_occ": 0,
+          "num_r0": 0.0,
+          "paires_1_1": 70,
+          "paires_multi": 20,
+          "paragraphes_src": 97,
+          "paragraphes_src_bruts": 103,
+          "paragraphes_tgt": 117,
+          "paragraphes_tgt_bruts": 117,
+          "paras_src_multi": 26,
+          "paras_src_non_apparies": 1,
+          "paras_tgt_multi": 43,
+          "paras_tgt_non_apparies": 4,
+          "src_non_apparies": 1,
+          "tgt_non_apparies": 4,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0843,
+          "valid_occ": 5113,
+          "valid_r0": 0.1692,
+          "valid_r1": 0.2908
+        },
+        "bench": "work/traduction-rsn/bench/metamorphosis_en-de.jsonl",
+        "genre": "prose",
+        "oeuvre": "metamorphosis",
+        "plancher": {
+          "test": {
+            "copie_source": 24.83,
+            "ic95": [
+              24.08,
+              25.57
+            ],
+            "inverse_moyenne": 25.27,
+            "moyenne": 24.83,
+            "n": 21,
+            "reference_decalee_moyenne": 22.09,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 23.68,
+            "ic95": [
+              23.11,
+              24.29
+            ],
+            "inverse_moyenne": 24.18,
+            "moyenne": 23.68,
+            "n": 23,
+            "reference_decalee_moyenne": 21.38,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 24.63,
+            "ic95": [
+              23.7,
+              25.4
+            ],
+            "inverse_moyenne": 24.83,
+            "moyenne": 24.63,
+            "n": 26,
+            "reference_decalee_moyenne": 20.22,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "source Panini vérifiée (EN Gutenberg #5200 trad. Wyllie ; DE Projekt Gutenberg-DE 1915) ; petit N (70 paires 1:1, 3 sections EN) ; front matter DE exclu jusqu'à « Als Gregor Samsa »"
+        ],
+        "sha256_bench": "efc0145b80e5842eb7bc19dadae6cb3443d00a29547432c0baa69ab4e44a2b7b",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 21,
+          "total": 70,
+          "train": 23,
+          "unites": 3,
+          "unites_par_split": {
+            "test": 1,
+            "train": 1,
+            "val": 1
+          },
+          "val": 26
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "de"
+      },
+      "monte-cristo_en-fr": {
+        "alignement": {
+          "beads": 3120,
+          "chapitres_src": 117,
+          "chapitres_tgt": 31,
+          "mode": "par_chapitre",
+          "n_grams_score": 2274,
+          "n_grams_valid": 2227,
+          "num_occ": 122,
+          "num_r0": 0.6557,
+          "paires_1_1": 2201,
+          "paires_multi": 748,
+          "paragraphes_src": 3146,
+          "paragraphes_src_bruts": 14984,
+          "paragraphes_tgt": 3913,
+          "paragraphes_tgt_bruts": 4201,
+          "paras_src_multi": 906,
+          "paras_src_non_apparies": 39,
+          "paras_tgt_multi": 1580,
+          "paras_tgt_non_apparies": 132,
+          "src_non_apparies": 39,
+          "tgt_non_apparies": 132,
+          "unites_detectees": 31,
+          "valid_ctrl": 0.0092,
+          "valid_occ": 16393,
+          "valid_r0": 0.334,
+          "valid_r1": 0.3491
+        },
+        "bench": "work/traduction-rsn/bench/monte-cristo_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "monte-cristo",
+        "plancher": {
+          "test": {
+            "copie_source": 21.77,
+            "ic95": [
+              21.16,
+              22.38
+            ],
+            "inverse_moyenne": 22.66,
+            "moyenne": 21.77,
+            "n": 430,
+            "reference_decalee_moyenne": 13.06,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 23.05,
+            "ic95": [
+              22.67,
+              23.43
+            ],
+            "inverse_moyenne": 23.55,
+            "moyenne": 23.05,
+            "n": 1617,
+            "reference_decalee_moyenne": 13.67,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 22.81,
+            "ic95": [
+              21.8,
+              23.83
+            ],
+            "inverse_moyenne": 23.87,
+            "moyenne": 22.81,
+            "n": 154,
+            "reference_decalee_moyenne": 13.84,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "FR = tome I seulement (31 chapitres sur 117) ; EN limité aux chapitres 1–31 pour la paire"
+        ],
+        "sha256_bench": "833228cfbba64835378487bf549f3c5d6f2d471733302165dc58efa8314b5b80",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 430,
+          "total": 2201,
+          "train": 1617,
+          "unites": 31,
+          "unites_par_split": {
+            "test": 6,
+            "train": 22,
+            "val": 3
+          },
+          "val": 154
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "pride_prejudice_en-de": {
+        "alignement": {
+          "beads": 1753,
+          "chapitres_src": 61,
+          "chapitres_tgt": 61,
+          "mode": "par_chapitre",
+          "n_grams_score": 944,
+          "n_grams_valid": 978,
+          "num_occ": 42,
+          "num_r0": 0.0952,
+          "paires_1_1": 1020,
+          "paires_multi": 437,
+          "paragraphes_src": 2115,
+          "paragraphes_src_bruts": 2509,
+          "paragraphes_tgt": 1708,
+          "paragraphes_tgt_bruts": 1816,
+          "paras_src_multi": 897,
+          "paras_src_non_apparies": 198,
+          "paras_tgt_multi": 590,
+          "paras_tgt_non_apparies": 98,
+          "src_non_apparies": 198,
+          "tgt_non_apparies": 98,
+          "unites_detectees": 61,
+          "valid_ctrl": 0.0147,
+          "valid_occ": 8170,
+          "valid_r0": 0.1235,
+          "valid_r1": 0.1399
+        },
+        "bench": "work/traduction-rsn/bench/pride_prejudice_en-de.jsonl",
+        "genre": "prose",
+        "oeuvre": "pride_prejudice",
+        "plancher": {
+          "test": {
+            "copie_source": 20.35,
+            "ic95": [
+              19.57,
+              21.1
+            ],
+            "inverse_moyenne": 21.28,
+            "moyenne": 20.35,
+            "n": 134,
+            "reference_decalee_moyenne": 15.22,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 21.17,
+            "ic95": [
+              20.83,
+              21.51
+            ],
+            "inverse_moyenne": 21.88,
+            "moyenne": 21.17,
+            "n": 773,
+            "reference_decalee_moyenne": 15.14,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 20.06,
+            "ic95": [
+              19.16,
+              20.94
+            ],
+            "inverse_moyenne": 20.92,
+            "moyenne": 20.06,
+            "n": 113,
+            "reference_decalee_moyenne": 15.35,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "traduction allemande libre de 1830 (Louise Marezoll, 3 volumes, 61 chapitres, numérotation recommencée par volume) ; alignement localement instable (échantillon : décalages ±1 paragraphe ; validation n-grammes tenus 0,124 contre contrôle 0,015) → hors plancher macro V1, conservé comme piste T2"
+        ],
+        "sha256_bench": "c47f3705be9d87d81131891d398336eb8ae34d63e4fae07c61a320db9666b728",
+        "splits": {
+          "retires_train_fuite": 0,
+          "test": 134,
+          "total": 1020,
+          "train": 773,
+          "unites": 61,
+          "unites_par_split": {
+            "test": 12,
+            "train": 43,
+            "val": 6
+          },
+          "val": 113
+        },
+        "src": "en",
+        "statut": "exploratoire",
+        "tgt": "de"
+      },
+      "romeo-et-juliette_en-fr": {
+        "alignement": {
+          "beads": 829,
+          "chapitres_src": 24,
+          "chapitres_tgt": 24,
+          "mode": "par_chapitre",
+          "n_grams_score": 1568,
+          "n_grams_valid": 1530,
+          "num_occ": 0,
+          "num_r0": 0.0,
+          "paires_1_1": 680,
+          "paires_multi": 115,
+          "paragraphes_src": 861,
+          "paragraphes_src_bruts": 1098,
+          "paragraphes_tgt": 923,
+          "paragraphes_tgt_bruts": 1152,
+          "paras_src_multi": 176,
+          "paras_src_non_apparies": 5,
+          "paras_tgt_multi": 214,
+          "paras_tgt_non_apparies": 29,
+          "src_non_apparies": 5,
+          "tgt_non_apparies": 29,
+          "unites_detectees": 24,
+          "valid_ctrl": 0.0205,
+          "valid_occ": 7647,
+          "valid_r0": 0.2515,
+          "valid_r1": 0.2679
+        },
+        "bench": "work/traduction-rsn/bench/romeo-et-juliette_en-fr.jsonl",
+        "genre": "theatre",
+        "oeuvre": "romeo-et-juliette",
+        "plancher": {
+          "test": {
+            "copie_source": 20.99,
+            "ic95": [
+              19.97,
+              22.05
+            ],
+            "inverse_moyenne": 23.55,
+            "moyenne": 20.99,
+            "n": 178,
+            "reference_decalee_moyenne": 11.07,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 20.99,
+            "ic95": [
+              19.95,
+              22.11
+            ],
+            "inverse_moyenne": 23.88,
+            "moyenne": 20.99,
+            "n": 424,
+            "reference_decalee_moyenne": 10.83,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 19.57,
+            "ic95": [
+              18.7,
+              20.46
+            ],
+            "inverse_moyenne": 22.71,
+            "moyenne": 19.57,
+            "n": 77,
+            "reference_decalee_moyenne": 11.67,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "théâtre versifié : l'unité est la réplique/bloc, pas le paragraphe de prose ; FR : préface et personnages (lignes 0–446) exclus, 71 blocs « [Note …] » exclus ; 24 scènes alignées"
+        ],
+        "sha256_bench": "3a15c40fc1c98c1b483948bb7727e1842a3f227390090bb612b06f227601c32a",
+        "splits": {
+          "retires_train_fuite": 1,
+          "test": 178,
+          "total": 679,
+          "train": 424,
+          "unites": 24,
+          "unites_par_split": {
+            "test": 5,
+            "train": 17,
+            "val": 2
+          },
+          "val": 77
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "tour-du-monde-80-jours_en-fr": {
+        "alignement": {
+          "beads": 1495,
+          "chapitres_src": 37,
+          "chapitres_tgt": 37,
+          "mode": "par_chapitre",
+          "n_grams_score": 2546,
+          "n_grams_valid": 2542,
+          "num_occ": 131,
+          "num_r0": 0.9084,
+          "paires_1_1": 1069,
+          "paires_multi": 359,
+          "paragraphes_src": 1509,
+          "paragraphes_src_bruts": 1655,
+          "paragraphes_tgt": 1888,
+          "paragraphes_tgt_bruts": 2096,
+          "paras_src_multi": 430,
+          "paras_src_non_apparies": 10,
+          "paras_tgt_multi": 762,
+          "paras_tgt_non_apparies": 57,
+          "src_non_apparies": 10,
+          "tgt_non_apparies": 57,
+          "unites_detectees": 37,
+          "valid_ctrl": 0.0298,
+          "valid_occ": 17394,
+          "valid_r0": 0.3726,
+          "valid_r1": 0.3986
+        },
+        "bench": "work/traduction-rsn/bench/tour-du-monde-80-jours_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "tour-du-monde-80-jours",
+        "plancher": {
+          "test": {
+            "copie_source": 23.69,
+            "ic95": [
+              22.75,
+              24.71
+            ],
+            "inverse_moyenne": 25.4,
+            "moyenne": 23.69,
+            "n": 194,
+            "reference_decalee_moyenne": 13.94,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 24.63,
+            "ic95": [
+              24.01,
+              25.21
+            ],
+            "inverse_moyenne": 26.15,
+            "moyenne": 24.63,
+            "n": 775,
+            "reference_decalee_moyenne": 13.62,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 25.79,
+            "ic95": [
+              24.25,
+              27.36
+            ],
+            "inverse_moyenne": 27.69,
+            "moyenne": 25.79,
+            "n": 99,
+            "reference_decalee_moyenne": 14.62,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [],
+        "sha256_bench": "73392f0791d6cae02221fc284a469ae170c4e95641f338da7d181475e4e12b62",
+        "splits": {
+          "retires_train_fuite": 1,
+          "test": 194,
+          "total": 1068,
+          "train": 775,
+          "unites": 37,
+          "unites_par_split": {
+            "test": 7,
+            "train": 26,
+            "val": 4
+          },
+          "val": 99
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "trois-mousquetaires_en-fr": {
+        "alignement": {
+          "beads": 7399,
+          "chapitres_src": 67,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 2112,
+          "n_grams_valid": 2148,
+          "num_occ": 19,
+          "num_r0": 0.6316,
+          "paires_1_1": 6623,
+          "paires_multi": 683,
+          "paragraphes_src": 7623,
+          "paragraphes_src_bruts": 8191,
+          "paragraphes_tgt": 7926,
+          "paragraphes_tgt_bruts": 8359,
+          "paras_src_multi": 968,
+          "paras_src_non_apparies": 32,
+          "paras_tgt_multi": 1242,
+          "paras_tgt_non_apparies": 61,
+          "src_non_apparies": 32,
+          "tgt_non_apparies": 61,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0016,
+          "valid_occ": 15925,
+          "valid_r0": 0.4684,
+          "valid_r1": 0.4745
+        },
+        "bench": "work/traduction-rsn/bench/trois-mousquetaires_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "trois-mousquetaires",
+        "plancher": {
+          "test": {
+            "copie_source": 25.55,
+            "ic95": [
+              25.14,
+              25.95
+            ],
+            "inverse_moyenne": 25.76,
+            "moyenne": 25.55,
+            "n": 1340,
+            "reference_decalee_moyenne": 14.41,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 25.61,
+            "ic95": [
+              25.38,
+              25.84
+            ],
+            "inverse_moyenne": 25.94,
+            "moyenne": 25.61,
+            "n": 4595,
+            "reference_decalee_moyenne": 14.32,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 26.05,
+            "ic95": [
+              25.53,
+              26.56
+            ],
+            "inverse_moyenne": 26.3,
+            "moyenne": 26.05,
+            "n": 686,
+            "reference_decalee_moyenne": 14.9,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "préfaces (EN auteur, FR lignes 0–22) exclues, récit à partir du chapitre I ; FR Wikisource sans titres (alignement global) et lettrines manquantes"
+        ],
+        "sha256_bench": "536570d4ec37ec0d0c7cec712a1a3fa7afc15e3514533e706cac216f31712d0a",
+        "splits": {
+          "retires_train_fuite": 2,
+          "test": 1340,
+          "total": 6621,
+          "train": 4595,
+          "unites": 67,
+          "unites_par_split": {
+            "test": 13,
+            "train": 47,
+            "val": 7
+          },
+          "val": 686
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      "vingt-mille-lieues_en-fr": {
+        "alignement": {
+          "beads": 2629,
+          "chapitres_src": 46,
+          "chapitres_tgt": 0,
+          "mode": "global",
+          "n_grams_score": 2887,
+          "n_grams_valid": 2806,
+          "num_occ": 504,
+          "num_r0": 0.3056,
+          "paires_1_1": 1208,
+          "paires_multi": 706,
+          "paragraphes_src": 2197,
+          "paragraphes_src_bruts": 2361,
+          "paragraphes_tgt": 3358,
+          "paragraphes_tgt_bruts": 3456,
+          "paras_src_multi": 869,
+          "paras_src_non_apparies": 120,
+          "paras_tgt_multi": 1555,
+          "paras_tgt_non_apparies": 595,
+          "src_non_apparies": 120,
+          "tgt_non_apparies": 595,
+          "unites_detectees": 1,
+          "valid_ctrl": 0.0039,
+          "valid_occ": 16332,
+          "valid_r0": 0.3156,
+          "valid_r1": 0.3696
+        },
+        "bench": "work/traduction-rsn/bench/vingt-mille-lieues_en-fr.jsonl",
+        "genre": "prose",
+        "oeuvre": "vingt-mille-lieues",
+        "plancher": {
+          "test": {
+            "copie_source": 21.95,
+            "ic95": [
+              21.13,
+              22.83
+            ],
+            "inverse_moyenne": 23.94,
+            "moyenne": 21.95,
+            "n": 244,
+            "reference_decalee_moyenne": 13.43,
+            "sortie_vide": 0.0
+          },
+          "train": {
+            "copie_source": 21.4,
+            "ic95": [
+              20.87,
+              21.92
+            ],
+            "inverse_moyenne": 23.61,
+            "moyenne": 21.4,
+            "n": 749,
+            "reference_decalee_moyenne": 13.29,
+            "sortie_vide": 0.0
+          },
+          "val": {
+            "copie_source": 23.32,
+            "ic95": [
+              22.23,
+              24.45
+            ],
+            "inverse_moyenne": 25.33,
+            "moyenne": 23.32,
+            "n": 211,
+            "reference_decalee_moyenne": 12.89,
+            "sortie_vide": 0.0
+          }
+        },
+        "reserves": [
+          "édition anglaise abrégée (statut « abrégée » de l'inventaire ; ratio mots FR/EN 1,275) ; FR : lignes d'artefact 0–2 exclues ; paires 1:1 seulement (les 1:2/2:1 sont écartées)"
+        ],
+        "sha256_bench": "c0799b2fdf3b798ccbb809d72816a8ce9d06c35419f8b59c4cd58f1fe0b296bc",
+        "splits": {
+          "retires_train_fuite": 4,
+          "test": 244,
+          "total": 1204,
+          "train": 749,
+          "unites": 46,
+          "unites_par_split": {
+            "test": 9,
+            "train": 32,
+            "val": 5
+          },
+          "val": 211
+        },
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      }
+    },
+    "sha256_canonique": "df656ad1bd046931933875cbfa6f42ce1a12c4f490c4876678c1ec024adb0a60",
+    "totaux": {
+      "controle_reference_decalee_macro_banc_v1": 14.69,
+      "paires_1_1_total": 26321,
+      "paires_banc_v1": 15,
+      "paires_bloquees": 1,
+      "paires_configurees": 16,
+      "paires_exploratoires": 1,
+      "plancher_inverse_macro_banc_v1": 23.66,
+      "plancher_test_macro_banc_v1": 23.01,
+      "plancher_test_micro_banc_v1": 23.61,
+      "test": 5724,
+      "train": 17886,
+      "val": 2711
+    }
+  },
+  "controles_t0": {
+    "copie_source": "le plancher EST chrF(source, référence) ; toute traduction doit le dépasser",
+    "echantillon": {
+      "fichier": "work/traduction-rsn/echantillon.md",
+      "regle": "2 paires par paire à 30 % et 70 % du bench",
+      "sha256": "e1df23fdb1b43b9a0282bf43d95a0cba9dfb837466ac9fe6a716f3899a3b28a5"
+    },
+    "fuite_exacte_residuelle_train_vs_val_test": 0,
+    "reference_decalee": "plancher par paire sur le test avec la cible décalée d'un paragraphe",
+    "sortie_vide": 0.0
+  },
+  "corpus": {
+    "date": "2026-12-21",
+    "decision_langues_initiales": {
+      "ordre": [
+        "en->fr",
+        "en->de",
+        "en->es"
+      ],
+      "raison": "12 paires en-fr locales d'abord ; 3 paires en-de (Panini vérifié) et 1 paire en-es (Crime et Châtiment) ensuite ; aucune langue hors corpus n'est revendiquée"
+    },
+    "defauts_corpus": [
+      "FR Wikisource : lignes coupées aux pages, recollées par heuristique (ponctuation terminale) ; lettrines retirées par l'extraction Wikisource (mots initiaux manquants dans certaines lignes)",
+      "titres de chapitres absents des fichiers FR Wikisource (alignement global ou propagation EN)",
+      "paires 1:1 seulement dans le banc : les perles 1:2 / 2:1 (découpes d'édition) sont écartées",
+      "pride_prejudice_en-de : traduction allemande libre de 1830, alignement instable → exploratoire"
+    ],
+    "fichiers": [
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/alice_wonderland/alice_wonderland_en.txt",
+        "langue": "en",
+        "lignes": 3384,
+        "mots": 26646,
+        "note": "copie vérifiée Panini",
+        "octets": 151191,
+        "oeuvre": "alice-au-pays-des-merveilles",
+        "sha256": "a3a27f8edbf7fcd9b8ba8435494440e24952deaa3e2f2d65192d4cb7ca403754",
+        "statuts": [
+          "doublon_panini"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/alice-au-pays-des-merveilles/en.txt",
+        "langue": "en",
+        "lignes": 3384,
+        "mots": 26646,
+        "note": "",
+        "octets": 151191,
+        "oeuvre": "alice-au-pays-des-merveilles",
+        "sha256": "a3a27f8edbf7fcd9b8ba8435494440e24952deaa3e2f2d65192d4cb7ca403754",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/alice_wonderland/alice_wonderland_fr.txt",
+        "langue": "fr",
+        "lignes": 4142,
+        "mots": 29558,
+        "note": "copie vérifiée Panini",
+        "octets": 184217,
+        "oeuvre": "alice-au-pays-des-merveilles",
+        "sha256": "f400b76b1f917ea3ab8873d554b6058fe3c4269ac6b058e89e01c84f7493723a",
+        "statuts": [
+          "doublon_panini"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt",
+        "langue": "fr",
+        "lignes": 4142,
+        "mots": 29558,
+        "note": "",
+        "octets": 184217,
+        "oeuvre": "alice-au-pays-des-merveilles",
+        "sha256": "f400b76b1f917ea3ab8873d554b6058fe3c4269ac6b058e89e01c84f7493723a",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/bel-ami/en.txt",
+        "langue": "en",
+        "lignes": 4979,
+        "mots": 108259,
+        "note": "",
+        "octets": 610942,
+        "oeuvre": "bel-ami",
+        "sha256": "f6c586b93ac211473cad00ea05c317ecc21075b791b96902a9548e068f54ca43",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/bel-ami/en_wikisource_partiel.txt",
+        "langue": "en",
+        "lignes": 3469,
+        "mots": 51672,
+        "note": "doublon partiel de la traduction anglaise",
+        "octets": 287400,
+        "oeuvre": "bel-ami",
+        "sha256": "dd238d209c325a28cf2453d6a0e21d15988649072d2ee9b2ce44053b364c637e",
+        "statuts": [
+          "exclu"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/bel-ami/fr.txt",
+        "langue": "fr",
+        "lignes": 3964,
+        "mots": 103501,
+        "note": "",
+        "octets": 651901,
+        "oeuvre": "bel-ami",
+        "sha256": "153514f6380b978b7e71c128675283eb2c41b4a0cf1f99d821698cbcfb2b6b45",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/crime-et-chatiment/en.txt",
+        "langue": "en",
+        "lignes": 22448,
+        "mots": 207273,
+        "note": "",
+        "octets": 1201725,
+        "oeuvre": "crime-et-chatiment",
+        "sha256": "d139120965c81f10e3f747d891a49babdb49d986b25f7ab25299b1bbf4731146",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/crime-et-chatiment/es.txt",
+        "langue": "es",
+        "lignes": 21313,
+        "mots": 177863,
+        "note": "",
+        "octets": 1102944,
+        "oeuvre": "crime-et-chatiment",
+        "sha256": "84d75e386c43af1e7d1872d23cf27f0e2ee023ce0dfa7cae7d8e990e0d7a26d9",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/dracula/dracula_en.txt",
+        "langue": "en",
+        "lignes": 15475,
+        "mots": 161624,
+        "note": "source anglaise valide (870 683 octets)",
+        "octets": 870683,
+        "oeuvre": "dracula",
+        "sha256": "8cf05c0f0ac5b282d84f2fb36dbccd744bdb5bce7b5612438a63b43cbe27b472",
+        "statuts": [
+          "bloque"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/dracula/dracula_fr.txt",
+        "langue": "fr",
+        "lignes": 2138,
+        "mots": 14646,
+        "note": "dracula_fr.txt de Panini vérifié est un autre texte anglais (« Vocations Explained », 87 871 octets) et non la traduction française de Dracula (EN 870 683 octets)",
+        "octets": 87871,
+        "oeuvre": "dracula",
+        "sha256": "e84effd9eab11c0b8cc5038fb43905ec46c6f53559c3ada93b5635c9c2dc0544",
+        "statuts": [
+          "bloque"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_de.txt",
+        "langue": "de",
+        "lignes": 1569,
+        "mots": 66481,
+        "note": "",
+        "octets": 425659,
+        "oeuvre": "frankenstein",
+        "sha256": "b3810026bea7b55acd31a5c780d6a7b5b33380bfca859899283787c0c4cb702d",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_en.txt",
+        "langue": "en",
+        "lignes": 7362,
+        "mots": 75158,
+        "note": "",
+        "octets": 421633,
+        "oeuvre": "frankenstein",
+        "sha256": "06c37d2c52d208d3d81eb12c3b10b5edbd7728b73554325ddceadbe2fb427e77",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/germinal/en.txt",
+        "langue": "en",
+        "lignes": 6397,
+        "mots": 177247,
+        "note": "",
+        "octets": 996801,
+        "oeuvre": "germinal",
+        "sha256": "8045578ee51afaa3f0f3d661ca1f092ad153823408a3d6b9d1343d0892f003ca",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/germinal/fr.txt",
+        "langue": "fr",
+        "lignes": 3591,
+        "mots": 164593,
+        "note": "",
+        "octets": 1054417,
+        "oeuvre": "germinal",
+        "sha256": "12a9096746edc04588ccbcbe71edf9d0159be18ec98fac476c82960bd10dbfd2",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/la-mare-au-diable/en.txt",
+        "langue": "en",
+        "lignes": 1455,
+        "mots": 36361,
+        "note": "",
+        "octets": 194277,
+        "oeuvre": "la-mare-au-diable",
+        "sha256": "3a56dd735e58e6a78db70e99e95daf162d3cd5df3de73894b53c894560d69a9a",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/la-mare-au-diable/fr.txt",
+        "langue": "fr",
+        "lignes": 836,
+        "mots": 37000,
+        "note": "",
+        "octets": 221179,
+        "oeuvre": "la-mare-au-diable",
+        "sha256": "1d3ef2d9be2c5253fe034f865cc0b17db85308cf36bcef7f4b6916094bba5ad3",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/le-pere-goriot/en.txt",
+        "langue": "en",
+        "lignes": 3605,
+        "mots": 100567,
+        "note": "",
+        "octets": 552202,
+        "oeuvre": "le-pere-goriot",
+        "sha256": "a8d6a7704018095994c5750ce1c46a5b571358d72be8309979b71236ffc622a8",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/le-pere-goriot/fr.txt",
+        "langue": "fr",
+        "lignes": 2176,
+        "mots": 89848,
+        "note": "",
+        "octets": 559199,
+        "oeuvre": "le-pere-goriot",
+        "sha256": "392182703d221e9b0884444961862ed00ac1cdc6af7ff9cfd95ababc0b757c00",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/le-rouge-et-le-noir/en.txt",
+        "langue": "en",
+        "lignes": 7175,
+        "mots": 189526,
+        "note": "",
+        "octets": 1051908,
+        "oeuvre": "le-rouge-et-le-noir",
+        "sha256": "53821e512291bd230596c4bb72efe42b5b63297221c7db485cc5e082f8483257",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/le-rouge-et-le-noir/fr.txt",
+        "langue": "fr",
+        "lignes": 3894,
+        "mots": 168697,
+        "note": "",
+        "octets": 1040202,
+        "oeuvre": "le-rouge-et-le-noir",
+        "sha256": "d1f0afedf38f7c076be307cdb0b75ba9388c0efa9c31340ef544c4ae56a3d46d",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/madame-bovary/en.txt",
+        "langue": "en",
+        "lignes": 13859,
+        "mots": 119023,
+        "note": "",
+        "octets": 694920,
+        "oeuvre": "madame-bovary",
+        "sha256": "c5847f1c60fed60559d9396245a9196b33fed6a4ab58de9b5c7fe5fc4b2f83f8",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/madame-bovary/fr.txt",
+        "langue": "fr",
+        "lignes": 5121,
+        "mots": 170940,
+        "note": "",
+        "octets": 1094023,
+        "oeuvre": "madame-bovary",
+        "sha256": "9736ff6276c5f1f709d30dcfd46ac93801d18a06ba468d81e04bf91c01b6f7d5",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt",
+        "langue": "de",
+        "lignes": 242,
+        "mots": 19158,
+        "note": "",
+        "octets": 123737,
+        "oeuvre": "metamorphosis",
+        "sha256": "739c057cef351170a0fb8fdefc06c7e15f3c847545608af856c6dacadf389f7b",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_en.txt",
+        "langue": "en",
+        "lignes": 2266,
+        "mots": 25266,
+        "note": "",
+        "octets": 142017,
+        "oeuvre": "metamorphosis",
+        "sha256": "0cb5b982c99bf866cb61e10089acf1525b406f943f5b019a4a5e9832065aae77",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/monte-cristo/en.txt",
+        "langue": "en",
+        "lignes": 61301,
+        "mots": 463433,
+        "note": "",
+        "octets": 2706052,
+        "oeuvre": "monte-cristo",
+        "sha256": "a8d3b3bb257b45d0e52836bba4ab47f11596ee6f81b8fce4d003e58fff3cf667",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/monte-cristo/fr.txt",
+        "langue": "fr",
+        "lignes": 16695,
+        "mots": 121603,
+        "note": "",
+        "octets": 747954,
+        "oeuvre": "monte-cristo",
+        "sha256": "8873f847b38f579325c663fcbf21c9e2ea93d4b85baaa509f5ad912029d5bc87",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt",
+        "langue": "de",
+        "lignes": 3651,
+        "mots": 98951,
+        "note": "",
+        "octets": 662639,
+        "oeuvre": "pride_prejudice",
+        "sha256": "91694e206cbe9a654b3ce5c04237fc8b0c86f62633da19f65b231b0729a57251",
+        "statuts": [
+          "exploratoire"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_en.txt",
+        "langue": "en",
+        "lignes": 14537,
+        "mots": 127649,
+        "note": "",
+        "octets": 752583,
+        "oeuvre": "pride_prejudice",
+        "sha256": "fca78c786a72407f88426e771b9a984f59a73314fd1b31acc39da5412532a96b",
+        "statuts": [
+          "exploratoire"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/romeo-et-juliette/en.txt",
+        "langue": "en",
+        "lignes": 5273,
+        "mots": 26011,
+        "note": "",
+        "octets": 144501,
+        "oeuvre": "romeo-et-juliette",
+        "sha256": "754d169a16d1d28f0f6fbefa2b79c136a6c35eeea0983f8c1bb7b8f51400d4ea",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/romeo-et-juliette/fr.txt",
+        "langue": "fr",
+        "lignes": 5395,
+        "mots": 39582,
+        "note": "",
+        "octets": 246163,
+        "oeuvre": "romeo-et-juliette",
+        "sha256": "dec49c928b81fddc0016e6be2def4045880142a272d299e5fe7acdcd11455fff",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/around_world_80_days/around_world_80_days_en.txt",
+        "langue": "en",
+        "lignes": 7934,
+        "mots": 63492,
+        "note": "copie vérifiée Panini",
+        "octets": 383991,
+        "oeuvre": "tour-du-monde-80-jours",
+        "sha256": "a73965045f232079c03497d17262b7a8f6e1e4fcba94dd0fbadfd2b94c5f38a9",
+        "statuts": [
+          "doublon_panini"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/tour-du-monde-80-jours/en.txt",
+        "langue": "en",
+        "lignes": 7934,
+        "mots": 63492,
+        "note": "",
+        "octets": 383991,
+        "oeuvre": "tour-du-monde-80-jours",
+        "sha256": "a73965045f232079c03497d17262b7a8f6e1e4fcba94dd0fbadfd2b94c5f38a9",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/around_world_80_days/around_world_80_days_fr.txt",
+        "langue": "fr",
+        "lignes": 9658,
+        "mots": 70764,
+        "note": "copie vérifiée Panini",
+        "octets": 462216,
+        "oeuvre": "tour-du-monde-80-jours",
+        "sha256": "1b0de60e66014e737d1cffa7bd051007f8a7a1665acf70e2bf8b1f30ea3a9444",
+        "statuts": [
+          "doublon_panini"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/tour-du-monde-80-jours/fr.txt",
+        "langue": "fr",
+        "lignes": 9658,
+        "mots": 70764,
+        "note": "",
+        "octets": 462216,
+        "oeuvre": "tour-du-monde-80-jours",
+        "sha256": "1b0de60e66014e737d1cffa7bd051007f8a7a1665acf70e2bf8b1f30ea3a9444",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/trois-mousquetaires/en.txt",
+        "langue": "en",
+        "lignes": 31485,
+        "mots": 233284,
+        "note": "",
+        "octets": 1388846,
+        "oeuvre": "trois-mousquetaires",
+        "sha256": "e9be70a95ea1bf2e2addd186d2d4af9a8b5d482c027e4c09e4d99cd7354bddec",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/trois-mousquetaires/fr.txt",
+        "langue": "fr",
+        "lignes": 8814,
+        "mots": 218287,
+        "note": "",
+        "octets": 1381699,
+        "oeuvre": "trois-mousquetaires",
+        "sha256": "2765852892667f3b6402ed56573b762b25aca329e50f20a0cd37f59c817d0da5",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/vingt-mille-lieues/en.txt",
+        "langue": "en",
+        "lignes": 12808,
+        "mots": 108097,
+        "note": "",
+        "octets": 638511,
+        "oeuvre": "vingt-mille-lieues",
+        "sha256": "3562e063ad9027725d1feb2f945e86a0a90804a8ab19f8cb272884c436ebc34f",
+        "statuts": [
+          "banc_v1"
+        ]
+      },
+      {
+        "chemin": "data/livres_paralleles/vingt-mille-lieues/fr.txt",
+        "langue": "fr",
+        "lignes": 3809,
+        "mots": 137869,
+        "note": "",
+        "octets": 908648,
+        "oeuvre": "vingt-mille-lieues",
+        "sha256": "94ccadf485ea162a4e372533e141e06c57112610b0527cffe3d5ab0b56bccc8f",
+        "statuts": [
+          "banc_v1"
+        ]
+      }
+    ],
+    "langues_documentees": [
+      "de",
+      "en",
+      "es",
+      "fr"
+    ],
+    "notes_oeuvres": {
+      "bel-ami": "en_wikisource_partiel.txt écarté (doublon partiel 51 672 mots)",
+      "crime-et-chatiment": "ES 40 unités contre EN 41 (partie 6 : 8 chapitres EN contre 7 ES) ; épilogue",
+      "dracula": "FR bloquée : le fichier Panini est un autre texte anglais",
+      "la-mare-au-diable": "FR « Avis au lecteur » (lignes 0–30) exclu",
+      "le-pere-goriot": "FR index/table final exclu (lignes 2049+)",
+      "le-rouge-et-le-noir": "FR pages éditeur exclues ; 75 chapitres EN contre aucun titre FR",
+      "madame-bovary": "FR = corps du roman lignes 75–3384 (notice et appareil critique exclus)",
+      "monte-cristo": "FR = tome I (31/117 chapitres) ; EN 117 chapitres",
+      "romeo-et-juliette": "FR précédé de 3 871 mots de préface (coupée) ; théâtre versifié",
+      "trois-mousquetaires": "préfaces exclues ; FR Wikisource sans titres de chapitre",
+      "vingt-mille-lieues": "édition anglaise abrégée (ratio mots FR/EN 1,275)"
+    },
+    "oeuvres": [
+      "alice-au-pays-des-merveilles",
+      "bel-ami",
+      "crime-et-chatiment",
+      "dracula",
+      "frankenstein",
+      "germinal",
+      "la-mare-au-diable",
+      "le-pere-goriot",
+      "le-rouge-et-le-noir",
+      "madame-bovary",
+      "metamorphosis",
+      "monte-cristo",
+      "pride_prejudice",
+      "romeo-et-juliette",
+      "tour-du-monde-80-jours",
+      "trois-mousquetaires",
+      "vingt-mille-lieues"
+    ],
+    "paires": [
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/alice-au-pays-des-merveilles/en.txt",
+          "tgt": "data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt"
+        },
+        "genre": "prose",
+        "id": "alice-au-pays-des-merveilles_en-fr",
+        "oeuvre": "alice-au-pays-des-merveilles",
+        "reserves": [],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/bel-ami/en.txt",
+          "tgt": "data/livres_paralleles/bel-ami/fr.txt"
+        },
+        "genre": "prose",
+        "id": "bel-ami_en-fr",
+        "oeuvre": "bel-ami",
+        "reserves": [
+          "source EN = Standard Ebooks (Vizetelly 1889), FR = Wikisource ; en_wikisource_partiel.txt (51 672 mots) écarté comme doublon partiel"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/crime-et-chatiment/en.txt",
+          "tgt": "data/livres_paralleles/crime-et-chatiment/es.txt"
+        },
+        "genre": "prose",
+        "id": "crime-et-chatiment_en-es",
+        "oeuvre": "crime-et-chatiment",
+        "reserves": [
+          "parties 1–5 appariées chapitre à chapitre (31 unités) ; partie 6 (8 chapitres EN contre 7 ES) alignée en bloc ; épilogue apparié en 2 unités ; découpage des chapitres différent"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "es"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/germinal/en.txt",
+          "tgt": "data/livres_paralleles/germinal/fr.txt"
+        },
+        "genre": "prose",
+        "id": "germinal_en-fr",
+        "oeuvre": "germinal",
+        "reserves": [
+          "FR Wikisource : coupures de page fusionnées par heuristique, lettrines retirées par l'extraction Wikisource (mots initiaux manquants dans certaines lignes)"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/la-mare-au-diable/en.txt",
+          "tgt": "data/livres_paralleles/la-mare-au-diable/fr.txt"
+        },
+        "genre": "prose",
+        "id": "la-mare-au-diable_en-fr",
+        "oeuvre": "la-mare-au-diable",
+        "reserves": [
+          "FR : « Avis au lecteur » (lignes 0–30) exclu ; texte à partir du chapitre I ; EN = 20 unités (16 chapitres + annexes)"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/le-pere-goriot/en.txt",
+          "tgt": "data/livres_paralleles/le-pere-goriot/fr.txt"
+        },
+        "genre": "prose",
+        "id": "le-pere-goriot_en-fr",
+        "oeuvre": "le-pere-goriot",
+        "reserves": [
+          "FR : titre/dédicace (lignes 0–5) et index/table finale de l'édition (lignes 2049+) exclus ; aucun titre de chapitre détecté dans les deux langues → blocs synthétiques de 20 paragraphes"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/le-rouge-et-le-noir/en.txt",
+          "tgt": "data/livres_paralleles/le-rouge-et-le-noir/fr.txt"
+        },
+        "genre": "prose",
+        "id": "le-rouge-et-le-noir_en-fr",
+        "oeuvre": "le-rouge-et-le-noir",
+        "reserves": [
+          "FR : pages éditeur (lignes 0–6) exclues ; EN = 75 chapitres, FR sans titres (alignement global)"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/madame-bovary/en.txt",
+          "tgt": "data/livres_paralleles/madame-bovary/fr.txt"
+        },
+        "genre": "prose",
+        "id": "madame-bovary_en-fr",
+        "oeuvre": "madame-bovary",
+        "reserves": [
+          "FR : notice biographique (lignes 0–74) et appareil critique/jugement (lignes 3385+) exclus ; corps du roman lignes 75–3384 (une lettrine « Nous » manquante au premier paragraphe)"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/monte-cristo/en.txt",
+          "tgt": "data/livres_paralleles/monte-cristo/fr.txt"
+        },
+        "genre": "prose",
+        "id": "monte-cristo_en-fr",
+        "oeuvre": "monte-cristo",
+        "reserves": [
+          "FR = tome I seulement (31 chapitres sur 117) ; EN limité aux chapitres 1–31 pour la paire"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/romeo-et-juliette/en.txt",
+          "tgt": "data/livres_paralleles/romeo-et-juliette/fr.txt"
+        },
+        "genre": "theatre",
+        "id": "romeo-et-juliette_en-fr",
+        "oeuvre": "romeo-et-juliette",
+        "reserves": [
+          "théâtre versifié : l'unité est la réplique/bloc, pas le paragraphe de prose ; FR : préface et personnages (lignes 0–446) exclus, 71 blocs « [Note …] » exclus ; 24 scènes alignées"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/tour-du-monde-80-jours/en.txt",
+          "tgt": "data/livres_paralleles/tour-du-monde-80-jours/fr.txt"
+        },
+        "genre": "prose",
+        "id": "tour-du-monde-80-jours_en-fr",
+        "oeuvre": "tour-du-monde-80-jours",
+        "reserves": [],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/trois-mousquetaires/en.txt",
+          "tgt": "data/livres_paralleles/trois-mousquetaires/fr.txt"
+        },
+        "genre": "prose",
+        "id": "trois-mousquetaires_en-fr",
+        "oeuvre": "trois-mousquetaires",
+        "reserves": [
+          "préfaces (EN auteur, FR lignes 0–22) exclues, récit à partir du chapitre I ; FR Wikisource sans titres (alignement global) et lettrines manquantes"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "data/livres_paralleles/vingt-mille-lieues/en.txt",
+          "tgt": "data/livres_paralleles/vingt-mille-lieues/fr.txt"
+        },
+        "genre": "prose",
+        "id": "vingt-mille-lieues_en-fr",
+        "oeuvre": "vingt-mille-lieues",
+        "reserves": [
+          "édition anglaise abrégée (statut « abrégée » de l'inventaire ; ratio mots FR/EN 1,275) ; FR : lignes d'artefact 0–2 exclues ; paires 1:1 seulement (les 1:2/2:1 sont écartées)"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "fr"
+      },
+      {
+        "fichiers": {
+          "src": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_en.txt",
+          "tgt": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_de.txt"
+        },
+        "genre": "prose",
+        "id": "frankenstein_en-de",
+        "oeuvre": "frankenstein",
+        "reserves": [
+          "source Panini vérifiée : EN Gutenberg #84, DE Projekt Gutenberg-DE (Heinz Widtmann, 1908) ; 28 unités (4 lettres + 24 chapitres) appariées"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "de"
+      },
+      {
+        "fichiers": {
+          "src": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_en.txt",
+          "tgt": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt"
+        },
+        "genre": "prose",
+        "id": "metamorphosis_en-de",
+        "oeuvre": "metamorphosis",
+        "reserves": [
+          "source Panini vérifiée (EN Gutenberg #5200 trad. Wyllie ; DE Projekt Gutenberg-DE 1915) ; petit N (70 paires 1:1, 3 sections EN) ; front matter DE exclu jusqu'à « Als Gregor Samsa »"
+        ],
+        "src": "en",
+        "statut": "banc_v1",
+        "tgt": "de"
+      },
+      {
+        "fichiers": {
+          "src": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_en.txt",
+          "tgt": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt"
+        },
+        "genre": "prose",
+        "id": "pride_prejudice_en-de",
+        "oeuvre": "pride_prejudice",
+        "reserves": [
+          "traduction allemande libre de 1830 (Louise Marezoll, 3 volumes, 61 chapitres, numérotation recommencée par volume) ; alignement localement instable (échantillon : décalages ±1 paragraphe ; validation n-grammes tenus 0,124 contre contrôle 0,015) → hors plancher macro V1, conservé comme piste T2"
+        ],
+        "src": "en",
+        "statut": "exploratoire",
+        "tgt": "de"
+      },
+      {
+        "genre": "prose",
+        "id": "dracula_en-fr",
+        "oeuvre": "dracula",
+        "raison": "dracula_fr.txt de Panini vérifié est un autre texte anglais (« Vocations Explained », 87 871 octets) et non la traduction française de Dracula (EN 870 683 octets)",
+        "reserves": [],
+        "src": "en",
+        "statut": "bloque",
+        "tgt": "fr"
+      }
+    ],
+    "paires_bloquees": [
+      "dracula_en-fr"
+    ],
+    "versions_manquantes_ou_partielles": {
+      "autres_langues": "pas de paires fr/de/es locales pour la majorité des œuvres ; uniquement en-fr (12), en-es (1), en-de (3, Panini vérifié)",
+      "bel-ami": "en_wikisource_partiel.txt écarté (doublon partiel)",
+      "crime-et-chatiment": "ES 40 unités contre EN 41 ; partie 6 : 8 chapitres EN contre 7 ES",
+      "dracula": "FR bloquée (fichier erroné « Vocations Explained ») ; aucune paire en-fr utilisée",
+      "madame-bovary": "appareil critique FR hors paire ; notice biographique exclue",
+      "monte-cristo": "FR tome I seulement (31/117 chapitres)",
+      "romeo-et-juliette": "FR précédé de 3 871 mots de préface (coupée) ; notes FR exclues",
+      "vingt-mille-lieues": "traduction anglaise abrégée"
+    }
+  },
+  "date": "2026-12-21",
+  "fichiers_work": {
+    "bench_manifest": "work/traduction-rsn/bench-manifest.json",
+    "echantillon": "work/traduction-rsn/echantillon.md",
+    "inventaire": "work/traduction-rsn/inventaire.json"
+  },
+  "fuite": {
+    "fuite_exacte_residuelle_train_vs_val_test": 0,
+    "paires_quasi_detectees": 1,
+    "seuil_jaccard": 0.8,
+    "shingle_k": 5,
+    "train_doublons_exacts_retires": 10,
+    "train_quasi_doublons_retires": 1
+  },
+  "graine": 20261221,
+  "ligne_roadmap": "T0 / R53",
+  "limites": [
+    "les paires 1:1 écartent les découpes d'édition (1:2/2:1) ; la couverture est rapportée par paire",
+    "alignement sans modèle : la similarité de n-grammes rares est faible entre langues éloignées (EN-DE) ; l'échantillon et la validation tenue à l'écart le quantifient",
+    "les textes Gutenberg sont du domaine public et peuvent être présents dans des corpus d'entraînement antérieurs (N1/N2) : la fuite contrôlée ici est interne au banc ; un contrôle contre les corpus d'entraînement reste à faire en T3/T4",
+    "petits N pour metamorphosis (70 paires) et genres mêlés (Romeo = théâtre versifié)",
+    "le plancher dépend de l'implémentation chrF du dépôt et de l'orientation source→cible",
+    "un seul langage cible par œuvre (pas de généralisation multi-cibles par œuvre)",
+    "les évaluations humaines et l'élargissement du corpus restent en T2/T4"
+  ],
+  "methodes": {
+    "alignement": "programmation dynamique de Gale-Church au paragraphe (perles 1:1, 1:2, 2:1, 1:3, 3:1, 2:2, 1:0, 0:1) avec coût log-longueur + prior - λ·cosinus TF-IDF de n-grammes de caractères (3–4) rares (df ≤ seuil, lettres seules) ; chapitre à chapitre quand les deux côtés ont le même nombre d'unités, sinon global ; Crime et Châtiment : parties 1–5 chapitre à chapitre, partie 6 en bloc, épilogue en 2 unités.",
+    "banc": "seules les perles 1:1 (un paragraphe source, un paragraphe cible) sont retenues ; les perles multi-paragraphes et non appariées sont comptées et écartées ; splits train/val/test 70/10/20 par unité (chapitre ou bloc synthétique de 20 paragraphes) après mélange déterministe (graine par paire).",
+    "chapitres": "titres CHAPTER/CHAPITRE/PART/ACT/SCENE/Letter/N. Brief/N. Kapitel/ordinal allemand/romain seul ; TOC filtrée par la longueur du bloc suivant (≥ 800 caractères) ; sous-titres courts sautés après un titre.",
+    "chrF": "chrF de tools/llm/mesure.py (n-grammes de caractères 1..6, β=2, échelle 0–100) ; plancher = chrF(surface source, référence cible) sur le test ; contrôle = référence décalée d'un paragraphe, sortie vide (0), copie source (= plancher par définition).",
+    "fuite": "hash sha256 du texte normalisé (casse/espaces) sur source et cible entre tous les splits ; quasi-doublons 5-grammes de mots normalisés (Jaccard ≥ 0,8) par langue et par côté ; les exemples de train touchés sont retirés du train.",
+    "nettoyage": "suppression des marqueurs/en-têtes/pieds Project Gutenberg ; blocs séparés par ligne vide (Gutenberg, Standard Ebooks, Projekt Gutenberg-DE) ; Wikisource FR : lignes recollées si la précédente ne finit pas par une ponctuation terminale ; paragraphes < 20 caractères ou sans 3 lettres exclus ; titres de chapitres exclus.",
+    "validation": "n-grammes de caractères rares séparés par parité de hash : moitié pour le score, moitié tenue à l'écart pour la validation (rappel exact et à ±1 perle, contrôle par mélange des perles cibles) ; rappel des nombres (langue-indépendants, exclus du score) ; échantillon humain de lecture des paires."
+  },
+  "parametres": {
+    "bootstrap_tirages": 2000,
+    "lambda_contenu": 20.0,
+    "n_grammes": [
+      3,
+      4
+    ],
+    "priorites_gale_church": {
+      "0:1": 0.0099,
+      "1:0": 0.0099,
+      "1:1": 0.89,
+      "1:2": 0.089,
+      "1:3": 0.0025,
+      "2:1": 0.089,
+      "2:2": 0.011,
+      "3:1": 0.0025
+    },
+    "seuil_jaccard": 0.8,
+    "seuil_ngrammes_rares": 30,
+    "shingle_quasi_doublon": 5
+  },
+  "prochaine_action": "T1 — baseline RSN/interlingua sur le banc T0 (en→fr puis fr→en) avec contrôles surface source, langue permutée et paragraphes mélangés.",
+  "schema": "drave.traduction-rsn.t0",
+  "secondes_totales": 155.77,
+  "verdict": "banc T0 figé : 15 paires banc V1 + 1 exploratoire + 1 bloquée ; 26321 paires 1:1 ; plancher test macro V1 23.01 ; fuite exacte résiduelle 0",
+  "version": 1
+}

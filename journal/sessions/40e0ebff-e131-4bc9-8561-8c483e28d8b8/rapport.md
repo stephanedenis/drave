@@ -9,7 +9,7 @@
 | Début | 2026-12-18 09:23 |
 | Durée | 72.2 h |
 | Tours | 27 |
-| Messages | 2067 |
+| Messages | 2068 |
 | Appels d'outils | 2778 |
 | Fichiers touchés | 203 |
 | Commandes | 1827 |
@@ -1160,7 +1160,29 @@ Il reste donc **deux chantiers distincts** à mener ensemble : rendre le **runti
 
 **Synthèse produite :**
 
-⏵ Validateurs et portes verts ; je committe et pousse l'audit, la priorité T, R53 et la nouvelle session DSH
+⏵ RSN non mature pour la traduction Gutenberg au paragraphe : priorité T créée, session DSH prête et poussée
+
+\## Réponse : non, pas encore
+
+**La RSN est mature comme format pivot, contrat et preuve — pas comme moteur de traduction.** Aucune traduction RSN au paragraphe n'a été mesurée sur le corpus Gutenberg multilingue, et le seul décodeur sémantique mesuré est **sous le plancher chrF**.
+
+\### Ce qui est mature
+- **RSN v0** : 14 atomes, deux identités (sac 8/8, ordre 8/8, annotation 8/8), **preuves 42/42** Python et Rust, codec et blocs exécutés par les deux moteurs.
+- **Interlingua** : projection RSN↔socle **300/300**, 6 formats, 12 actions, **713 tests** d'interactions, porte `porte-interlingua` **128 tests**.
+- **R0.7** : **398 langues à 0,9687** — mais c'est de l'**identification/rôles**, pas de la traduction.
+
+\### Ce qui manque pour la traduction
+- **Protocole sémantique (UDHR, 10 langues)** : l'encodeur converge (rappel parallèle **0,426** vs 0,167, sonde de langue **0,100**), mais le décodeur reste à **chrF reconstruction 12,7 / traduction 5,3–7,8 contre un plancher de 39,6**.
+- **B10.2bis** : décodeur à attention croisée **chrF 11,2 / 16,4** contre 39,6 ; **B10.3 bloquée** ; **R52** n'atteint pas sa porte chrF > 39,6.
+- **Interlingua** : le décodeur 360/360 et l'hybride appris (exact 0,7778 / char 0,8582) sont des **projections de formats sur corpus synthétique** ; le corpus réel C3d est 3 classes de documents français (encodeur torch 0,8222 vs NB 0,9333) — classification, pas traduction.
+- **Corpus Gutenberg** : `data/livres_paralleles` = 13 œuvres (**en 13, fr 12, es 1** + un partiel wikisource) ; Panini verified = 6 œuvres **en/fr/de** (4,59 M caractères). **Union documentée : en, fr, de, es (4 langues)**, avec versions manquantes/partielles (Dracula FR bloquée, Monte-Cristo FR tome I, Crime ES 40 vs 39, préface Roméo FR). **Aucun alignement paragraphe, split train/val/test ni plancher chrF par paire.**
+- Les rapports `traduction-*` existants sont des **Qwen 0,5B–14B** sur EUR-Lex/ONU/JW/etc., pas des traductions RSN/Gutenberg.
+
+\## Nouvelle priorité T et session DSH préparée
+
+- **Verdict complet** : [`reports/rapport-rsn-traduction-gutenberg.md`](reports/rapport-rsn-traduction-gutenberg.md) · [`reports/rsn-traduction-gutenberg.json`](reports/rsn-traduction-gutenberg.json).
+- **Priorité T — traduction RSN/Gutenberg** : [`docs/pilotage/roadmap-t-traduction.md`](docs/pilotage/roadmap-t-traduction.md), avec les chantiers **T0** inventaire/alignement
+… [1673 caractères tronqués]
 
 ## 3. Travail accompli
 

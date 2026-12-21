@@ -58684,3 +58684,58 @@ now 2026-12-21 09:32
 ⏵ Validateurs et portes verts ; je committe et pousse l'audit, la priorité T, R53 et la nouvelle session DSH
 
 - **bash** `{"command": "git add docs/README.md docs/pilotage/backlog/R52-multilingue-decodeur.md docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md docs/pilotage/backlog/dependances.md docs/pilotage/backlog/index.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/manques.md docs/pilotage … [1428 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 c4b315450] PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+ 30 files changed, 3585 insertions(+), 121 deletions(-)
+ create mode 100644 docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md
+ create mode 100644 docs/pilotage/roadmap-t-traduction.md
+ create mode 100644 journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md
+ create mode 100644 reports/rapport-rsn-traduction-gutenberg.md
+ create mode 100644 reports/rsn-traduction-gutenberg.json
+RC:0
+To github.com:stephanedenis/drave.git
+   d9119886d..c4b315450  s/v7 -> s/v7
+PUSH:0
+c4b315450 PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+d
+… [162 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ RSN non mature pour la traduction Gutenberg au paragraphe : priorité T créée, session DSH prête et poussée
+
+## Réponse : non, pas encore
+
+**La RSN est mature comme format pivot, contrat et preuve — pas comme moteur de traduction.** Aucune traduction RSN au paragraphe n'a été mesurée sur le corpus Gutenberg multilingue, et le seul décodeur sémantique mesuré est **sous le plancher chrF**.
+
+### Ce qui est mature
+- **RSN v0** : 14 atomes, deux identités (sac 8/8, ordre 8/8, annotation 8/8), **preuves 42/42** Python et Rust, codec et blocs exécutés par les deux moteurs.
+- **Interlingua** : projection RSN↔socle **300/300**, 6 formats, 12 actions, **713 tests** d'interactions, porte `porte-interlingua` **128 tests**.
+- **R0.7** : **398 langues à 0,9687** — mais c'est de l'**identification/rôles**, pas de la traduction.
+
+### Ce qui manque pour la traduction
+- **Protocole sémantique (UDHR, 10 langues)** : l'encodeur converge (rappel parallèle **0,426** vs 0,167, sonde de langue **0,100**), mais le décodeur reste à **chrF reconstruction 12,7 / traduction 5,3–7,8 contre un plancher de 39,6**.
+- **B10.2bis** : décodeur à attention croisée **chrF 11,2 / 16,4** contre 39,6 ; **B10.3 bloquée** ; **R52** n'atteint pas sa porte chrF > 39,6.
+- **Interlingua** : le décodeur 360/360 et l'hybride appris (exact 0,7778 / char 0,8582) sont des **projections de formats sur corpus synthétique** ; le corpus réel C3d est 3 classes de documents français (encodeur torch 0,8222 vs NB 0,9333) — classification, pas traduction.
+- **Corpus Gutenberg** : `data/livres_paralleles` = 13 œuvres (**en 13, fr 12, es 1** + un partiel wikisource) ; Panini verified = 6 œuvres **en/fr/de** (4,59 M caractères). **Union documentée : en, fr, de, es (4 langues)**, avec versions manquantes/partielles (Dracula FR bloquée, Monte-Cristo FR tome I, Crime ES 40 vs 39, préface Roméo FR). **Aucun alignement paragraphe, split train/val/test ni plancher chrF par paire.**
+- Les rapports `traduction-*` existants sont des **Qwen 0,5B–14B** sur EUR-Lex/ONU/JW/etc., pas des traductions RSN/Gutenberg.
+
+## Nouvelle priorité T et session DSH préparée
+
+- **Verdict complet** : [`reports/rapport-rsn-traduction-gutenberg.md`](reports/rapport-rsn-traduction-gutenberg.md) · [`reports/rsn-traduction-gutenberg.json`](reports/rsn-traduction-gutenberg.json).
+- **Priorité T — traduction RSN/Gutenberg** : [`docs/pilotage/roadmap-t-traduction.md`](docs/pilotage/roadmap-t-traduction.md), avec les chantiers **T0** inventaire/alignement/banc paragraphe, **T1** baseline RSN/interlingua, **T2** modules langue, **T3** décodeur/générateur, **T4/T5** portes et intégration hors-ligne.
+- **Fiche backlog P0** : [`R53 — Traduction RSN au paragraphe`](docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md) — porte chrF > plancher par paire, moyenne macro ≥ 39,6, contrôle de fuite, contrôles négatifs.
+- **Roadmap, backlog, capacités, manques, `en-cours`, `docs/README`, `reports/README`** mis à jour ; compteurs : **1 247 fiches / 1 724 JSON / 168 docs**, backlog **51 fiches** (frontière 4 : A6.2, N2, N4, R53).
+- **Session DSH prête** : session **`85de8da3-77bb-49c2-b528-794d39c04040`** — [`plan.md`](journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md), `État : actif`, fichiers réservés, mandat, premiers pas T0, portes et décisions humaines listées. La session 40e0 est passée `en pause`. Pour lancer le travail : ouvrir la nouvelle session DSH et reprendre la session `85de8da3` (prochaine action : **T0 — inventaire, alignement au paragraphe et banc chrF/plancher**).
+
+### Décisions à consolider au démarrage
+1. « Simple » = phrase déclarative courte ou paragraphe littéraire complet ?
+2. Langues initiales proposées : **en/fr**, puis **de/es** selon l'alignement disponible.
+3. Élargir le corpus au-delà des sources locales vérifiées ou non ?
+4. Autoriser un professeur local Qwen pour générer des données d'entraînement (jamais comme moteur RSN cible) ?
+
+Validations vertes (`verifie_en_cours`, `revue_documentation`, `taille_documents`, `verifie_backlog`, `verifie_journal`, `verifier_schemas`, portes document/état/sessions/tableaux), commit **`c4b315450`** poussé sur `s/v7`, arbre propre.
+

@@ -7,8 +7,8 @@
 - **Rôle** : **priorité T — traduction RSN du Gutenberg multilingue au paragraphe**
 - **Périmètre** : R53, T0–T5, R52/B10.2bis (décodeur), I13 (interlingua), N6.3 (V14 multilingue), D (inventaire Gutenberg) ; priorité nouvelle du 21/12
 - **Fichiers réservés** : `reports/rapport-traduction-rsn-*.md`, `reports/traduction-rsn-*.json`, `reports/rsn-traduction-gutenberg.md`, `reports/rsn-traduction-gutenberg.json`, `docs/pilotage/roadmap-t-traduction.md`, `docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md`, `docs/implantation/traduction-rsn.md`, `tools/traduction_rsn*.py`, `tools/tests/test_traduction_rsn*.py`, `work/traduction-rsn/`, `journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/`
-- **Heartbeat** : 2026-12-21 09:32 EST
-- **Prochaine action** : **T0** — figer l'inventaire des langues/œuvres/paires du corpus Gutenberg multilingue, l'alignement au paragraphe et le banc chrF/plancher avec contrôle de fuite.
+- **Heartbeat** : 2026-12-21 10:20 EST
+- **Prochaine action** : **T1** — pré-enregistrer et mesurer la baseline RSN/interlingua sur le banc T0 (en→fr puis fr→en), avec contrôles négatifs surface source, langue cible permutée, paragraphes mélangés, sortie vide.
 - **État** : actif
 
 ## Mandat (préparé le 2026-12-21)
@@ -23,6 +23,10 @@
 2. **Nettoyer et aligner** : retirer les en-têtes/pieds Project Gutenberg, découper par chapitre puis paragraphe, aligner les paragraphes (règles + vérification d'un échantillon), documenter les cas partiels (Monte-Cristo FR tome I, Crime ES 40 vs 39, Roméo FR préface, Dracula FR bloquée).
 3. **Figer le banc** : splits train/val/test disjoints par œuvre/chapitre/paragraphe, plancher `chrF(surface source, référence)` par paire, contrôle « copie source », contrôle de fuite (hashes/paragraphes de test absents du train) ; écrire la fiche de résultat T0 dans `reports/` + JSON strict.
 4. **T1 baseline** : mesurer le pipeline RSN/interlingua existant sur une première paire (en→fr puis fr→en) même si le résultat est négatif ; pré-enregistrer le protocole avant de lancer ; comparer au plancher et à la copie source ; écrire le rapport honnête et la prochaine action.
+
+## Avancement
+
+- **T0 ✅ fait 21/12** : inventaire 17 œuvres / 39 fichiers / 16 paires + Dracula FR bloquée ; banc 26 321 paires 1:1 (15 paires V1 + 1 exploratoire Pride EN→DE) ; splits 17 886/2 711/5 724 ; plancher chrF macro test **23,01** (décalée 14,69, vide 0) ; fuite exacte 0 ; deux exécutions → même sha256 canonique ; 17 tests ([fiche](../../../reports/rapport-traduction-rsn-t0.md), [JSON](../../../reports/traduction-rsn-t0.json), [outils](../../../tools/traduction_rsn_t0.py)).
 
 ## Portes et critères d'acceptation
 
