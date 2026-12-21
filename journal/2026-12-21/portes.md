@@ -4,26 +4,29 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 00:56 | `d45925fea` | R31 COPIE/LECTURE CIBLÉE — 508 exemples directs (127 docs × 4, train 1 389, 0 collision) : seed1 11/24, seed2 10/24, contrôles 72/72 sur les deux graines, 0 code cible, resumer contenu 0/6 → léger +1 test, pas de gain de contenu ; générateur + 2 tests CPU ; 1 243 fiches / 1 720 JSON | `capacites.md`, `en-cours.md`, `manques.md` (+15) |
+| 01:48 | `a1d26e3bc` | N2 48K + N1 LR 5E-6 SEED2 — N2 48k val 2,6898 / test 2,6904 (test>val rétabli, réf. 10 époques val à 0,0063, porte 2,5 manque ~0,19, wiki appariée dégradée) ; N1 lr5e-6 seed2 reel 17/61 F1 0,5671, nature 47/300, externe 58/500, gabarits 199/193 → positif partiel répliqué nature/externe/gabarits/F1 (reel moyen 2 graines 16,5/61 sous 16k 18,5) ; 1 245 fiches / 1 722 JSON | `en-cours.md`, `roadmap-n-natif.md`, `README.md` (+14) |
 
 ## Chiffres du jour
 
-`× 4`
+`2,6898` · `2,6904` · `0,0063` · `0,5671` · `× 4`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
-- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 64.4 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
+- `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 66.7 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
+- [reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md](../../reports/rapport-n1-40k-20x-24k-lr5e6-seed2.md)
+- [reports/rapport-n2-large-48k.md](../../reports/rapport-n2-large-48k.md)
 - [reports/rapport-r31-copie.md](../../reports/rapport-r31-copie.md)
 
 <!-- notes -->

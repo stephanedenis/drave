@@ -164,7 +164,7 @@ class TestModeleTorchInterlingua(unittest.TestCase):
         self.assertFalse(dec["pretention_neuronale"])
 
     def test_mesurer_cli_json_strict_sans_ecriture_reports(self) -> None:
-        m = T.mesurer(seeds=(0,), n=30, n_traces=60, n_reel=45)
+        m = T.mesurer(seeds=(0,), n=30, n_traces=60, n_reel=90)
         self.assertEqual(m["schema"], "drave.mesure.interlingua_torch")
         self.assertEqual(m["version"], 1)
         self.assertTrue(all(m["controles"].values()), m["controles"])

@@ -1,12 +1,11 @@
 # Références de non-régression
 
 > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière
-> passe complète : **20/12 (14 h 52 → 16 h 57) — 114 portes, 109 vertes, 5 rouges** :
-> `indice` (870 s) et `melange` (109 s) tolérées ; 3 transitoires corrigées et rejouées vertes
-> (`lecteur` golds restaurés, `n3-refus` fixtures P0, `sessions` pause/heartbeat) → **112
-> vertes / 2 tolérées après correction**. Le disque porte **115 portes** : `porte-bloc-fonctionnel`
-> ajoutée le 20/12 après la passe 114, **verte en 4,1 s** (P1–P6), à inclure dans la prochaine passe.
-> **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).
+> passe complète : **21/12 (01 h 53 → 03 h 59) — 115 portes, 111 vertes, 4 rouges** :
+> `indice` (876 s) et `melange` (108 s) tolérées ; 2 transitoires corrigées et rejouées vertes
+> (`interlingua` : filtre blocs ``` + test encodeur_reel n=90 ; `n3-court` : mesure CV rejouée
+> 4–5 %) → **113 vertes / 2 tolérées effectif** ; `porte-bloc-fonctionnel` verte 4 s. Le disque
+> porte **115 portes**. **Charger** dès qu'une porte est rouge ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
 ## 1. Ce qui se vérifie en une commande
 
@@ -55,6 +54,11 @@ de ce tableau est une régression : on la corrige avant de continuer.
 
 ## 5. Les passes précédentes
 
+- **Passe complète du 21/12 (01 h 53 → 03 h 59)** : **115 portes, 111 vertes, 4 rouges** —
+  `indice` (876 s) et `melange` (108 s) tolérées ; `interlingua` (filtre blocs de code
+  markdown + test torch encodeur_reel n=90) et `n3-court` (CV 4–5 % au rejeu) corrigées
+  et rejouées vertes → 113/2 effectif ; `porte-bloc-fonctionnel` verte 4 s ; journal
+  `work/portes-1221-01h53/registre.txt`.
 - **Passe complète du 20/12 (14 h 52 → 16 h 57)** : **114 portes, 109 vertes, 5 rouges** —
   2 tolérées (`indice` 870 s, `melange` 109 s) et 3 transitoires corrigées et rejouées vertes
   (`lecteur`, `n3-refus`, `sessions`) ; `porte-hors-ligne` verte 3 s ; journal

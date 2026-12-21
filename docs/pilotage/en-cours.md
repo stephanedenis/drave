@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-21, 01 h 55 HNE (N2 48k 2,6898/2,6904 ; N1 lr5e-6 répliqué ; 1 244 fiches / 1 721 JSON)**
+**Mis à jour : 2026-12-21, 04 h 10 HNE (passe 115 : 111 vertes, 2 tolérées + 2 corrigées/rejouées ; 1 245 fiches / 1 722 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -42,7 +42,7 @@
 - **A5.4 — reporté (décision humaine 19/12)** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; tuile M2/M3 bit-exact, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz ; lien 40G en attente d'intervention NIC/AOC/optique ([plan FPGA](../implantation/plan-blocs-fpga.md)).
 - **MLP FPGA M2b/M3b** : fiche [`rapport-tuile-mlp-fpga.md`](../../reports/rapport-tuile-mlp-fpga.md) — chaîne complète 224→2304→224 bit-exacte (2 560 comparaisons, 0 divergence, négatif en échec) ; bloc biais+ReLU+requantification 1 469 ALM, 41 DSP, 10 M20K, cœur ≈ 214 MHz ; extrapolation 855–982 M20K, 38 blocs 1 558 DSP ; prochaine : stockage résident + réduction multi-tuiles.
 - **Chantiers** : **C1**, **C2**, **C3**, **C4**, **C5**, **C6**, **C7** clos ou hors graphe — détails archivés ([archive](../archive/etat-detail-2026-12-19.md)), capacités résumées dans [`capacites.md`](capacites.md).
-- **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; **115 portes** (passe 20/12 14:52→16:57 : 114 portes, 109 vertes, 2 tolérées `indice`/`melange`, 3 transitoires corrigées/rejouées vertes → 112/2 effectif ; `porte-bloc-fonctionnel` ajoutée après, verte 4,1 s).
+- **Veille et outils** : Sophontic/QSD/porte-perturbation mesurés et référencés dans [`reports/README.md`](../../reports/README.md) ; **115 portes** (passe 21/12 01:53→03:59 : 111 vertes, 2 tolérées `indice`/`melange`, 2 transitoires `interlingua`/`n3-court` corrigées/rejouées vertes → 113/2 effectif ; `porte-bloc-fonctionnel` verte 4 s).
 
 ## Les chiffres de l'état
 
@@ -52,7 +52,7 @@
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
 | fichiers / JSON de résultats | **1245** / **1722** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **166** | `docs/**/*.md` |
-| dernière passe complète | **20/12 14 h 52 → 16 h 57** : 114 portes, 109 vertes, 2 tolérées + 3 transitoires corrigées/rejouées vertes | `work/portes-1220-14h52/registre.txt` (local) |
+| dernière passe complète | **21/12 01 h 53 → 03 h 59** : 115 portes, 111 vertes, 2 tolérées (`indice`, `melange`), 2 transitoires (`interlingua`, `n3-court`) corrigées/rejouées vertes | `work/portes-1221-01h53/registre.txt` (local) |
 
 ## Les chantiers et leurs bloquants
 

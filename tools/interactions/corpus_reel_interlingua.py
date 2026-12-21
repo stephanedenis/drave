@@ -156,7 +156,16 @@ def _paragraphes(lignes: list[tuple[int, int, str]], markdown: bool) -> list[dic
             paragraphes.append({"texte": " ".join(buf), "ligne": ligne0, "offset": offset0})
             buf = []
 
+    dans_code = False
     for num, offset, brute in lignes:
+        if markdown:
+            brut = brute.strip()
+            if brut.startswith("```") or brut.startswith("~~~"):
+                vider()
+                dans_code = not dans_code
+                continue
+            if dans_code:
+                continue
         propre = _nettoyer_ligne(brute, markdown)
         if not propre:
             vider()
