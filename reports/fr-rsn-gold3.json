@@ -1,0 +1,465 @@
+{
+ "schema": "drave.fr-rsn.gold",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "fra",
+ "role": "gold tenu à l’écart F1a-ter (nouveaux blocs, documents Monte-Cristo/Tour/vision.md)",
+ "methode": "Gold d'agent déclaré (pas humain) : 15 blocs aléatoires (graine 20261223) dans Monte-Cristo, Tour du monde en 80 jours et docs/theorie/vision.md, lus sans voir les prédictions ; mêmes 8 types que gold1/gold2.",
+ "documents": {
+  "monte_cristo_fr": "data/livres_paralleles/monte-cristo/fr.txt",
+  "tour_du_monde_fr": "data/livres_paralleles/tour-du-monde-80-jours/fr.txt",
+  "vision_md": "docs/theorie/vision.md"
+ },
+ "blocs": [
+  {
+   "id": "monte_cristo_fr:225",
+   "doc": "monte_cristo_fr",
+   "bloc": 225,
+   "debut": 776,
+   "fin": 778,
+   "n_lignes": 2,
+   "extrait": "--Cela l'aura contrarié, ce bon M. Morrel, reprit Caderousse; et quand / on vise à être capitaine, c'est un tort que de contrarier son armateur.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:322",
+   "doc": "monte_cristo_fr",
+   "bloc": 322,
+   "debut": 1144,
+   "fin": 1145,
+   "n_lignes": 1,
+   "extrait": "Puis, se tournant vers Mercédès:",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:372",
+   "doc": "monte_cristo_fr",
+   "bloc": 372,
+   "debut": 1314,
+   "fin": 1315,
+   "n_lignes": 1,
+   "extrait": "«Et à quand la noce? demanda-t-il.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:560",
+   "doc": "monte_cristo_fr",
+   "bloc": 560,
+   "debut": 2033,
+   "fin": 2037,
+   "n_lignes": 4,
+   "extrait": "Cette perspective d'un nouveau festin redoubla l'hilarité au point que / le père Dantès, qui au commencement du dîner se plaignait du silence, / faisait maintenant, au milieu de la conversation générale, de vains",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:623",
+   "doc": "monte_cristo_fr",
+   "bloc": 623,
+   "debut": 2258,
+   "fin": 2259,
+   "n_lignes": 1,
+   "extrait": "--Espoir! répéta Danglars.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:830",
+   "doc": "monte_cristo_fr",
+   "bloc": 830,
+   "debut": 3138,
+   "fin": 3139,
+   "n_lignes": 1,
+   "extrait": "--D'éclairer la justice.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:845",
+   "doc": "monte_cristo_fr",
+   "bloc": 845,
+   "debut": 3218,
+   "fin": 3223,
+   "n_lignes": 5,
+   "extrait": "«Non, monsieur, je ne connais pas cette écriture, elle est déguisée, et / cependant elle est d'une forme assez franche. En tout cas, c'est une / main habile qui l'a tracée. Je suis bien heureux, ajouta-t-il en",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:963",
+   "doc": "monte_cristo_fr",
+   "bloc": 963,
+   "debut": 3677,
+   "fin": 3680,
+   "n_lignes": 3,
+   "extrait": "Une fausse honte le retint. Que diraient ces hommes qui le regardaient, / en l'entendant crier comme un insensé? Il resta donc muet et les yeux / fixés sur cette lumière.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1370",
+   "doc": "monte_cristo_fr",
+   "bloc": 1370,
+   "debut": 5190,
+   "fin": 5191,
+   "n_lignes": 1,
+   "extrait": "--Oui.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:2243",
+   "doc": "monte_cristo_fr",
+   "bloc": 2243,
+   "debut": 8545,
+   "fin": 8547,
+   "n_lignes": 2,
+   "extrait": "«Je suis fâché de vous avoir aidé dans vos recherches et de vous avoir / dit ce que je vous ai dit, fit-il.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:2455",
+   "doc": "monte_cristo_fr",
+   "bloc": 2455,
+   "debut": 9606,
+   "fin": 9607,
+   "n_lignes": 1,
+   "extrait": "Il ouvrit les yeux et essaya de percer les épaisseurs de l'obscurité.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:2791",
+   "doc": "monte_cristo_fr",
+   "bloc": 2791,
+   "debut": 11010,
+   "fin": 11015,
+   "n_lignes": 5,
+   "extrait": "Le soir vint; Edmond vit l'île passer par toutes les teintes que le / crépuscule amène avec lui, et se perdre pour tout le monde dans / l'obscurité; mais lui, avec son regard habitué à l'obscurité de la",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:4031",
+   "doc": "monte_cristo_fr",
+   "bloc": 4031,
+   "debut": 15939,
+   "fin": 15943,
+   "n_lignes": 4,
+   "extrait": "Lorsque le bateau fut arrivé à une vingtaine de pas de la terre, l'homme / qui était sur le rivage fit machinalement, avec sa carabine, le geste / d'une sentinelle qui attend une patrouille, et cria _Qui vive_! en",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:4159",
+   "doc": "monte_cristo_fr",
+   "bloc": 4159,
+   "debut": 16422,
+   "fin": 16425,
+   "n_lignes": 3,
+   "extrait": "--Je voudrais y être à l'époque où vous y viendrez, je tâcherais de vous / rendre, en tant qu'il serait en mon pouvoir, l'hospitalité que vous me / donnez si largement à Monte-Cristo.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:4160",
+   "doc": "monte_cristo_fr",
+   "bloc": 4160,
+   "debut": 16426,
+   "fin": 16428,
+   "n_lignes": 2,
+   "extrait": "--J'accepterais votre offre avec un grand plaisir, reprit l'hôte; mais / malheureusement, si j'y vais, ce sera peut-être incognito.»",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:89",
+   "doc": "tour_du_monde_fr",
+   "bloc": 89,
+   "debut": 385,
+   "fin": 399,
+   "n_lignes": 14,
+   "extrait": "Passepartout n'était point un de ces Frontins ou Mascarilles qui, les / épaules hautes, le nez au vent, le regard assuré, l'oeil sec, ne sont / que d'impudents drôles. Non. Passepartout était un brave garçon, de",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:129",
+   "doc": "tour_du_monde_fr",
+   "bloc": 129,
+   "debut": 634,
+   "fin": 636,
+   "n_lignes": 2,
+   "extrait": "La discussion fut suspendue pendant le robre. Mais bientôt Andrew Stuart / la reprenait, disant:",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:304",
+   "doc": "tour_du_monde_fr",
+   "bloc": 304,
+   "debut": 1310,
+   "fin": 1311,
+   "n_lignes": 1,
+   "extrait": "VII",
+   "type_gold": "titre"
+  },
+  {
+   "id": "tour_du_monde_fr:311",
+   "doc": "tour_du_monde_fr",
+   "bloc": 311,
+   "debut": 1337,
+   "fin": 1338,
+   "n_lignes": 1,
+   "extrait": "--Faire viser son passeport?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:396",
+   "doc": "tour_du_monde_fr",
+   "bloc": 396,
+   "debut": 1580,
+   "fin": 1581,
+   "n_lignes": 1,
+   "extrait": "«Est-ce loin Bombay? demanda Passepartout.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:728",
+   "doc": "tour_du_monde_fr",
+   "bloc": 728,
+   "debut": 3110,
+   "fin": 3112,
+   "n_lignes": 2,
+   "extrait": "Phileas Fogg devait donc arriver à temps pour prendre un paquebot qui ne / partait que le lendemain seulement, 25 octobre, à midi, pour Hong-Kong.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1033",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1033,
+   "debut": 4534,
+   "fin": 4535,
+   "n_lignes": 1,
+   "extrait": "--Oui, et je le prouve, reprit Fix. Voici ma commission.»",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1189",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1189,
+   "debut": 5134,
+   "fin": 5145,
+   "n_lignes": 11,
+   "extrait": "Pendant toute la journée, l'embarcation courut ainsi vers le nord, / emportée par les lames monstrueuses, en conservant heureusement une / rapidité égale à la leur. Vingt fois elle faillit être coiffée par une",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1261",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1261,
+   "debut": 5486,
+   "fin": 5500,
+   "n_lignes": 14,
+   "extrait": "Puis Passepartout se trouva dans les champs, au milieu des immenses / rizières. Là s'épanouissaient, avec des fleurs qui jetaient leurs / dernières couleurs et leurs derniers parfums, des camélias éclatants,",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1403",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1403,
+   "debut": 6251,
+   "fin": 6252,
+   "n_lignes": 1,
+   "extrait": "--Quand il vous plaira.--Votre nom?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1732",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1732,
+   "debut": 7778,
+   "fin": 7779,
+   "n_lignes": 1,
+   "extrait": "--Ah!» répondit simplement l'impassible gentleman.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1918",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1918,
+   "debut": 8548,
+   "fin": 8549,
+   "n_lignes": 1,
+   "extrait": "--Pouvons-nous entrer dans le port?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:2016",
+   "doc": "tour_du_monde_fr",
+   "bloc": 2016,
+   "debut": 8963,
+   "fin": 8964,
+   "n_lignes": 1,
+   "extrait": "«Ce serait pour demain, lundi! dit-il.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:2111",
+   "doc": "tour_du_monde_fr",
+   "bloc": 2111,
+   "debut": 9348,
+   "fin": 9350,
+   "n_lignes": 2,
+   "extrait": "Section 1. General Terms of Use and Redistributing Project Gutenberg™ / electronic works",
+   "type_gold": "titre"
+  },
+  {
+   "id": "tour_du_monde_fr:2126",
+   "doc": "tour_du_monde_fr",
+   "bloc": 2126,
+   "debut": 9465,
+   "fin": 9477,
+   "n_lignes": 12,
+   "extrait": "• You pay a royalty fee of 20% of the gross profits you derive from / the use of Project Gutenberg™ works calculated using the method / you already use to calculate your applicable taxes. The fee is owed",
+   "type_gold": "liste"
+  },
+  {
+   "id": "vision_md:0",
+   "doc": "vision_md",
+   "bloc": 0,
+   "debut": 0,
+   "fin": 1,
+   "n_lignes": 1,
+   "extrait": "# [Drave](../theorie/glossaire/entrees/drave.md) — la vision",
+   "type_gold": "titre"
+  },
+  {
+   "id": "vision_md:1",
+   "doc": "vision_md",
+   "bloc": 1,
+   "debut": 2,
+   "fin": 5,
+   "n_lignes": 3,
+   "extrait": "> *« Stream of logs »* : le flux des listes. Et, en français d'ici, **la drave** — ces billots qu'on confiait à la / > rivière au printemps, qu'on guidait de l'estacade jusqu'à la scierie. Le nom dit ce que [fait](../theorie/glossaire/entre",
+   "type_gold": "citation"
+  },
+  {
+   "id": "vision_md:3",
+   "doc": "vision_md",
+   "bloc": 3,
+   "debut": 10,
+   "fin": 11,
+   "n_lignes": 1,
+   "extrait": "## La raison d'être",
+   "type_gold": "titre"
+  },
+  {
+   "id": "vision_md:8",
+   "doc": "vision_md",
+   "bloc": 8,
+   "debut": 28,
+   "fin": 41,
+   "n_lignes": 13,
+   "extrait": "1. **Un bloc est une [unité](../theorie/glossaire/entrees/unite.md) de conception.** Il a des entrées et des sorties **typées**, un coût mesurable, et une / [trace](../theorie/glossaire/entrees/trace.md). Un bloc peut être **neuronal** (l'i",
+   "type_gold": "liste"
+  },
+  {
+   "id": "vision_md:9",
+   "doc": "vision_md",
+   "bloc": 9,
+   "debut": 42,
+   "fin": 47,
+   "n_lignes": 5,
+   "extrait": "**L'hybridation est le point, pas un détail.** Là où l'informatique classique est plus fiable et plus performante — / une opération arithmétique, une recherche exhaustive, une règle de jeu, un tri —, elle doit être un **bloc / classique** à",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "vision_md:11",
+   "doc": "vision_md",
+   "bloc": 11,
+   "debut": 50,
+   "fin": 51,
+   "n_lignes": 1,
+   "extrait": "### Le moteur",
+   "type_gold": "titre"
+  },
+  {
+   "id": "vision_md:13",
+   "doc": "vision_md",
+   "bloc": 13,
+   "debut": 56,
+   "fin": 57,
+   "n_lignes": 1,
+   "extrait": "### L'intelligence",
+   "type_gold": "titre"
+  },
+  {
+   "id": "vision_md:18",
+   "doc": "vision_md",
+   "bloc": 18,
+   "debut": 73,
+   "fin": 74,
+   "n_lignes": 1,
+   "extrait": "![Les deux étages et le miroir : la surface entre, la RSN la structure, la pensée itère, puis retour à la surface](synthese/schemas/etages.svg)",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "vision_md:20",
+   "doc": "vision_md",
+   "bloc": 20,
+   "debut": 80,
+   "fin": 81,
+   "n_lignes": 1,
+   "extrait": "![Le bus : une activation est un fait, les faits forment une liste valuée poussée vers leurs lecteurs](synthese/schemas/bus-evenements.svg)",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "vision_md:23",
+   "doc": "vision_md",
+   "bloc": 23,
+   "debut": 92,
+   "fin": 95,
+   "n_lignes": 3,
+   "extrait": "> **Les trois niveaux en détail** : [`modele-natif.md`](modele-natif.md) · **le format et le / > modèle** : [`architecture-native.md`](architecture-native.md) · **la synthèse en huit / > chapitres** : [`synthese/index.md`](synthese/index.md",
+   "type_gold": "citation"
+  },
+  {
+   "id": "vision_md:25",
+   "doc": "vision_md",
+   "bloc": 25,
+   "debut": 98,
+   "fin": 107,
+   "n_lignes": 9,
+   "extrait": "- **La sparsité ne gagne pas toujours** : le [croisement push/pull](../theorie/glossaire/entrees/croisement-push-pull.md) est mesuré à ~22 % de densité ; en dessous, les / listes gagnent, au-dessus, le dense. Le moteur garde **les deux chem",
+   "type_gold": "liste"
+  },
+  {
+   "id": "vision_md:28",
+   "doc": "vision_md",
+   "bloc": 28,
+   "debut": 114,
+   "fin": 122,
+   "n_lignes": 8,
+   "extrait": "- **Ce n'est pas « le sparse gagne toujours »** : le dense est un chemin de première classe, mesuré. / - **Ce n'est pas « un seul modèle »** : le bus accepte des blocs d'architectures différentes, neuronaux ou / classiques, à condition qu'i",
+   "type_gold": "liste"
+  },
+  {
+   "id": "vision_md:29",
+   "doc": "vision_md",
+   "bloc": 29,
+   "debut": 123,
+   "fin": 124,
+   "n_lignes": 1,
+   "extrait": "## Comment on saura que c'est tenu",
+   "type_gold": "titre"
+  },
+  {
+   "id": "vision_md:31",
+   "doc": "vision_md",
+   "bloc": 31,
+   "debut": 132,
+   "fin": 133,
+   "n_lignes": 1,
+   "extrait": "## Le nom",
+   "type_gold": "titre"
+  },
+  {
+   "id": "vision_md:33",
+   "doc": "vision_md",
+   "bloc": 33,
+   "debut": 138,
+   "fin": 139,
+   "n_lignes": 1,
+   "extrait": "## Où lire la suite",
+   "type_gold": "titre"
+  }
+ ]
+}

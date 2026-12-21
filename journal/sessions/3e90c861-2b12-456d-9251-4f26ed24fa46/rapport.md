@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 4.5 h |
+| Durée | 4.7 h |
 | Tours | 2 |
-| Messages | 170 |
-| Appels d'outils | 260 |
+| Messages | 191 |
+| Appels d'outils | 281 |
 | Fichiers touchés | 10 |
-| Commandes | 215 |
+| Commandes | 236 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -96,7 +96,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*91 appels d'outils.* Actions notables :
+*112 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +112,11 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 77 autres
+- … et 98 autres
 
 **Synthèse produite :**
 
-⏵ Commit F1a-bis : gold2 tenu à l'écart 93,33 %, gold1 89,77 %, correctif --/listes.
+⏵ Commit F1a-ter : golds 97,2–100 %, gold5 aveugle 96,88 %, 17+4 tests.
 
 ## 3. Travail accompli
 
@@ -177,7 +177,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 175 autres
+- … et 196 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -326,4 +326,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN F3 — PORTE porte-fr-rsn VERTE : 8 CAS, 17 TESTS, 7,3 s CPU SEUL, FR+PACK EN, RÉALISATION EXACTE, SÉMANTIQUE, CODEC COMPACT, REFUS NOMMÉS ; 116 PORTES ; 1
 - FR-RSN F1a — GOLD STRUCTURE/STYLE DÉCLARÉ, DÉTECTEUR GELÉ : STRUCTURE 87,50 % (MAJORITÉ 52,27 %, MACRO F1 90,54 %, p 0,001), STYLE 93,75 % (MACRO F1 96,43 %, p 
 - FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 
+- FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE
 

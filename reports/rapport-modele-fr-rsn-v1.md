@@ -89,7 +89,7 @@ et restent exacts.
 | `sans_structure` chrF macro | 85,93 | **85,93** |
 | structure lignes complet | 4/4 | **4/4** |
 | hash miroir complet / sans_style | 4/4 / 4/4 | **4/4 / 4/4** |
-| sonde de style (LOO, p) | 81,25 % (0,005) | **81,25 % (0,005)** |
+| sonde de style (LOO, p) | 81,25 % (0,005) | **93,75 % (0,005)** |
 | blocs mélangés : auto-identique / hash différent | 4/4 / 4/4 | **4/4 / 4/4** |
 | blocs mélangés : chrF vs original | 99,56–99,85 | **99,56–99,85** |
 | blocs mélangés : lignes exactes vs original | 2,7–6,7 % | **2,7–6,7 %** |

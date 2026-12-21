@@ -1,0 +1,335 @@
+{
+ "schema": "drave.fr-rsn.gold",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "fra",
+ "role": "gold aveugle final F1a-ter : code gelé, évalué une seule fois",
+ "methode": "Gold d'agent déclaré (pas humain) : 10 blocs aléatoires (graine 20261225) dans Monte-Cristo et le Tour du monde + les 12 blocs de docs/theorie/carte.md, lus sans voir les prédictions ; code gelé avant l'évaluation, aucune règle modifiée après.",
+ "documents": {
+  "monte_cristo_fr": "data/livres_paralleles/monte-cristo/fr.txt",
+  "tour_du_monde_fr": "data/livres_paralleles/tour-du-monde-80-jours/fr.txt",
+  "carte_md": "docs/theorie/carte.md"
+ },
+ "blocs": [
+  {
+   "id": "monte_cristo_fr:6",
+   "doc": "monte_cristo_fr",
+   "bloc": 6,
+   "debut": 53,
+   "fin": 54,
+   "n_lignes": 1,
+   "extrait": "I",
+   "type_gold": "titre"
+  },
+  {
+   "id": "monte_cristo_fr:649",
+   "doc": "monte_cristo_fr",
+   "bloc": 649,
+   "debut": 2348,
+   "fin": 2349,
+   "n_lignes": 1,
+   "extrait": "--Comment cela, monsieur?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:735",
+   "doc": "monte_cristo_fr",
+   "bloc": 735,
+   "debut": 2749,
+   "fin": 2751,
+   "n_lignes": 2,
+   "extrait": "--Bonne Renée! murmura Villefort en couvant la jeune fille d'un regard / d'amour.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:1385",
+   "doc": "monte_cristo_fr",
+   "bloc": 1385,
+   "debut": 5229,
+   "fin": 5230,
+   "n_lignes": 1,
+   "extrait": "--Laissez-nous, Germain», dit Villefort.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:1397",
+   "doc": "monte_cristo_fr",
+   "bloc": 1397,
+   "debut": 5277,
+   "fin": 5278,
+   "n_lignes": 1,
+   "extrait": "--Mon père, votre sang-froid me fait frémir.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:2087",
+   "doc": "monte_cristo_fr",
+   "bloc": 2087,
+   "debut": 8103,
+   "fin": 8110,
+   "n_lignes": 7,
+   "extrait": "--Rien, peut-être: ce trop-plein de mon cerveau se fût évaporé en / futilités. Il faut le malheur pour creuser certaines mines mystérieuses / cachées dans l'intelligence humaine; il faut la pression pour faire",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:2119",
+   "doc": "monte_cristo_fr",
+   "bloc": 2119,
+   "debut": 8224,
+   "fin": 8226,
+   "n_lignes": 2,
+   "extrait": "--Bon, fit l'abbé, nous sommes sur la voie. Avez-vous amené quelqu'un / avec vous à terre quand vous avez relâché à l'île d'Elbe?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:2514",
+   "doc": "monte_cristo_fr",
+   "bloc": 2514,
+   "debut": 9839,
+   "fin": 9840,
+   "n_lignes": 1,
+   "extrait": "Il resta donc muet, immobile et retenant sa respiration.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:2860",
+   "doc": "monte_cristo_fr",
+   "bloc": 2860,
+   "debut": 11318,
+   "fin": 11319,
+   "n_lignes": 1,
+   "extrait": "--Dans quelles grottes?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:3225",
+   "doc": "monte_cristo_fr",
+   "bloc": 3225,
+   "debut": 12931,
+   "fin": 12933,
+   "n_lignes": 2,
+   "extrait": "Et il alla à la porte de son auberge et ferma la porte, à laquelle, par / surcroît de précaution, il mit la barre de nuit.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:371",
+   "doc": "tour_du_monde_fr",
+   "bloc": 371,
+   "debut": 1510,
+   "fin": 1511,
+   "n_lignes": 1,
+   "extrait": "--Vous avez le temps, répondit Fix, il n'est encore que midi!»",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:804",
+   "doc": "tour_du_monde_fr",
+   "bloc": 804,
+   "debut": 3448,
+   "fin": 3449,
+   "n_lignes": 1,
+   "extrait": "--Vous allez le savoir, répondit le juge.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:828",
+   "doc": "tour_du_monde_fr",
+   "bloc": 828,
+   "debut": 3536,
+   "fin": 3537,
+   "n_lignes": 1,
+   "extrait": "«Les faits sont avoués? dit le juge.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:992",
+   "doc": "tour_du_monde_fr",
+   "bloc": 992,
+   "debut": 4410,
+   "fin": 4415,
+   "n_lignes": 5,
+   "extrait": "Or, c'était dans une des nombreuses tabagies de ce genre, qui pullulent, / même à Hong-Kong, que Fix et Passepartout étaient entrés avec / l'intention de se rafraîchir. Passepartout n'avait pas d'argent, mais il",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1124",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1124,
+   "debut": 4828,
+   "fin": 4829,
+   "n_lignes": 1,
+   "extrait": "--Dans une heure. Le temps d'acheter des vivres et d'appareiller.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1412",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1412,
+   "debut": 6276,
+   "fin": 6278,
+   "n_lignes": 2,
+   "extrait": "Une heure après, ils étaient convenablement vêtus et coiffés. Puis ils / revinrent à l'International-Hotel.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1618",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1618,
+   "debut": 7301,
+   "fin": 7303,
+   "n_lignes": 2,
+   "extrait": "--Et je crois même que vous y resterez! ajouta l'Américain avec une / insolence sans pareille.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1671",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1671,
+   "debut": 7521,
+   "fin": 7524,
+   "n_lignes": 3,
+   "extrait": "--Morts ou prisonniers, répondit Phileas Fogg. Là est une incertitude / qu'il faut faire cesser. Votre intention est-elle de poursuivre les / Sioux?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1725",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1725,
+   "debut": 7759,
+   "fin": 7760,
+   "n_lignes": 1,
+   "extrait": "«Décidément, il faut avouer que je coûte cher à mon maître!»",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1846",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1846,
+   "debut": 8257,
+   "fin": 8267,
+   "n_lignes": 10,
+   "extrait": "Ce qui s'était passé était très simple. Phileas Fogg voulait aller à / Liverpool, le capitaine ne voulait pas l'y conduire. Alors Phileas Fogg / avait accepté de prendre passage pour Bordeaux, et, depuis trente heures",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "carte_md:0",
+   "doc": "carte_md",
+   "bloc": 0,
+   "debut": 0,
+   "fin": 1,
+   "n_lignes": 1,
+   "extrait": "# La carte de [Drave](../theorie/glossaire/entrees/drave.md) — l'index des sujets",
+   "type_gold": "titre"
+  },
+  {
+   "id": "carte_md:1",
+   "doc": "carte_md",
+   "bloc": 1,
+   "debut": 2,
+   "fin": 5,
+   "n_lignes": 3,
+   "extrait": "> **Le hub des sujets.** Un lien, **un fichier**. Autres portes : [la vision](vision.md) · / > [l'état](../pilotage/en-cours.md) · [la roadmap](../pilotage/roadmap.md) · [l'inventaire](../README.md) · [les résultats](../../reports/README.md",
+   "type_gold": "citation"
+  },
+  {
+   "id": "carte_md:2",
+   "doc": "carte_md",
+   "bloc": 2,
+   "debut": 6,
+   "fin": 7,
+   "n_lignes": 1,
+   "extrait": "## Où l'on va, où l'on en est",
+   "type_gold": "titre"
+  },
+  {
+   "id": "carte_md:3",
+   "doc": "carte_md",
+   "bloc": 3,
+   "debut": 8,
+   "fin": 21,
+   "n_lignes": 13,
+   "extrait": "| | | / |---|---| / | [la vision](vision.md) — le bus, les blocs, l'hybridation | |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "carte_md:4",
+   "doc": "carte_md",
+   "bloc": 4,
+   "debut": 22,
+   "fin": 23,
+   "n_lignes": 1,
+   "extrait": "## Les blocs",
+   "type_gold": "titre"
+  },
+  {
+   "id": "carte_md:5",
+   "doc": "carte_md",
+   "bloc": 5,
+   "debut": 24,
+   "fin": 35,
+   "n_lignes": 11,
+   "extrait": "| le bloc | le concept | les preuves | / |---|---|---| / | **le bus, les flux** | [la vision](vision.md) · [le format de flux](../implantation/format-flux.md) · [les clusters](../implantation/format-clusters.md) | [les portes](../pilotage/r",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "carte_md:6",
+   "doc": "carte_md",
+   "bloc": 6,
+   "debut": 36,
+   "fin": 37,
+   "n_lignes": 1,
+   "extrait": "## Les chantiers",
+   "type_gold": "titre"
+  },
+  {
+   "id": "carte_md:7",
+   "doc": "carte_md",
+   "bloc": 7,
+   "debut": 38,
+   "fin": 65,
+   "n_lignes": 27,
+   "extrait": "| chantier | [état](../theorie/glossaire/entrees/etat.md) | où il vit | / |---|---|---| / | **A7** la [grappe](../theorie/glossaire/entrees/grappe.md) déportée | **[fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md)** — relai",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "carte_md:8",
+   "doc": "carte_md",
+   "bloc": 8,
+   "debut": 66,
+   "fin": 67,
+   "n_lignes": 1,
+   "extrait": "## Les preuves",
+   "type_gold": "titre"
+  },
+  {
+   "id": "carte_md:9",
+   "doc": "carte_md",
+   "bloc": 9,
+   "debut": 68,
+   "fin": 75,
+   "n_lignes": 7,
+   "extrait": "- [les résultats](../../reports/README.md) — une fiche par expérience, les négatifs nommés ; / - [veille externe — Sophontic (Geometric Reasoner 124M, QSD)](../../reports/rapport-veille-sophontic.md) · [porte-perturbation R31/R21](../../rep",
+   "type_gold": "liste"
+  },
+  {
+   "id": "carte_md:10",
+   "doc": "carte_md",
+   "bloc": 10,
+   "debut": 76,
+   "fin": 77,
+   "n_lignes": 1,
+   "extrait": "## L'archive et la théorie",
+   "type_gold": "titre"
+  },
+  {
+   "id": "carte_md:11",
+   "doc": "carte_md",
+   "bloc": 11,
+   "debut": 78,
+   "fin": 82,
+   "n_lignes": 4,
+   "extrait": "- **l'archive** : [les plans, notes et études 2026-09/10](../archive/README.md) — **facultatif** ; / - **la synthèse** : [l'index](synthese/index.md) — huit chapitres, de la vision à la mesure ; / - **les normes** : [l'organisation](../meth",
+   "type_gold": "liste"
+  }
+ ]
+}

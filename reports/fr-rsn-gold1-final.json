@@ -1,0 +1,456 @@
+{
+ "schema": "drave.fr-rsn.gold-mesure",
+ "version": 1,
+ "date": "2026-12-21",
+ "gold": {
+  "schema": "drave.fr-rsn.gold",
+  "version": 1,
+  "blocs": 88,
+  "style": 16
+ },
+ "structure": {
+  "n": 88,
+  "justesse": 0.9886,
+  "baseline_majorite": 0.5227,
+  "hasard_stratifie": 0.3302,
+  "macro_f1": 0.9937,
+  "par_classe": {
+   "citation": {
+    "support": 1,
+    "predit": 1,
+    "tp": 1,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "code": {
+    "support": 4,
+    "predit": 4,
+    "tp": 4,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "dialogue": {
+    "support": 13,
+    "predit": 13,
+    "tp": 13,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "liste": {
+    "support": 4,
+    "predit": 4,
+    "tp": 4,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "paragraphe": {
+    "support": 46,
+    "predit": 47,
+    "tp": 46,
+    "precision": 0.9787,
+    "rappel": 1.0,
+    "f1": 0.9892
+   },
+   "tableau": {
+    "support": 6,
+    "predit": 6,
+    "tp": 6,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "titre": {
+    "support": 13,
+    "predit": 12,
+    "tp": 12,
+    "precision": 1.0,
+    "rappel": 0.9231,
+    "f1": 0.96
+   },
+   "vers": {
+    "support": 1,
+    "predit": 1,
+    "tp": 1,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   }
+  },
+  "matrice_confusion": {
+   "citation": {
+    "citation": 1
+   },
+   "code": {
+    "code": 4
+   },
+   "dialogue": {
+    "dialogue": 13
+   },
+   "liste": {
+    "liste": 4
+   },
+   "paragraphe": {
+    "paragraphe": 46
+   },
+   "tableau": {
+    "tableau": 6
+   },
+   "titre": {
+    "paragraphe": 1,
+    "titre": 12
+   },
+   "vers": {
+    "vers": 1
+   }
+  },
+  "par_document": {
+   "alice_fr": {
+    "justesse": 1.0,
+    "n": 15
+   },
+   "format_rsn_md": {
+    "justesse": 1.0,
+    "n": 43
+   },
+   "romeo_fr": {
+    "justesse": 0.9333,
+    "n": 15
+   },
+   "udhr_fr": {
+    "justesse": 1.0,
+    "n": 15
+   }
+  },
+  "controle_permutations": {
+   "permutations": 1000,
+   "graine": 20261221,
+   "nul_moyen": 0.33,
+   "nul_sd": 0.0388,
+   "nul_max": 0.4432,
+   "p": 0.001
+  }
+ },
+ "style": {
+  "n": 16,
+  "justesse": 0.9375,
+  "baseline_majorite": 0.25,
+  "macro_f1": 0.9643,
+  "par_classe": {
+   "dialogue": {
+    "support": 4,
+    "predit": 4,
+    "tp": 4,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "exclamatif": {
+    "support": 0,
+    "predit": 1,
+    "tp": 0,
+    "precision": 0.0,
+    "rappel": 0.0,
+    "f1": 0.0
+   },
+   "prose_dense": {
+    "support": 4,
+    "predit": 4,
+    "tp": 4,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "technique": {
+    "support": 4,
+    "predit": 4,
+    "tp": 4,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "vers": {
+    "support": 4,
+    "predit": 3,
+    "tp": 3,
+    "precision": 1.0,
+    "rappel": 0.75,
+    "f1": 0.8571
+   }
+  },
+  "matrice_confusion": {
+   "dialogue": {
+    "dialogue": 4
+   },
+   "prose_dense": {
+    "prose_dense": 4
+   },
+   "technique": {
+    "technique": 4
+   },
+   "vers": {
+    "exclamatif": 1,
+    "vers": 3
+   }
+  },
+  "controle_permutations": {
+   "permutations": 1000,
+   "graine": 20261221,
+   "nul_moyen": 0.2362,
+   "nul_sd": 0.1057,
+   "nul_max": 0.625,
+   "p": 0.001
+  },
+  "details": [
+   {
+    "id": "vers_0",
+    "attendu": "vers",
+    "predit": "vers",
+    "ok": true,
+    "degres": {
+     "vers": 1.0,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 1.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "vers_1",
+    "attendu": "vers",
+    "predit": "vers",
+    "ok": true,
+    "degres": {
+     "vers": 0.7143,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0408
+    }
+   },
+   {
+    "id": "vers_2",
+    "attendu": "vers",
+    "predit": "vers",
+    "ok": true,
+    "degres": {
+     "vers": 0.7143,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0408
+    }
+   },
+   {
+    "id": "vers_3",
+    "attendu": "vers",
+    "predit": "exclamatif",
+    "ok": false,
+    "degres": {
+     "vers": 0.3571,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 1.0,
+     "interrogatif": 0.0,
+     "narration": 0.2066
+    }
+   },
+   {
+    "id": "dialogue_0",
+    "attendu": "dialogue",
+    "predit": "dialogue",
+    "ok": true,
+    "degres": {
+     "vers": 0.0398,
+     "dialogue": 1.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 1.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "dialogue_1",
+    "attendu": "dialogue",
+    "predit": "dialogue",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 1.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "dialogue_2",
+    "attendu": "dialogue",
+    "predit": "dialogue",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 1.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 1.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "dialogue_3",
+    "attendu": "dialogue",
+    "predit": "dialogue",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 1.0,
+     "technique": 0.0,
+     "prose_dense": 0.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "technique_0",
+    "attendu": "technique",
+    "predit": "technique",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 1.0,
+     "prose_dense": 0.0593,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "technique_1",
+    "attendu": "technique",
+    "predit": "technique",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 1.0,
+     "prose_dense": 0.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "technique_2",
+    "attendu": "technique",
+    "predit": "technique",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 1.0,
+     "prose_dense": 0.5385,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "technique_3",
+    "attendu": "technique",
+    "predit": "technique",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 1.0,
+     "prose_dense": 0.2857,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    }
+   },
+   {
+    "id": "prose_dense_0",
+    "attendu": "prose_dense",
+    "predit": "prose_dense",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 1.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 1.0
+    }
+   },
+   {
+    "id": "prose_dense_1",
+    "attendu": "prose_dense",
+    "predit": "prose_dense",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 1.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 1.0
+    }
+   },
+   {
+    "id": "prose_dense_2",
+    "attendu": "prose_dense",
+    "predit": "prose_dense",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 1.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 1.0
+    }
+   },
+   {
+    "id": "prose_dense_3",
+    "attendu": "prose_dense",
+    "predit": "prose_dense",
+    "ok": true,
+    "degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 1.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 1.0
+    }
+   }
+  ]
+ },
+ "limites": [
+  "Gold d'agent déclaré, pas humain ; règles floues gelées avant l'annotation.",
+  "Structure : blocs découpés par le modèle (on mesure le type, pas la frontière) ; 15 blocs aléatoires par document Gutenberg + tous les blocs de format-rsn.md.",
+  "Style : 16 extraits réels, 4 par classe attendue (vers, dialogue, technique, prose dense) ; classe = argmax des 7 degrés de style ; les dimensions co-actives (exclamatif, narration) peuvent départager.",
+  "Le contrôle par permutations mélange les étiquettes sur l'échantillon ; il ne remplace pas un gold humain."
+ ]
+}

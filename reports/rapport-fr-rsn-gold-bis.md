@@ -1,5 +1,6 @@
 # Gold tenu à l'écart et correctif dialogue/liste (F1a-bis) — gold1 89,77 %, gold2 93,33 %, macro F1 95,24–95,93 %
 
+> **Suite** : la version finale (règles `quote_court`/titres 2 lignes/`•`) et le gold aveugle sont dans [`rapport-fr-rsn-gold-ter.md`](rapport-fr-rsn-gold-ter.md) ; cette fiche reste le résultat F1a-bis.
 > **Ligne de roadmap** : **F1a-bis** (fr-RSN, correction structure sur gold tenu à l'écart) · **Date** : 2026-12-21
 > **Verdict** : ✅ **le correctif ciblé — reconnaître le tiret double Gutenberg `--` comme
 > dialogue et rendre la priorité aux listes Markdown — améliore le gold1 de 87,50 à 89,77 %

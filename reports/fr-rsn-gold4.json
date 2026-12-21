@@ -1,0 +1,375 @@
+{
+ "schema": "drave.fr-rsn.gold",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "fra",
+ "role": "gold tenu à l’écart final F1a-ter (nouveaux blocs, documents Monte-Cristo/Tour/resultats.md)",
+ "methode": "Gold d'agent déclaré (pas humain) : 12 blocs aléatoires (graine 20261224) dans Monte-Cristo, Tour du monde en 80 jours et docs/methode/resultats.md, lus sans voir les prédictions ; mêmes 8 types que gold1/2/3.",
+ "documents": {
+  "monte_cristo_fr": "data/livres_paralleles/monte-cristo/fr.txt",
+  "tour_du_monde_fr": "data/livres_paralleles/tour-du-monde-80-jours/fr.txt",
+  "resultats_md": "docs/methode/resultats.md"
+ },
+ "blocs": [
+  {
+   "id": "monte_cristo_fr:0",
+   "doc": "monte_cristo_fr",
+   "bloc": 0,
+   "debut": 0,
+   "fin": 1,
+   "n_lignes": 1,
+   "extrait": "*** START OF THE PROJECT GUTENBERG EBOOK 17989 ***",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:30",
+   "doc": "monte_cristo_fr",
+   "bloc": 30,
+   "debut": 151,
+   "fin": 156,
+   "n_lignes": 5,
+   "extrait": "--Dame! que voulez-vous, monsieur Edmond, reprit l'armateur qui / paraissait se consoler de plus en plus, nous sommes tous mortels, et il / faut bien que les anciens fassent place aux nouveaux, sans cela il n'y",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:251",
+   "doc": "monte_cristo_fr",
+   "bloc": 251,
+   "debut": 852,
+   "fin": 853,
+   "n_lignes": 1,
+   "extrait": "--Dame! il paraît que la chose lui est promise par M. Morrel.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:676",
+   "doc": "monte_cristo_fr",
+   "bloc": 676,
+   "debut": 2449,
+   "fin": 2452,
+   "n_lignes": 3,
+   "extrait": "Et sur ce, il sauta dans une barque en donnant l'ordre au batelier de / le conduire à bord du _Pharaon_, où l'armateur, on se le rappelle, lui / avait donné rendez-vous.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:938",
+   "doc": "monte_cristo_fr",
+   "bloc": 938,
+   "debut": 3561,
+   "fin": 3563,
+   "n_lignes": 2,
+   "extrait": "Il avait fait deux pas en avant, il demeura immobile à sa place en / voyant ce surcroît de force.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1390",
+   "doc": "monte_cristo_fr",
+   "bloc": 1390,
+   "debut": 5252,
+   "fin": 5255,
+   "n_lignes": 3,
+   "extrait": "«Ah çà! sais-tu bien, mon cher Gérard, dit-il au jeune homme en le / regardant avec un sourire dont il était assez difficile de définir / l'expression, que tu n'as pas l'air ravi de me voir?",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:1680",
+   "doc": "monte_cristo_fr",
+   "bloc": 1680,
+   "debut": 6382,
+   "fin": 6388,
+   "n_lignes": 6,
+   "extrait": "--La nourriture est ce qu'elle est dans toutes les prisons, répondit / l'abbé, c'est-à-dire fort mauvaise; quant au logement, vous le voyez, il / est humide et malsain, mais néanmoins assez convenable pour un cachot.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:1890",
+   "doc": "monte_cristo_fr",
+   "bloc": 1890,
+   "debut": 7322,
+   "fin": 7323,
+   "n_lignes": 1,
+   "extrait": "--Qui êtes-vous au moins... dites-moi qui vous êtes?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:2258",
+   "doc": "monte_cristo_fr",
+   "bloc": 2258,
+   "debut": 8604,
+   "fin": 8606,
+   "n_lignes": 2,
+   "extrait": "--Voyons, dit Dantès, que m'apprenez-vous d'abord? J'ai hâte de / commencer, j'ai soif de science.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "monte_cristo_fr:2563",
+   "doc": "monte_cristo_fr",
+   "bloc": 2563,
+   "debut": 10023,
+   "fin": 10032,
+   "n_lignes": 9,
+   "extrait": "«Mourir! oh! non, s'écria-t-il, ce n'est pas la peine d'avoir tant vécu, / d'avoir tant souffert, pour mourir maintenant! Mourir, c'était bon quand / j'en avais pris la résolution, autrefois, il y a des années; mais",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:3216",
+   "doc": "monte_cristo_fr",
+   "bloc": 3216,
+   "debut": 12905,
+   "fin": 12906,
+   "n_lignes": 1,
+   "extrait": "«Réfléchis bien, Gaspard! dit-elle.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "monte_cristo_fr:4044",
+   "doc": "monte_cristo_fr",
+   "bloc": 4044,
+   "debut": 15994,
+   "fin": 16003,
+   "n_lignes": 9,
+   "extrait": "On fit trente pas à peu près et l'on s'arrêta sur une petite esplanade / tout entourée de rochers dans lesquels on avait creusé des espèces de / sièges, à peu près pareils à de petites guérites où l'on monterait la",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:514",
+   "doc": "tour_du_monde_fr",
+   "bloc": 514,
+   "debut": 2147,
+   "fin": 2154,
+   "n_lignes": 7,
+   "extrait": "Phileas Fogg n'avait point caché à Sir Francis Cromarty son projet de / voyage autour du monde, ni dans quelles conditions il l'opérait. Le / brigadier général ne vit dans ce pari qu'une excentricité sans but utile",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:532",
+   "doc": "tour_du_monde_fr",
+   "bloc": 532,
+   "debut": 2267,
+   "fin": 2273,
+   "n_lignes": 6,
+   "extrait": "Le lendemain, 22 octobre, sur une question de Sir Francis Cromarty, / Passepartout, ayant consulté sa montre, répondit qu'il était trois / heures du matin. Et, en effet, cette fameuse montre, toujours réglée sur",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:551",
+   "doc": "tour_du_monde_fr",
+   "bloc": 551,
+   "debut": 2327,
+   "fin": 2329,
+   "n_lignes": 2,
+   "extrait": "--Sans doute, répondit le conducteur, mais les voyageurs savent bien / qu'ils doivent se faire transporter de Kholby jusqu'à Allahabad.»",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:834",
+   "doc": "tour_du_monde_fr",
+   "bloc": 834,
+   "debut": 3559,
+   "fin": 3562,
+   "n_lignes": 3,
+   "extrait": "Fix, dans son coin, éprouvait une indicible satisfaction. Phileas Fogg / retenu huit jours à Calcutta, c'était plus qu'il n'en fallait pour / donner au mandat le temps de lui arriver.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:951",
+   "doc": "tour_du_monde_fr",
+   "bloc": 951,
+   "debut": 4201,
+   "fin": 4203,
+   "n_lignes": 2,
+   "extrait": "--Oui, monsieur, mais on a dû réparer une de ses chaudières, et son / départ a été remis à demain.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:1243",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1243,
+   "debut": 5363,
+   "fin": 5364,
+   "n_lignes": 1,
+   "extrait": "«Ah çà! je suis bien sur le _Carnatic_? s'écria-t-il.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1252",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1252,
+   "debut": 5402,
+   "fin": 5410,
+   "n_lignes": 8,
+   "extrait": "Ce point est une relâche importante du Pacifique, où font escale tous / les steamers employés au service de la poste et des voyageurs entre / l'Amérique du Nord, la Chine, le Japon et les îles de la Malaisie.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1316",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1316,
+   "debut": 5761,
+   "fin": 5768,
+   "n_lignes": 7,
+   "extrait": "Pour terminer, on avait spécialement annoncé au public la pyramide / humaine, dans laquelle une cinquantaine de Longs-Nez devaient figurer le / «Char de Jaggernaut». Mais au lieu de former cette pyramide en prenant",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1791",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1791,
+   "debut": 8100,
+   "fin": 8105,
+   "n_lignes": 5,
+   "extrait": "Ce gentleman semblait devoir échouer dans sa dernière tentative, quand / il aperçut, mouillé devant la Batterie, à une encablure au plus, un / navire de commerce à hélice, de formes fines, dont la cheminée, laissant",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:1883",
+   "doc": "tour_du_monde_fr",
+   "bloc": 1883,
+   "debut": 8441,
+   "fin": 8442,
+   "n_lignes": 1,
+   "extrait": "--Pirate! s'écria Andrew Speedy.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "tour_du_monde_fr:2060",
+   "doc": "tour_du_monde_fr",
+   "bloc": 2060,
+   "debut": 9153,
+   "fin": 9158,
+   "n_lignes": 5,
+   "extrait": "Bref, il était huit heures trente-cinq quand il sortit de la maison du / révérend. Mais dans quel état! Les cheveux en désordre, sans chapeau, / courant, courant, comme on n'a jamais vu courir de mémoire d'homme,",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "tour_du_monde_fr:2133",
+   "doc": "tour_du_monde_fr",
+   "bloc": 2133,
+   "debut": 9515,
+   "fin": 9528,
+   "n_lignes": 13,
+   "extrait": "1.F.2. LIMITED WARRANTY, DISCLAIMER OF DAMAGES - Except for the “Right / of Replacement or Refund” described in paragraph 1.F.3, the Project / Gutenberg Literary Archive Foundation, the owner of the Project",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "resultats_md:0",
+   "doc": "resultats_md",
+   "bloc": 0,
+   "debut": 0,
+   "fin": 1,
+   "n_lignes": 1,
+   "extrait": "# Ce qu'un résultat doit porter",
+   "type_gold": "titre"
+  },
+  {
+   "id": "resultats_md:1",
+   "doc": "resultats_md",
+   "bloc": 1,
+   "debut": 2,
+   "fin": 4,
+   "n_lignes": 2,
+   "extrait": "> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant d'écrire une fiche**, un JSON de / > résultats, ou un message de commit.",
+   "type_gold": "citation"
+  },
+  {
+   "id": "resultats_md:2",
+   "doc": "resultats_md",
+   "bloc": 2,
+   "debut": 5,
+   "fin": 6,
+   "n_lignes": 1,
+   "extrait": "## Les cinq pièces d'un résultat",
+   "type_gold": "titre"
+  },
+  {
+   "id": "resultats_md:3",
+   "doc": "resultats_md",
+   "bloc": 3,
+   "debut": 7,
+   "fin": 19,
+   "n_lignes": 12,
+   "extrait": "1. **Le chiffre** — la valeur, avec son [unité](../theorie/glossaire/entrees/unite.md) et son arrondi utile (jamais plus de chiffres que l'instrument n'en / [porte](../theorie/glossaire/entrees/porte.md)) ; / 2. **La mesure qui le produit**",
+   "type_gold": "liste"
+  },
+  {
+   "id": "resultats_md:4",
+   "doc": "resultats_md",
+   "bloc": 4,
+   "debut": 20,
+   "fin": 21,
+   "n_lignes": 1,
+   "extrait": "## Le commit, la fiche, le récit, l'[état](../theorie/glossaire/entrees/etat.md)",
+   "type_gold": "titre"
+  },
+  {
+   "id": "resultats_md:5",
+   "doc": "resultats_md",
+   "bloc": 5,
+   "debut": 22,
+   "fin": 23,
+   "n_lignes": 1,
+   "extrait": "Un **commit par résultat mesuré** (ou par [paire](../theorie/glossaire/entrees/paire.md) de mesures liées), avec :",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "resultats_md:6",
+   "doc": "resultats_md",
+   "bloc": 6,
+   "debut": 24,
+   "fin": 30,
+   "n_lignes": 6,
+   "extrait": "| où | quoi | / |---|---| / | `reports/` | la **fiche** : chiffres, dispositif, contrôles, pièges, limites ; les JSON de résultats bruts |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "resultats_md:8",
+   "doc": "resultats_md",
+   "bloc": 8,
+   "debut": 35,
+   "fin": 36,
+   "n_lignes": 1,
+   "extrait": "## L'état `en-cours`",
+   "type_gold": "titre"
+  },
+  {
+   "id": "resultats_md:9",
+   "doc": "resultats_md",
+   "bloc": 9,
+   "debut": 37,
+   "fin": 41,
+   "n_lignes": 4,
+   "extrait": "Un résultat n'est **pas fini** tant que [`docs/pilotage/en-cours.md`](../pilotage/en-cours.md) ne porte pas / **une ligne** (chiffre + lien vers la fiche) et la **prochaine action** ; la roadmap est mise à jour dans / le même cycle. Seul le",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "resultats_md:10",
+   "doc": "resultats_md",
+   "bloc": 10,
+   "debut": 42,
+   "fin": 43,
+   "n_lignes": 1,
+   "extrait": "## Ce qui n'est pas un résultat",
+   "type_gold": "titre"
+  },
+  {
+   "id": "resultats_md:11",
+   "doc": "resultats_md",
+   "bloc": 11,
+   "debut": 44,
+   "fin": 48,
+   "n_lignes": 4,
+   "extrait": "- un chiffre sans dispositif (« 73 % ») ; / - un chiffre sans contrôle (« le modèle préfère X ») ; / - un chiffre sur un texte que le modèle a pu **mémoriser** sans le dire (mesure 61 : l'UDHR récitée) ;",
+   "type_gold": "liste"
+  },
+  {
+   "id": "resultats_md:12",
+   "doc": "resultats_md",
+   "bloc": 12,
+   "debut": 49,
+   "fin": 50,
+   "n_lignes": 1,
+   "extrait": "## La règle de tri",
+   "type_gold": "titre"
+  }
+ ]
+}

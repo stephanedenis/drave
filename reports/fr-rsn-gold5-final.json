@@ -1,0 +1,118 @@
+{
+ "schema": "drave.fr-rsn.gold-mesure",
+ "version": 1,
+ "date": "2026-12-21",
+ "gold": {
+  "schema": "drave.fr-rsn.gold",
+  "version": 1,
+  "blocs": 32,
+  "style": 0
+ },
+ "structure": {
+  "n": 32,
+  "justesse": 0.9688,
+  "baseline_majorite": 0.375,
+  "hasard_stratifie": 0.25,
+  "macro_f1": 0.9761,
+  "par_classe": {
+   "citation": {
+    "support": 1,
+    "predit": 1,
+    "tp": 1,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "dialogue": {
+    "support": 12,
+    "predit": 12,
+    "tp": 12,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "liste": {
+    "support": 2,
+    "predit": 2,
+    "tp": 2,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "paragraphe": {
+    "support": 7,
+    "predit": 8,
+    "tp": 7,
+    "precision": 0.875,
+    "rappel": 1.0,
+    "f1": 0.9333
+   },
+   "tableau": {
+    "support": 3,
+    "predit": 3,
+    "tp": 3,
+    "precision": 1.0,
+    "rappel": 1.0,
+    "f1": 1.0
+   },
+   "titre": {
+    "support": 7,
+    "predit": 6,
+    "tp": 6,
+    "precision": 1.0,
+    "rappel": 0.8571,
+    "f1": 0.9231
+   }
+  },
+  "matrice_confusion": {
+   "citation": {
+    "citation": 1
+   },
+   "dialogue": {
+    "dialogue": 12
+   },
+   "liste": {
+    "liste": 2
+   },
+   "paragraphe": {
+    "paragraphe": 7
+   },
+   "tableau": {
+    "tableau": 3
+   },
+   "titre": {
+    "paragraphe": 1,
+    "titre": 6
+   }
+  },
+  "par_document": {
+   "carte_md": {
+    "justesse": 1.0,
+    "n": 12
+   },
+   "monte_cristo_fr": {
+    "justesse": 0.9,
+    "n": 10
+   },
+   "tour_du_monde_fr": {
+    "justesse": 1.0,
+    "n": 10
+   }
+  },
+  "controle_permutations": {
+   "permutations": 1000,
+   "graine": 20261221,
+   "nul_moyen": 0.2513,
+   "nul_sd": 0.0756,
+   "nul_max": 0.5312,
+   "p": 0.001
+  }
+ },
+ "style": {},
+ "limites": [
+  "Gold d'agent déclaré, pas humain ; règles floues gelées avant l'annotation.",
+  "Structure : blocs découpés par le modèle (on mesure le type, pas la frontière) ; 15 blocs aléatoires par document Gutenberg + tous les blocs de format-rsn.md.",
+  "Style : 16 extraits réels, 4 par classe attendue (vers, dialogue, technique, prose dense) ; classe = argmax des 7 degrés de style ; les dimensions co-actives (exclamatif, narration) peuvent départager.",
+  "Le contrôle par permutations mélange les étiquettes sur l'échantillon ; il ne remplace pas un gold humain."
+ ]
+}

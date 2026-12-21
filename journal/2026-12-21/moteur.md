@@ -4,22 +4,23 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 14:25 | `638744920` | FR-RSN F2 — PACK EN SUR LE MÊME MOTEUR UNIVERSEL : 3 DOCUMENTS ANGLAIS COMPLETS, RSN VALIDE 3/3, COMPLET EXACT 3/3 (chrF 100), STRUCTURE/MIROIR/CODEC 3/3, SÉMANTIQUE 48,75 vs NU 25,03, SONDE STYLE 100 % (p 0,005) ; 17 TESTS ; 1 253 FICHES / 1 730 JSON | `fr-rsn.md`, `capacites.md`, `en-cours.md` (+24) |
+| 14:50 | `c45ecc2fe` | FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 93,75 % ; BANCS SÉMANTIQUES INCHANGÉS ; 1 256 FICHES / 1 736 JSON | `capacites.md`, `en-cours.md`, `roadmap-fr-rsn.md` (+31) |
 
 ## Chiffres du jour
 
-`100 %` · `0,005`
+`93,33 %` · `95,93 %` · `89,77 %` · `95,24 %` · `93,75 %` · `0,001` · `100 %` · `0,005`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` — Continue the task (début 2026-12-21 09:44, 1.0 h) → [rapport](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md) · [digest](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md)
-- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 4.5 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
+- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 4.7 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
 - `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 72.2 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Reprise des chantiers FPGA (début 2026-12-19 12:13, 46.7 h) → [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md)
 - `a88d9124-5036-4493-a0e8-417f79e4d75c` — Lancer une instance Drave autonome sans internet (début 2026-12-21 14:10, 0.1 h) → [rapport](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md) · [digest](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/digest.md)
@@ -29,7 +30,10 @@
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-fr-rsn-gold-bis.md](../../reports/rapport-fr-rsn-gold-bis.md)
+- [reports/rapport-fr-rsn-gold.md](../../reports/rapport-fr-rsn-gold.md)
 - [reports/rapport-modele-fr-rsn-en.md](../../reports/rapport-modele-fr-rsn-en.md)
+- [reports/rapport-rsn-compact.md](../../reports/rapport-rsn-compact.md)
 
 <!-- notes -->
 

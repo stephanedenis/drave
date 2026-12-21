@@ -67,14 +67,15 @@ Aucun lexique français n'est lu par `analyser_en` / `construire_table_realisati
   (51,7–66,6 %) est déclaré, et 2–3 atomes restent `inconnu` en Ł3. Ce n'est pas un lexique
   appris comme le français V14 (22 999 mots) : F2 mesure d'abord la **portabilité du
   moteur**, pas la qualité du lexique anglais.
-- **Blocs** : `udhr_en` 30 paragraphes ; `alice_en` 819 blocs (582 dialogue, 206 paragraphe,
-  17 vers, 9 liste, 5 titre) ; `romeo_en` 1 100 blocs (842 dialogue, 239 paragraphe,
+- **Blocs** : `udhr_en` 30 paragraphes ; `alice_en` 819 blocs (14 dialogue, 768 paragraphe,
+  23 vers, 9 liste, 5 titre) ; `romeo_en` 1 100 blocs (840 dialogue, 241 paragraphe,
   13 titre, 6 vers).
-- **Degrés de style** : `udhr_en` prose dense/narration 1,00 ; `alice_en` dialogue 0,50,
-  vers 0,07, exclamatif 1,00, interrogatif 0,70 ; `romeo_en` dialogue 0,89, vers 0,13,
-  interrogatif 1,00. Ce sont les mêmes familles de valeurs que les documents français
-  correspondants (Alice FR dialogue 0,40/vers 0,09 ; Roméo FR dialogue 0,71 ; UDHR FR prose
-  1,00), mesurées par le **même** analyseur universel.
+- **Degrés de style** : `udhr_en` prose dense/narration 1,00 ; `alice_en` dialogue 0,01,
+  vers 0,07, exclamatif 1,00, interrogatif 0,70, prose dense 0,43, narration 0,82 ;
+  `romeo_en` dialogue 0,88, vers 0,13, interrogatif 1,00. Ce sont les mêmes familles de
+  valeurs que les documents français correspondants (Alice FR dialogue 0,02/vers 0,09 ;
+  Roméo FR dialogue 0,70 ; UDHR FR prose 1,00), mesurées par le **même** analyseur
+  universel.
 
 ## 4. Aller-retour `en → RSN → en`
 
@@ -112,9 +113,10 @@ d'Alice/Roméo viennent de la fusion de mots par `—` → `-` (voir § 6).*
 - **Remplacé par le pack** : POS (`_pos("en")`), lexique d'atomes (`lexicon_en` Panini),
   mots fermés anglais, traits morphologiques anglais, table de réalisation anglaise.
 - **Sonde de style universelle (anglais)** : 3 documents × 8 chunks, leave-one-out, 3 classes :
-  **100 %** (24 chunks), hasard 33,3 %, contrôle 200 permutations : nul **33,0 % ± 26,0 %**
-  (max 91,7 %), **p = 0,005**. Même mesure qu'en français (81,25 %, p = 0,005) : les degrés de
-  style sont **indépendants de la langue** du pack.
+  **100 %** (24 chunks), hasard 33,3 %, contrôle 200 permutations : nul **33,6 % ± 28,9 %**
+  (max 100 %), **p = 0,045** (p = 0,005 en français à 93,75 %) : les degrés de style sont
+  **indépendants de la langue** du pack ; la p anglaise est plus faible (petit échantillon
+  de 3 classes, le contrôle permuté atteint parfois 100 %).
 - **Ce que F2 ne prouve pas** : un pack linguistique de qualité (lexique 7 542 mots, pas de
   lemmatisation, couverture 33–48 %) ; ni une généralisation à une langue non testée
   (allemand/espagnol) ; ni un transfert sémantique entre langues (fr→en reste T2/T3).

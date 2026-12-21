@@ -246,7 +246,7 @@ def _features_ligne(ligne: dict, jetons: list[dict]) -> dict:
         if ch in "»\"”')]}":
             continue
         break
-    md_list_brut = bool(re.match(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)", content))
+    md_list_brut = bool(re.match(r"^\s*(?:[-*+•▪◦‣]\s+|\d+[.)]\s+)", content))
     # Dialogue : tiret cadratin/demi-cadratin, double tiret Gutenberg (--Oh!), ou
     # marque de locuteur (NAME.--). Le simple tiret de liste Markdown (- item) n'est
     # pas un tiret de dialogue.
@@ -343,7 +343,7 @@ def _construire_blocs(jetons: list[dict], lignes: list[dict]) -> list[dict]:
         # titre : markdown explicite, ou ligne unique courte en majuscules sans dialogue
         mark_titre = 1.0 if pmt > 0 else 0.0
         court = appartenance(mean_len, 0, 5, 60, 95)
-        une = appartenance(nl, 0, 1, 1, 2.5)
+        une = appartenance(nl, 0, 1, 2, 3.5)
         maj_m = appartenance(maj, 0.50, 0.80, 1.0, 1.0)
         sans_dialogue = 0.0 if (pd > 0 or pml > 0 or pmtb > 0) else 1.0
         d["titre"] = max(mark_titre,
@@ -351,6 +351,10 @@ def _construire_blocs(jetons: list[dict], lignes: list[dict]) -> list[dict]:
 
         # marqueurs explicites universels (markdown / mise en page)
         d["liste"] = appartenance(pml, 0.15, 0.40, 1.0, 1.0)
+        # Liste à item unique multi-lignes (puce sur la première ligne, continuations
+        # indentées) : la proportion de lignes marquées est faible mais le bloc est une liste.
+        if feats and feats[0]["md_list"] and (nl == 1 or all(f["lead_len"] > 0 for f in feats[1:])):
+            d["liste"] = 1.0
         d["tableau"] = appartenance(pmtb, 0.15, 0.50, 1.0, 1.0)
         d["citation"] = appartenance(pmq, 0.15, 0.50, 1.0, 1.0)
 
@@ -367,14 +371,14 @@ def _construire_blocs(jetons: list[dict], lignes: list[dict]) -> list[dict]:
         # dialogue : marqueur de réplique (tiret ou locuteur.--) ou citations sur
         # lignes courtes ; les blocs markdown en sont exclus.
         has_speaker = (
-            any(f["speaker"] and (nl >= 2 or "--" in f["stripped"]) for f in feats)
-            or any(f["speaker"] for f in feats if "--" in f["stripped"])
+            any(f["speaker"] and "--" in f["stripped"] for f in feats)
+            or bool(feats and feats[0]["speaker"] and nl >= 2)
         )
         r_speaker = 1.0 if has_speaker else 0.0
-        r_dash = appartenance(pd, 0.15, 0.40, 1.0, 1.0)
+        r_dash = 1.0 if (feats and feats[0]["dash"]) else appartenance(pd, 0.15, 0.40, 1.0, 1.0)
         quote_court = tn_produit(appartenance(pq, 0.35, 0.60, 1.0, 1.0),
                                  appartenance(mean_len, 20, 35, 75, 110))
-        d["dialogue"] = tc_max(max(r_speaker, r_dash), quote_court) * no_md
+        d["dialogue"] = tc_max(r_speaker, r_dash) * no_md
 
         # paragraphe : complément flou des types spécifiques, bonus prose longue
         autres = max(d["code"], d["titre"], d["liste"], d["tableau"], d["citation"],

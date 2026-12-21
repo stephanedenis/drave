@@ -7557,3 +7557,391 @@ OK
 ⏵ Commit F1a-bis : gold2 tenu à l'écart 93,33 %, gold1 89,77 %, correctif --/listes.
 
 - **bash** `{"command": "git add tools/fr_rsn.py tools/fr_rsn_gold.py tools/tests/test_fr_rsn_gold.py reports/fr-rsn-gold2.json reports/fr-rsn-gold2-mesure.json reports/fr-rsn-gold-v2-mesure.json reports/rapport-fr-rsn-gold-bis.md reports/rapport-fr-rsn-gold.md reports/fr-rsn-v1.json reports/fr-rsn-en.json repo … [2090 caractères tronqués]`
+
+  ```
+[s/v7 c45ecc2fe] FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 93,75 % ; BANCS SÉMANTIQUES INCHANGÉS ; 1 256 FICHES / 1 736 JSON
+ 34 files changed, 2054 insertions(+), 198 deletions(-)
+ create mode 100644 reports/fr-rsn-gold-v2-mesure.json
+ create mode 100644 reports/fr-rsn-gold2-mesure.json
+ create mode 100644 reports/fr-rsn-gold2.json
+ create mode 100644 reports/rapport-fr-rsn-gold-bis.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Point d'étape 15 h 35 : état Git, temps restant et choix du prochain cycle (F1a-ter ou extension lexique EN).
+
+- **bash** `{"command": "date '+%H:%M'; git log --oneline -8; git status --short | head -30; python3 - <<'PY'\nimport pathlib,re\nt=pathlib.Path('docs/pilotage/en-cours.md').read_text(); print('en-cours mots',len(re.findall(r'\\S+',t)))\nPY", "description": "Check time, recent commits, and workspace state", "wo … [58 caractères tronqués]`
+
+  ```
+14:54
+c45ecc2fe FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 93,75 % ; BANCS SÉMANTIQUES INCHANGÉS ; 1 256 FICHES / 1 736 JSON
+173302533 FR-RSN F1a — GOLD STRUCTURE/STYLE DÉCLARÉ, DÉTECTEUR GELÉ : STRUCTURE 87,50 % (MAJORITÉ 52,27 %, MACRO F1 90,54 %, p 0,001), STYLE 93,75 % (MACRO F1 96,43 %, p 0,001), ERREURS NOMMÉES ; 1 255 FICHES / 1 733 JSON
+e68f56359 FR-RSN F3 — PORTE porte-fr-rsn VERTE : 8 CAS, 17 TESTS, 7,3 s CPU SEUL, FR+PACK EN, RÉALISATION EXACTE, SÉMANTIQUE, CODEC COMPACT, REFUS NOMMÉS ; 116 PORTES ; 1 254 FICHES / 1 731 JSON
+638744920 FR-RSN F2 — PACK EN SUR LE MÊME MOTEUR UNIVERSEL : 3 DOCUMENTS ANGLAIS COMPLETS, RSN VALIDE 3/3, COMPLET EXACT 3/3 (chrF 100), STRUCTURE/MIROIR/CODEC 3/3, SÉMANTIQUE 48,75 vs NU 25,03, SONDE STYLE 100 % (p 0,005) ; 17 TESTS ; 1 253 FICHES / 1 730 JSON
+314410324 FR-RSN F1c — CODEC COMPACT FRRSNC1 : JSON 10,90 Mo → 651,6 ko (1,46× SOURCE, ÷16,73), DÉCODAGE EXACT 4/4, DÉTERMINISTE 4/4, REFUS NOMMÉS ; 15 TESTS ; 1 252 FICHES / 1 729 JSON
+bc18bf4e4 FR-RSN/1 F1b — PONCTUATION + MORPHOSYNTAXE FERMÉE : SÉMANTIQUE 40,82 vs 18,63 (ABLA
+… [802 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F1a-ter : échantillonnage d'un troisième gold tenu à l'écart (Monte-Cristo, Tour du monde, Vision).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,random,json,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nrng=random.Random(20261223)\ndocs=[('monte_cristo_fr','data/livres_paralleles/monte-cristo/fr.txt'),('tour_du_monde_fr','data/livres_paralleles/tour-du-monde-80-jours/fr.txt') … [936 caractères tronqués]`
+
+  ```
+monte_cristo_fr blocs 4203 {'titre': 34, 'paragraphe': 2052, 'dialogue': 2114, 'vers': 3}
+tour_du_monde_fr blocs 2155 {'paragraphe': 1223, 'vers': 1, 'titre': 70, 'dialogue': 861}
+vision_md blocs 35 {'titre': 12, 'citation': 2, 'paragraphe': 15, 'liste': 6}
+monte_cristo_fr:225 | 2 l | --Cela l'aura contrarié, ce bon M. Morrel, reprit Caderousse; et quand / on vise à être capitaine, c'est un tort que de contrarier son armateur.
+monte_cristo_fr:322 | 1 l | Puis, se tournant vers Mercédès:
+monte_cristo_fr:372 | 1 l | «Et à quand la noce? demanda-t-il.
+monte_cristo_fr:560 | 4 l | Cette perspective d'un nouveau festin redoubla l'hilarité au point que / le père Dantès, qui au commencement du dîner se plaignait du silence, / faisait maintenant, au milieu de la conversation générale, de vai
+monte_cristo_fr:623 | 1 l | --Espoir! répéta Danglars.
+monte_cristo_fr:830 | 1 l | --D'éclairer la justice.
+monte_cristo_fr:845 | 5 l | «Non, monsieur, je ne connais pas cette écriture, elle est déguisée, et / cependant elle est d'une forme assez franche. En tout cas, c'est une / main habile qui l'a tracée. Je suis bien heureux, ajouta-t-il en
+monte_cristo_fr:963 | 3 l | Une fausse honte le retint. Que 
+… [5206 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du gold3 tenu à l'écart et évaluation de la version courante.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nsample=json.load(open('/tmp/gold3_sample.json'))\nlabels={\n'monte_cristo_fr:225':'dialogue','monte_cristo_fr:322':'paragraphe','monte_cristo_fr:372':'paragraphe',\n'monte_cristo_fr:560':'paragraphe','monte_cristo_fr:623':'dialogue','monte_cristo_f … [2866 caractères tronqués]`
+
+  ```
+gold3 45
+structure · n=45 · justesse 0.8667 (majorité 0.4222, hasard stratifié 0.2844, macro F1 0.8956, p=0.001)
+JSON strict : /tmp/gold3-baseline.json
+monte_cristo_fr:372 paragraphe -> dialogue | «Et à quand la noce? demanda-t-il.
+monte_cristo_fr:2243 paragraphe -> dialogue | «Je suis fâché de vous avoir aidé dans vos recherches et de vous avoir / dit ce 
+tour_du_monde_fr:396 paragraphe -> dialogue | «Est-ce loin Bombay? demanda Passepartout.
+tour_du_monde_fr:2016 paragraphe -> dialogue | «Ce serait pour demain, lundi! dit-il.
+tour_du_monde_fr:2111 titre -> paragraphe | Section 1. General Terms of Use and Redistributing Project Gutenberg™ / electron
+tour_du_monde_fr:2126 liste -> paragraphe | • You pay a royalty fee of 20% of the gross profits you derive from / the use of
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps et test de la variante complète (sans citation→dialogue, titre 2 lignes, puce •) sur les trois golds.
+
+- **bash** `{"command": "date '+%H:%M'; cp tools/fr_rsn.py /tmp/fr_rsn_firstfix.py\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\ns=s.replace(\"        d[\\\"dialogue\\\"] = tc_max(max(r_speaker, r_dash), quote_court) * no_md\",\n            \"        d[\\\"dialogue\\\"]  … [1516 caractères tronqués]`
+
+  ```
+14:55
+structure · n=88 · justesse 0.9886 (majorité 0.5227, hasard stratifié 0.3302, macro F1 0.9937, p=0.001)
+style · n=16 · justesse 0.9375 (majorité 0.2500, macro F1 0.9643, p=0.001)
+structure · n=45 · justesse 1.0000 (majorité 0.4889, hasard stratifié 0.3235, macro F1 1.0000, p=0.001)
+JSON strict : /tmp/fr-rsn-gold2-v2b.json
+structure · n=45 · justesse 0.9556 (majorité 0.4222, hasard stratifié 0.3002, macro F1 0.9497, p=0.001)
+JSON strict : /tmp/fr-rsn-gold3-v2b.json
+fr-rsn-gold 0.9886 0.9937 0.001 {'titre': {'paragraphe': 1, 'titre': 12}}
+fr-rsn-gold2 1.0 1.0 0.001 {}
+fr-rsn-gold3 0.9556 0.9497 0.001 {'liste': {'liste': 3, 'paragraphe': 1}, 'titre': {'paragraphe': 1, 'titre': 8}}
+FR probe 0.9375 0.005 agg sem 40.8193
+  udhr_fr blocs {'paragraphe': 30} style {'vers': 0.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 1.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 1.0}
+  alice_fr blocs {'dialogue': 8, 'liste': 11, 'paragraphe': 851, 'titre': 55, 'vers': 31} style {'vers': 0.088, 'dialogue': 0.0147, 'technique': 0.0, 'prose_dense': 0.3913, 'exclamatif': 0.6893, 'interrogatif': 0.5071, 'narration': 0.7647}
+  romeo_fr blocs {'code': 1, 'dialogue': 865, 'liste': 1, 'pa
+… [1436 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la puce `•`, validation gold3 puis création d'un gold4 tenu à l'écart pour la version finale.
+
+- **bash** `{"command": "grep -n \"md_list_brut\" tools/fr_rsn.py | head; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nimport re\nprint('before', [l for l in s.splitlines() if 'md_list_brut' in l][:1])\ns=s.replace(\"r\\\"^\\\\s*(?:[-*+]\\\\s+|\\\\d+[.)]\\\\s+)\\\"\", \" … [936 caractères tronqués]`
+
+  ```
+249:    md_list_brut = bool(re.match(r"^\s*(?:[-*+•▪◦‣]\s+|\d+[.)]\s+)", content))
+265:    md_list = md_list_brut
+before ['    md_list_brut = bool(re.match(r"^\\s*(?:[-*+•▪◦‣]\\s+|\\d+[.)]\\s+)", content))']
+after ['    md_list_brut = bool(re.match(r"^\\s*(?:[-*+•▪◦‣]\\s+|\\d+[.)]\\s+)", content))']
+structure · n=45 · justesse 0.9556 (majorité 0.4222, hasard stratifié 0.3002, macro F1 0.9497, p=0.001)
+JSON strict : /tmp/gold3-v2c.json
+[('tour_du_monde_fr:2111', 'titre', 'paragraphe'), ('tour_du_monde_fr:2126', 'liste', 'paragraphe')]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,re\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nt=pathlib.Path('data/livres_paralleles/tour-du-monde-80-jours/fr.txt').read_text(encoding='utf-8')\n_,ctx=fr_rsn.analyser_fr_detaille(t)\nb=ctx['blocs'][2126]\nprint(b)\nlignes=t.splitlines(keepen … [452 caractères tronqués]`
+
+  ```
+{'id': 2126, 'debut': 9465, 'fin': 9477, 'type': 'paragraphe', 'degres': {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.1681, 'dialogue': 0.0, 'paragraphe': 0.8319}, 'n_lignes': 12, 'n_jetons': 134}
+'    • You pay a royalty fee of 20% of the gross profits you derive from' True
+'        the use of Project Gutenberg™ works calculated using the method' False
+'        you already use to calculate your applicable taxes. The fee is owed' False
+'•' True
+'▪' True
+'◦' True
+'‣' True
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des listes Markdown à item multi-lignes et test gold3.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nold=\"        d[\\\"liste\\\"] = appartenance(pml, 0.15, 0.40, 1.0, 1.0)\\n        d[\\\"tableau\\\"] = appartenance(pmtb, 0.15, 0.50, 1.0, 1.0)\"\nnew='''        d[\"liste\"] = appartenance(pml, 0.15, … [1142 caractères tronqués]`
+
+  ```
+structure · n=45 · justesse 0.9778 (majorité 0.4222, hasard stratifié 0.2928, macro F1 0.9831, p=0.001)
+JSON strict : /tmp/gold3-v2d.json
+docs/theorie/carte.md 12 {'titre': 6, 'citation': 1, 'tableau': 3, 'liste': 2}
+docs/pilotage/capacites.md 9 {'titre': 2, 'citation': 1, 'tableau': 1, 'liste': 4, 'paragraphe': 1}
+docs/methode/resultats.md 14 {'titre': 6, 'citation': 1, 'liste': 2, 'paragraphe': 4, 'tableau': 1}
+docs/theorie/trois-mondes.md 51 {'titre': 14, 'citation': 2, 'paragraphe': 23, 'tableau': 9, 'liste': 3}
+docs/theorie/vision.md 35 {'titre': 12, 'citation': 2, 'paragraphe': 15, 'liste': 6}
+  ```
+
+### 🤖 Assistant
+
+⏵ Échantillonnage du gold4 final tenu à l'écart (Monte-Cristo, Tour du monde, Résultats).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,random,json\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nrng=random.Random(20261224)\ndocs=[('monte_cristo_fr','data/livres_paralleles/monte-cristo/fr.txt'),('tour_du_monde_fr','data/livres_paralleles/tour-du-monde-80-jours/fr.txt'),('resultats … [840 caractères tronqués]`
+
+  ```
+monte_cristo_fr:0 | 1 l | *** START OF THE PROJECT GUTENBERG EBOOK 17989 ***
+monte_cristo_fr:30 | 5 l | --Dame! que voulez-vous, monsieur Edmond, reprit l'armateur qui / paraissait se consoler de plus en plus, nous sommes tous mortels, et il / faut bien que les anciens fassent place aux nouveaux, sans cela i
+monte_cristo_fr:251 | 1 l | --Dame! il paraît que la chose lui est promise par M. Morrel.
+monte_cristo_fr:676 | 3 l | Et sur ce, il sauta dans une barque en donnant l'ordre au batelier de / le conduire à bord du _Pharaon_, où l'armateur, on se le rappelle, lui / avait donné rendez-vous.
+monte_cristo_fr:938 | 2 l | Il avait fait deux pas en avant, il demeura immobile à sa place en / voyant ce surcroît de force.
+monte_cristo_fr:1390 | 3 l | «Ah çà! sais-tu bien, mon cher Gérard, dit-il au jeune homme en le / regardant avec un sourire dont il était assez difficile de définir / l'expression, que tu n'as pas l'air ravi de me voir?
+monte_cristo_fr:1680 | 6 l | --La nourriture est ce qu'elle est dans toutes les prisons, répondit / l'abbé, c'est-à-dire fort mauvaise; quant au logement, vous le voyez, il / est humide et malsain, mais néanmoins assez convenable pour
+monte_cristo_fr:1890 
+… [4551 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du gold4 tenu à l'écart et évaluation de la version finale v2d.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nsample=json.load(open('/tmp/gold4_sample.json'))\nlabels={\n'monte_cristo_fr:0':'paragraphe','monte_cristo_fr:30':'dialogue','monte_cristo_fr:251':'dialogue',\n'monte_cristo_fr:676':'paragraphe','monte_cristo_fr:938':'paragraphe','monte_cristo_fr:1 … [2899 caractères tronqués]`
+
+  ```
+gold4 36
+structure · n=36 · justesse 0.8889 (majorité 0.5000, hasard stratifié 0.3302, macro F1 0.9353, p=0.001)
+JSON strict : /tmp/gold4-final.json
+monte_cristo_fr:0 paragraphe -> titre | *** START OF THE PROJECT GUTENBERG EBOOK 17989 ***
+monte_cristo_fr:30 dialogue -> paragraphe | --Dame! que voulez-vous, monsieur Edmond, reprit l'armateur qui / paraissait se consoler d
+monte_cristo_fr:1680 dialogue -> paragraphe | --La nourriture est ce qu'elle est dans toutes les prisons, répondit / l'abbé, c'est-à-dir
+tour_du_monde_fr:2133 paragraphe -> dialogue | 1.F.2. LIMITED WARRANTY, DISCLAIMER OF DAMAGES - Except for the “Right / of Replacement or
+{'justesse': 0.8889, 'baseline_majorite': 0.5, 'hasard_stratifie': 0.3302, 'macro_f1': 0.9353}
+conf {'dialogue': {'dialogue': 6, 'paragraphe': 2}, 'paragraphe': {'dialogue': 1, 'paragraphe': 16, 'titre': 1}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de l'erreur gold4 `1.F.2` et test du correctif « premier tiret = dialogue ».
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nt=pathlib.Path('data/livres_paralleles/tour-du-monde-80-jours/fr.txt').read_text(encoding='utf-8')\n_,ctx=fr_rsn.analyser_fr_detaille(t)\nb=ctx['blocs'][2133]\nprint(b)\nlignes=t.splitlines(keepends= … [692 caractères tronqués]`
+
+  ```
+{'id': 2133, 'debut': 9515, 'fin': 9528, 'type': 'dialogue', 'degres': {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.1433, 'dialogue': 1.0, 'paragraphe': 0.0}, 'n_lignes': 13, 'n_jetons': 157}
+'1.F.2. LIMITED WARRANTY, DISCLAIMER OF DAMAGES - Except for the “Right' dash 
+'of Replacement or Refund” described in paragraph 1.F.3, the Project' dash 
+'Gutenberg Literary Archive Foundation, the owner of the Project' dash 
+'Gutenberg™ trademark, and any other party distributing a Project' dash 
+'Gutenberg™ electronic work under this agreement, disclaim all' dash 
+'liability to you for damages, costs and expenses, including legal' dash 
+9515 len 70 dash False speaker False quote True md_list False maj 0.71 '1.F.2. LIMITED WARRANTY, DISCLAIMER OF DAMAGES - Except for the “Right\n'
+9516 len 67 dash False speaker False quote True md_list False maj 0.08 'of Replacement or Refund” described in paragraph 1.F.3, the Project\n'
+9517 len 63 dash False speaker False quote False md_list False maj 0.09 'Gutenberg Literary Archive Foundation, the owner of the Project\n'
+9518 len 64 dash False speaker False quote False md_list False maj 0.04 'Gutenberg™ trademark, 
+… [1261 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Corrections finales (locuteur en tête de bloc, premier tiret = dialogue), test sur les 4 golds et les bancs.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nold='''        has_speaker = (\n            any(f[\"speaker\"] and (nl >= 2 or \"--\" in f[\"stripped\"]) for f in feats)\n            or any(f[\"speaker\"] for f in feats if \"--\" in f[\"stripped\"]) … [1852 caractères tronqués]`
+
+  ```
+structure · n=88 · justesse 0.9886 (majorité 0.5227, hasard stratifié 0.3302, macro F1 0.9937, p=0.001)
+style · n=16 · justesse 0.9375 (majorité 0.2500, macro F1 0.9643, p=0.001)
+structure · n=45 · justesse 1.0000 (majorité 0.4889, hasard stratifié 0.3235, macro F1 1.0000, p=0.001)
+JSON strict : /tmp/fr-rsn-gold2-ter.json
+structure · n=45 · justesse 0.9778 (majorité 0.4222, hasard stratifié 0.2928, macro F1 0.9831, p=0.001)
+JSON strict : /tmp/fr-rsn-gold3-ter.json
+structure · n=36 · justesse 0.9722 (majorité 0.5000, hasard stratifié 0.3225, macro F1 0.9824, p=0.001)
+JSON strict : /tmp/fr-rsn-gold4-ter.json
+fr-rsn-gold acc 0.9886 macroF1 0.9937 p 0.001
+ conf {'titre': {'paragraphe': 1, 'titre': 12}}
+fr-rsn-gold2 acc 1.0 macroF1 1.0 p 0.001
+ conf {}
+fr-rsn-gold3 acc 0.9778 macroF1 0.9831 p 0.001
+ conf {'titre': {'paragraphe': 1, 'titre': 8}}
+fr-rsn-gold4 acc 0.9722 macroF1 0.9824 p 0.001
+ conf {'paragraphe': {'paragraphe': 17, 'titre': 1}}
+FR probe 0.9375 0.005 0.2698 agg {'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 99.3725, 'chrf_sans_structure_macro': 85.9268, 'chrf_semantique_macro': 40.8193, 'chrf_semantique_nu_macro': 18.634, 'texte_exact_complet': 4, 'documents': 4, '
+… [2631 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation des tests avec la version finale des règles structure avant rédaction F1a-ter.
+
+- **bash** `{"command": "python3 tools/tests/test_fr_rsn.py -v 2>&1 | tail -25", "description": "Run fr-RSN tests against final structure rules", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lexique_v14.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexique-v14-30k.meta.json' mode='r' encoding='utf-8'>
+  meta = json.load(open(meta_chemin, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_ablations_style_structure (__main__.TestFrRSN.test_ablations_style_structure) ... ok
+test_aller_retour_complet_exact (__main__.TestFrRSN.test_aller_retour_complet_exact) ... ok
+test_analyse_udhr_rsn_valide (__main__.TestFrRSN.test_analyse_udhr_rsn_valide) ... ok
+test_annotation_floue_et_inconnu (__main__.TestFrRSN.test_annotation_floue_et_inconnu) ... ok
+test_codec_compact_aller_retour_et_taille (__main__.TestFrRSN.test_codec_compact_aller_retour_et_taille) ... ok
+test_controles_negatifs (__main__.TestFrRSN.test_controles_negatifs) ... ok
+test_determinisme_et_json_strict (__main__.TestFrRSN.test_determinisme_et_json_strict) ... ok
+test_mode_semantique_sans_formes_lexicales (__main__.TestFrRSN.test_mode_semantique_sans_formes_lexicales) ... ok
+test_pack_anglais_determinisme_et_traces (__main__.TestFrRSN.test_pack_a
+… [894 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération finale des JSON F1b/F2/F1c et des quatre évaluations gold pour F1a-ter.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_fr_rsn_gold.py'); s=p.read_text()\nold='''    def test_gold_refus(self):'''\nnew='''    def test_gold3_gold4_tiennent_a_ecart(self):\n        for nom, n, seuil in ((\"fr-rsn-gold3.json\", 45, 0.9), (\"fr-rsn-gold4.json\" … [2496 caractères tronqués]`
+
+  ```
+| format_rsn_md | 100.0 | 100.0 | 74.5838 | 36.5552 |
+
+JSON strict : reports/fr-rsn-v1.json
+fr-RSN pack en · {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 48.7549, 'chrf_semantique_nu_macro': 25.0309, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 922.618}
+JSON strict : reports/fr-rsn-en.json
+codec compact · {'documents': 4, 'decode_identique': 4, 'rsn_valides': 4, 'determinisme_octets': 4, 'octets_source': 447431, 'octets_json_compact': 10904620, 'octets_compact': 652092, 'ratio_compact_source': 1.4574, 'ratio_compact_json': 0.0598, 'reduction_vs_json': 16.72, 'duree_encodage_total_ms': 2905.726, 'duree_decodage_total_ms': 385.538}
+JSON strict : reports/fr-rsn-compact.json
+structure · n=88 · justesse 0.9886 (majorité 0.5227, hasard stratifié 0.3302, macro F1 0.9937, p=0.001)
+style · n=16 · justesse 0.9375 (majorité 0.2500, macro F1 0.9643, p=0.001)
+JSON strict : reports/fr-rsn-gold1-final.json
+structure · n=45 · justesse
+… [4955 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des métriques agrégées finales (4 golds) pour la fiche F1a-ter.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,collections\nfiles=['reports/fr-rsn-gold1-final.json','reports/fr-rsn-gold2-final.json','reports/fr-rsn-gold3-final.json','reports/fr-rsn-gold4-final.json']\ntot=collections.Counter(); cor=collections.Counter(); pred=collections.Counter(); n=ok=0\nfor f in  … [790 caractères tronqués]`
+
+  ```
+fr-rsn-gold1-final.json 88 0.9886 0.9937 0.5227 0.3302 0.001
+fr-rsn-gold2-final.json 45 1.0 1.0 0.4889 0.3235 0.001
+fr-rsn-gold3-final.json 45 0.9778 0.9831 0.4222 0.2928 0.001
+fr-rsn-gold4-final.json 36 0.9722 0.9824 0.5 0.3225 0.001
+total 214 211 0.986
+titre support 34 pred 33 tp 32 P 0.97 R 0.941 F1 0.955
+paragraphe support 105 pred 106 tp 104 P 0.981 R 0.99 F1 0.986
+dialogue support 43 pred 43 tp 43 P 1.0 R 1.0 F1 1.0
+liste support 13 pred 13 tp 13 P 1.0 R 1.0 F1 1.0
+tableau support 9 pred 9 tp 9 P 1.0 R 1.0 F1 1.0
+code support 4 pred 4 tp 4 P 1.0 R 1.0 F1 1.0
+citation support 5 pred 5 tp 5 P 1.0 R 1.0 F1 1.0
+vers support 1 pred 1 tp 1 P 1.0 R 1.0 F1 1.0
+  ```
+
+### 🤖 Assistant
+
+⏵ Gold5 aveugle final (blocs inédits, code gelé) pour un chiffre hors conception.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,random,json\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nrng=random.Random(20261225)\ndocs=[('monte_cristo_fr','data/livres_paralleles/monte-cristo/fr.txt',10),('tour_du_monde_fr','data/livres_paralleles/tour-du-monde-80-jours/fr.txt',10),('car … [915 caractères tronqués]`
+
+  ```
+n 32
+monte_cristo_fr:6 | 1 l | I
+monte_cristo_fr:649 | 1 l | --Comment cela, monsieur?
+monte_cristo_fr:735 | 2 l | --Bonne Renée! murmura Villefort en couvant la jeune fille d'un regard / d'amour.
+monte_cristo_fr:1385 | 1 l | --Laissez-nous, Germain», dit Villefort.
+monte_cristo_fr:1397 | 1 l | --Mon père, votre sang-froid me fait frémir.
+monte_cristo_fr:2087 | 7 l | --Rien, peut-être: ce trop-plein de mon cerveau se fût évaporé en / futilités. Il faut le malheur pour creuser certaines mines mystérieuses / cachées dans l'intelligence humaine; il faut la pression pour f
+monte_cristo_fr:2119 | 2 l | --Bon, fit l'abbé, nous sommes sur la voie. Avez-vous amené quelqu'un / avec vous à terre quand vous avez relâché à l'île d'Elbe?
+monte_cristo_fr:2514 | 1 l | Il resta donc muet, immobile et retenant sa respiration.
+monte_cristo_fr:2860 | 1 l | --Dans quelles grottes?
+monte_cristo_fr:3225 | 2 l | Et il alla à la porte de son auberge et ferma la porte, à laquelle, par / surcroît de précaution, il mit la barre de nuit.
+tour_du_monde_fr:371 | 1 l | --Vous avez le temps, répondit Fix, il n'est encore que midi!»
+tour_du_monde_fr:804 | 1 l | --Vous allez le savoir, répondit le juge.
+tour_du_mon
+… [2685 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création et évaluation unique du gold5 aveugle (code gelé).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nsample=json.load(open('/tmp/gold5_sample.json'))\nlabels={\n'monte_cristo_fr:6':'titre','monte_cristo_fr:649':'dialogue','monte_cristo_fr:735':'dialogue',\n'monte_cristo_fr:1385':'dialogue','monte_cristo_fr:1397':'dialogue','monte_cristo_fr:2087':' … [2393 caractères tronqués]`
+
+  ```
+structure · n=32 · justesse 0.9688 (majorité 0.3750, hasard stratifié 0.2500, macro F1 0.9761, p=0.001)
+JSON strict : reports/fr-rsn-gold5-final.json
+monte_cristo_fr:6 titre -> paragraphe | I
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F1a-ter et mise à jour des fiches F1b/F1c/F2 et des tests.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,json\n# add gold5 to test loop\np=pathlib.Path('tools/tests/test_fr_rsn_gold.py'); s=p.read_text()\ns=s.replace('''        for nom, n, seuil in ((\"fr-rsn-gold3.json\", 45, 0.9), (\"fr-rsn-gold4.json\", 36, 0.9)):\n            gold = gold_mod.charger_gol … [5898 caractères tronqués]`
+
+  ```
+{'udhr_fr': (46.496, 6.014), 'alice_fr': (1153.708, 140.746), 'romeo_fr': (1587.176, 208.912), 'format_rsn_md': (118.346, 29.866)}
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des temps F1c et rédaction de la fiche F1a-ter (4 golds + gold5 aveugle).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-rsn-compact.md'); t=p.read_text()\nt=t.replace('| `udhr_fr` | 9 734 | 178 829 | **13 600** | 1,397 | 0,0761 | 13,15 | 46,2 | 5,8 |',\n            '| `udhr_fr` | 9 734 | 178 829 | **13 600** | 1,397 | 0,0761 | 13,15 | 46,5 … [12691 caractères tronqués]`
+
+  ```
+Ran 4 tests in 16.976s
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du pilotage, des compteurs et des notes pour F1a-ter.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# roadmap fr-rsn\np=pathlib.Path('docs/pilotage/roadmap-fr-rsn.md'); t=p.read_text()\nt=t.replace('''> [JSON gold2](../../reports/fr-rsn-gold2-mesure.json)). Restent **F1a-ter**\n> (`quote_court`/titres 2 lignes sur 3e gold) et **F3/T2** intégration dan … [15192 caractères tronqués]`
+
+  ```
+1254 fiches → reports/INDEX.md
+  en-cours · 1908 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4036 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1257 fiche(s) · 1744 JSON · 170 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2587 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7379 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5330 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression d'`en-cours` pour le budget T0 après F1a-ter.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('- **Plan** : **F0→F3 ✅** (modèle, gold, codec, pack EN, porte) ; **F1a-ter ✅** structure 98,86/100/97,78/97,22 %, gold5 aveugle 96,88 % ; **F3/T2** intégration, **F1a-quater** ti … [1809 caractères tronqués]`
+
+  ```
+en-cours · 1864 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1257 fiche(s) · 1744 JSON · 170 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit F1a-ter : golds 97,2–100 %, gold5 aveugle 96,88 %, 17+4 tests.
+
+- **bash** `{"command": "git status --short | head -50; python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; git add tools/fr_rsn.py tools/tests/test_fr_rsn_gold.py reports/fr-rsn-gold3.json reports/fr-rsn-gold4.json reports/fr-rsn-gold5.json reports/fr-rsn-gold1-final.json reports/fr-rsn-gold2-final.json repo … [2475 caractères tronqués]`

@@ -2,7 +2,7 @@
 
 > **Ligne de roadmap** : **F1a** (fr-RSN, gold structure/style déclaré) · **Date** : 2026-12-21
 > **Suite** : le correctif ciblé `--`/listes et le gold tenu à l'écart sont dans
-> [`rapport-fr-rsn-gold-bis.md`](rapport-fr-rsn-gold-bis.md) (gold1 89,77 %, gold2 93,33 %) ;
+> [`rapport-fr-rsn-gold-bis.md`](rapport-fr-rsn-gold-bis.md) (gold1 89,77 %, gold2 93,33 %) et la version finale dans [`rapport-fr-rsn-gold-ter.md`](rapport-fr-rsn-gold-ter.md) ;
 > cette fiche reste la baseline avant correctif.
 > **Verdict** : ✅ **le détecteur flou gelé — aucune règle ajustée sur le gold — obtient
 > 87,50 % de justesse sur 88 blocs de structure** (77/88 ; majorité 52,27 % ; hasard stratifié
