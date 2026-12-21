@@ -53,6 +53,7 @@ import argparse
 import collections
 import hashlib
 import json
+import lzma
 import math
 import pathlib
 import random
@@ -1200,6 +1201,170 @@ def charger_table(chemin) -> dict:
     return _normaliser_table(obj)
 
 
+# --------------------------------------------------------------------------- codec compact RSN
+
+MAGIE_COMPACT = b"FRRSNC1"       # 7 octets
+VERSION_COMPACT = 1              # 1 octet
+ENTETE_COMPACT = len(MAGIE_COMPACT) + 1 + 32   # magie + version + sha256 du JSON canonique
+
+
+def encoder_compact(doc: dict, preset: int = 6) -> bytes:
+    """Encode un document RSN fr-RSN en conteneur compact autonome.
+
+    Format : `MAGIE (7) || version (1) || sha256(JSON canonique) (32) || LZMA(JSON)`.
+    Le JSON canonique est `sort_keys=True, separators=(",", ":"), allow_nan=False` ;
+    LZMA est déterministe (preset 6 par défaut). Le document est vérifié par
+    `rsn_codec.verifier` avant encodage.
+    """
+    if not isinstance(doc, dict):
+        raise RefusFrRSN("FR_RSN_DOC", "document RSN attendu")
+    refus = rsn_codec.verifier(doc)
+    if refus:
+        raise RefusFrRSN("FR_RSN_DOC", ",".join(refus))
+    try:
+        brut = json.dumps(doc, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError) as e:
+        raise RefusFrRSN("FR_RSN_JSON", f"JSON impossible : {e}") from e
+    empreinte = hashlib.sha256(brut).digest()
+    charge = lzma.compress(brut, preset=preset)
+    return MAGIE_COMPACT + bytes([VERSION_COMPACT]) + empreinte + charge
+
+
+def decoder_compact(blob: bytes) -> dict:
+    """Décode un conteneur compact fr-RSN, vérifie empreinte, JSON et RSN ; refuse sinon."""
+    if not isinstance(blob, (bytes, bytearray)):
+        raise RefusFrRSN("FR_RSN_COMPACT_MAGIC", "conteneur compact attendu (octets)")
+    blob = bytes(blob)
+    if len(blob) < ENTETE_COMPACT or not blob.startswith(MAGIE_COMPACT):
+        raise RefusFrRSN("FR_RSN_COMPACT_MAGIC", "magie fr-RSN absente ou conteneur tronqué")
+    version = blob[len(MAGIE_COMPACT)]
+    if version != VERSION_COMPACT:
+        raise RefusFrRSN("FR_RSN_COMPACT_VERSION", f"version compacte inconnue : {version}")
+    empreinte = blob[len(MAGIE_COMPACT) + 1:ENTETE_COMPACT]
+    charge = blob[ENTETE_COMPACT:]
+    try:
+        brut = lzma.decompress(charge)
+    except lzma.LZMAError as e:
+        raise RefusFrRSN("FR_RSN_COMPACT_LZMA", f"flux LZMA illisible : {e}") from e
+    if hashlib.sha256(brut).digest() != empreinte:
+        raise RefusFrRSN("FR_RSN_COMPACT_SHA256", "empreinte du JSON canonique différente")
+
+    def _refuse(x):
+        raise RefusFrRSN("FR_RSN_COMPACT_JSON", f"constante JSON non standard : {x!r}")
+
+    try:
+        doc = json.loads(brut.decode("utf-8"), parse_constant=_refuse)
+    except RefusFrRSN:
+        raise
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise RefusFrRSN("FR_RSN_COMPACT_JSON", f"JSON illisible : {e}") from e
+    if not isinstance(doc, dict):
+        raise RefusFrRSN("FR_RSN_COMPACT_JSON", "document JSON non objet")
+    refus = rsn_codec.verifier(doc)
+    if refus:
+        raise RefusFrRSN("FR_RSN_DOC", ",".join(refus))
+    return doc
+
+
+def mesurer_codec(work: pathlib.Path | None = None) -> dict:
+    """Banc du codec compact sur les 4 documents du banc fr-RSN."""
+    docs_res = []
+    for doc_id, rel, genre in DOCS_BANC:
+        chemin = pathlib.Path(rel)
+        if not chemin.is_absolute():
+            chemin = RACINE / chemin
+        texte = chemin.read_text(encoding="utf-8")
+        doc, _ = analyser_fr_detaille(texte)
+        brut = json.dumps(doc, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode("utf-8")
+        t0 = time.perf_counter()
+        blob = encoder_compact(doc)
+        t_enc = time.perf_counter() - t0
+        t0 = time.perf_counter()
+        doc2 = decoder_compact(blob)
+        t_dec = time.perf_counter() - t0
+        blob2 = encoder_compact(doc)
+        corruption = {}
+        for nom, modif in (
+            ("magie", lambda b: b"X" + b[1:]),
+            ("version", lambda b: b[:len(MAGIE_COMPACT)] + bytes([99]) + b[len(MAGIE_COMPACT) + 1:]),
+            ("empreinte", lambda b: b[:ENTETE_COMPACT - 1] + bytes([b[ENTETE_COMPACT - 1] ^ 1]) + b[ENTETE_COMPACT:]),
+            ("charge", lambda b: b[:-1] + bytes([b[-1] ^ 1])),
+            ("tronque", lambda b: b[:ENTETE_COMPACT - 5]),
+        ):
+            try:
+                decoder_compact(modif(blob))
+                corruption[nom] = "accepté!"
+            except RefusFrRSN as e:
+                corruption[nom] = e.code
+        # JSON valide mais RSN invalide, avec empreinte recalculée
+        faux = b'{"format":"RSN","version":0}'
+        faux_blob = (MAGIE_COMPACT + bytes([VERSION_COMPACT])
+                     + hashlib.sha256(faux).digest() + lzma.compress(faux, preset=6))
+        try:
+            decoder_compact(faux_blob)
+            corruption["rsn_invalide"] = "accepté!"
+        except RefusFrRSN as e:
+            corruption["rsn_invalide"] = e.code
+        if work is not None:
+            work.mkdir(parents=True, exist_ok=True)
+            (work / f"{doc_id}.frrsn").write_bytes(blob)
+        docs_res.append({
+            "id": doc_id, "chemin": rel, "genre": genre,
+            "octets_source": len(texte.encode("utf-8")),
+            "octets_json_compact": len(brut),
+            "octets_compact": len(blob),
+            "ratio_compact_json": round(len(blob) / max(1, len(brut)), 4),
+            "ratio_compact_source": round(len(blob) / max(1, len(texte.encode("utf-8"))), 4),
+            "reduction_vs_json": round(len(brut) / max(1, len(blob)), 2),
+            "sha256_source": _sha256_texte(texte),
+            "sha256_json_compact": hashlib.sha256(brut).hexdigest(),
+            "sha256_compact": hashlib.sha256(blob).hexdigest(),
+            "decode_identique": doc2 == doc,
+            "rsn_valide": rsn_codec.verifier(doc2) == [],
+            "determinisme_octets": blob == blob2,
+            "duree_encodage_ms": round(t_enc * 1000, 3),
+            "duree_decodage_ms": round(t_dec * 1000, 3),
+            "refus_corruption": corruption,
+        })
+    total_src = sum(d["octets_source"] for d in docs_res)
+    total_json = sum(d["octets_json_compact"] for d in docs_res)
+    total_cmp = sum(d["octets_compact"] for d in docs_res)
+    return {
+        "schema": "drave.fr-rsn-compact", "version": 1,
+        "date": __import__("datetime").date.today().isoformat(),
+        "modele": VERSION_MODELE,
+        "format": {
+            "magie": MAGIE_COMPACT.decode("ascii"), "version": VERSION_COMPACT,
+            "entete_octets": ENTETE_COMPACT, "compression": "LZMA preset 6 (stdlib)",
+            "checksum": "sha256 du JSON canonique (integrite, pas signature)",
+            "json_canonique": "sort_keys=True, separators=(',', ':'), allow_nan=False",
+        },
+        "documents": docs_res,
+        "agregat": {
+            "documents": len(docs_res),
+            "decode_identique": sum(1 for d in docs_res if d["decode_identique"]),
+            "rsn_valides": sum(1 for d in docs_res if d["rsn_valide"]),
+            "determinisme_octets": sum(1 for d in docs_res if d["determinisme_octets"]),
+            "octets_source": total_src,
+            "octets_json_compact": total_json,
+            "octets_compact": total_cmp,
+            "ratio_compact_source": round(total_cmp / max(1, total_src), 4),
+            "ratio_compact_json": round(total_cmp / max(1, total_json), 4),
+            "reduction_vs_json": round(total_json / max(1, total_cmp), 2),
+            "duree_encodage_total_ms": round(sum(d["duree_encodage_ms"] for d in docs_res), 3),
+            "duree_decodage_total_ms": round(sum(d["duree_decodage_ms"] for d in docs_res), 3),
+        },
+        "limites": [
+            "Conteneur de stockage/transport, pas un codec sémantique : le JSON canonique reste la forme analysable.",
+            "Le sha256 est une intégrité, pas une signature : un attaquant qui réécrit le JSON et l'empreinte peut fabriquer un autre conteneur cohérent.",
+            "LZMA preset 6 est un choix (taille/latence) ; la latence CPU est mesurée sur ce banc, pas sur un téléphone.",
+            "Quatre documents français seulement ; le codec ne réduit pas la charge d'analyse."
+        ],
+    }
+
+
 # --------------------------------------------------------------------------- métriques et banc
 
 
@@ -1756,6 +1921,9 @@ def _main(argv=None) -> int:
     ap.add_argument("--langue", default="fr")
     ap.add_argument("--construire-table", metavar="TEXTE",
                     help="construire une table de réalisation (atome|POS → forme) depuis un texte")
+    ap.add_argument("--compacter", metavar="DOC", help="encoder un document RSN en conteneur compact")
+    ap.add_argument("--decompacter", metavar="BLOB", help="décoder un conteneur compact en document RSN")
+    ap.add_argument("--mesurer-codec", action="store_true", help="mesurer le codec compact sur le banc")
     ap.add_argument("--mesurer", action="store_true", help="lancer le banc complet")
     ap.add_argument("--json", default=str(RACINE / "reports/fr-rsn.json"))
     ap.add_argument("--work", help="répertoire de travail (documents RSN complets)")
@@ -1795,6 +1963,35 @@ def _main(argv=None) -> int:
                 pathlib.Path(a.sortie).write_text(texte_json, encoding="utf-8")
             else:
                 sys.stdout.write(texte_json)
+            return 0
+        if a.compacter:
+            doc = json.loads(pathlib.Path(a.compacter).read_text(encoding="utf-8"))
+            blob = encoder_compact(doc)
+            if a.sortie:
+                pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
+                pathlib.Path(a.sortie).write_bytes(blob)
+            else:
+                sys.stdout.write(json.dumps({
+                    "octets_compact": len(blob), "sha256_compact": hashlib.sha256(blob).hexdigest(),
+                    "format": "FRRSNC1",
+                }, ensure_ascii=False) + "\n")
+            return 0
+        if a.decompacter:
+            doc = decoder_compact(pathlib.Path(a.decompacter).read_bytes())
+            texte = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            if a.sortie:
+                pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
+                pathlib.Path(a.sortie).write_text(texte + "\n", encoding="utf-8")
+            else:
+                sys.stdout.write(texte + "\n")
+            return 0
+        if a.mesurer_codec:
+            work = pathlib.Path(a.work) if a.work else None
+            res = mesurer_codec(work=work)
+            chemin = pathlib.Path(a.json)
+            _ecrire_json_strict(chemin, res)
+            print(f"codec compact · {res['agregat']}")
+            print(f"JSON strict : {chemin}")
             return 0
         if a.mesurer:
             work = pathlib.Path(a.work) if a.work else None

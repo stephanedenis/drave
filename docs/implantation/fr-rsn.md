@@ -123,6 +123,17 @@ Refus nommés (`RefusFrRSN.code`) : `FR_RSN_TEXTE`, `FR_RSN_LANGUE`, `FR_RSN_DOC
 invalide, hash faux), `FR_RSN_MODE`, `FR_RSN_STRUCTURE`, `FR_RSN_LINGUISTIQUE`,
 `FR_RSN_TABLE`, `FR_RSN_CORPS`, `FR_RSN_CORPUS`, `FR_RSN_TRAIN`.
 
+## 5 bis. Le codec compact
+
+`encoder_compact(doc)` / `decoder_compact(blob)` enveloppent le JSON canonique dans
+`FRRSNC1` : `magie "FRRSNC1" (7 o) || version 1 (1 o) || sha256(JSON canonique) (32 o) ||
+LZMA(JSON canonique, preset 6)`. Le décodage vérifie magie, version, flux LZMA, empreinte,
+JSON strict et `rsn_codec.verifier` ; il refuse nommément
+`FR_RSN_COMPACT_MAGIC`, `FR_RSN_COMPACT_VERSION`, `FR_RSN_COMPACT_LZMA`,
+`FR_RSN_COMPACT_SHA256`, `FR_RSN_COMPACT_JSON`, `FR_RSN_DOC`. CLI : `--compacter`,
+`--decompacter`, `--mesurer-codec`. C'est un conteneur de stockage/transport exact, pas un
+codec sémantique ; l'empreinte est une intégrité, pas une signature.
+
 ## 6. Frontières et extension à une autre langue
 
 - **Universel** : `analyser_structure_style(texte)` n'importe ni lexique ni POS français ;

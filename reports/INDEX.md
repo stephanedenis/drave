@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1248 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1249 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1137,6 +1137,7 @@
 | [rapport-routeur-m1-m2.md](rapport-routeur-m1-m2.md) | B23 — routeur M1→M2 : gagne sur les espaces, perd sur les typos |
 | [rapport-rsn-atomes.md](rapport-rsn-atomes.md) | Le corps RSN à deux identités — le sac exact et l'ordre exact |
 | [rapport-rsn-blocs.md](rapport-rsn-blocs.md) | N6.6f — le moteur DRVM exécute les blocs `identite` et `flou` : document RSN valide, trace déterministe, 11/11 contrôles |
+| [rapport-rsn-compact.md](rapport-rsn-compact.md) | Codec compact fr-RSN (F1c) — le JSON de 10,90 Mo tombe à 651,6 ko (1,46× la source), aller-retour exact |
 | [rapport-rsn-comparables.md](rapport-rsn-comparables.md) | La RSN à trois niveaux — les travaux comparables |
 | [rapport-rsn-manifeste-rust.md](rapport-rsn-manifeste-rust.md) | N6.6f suite — section `rsn` du manifeste DRVM et blocs `identite`/`flou` exécutés par le moteur Rust |
 | [rapport-rsn-preuve-rust.md](rapport-rsn-preuve-rust.md) | N6.6f suite — le noyau CIC porté en Rust : le bloc `preuve` exécuté par `drave-core` |

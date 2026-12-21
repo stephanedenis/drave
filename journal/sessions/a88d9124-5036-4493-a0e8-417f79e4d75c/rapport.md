@@ -7,12 +7,12 @@
 | Identifiant | `a88d9124-5036-4493-a0e8-417f79e4d75c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 14:10 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 10 |
-| Appels d'outils | 26 |
-| Fichiers touchés | 0 |
-| Commandes | 18 |
+| Messages | 33 |
+| Appels d'outils | 65 |
+| Fichiers touchés | 2 |
+| Commandes | 54 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — lance une instance de drave autonome (sans internet) avec une interface chat en web
 
-*26 appels d'outils.* Actions notables :
+*65 appels d'outils.* Actions notables :
 
 - bash — List repository root and docs directory
 - grep
@@ -41,11 +41,11 @@
 - bash — Check offline work directory and search chat UI references
 - bash — Inspect local chat scripts
 - bash — Search docs and tools for local chat references
-- … et 7 autres
+- … et 45 autres
 
 **Synthèse produite :**
 
-⏵ Vérification des processus, de l'UI existante et des scripts hors-ligne disponibles
+⏵ Documentation de la commande de lancement et vérification des portes documentaires
 
 ## 3. Travail accompli
 
@@ -53,6 +53,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `tools/chat_web.py` | 1 | 0 |
+| `tools/tests/test_chat_web.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -74,6 +76,29 @@
 - **T1** Inspect agent-local scripts and config
 - **T1** Review offline reports for interface plans
 - **T1** Inspect local harness internals
+- **T1** Read harness execution loop and CLI
+- **T1** Check GPU usage, memory, llama-server version
+- **T1** Inspect offline demo and port script
+- **T1** Find harness usages and tests
+- **T1** Inspect prior 30B harness logs and args
+- **T1** Inspect harness benchmark configuration
+- **T1** Inspect sandbox and unshare availability
+- **T1** Check tests referencing static UI files
+- **T1** Check roadmap for offline/chat web entries
+- **T1** Inspect agent-local benchmark and project config
+- **T1** Check DSH CLI and autonomous work launcher
+- **T1** Search for DSH web usage and running processes
+- **T1** Check DSH web options and profile directory
+- **T1** Check running servers and candidate files
+- **T1** Inspect DSH local and web profiles
+- **T1** Find agent-local documentation and reports
+- **T1** Inspect existing DSH web process
+- **T1** Show harness lines for targeted edits
+- **T1** Verify candidate ports are free
+- **T1** Add optional event callback to harness and test
+- **T1** Apply harness callback patch and verify tests
+- **T1** Fix and run new chat web tests
+- … et 14 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -102,6 +127,35 @@
 - **T1** `- **Prochaine action** : R31 supervision de lecture + refus conditionné (codes hors gist) et curriculum/checkpoints ; N2 40k/curriculum + vérifier `test ≤ val` ; N1 lr/contrastif ou 24k pour viser 50 `
 - **T1** `- **Chiffre** : 30B **11/12 (91,7 %, 21,8 s)** ; 0.6B **4/12 (33,3 %, 25,3 s CPU)** ; oracle **12/12 (0,12 s)** ; vide **0/12 (0,05 s)** ; 30B réussit les 10 tâches synthétiques sauf `editer_ajout`, e`
 - **T1** `- **Ce qui pourrait le rendre faux** : 8 tâches synthétiques + 2 tâches réelles seulement, une seule graine déterministe (température 0), pas de corpus réel long ; oracle = plomberie, pas un modèle ; `
+- **T1** `0.07.645.595 I slot print_timing: id  3 | task 0 | prompt eval time =     328.12 ms /   419 tokens (    0.78 ms per token,  1276.99 tokens per second)`
+- **T1** `0.07.645.601 I slot print_timing: id  3 | task 0 |        eval time =     414.01 ms /    19 tokens (   21.79 ms per token,    45.89 tokens per second)`
+- **T1** `0.07.645.603 I slot print_timing: id  3 | task 0 |       total time =     742.13 ms /   438 tokens`
+- **T1** `0.08.045.180 I slot print_timing: id  3 | task 20 | prompt eval time =     105.26 ms /    57 tokens (    1.85 ms per token,   541.53 tokens per second)`
+- **T1** `0.08.045.192 I slot print_timing: id  3 | task 20 |        eval time =     278.14 ms /    13 tokens (   21.40 ms per token,    46.74 tokens per second)`
+- **T1** `0.08.045.227 I slot print_timing: id  3 | task 20 |       total time =     383.40 ms /    70 tokens`
+- **T1** `0.08.588.393 I slot print_timing: id  3 | task 34 | prompt eval time =      76.65 ms /    23 tokens (    3.33 ms per token,   300.05 tokens per second)`
+- **T1** `0.08.588.401 I slot print_timing: id  3 | task 34 |        eval time =     450.55 ms /    24 tokens (   18.77 ms per token,    53.27 tokens per second)`
+- **T1** `0.08.588.403 I slot print_timing: id  3 | task 34 |       total time =     527.20 ms /    47 tokens`
+- **T1** `0.09.106.210 I slot print_timing: id  3 | task 59 | prompt eval time =     109.19 ms /    57 tokens (    1.92 ms per token,   522.02 tokens per second)`
+- **T1** `0.09.106.218 I slot print_timing: id  3 | task 59 |        eval time =     390.65 ms /    19 tokens (   20.56 ms per token,    48.64 tokens per second)`
+- **T1** `0.06.693.746 I slot print_timing: id  3 | task 0 | prompt eval time =     122.93 ms /    14 tokens (    8.78 ms per token,   113.89 tokens per second)`
+- **T1** `0.06.693.754 I slot print_timing: id  3 | task 0 |        eval time =      52.22 ms /     2 tokens (   26.11 ms per token,    38.30 tokens per second)`
+- **T1** `0.06.693.756 I slot print_timing: id  3 | task 0 |       total time =     175.14 ms /    16 tokens`
+- **T1** `docs/pilotage/roadmap.md:27:1. **Priorité T — traduction RSN/Gutenberg (nouvelle priorité 21/12)** : l'audit [`rapport-rsn-traduction-gutenberg`](../../reports/rapport-rsn-traduction-gutenberg.md) con`
+- **T1** `docs/pilotage/backlog/I10-interfaces.md:4:> **Ligne de roadmap** : I0.5 · **Résultat** : [`rapport-i10-interfaces.md`](../../../reports/rapport-i10-interfaces.md) — parité console/API 12/12, refus 4/4`
+- **T1** `27:1. **Priorité T — traduction RSN/Gutenberg (nouvelle priorité 21/12)** : l'audit [`rapport-rsn-traduction-gutenberg`](../../reports/rapport-rsn-traduction-gutenberg.md) conclut **non mature** pour `
+- **T1** `28-2. **F — fr-RSN (nouvelle ligne 21/12)** : modèle linguistique **fr-RSN** en logique floue **CPU**, sans n-gramme : analyse de **documents complets** `fr→RSN` (structure et style universels flous +`
+- **T1** `30-4. **A5.4 — reporté (décision humaine 19/12)** : acquis horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2, P2-lite/M2/M2b ; **ne pas attendre le lien 40G** (NIC/AOC/optique, intervention matéri`
+- **T1** `31-5. **Qualité N/R** : N1 20× **8k 2 graines** (16/61 F1 0,5225 ; 14/61 F1 0,5165) ; **16k 2 graines : reel 19/61 F1 0,5358 et 18/61 F1 0,560 (moyenne 18,5/61, F1 0,548), nature 48/45, externe 51/53,`
+- **T1** `{"nom": "calcul", "prompt": "Combien font 17 × 23 ? Réponds par le nombre.",`
+- **T1** `[still running after 60000ms; moved to background job bash-30]`
+- **T1** `0.16.989.852 I slot print_timing: id  0 | task 0 | prompt eval time =    1184.72 ms /   416 tokens (    2.85 ms per token,   351.14 tokens per second)`
+- **T1** `0.16.989.860 I slot print_timing: id  0 | task 0 |        eval time =     330.25 ms /    19 tokens (   17.38 ms per token,    57.53 tokens per second)`
+- **T1** `0.16.989.863 I slot print_timing: id  0 | task 0 |       total time =    1514.97 ms /   435 tokens`
+- **T1** `0.17.332.137 I slot print_timing: id  0 | task 20 | prompt eval time =     101.08 ms /    57 tokens (    1.77 ms per token,   563.89 tokens per second)`
+- **T1** `0.17.332.153 I slot print_timing: id  0 | task 20 |        eval time =     223.37 ms /    13 tokens (   17.18 ms per token,    58.20 tokens per second)`
+- **T1** `0.17.332.155 I slot print_timing: id  0 | task 20 |       total time =     324.45 ms /    70 tokens`
+- **T1** `curl: (7) Failed to connect to 127.0.0.1:21053 after 0 ms: Could not connect to server`
 
 ## 5. Erreurs rencontrées
 

@@ -4772,3 +4772,136 @@ journal/sessions/a1801d4d-74cf-
 ⏵ Commit F1b : fr-rsn/1, sémantique 40,82, 14 tests.
 
 - **bash** `{"command": "git add tools/fr_rsn.py tools/tests/test_fr_rsn.py reports/fr-rsn-v1.json reports/rapport-modele-fr-rsn-v1.md reports/INDEX.md docs/implantation/fr-rsn.md docs/pilotage/roadmap-fr-rsn.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md docs/pilotage/capacites.md journal/2026-12-21/REA … [1548 caractères tronqués]`
+
+  ```
+[s/v7 bc18bf4e4] FR-RSN/1 F1b — PONCTUATION + MORPHOSYNTAXE FERMÉE : SÉMANTIQUE 40,82 vs 18,63 (ABLATION NU), 4/4 COMPLETS EXACTS, 4/4 RSN VALIDES, 4/4 LIGNES, ATOMES 1,000, HASH CORPS INCHANGÉ ; 14 TESTS ; 1 251 FICHES / 1 728 JSON
+ 30 files changed, 9087 insertions(+), 135 deletions(-)
+ create mode 100644 journal/sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md
+ create mode 100644 journal/sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/digest.md
+ create mode 100644 journal/sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/rapport.md
+ create mode 100644 journal/sessions/ff6a465c-a1c6-40c2-bbe3-b58174d85e38/digest.md
+ create mode 100644 journal/sessions/ff6a465c-a1c6-40c2-bbe3-b58174d85e38/rapport.md
+ create mode 100644 reports/fr-rsn-v1.json
+ create mode 100644 reports/rapport-modele-fr-rsn-v1.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F1c : mesure des tailles compressées du JSON RSN (zlib/lzma/bz2) avant choix du codec compact.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,zlib,lzma,bz2,time,json\nfiles=list(pathlib.Path('work/fr-rsn-v1').glob('*.rsn.json'))\nfor p in files:\n raw=p.read_bytes()\n # compact canonical from file would be larger indent; decode/reencode compact\n obj=json.loads(raw); compact=json.dumps(obj,ens … [713 caractères tronqués]`
+
+  ```
+udhr_fr.rsn.json srcfile 329139 compact 178829 zlib 20178 0.113 11.2 ms lzma 13560 0.076 43.4 ms bz2 13920 0.078 21.2 ms
+alice_fr.rsn.json srcfile 7969067 compact 4380528 zlib 407262 0.093 388.3 ms lzma 262652 0.06 1086.0 ms bz2 295825 0.068 738.7 ms
+romeo_fr.rsn.json srcfile 10658035 compact 5843424 zlib 548410 0.094 543.9 ms lzma 346492 0.059 1486.5 ms bz2 401201 0.069 1006.9 ms
+format_rsn_md.rsn.json srcfile 912936 compact 500693 zlib 47339 0.095 39.0 ms lzma 28716 0.057 105.1 ms bz2 32592 0.065 77.7 ms
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation du codec compact RSN (LZMA + empreinte + refus nommés) et de son banc.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\n# add lzma import\ns=s.replace('import json\\nimport math\\n','import json\\nimport lzma\\nimport math\\n')\n# add codec functions before metrics section\nmarker='# ------------------------------------ … [11280 caractères tronqués]`
+
+  ```
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Test du codec compact et mesures de taille/latence sur le banc.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,time,json\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nt=pathlib.Path('data/udhr/_fra.txt').read_text(encoding='utf-8'); doc=fr_rsn.analyser_fr(t)\nblob=fr_rsn.encoder_compact(doc); doc2=fr_rsn.decoder_compact(blob)\nraw=json.dumps(doc,ensure_a … [1149 caractères tronqués]`
+
+  ```
+json 178829 compact 13600 ratio 0.0761 decode True det True
+magie FR_RSN_COMPACT_MAGIC
+version FR_RSN_COMPACT_VERSION
+sha FR_RSN_COMPACT_SHA256
+charge FR_RSN_COMPACT_LZMA
+tronque FR_RSN_COMPACT_MAGIC
+codec compact · {'documents': 4, 'decode_identique': 4, 'rsn_valides': 4, 'determinisme_octets': 4, 'octets_source': 447431, 'octets_json_compact': 10903474, 'octets_compact': 651580, 'ratio_compact_source': 1.4563, 'ratio_compact_json': 0.0598, 'reduction_vs_json': 16.73, 'duree_encodage_total_ms': 3286.484, 'duree_decodage_total_ms': 390.053}
+JSON strict : /tmp/fr-rsn-codec.json
+{'documents': 4, 'decode_identique': 4, 'rsn_valides': 4, 'determinisme_octets': 4, 'octets_source': 447431, 'octets_json_compact': 10903474, 'octets_compact': 651580, 'ratio_compact_source': 1.4563, 'ratio_compact_json': 0.0598, 'reduction_vs_json': 16.73, 'duree_encodage_total_ms': 3286.484, 'duree_decodage_total_ms': 390.053}
+udhr_fr 9734 178829 13600 1.3972 0.0761 13.15 50.824 6.661 {'magie': 'FR_RSN_COMPACT_MAGIC', 'version': 'FR_RSN_COMPACT_VERSION', 'empreinte': 'FR_RSN_COMPACT_SHA256', 'charge': 'FR_RSN_COMPACT_LZMA', 'tronque': 'FR_RSN_COMPACT_MAGIC', 'rsn_invalide': 'FR_RSN_DOC'}
+alice_fr 180075 438
+… [853 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des tests du codec compact et validation.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_fr_rsn.py'); s=p.read_text()\nold='''    def test_sonde_style_et_controle(self):'''\nnew='''    def test_codec_compact_aller_retour_et_taille(self):\n        import lzma\n        blob = fr_rsn.encoder_compact(self.doc)\n … [2070 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 15 tests in 1.501s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du JSON F1c et rédaction de la fiche du codec compact.
+
+- **bash** `{"command": "time python3 tools/fr_rsn.py --mesurer-codec --json reports/fr-rsn-compact.json --work work/fr-rsn-v1; ls -lh work/fr-rsn-v1/*.frrsn reports/fr-rsn-compact.json; python3 -c 'import json; r=json.load(open(\"reports/fr-rsn-compact.json\")); print(r[\"agregat\"])'", "description": "Generat … [118 caractères tronqués]`
+
+  ```
+codec compact · {'documents': 4, 'decode_identique': 4, 'rsn_valides': 4, 'determinisme_octets': 4, 'octets_source': 447431, 'octets_json_compact': 10903474, 'octets_compact': 651580, 'ratio_compact_source': 1.4563, 'ratio_compact_json': 0.0598, 'reduction_vs_json': 16.73, 'duree_encodage_total_ms': 3250.203, 'duree_decodage_total_ms': 399.614}
+JSON strict : reports/fr-rsn-compact.json
+-rw-r--r--. 1 stephane stephane 5,1K 21 déc 14:14 reports/fr-rsn-compact.json
+-rw-r--r--. 1 stephane stephane 257K 21 déc 14:14 work/fr-rsn-v1/alice_fr.frrsn
+-rw-r--r--. 1 stephane stephane  29K 21 déc 14:14 work/fr-rsn-v1/format_rsn_md.frrsn
+-rw-r--r--. 1 stephane stephane 339K 21 déc 14:14 work/fr-rsn-v1/romeo_fr.frrsn
+-rw-r--r--. 1 stephane stephane  14K 21 déc 14:14 work/fr-rsn-v1/udhr_fr.frrsn
+{'documents': 4, 'decode_identique': 4, 'rsn_valides': 4, 'determinisme_octets': 4, 'octets_source': 447431, 'octets_json_compact': 10903474, 'octets_compact': 651580, 'ratio_compact_source': 1.4563, 'ratio_compact_json': 0.0598, 'reduction_vs_json': 16.73, 'duree_encodage_total_ms': 3250.203, 'duree_decodage_total_ms': 399.614}
+[stderr]
+
+real	0m9,985s
+user	0m9,649s
+sys	0m0,334s
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche F1c et mise à jour de la spécification/roadmap.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-compact.md", "content": "# Codec compact fr-RSN (F1c) — le JSON de 10,90 Mo tombe à 651,6 ko (1,46× la source), aller-retour exact\n\n> **Ligne de roadmap** : **F1c** (fr-RSN, codec compact) · **Date** : 2026-12-21\n> … [7637 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-compact.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des docs/état/roadmap pour F1c et vérification des budgets.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# docs spec add codec section\np=pathlib.Path('docs/implantation/fr-rsn.md'); t=p.read_text()\nold='''## 6. Frontières et extension à une autre langue'''\nnew='''## 5 bis. Le codec compact\n\n`encoder_compact(doc)` / `decoder_compact(blob)` enveloppent  … [14257 caractères tronqués]`
+
+  ```
+Ran 15 tests in 1.535s
+
+OK
+  1249 fiches → reports/INDEX.md
+  en-cours · 1871 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1252 fiche(s) · 1729 JSON · 170 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit F1c : codec compact FRRSNC1, 651,6 ko, décodage exact 4/4, 15 tests.
+
+- **bash** `{"command": "git status --short | head -30; git add tools/fr_rsn.py tools/tests/test_fr_rsn.py reports/fr-rsn-compact.json reports/rapport-rsn-compact.md reports/INDEX.md docs/implantation/fr-rsn.md docs/pilotage/roadmap-fr-rsn.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md docs/pilotage/capa … [1331 caractères tronqués]`

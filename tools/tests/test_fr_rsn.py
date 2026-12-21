@@ -337,6 +337,38 @@ class TestFrRSN(unittest.TestCase):
             obj = json.loads(p.read_text(encoding="utf-8"))
             self.assertEqual(obj["doc"]["identites"], d1["identites"])
 
+    def test_codec_compact_aller_retour_et_taille(self):
+        import lzma
+        blob = fr_rsn.encoder_compact(self.doc)
+        self.assertEqual(fr_rsn.decoder_compact(blob), self.doc)
+        self.assertEqual(fr_rsn.encoder_compact(self.doc), blob)
+        brut = json.dumps(self.doc, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":")).encode("utf-8")
+        self.assertLess(len(blob), len(brut) / 5)
+        self.assertEqual(fr_rsn.rsn_codec.verifier(fr_rsn.decoder_compact(blob)), [])
+        # refus nommés : magie, version, empreinte, flux, tronqué
+        cas = [
+            ("magie", lambda b: b"X" + b[1:], "FR_RSN_COMPACT_MAGIC"),
+            ("version", lambda b: b[:7] + bytes([99]) + b[8:], "FR_RSN_COMPACT_VERSION"),
+            ("empreinte", lambda b: b[:fr_rsn.ENTETE_COMPACT - 1]
+             + bytes([b[fr_rsn.ENTETE_COMPACT - 1] ^ 1]) + b[fr_rsn.ENTETE_COMPACT:],
+             "FR_RSN_COMPACT_SHA256"),
+            ("charge", lambda b: b[:-1] + bytes([b[-1] ^ 1]), "FR_RSN_COMPACT_LZMA"),
+            ("tronque", lambda b: b[:10], "FR_RSN_COMPACT_MAGIC"),
+        ]
+        for nom, modif, attendu in cas:
+            with self.assertRaises(fr_rsn.RefusFrRSN) as cm:
+                fr_rsn.decoder_compact(modif(blob))
+            self.assertEqual(cm.exception.code, attendu, nom)
+        # JSON valide avec empreinte recalculée mais RSN invalide → refus FR_RSN_DOC
+        faux = b'{"format":"RSN","version":0}'
+        faux_blob = (fr_rsn.MAGIE_COMPACT + bytes([fr_rsn.VERSION_COMPACT])
+                     + __import__("hashlib").sha256(faux).digest()
+                     + lzma.compress(faux, preset=6))
+        with self.assertRaises(fr_rsn.RefusFrRSN) as cm:
+            fr_rsn.decoder_compact(faux_blob)
+        self.assertEqual(cm.exception.code, "FR_RSN_DOC")
+
     def test_sonde_style_et_controle(self):
         chunks = [("a", "Les mots légers\nDansent au vent\nSur les sentiers\nDu printemps\n"),
                   ("a", "Un autre poème\nCourt et régulier\nSans ponctuation\nSur la colline\n"),

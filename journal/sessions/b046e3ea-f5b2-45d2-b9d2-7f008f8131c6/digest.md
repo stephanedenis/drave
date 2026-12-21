@@ -3711,3 +3711,674 @@ name="led_dbg"
 … [13713 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Inspection du programme Nios embarqué et de la carte mémoire Qsys
+
+- **bash** `{"command": "cd ../FPGA-Stratix-V/references/pp-sp-reference-design; sed -n '1806,1870p' qsys/system.qsys; echo '--- hex files ---'; find . -name '*prog_mem*.hex' -o -name 'onchip_mem.hex' | xargs -r ls -la; echo '--- qip file list ---'; head -40 qsys/synthesis/system.qip; echo '--- system.v instanc … [165 caractères tronqués]`
+
+  ```
+name="prog_mem"
+   kind="altera_avalon_onchip_memory2"
+   version="19.1"
+   enabled="1">
+  <parameter name="allowInSystemMemoryContentEditor" value="false" />
+  <parameter name="autoInitializationFileName">$${FILENAME}_prog_mem</parameter>
+  <parameter name="blockType" value="AUTO" />
+  <parameter name="copyInitFile" value="false" />
+  <parameter name="dataWidth" value="32" />
+  <parameter name="dataWidth2" value="32" />
+  <parameter name="deviceFamily" value="Stratix V" />
+  <parameter name="deviceFeatures">ADDRESS_STALL 1 ADVANCED_INFO 0 ALLOWS_COMPILING_OTHER_FAMILY_IP 1 ANY_QFP 0 CELL_LEVEL_BACK_ANNOTATION_DISABLED 0 COMPILER_SUPPORT 1 DSP 1 DSP_SHIFTER_BLOCK 0 DUMP_ASM_LAB_BITS_FOR_POWER 0 EMUL 0 ENABLE_ADVANCED_IO_ANALYSIS_GUI_FEATURES 1 ENABLE_PIN_PLANNER 0 ENGINEERING_SAMPLE 0 EPCS 1 ESB 0 FAKE1 0 FAKE2 0 FAKE3 0 FAMILY_LEVEL_INSTALLATION_ONLY 0 FASTEST 0 FINAL_TIMING_MODEL 0 FITTER_USE_FALLING_EDGE_DELAY 0 FPP_COMPLETELY_PLACES_AND_ROUTES_PERIPHERY 0 GENERATE_DC_ON_CURRENT_WARNING_FOR_INTERNAL_CLAMPING_DIODE 0 HARDCOPY 0 HAS_18_BIT_MULTS 0 HAS_ACE_SUPPORT 1 HAS_ACTIVE_PARALLEL_FLASH_SUPPORT 0 HAS_ADJUSTABLE_OUTPUT_IO_TIMING_MEAS_POINT 1 HAS_ADVANCED_IO_INVERTED_CORNER 1 HA
+… [15838 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ../FPGA-Stratix-V/references/pp-sp-reference-design; python3 - <<'PY'\nimport re, pathlib\ns=pathlib.Path('qsys/system.qsys').read_text()\nmods=re.findall(r'<module\\s+name=\"([^\"]+)\"', s)\nprint(\"modules:\", len(mods))\nprint(mods)\n# interfaces exported\nints=re.findall(r'<inter … [185 caractères tronqués]`
+
+  ```
+modules: 28
+['address_span_extender_0', 'alt_xcvr_reconfig_0', 'alt_xcvr_reconfig_1', 'clk_125', 'clk_125_out', 'clock_counter_0', 'ddr3_mem', 'i2c_idt_osc', 'i2c_mon', 'i2c_qsfp_0', 'i2c_qsfp_1', 'jtag_uart_0', 'mem_checker_0', 'mm_clock_crossing_bridge_0', 'nios2_gen2_0', 'pcie1', 'pcie1_status_amm', 'pcie2', 'pcie2_status_amm', 'pio_led', 'pio_pcie', 'pio_pcie2', 'pio_pcie_npor', 'prog_mem', 'sysid_qsys_0', 'sysid_qsys_1', 'sysid_qsys_2', 'timer_0']
+exports:
+  clk <- clk_125.clk_in
+  clk_125 <- clk_125_out.out_clk
+  clk_cntr <- clock_counter_0.conduit_end_0
+  cpu_pcie_npor <- pio_pcie_npor.external_connection
+  ddr3_mem_status <- ddr3_mem.status
+  i2c_idt_osc <- i2c_idt_osc.i2c_serial
+  i2c_mon <- i2c_mon.i2c_serial
+  i2c_qsfp_0 <- i2c_qsfp_0.i2c_serial
+  i2c_qsfp_1 <- i2c_qsfp_1.i2c_serial
+  led_dbg <- pio_led.external_connection
+  memory <- ddr3_mem.memory
+  oct <- ddr3_mem.oct
+  pcie1_hip_ctrl <- pcie1.hip_ctrl
+  pcie1_hip_serial <- pcie1.hip_serial
+  pcie1_led_dbg <- pio_pcie.external_connection
+  pcie1_npor <- pcie1.npor
+  pcie1_refclk <- pcie1.refclk
+  pcie2_hip_ctrl <- pcie2.hip_ctrl
+  pcie2_hip_serial <- pcie2.hip_serial
+  pcie2_led_dbg <- pio_pcie2.external_connection
+ 
+… [88 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'init du programme Nios et préparation du projet 1-HIP
+
+- **bash** `{"command": "cd ../FPGA-Stratix-V; grep -n -i \"prog_mem\\|mem_init\\|hex\" work/x1/qsys-gen.log | head -30; echo '--- refs to system_prog_mem ---'; grep -rn \"system_prog_mem\\|mem_init\" references/pp-sp-reference-design/qsys/system.qsys references/pp-sp-reference-design/qsys/system_generation.rpt … [393 caractères tronqués]`
+
+  ```
+69:2026.12.02.08:42:08 Info: Adding prog_mem [altera_avalon_onchip_memory2 19.1]
+70:2026.12.02.08:42:08 Warning: prog_mem: Used altera_avalon_onchip_memory2 <b>21.1</b> (instead of 19.1)
+71:2026.12.02.08:42:08 Info: Parameterizing module prog_mem
+309:2026.12.02.08:42:35 Info: alt_xcvr_reconfig_0: add_fileset_file ./alt_xcvr_reconfig_cpu_ram.hex OTHER PATH ../alt_xcvr_reconfig_soc/software/alt_xcvr_reconfig/mem_init/alt_xcvr_reconfig_cpu_ram.hex
+427:2026.12.02.08:42:39 Info: prog_mem: Starting RTL generation for module 'system_prog_mem'
+428:2026.12.02.08:42:39 Info: prog_mem:   Generation command is [exec /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/linux64/perl/bin/perl -I /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/linux64/perl/lib -I /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/sopc_builder/bin/europa -I /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/sopc_builder/bin -I /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/../ip/altera/sopc_builder_ip/common -I /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- /home/stephane/Data13TB/stephane/intelFPGA/21.1/quartus/../i
+… [4100 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ../FPGA-Stratix-V/references/pp-sp-reference-design; grep -n -E 'altpcie_sv_hip_avmm|pcie1|pcie2' qsys/synthesis/system.v | grep -E '^[0-9]+:\\s*(altpcie|system|wire|assign|//)' | head -60; echo '--- instantiation lines 1200-1700 ---'; grep -n -E '^\\s*(altpcie_sv_hip_avmm|alt_xcvr_r … [101 caractères tronqués]`
+
+  ```
+96:	wire          pcie1_coreclkout_clk;                                                   // pcie1:coreclkout -> [mm_interconnect_0:pcie1_coreclkout_clk, pio_pcie:clk, rst_controller_004:clk, sysid_qsys_1:clock]
+97:	wire          pcie2_coreclkout_clk;                                                   // pcie2:coreclkout -> [mm_interconnect_1:pcie2_coreclkout_clk, pio_pcie2:clk, rst_controller_005:clk, sysid_qsys_2:clock]
+98:	wire    [1:0] pcie1_hip_currentspeed_currentspeed;                                    // pcie1:currentspeed -> pcie1_status_amm:hip_currentspeed_currentspeed
+99:	wire    [1:0] pcie2_hip_currentspeed_currentspeed;                                    // pcie2:currentspeed -> pcie2_status_amm:hip_currentspeed_currentspeed
+100:	wire    [4:0] pcie1_hip_status_ltssmstate;                                            // pcie1:ltssmstate -> pcie1_status_amm:hip_status_ltssmstate
+101:	wire    [3:0] pcie1_hip_status_lane_act;                                              // pcie1:lane_act -> pcie1_status_amm:hip_status_lane_act
+102:	wire          pcie1_hip_status_dlup;                                                  // pcie1:dlup -> pcie1_status_amm:hip_status_dlup
+103:	wir
+… [7214 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'intégration du firmware Nios et test Qsys sur copie
+
+- **bash** `{"command": "cd ../FPGA-Stratix-V/references/pp-sp-reference-design; cat software/otma_bringup/mem_init/meminit.qip; echo '--- who refers to hex ---'; grep -rn \"system_prog_mem.hex\\|onchip_mem.hex\" qsys/synthesis/submodules/system_prog_mem* qsys/system_generation.rpt qsys/system.qsys 2>/dev/null  … [476 caractères tronqués]`
+
+  ```
+set_global_assignment -name SEARCH_PATH $::quartus(qip_path)
+--- who refers to hex ---
+qsys/synthesis/submodules/system_prog_mem.v:39:  parameter INIT_FILE = "system_prog_mem.hex";
+qsys/system.qsys:1823:  <parameter name="initializationFileName" value="onchip_mem.hex" />
+--- qsys gen log timing ---
+2026.12.02.08:42:08 Info: Saving generation log to /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/qsys/system_generation.rpt
+2026.12.02.08:42:08 Info: Starting: <b>Create HDL design files for synthesis</b>
+2026.12.02.08:42:08 Info: qsys-generate /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/qsys/system.qsys --synthesis=VERILOG --output-directory=/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/qsys/synthesis --family="Stratix V" --part=5SGSMD5K1F40C1
+2026.12.02.08:43:22 Info: error_adapter_0: "<b>avalon_st_adapter</b>" instantiated <b>error_adapter</b> "<b>error_adapter_0</b>"
+2026.12.02.08:43:22 Info: system: Done "<b>system</b>" with 100 modules, 478 files
+2026.12.02.08:43:23 Info: qsys-generate succeeded.
+2026.12.02.08:43:23 Info: Finished: <b>Create HDL design 
+… [1852 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ../FPGA-Stratix-V/references/pp-sp-reference-design; grep -n -E 'module system_prog_mem|\\.hex|init_file|altsyncram_component' qsys/synthesis/submodules/system_prog_mem.v 2>/dev/null | head -20; ls -la qsys/synthesis/submodules/system_prog_mem* 2>/dev/null; ls qsys/synthesis | head;  … [171 caractères tronqués]`
+
+  ```
+21:module system_prog_mem (
+39:  parameter INIT_FILE = "system_prog_mem.hex";
+72:           the_altsyncram.init_file = INIT_FILE,
+-rw-r--r--. 1 stephane stephane 491532  2 déc 08:42 qsys/synthesis/submodules/system_prog_mem.hex
+-rw-r--r--. 1 stephane stephane   2968  2 déc 08:42 qsys/synthesis/submodules/system_prog_mem.v
+submodules
+system.debuginfo
+system.qip
+system.regmap
+system.v
+--- project top files ---
+948:set_global_assignment -name QIP_FILE ../software/otma_bringup/mem_init/meminit.qip
+949:set_global_assignment -name QIP_FILE ../qsys/system/synthesis/system.qip
+950:set_global_assignment -name SDC_FILE ../constraints/timing.sdc
+951:set_global_assignment -name SYSTEMVERILOG_FILE ../hdl/otma_bringup.sv
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du projet 1-HIP (copie + Qsys sans pcie2)
+
+- **bash** `{"command": "cd ../FPGA-Stratix-V/references/pp-sp-reference-design; sed -n '30,55p' qsys/system.qsys; echo '---'; sed -n '280,360p' qsys/system.qsys; echo '--- links ---'; ls -la qsys/ qsys/system 2>&1; echo '--- hex compare ---'; head -3 qsys/synthesis/submodules/system_prog_mem.hex; wc -l qsys/sy … [208 caractères tronqués]`
+
+  ```
+datum baseAddress
+      {
+         value = "268435456";
+         type = "String";
+      }
+   }
+   element alt_xcvr_reconfig_0
+   {
+      datum _sortIndex
+      {
+         value = "19";
+         type = "int";
+      }
+   }
+   element alt_xcvr_reconfig_1
+   {
+      datum _sortIndex
+      {
+         value = "24";
+         type = "int";
+      }
+   }
+   element clk_125
+   {
+      datum _sortIndex
+      {
+---
+   }
+   element pcie1_status_amm.ctrl
+   {
+      datum baseAddress
+      {
+         value = "1073795072";
+         type = "String";
+      }
+   }
+   element pcie2
+   {
+      datum _sortIndex
+      {
+         value = "23";
+         type = "int";
+      }
+   }
+   element pcie2_status_amm
+   {
+      datum _sortIndex
+      {
+         value = "27";
+         type = "int";
+      }
+   }
+   element pcie2_status_amm.ctrl
+   {
+      datum baseAddress
+      {
+         value = "1073799168";
+         type = "String";
+      }
+   }
+   element pio_led
+   {
+      datum _sortIndex
+      {
+         value = "6";
+         type = "int";
+      }
+   }
+   element pio_led.s1
+   {
+      datum baseAddress
+      {
+         value = "1073750016";
+         type = "String";
+      }
+   }
+   element pio_pcie
+   {
+      d
+… [1751 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fabrication du design Qsys 1-HIP (sans pcie2) et génération
+
+- **bash** `{"command": "set -e\nSRC=/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design\nDST=/home/stephane/fpga-work/otma1hip\nrm -rf \"$DST\"\nmkdir -p \"$DST\"/{hdl,constraints,ip_cores,project,software/otma_bringup}\ncp -a \"$SRC/qsys\" \"$DST/qsys\"\ncp -a \"$SRC/hdl/o … [555 caractères tronqués]`
+
+  ```
+total 0
+drwxr-xr-x. 1 stephane stephane   82 21 déc 14:12 .
+drwxr-xr-x. 1 stephane stephane 1402 21 déc 14:12 ..
+drwxr-xr-x. 1 stephane stephane   20 21 déc 14:12 constraints
+drwxr-xr-x. 1 stephane stephane   30 21 déc 14:12 hdl
+drwxr-xr-x. 1 stephane stephane   78  2 déc 08:36 ip_cores
+drwxr-xr-x. 1 stephane stephane   64 21 déc 14:12 project
+drwxr-xr-x. 1 stephane stephane  134 21 déc 14:12 qsys
+drwxr-xr-x. 1 stephane stephane   24 21 déc 14:12 software
+7,1M	/home/stephane/fpga-work/otma1hip
+  ```
+
+### 🤖 Assistant
+
+⏵ Édition XML Qsys : retrait de pcie2 et réaffectation du statut
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib, re\nroot = pathlib.Path('/home/stephane/fpga-work/otma1hip')\np = root/'qsys/system.qsys'\ns = p.read_text()\n\nremove_modules = {'pcie2', 'pio_pcie2', 'sysid_qsys_2', 'alt_xcvr_reconfig_1'}\nremove_interfaces = {'pcie2_hip_ctrl','pcie2_hip_serial','pci … [3524 caractères tronqués]`
+
+  ```
+module blocks to remove [(12889, 13682), (71441, 86525), (87987, 88668), (99424, 99577)]
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 39, in <module>
+ValueError: not enough values to unpack (expected 3, got 2)
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Reprise de l'édition Qsys avec correction d'un bug de script
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib, re\nroot = pathlib.Path('/home/stephane/fpga-work/otma1hip')\np = root/'qsys/system.qsys'\ns = p.read_text()\n\nremove_modules = {'pcie2', 'pio_pcie2', 'sysid_qsys_2', 'alt_xcvr_reconfig_1'}\nremove_interfaces = {'pcie2_hip_ctrl','pcie2_hip_serial','pci … [3302 caractères tronqués]`
+
+  ```
+modules removed ['alt_xcvr_reconfig_1', 'pcie2', 'pio_pcie2', 'sysid_qsys_2']
+interfaces removed ['pcie2_hip_ctrl', 'pcie2_hip_serial', 'pcie2_led_dbg', 'pcie2_npor', 'pcie2_refclk']
+connections removed 10 redirected [('pcie2.hip_currentspeed', 'pcie2_status_amm.hip_currentspeed'), ('pcie2_status_amm.hip_status', 'pcie2.hip_status')]
+  del pcie2.Rxm_BAR0 -> sysid_qsys_2.control_slave
+  del pcie2.Rxm_BAR0 -> pio_pcie2.s1
+  del clk_125.clk -> alt_xcvr_reconfig_1.mgmt_clk_clk
+  del pcie2.coreclkout -> pio_pcie2.clk
+  del pcie2.coreclkout -> sysid_qsys_2.clk
+  del pcie2.reconfig_from_xcvr -> alt_xcvr_reconfig_1.reconfig_from_xcvr
+  del pcie2.reconfig_to_xcvr -> alt_xcvr_reconfig_1.reconfig_to_xcvr
+  del clk_125.clk_reset -> alt_xcvr_reconfig_1.mgmt_rst_reset
+  del pcie2.nreset_status -> pio_pcie2.reset
+  del pcie2.nreset_status -> sysid_qsys_2.reset
+bonus alt_xcvr_reconfig_1 True
+bonus pcie2 True
+bonus pio_pcie2 True
+bonus pio_pcie2.s1 True
+bonus sysid_qsys_2 True
+remaining removed-entity lines: 19
+   name="pcie2_status_amm"
+   start="pcie2.Rxm_BAR0"
+   end="sysid_qsys_2.control_slave">
+   start="pcie2.Rxm_BAR0"
+   end="pio_pcie2.s1">
+   end="alt_xcvr_reconfig_1.mgmt_clk_clk" />
+   sta
+… [438 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application des suppressions/redirections de connexions Qsys
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib, re\np = pathlib.Path('/home/stephane/fpga-work/otma1hip/qsys/system.qsys')\ns = p.read_text()\nremove_entities = {'pcie2','pio_pcie2','sysid_qsys_2','alt_xcvr_reconfig_1'}\ndef find_tag_blocks(text, tag):\n    out=[]; pos=0; opener=f'<{tag}'\n    while  … [1770 caractères tronqués]`
+
+  ```
+connections removed 10 redirected 0
+leftover lines (excluding pcie2_status_amm): 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Édition du top Verilog et du QSF pour le design 1-HIP
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/otma1hip; sed -n '1,80p' hdl/otma_bringup.sv; echo '--- inst_system pcie connections ---'; sed -n '140,235p' hdl/otma_bringup.sv; echo '--- qsf pcie2/signaltap refs ---'; grep -n -E 'PCIE2_|CLK_PCIE2|SIGNALTAP|signal_tap|pcie2' project/otma_bringup.qsf", "des … [56 caractères tronqués]`
+
+  ```
+`default_nettype none
+
+module otma_bringup (
+    // Clocks
+    input           CLK_125M,
+    input           CLK_QSFP_OSC,
+    input           CLK_PCIE1,
+    input           CLK_PCIE2,
+
+    // I2C
+    inout           I2C_IDT_SCL,
+    inout           I2C_IDT_SDA,
+
+    inout           I2C_QSFP0_SCL,
+    inout           I2C_QSFP0_SDA,
+
+    inout           I2C_QSFP1_SCL,
+    inout           I2C_QSFP1_SDA,
+
+    inout           I2C_MON_SCL,
+    inout           I2C_MON_SDA,
+
+    // DDR3
+    output [15:0]   memory_mem_a,
+    output [ 2:0]   memory_mem_ba,
+    output [ 0:0]   memory_mem_ck,
+    output [ 0:0]   memory_mem_ck_n,
+    output [ 0:0]   memory_mem_cke,
+    output [ 0:0]   memory_mem_cs_n,
+    output [ 8:0]   memory_mem_dm,
+    output [ 0:0]   memory_mem_ras_n,
+    output [ 0:0]   memory_mem_cas_n,
+    output [ 0:0]   memory_mem_we_n,
+    output          memory_mem_reset_n,
+    inout  [71:0]   memory_mem_dq,
+    inout  [ 8:0]   memory_mem_dqs,
+    inout  [ 8:0]   memory_mem_dqs_n,
+    output [ 0:0]   memory_mem_odt,
+    input           oct_rzqin,
+
+    // QSFP0
+    // input  [3:0]    XCVR_QSFP0_RX,
+    // output [3:0]    XCVR_QSFP0_TX,
+
+    // QSFP1
+    // input  [3:0]    XCVR_QSFP1
+… [11682 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application des patches top/QSF et génération Qsys du design 1-HIP
+
+- **bash** `{"command": "set -e\ncd /home/stephane/fpga-work/otma1hip\npython3 - <<'PY'\nimport pathlib, re\nroot=pathlib.Path('.')\n# --- top SV ---\np=root/'hdl/otma_bringup.sv'; s=p.read_text()\ns=s.replace(\"\"\"    // PCIe 2\n    input           PCIE2_PERSTN,\n    input  [ 7:0]   PCIE2_SERIAL_RX,\n    outp … [1508 caractères tronqués]`
+
+  ```
+top pcie2 refs: []
+qsf remaining PCIE2_ refs: []
+qsf signaltap refs: []
+[exit code: 3]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de l'erreur de génération Qsys
+
+- **bash** `{"command": "tail -60 /home/stephane/fpga-work/otma1hip/qsys-gen.log; echo '--- rc? ---'; ls -la /home/stephane/fpga-work/otma1hip/qsys/synthesis 2>&1 | head", "description": "Inspect Qsys generation error log"}`
+
+  ```
+2026.12.21.14:13:27 Error: Error opening system.
+--- rc? ---
+ls: cannot access '/home/stephane/fpga-work/otma1hip/qsys/synthesis': No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation XML du Qsys édité
+
+- **bash** `{"command": "cat /home/stephane/fpga-work/otma1hip/qsys-gen.log; echo '--- xmllint/etree ---'; python3 - <<'PY'\nimport xml.etree.ElementTree as ET, pathlib\np=pathlib.Path('/home/stephane/fpga-work/otma1hip/qsys/system.qsys')\ns=p.read_text()\ntry:\n    ET.fromstring(s)\n    print('XML parse OK, by … [331 caractères tronqués]`
+
+  ```
+2026.12.21.14:13:27 Error: Error opening system.
+--- xmllint/etree ---
+XML ERROR: mismatched tag: line 2095, column 2
+--- head/tail ---
+<?xml version="1.0" encoding="UTF-8"?>
+<system name="$${FILENAME}">
+ <component
+   name="$${FILENAME}"
+   displayName="$${FILENAME}"
+ <interconnectRequirement
+   for="ddr3_mem.avl"
+   name="qsys_mm.insertPerformanceMonitor"
+   value="FALSE" />
+</system>
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/usr/lib64/python3.13/xml/etree/ElementTree.py", line 1358, in XML
+    parser.feed(text)
+    ~~~~~~~~~~~^^^^^^
+xml.etree.ElementTree.ParseError: mismatched tag: line 2095, column 2
+  ```
+
+### 🤖 Assistant
+
+⏵ Localisation de la balise XML déséquilibrée dans le Qsys
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('/home/stephane/fpga-work/otma1hip/qsys/system.qsys')\nlines=p.read_text().splitlines()\nfor i in range(2075, min(2100,len(lines))):\n    print(f'{i+1}: {lines[i]}')\nPY\necho '--- find mismatched tag via simple parser ---'\npython3 - … [732 caractères tronqués]`
+
+  ```
+2076:    version="19.1"
+2077:    start="pcie1.nreset_status"
+2078:    end="pio_pcie.reset" />
+2079:  <connection
+2080:    kind="reset"
+2081:    version="19.1"
+2082:    start="pcie1.nreset_status"
+2083:    end="sysid_qsys_1.reset" />
+2084:  
+2085:  
+2086:  <interconnectRequirement for="$system" name="qsys_mm.clockCrossingAdapter" value="HANDSHAKE" />
+2087:  <interconnectRequirement for="$system" name="qsys_mm.enableEccProtection" value="FALSE" />
+2088:  <interconnectRequirement for="$system" name="qsys_mm.enableInstrumentation" value="FALSE" />
+2089:  <interconnectRequirement for="$system" name="qsys_mm.insertDefaultSlave" value="FALSE" />
+2090:  <interconnectRequirement for="$system" name="qsys_mm.maxAdditionalLatency" value="1" />
+2091:  <interconnectRequirement
+2092:    for="ddr3_mem.avl"
+2093:    name="qsys_mm.insertPerformanceMonitor"
+2094:    value="FALSE" />
+2095: </system>
+--- find mismatched tag via simple parser ---
+MISMATCH line 1623 closing system stack top ('connection', 1410)
+remaining stack [('system', 2), ('connection', 1394), ('connection', 1410)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des blocs connexion restés ouverts
+
+- **bash** `{"command": "sed -n '1375,1435p' /home/stephane/fpga-work/otma1hip/qsys/system.qsys", "description": "Show malformed Qsys connection region"}`
+
+  ```
+<parameter name="msix_pba_bir_hwtcl" value="0" />
+  <parameter name="msix_pba_offset_hwtcl" value="0" />
+  <parameter name="msix_table_bir_hwtcl" value="0" />
+  <parameter name="msix_table_offset_hwtcl" value="0" />
+  <parameter name="msix_table_size_hwtcl" value="0" />
+  <parameter name="override_rxbuffer_cred_preset" value="0" />
+  <parameter name="override_tbpartner_driver_setting_hwtcl" value="0" />
+  <parameter name="pcie_inspector_hwtcl" value="0" />
+  <parameter name="pcie_qsys" value="1" />
+  <parameter name="pll_refclk_freq_hwtcl" value="100 MHz" />
+  <parameter name="port_link_number_hwtcl" value="1" />
+  <parameter name="port_type_hwtcl" value="Native endpoint" />
+  <parameter name="prefetchable_mem_window_addr_width_hwtcl" value="0" />
+  <parameter name="revision_id_hwtcl" value="1" />
+  <parameter name="rpre_emph_a_val_hwtcl" value="9" />
+  <parameter name="rpre_emph_b_val_hwtcl" value="0" />
+  <parameter name="rpre_emph_c_val_hwtcl" value="16" />
+  <parameter name="rpre_emph_d_val_hwtcl" value="13" />
+  <parameter name="rpre_emph_e_val_hwtcl" value="5" />
+  <parameter name="rvod_sel_a_val_hwtcl" value="42" />
+  <parameter name="rvod_sel_b_val_hwtcl" value="38" />
+  <p
+… [1782 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Détection des connexions Qsys mal refermées
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\ns=pathlib.Path('/home/stephane/fpga-work/otma1hip/qsys/system.qsys').read_text()\n# find <connection blocks and whether self closing\npos=0\nbad=[]\nwhile True:\n    i=s.find('<connection', pos)\n    if i<0: break\n    j=s.find('>', i)\n    tag=s[i:j … [994 caractères tronqués]`
+
+  ```
+bad [(92015, 1866, '<connection\n   kind="conduit"\n   version="19.1"\n   start="pcie1.hip_currentspeed"\n   end="pcie2_status_amm.hip_currentspeed">', 'next conn before close'), (92483, 1882, '<connection\n   kind="conduit"\n   version="19.1"\n   start="pcie2_status_amm.hip_status"\n   end="pcie1.hip_status">', 'next conn before close')]
+82374 1543 <connection
+   kind="avalon"
+   version="19.1"
+   start="pcie1.Rxm_BAR0"
+   end="sysid_qsys_1.control_slave">
+82660 1553 <connection kind="avalon" version="19.1" start="pcie1.Rxm_BAR0" end="pio_pcie.s1">
+82919 1559 <connection
+   kind="avalon"
+   version="19.1"
+   start="nios2_gen2_0.data_master"
+   end="jtag_uart_0.avalon_jtag_slave
+83220 1568 <connection
+   kind="avalon"
+   version="19.1"
+   start="nios2_gen2_0.data_master"
+   end="sysid_qsys_0.control_slave">
+83518 1577 <connection
+   kind="avalon"
+   version="19.1"
+   start="nios2_gen2_0.data_master"
+   end="i2c_idt_osc.csr">
+--- lines around connections ---
+1543: <connection
+1551: </connection>
+1553: <connection kind="avalon" version="19.1" start="pcie1.Rxm_BAR0" end="pio_pcie.s1">
+1557: </connection>
+1559: <connection
+1567: </connection>
+1568: <connection
+1576: </connection>
+1577:
+… [960 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réparation des deux blocs connexion tronqués par le patch
+
+- **bash** `{"command": "sed -n '1855,1912p' /home/stephane/fpga-work/otma1hip/qsys/system.qsys; echo '--- original equivalents ---'; grep -n -A12 'start=\"pcie1.hip_currentspeed\"' /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/qsys/system.qsys; grep -n -A12 'start=\"p … [206 caractères tronqués]`
+
+  ```
+<connection
+   kind="conduit"
+   version="19.1"
+   start="pcie1.hip_currentspeed"
+   end="pcie1_status_amm.hip_currentspeed">
+  <parameter name="endPort" value="" />
+  <parameter name="endPortLSB" value="0" />
+  <parameter name="startPort" value="" />
+  <parameter name="startPortLSB" value="0" />
+  <parameter name="width" value="0" />
+ </connection>
+ <connection
+   kind="conduit"
+   version="19.1"
+   start="pcie1.hip_currentspeed"
+   end="pcie2_status_amm.hip_currentspeed">
+ <connection
+   kind="conduit"
+   version="19.1"
+   start="pcie1_status_amm.hip_status"
+   end="pcie1.hip_status">
+  <parameter name="endPort" value="" />
+  <parameter name="endPortLSB" value="0" />
+  <parameter name="startPort" value="" />
+  <parameter name="startPortLSB" value="0" />
+  <parameter name="width" value="0" />
+ </connection>
+ <connection
+   kind="conduit"
+   version="19.1"
+   start="pcie2_status_amm.hip_status"
+   end="pcie1.hip_status">
+ <connection
+   kind="conduit"
+   version="19.1"
+   start="alt_xcvr_reconfig_0.reconfig_from_xcvr"
+   end="pcie1.reconfig_from_xcvr">
+  <parameter name="endPort" value="" />
+  <parameter name="endPortLSB" value="0" />
+  <parameter name="startPort" value="" />
+  <pa
+… [1484 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction XML puis nouvelle génération Qsys 1-HIP
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib, xml.etree.ElementTree as ET\np=pathlib.Path('/home/stephane/fpga-work/otma1hip/qsys/system.qsys')\ns=p.read_text()\nbad1=''' <connection\n   kind=\"conduit\"\n   version=\"19.1\"\n   start=\"pcie1.hip_currentspeed\"\n   end=\"pcie2_status_amm.hip_curren … [1585 caractères tronqués]`
+
+  ```
+XML OK
+qsys_rc=3
+2026.12.21.14:15:29 Info: jtag_phy_embedded_in_jtag_master: "<b>dmaster</b>" instantiated <b>altera_jtag_dc_streaming</b> "<b>jtag_phy_embedded_in_jtag_master</b>"
+2026.12.21.14:15:29 Info: Reusing file <b>/home/stephane/fpga-work/otma1hip/qsys/synthesis/submodules/altera_std_synchronizer_nocut.v</b>
+2026.12.21.14:15:29 Info: Reusing file <b>/home/stephane/fpga-work/otma1hip/qsys/synthesis/submodules/altera_avalon_st_pipeline_base.v</b>
+2026.12.21.14:15:29 Info: Reusing file <b>/home/stephane/fpga-work/otma1hip/qsys/synthesis/submodules/altera_avalon_st_pipeline_stage.sv</b>
+2026.12.21.14:15:29 Info: timing_adt: "<b>dmaster</b>" instantiated <b>timing_adapter</b> "<b>timing_adt</b>"
+2026.12.21.14:15:29 Info: b2p: "<b>dmaster</b>" instantiated <b>altera_avalon_st_bytes_to_packets</b> "<b>b2p</b>"
+2026.12.21.14:15:29 Info: p2b: "<b>dmaster</b>" instantiated <b>altera_avalon_st_packets_to_bytes</b> "<b>p2b</b>"
+2026.12.21.14:15:29 Info: transacto: "<b>dmaster</b>" instantiated <b>altera_avalon_packets_to_master</b> "<b>transacto</b>"
+2026.12.21.14:15:29 Info: b2p_adapter: "<b>dmaster</b>" instantiated <b>channel_adapter</b> "<b>b2p_adapter</b>"
+2026.12.21.14:15:29 Inf
+… [2529 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des 2 erreurs Qsys
+
+- **bash** `{"command": "grep -n -B2 -A6 -i \"error\" /home/stephane/fpga-work/otma1hip/qsys-gen.log | head -80; echo '--- outputs ---'; ls -la /home/stephane/fpga-work/otma1hip/qsys/synthesis 2>/dev/null | head", "description": "Show Qsys generation errors"}`
+
+  ```
+77-2026.12.21.14:14:20 Info: system.alt_xcvr_reconfig_0: reconfig_from_xcvr port width is 10*46 bits
+78-2026.12.21.14:14:20 Info: system.alt_xcvr_reconfig_0: reconfig_to_xcvr port width is 10*70 bits
+79:2026.12.21.14:14:20 Warning: system.ddr3_mem: 'Quick' simulation modes are NOT timing accurate. Some simulation memory models may issue warnings or errors
+80-2026.12.21.14:14:20 Warning: system.ddr3_mem.pll_bridge: <b>pll_bridge.pll_sharing</b> cannot be both connected and exported
+81-2026.12.21.14:14:20 Info: system.jtag_uart_0: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+82-2026.12.21.14:14:20 Info: system.pcie1: The application clock frequency (pld_clk) is 250 Mhz
+83-2026.12.21.14:14:20 Info: system.pcie1: Family: Stratix V
+84-2026.12.21.14:14:20 Info: system.pcie1: 10 reconfiguration interfaces are required for connection to the external reconfiguration controller and the reconfig driver
+85-2026.12.21.14:14:20 Info: system.pcie1: Credit allocation in the 16 KBytes receive buffer:
+--
+120-2026.12.21.14:14:20 Warning: system.pcie2_status_amm.hip_status/pcie1.hip_status: <b>hip_status</b> has a <b>ko_cpl_spc_data</b> signal, 
+… [9830 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test Qsys avec pcie2_status_amm à entrées non connectées
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib, re, xml.etree.ElementTree as ET\np=pathlib.Path('/home/stephane/fpga-work/otma1hip/qsys/system.qsys')\ns=p.read_text()\n# remove the two redirected conduit connections entirely\nfor end_marker in ['end=\"pcie2_status_amm.hip_currentspeed\">', 'start=\"p … [1213 caractères tronqués]`
+
+  ```
+ok, removed both; remaining pcie2 lines:
+qsys_rc=0
+548:2026.12.21.14:16:57 Info: qsys-generate succeeded.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du Qsys 1-HIP généré (ports, HIP unique, adresses Nios)
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/otma1hip\nmkdir -p qsys/system && ln -sfn ../synthesis qsys/system/synthesis\necho '--- HIP instances in generated system.v ---'\ngrep -n -E 'altpcie_sv_hip_avmm_hwtcl|pcie_status_amm pcie2_status_amm' qsys/synthesis/system.v\necho '--- system.v module pcie e … [912 caractères tronqués]`
+
+  ```
+--- HIP instances in generated system.v ---
+633:	altpcie_sv_hip_avmm_hwtcl #(
+1113:	pcie_status_amm pcie2_status_amm (
+--- system.v module pcie exports ---
+48:		input  wire [31:0] pcie1_hip_ctrl_test_in,            //   pcie1_hip_ctrl.test_in
+49:		input  wire        pcie1_hip_ctrl_simu_mode_pipe,     //                 .simu_mode_pipe
+50:		input  wire        pcie1_hip_serial_rx_in0,           // pcie1_hip_serial.rx_in0
+51:		input  wire        pcie1_hip_serial_rx_in1,           //                 .rx_in1
+52:		input  wire        pcie1_hip_serial_rx_in2,           //                 .rx_in2
+53:		input  wire        pcie1_hip_serial_rx_in3,           //                 .rx_in3
+54:		input  wire        pcie1_hip_serial_rx_in4,           //                 .rx_in4
+55:		input  wire        pcie1_hip_serial_rx_in5,           //                 .rx_in5
+56:		input  wire        pcie1_hip_serial_rx_in6,           //                 .rx_in6
+57:		input  wire        pcie1_hip_serial_rx_in7,           //                 .rx_in7
+58:		output wire        pcie1_hip_serial_tx_out0,          //                 .tx_out0
+59:		output wire        pcie1_hip_serial_tx_out1,          //                 .tx_out1
+6
+… [5733 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la compilation Quartus du design 1-HIP
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/otma1hip\necho '--- pcie2_status_amm tie ---'; sed -n '1110,1135p' qsys/synthesis/system.v\necho '--- pcie1 params ---'; grep -n -E 'name=\"(bar0_size_hwtcl|bar0_type_hwtcl|bar0_64bit_mem_space_hwtcl|gen123_lane_rate_mode_hwtcl|lane_mask_hwtcl|pll_refclk_freq … [587 caractères tronqués]`
+
+  ```
+--- pcie2_status_amm tie ---
+		.hip_status_dlup               (pcie1_hip_status_dlup)                             //                 .dlup
+	);
+
+	pcie_status_amm pcie2_status_amm (
+		.clk                           (clk_clk),                                          //            clock.clk
+		.rsi_reset_reset               (rst_controller_001_reset_out_reset),               //            reset.reset
+		.avs_ctrl_address              (mm_interconnect_1_pcie2_status_amm_ctrl_address),  //             ctrl.address
+		.avs_ctrl_readdata             (mm_interconnect_1_pcie2_status_amm_ctrl_readdata), //                 .readdata
+		.avs_ctrl_read                 (mm_interconnect_1_pcie2_status_amm_ctrl_read),     //                 .read
+		.hip_currentspeed_currentspeed (),                                                 // hip_currentspeed.currentspeed
+		.hip_status_lane_act           (),                                                 //       hip_status.lane_act
+		.hip_status_ltssmstate         (),                                                 //                 .ltssmstate
+		.hip_status_dlup               ()                                                  //                 .dlup
+	);
+
+
+… [1334 caractères tronqués]
+  ```
+
