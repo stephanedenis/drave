@@ -7,12 +7,12 @@
 | Identifiant | `b046e3ea-f5b2-45d2-b9d2-7f008f8131c6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 13:40 |
-| Durée | 1.7 h |
+| Durée | 1.8 h |
 | Tours | 3 |
-| Messages | 139 |
-| Appels d'outils | 200 |
+| Messages | 151 |
+| Appels d'outils | 213 |
 | Fichiers touchés | 0 |
-| Commandes | 188 |
+| Commandes | 200 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -109,7 +109,7 @@ Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est coh
 
 ### Tour 3 — peux-tu l'utiliser sans redémarrer, jaimerais qu'on fasse des tests de modules fpga de drave
 
-*30 appels d'outils.* Actions notables :
+*43 appels d'outils.* Actions notables :
 
 - bash — Read FPGA blocks plan and MLP/poids-fixe reports
 - bash — Read FPGA repo overview and list RTL/designs
@@ -125,11 +125,32 @@ Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est coh
 - bash — Inspect VJTAG RTL patterns and MLP test vectors
 - bash — Extract known-good VJTAG OpenOCD commands from prior session
 - bash — Locate MLP vectors, Nios tools, and VJTAG scripts
-- … et 16 autres
+- … et 29 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la compilation Quartus du banc MLP
+⏵ Oui : premier module Drave testé sur carte via USB/VJTAG sans reboot
+
+Oui — **pas besoin de redémarrer** : la carte est entièrement pilotable par **USB JTAG** (OpenOCD) et **VJTAG**. Le root port PCIe reste absent tant qu'un POST ne l'a pas vu, mais cela ne bloque pas les tests de modules : on programme un bitstream en SRAM (42 s) et on lit/écrit par JTAG.
+
+**Premier test matériel effectué : la tuile MLP dense `mlp_tile` (couche up, P=40, NIN=224).**
+- Banc : `~/fpga-work/mlp_tile_test/` — ROMs de poids et d'entrée réelles (`sim/mlp_tile/up`), FSM d'autochargement + passage unique, résultats en VJTAG.
+- Quartus 21.1, Stratix V : **2 210 ALM, 40 DSP, 14 M20K**, 3 588 registres, 1 broche (`CLK_125M/M23`), compilation **3 min 00 s**.
+- Programmation USB : **42 s, 0 erreur**, `USERCODE 0x02b75fef`.
+- Hub SLD trouvé : DR **5 bits**, nœud `0x10` ; VIR0 = statut, VIR1 = résultats (auto-incrément), VIR2 = cycles, VIR3 = `0xCAFEBABE`.
+- **Résultat : statut `0xA55A0803` (DONE), 228 cycles, 40/40 accumulateurs int32 bit-exact à `expect.hex`, 0 divergence.** Premiers : `22024, -8894, 11433, -5381, 16915, 27729, -5842, 5416`.
+- **Contrôle négatif** : `expect_negatif.hex` diffère sur 1/40 (index 0) ; le matériel correspond à `expect.hex` et diffère bien du négatif sur exactement 1 sortie. Le test n'est donc pas vacueux.
+- Fiche locale : `~/fpga-work/mlp_tile_test/RESULT.md` et config de lecture `read_mlp_hw.cfg`.
+
+La carte est actuellement laissée en SRAM sur ce banc de test (la flash contient toujours l'ancien `otma_bringup` 2 HIP ; le design 1-HIP `otma1hip` reste prêt dans `~/fpga-work/otma1hip/`).
+
+**Suite possible, au choix :**
+1. `mlp_tile` **down** (NIN=2304) avec le même banc ;
+2. `mlp_block` (biais + ReLU + requantification M/S) puis chaîne complète **224→2304→224** ;
+3. `event_engine` / `event_pe` (source LFSR interne, compteurs et réduction lus en VJTAG, golden à générer par simulation) ;
+4. `ring_node` (forwarding de trames injectées par VJTAG, sans QSFP) ou les kernels v14.
+
+Dis-moi lequel tu veux enchaîner — je peux aussi faire le `down` tout de suite avec le banc existant.
 
 ## 3. Travail accompli
 
@@ -180,7 +201,7 @@ Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est coh
 - **T1** Inspect PCIe link status of all root ports
 - **T1** Look for PCIe kernel logs accessible without root
 - **T1** Check boot log and sysfs link widths
-- … et 148 autres
+- … et 160 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -308,7 +329,7 @@ Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est coh
 
 ## 5. Erreurs rencontrées
 
-18 sorties en erreur ou divergentes. Les premières :
+19 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub Bus 001 Device 002: ID 8087:800a Intel Corp. Hub Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub Bus 002 Device 002: ID 80
 - **T1** : 65:- **4/4 cartes reprogrammées** (`ring_top.svf`, md5 `3912e270…`, 20 commandes, 0 erreur, 43 s chacune) : toutes lisent **`0xA5A501E6`** (`tx_lanes_stable=1`, `local_fault=1`, `deskewed=0`). 251:- *

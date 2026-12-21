@@ -1,6 +1,7 @@
 # Extension lexicale anglaise (F4) — morphologie : couverture 38,8 → 46,8 %, chrF sémantique +0,98, hash 3/3 ; ridge de caractères : signal faible, non retenu
 
 > **Ligne de roadmap** : **F4** (fr-RSN, extension du lexique anglais) · **Date** : 2026-12-21
+> **Suite** : la décision d'activer la morphologie par défaut est dans [`rapport-fr-rsn-lex-en-bis.md`](rapport-fr-rsn-lex-en-bis.md) ; cette fiche reste le résultat F4 (défaut `aucune` à l'époque).
 > **Verdict** : ✅/⚠️ **le repli morphologique est un gain net et sûr** : sur les 3 documents
 > anglais du banc, la couverture des mots de contenu passe de **38,76 % à 46,84 %**
 > (+8,08 pts, 60 / 1 143 / 827 jetons résolus), le chrF sémantique de **48,75 à 49,73**

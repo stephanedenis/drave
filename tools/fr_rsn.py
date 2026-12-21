@@ -107,6 +107,7 @@ DIMENSIONS_STYLE = ("vers", "dialogue", "technique", "prose_dense", "exclamatif"
 MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique",
                      "semantique_nu")
 EXTENSIONS_LEX_EN = ("aucune", "morphologie", "morphologie+modele")
+EXTENSION_LEX_EN_DEFAUT = "morphologie"
 
 # Tokenisation identique à celle de `bloc_linguistique.Heuristique._mots` (regex
 # générique Unicode : élisions françaises, mots, nombres, URL, emoji, ponctuation).
@@ -1285,7 +1286,7 @@ def verifier_extension_lex_en(mode: str) -> str:
     return mode
 
 
-def _info_contenu_en(jetons: list[dict], extension_lexicale: str = "aucune") -> dict:
+def _info_contenu_en(jetons: list[dict], extension_lexicale: str = EXTENSION_LEX_EN_DEFAUT) -> dict:
     mode = verifier_extension_lex_en(extension_lexicale)
     inst = _instrument_en()
     degres_lex = inst["degres"]
@@ -1431,7 +1432,7 @@ def _morphosyntaxe_et_ponctuation_en(jetons: list[dict]) -> tuple[dict, dict]:
             {"version": 0, "ferme": ferme, "traits": traits})
 
 
-def analyser_en_detaille(texte: str, extension_lexicale: str = "aucune") -> tuple[dict, dict]:
+def analyser_en_detaille(texte: str, extension_lexicale: str = EXTENSION_LEX_EN_DEFAUT) -> tuple[dict, dict]:
     """Analyse un document anglais complet avec le même moteur universel → (RSN, contexte)."""
     mode = verifier_extension_lex_en(extension_lexicale)
     ctx = preparer_document(texte)
@@ -1475,12 +1476,12 @@ def analyser_en_detaille(texte: str, extension_lexicale: str = "aucune") -> tupl
     return doc, ctx
 
 
-def analyser_en(texte: str, extension_lexicale: str = "aucune") -> dict:
+def analyser_en(texte: str, extension_lexicale: str = EXTENSION_LEX_EN_DEFAUT) -> dict:
     doc, _ = analyser_en_detaille(texte, extension_lexicale=extension_lexicale)
     return doc
 
 
-def construire_table_realisation_en(texte: str, extension_lexicale: str = "aucune") -> dict:
+def construire_table_realisation_en(texte: str, extension_lexicale: str = EXTENSION_LEX_EN_DEFAUT) -> dict:
     """Table de réalisation anglaise `(atome, POS[, traits]) → forme`, hors banc."""
     mode = verifier_extension_lex_en(extension_lexicale)
     jetons, _ = parser_document(texte)
@@ -1523,7 +1524,7 @@ def construire_table_realisation_en(texte: str, extension_lexicale: str = "aucun
     return dict(sorted(table.items()))
 
 
-def mesurer_en(work: pathlib.Path | None = None, extension_lexicale: str = "aucune") -> dict:
+def mesurer_en(work: pathlib.Path | None = None, extension_lexicale: str = EXTENSION_LEX_EN_DEFAUT) -> dict:
     """Banc fr-rsn/1 avec le pack anglais sur les documents complets anglais."""
     mode_ext = verifier_extension_lex_en(extension_lexicale)
     chemin_train = RACINE / DOC_ENTRAINEMENT_EN
@@ -2406,8 +2407,8 @@ def _main(argv=None) -> int:
     ap.add_argument("--analyser-en", metavar="TEXTE", help="analyser un document anglais → RSN (pack en)")
     ap.add_argument("--construire-table-en", metavar="TEXTE", help="table de réalisation anglaise")
     ap.add_argument("--mesurer-en", action="store_true", help="banc anglais (pack en)")
-    ap.add_argument("--extension-lex-en", choices=EXTENSIONS_LEX_EN, default="aucune",
-                    help="extension lexicale anglaise opt-in (morphologie, morphologie+modele)")
+    ap.add_argument("--extension-lex-en", choices=EXTENSIONS_LEX_EN, default=EXTENSION_LEX_EN_DEFAUT,
+                    help="extension lexicale anglaise (défaut : morphologie ; aucune pour désactiver)")
     ap.add_argument("--mesurer-lex-en", action="store_true",
                     help="banc F4 de l'extension lexicale anglaise (morphologie + ridge)")
     ap.add_argument("--mesurer", action="store_true", help="lancer le banc complet")

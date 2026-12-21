@@ -1,0 +1,119 @@
+{
+ "schema": "drave.fr-rsn-lex-en-bis",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "langue": "eng",
+ "decision": "morphologie activée par défaut dans le pack en ; ridge non retenu ; aucune désactive",
+ "avant": {
+  "extension": "aucune",
+  "semantique_chrf_macro": 48.7549,
+  "semantique_nu_chrf_macro": 25.0309,
+  "couverture_moyenne": 0.3876,
+  "inconnu_moyen": 0.6124,
+  "miroir_hash_semantique": 3,
+  "complet_exact": 3,
+  "table_entrees": 163
+ },
+ "apres": {
+  "extension": "morphologie",
+  "semantique_chrf_macro": 49.7316,
+  "semantique_nu_chrf_macro": 26.11,
+  "couverture_moyenne": 0.4684,
+  "inconnu_moyen": 0.5316,
+  "miroir_hash_semantique": 3,
+  "complet_exact": 3,
+  "structure_lignes_complet": 3,
+  "rsn_valides": 3,
+  "decode_compact_identique": 3,
+  "table_entrees": 174
+ },
+ "delta": {
+  "semantique_chrf_macro": 0.9767,
+  "semantique_nu_chrf_macro": 1.0791,
+  "couverture_moyenne": 0.0808
+ },
+ "documents": [
+  {
+   "id": "udhr_en",
+   "couverture": 0.5742,
+   "inconnu": 0.4258,
+   "confiance": 0.1695,
+   "statut_l3": {
+    "vrai": 11,
+    "inconnu": 3,
+    "faux": 0
+   },
+   "extension_lexicale": {
+    "mode": "morphologie",
+    "lexique": 319,
+    "morphologie": 60,
+    "modele": 0
+   },
+   "semantique_chrf": 42.6437,
+   "semantique_nu_chrf": 25.3924,
+   "miroir_hash_semantique": true,
+   "complet_exact": true
+  },
+  {
+   "id": "alice_en",
+   "couverture": 0.4369,
+   "inconnu": 0.5631,
+   "confiance": 0.1348,
+   "statut_l3": {
+    "vrai": 11,
+    "inconnu": 3,
+    "faux": 0
+   },
+   "extension_lexicale": {
+    "mode": "morphologie",
+    "lexique": 4293,
+    "morphologie": 1143,
+    "modele": 0
+   },
+   "semantique_chrf": 58.7161,
+   "semantique_nu_chrf": 29.7253,
+   "miroir_hash_semantique": true,
+   "complet_exact": true
+  },
+  {
+   "id": "romeo_en",
+   "couverture": 0.394,
+   "inconnu": 0.606,
+   "confiance": 0.1215,
+   "statut_l3": {
+    "vrai": 11,
+    "inconnu": 3,
+    "faux": 0
+   },
+   "extension_lexicale": {
+    "mode": "morphologie",
+    "lexique": 4646,
+    "morphologie": 827,
+    "modele": 0
+   },
+   "semantique_chrf": 47.835,
+   "semantique_nu_chrf": 23.2123,
+   "miroir_hash_semantique": true,
+   "complet_exact": true
+  }
+ ],
+ "controles": {
+  "defaut_egal_morphologie_explicite": true,
+  "aucune_redonne_baseline_f4": {
+   "semantique_chrf_macro": 48.7549,
+   "semantique_nu_chrf_macro": 25.0309,
+   "miroir_hash_semantique": 3
+  },
+  "ridge_non_retenu": {
+   "semantique_chrf_macro": 48.7036,
+   "miroir_hash_semantique": 1
+  }
+ },
+ "limites": [
+  "Morphologie = flexions régulières seulement ; noms propres/irréguliers restent inconnus (couverture 39,4–57,4 %).",
+  "Table de réalisation anglaise reconstruite avec morphologie : 174 entrées (au lieu de 163), 0 ligne longue partagée.",
+  "Trois documents anglais (UDHR, Alice, Roméo), pas de gold humain ; le ridge reste non retenu.",
+  "Changement de défaut : les RSN anglais produits avant F4-bis (sans extension) diffèrent (atomes et annotation extension_lexicale) ; `aucune` les reproduit."
+ ]
+}

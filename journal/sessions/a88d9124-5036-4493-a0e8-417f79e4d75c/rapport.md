@@ -7,12 +7,12 @@
 | Identifiant | `a88d9124-5036-4493-a0e8-417f79e4d75c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 14:10 |
-| Durée | 0.1 h |
-| Tours | 1 |
-| Messages | 36 |
-| Appels d'outils | 69 |
+| Durée | 1.3 h |
+| Tours | 2 |
+| Messages | 46 |
+| Appels d'outils | 86 |
 | Fichiers touchés | 2 |
-| Commandes | 58 |
+| Commandes | 75 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -20,6 +20,8 @@
 ## 1. Ce qui a été demandé
 
 **Tour 1** — lance une instance de drave autonome (sans internet) avec une interface chat en web
+
+**Tour 2** — ajoute /home/stephane/Data13TB/stephane/GitHub/emails/ comme sandbox
 
 ## 2. Déroulé, étape par étape
 
@@ -65,6 +67,41 @@ Vérifications effectuées :
 Fichiers ajoutés/modifiés : `tools/chat_web.py`, `tools/tests/test_chat_web.py`, callback d'événements et port fixe dans `tools/harnais_local.py`, section « Chat web local hors-ligne » dans `docs/produit/hors-ligne.md`. Rien n'a été commité.
 
 Pour arrêter l'instance et son modèle : `kill -TERM $(cat work/chat-web/launch.pid)`
+
+### Tour 2 — ajoute /home/stephane/Data13TB/stephane/GitHub/emails/ comme sandbox
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Inspect emails directory and current instance state
+- bash — Check emails directory details and git status
+- bash — Inspect emails repository layout and extensions
+- bash — Check email file sizes, types, and docs
+- bash — Inspect emails git metadata and workspace file
+- bash — Inspect emails copilotage docs and helper scripts
+- bash — Measure file counts and inspect inbox layout
+- bash — Find scripts in emails repo and git attributes
+- bash — Inspect email file sizes and LFS pointer status
+- bash — Check git-lfs and total email bytes
+- bash — Benchmark lister and chercher on emails directory
+- bash — Benchmark retrouver on emails directory
+- bash — Check tests expectations for lister/chercher/retrouver
+- bash — Benchmark worst-case search with no matches
+- … et 3 autres
+
+**Synthèse produite :**
+
+⏵ Sandbox basculée vers le dépôt emails et instance redémarrée
+
+Fait :
+
+- **Sandbox** : `/home/stephane/Data13TB/stephane/GitHub/emails`
+- **Instance** : relancée sur http://127.0.0.1:8780 (PID `109849`, log `work/chat-web/server.log`)
+- **Modèle** : toujours `qwen3-30b-a3b-Q4_K_M.gguf` sur `127.0.0.1:8000`
+- **Lancement** : avec `--sans-amorcer`, donc aucun fichier d'exemple n'a été ajouté dans le dépôt emails
+
+Vérifié : l'agent lit bien `copilotage/README.md` dans la nouvelle sandbox (`git status` du dépôt emails inchangé, hors `emails.code-workspace` préexistant).
+
+À savoir : le dépôt contient ~166 000 fichiers `.eml` (dont beaucoup de pointeurs Git LFS) pour 9,8 Go ; les recherches globales type `retrouver` ou `lister` à la racine sont lentes. Mieux vaut cibler un sous-dossier (`Inbox`, `Achats`, `copilotage`, etc.).
 
 ## 3. Travail accompli
 
@@ -117,7 +154,7 @@ Pour arrêter l'instance et son modèle : `kill -TERM $(cat work/chat-web/launch
 - **T1** Add optional event callback to harness and test
 - **T1** Apply harness callback patch and verify tests
 - **T1** Fix and run new chat web tests
-- … et 18 autres
+- … et 35 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -175,6 +212,21 @@ Pour arrêter l'instance et son modèle : `kill -TERM $(cat work/chat-web/launch
 - **T1** `0.17.332.153 I slot print_timing: id  0 | task 20 |        eval time =     223.37 ms /    13 tokens (   17.18 ms per token,    58.20 tokens per second)`
 - **T1** `0.17.332.155 I slot print_timing: id  0 | task 20 |       total time =     324.45 ms /    70 tokens`
 - **T1** `curl: (7) Failed to connect to 127.0.0.1:21053 after 0 ms: Could not connect to server`
+- **T2** `8377210 /home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAALzsNhtT881OvdrvngPRiJrCgAAAEAAAAHGn4b+zMVxHrdkFbW0npqsBAAAAAA==@videotron.ca.eml`
+- **T2** `8377210 /home/stephane/Data13TB/stephane/GitHub/emails/Achats/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAALzsNhtT881OvdrvngPRiJrCgAAAEAAAAHGn4b+zMVxHrdkFbW0npqsBAAAAAA==@videotron.ca.eml`
+- **T2** `--- fichiers <1Mo`
+- **T2** `--- fichiers <1Mo (octets)`
+- **T2** `--- fichiers >=1Mo`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAEAmxyRmx2NFnzg%2frNVAIJnigAAAEAAAADGXG3Srwb1LilQoLwWnMKgBAAAAAA==@pghavocats.com-1.eml 132`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAEAmxyRmx2NFnzg%2frNVAIJnigAAAEAAAADGXG3Srwb1LilQoLwWnMKgBAAAAAA==@pghavocats.com-2.eml 132`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAEAmxyRmx2NFnzg%2frNVAIJnigAAAEAAAADGXG3Srwb1LilQoLwWnMKgBAAAAAA==@pghavocats.com.eml 132`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAEAmxyRmx2NFnzg%2frNVAIJnigAAAEAAAAJMJkZczd8VCpIRn7To49zoBAAAAAA==@pghavocats.com-1.eml 129`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAEAmxyRmx2NFnzg%2frNVAIJnigAAAEAAAAJMJkZczd8VCpIRn7To49zoBAAAAAA==@pghavocats.com.eml 129`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAEAmxyRmx2NFnzg%2frNVAIJnigAAAEAAAAPJGwtbQmDFJmax1UP74UsoBAAAAAA==@pghavocats.com-1.eml 129`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAEAmxyRmx2NFnzg%2frNVAIJnigAAAEAAAAPJGwtbQmDFJmax1UP74UsoBAAAAAA==@pghavocats.com.eml 129`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAGwf6198rChJgNByYFCo%2fRnCgAAAEAAAAA+l88R5AiRMspf1fNkJW5YBAAAAAA==@code6.ca.eml 129`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAHnb3Cc6Uh5LqKaC3K1Lf8PCgAAAEAAAAATnkeBS4z9Hl3VUutw22u4BAAAAAA==@adeleinc.com.eml 131`
+- **T2** `/home/stephane/Data13TB/stephane/GitHub/emails/Inbox/cur/%21%26%21AAAAAAAAAAAYAAAAAAAAAHnb3Cc6Uh5LqKaC3K1Lf8PCgAAAEAAAAB3DDzGQnqxNn3u1hpwEMdcBAAAAAA==@adeleinc.com.eml 130`
 
 ## 5. Erreurs rencontrées
 

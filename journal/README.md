@@ -225,7 +225,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3d5618a0` | Tu écris un **document de | 2026-10-02 15:02 | 0.3 h | 1 | 85 | 1 | 0 | [rapport](sessions/3d5618a0-4e3a-45bb-943d-a72c753fb7da/rapport.md) |
 | `3dcb4f26` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 16:12 | 0.2 h | 1 | 15 | 1 | 0 | [rapport](sessions/3dcb4f26-9220-41dc-bcc1-ce817e3b59d7/rapport.md) |
 | `3de141c0` | Tu travailles dans le dépôt | 2026-10-29 11:32 | 0.3 h | 1 | 75 | 4 | 0 | [rapport](sessions/3de141c0-089b-4ceb-8a2e-bd6d83044a5f/rapport.md) |
-| `3e90c861` | Modèle fr-RSN en logique floue CPU | 2026-12-21 10:18 | 5.0 h | 2 | 305 | 11 | 9 | [rapport](sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) |
+| `3e90c861` | Modèle fr-RSN en logique floue CPU | 2026-12-21 10:18 | 5.1 h | 2 | 314 | 11 | 10 | [rapport](sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) |
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3eff10a6` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:35 | 0.2 h | 1 | 38 | 4 | 0 | [rapport](sessions/3eff10a6-0572-417c-8241-66bdf0d72f33/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
@@ -399,7 +399,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `a770d9a9` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:58 | 0.1 h | 1 | 9 | 1 | 0 | [rapport](sessions/a770d9a9-a563-4375-a182-055959be2456/rapport.md) |
 | `a775a276` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-19 02:36 | 0.4 h | 1 | 30 | 1 | 0 | [rapport](sessions/a775a276-1288-4e57-9256-393065942bf8/rapport.md) |
 | `a8035275` | Tu travailles dans le dépôt | 2026-11-05 13:11 | 0.5 h | 1 | 60 | 1 | 0 | [rapport](sessions/a8035275-c7b9-4713-a6ab-7b859cd72306/rapport.md) |
-| `a88d9124` | Lancer une instance Drave autonome sans internet | 2026-12-21 14:10 | 0.1 h | 1 | 69 | 2 | 0 | [rapport](sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md) |
+| `a88d9124` | Lancer une instance Drave autonome sans internet | 2026-12-21 14:10 | 1.3 h | 2 | 86 | 2 | 0 | [rapport](sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md) |
 | `a9775987` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 47.5 h | 23 | 449 | 26 | 10 | [rapport](sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) |
 | `a9e308b7` | Tu travailles dans le dépôt | 2026-10-08 09:19 | 0.1 h | 1 | 20 | 0 | 0 | [rapport](sessions/a9e308b7-5d50-4bb3-8e31-4c8e6f261a6d/rapport.md) |
 | `aa5f9fc5` | Tu es vérificateur de documentation | 2026-09-30 15:07 | 0.2 h | 1 | 100 | 1 | 0 | [rapport](sessions/aa5f9fc5-9450-4118-b65f-e8b99a28519d/rapport.md) |
@@ -412,7 +412,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `af220fb8` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:25 | 0.0 h | 1 | 7 | 1 | 0 | [rapport](sessions/af220fb8-e300-4565-a66e-2ac5604c62f6/rapport.md) |
 | `af2af02d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 20:51 | 0.0 h | 1 | 13 | 1 | 0 | [rapport](sessions/af2af02d-ff0a-48fb-a594-71bcda41683d/rapport.md) |
 | `b044037a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:14 | 0.1 h | 1 | 19 | 1 | 0 | [rapport](sessions/b044037a-6bb0-4cc6-84c8-1057cbc95743/rapport.md) |
-| `b046e3ea` | FPGA branchée en USB et PCIe | 2026-12-21 13:40 | 1.7 h | 3 | 200 | 0 | 0 | [rapport](sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/rapport.md) |
+| `b046e3ea` | FPGA branchée en USB et PCIe | 2026-12-21 13:40 | 1.8 h | 3 | 213 | 0 | 0 | [rapport](sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/rapport.md) |
 | `b08ca10b` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 18:32 | 0.2 h | 1 | 30 | 0 | 0 | [rapport](sessions/b08ca10b-3c94-44d7-8620-9e18883b8f15/rapport.md) |
 | `b13a6032` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.1 h | 1 | 43 | 0 | 0 | [rapport](sessions/b13a6032-4f62-4e86-aa1f-03864a455c83/rapport.md) |
 | `b1967b55` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:18 | 0.1 h | 1 | 29 | 1 | 0 | [rapport](sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/rapport.md) |

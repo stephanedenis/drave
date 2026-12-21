@@ -8818,3 +8818,230 @@ PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec 
 ⏵ Commit F4 : extension lexicale anglaise (morphologie +0,98 chrF, ridge faible non retenu).
 
 - **bash** `{"command": "git status --short | head -40; git add tools/fr_rsn.py tools/fr_rsn_lex_en.py tools/tests/test_fr_rsn_lex_en.py reports/fr-rsn-lex-en.json reports/rapport-fr-rsn-lex-en.md reports/INDEX.md docs/implantation/fr-rsn.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/roa … [2108 caractères tronqués]`
+
+  ```
+M docs/implantation/fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/digest.md
+ M journal/sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/rapport.md
+ M reports/INDEX.md
+ M tools/fr_rsn.py
+ M tools/harnais_local.py
+?? reports/fr-rsn-lex-en.json
+?? reports/rapport-fr-rsn-lex-en.md
+?? tools/chat_web.py
+?? tools/fr_rsn_lex_en.py
+?? tools/tests/test_chat_web.py
+?? tools/tests/test_fr_rsn_lex_en.py
+[s/v7 ad3dff5bf] FR-RSN F4 — EXTENSION LEXICALE ANGLAISE OPT-IN : MORPHOLOGIE COUVERTURE 38,76 → 46,84 %, chrF SÉMANTIQUE 48,75 → 49,73 (+0,98), HASH 3/3 ; RIDGE CARACTÈRES FAIBLE (top1 30,64 % vs 26,92 %, cos 0,7807 vs 0,7654, p 0,048) NON RETENU ; DÉFAUT F2 INCHANGÉ ; 1 258 FICHES / 1 745 JSON
+ 27 files changed, 3033 insertions(+), 85 deletions(-)
+ create mode 100644 
+… [224 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps et inspection des tests/rapports F2 avant F4-bis (morphologie par défaut).
+
+- **bash** `{"command": "date '+%H:%M'; grep -n \"0,4833\\|48,75\\|48.75\\|couverture\\|0,3450\\|0,3344\\|inconnu\\|confiance\\|semantique\" tools/tests/test_fr_rsn.py | head -40; grep -n \"48,75\\|48\\.75\\|0,4833\\|0,3450\\|0,3344\\|0,5167\\|0,655\\|0,6656\\|25,03\\|41,95\\|57,51\\|46,80\\|couverture\" report … [318 caractères tronqués]`
+
+  ```
+15:23
+11:     `sans_style`, `sans_structure`, `semantique` (sans formes lexicales) ;
+131:        self.assertAlmostEqual(ann["couverture"] + ann["inconnu"], 1.0, places=4)
+132:        self.assertGreater(ann["couverture"], 0.70)
+133:        self.assertLess(ann["couverture"], 0.73)
+134:        self.assertIsNotNone(ann["confiance"])
+135:        self.assertTrue(0.0 <= ann["confiance"] <= 1.0)
+137:        self.assertTrue(set(ann["statut_l3"].values()) <= {"vrai", "inconnu", "faux"})
+154:    def test_annotation_floue_et_inconnu(self):
+157:        self.assertEqual(vide["annotation"]["inconnu"], 1.0)
+158:        self.assertEqual(vide["annotation"]["couverture"], 0.0)
+159:        self.assertIsNone(vide["annotation"]["confiance"])
+160:        self.assertEqual(set(vide["annotation"]["statut_l3"].values()), {"inconnu"})
+162:        inconnu = fr_rsn.analyser_fr("zorglub xanadu qwerty blorft")
+163:        self.assertEqual(inconnu["annotation"]["couverture"], 0.0)
+164:        self.assertEqual(inconnu["annotation"]["inconnu"], 1.0)
+165:        self.assertEqual(set(inconnu["annotation"]["statut_l3"].values()), {"inconnu"})
+220:    def test_mode_semantique_sans_formes_lexicales(self):
+228:        sem
+… [12307 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '320,400p' tools/tests/test_fr_rsn.py", "description": "Read English pack unit tests", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+self.assertFalse(m_vide["structure_lignes_identique"])
+        m_copie = fr_rsn.mesurer_rejeu(self.texte, self.texte, self.doc, self.doc)
+        self.assertEqual(m_copie["chrf"], 100.0)
+        self.assertTrue(m_copie["texte_exact"])
+
+    # ------------------------------------------------------------------ déterminisme et sonde
+
+    def test_determinisme_et_json_strict(self):
+        d1 = fr_rsn.analyser_fr(self.texte)
+        d2 = fr_rsn.analyser_fr(self.texte)
+        self.assertEqual(d1, d2)
+        canon = json.dumps(d1, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        self.assertNotIn("NaN", canon)
+        self.assertNotIn("Infinity", canon)
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "r.json"
+            fr_rsn._ecrire_json_strict(p, {"doc": d1})
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(obj["doc"]["identites"], d1["identites"])
+
+    def test_pack_anglais_rsn_et_aller_retour(self):
+        texte = (RACINE / "data/udhr/_eng.txt").read_text(encoding="utf-8")
+        doc = fr_rsn.analyser_en(texte)
+        self.assertEqual(rsn_codec.verifier(doc), [])
+        self.assertEqu
+… [3353 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F4-bis : activation de la morphologie anglaise par défaut et vérification des sorties F2.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\ndef rep(old,new,label,count=1):\n    global s\n    assert old in s, 'MISSING '+label\n    s=s.replace(old,new,count)\nrep('EXTENSIONS_LEX_EN = (\"aucune\", \"morphologie\", \"morphologie+modele\")',\n  … [5572 caractères tronqués]`
+
+  ```
+Ran 3 tests in 1.914s
+
+OK
+Ran 17 tests in 2.663s
+
+OK
+fr-RSN pack en · {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 49.7316, 'chrf_semantique_nu_macro': 26.11, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 1028.64}
+JSON strict : /tmp/en-morpho-default.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des nouvelles valeurs F2 par défaut (morphologie) pour mise à jour de la fiche et JSON F4-bis.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('/tmp/en-morpho-default.json'))\nprint('agg',r['agregat'])\nprint('dispositif table entrees',r['dispositif']['entrainement_table'])\nprint('ext',r['dispositif'].get('extension_lexicale'))\nfor d in r['documents']:\n print(d['id'],'rsn', {k … [506 caractères tronqués]`
+
+  ```
+agg {'documents': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'complet_exact': 3, 'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 96.9521, 'chrf_sans_structure_macro': 90.3695, 'chrf_semantique_macro': 49.7316, 'chrf_semantique_nu_macro': 26.11, 'structure_lignes_complet': 3, 'structure_lignes_semantique': 3, 'miroir_hash_complet': 3, 'miroir_hash_semantique': 3, 'temps_analyse_total_ms': 1028.64}
+dispositif table entrees {'chemin': 'data/livres_paralleles/germinal/en.txt', 'octets': 996801, 'sha256': '8045578ee51afaa3f0f3d661ca1f092ad153823408a3d6b9d1343d0892f003ca', 'duree_ms': 3684.043, 'entrees': 174, 'chevauchement_lignes_longues_avec_banc': {'udhr_en': 0, 'alice_en': 0, 'romeo_en': 0}}
+ext morphologie
+udhr_en rsn {'octets': 149074, 'ratio_json_source': 17.991, 'octets_compact': 12208, 'ratio_compact_source': 1.4733, 'jetons_corps': 1505, 'atomes': {'∃': 87, '⊙': 110, '∼': 57, '№': 35, '∆': 5, '◇': 4, '⊞': 3, '⧖': 14, '⊕': 9, '⊗': 51, 'λ': 3, '≍': 1}, 'couverture': 0.5742, 'inconnu': 0.4258, 'confiance': 0.1695, 'statut_l3': {'vrai': 11, 'inconnu': 3, 'faux': 0}, 'extension_lexicale': {'mode': 'morphologie', 'lexique': 319, 'morphologie': 60, 'modele': 0}}
+ codec
+… [1342 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des temps F2 et repérage des valeurs à mettre à jour dans la fiche F2.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('/tmp/en-morpho-default.json'))\nfor d in r['documents']:\n print(d['id'],d['cout_ms'],d['codec'])\nPY\nsed -n '1,190p' reports/rapport-modele-fr-rsn-en.md | grep -n \"48,75\\|25,03\\|41,95\\|57,51\\|46,80\\|0,4833\\|0,3450\\|0,3344\\|0,51 … [350 caractères tronqués]`
+
+  ```
+udhr_en {'analyse': 22.44} {'decode_identique': True, 'determinisme': True, 'duree_encodage_ms': 39.347}
+alice_en {'analyse': 455.35} {'decode_identique': True, 'determinisme': True, 'duree_encodage_ms': 993.493}
+romeo_en {'analyse': 550.85} {'decode_identique': True, 'determinisme': True, 'duree_encodage_ms': 999.927}
+1:# FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 48,75
+8:> atteint chrF macro 48,75** contre **25,03** pour l'ablation `semantique_nu` (même protocole),
+12:> mots seulement (couverture 33,4–48,3 % des mots de contenu, `inconnu` 51,7–66,6 %, confiance
+13:> 0,10–0,14) ; POS heuristique anglaise ; 3 documents, pas de gold humain ; le pack `en` lit
+39:| **table de réalisation** | `construire_table_realisation_en` sur `data/livres_paralleles/germinal/en.txt` (996 801 o, sha256 `8045578e…`, **163 entrées**), **0 ligne longue partagée** avec les 3 documents du banc (0 / 0 / 0) |
+57:| `udhr_en` | oui | 12 | 0,4833 | 0,5167 | 0,1404 | 11 / 3 / 0 | 148 813 | 17,96× | 1,444× | 22,1 |
+58:| `alice_en` | oui | 12 | 0,3450 | 0,6550 | 0,1073 | 12 / 2 / 0 | 3 733 922 | 24,70× | 1,500× | 403,6 |
+59:| `romeo_en` | oui | 12 | 0,33
+… [1357 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F4-bis : mise à jour du JSON F2, de la fiche F2 et création du JSON/récit F4-bis.
+
+- **bash** `{"command": "cp /tmp/en-morpho-default.json reports/fr-rsn-en.json\npython3 - <<'PY'\nimport pathlib,json\n# F2 report updates\np=pathlib.Path('reports/rapport-modele-fr-rsn-en.md'); t=p.read_text()\nreps=[\n ('sémantique 48,75','sémantique 49,73'),\n ('chrF macro 48,75** contre **25,03**','chrF mac … [8312 caractères tronqués]`
+
+  ```
+MISSING F2 replace: '(chrF sémantique 48,75)'
+bis json written {'extension': 'morphologie', 'semantique_chrf_macro': 49.7316, 'semantique_nu_chrf_macro': 26.11, 'couverture_moyenne': 0.4684, 'inconnu_moyen': 0.5316, 'miroir_hash_semantique': 3, 'complet_exact': 3, 'structure_lignes_complet': 3, 'rsn_valides': 3, 'decode_compact_identique': 3, 'table_entrees': 174} {'semantique_chrf_macro': 0.9767, 'semantique_nu_chrf_macro': 1.0791, 'couverture_moyenne': 0.0808}
+16:> **Mise à jour F4-bis (21/12)** : la **morphologie** est activée par défaut (couverture 39,4–57,4 %, chrF sémantique **49,73** au lieu de 48,75, hash 3/3) ; voir [`rapport-fr-rsn-lex-en-bis.md`](rapport-fr-rsn-lex-en-bis.md).
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F4-bis et mise à jour du pilotage (morphologie EN par défaut).
+
+- **bash** `{"command": "cat > reports/rapport-fr-rsn-lex-en-bis.md <<'MD'\n# Morphologie anglaise par défaut (F4-bis) — F2 re-mesuré : sémantique 49,73 (+0,98), couverture 46,84 % (+8,08), hash 3/3\n\n> **Ligne de roadmap** : **F4-bis** (fr-RSN, décision morphologie par défaut) · **Date** : 2026-12-21\n> **Ver … [20973 caractères tronqués]`
+
+  ```
+1256 fiches → reports/INDEX.md
+  en-cours · 1853 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1259 fiche(s) · 1746 JSON · 170 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2589 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7402 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5336 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du placeholder F4-bis, vérification des fiches et tests avant commit.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,json\np=pathlib.Path('reports/rapport-fr-rsn-lex-en-bis.md'); t=p.read_text()\nt=t.replace('| `morphologie+modele` (ridge) | 48,7036 / 25,74? / **hash sém. 1/3** → non retenu (F4 JSON) |',\n            '| `morphologie+modele` (ridge) | 48,7036 / 27,2446  … [747 caractères tronqués]`
+
+  ```
+48,75 1
+25,03 0
+33,4 0
+51,7 0
+0,4833 0
+163 entrées 0
+3 733 922 0
+148 813 0
+12 / 2 0
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M reports/fr-rsn-en.json
+ M reports/rapport-fr-rsn-lex-en.md
+ M reports/rapport-modele-fr-rsn-en.md
+ M tools/fr_rsn.py
+ M tools/harnais_local.py
+ M tools/tests/test_fr_rsn_lex_en.py
+?? reports/fr-rsn-lex-en-bis.json
+?? reports/rapport-fr-rsn-lex-en-bis.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit F4-bis : morphologie anglaise par défaut, F2 sémantique 49,73, couverture 46,84 %.
+
+- **bash** `{"command": "git add tools/fr_rsn.py tools/tests/test_fr_rsn_lex_en.py reports/fr-rsn-en.json reports/fr-rsn-lex-en-bis.json reports/fr-rsn-lex-en.json reports/rapport-fr-rsn-lex-en-bis.md reports/rapport-fr-rsn-lex-en.md reports/rapport-modele-fr-rsn-en.md reports/INDEX.md docs/implantation/fr-rsn. … [1853 caractères tronqués]`

@@ -5797,3 +5797,384 @@ module tb_mlp_full;
 … [5782 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Inspection des métadonnées SLD d'un design VJTAG fonctionnel
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; echo '=== i2cr1A ring_top.sld ==='; cat i2cr1A/ring_top.sld; echo '=== e40fast ring_top.sld ==='; cat e40fast/ring_top.sld; echo '=== fit report SLD lines ==='; grep -a -n -i 'sld\\|virtual jtag\\|hub' e40clk/*.rpt 2>/dev/null | head; ls e40clk/*.rpt 2>/dev/ … [302 caractères tronqués]`
+
+  ```
+=== i2cr1A ring_top.sld ===
+<sld_project_info>
+  <sld_infos>
+    <sld_info hpath="sld_hub:auto_hub|alt_sld_fab:\instrumentation_fabric_with_node_gen:instrumentation_fabric" library="alt_sld_fab" name="instrumentation_fabric">
+      <assignment_values>
+        <assignment_value text="QSYS_NAME alt_sld_fab HAS_SOPCINFO 1"/>
+      </assignment_values>
+    </sld_info>
+  </sld_infos>
+</sld_project_info>
+=== e40fast ring_top.sld ===
+=== fit report SLD lines ===
+=== current otma1hip .sld/jdi ===
+<sld_project_info>
+  <sld_infos>
+    <sld_info hpath="system:inst_system" name="inst_system">
+      <assignment_values>
+        <assignment_value text="QSYS_NAME system HAS_SOPCINFO 1 GENERATION_ID 1797880555"/>
+      </assignment_values>
+    </sld_info>
+    <sld_info hpath="sld_hub:auto_hub|alt_sld_fab:\instrumentation_fabric_with_node_gen:instrumentation_fabric" library="alt_sld_fab" name="instrumentation_fabric">
+      <assignment_values>
+        <assignment_value text="QSYS_NAME alt_sld_fab HAS_SOPCINFO 1"/>
+      </assignment_values>
+    </sld_info>
+  </sld_infos>
+</sld_project_info>
+=== check if old ring_top has other SLD ===
+43:    // --- registre d'etat lisible en JTAG (VJTAG) ---
+58:    s
+… [326 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; echo '=== find debuginfo/sld for e40fast ==='; ls e40fast/ | head -20; grep -rn -i 'sld_hub\\|virtual_jtag\\|alt_sld' e40fast/*.qsf e40fast/*.v 2>/dev/null | head -30; echo '=== quartus sldinfo maybe in output ==='; find e40fast -maxdepth 2 -name '*.sld' -o  … [314 caractères tronqués]`
+
+  ```
+=== find debuginfo/sld for e40fast ===
+build.log
+clkgen
+db
+e40
+i2c_qsfp.v
+incremental_db
+output_files
+reco
+reconfig_mif
+ring_top.qpf
+ring_top.qsf
+ring_top.sdc
+ring_top.svf
+ring_top.v
+e40fast/ring_top.v:58:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+=== quartus sldinfo maybe in output ===
+e40fast/output_files/ring_top.sld
+=== old session successful hub mapping near line 37420 ===
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`; other session commits concurrently; check `git status` and re-read `docs/pilotage/en-cours.md` before commit.
+- Hardware:
+  - Hauru NIC ConnectX-3 Pro MCX314A-BCCT `0000:a1:00.0`, HCA MT4103, PSID `MT_1090111023`, fw `2.43.7028`; ports `p6p1`/`p6p2`.
+  - 4 Storey Peak Stratix V cards on rig `10.42.0.21` (`ssh rig`), FT232H JTAG locations `1-3.1`…`1-3.4`.
+  - QSFP0 TX `U4/R4/N4/L4` (P), `U3/R3/N3/L3` (N); RX `V2/T2/P2/M2` (P), `V1/T1/P1/M1` (N). QSFP1 TX `J4/G4/E4/C4`, `J3/G3/E3/C3`; RX `K2/H2/F2/D2`, `K1/H1/F1/D1`. I2C QSFP0 `AB24/AC24`, QSFP1 `AA25/AB25`.
+  - e40 clock fix PLL 125→312.5 MHz, refclk T7/T6 644.53125 MHz, VOD canonical default 50.
+  - QSFP AOC EEPROM: vendor `OEM`, PN `QSFP-40G-SR4`, MPO, c
+… [2345 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du banc matériel MLP tile avec VJTAG et ROMs
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; echo '=== CLK_125M constraints in ref qsf ==='; grep -n -E 'CLK_125M|RESERVE_ALL_UNUSED|UNUSED' otma1hip/project/otma_bringup.qsf | head -20; echo '=== e40clk qsf + sdc ==='; cat e40clk/ring_top.sdc 2>/dev/null; echo '---'; grep -n -E 'CLK_125M|M23|IO_STANDA … [249 caractères tronqués]`
+
+  ```
+=== CLK_125M constraints in ref qsf ===
+62:set_location_assignment PIN_M23 -to CLK_125M
+70:set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+=== e40clk qsf + sdc ===
+create_clock -name clk_qsfp -period 1.551 -waveform {0.000 0.7755} [get_ports CLK_QSFP]
+create_clock -name clk_125  -period 8.000 [get_ports CLK_125M]
+derive_pll_clocks
+derive_clock_uncertainty
+---
+1:set_global_assignment -name FAMILY "Stratix V"
+2:set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+3:set_global_assignment -name TOP_LEVEL_ENTITY ring_top
+4:set_global_assignment -name VERILOG_FILE ring_top.v
+15:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to CLK_QSFP
+18:# Horloge de statut / MAC client : 125 MHz (M23)
+19:set_location_assignment PIN_M23 -to CLK_125M
+20:set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+31:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[0]"
+32:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[1]"
+33:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[2]"
+34:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[3]"
+50:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "RX[0]"
+51:set_instance_ass
+… [2852 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; echo '=== mlp_tile.sv full end ==='; sed -n '120,260p' rtl/mlp_tile.sv; echo '=== meta down ==='; cat sim/mlp_tile/down/meta.json; echo; echo '=== x hex head ==='; head -5 sim/mlp_tile/up/x.hex | cat", "description": "Review MLP … [40 caractères tronqués]`
+
+  ```
+=== mlp_tile.sv full end ===
+            last2 <= last1;
+            if (issue_active) begin
+                if (issue_cnt == AW'(NIN - 1))
+                    issue_active <= 1'b0;
+                else
+                    issue_cnt <= issue_cnt + 1'b1;
+            end
+            if (last2) begin
+                busy <= 1'b0;
+                done <= 1'b1;
+            end
+        end
+    end
+
+    // --------------------------------------------------------------------- //
+    // Bancs de poids : NB bancs de NIN mots de 40 bits (M20K inféré)
+    // --------------------------------------------------------------------- //
+    logic [39:0] wq [0:NB-1];
+
+    genvar g;
+    generate
+        for (g = 0; g < NB; g = g + 1) begin : g_bank
+            mlp_weight_bank #(.NIN(NIN), .AW(AW)) u_bank (
+                .clk(clk),
+                .we(w_we && (w_bank == BAW'(g))),
+                .waddr(w_addr), .wdata(w_data),
+                .re(issue_active), .raddr(rd_addr), .rdata(wq[g])
+            );
+        end
+    endgenerate
+
+    // --------------------------------------------------------------------- //
+    // Mémoire des activations (int8 signé, NIN octets)
+    // -------------------------
+… [3051 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du wrapper VJTAG et simulation du banc MLP tile
+
+- **bash** `{"command": "set -e\nD=/home/stephane/fpga-work/mlp_tile_test\nrm -rf \"$D\"; mkdir -p \"$D\"\ncp /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/mlp_tile.sv \"$D/\"\ncp /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/sim/mlp_tile/up/weights.hex \"$D/\"\ncp /home/stephane/Data13TB/ … [8610 caractères tronqués]`
+
+  ```
+bash: line 229: iverilog: command not found
+bash: line 230: ./sim_hw: No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Localisation d'iverilog pour la simulation du wrapper
+
+- **bash** `{"command": "which iverilog 2>/dev/null; find /home/stephane -maxdepth 4 -name 'iverilog' -type f 2>/dev/null | head; find /usr -maxdepth 4 -name 'iverilog' 2>/dev/null | head; cat /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/run_mlp_tile.sh | head -25", "description": "Find iverilog … [9 caractères tronqués]`
+
+  ```
+/home/stephane/iverilog/bin/iverilog
+/home/stephane/iverilog/usr/bin/iverilog
+#!/usr/bin/env bash
+# run_mlp_tile.sh — rejeu M2 : vecteurs réels + iverilog (up 224, down 2304).
+# Vérifie 0 divergence sur les deux couches et l'échec du contrôle négatif.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$HOME/iverilog/bin:$PATH"
+QTRINET_DIR="${QTRINET_DIR:-../Qtrinet}"
+OUT=work/mlp_tile_sim
+mkdir -p "$OUT"
+
+DRVM="$QTRINET_DIR/work/n2h/base-propre.drvm"
+CORPUS="$QTRINET_DIR/data/wiki_mix/propre/val.txt"
+python3 "$QTRINET_DIR/tools/gen_tuile_mlp_fpga.py" --couche up \
+    --drvm "$DRVM" --corpus "$CORPUS" --sortie-dir sim/mlp_tile/up
+python3 "$QTRINET_DIR/tools/gen_tuile_mlp_fpga.py" --couche down \
+    --drvm "$DRVM" --corpus "$CORPUS" --sortie-dir sim/mlp_tile/down
+
+compile_sim() {
+    local nin="$1" exe="$2"
+    iverilog -g2012 -DTB_NIN="$nin" -DTB_P=40 -o "$exe" \
+        rtl/mlp_tile.sv tb/tb_mlp_tile.sv
+}
+compile_sim 224 "$OUT/sim_up"
+compile_sim 2304 "$OUT/sim_down"
+  ```
+
+### 🤖 Assistant
+
+⏵ Simulation iverilog du wrapper MLP tile (ROM + FSM)
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/mlp_tile_test\nexport PATH=\"$HOME/iverilog/bin:$PATH\"\niverilog -g2012 -o sim_hw mlp_tile.sv mlp_tile_test.sv tb_hw.sv 2>&1 | head -30\n./sim_hw 2>&1 | tail -15", "description": "Run simulation of hardware wrapper", "timeoutMs": 120000}`
+
+  ```
+mlp_tile_test.sv:171: error: expression not valid in assign l-value: 2'd0
+mlp_tile_test.sv:171: error: Output port expression must support a continuous assignment.
+mlp_tile_test.sv:171:      : Port 5 (ir_out) of sld_virtual_jtag is connected to tb_hw.dut.2'd0
+1 error(s) during elaboration.
+bash: line 4: ./sim_hw: No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du port ir_out et nouvelle simulation
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/mlp_tile_test\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('mlp_tile_test.sv'); s=p.read_text()\ns=s.replace(\"    wire [1:0] vj_ir;\\n\", \"    wire [1:0] vj_ir, vj_ir_out;\\n\")\ns=s.replace(\".ir_out(2'b00)\", \".ir_out(vj_ir_out)\")\np.write_text(s)\ … [225 caractères tronqués]`
+
+  ```
+HW_SIM_RESULT done=1 errors=0 negatifs_distincts=1/40 cycles=228
+PASS
+tb_hw.sv:35: $finish called at 20996000 (1ps)
+  ```
+
+### 🤖 Assistant
+
+⏵ Compilation Quartus du banc matériel MLP tile (ROMs + VJTAG)
+
+- **bash** `{"command": "set -e\ncd /home/stephane/fpga-work/mlp_tile_test\ncat > mlp_tile_test.qsf <<'EOF'\nset_global_assignment -name FAMILY \"Stratix V\"\nset_global_assignment -name DEVICE 5SGSMD5K1F40C1\nset_global_assignment -name TOP_LEVEL_ENTITY mlp_tile_test\nset_global_assignment -name PROJECT_OUTPUT … [1018 caractères tronqués]`
+
+  ```
+compile_pid=99532
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du démarrage de compilation du banc MLP
+
+- **bash** `{"command": "sleep 15; cd /home/stephane/fpga-work/mlp_tile_test; ps -o pid,etime,stat,pcpu,cmd -p 99532 2>&1 | tail -2; pgrep -a quartus_sh | head -2; grep -a -n -E '^Error|Error \\([0-9]+\\)|exit=|Running Quartus Prime (Analysis|Fitter|Assembler)' compile.log | tail -10; tail -4 compile.log", "des … [64 caractères tronqués]`
+
+  ```
+PID     ELAPSED STAT %CPU CMD
+  99532       00:27 S     0.0 bash -c set -e cd /home/stephane/fpga-work/mlp_tile_test cat > mlp_tile_test.qsf <<'EOF' set_global_assignment -name FAMILY "Stratix V" set_global_assignment -name DEVICE 5SGSMD5K1F40C1 set_global_assignment -name TOP_LEVEL_ENTITY mlp_tile_test set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files set_global_assignment -name SYSTEMVERILOG_FILE mlp_tile.sv set_global_assignment -name SYSTEMVERILOG_FILE mlp_tile_test.sv set_global_assignment -name SDC_FILE mlp_tile_test.sdc set_location_assignment PIN_M23 -to CLK_125M set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M set_global_assignment -name NUM_PARALLEL_PROCESSORS 8 set_global_assignment -name LAST_QUARTUS_VERSION "21.1.1 Standard Edition" EOF cat > mlp_tile_test.sdc <<'EOF' create_clock -name clk_125 -period 8.000 [get_ports CLK_125M] derive_clock_uncertainty EOF cat > mlp_tile_test.qpf <<'EOF' QUARTUS_VERSION = "21.1" PROJECT_REVISION = "mlp_tile_test" EOF source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1 || true ( quartus_sh --flow compile mlp_tile_test > compile.log 2>&1; echo "exit=$?" >> c
+… [626 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la compilation Quartus du banc MLP
+
+- **bash** `{"command": "sleep 30; cd /home/stephane/fpga-work/mlp_tile_test; ps -o pid,etime,stat,pcpu,cmd -p 99534 2>&1 | tail -2; grep -a -n -E '^Error|Error \\([0-9]+\\)|exit=|Running Quartus Prime (Analysis|Fitter|Assembler)|Fitter Status|successfully' compile.log | tail -12; tail -3 compile.log", "descrip … [63 caractères tronqués]`
+
+  ```
+PID     ELAPSED STAT %CPU CMD
+  99534       01:03 Sl    1.1 quartus_sh --flow compile mlp_tile_test
+24:Info: Running Quartus Prime Analysis & Synthesis
+380:Info: Running Quartus Prime Fitter
+Info (332111): Found 2 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111):
+  ```
+
+### 🤖 Assistant
+
+⏵ Fit et assemblage du banc MLP — point d'étape
+
+- **bash** `{"command": "sleep 60; cd /home/stephane/fpga-work/mlp_tile_test; ps -o pid,etime,stat,pcpu,cmd -p 99534 2>&1 | tail -2; grep -a -n -E '^Error|Error \\([0-9]+\\)|exit=|Running Quartus Prime (Fitter|Assembler|Timing)|Fitter Status|successfully' compile.log | tail -12; tail -3 compile.log; ls -la outp … [97 caractères tronqués]`
+
+  ```
+PID     ELAPSED STAT %CPU CMD
+  99534       02:06 Sl    0.6 quartus_sh --flow compile mlp_tile_test
+380:Info: Running Quartus Prime Fitter
+Info (332111): Found 2 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111): total 256
+drwxr-xr-x. 1 stephane stephane    136 21 déc 15:22 .
+drwxr-xr-x. 1 stephane stephane    350 21 déc 15:22 ..
+-rw-r--r--. 1 stephane stephane   6862 21 déc 15:22 mlp_tile_test.flow.rpt
+-rw-r--r--. 1 stephane stephane 249187 21 déc 15:22 mlp_tile_test.map.rpt
+-rw-r--r--. 1 stephane stephane    691 21 déc 15:22 mlp_tile_test.map.summary
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du fitter et de l'assemblage
+
+- **bash** `{"command": "sleep 60; cd /home/stephane/fpga-work/mlp_tile_test; ps -o pid,etime,stat,pcpu,cmd -p 99534 2>&1 | tail -2; grep -a -n -E '^Error|Error \\([0-9]+\\)|exit=|Running Quartus Prime (Fitter|Assembler|Timing)|Fitter Status|successfully' compile.log | tail -12; tail -4 compile.log; ls -la outp … [105 caractères tronqués]`
+
+  ```
+PID     ELAPSED STAT %CPU CMD
+380:Info: Running Quartus Prime Fitter
+431:Info (334004): Delay annotation completed successfully
+433:Info (334004): Delay annotation completed successfully
+442:Info: Running Quartus Prime Assembler
+454:Info: Running Quartus Prime Timing Analyzer
+499:Info (334004): Delay annotation completed successfully
+528:Info (334004): Delay annotation completed successfully
+596:exit=0
+    Info: Processing ended: Mon Dec 21 15:24:46 2026
+    Info: Elapsed time: 00:03:00
+    Info: Total CPU time (on all processors): 00:07:41
+exit=0
+-rw-r--r--. 1 stephane stephane     7986 21 déc 15:24 mlp_tile_test.jdi
+-rw-r--r--. 1 stephane stephane   249187 21 déc 15:22 mlp_tile_test.map.rpt
+-rw-r--r--. 1 stephane stephane      691 21 déc 15:22 mlp_tile_test.map.summary
+-rw-r--r--. 1 stephane stephane   174446 21 déc 15:24 mlp_tile_test.pin
+-rw-r--r--. 1 stephane stephane      374 21 déc 15:24 mlp_tile_test.sld
+-rw-r--r--. 1 stephane stephane 25063883 21 déc 15:24 mlp_tile_test.sof
+-rw-r--r--. 1 stephane stephane    59017 21 déc 15:24 mlp_tile_test.sta.rpt
+-rw-r--r--. 1 stephane stephane     3544 21 déc 15:24 mlp_tile_test.sta.summary
+  ```
+
+### 🤖 Assistant
+
+⏵ Conversion SVF et chargement du banc MLP tile en SRAM
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/mlp_tile_test; echo '--- fit summary ---'; cat output_files/mlp_tile_test.fit.summary; echo '--- readmemh warnings ---'; grep -a -i -n -E 'readmem|memory initialization|init file|weights.hex|x.hex|Error' compile.log | head -20; echo '--- sld ---'; cat output_ … [834 caractères tronqués]`
+
+  ```
+--- fit summary ---
+Fitter Status : Successful - Mon Dec 21 15:24:02 2026
+Quartus Prime Version : 21.1.1 Build 850 06/23/2022 SJ Standard Edition
+Revision Name : mlp_tile_test
+Top-level Entity Name : mlp_tile_test
+Family : Stratix V
+Device : 5SGSMD5K1F40C1
+Timing Models : Final
+Logic utilization (in ALMs) : 2,210 / 172,600 ( 1 % )
+Total registers : 3588
+Total pins : 1 / 864 ( < 1 % )
+Total virtual pins : 0
+Total block memory bits : 146,944 / 41,246,720 ( < 1 % )
+Total RAM Blocks : 14 / 2,014 ( < 1 % )
+Total DSP Blocks : 40 / 1,590 ( 3 % )
+Total HSSI STD RX PCSs : 0 / 36 ( 0 % )
+Total HSSI 10G RX PCSs : 0 / 36 ( 0 % )
+Total HSSI GEN3 RX PCSs : 0 / 36 ( 0 % )
+Total HSSI PMA RX Deserializers : 0 / 36 ( 0 % )
+Total HSSI STD TX PCSs : 0 / 36 ( 0 % )
+Total HSSI 10G TX PCSs : 0 / 36 ( 0 % )
+Total HSSI GEN3 TX PCSs : 0 / 36 ( 0 % )
+Total HSSI PMA TX Serializers : 0 / 36 ( 0 % )
+Total HSSI PIPE GEN1_2s : 0 / 36 ( 0 % )
+Total HSSI GEN3s : 0 / 36 ( 0 % )
+Total PLLs : 0 / 72 ( 0 % )
+Total DLLs : 0 / 4 ( 0 % )
+--- readmemh warnings ---
+374:Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 9 warnings
+436:Info: Quartus Prime Fitter was successful. 0 errors, 0 warnings
+447:Info: Q
+… [1026 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Calibration du hub SLD/VJTAG sur le banc MLP
+
+- **bash** `{"command": "cat > /tmp/find_hub.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach len {5 7} {\n  echo \"LEN $len\"\n  for {set v 0} {$v < [expr {1 << $len}]} {incr v} {\n    irscan auto0.tap 0x00E\n    drscan auto0.tap $le … [505 caractères tronqués]`
+
+  ```
+LEN 5
+LEN 7
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du hub SLD : jtagconfig et rapports du projet
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/mlp_tile_test\necho '--- fit report sld/virtual jtag ---'; grep -a -n -i -E 'sld|virtual jtag|sld_hub|alt_sld' output_files/mlp_tile_test.fit.rpt | head -30; echo '--- map rpt ---'; grep -a -n -i -E 'sld|virtual jtag|sld_hub|alt_sld' output_files/mlp_tile_tes … [526 caractères tronqués]`
+
+  ```
+--- fit report sld/virtual jtag ---
+835:; sld_hub:auto_hub|alt_sld_fab_with_jtag_input:\instrumentation_fabric_with_node_gen:fabric_gen_new_way:with_jtag_input_gen:instrumentation_fabric|alt_sld_fab:instrumentation_fabric|alt_sld_fab_alt_sld_fab:alt_sld_fab|alt_sld_fab_alt_sld_fab_sldfabric:sldfabric|sld_jtag_hub:\jtag_hub_gen:real_sld_jtag_hub|sld_rom_sr:hub_info_reg|word_counter[4] ; Duplicated      ; Router Logic Cell Insertion and Logic Duplication ; Routability optimization   ;           ;                ; sld_hub:auto_hub|alt_sld_fab_with_jtag_input:\instrumentation_fabric_with_node_gen:fabric_gen_new_way:with_jtag_input_gen:instrumentation_fabric|alt_sld_fab:instrumentation_fabric|alt_sld_fab_alt_sld_fab:alt_sld_fab|alt_sld_fab_alt_sld_fab_sldfabric:sldfabric|sld_jtag_hub:\jtag_hub_gen:real_sld_jtag_hub|sld_rom_sr:hub_info_reg|word_counter[4]~DUPLICATE ;                  ;                       ;
+869:; sld_hub:auto_hub               ; Auto-generated ; Post-Synthesis    ; N/A                     ; Post-Synthesis         ; N/A                          ; sld_hub:auto_hub               ;
+880:; sld_hub:auto_hub               ; 0.00 % ( 0 / 170 )    ; N/A                     ; Pos
+… [26921 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat > /tmp/read_vj.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach len {4 5 6 7} {\n  echo \"=== len $len ===\"\n  foreach v {0 1 2 3 4 5 6 7 16 17 18 19 20 21 22 23 32 33 34 35 36 37 38 39} {\n    if {$v < ( … [530 caractères tronqués]`
+
+  ```
+Error: libusb_claim_interface() failed with LIBUSB_ERROR_BUSY
+Error: unable to open ftdi device with vid 0403, pid 6014, description '*', serial '*' at bus location '3-14'
+  ```
+

@@ -47,12 +47,15 @@ class TestLexEn(unittest.TestCase):
 
     def test_analyser_en_extension_optionnelle(self):
         texte = pathlib.Path(RACINE / "data/udhr/_eng.txt").read_text(encoding="utf-8")
-        base = fr_rsn.analyser_en(texte)
-        self.assertEqual(base, fr_rsn.analyser_en(texte, extension_lexicale="aucune"))
+        base = fr_rsn.analyser_en(texte, extension_lexicale="aucune")
         self.assertNotIn("extension_lexicale", base["annotation"])
         self.assertEqual(fr_rsn.realiser_fr(base, "complet"), texte)
+        defaut = fr_rsn.analyser_en(texte)
+        self.assertEqual(defaut, fr_rsn.analyser_en(texte, extension_lexicale=fr_rsn.EXTENSION_LEX_EN_DEFAUT))
+        self.assertEqual(defaut["annotation"]["extension_lexicale"]["mode"], "morphologie")
         doc_m = fr_rsn.analyser_en(texte, extension_lexicale="morphologie")
         doc_mm = fr_rsn.analyser_en(texte, extension_lexicale="morphologie+modele")
+        self.assertEqual(defaut, doc_m)
         for doc in (doc_m, doc_mm):
             self.assertEqual(doc["annotation"]["langue"], "eng")
             self.assertEqual(doc["annotation"]["couverture"] >= base["annotation"]["couverture"], True)

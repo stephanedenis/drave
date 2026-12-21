@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1255 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1256 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -323,6 +323,7 @@
 | [rapport-fr-rsn-gold-bis.md](rapport-fr-rsn-gold-bis.md) | Gold tenu à l'écart et correctif dialogue/liste (F1a-bis) — gold1 89,77 %, gold2 93,33 %, macro F1 95,24–95,93 % |
 | [rapport-fr-rsn-gold-ter.md](rapport-fr-rsn-gold-ter.md) | Gold structure final (F1a-ter) — 98,86 / 100 / 97,78 / 97,22 % sur 4 golds, 96,88 % sur gold5 aveugle |
 | [rapport-fr-rsn-gold.md](rapport-fr-rsn-gold.md) | Gold structure/style fr-RSN (F1a) — structure 87,50 % (macro F1 90,54 %, p 0,001), style 93,75 % (macro F1 96,43 %, p 0,001) |
+| [rapport-fr-rsn-lex-en-bis.md](rapport-fr-rsn-lex-en-bis.md) | Morphologie anglaise par défaut (F4-bis) — F2 re-mesuré : sémantique 49,73 (+0,98), couverture 46,84 % (+8,08), hash 3/3 |
 | [rapport-fr-rsn-lex-en.md](rapport-fr-rsn-lex-en.md) | Extension lexicale anglaise (F4) — morphologie : couverture 38,8 → 46,8 %, chrF sémantique +0,98, hash 3/3 ; ridge de caractères : signal faible, non retenu |
 | [rapport-frontiere-coupe.md](rapport-frontiere-coupe.md) | A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |
@@ -506,7 +507,7 @@
 | [rapport-mode-listes.md](rapport-mode-listes.md) | Drave — « mode listes » : exécuter sans GPU |
 | [rapport-mode4-lot-listes.md](rapport-mode4-lot-listes.md) | Mode 4 — le lot en listes : ÷2,3 sur les octets, et ce qu'il coûte |
 | [rapport-modele-drave.md](rapport-modele-drave.md) | DÉVELOPPER UN MODÈLE **NATIF DRAVE** — étude, et le plan pour le mesurer |
-| [rapport-modele-fr-rsn-en.md](rapport-modele-fr-rsn-en.md) | FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 48,75 |
+| [rapport-modele-fr-rsn-en.md](rapport-modele-fr-rsn-en.md) | FR-RSN pack anglais (F2) — même moteur universel, 3 documents complets, complet exact 3/3, sémantique 49,73 |
 | [rapport-modele-fr-rsn-v1.md](rapport-modele-fr-rsn-v1.md) | FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 40,82) |
 | [rapport-modele-fr-rsn.md](rapport-modele-fr-rsn.md) | FR-RSN — le modèle linguistique français en logique floue (CPU) : analyse fr→RSN→fr de documents complets |
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
