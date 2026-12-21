@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1238 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1239 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -517,6 +517,7 @@
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
 | [rapport-n1-40k-20x-16k-seed2.md](rapport-n1-40k-20x-16k-seed2.md) | N1 16k seed2 — 18/61 réel (F1 0,560), externe 53/500 (F1 0,417), nature 45/300 : réplication positive 2 graines |
 | [rapport-n1-40k-20x-16k.md](rapport-n1-40k-20x-16k.md) | N1 20× contrôle 16k — réel 19/61 (F1 0,5358), externe 51/500 (F1 0,4058), nature 48/300 : positif, 50 % exact toujours loin |
+| [rapport-n1-40k-20x-24k-lr5e6.md](rapport-n1-40k-20x-24k-lr5e6.md) | N1 20× 24 000 pas lr 5e-6 — réel 16/61 F1 0,5394, nature 57/300 (19 %, F1 0,4757), externe 59/500, gabarits 199/192 : positif partiel nature/externe/gabarits |
 | [rapport-n1-40k-20x-24k.md](rapport-n1-40k-20x-24k.md) | N1 20× 24 000 pas — réel 16/61 (F1 0,5366), nature 48/300 F1 0,4673, externe 55/500 : plateau/négatif sur l'exact réel |
 | [rapport-n1-40k-20x-seed2.md](rapport-n1-40k-20x-seed2.md) | N1 20× graine 2 — réplication positive du critère pré-enregistré (14/61, F1 0,5165) |
 | [rapport-n1-40k-20x.md](rapport-n1-40k-20x.md) | N1 neural 40k sur corpus naturel plus grand (60 948) — positif pré-enregistré, seuil global non atteint |

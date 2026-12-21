@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**0 commits** · **0 session(s)** · **0 thème(s)**
+**0 commits** · **1 session(s)** · **0 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,8 +14,9 @@
 
 ## Sessions DSH
 
-Aucune session indexée pour ce jour ; voir
-[l'index des sessions](../README.md#sessions).
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 63.1 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 
 ## Le récit de la journée (écrit à la main)
 

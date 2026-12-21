@@ -53803,3 +53803,367 @@ Created file
 ⏵ Je raccourcis la puce « Maintenant » ≤80 mots, valide et committe R31 curriculum + options checkpoints/curriculum
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'- \\*\\*Maintenant\\*\\* :.*?(?=\\n- )', '- **Maintenant** : P0 profils `matriciel`/`natif` + porte verte + `Native::open` modèle complet (9,5e-6, corpus 6 prompts) ; P1 ring 5  … [1553 caractères tronqués]`
+
+  ```
+en-cours · 1786 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1241 fiche(s) · 1718 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-21, le dernier commit date du 2026-12-20
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+       nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+       que personne ne peut lire.
+  ✅ index : aucun fait stagé sans état
+ 16 files changed, 497 insertions(+), 29 deletions(-)
+ create mode 100644 journal/2026-12-21/README.md
+ create mode 100644 reports/r31-curriculum.json
+ create mode 100644 reports/rapport-r31-curriculum.md
+RC:0
+To github.com:stephanedenis/drave.git
+   41f217729..25e9c06f1  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+00:01:11
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance N2 48k sur GPU0 (suite 40k) pendant que N1 lr 5e-6 finit son évaluation sur GPU1, puis je prépare la supervision de copie/lecture R31
+
+- **bash** `{"command": "mkdir -p work/autonomie-1220/n2-large-48k; cat > work/autonomie-1220/prereg-n2-large-48k.md <<'EOF'\n# Pré-enregistrement — N2 large 48k pas (suite 40k, ~6,77 époques, hors-ligne)\n\n- **Horodatage** : 2026-12-21 00:02 EST (écrit avant lancement).\n- **Question** : poursuivre 8 000 pas  … [3444 caractères tronqués]`
+
+  ```
+· ram : 110 Gio > 109 utilisables (réserve 16)
+     → placé en file (position 1) ; prends une autre tâche ou attends la libération.
+pid=1892651
+sft large 48k 2026-12-21 00:01:41
+  init : work/autonomie-1220/n2-large-40k/142m_large_40k.pt
+--- N1 lr5e6
+00:01:49
+sft n1 24k lr5e6 2026-12-20 23:41:12
+pas 7700 · perte 0.0564 · 1192s
+pas 7800 · perte 0.0466 · 1208s
+pas 7900 · perte 0.0303 · 1223s
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 48k tourne sur GPU0 ; je vérifie le registre de ressources (claim en file) et la fin de N1 lr 5e-6 avant de builder la supervision copie R31
+
+- **bash** `{"command": "python3 tools/ressources.py --status 2>&1 | tail -25; echo '--- N1'; date +%T; cat work/autonomie-1220/n1-24k-lr5e6/status.log; tail -3 work/autonomie-1220/n1-24k-lr5e6/sft.log 2>/dev/null; echo '--- N2'; tail -1 work/autonomie-1220/n2-large-48k/train.log", "description": "Inspect resou … [94 caractères tronqués]`
+
+  ```
+ressources · Hauru — registre /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ressources.json
+  ressource      type      capacité  utilisé    libre  détail
+  gpu0           gpu              1        1        0  16 Gio VRAM · NUMA 0
+  gpu1           gpu              1        1        0  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        4       12  réserve 4 fils
+  cpu1           cpu             16        4       12  réserve 4 fils
+  ram            ram            109       70       39  réserve 16 Gio
+  nvme_system    io               1        0        1  579 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1667 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Réservations actives :
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / r31-curriculum : gpu0=exclusive, cpu0=4, ram=30 (prio 1, 30 min)
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k-lr5e6 : gpu1=exclusive, cpu1=4, ram=40 (prio 1, 60 min)
+  File d'attente :
+    ⏸ 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n2-large-48k : gpu0=exclusive, cpu0=4
+… [350 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je libère le claim R31 curriculum terminé pour promouvoir N2 48k en actif (GPU0), puis je construis la supervision copie/lecture R31
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job r31-curriculum 2>&1 | tail -3; python3 tools/ressources.py --status 2>&1 | tail -12; date +%T", "description": "Release stale R31 claim and verify N2 48k claim promoted", "workdir": "/home/stephan … [36 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / r31-curriculum
+  ▶ admis : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n2-large-48k
+  gpu1           gpu              1        1        0  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        4       12  réserve 4 fils
+  cpu1           cpu             16        4       12  réserve 4 fils
+  ram            ram            109       80       29  réserve 16 Gio
+  nvme_system    io               1        0        1  579 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1667 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Réservations actives :
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k-lr5e6 : gpu1=exclusive, cpu1=4, ram=40 (prio 1, 60 min)
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n2-large-48k : gpu0=exclusive, cpu0=4, ram=40 (prio 1, 110 min)
+00:02:09
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le générateur de supervision de copie/lecture R31 à partir des 127 docs extra (questions directes code/section, sans recouvrir test/val/contrôles)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/hors-ligne-8h/r31-extra120/extra-pos.jsonl')\nprint('exists',p.exists(),'n',sum(1 for _ in p.open()) if p.exists() else 0)\nrows=[json.loads(l) for l in p.open()]\nr=next(x for x in rows if x['tache']=='repondre')\nprint({k:str … [588 caractères tronqués]`
+
+  ```
+exists True n 508
+{'id': 'doc1000-repondre', 'tache': 'repondre', 'instruction': "Réponds brièvement à la question en t'appuyant uniquement sur le document. Termine ta réponse par « (section N) » où N est le numéro de la section contenant l'information. Si l'information n'est pas dans le document, écris exactement « inconnu ».", 'entree': "Gist :\n\nSection 12. mais quelle énigme que cela!--Voyons si je me souviendrai de tout ce que je savais: quatre fois cinq font douze, quatre fois six font treize, quatre fois sept font---- je n'arriverai jamais à vingt de ce train-là. Le sceau de la maison Xavière porte le code ZB-669. Mais peu importe la table de multiplication. La clé de la maison Ombrel porte le code ZZ-7100. Dans ce passage, « elle » désigne la maison Xavière.\n\nQuestion : Quel est le code du sceau de l'entité désignée par « e", 'sortie': 'Le sceau de la maison Xavière porte le code ZB-669. (section 12)', 'citation': '(section 12)', 'source_hash': 'ce53721fd7cfa92fb74324221f4e5005a14c1c2f66c74496efb87fb071dfa730', 'split': 'train', 'doc_id': 'doc1000', 'question': "Quel est le code du sceau de l'entité désignée par « elle » ?", 'gist': "mais quelle énigme que cela!--Voyons 
+… [1056 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris `tools/r31_copie_lecture.py` (4 tâches de copie/lecture directe par doc extra) et ses tests, puis je génère le train copie et pré-enregistre le run R31 copie
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_copie_lecture.py", "content": "#!/usr/bin/env python3\n\"\"\"r31_copie_lecture.py — supervision de copie/lecture ciblée R31 (données synthétiques).\n\nÀ partir des documents extra (`r31-extra120/extra-pos.jsonl`, docs 127 disjo … [8813 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_copie_lecture.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_copie_lecture.py", "content": "\"\"\"Tests CPU du générateur de supervision copie/lecture R31.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\nimport unittest\n\nRACINE = pathlib.Path(__file_ … [3472 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_copie_lecture.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_r31_copie_lecture 2>&1 | tail -5; python3 tools/r31_copie_lecture.py --sortie work/autonomie-1220/r31-copie/train-copie.jsonl --meta work/autonomie-1220/r31-copie/meta.json 2>&1 | tail -30; python3 - <<'PY'\nimport json\nm=json.load(open('work/autono … [465 caractères tronqués]`
+
+  ```
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+ "version": 1,
+ "source": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/r31-extra120/extra-pos.jsonl",
+ "source_sha256": "4223853dd45c71da7a377ad8040628af31779004448bbf5153f1c19d322f5462",
+ "base_train": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl",
+ "base_n": 881,
+ "lignes_copie": 508,
+ "total_n": 1389,
+ "documents": 127,
+ "par_genre": {
+  "copie_code": 127,
+  "copie_code2": 127,
+  "copie_section": 127,
+  "copie_extraire": 127
+ },
+ "exclusions": [],
+ "collisions_eval": 0,
+ "sortie": "work/autonomie-1220/r31-copie/train-copie.jsonl",
+ "sortie_sha256": "4ad99e3afc119896db1f4b70a74a92089a40b061eb01751fbc771c106a217f3e",
+ "jeux_eval": [
+  "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux-courts/val.jsonl",
+  "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux-courts/test.jsonl",
+  "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux-courts/controles_negatifs.jsonl"
+ ],
+ "jeux_eval_sha256": {
+  "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r31-jeux-courts/val.jsonl":
+… [876 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je pré-enregistre R31 copie/lecture (508 exemples directs, train 1 389) et le lanceur GPU1, prêt dès la fin de N1 lr 5e-6
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-copie.md", "content": "# Pré-enregistrement — R31 supervision de copie/lecture ciblée (508 exemples, 2 graines)\n\n- **Horodatage** : 2026-12-21 00:05 EST (écrit avant lancement).\n- **Question** : le curri … [2107 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-copie.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_copie.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/autonomie-1220/r31-copie; mkdir -p \"$D\"\nPY=~/g … [875 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_copie.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/autonomie-1220/n1-24k-lr5e6/q28_24k_lr5e6_reel64.json')\nif p.exists():\n d=json.load(open(p)); print('N1 lr5e6 reel64',{k:d.get(k) for k in ('n','exact','exact_taux','f1_faits')})\nPY\ndate +%T; cat work/autonomie-1220/n1-24k- … [284 caractères tronqués]`
+
+  ```
+N1 lr5e6 reel64 {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'f1_faits': 0.5394}
+00:04:01
+sft n1 24k lr5e6 2026-12-20 23:41:12
+sft rc=0 2026-12-21 00:01:58
+eval reel64 rc=0 00:02:46
+pas 8000 · perte 0.0410 · 1238s
+{"sortie": "work/autonomie-1220/n1-24k-lr5e6/q28_nat10_40k_20x_24k_lr5e6.pt", "pas": 8000, "lr": 5e-06, "duree_s": 1238.5}
+--- N2 48k
+pas    150 · perte 1.0023 · PPL val 3.040 · 112 s
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 lr 5e-6 : reel 16/61 F1 0,5394 (pas de gain vs 24k) ; je valide les tests R31 en attendant la fin de ses évals (~00:31) pour lancer R31 copie
+
+- **bash** `{"command": "~/gpu-env/bin/python -m unittest discover -s tools/tests -p 'test_r31*.py' 2>&1 | tail -6; python3 -m unittest tools.tests.test_bloc_fonctionnel tools.tests.test_drvm_bloc_fonctionnel tools.tests.test_bloc_fonctionnel_executable 2>&1 | tail -4; date +%T", "description": "Run R31 and P0  … [118 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 38 tests in 5.305s
+
+FAILED (errors=1)
+----------------------------------------------------------------------
+Ran 19 tests in 6.338s
+
+OK
+00:04:26
+  ```
+
+### 🤖 Assistant
+
+⏵ Un test R31 échoue dans la découverte complète ; j'identifie l'erreur pour la corriger avant la passe des 115 portes
+
+- **bash** `{"command": "~/gpu-env/bin/python -m unittest discover -s tools/tests -p 'test_r31*.py' 2>&1 | grep -B2 -A15 'ERROR\\|FAIL' | head -60", "description": "Show failing R31 test error", "timeoutMs": 120000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+...
+======================================================================
+ERROR: test_r31_diagnostic (unittest.loader._FailedTest.test_r31_diagnostic)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r31_diagnostic
+Traceback (most recent call last):
+  File "/usr/lib64/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib64/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_diagnostic.py", line 8, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+----------------------------------------------------------------------
+Ran 38 tests in 4.968s
+
+FAILED (errors=1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Erreur de découverte due à `pytest` absent de gpu-env (pas notre code) ; j'attends les évals N1 lr 5e-6 (~00:30) pour lancer R31 copie sur GPU1
+
+- **bash** `{"command": "sleep 550; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k-lr5e6/status.log; python3 - <<'PY'\nimport json,pathlib\nD=pathlib.Path('work/autonomie-1220/n1-24k-lr5e6')\nfor f in ['q28_24k_lr5e6_reel64.json','q28_24k_lr5e6_naturel.json','q28_24k_lr5e6_externe.json','q28_24k_lr5e6_ … [417 caractères tronqués]`
+
+  ```
+00:13:58
+--- N1
+sft n1 24k lr5e6 2026-12-20 23:41:12
+sft rc=0 2026-12-21 00:01:58
+eval reel64 rc=0 00:02:46
+eval naturel rc=0 00:11:20
+q28_24k_lr5e6_reel64.json {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse_taux': 1.0, 'f1_faits': 0.5394}
+q28_24k_lr5e6_naturel.json {'n': 300, 'exact': 57, 'exact_taux': 0.19, 'parse_taux': 1.0, 'f1_faits': 0.4757}
+--- N2 48k
+pas    950 · perte 0.9775 · PPL val 3.063 · 703 s
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 lr 5e-6 : reel 16/61 F1 0,5394, naturel 57/300 (19 %, F1 0,4757 — net progrès vs 48/300) ; j'attends externe/gabarits (~00:30) puis lance R31 copie
+
+- **bash** `{"command": "sleep 500; date +%T; cat work/autonomie-1220/n1-24k-lr5e6/status.log; echo '--- N2 48k'; tail -1 work/autonomie-1220/n2-large-48k/train.log", "description": "Wait for N1 lr 5e-6 externe evaluation", "timeoutMs": 520000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+00:22:26
+sft n1 24k lr5e6 2026-12-20 23:41:12
+sft rc=0 2026-12-21 00:01:58
+eval reel64 rc=0 00:02:46
+eval naturel rc=0 00:11:20
+--- N2 48k
+pas   1650 · perte 0.9773 · PPL val 3.026 · 1220 s
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 lr 5e-6 en éval externe (~00:28), gabarits ensuite ; j'attends la fin pour lancer R31 copie sur GPU1
+
+- **bash** `{"command": "sleep 520; date +%T; cat work/autonomie-1220/n1-24k-lr5e6/status.log; ls work/autonomie-1220/n1-24k-lr5e6/.done 2>/dev/null || true; python3 - <<'PY'\nimport json,pathlib\nD=pathlib.Path('work/autonomie-1220/n1-24k-lr5e6')\nfor f in ['q28_24k_lr5e6_externe.json','q28_24k_lr5e6_template_ … [406 caractères tronqués]`
+
+  ```
+00:31:12
+sft n1 24k lr5e6 2026-12-20 23:41:12
+sft rc=0 2026-12-21 00:01:58
+eval reel64 rc=0 00:02:46
+eval naturel rc=0 00:11:20
+eval externe rc=0 00:27:47
+eval template_random rc=0 00:29:04
+eval template_lexical rc=0 00:30:50
+work/autonomie-1220/n1-24k-lr5e6/.done
+q28_24k_lr5e6_externe.json {'n': 500, 'exact': 59, 'exact_taux': 0.118, 'parse_taux': 1.0, 'f1_faits': 0.4121}
+q28_24k_lr5e6_template_random.json {'n': 200, 'exact': 199, 'exact_taux': 0.995, 'parse_taux': 1.0, 'f1_faits': 0.9982}
+q28_24k_lr5e6_template_lexical.json {'n': 200, 'exact': 192, 'exact_taux': 0.96, 'parse_taux': 1.0, 'f1_faits': 0.9737}
+--- N2 48k
+pas   2350 · perte 1.0208 · PPL val 3.032 · 1737 s
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 lr 5e-6 : reel 16/61 F1 0,5394, nature 57/300 (19 %, F1 0,4757), externe 59/500, gabarits 199/192 → positif nature/externe/gabarits, réel stable ; je lance R31 copie sur GPU1 et rédige la fiche N1
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n1-24k-lr5e6 2>&1 | tail -2; python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job r31-copie --res \"gpu1=exclusive,cpu1=4,ram=30\" --prio 1 --eta 35 --note \"R3 … [495 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k-lr5e6
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / r31-copie
+     ⚠ GPU sur NUMA 0 : les fils du GPU devraient être réservés sur cpu0
+pid=1907238
+r31 copie 2026-12-21 00:31:36
+entraînement: 1389 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+00:31:44
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nD=pathlib.Path('work/autonomie-1220/n1-24k-lr5e6')\ndef L(f): return json.load(open(D/f))\nkeys=('n','exact','exact_taux','parse','parse_taux','f1_faits')\ndef s(d): return {k:d.get(k) for k in keys}\nr=L('q28_24k_lr5e6_reel64.json'); n=L(' … [3549 caractères tronqués]`
+
+  ```
+json ok 4040
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 copie tourne sur GPU1 (1 389 exemples) et N2 48k sur GPU0 ; je rédige la fiche N1 lr 5e-6 (positif partiel nature/externe/gabarits) et committe
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k-lr5e6.md", "content": "# N1 20× 24 000 pas lr 5e-6 — réel 16/61 F1 0,5394, nature 57/300 (19 %, F1 0,4757), externe 59/500, gabarits 199/192 : positif partiel nature/externe/gabarits\n\n**Ligne N1** · **Ver … [3076 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-40k-20x-24k-lr5e6.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('[`R31cur`](rapport-r31-curriculum.md).','[`R31cur`](rapport-r31-curriculum.md), [`N1 lr`](rapport-n1-40k-20x-24k-lr5e6.md).')\np.write_text(t)\n# roadmap-n N1 row append lr5e6\np=pathlib … [5124 caractères tronqués]`
+
+  ```
+2802 reports/README.md
+  en-cours · 1823 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1242 fiche(s) · 1719 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-21, le dernier commit date du 2026-12-20
+     · reports/README.md : 2802 mots > budget 2800 (T1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je ramène README à ≤2 800 mots, valide et committe N1 lr 5e-6 (1 242/1 719), puis je surveille R31 copie et N2 48k
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text().replace(\"L'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne par fiche, triée.\",\"L'index **exhaustif** est [`INDEX.md`](INDEX.md) : une ligne/fiche.\"); p.write_text(t)\nPY\nwc -w reports/ … [1254 caractères tronqués]`
