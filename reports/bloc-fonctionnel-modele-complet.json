@@ -28,7 +28,10 @@
   ],
   "tests_rust": 181,
   "tests_python_p0": 19,
-  "porte_bloc_fonctionnel": "verte (inclut le test modele complet)"
+  "porte_bloc_fonctionnel": "verte (inclut le test modele complet)",
+  "corpus_n_prompts": 6,
+  "corpus_ecart_variante_max": 1.1444091796875e-05,
+  "corpus_ecart_base_max": 1.52587890625e-05
  },
  "mesures": [
   {
@@ -54,6 +57,12 @@
    "commande": "bash tools/porte-bloc-fonctionnel.sh",
    "resultat": "verte, P1-P6 + tests CLI + modele complet",
    "code": 0
+  },
+  {
+   "controle": "corpus_modele_complet",
+   "commande": "python3 tools/bloc_fonctionnel_modele.py --corpus --json work/autonomie-1220/modele-complet-corpus.json",
+   "resultat": "6 prompts (1 a 31 octets, dont UTF-8) ; ecart variante max 1,1444e-5 <= bruit base 1,5259e-5 ; ok true",
+   "code": 0
   }
  ],
  "dispositif": "source work/n2h/base-propre.drvm (drave-n0 12 M, 19 blocs, 126 tenseurs) ; variante work/bloc-fonctionnel-moteur/base-propre-bf-modele.drvm (51 418 204 o) ; bloc b0 local_mixer + bloc_fonctionnel profils [matriciel,natif], actif matriciel, couches ffn_up:relu + ffn_down:identite, surface exposee seule ; tenseurs bf.b0.ffn_{up,down}.{weight,bias} copies des poids FFN ; Native::open charge le bloc fonctionnel et Native::ffn l execute en f64->f32 ; CLI --drvm-forward-hex ; reference Python NativeModel avec FFN b0 remplace par down(relu(up(x))) ; aucun acces Internet",
@@ -68,9 +77,101 @@
  "limites": [
   "la variante remplace le FFN route par une pile dense ffn_up/ffn_down (fonction differente, pas une equivalence au modele source) ; l ecart vs base le montre",
   "Native::open integre b0 ; la conversion GGUF reste refusee pour tout bloc fonctionnel ; pas encore de trace/rejeu DRVF v4 au niveau modele complet",
-  "une seule entree/prompt (31 octets), CPU, un modele 12 M ; pas de corpus ni GPU/FPGA",
+  "un corpus minimal de 6 prompts (1 a 31 octets), CPU, un modele 12 M ; pas de corpus ni GPU/FPGA",
   "nombre de tests Python P0 19 (5 dans test_bloc_fonctionnel_executable)"
  ],
  "prochaine_action": "etendre l A/B a un corpus et a plusieurs blocs/profils, brancher la trace/rejeu de surface dans Native/pas, puis GGUF ou documenter la limite ; noyaux GPU/FPGA",
- "date_mesure": "2026-12-20T22:22:00-0500"
+ "date_mesure": "2026-12-20T22:22:00-0500",
+ "corpus": {
+  "ok": true,
+  "n_prompts": 6,
+  "ecart_variante_max": 1.1444091796875e-05,
+  "ecart_base_max": 1.52587890625e-05,
+  "details": [
+   {
+    "prompt": "Le chat dort. La cle est bleue.",
+    "octets": 31,
+    "ecart_variante_rust_python_max": 9.5367431640625e-06,
+    "ecart_base_rust_python_max": 9.5367431640625e-06,
+    "extrait_rust": [
+     -11.708157539367676,
+     -11.707744598388672
+    ],
+    "extrait_python": [
+     -11.708160400390625,
+     -11.70773983001709
+    ]
+   },
+   {
+    "prompt": "La France est un pays.",
+    "octets": 22,
+    "ecart_variante_rust_python_max": 4.76837158203125e-06,
+    "ecart_base_rust_python_max": 4.76837158203125e-06,
+    "extrait_rust": [
+     -11.57693099975586,
+     -11.848801612854004
+    ],
+    "extrait_python": [
+     -11.57692813873291,
+     -11.84880256652832
+    ]
+   },
+   {
+    "prompt": "Drave observe les flux.",
+    "octets": 23,
+    "ecart_variante_rust_python_max": 8.58306884765625e-06,
+    "ecart_base_rust_python_max": 6.67572021484375e-06,
+    "extrait_rust": [
+     -11.10819149017334,
+     -11.400157928466797
+    ],
+    "extrait_python": [
+     -11.108198165893555,
+     -11.40015697479248
+    ]
+   },
+   {
+    "prompt": "a",
+    "octets": 1,
+    "ecart_variante_rust_python_max": 1.1444091796875e-05,
+    "ecart_base_rust_python_max": 1.52587890625e-05,
+    "extrait_rust": [
+     -17.973127365112305,
+     -16.9793701171875
+    ],
+    "extrait_python": [
+     -17.973129272460938,
+     -16.979368209838867
+    ]
+   },
+   {
+    "prompt": "0123456789",
+    "octets": 10,
+    "ecart_variante_rust_python_max": 3.814697265625e-06,
+    "ecart_base_rust_python_max": 9.5367431640625e-06,
+    "extrait_rust": [
+     -10.260557174682617,
+     -9.982315063476562
+    ],
+    "extrait_python": [
+     -10.26055908203125,
+     -9.98231315612793
+    ]
+   },
+   {
+    "prompt": "éàü",
+    "octets": 6,
+    "ecart_variante_rust_python_max": 1.049041748046875e-05,
+    "ecart_base_rust_python_max": 1.33514404296875e-05,
+    "extrait_rust": [
+     -15.290884017944336,
+     -14.47342300415039
+    ],
+    "extrait_python": [
+     -15.290885925292969,
+     -14.47342300415039
+    ]
+   }
+  ]
+ }
 }

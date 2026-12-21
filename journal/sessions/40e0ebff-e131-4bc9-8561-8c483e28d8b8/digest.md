@@ -52815,3 +52815,357 @@ docs/pilotage/capacites.md:13:| **Lecteur (R)** | R0.1 graphe de document 51 pag
 ⏵ Je mets à jour README/roadmap R/capacités/manques/en-cours/plan pour R31 mitigé et corrige « 114 portes »→115, puis je committe
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# README\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('## Les fiches du 17/12','## Fiches du 17/12')\nt=t.replace('[`P0modele`](rapport-bloc-fonctionnel-modele-complet.md).','[`P0modele`](rapport-bloc-fonctionnel-modele-complet.md) … [6602 caractères tronqués]`
+
+  ```
+en-cours · 1708 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1238 fiche(s) · 1715 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+2800 reports/README.md
+  ✅ index : aucun fait stagé sans état
+ 24 files changed, 517 insertions(+), 49 deletions(-)
+ create mode 100644 reports/r31-supervision.json
+ create mode 100644 reports/rapport-r31-supervision.md
+ create mode 100644 tools/tests/test_r31_supervision.py
+RC:0
+To github.com:stephanedenis/drave.git
+   e219fed83..833ba4652  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+22:35:22
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant N1/N2, j'ajoute au SFT R31 les checkpoints intermédiaires et le curriculum refus (warmup négatifs) pour le prochain run pré-enregistré
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "offset": 205, "limit": 100}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py</path>
+<type>file</type>
+<content>
+205:     return m, cfg
+206: 
+207: 
+208: def entrainer(m, data: list[dict], pas: int, lot: int, lr: float, maxlen: int,
+209:               device: str, seed: int = 1, log_tous: int = 0,
+210:               poids_contenu: float = 1.0, poids_refus: float = 1.0,
+211:               penalite_code_negatif: float = 0.0) -> dict:
+212:     if not data and pas > 0:
+213:         raise ValueError("train vide")
+214:     torch.manual_seed(seed)
+215:     opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=0.0)
+216:     rng = random.Random(0)
+217:     t0 = time.time()
+218:     pertes: list[dict] = []
+219:     pas_log = log_tous or (1 if pas <= 20 else 100)
+220:     for step in range(1, pas + 1):
+221:         m.train()
+222:         exemples = [rng.choice(data) for _ in range(lot)]
+223:         x, y, _, w = lot_tensors_poids(exemples, maxlen=maxlen, device=device,
+224:                                        poids_contenu=poids_contenu, poids_refus=poids_refus)
+225:         logits = m(x)["logits"]
+226:         if poids_contenu == 1.0 and poids_refus == 1.0:
+227:             perte_ce = F.cro
+… [4225 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- N1'; date +%T; tail -2 work/autonomie-1220/n1-24k/sft.log; echo '--- N2'; tail -1 work/autonomie-1220/n2-large-40k/train.log; echo '--- git'; git status -sb | head -5", "description": "Check N1/N2 progress and git status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qt … [7 caractères tronqués]`
+
+  ```
+--- N1
+22:36:47
+pas 4600 · perte 0.0278 · 713s
+pas 4700 · perte 0.0725 · 729s
+--- N2
+pas   4450 · perte 1.0089 · PPL val 3.011 · 3288 s
+--- git
+## s/v7...origin/s/v7
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute `--checkpoint-tous` et `--curriculum-refus` au SFT R31 avec test CPU, sans changer le comportement par défaut
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "offset": 400, "limit": 145}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py</path>
+<type>file</type>
+<content>
+400:     gens = generer_greedy_lot(m, prompts, max_octets=max_octets, lot=lot_eval)
+401:     notes: list[dict] = []
+402:     details: list[dict] = []
+403:     for ex, g in zip(exemples, gens):
+404:         sortie = g["sortie"]
+405:         note = noter(ex, sortie)
+406:         notes.append(note)
+407:         if (not note["exactitude"] or (est_controles and not note["refus_inconnu"])) and len(details) < 20:
+408:             details.append({
+409:                 "id": ex.get("id"), "tache": ex.get("tache"),
+410:                 "controle_negatif": ex.get("controle_negatif"),
+411:                 "attendu": champ_sortie(ex).strip()[:160],
+412:                 "obtenu": sortie[:160],
+413:                 "citation_attendue": ex.get("citation", "aucune"),
+414:                 "exactitude": note["exactitude"], "contenu": note["contenu"],
+415:                 "citation": note["citation"], "format": note["format"],
+416:                 "refus_inconnu": note["refus_inconnu"],
+417:                 "code_cible_emis": note["code_cible_emis"],
+418:                 "arret_newline": g["arret_
+… [6484 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "offset": 545, "limit": 85}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py</path>
+<type>file</type>
+<content>
+545:         "parametres": {
+546:             "init": _rel(a.init), "train": _rel(a.train), "val": _rel(a.val),
+547:             "test": _rel(a.test), "controles": _rel(a.controles),
+548:             "pas": a.pas, "lot": a.lot, "lr": a.lr, "maxlen": a.maxlen,
+549:             "max_pos": int(cfg.max_pos), "seed": a.seed, "device": device,
+550:             "max_octets": a.max_octets, "lot_eval": a.lot_eval,
+551:             "poids_contenu": a.poids_contenu, "poids_refus": a.poids_refus,
+552:             "penalite_code_negatif": a.penalite_code_negatif,
+553:             "limite": a.limite, "eval_seulement": bool(a.eval_seulement),
+554:             "parametres_modele": int(m.nb_parametres()),
+555:             "nb_paires_train": len(train_rows) if train_rows is not None else 0,
+556:             "nb_paires_test": len(test_rows), "nb_controles": len(ctrl_rows),
+557:             "nb_paires_val": len(val_rows) if val_rows is not None else 0,
+558:         },
+559:         "criteres_pre_enregistres": CRITERES_DESCRIPTIFS,
+560:         "checkpoint": _rel(a.sortie) if not a.eval_seulement el
+… [3485 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute checkpoints intermédiaires et curriculum refus (warmup négatifs) au SFT R31, avec test CPU
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "def entrainer(m, data: list[dict], pas: int, lot: int, lr: float, maxlen: int,\n              device: str, seed: int = 1, log_tous: int = 0,\n              poids_contenu: float = 1.0, poids_refus: float  … [1562 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "        opt.zero_grad()\n        perte.backward()\n        torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)\n        opt.step()\n        if step % pas_log == 0 or step == pas:", "new_string": "        … [316 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "    ap.add_argument(\"--penalite-code-negatif\", type=float, default=0.0,\n                    help=\"pénalité logsumexp des octets de code (A-Z,0-9,-) sur cibles négatives\")\n    a = ap.parse_args(argv … [563 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "    if a.poids_contenu < 0 or a.poids_refus < 0 or a.penalite_code_negatif < 0:\n        raise SystemExit(\"poids/pénalité doivent être >= 0\")", "new_string": "    if a.poids_contenu < 0 or a.poids_refu … [231 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "            \"poids_contenu\": a.poids_contenu, \"poids_refus\": a.poids_refus,\n            \"penalite_code_negatif\": a.penalite_code_negatif,\n            \"limite\": a.limite, \"eval_seulement\": boo … [371 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "        print(f\"entraînement: {len(train_rows)} exemples, {a.pas} pas, lot {a.lot}, \"\n              f\"lr {a.lr}, maxlen {a.maxlen}, device {device}\", flush=True)\n        train_meta = entrainer(m, t … [2423 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py", "old_string": "    def test_entrainement_une_etape_avec_poids_et_penalite(self):", "new_string": "    def test_curriculum_refus_et_checkpoints(self):\n        cfg = NativeConfig(vocab=256, d_model=16 … [766 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "~/gpu-env/bin/python -m unittest tools.tests.test_r31_supervision tools.tests.test_r31_sft 2>&1 | tail -5; echo '--- N1'; date +%T; tail -2 work/autonomie-1220/n1-24k/sft.log; echo '--- N2'; tail -1 work/autonomie-1220/n2-large-40k/train.log", "description": "Test R31 curriculum/checkpo … [124 caractères tronqués]`
+
+  ```
+.......
+----------------------------------------------------------------------
+Ran 12 tests in 1.588s
+
+OK
+--- N1
+22:37:25
+pas 4900 · perte 0.0317 · 759s
+pas 5000 · perte 0.0514 · 774s
+--- N2
+pas   4500 · perte 1.0043 · PPL val 3.043 · 3325 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le pré-enregistrement et le lanceur R31 curriculum/checkpoints (warmup 200 négatifs, poids 2/2/0,1) pour lancer dès que GPU se libère
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-curriculum.md", "content": "# Pré-enregistrement — R31 curriculum refus (200 pas) + checkpoints intermédiaires (2 graines)\n\n- **Horodatage** : 2026-12-20 22:40 EST (écrit avant lancement).\n- **Question** … [2372 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-curriculum.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_curriculum.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/autonomie-1220/r31-curriculum; mkdir -p \"$D … [901 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_curriculum.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "date +%T; echo '--- N1'; tail -2 work/autonomie-1220/n1-24k/sft.log; cat work/autonomie-1220/n1-24k/status.log; echo '--- N2'; tail -1 work/autonomie-1220/n2-large-40k/train.log; cat work/autonomie-1220/n2-large-40k/status.log; git status -sb | head -5", "description": "Check N1/N2 prog … [84 caractères tronqués]`
+
+  ```
+22:37:50
+--- N1
+pas 5000 · perte 0.0514 · 774s
+pas 5100 · perte 0.0218 · 790s
+sft n1 24k 2026-12-20 22:24:22
+--- N2
+pas   4500 · perte 1.0043 · PPL val 3.043 · 3325 s
+sft large 40k 2026-12-20 21:41:47
+## s/v7...origin/s/v7
+ M tools/r31_sft.py
+ M tools/tests/test_r31_supervision.py
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 24k vers 5 100/8 000 pas, N2 40k vers 4 500/8 000 ; j'attends la fin des entraînements, R31 curriculum prêt à partir
+
+- **bash** `{"command": "sleep 450; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; tail -4 work/autonomie-1220/n1-24k/sft.log; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train.log; echo '--- GPU'; nvidia-smi --query-gpu=index,mem … [188 caractères tronqués]`
+
+  ```
+22:45:54
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+pas 7800 · perte 0.0540 · 1208s
+pas 7900 · perte 0.0330 · 1223s
+pas 8000 · perte 0.0393 · 1238s
+{"sortie": "work/autonomie-1220/n1-24k/q28_nat10_40k_20x_24k.pt", "pas": 8000, "lr": 1e-05, "duree_s": 1238.6}
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   5100 · perte 0.9584 · PPL val 3.009 · 3768 s
+pas   5150 · perte 0.9639 · PPL val 3.028 · 3805 s
+--- GPU
+0, 7773 MiB, 100 %
+1, 1431 MiB, 96 %
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 24k entraînement fini (1 238,6 s) ; l'éval reel64 est disponible, je regarde le premier signal en attendant les autres évals
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/autonomie-1220/n1-24k/q28_24k_reel64.json'))\nfor k in ('modele','data','n','exact','exact_taux','parse','parse_taux','f1_faits'):\n if k in d: print(k,d[k])\nprint('keys',list(d.keys()))\nPY\ndate +%T; echo '--- N1 status'; cat work … [222 caractères tronqués]`
+
+  ```
+modele work/autonomie-1220/n1-24k/q28_nat10_40k_20x_24k.pt
+data work/n1-neural/test_reel_64.jsonl
+n 61
+exact 16
+exact_taux 0.2623
+parse 61
+parse_taux 1.0
+f1_faits 0.5366
+keys ['modele', 'data', 'parametres', 'n', 'exact', 'exact_taux', 'parse', 'parse_taux', 'faits_tp', 'faits_fp', 'faits_fn', 'f1_faits', 'par_template', 'echecs']
+22:46:00
+--- N1 status
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+--- N2
+pas   5200 · perte 1.0121 · PPL val 3.023 · 3842 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare un évaluateur rapide val+contrôles pour les checkpoints R31 curriculum (sélection hors test) pendant que N1/N2 finissent
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/eval_val_controles.py", "content": "#!/usr/bin/env python3\n\"\"\"Évalue un checkpoint R31 sur val + contrôles seuls (sélection de checkpoint hors test).\"\"\"\nfrom __future__ import annotations\nimport argparse, jso … [1490 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/eval_val_controles.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "sleep 500; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train.log", "description": "Wait and check N1/N2 evaluation progress", "timeoutMs": 520000, "workdir":  … [50 caractères tronqués]`
+
+  ```
+22:54:39
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   5850 · perte 0.9563 · PPL val 3.054 · 4322 s
+pas   5900 · perte 1.0134 · PPL val 2.999 · 4359 s
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 24k : naturel évalué ; je regarde le signal (reel 16/61 F1 0,5366, naturel à venir) en attendant externe/gabarits
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nfor f in ['work/autonomie-1220/n1-24k/q28_24k_reel64.json','work/autonomie-1220/n1-24k/q28_24k_naturel.json']:\n if pathlib.Path(f).exists():\n  d=json.load(open(f)); print(pathlib.Path(f).name,{k:d.get(k) for k in ('n','exact','exact_taux','parse_ … [226 caractères tronqués]`
+
+  ```
+q28_24k_reel64.json {'n': 61, 'exact': 16, 'exact_taux': 0.2623, 'parse_taux': 1.0, 'f1_faits': 0.5366}
+q28_24k_naturel.json {'n': 300, 'exact': 48, 'exact_taux': 0.16, 'parse_taux': 1.0, 'f1_faits': 0.4673}
+--- N2 progress
+22:54:44
+pas   5900 · perte 1.0134 · PPL val 2.999 · 4359 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant les évals, j'étends l'A/B P0 modèle complet à un corpus de 6 prompts (Rust vs Python dense) et mets à jour la fiche/JSON
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/bloc_fonctionnel_modele.py'); t=p.read_text()\n# add corpus function before main\nanchor='def main(argv: list[str] | None = None) -> int:'\nadd='''def corpus_modele_complet(source: str | Path = SOURCE,\n                          bi … [3977 caractères tronqués]`
+
+  ```
+outil corpus ajouté
+rc:0
+{'ok': True, 'n_prompts': 6, 'ecart_variante_max': 1.1444091796875e-05, 'ecart_base_max': 1.52587890625e-05}
+Le chat dort. La cle est bleue. 31 9.5367431640625e-06 9.5367431640625e-06
+La France est un pays. 22 4.76837158203125e-06 4.76837158203125e-06
+Drave observe les flux. 23 8.58306884765625e-06 6.67572021484375e-06
+a 1 1.1444091796875e-05 1.52587890625e-05
+0123456789 10 3.814697265625e-06 9.5367431640625e-06
+éàü 6 1.049041748046875e-05 1.33514404296875e-05
+22:55:23
+--- N1/N2
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+pas   5950 · perte 1.0196 · PPL val 3.061 · 4396 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Corpus P0 modèle complet : 6 prompts, écart variante max 1,14e-5 ≤ bruit base 1,53e-5 ; je mets à jour fiche/en-cours et committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/bloc-fonctionnel-modele-complet.json'); d=json.loads(p.read_text())\nc=json.load(open('work/autonomie-1220/modele-complet-corpus.json'))\nd['chiffres']['corpus_n_prompts']=c['n_prompts']\nd['chiffres']['corpus_ecart_variante … [3756 caractères tronqués]`

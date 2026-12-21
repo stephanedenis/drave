@@ -206,19 +206,75 @@ def comparer_modele_complet(source: str | Path = SOURCE,
     return resultat
 
 
+def corpus_modele_complet(source: str | Path = SOURCE,
+                          binaire: str | Path = BINAIRE,
+                          sortie: str | Path = SORTIE_VARIANTE,
+                          prompts: list[str] | None = None) -> dict[str, Any]:
+    """A/B modèle complet sur plusieurs prompts (Rust Native vs Python dense)."""
+    import torch
+    import torch.nn.functional as F
+    if prompts is None:
+        prompts = [
+            "Le chat dort. La cle est bleue.",
+            "La France est un pays.",
+            "Drave observe les flux.",
+            "a",
+            "0123456789",
+            "éàü",
+        ]
+    variante = construire_variante(source=source, sortie=sortie)
+    model, cfg, _ = _charger_modele(source)
+    model.eval()
+    ffn = model.blocks[0].ffn
+    def forward_dense(x, ffn=ffn):
+        return ffn.down(F.relu(ffn.up(x)))
+    ffn.forward = forward_dense
+    details = []
+    for prompt in prompts:
+        ids = torch.tensor([[b for b in prompt.encode("utf-8")]], dtype=torch.long)
+        with torch.no_grad():
+            py = [float(v) for v in model(ids)["logits"][0, -1].cpu().tolist()]
+        rust = rust_logits(binaire, variante["chemin"], prompt)
+        base_rust = rust_logits(binaire, source, prompt)
+        ecart = max(abs(a - b) for a, b in zip(rust, py))
+        base_py = reference_logits(source, prompt, dense_bloc=None)
+        ecart_base = max(abs(a - b) for a, b in zip(base_rust, base_py))
+        details.append({
+            "prompt": prompt, "octets": len(prompt.encode("utf-8")),
+            "ecart_variante_rust_python_max": ecart,
+            "ecart_base_rust_python_max": ecart_base,
+            "extrait_rust": rust[:2], "extrait_python": py[:2],
+        })
+    max_var = max(d["ecart_variante_rust_python_max"] for d in details)
+    max_base = max(d["ecart_base_rust_python_max"] for d in details)
+    return {
+        "schema": "drave.bloc-fonctionnel-modele-complet-corpus", "version": 1,
+        "ok": bool(max_var <= max(1e-3, max_base * 2 + 1e-5)),
+        "source": str(source), "source_sha256": variante["source_sha256"],
+        "variante": variante["chemin"], "variante_sha256": variante["sha256"],
+        "n_prompts": len(details),
+        "ecart_variante_max": max_var, "ecart_base_max": max_base,
+        "details": details,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Intégration P0 au modèle complet")
     ap.add_argument("--comparer", action="store_true")
+    ap.add_argument("--corpus", action="store_true")
     ap.add_argument("--source", type=Path, default=SOURCE)
     ap.add_argument("--binaire", type=Path, default=BINAIRE)
     ap.add_argument("--sortie", type=Path, default=SORTIE_VARIANTE)
     ap.add_argument("--json", type=Path)
     a = ap.parse_args(argv)
-    if not a.comparer:
+    if not a.comparer and not a.corpus:
         ap.print_help()
         return 2
-    r = comparer_modele_complet(source=a.source, binaire=a.binaire,
-                                sortie=a.sortie)
+    if a.corpus:
+        r = corpus_modele_complet(source=a.source, binaire=a.binaire, sortie=a.sortie)
+    else:
+        r = comparer_modele_complet(source=a.source, binaire=a.binaire,
+                                    sortie=a.sortie)
     js = json.dumps(r, ensure_ascii=False, indent=1, allow_nan=False)
     json.loads(js, parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
     if a.json:
