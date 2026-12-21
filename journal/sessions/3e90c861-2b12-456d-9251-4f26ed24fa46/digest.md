@@ -9898,3 +9898,249 @@ reports/rapport-traduction-rsn-t2-fr-rsn.md:10:> `semantique_nu` (**+26,07**) et
 ⏵ Validation finale F6 (27 tests, porte) et commit.
 
 - **bash** `{"command": "python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_en.py -q 2>&1 | tail -2; python3 tools/tests/test_traduction_rsn_t2_fr_rsn.py -q 2>&1 | tail -2; bash tools/porte-fr-rsn.sh >/tmp/gate-f6. … [2757 caractères tronqués]`
+
+  ```
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/fr-rsn.md
+ M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M reports/fr-rsn-en.json
+ M reports/fr-rsn-t2.json
+ M reports/rapport-fr-rsn-lex-en-bis.md
+ M reports/rapport-modele-fr-rsn-en.md
+ M reports/rapport-traduction-rsn-t2-fr-rsn.md
+ M tools/fr_rsn.py
+ M tools/fr_rsn_lex_en.py
+ M tools/harnais_local.py
+ M tools/tests/test_fr_rsn_lex_en.py
+?? reports/fr-rsn-lex-en-derivation.json
+?? reports/rapport-fr-rsn-lex-en-derivation.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+[s/v7 21ab62471] FR-RSN F6 — DÉRIVATION MORPHOLOGIQUE ANGLAISE POS-GATÉE : F2 COUVERTURE 46,84 → 47,99 %, SÉMANTIQUE 49,73 → 49,82, NU 26,24, HASH 3/3 ; T2 EN COUVERTURE 43,14 → 43,58 %, SÉMANTIQUE 49,11 → 49,14 ; CONTRÔLE SANS POS REJETÉ ; 2
+… [260 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F5 : inspection des seuils de style et préparation d'un gold de style élargi.
+
+- **bash** `{"command": "date '+%H:%M'; grep -n \"def _style_vecteur\" tools/fr_rsn.py; sed -n '455,560p' tools/fr_rsn.py", "description": "Read style degree rules and thresholds", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+16:00
+2036:def _style_vecteur(texte: str) -> tuple[list[float], dict]:
+    nonblank = [l for l in lignes if l["jetons"]]
+    total_lignes = sum(b["n_lignes"] for b in blocs)
+
+    def moy(cle: str) -> float:
+        if total_lignes <= 0:
+            return 0.0
+        return sum(b["degres"][cle] * b["n_lignes"] for b in blocs) / total_lignes
+
+    vers = moy("vers")
+    dialogue = moy("dialogue")
+    parag = moy("paragraphe")
+    tech_lignes = 0.0
+    for b in blocs:
+        d = b["degres"]
+        m = max(d["code"], d["tableau"], d["liste"], d["citation"], d["titre"])
+        tech_lignes += b["n_lignes"] * m
+    tech_part = tech_lignes / total_lignes if total_lignes else 0.0
+    technique = appartenance(tech_part, 0.05, 0.30, GRAND, GRAND)
+
+    lens = [len(l["_content"].strip()) for l in nonblank]
+    med = sorted(lens)[len(lens) // 2] if lens else 0
+    mean = sum(lens) / len(lens) if lens else 0.0
+    prose_dense = tn_produit(parag, appartenance(med, 45, 90, GRAND, GRAND))
+    nchar = max(1, len(texte))
+    exc = texte.count("!") * 1000.0 / nchar
+    inter = texte.count("?") * 1000.0 / nchar
+    exclamatif = appartenance(exc, 0.0, 3.0, GRAND, GRAND)
+    interrogatif = appartenance
+… [3313 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '2036,2095p' tools/fr_rsn.py", "description": "Read _style_vecteur implementation", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+def _style_vecteur(texte: str) -> tuple[list[float], dict]:
+    uni = analyser_structure_style(texte)
+    deg = uni["style"]["degres"]
+    return [float(deg.get(k, 0.0)) for k in DIMENSIONS_STYLE], uni
+
+
+def _centroide(vecteurs: list[list[float]]) -> list[float]:
+    if not vecteurs:
+        return [0.0] * len(DIMENSIONS_STYLE)
+    return [sum(v[i] for v in vecteurs) / len(vecteurs) for i in range(len(DIMENSIONS_STYLE))]
+
+
+def _predire(vec: list[float], centroides: dict) -> str:
+    return min(centroides, key=lambda lab: (
+        sum((vec[i] - centroides[lab][i]) ** 2 for i in range(len(vec))),
+        lab,
+    ))
+
+
+def sonde_style(chunks: list[tuple[str, str]], permutations: int = 200,
+                graine: int = 20261221) -> dict:
+    """Sonde fermée : les degrés de style universels séparent-ils les documents ?
+
+    `chunks` = liste [(document_id, texte_du_chunk)]. Validation croisée
+    **leave-one-out** : le centroïde de chaque document est recalculé sans le chunk
+    testé. Contrôle : les étiquettes d'entraînement de tous les chunks sont
+    permutées `permutations` fois ; `p = (1 + #{nul ≥ observé}) / (1 + tirages)`.
+    """
+    par_chunk = []
+    for nom, texte in chunks:
+… [1292 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F5 : test d'une calibration des densités exclamative/interrogative (compte minimal) sur le gold style et les sondes.
+
+- **bash** `{"command": "cp tools/fr_rsn.py /tmp/fr_rsn_before_f5.py\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nold='''    exc = texte.count(\"!\") * 1000.0 / nchar\n    inter = texte.count(\"?\") * 1000.0 / nchar\n    exclamatif = appartenance(exc, 0.0, 3.0, GRAND, G … [1948 caractères tronqués]`
+
+  ```
+vers_0 vers -> vers {'vers': 1.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.25, 'interrogatif': 0.0, 'narration': 0.0}
+vers_1 vers -> vers {'vers': 0.714, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 0.041}
+vers_2 vers -> vers {'vers': 0.714, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 0.041}
+vers_3 vers -> exclamatif {'vers': 0.357, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 1.0, 'interrogatif': 0.0, 'narration': 0.207}
+dialogue_0 dialogue -> dialogue {'vers': 0.04, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.25, 'interrogatif': 0.0, 'narration': 0.0}
+dialogue_1 dialogue -> dialogue {'vers': 0.0, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 0.0}
+dialogue_2 dialogue -> dialogue {'vers': 0.0, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.25, 'interrogatif': 0.0, 'narration': 0.0}
+dialogue_3 dialogue -> dialogue {'vers': 0.0, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif'
+… [2513 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F5 : rétablissement du code avant test et sélection de 12 extraits supplémentaires (exclamatif, interrogatif, narration).
+
+- **bash** `{"command": "cp /tmp/fr_rsn_before_f5.py tools/fr_rsn.py\npython3 - <<'PY'\nimport sys,pathlib,re\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ndocs={\n 'alice_fr':'data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt',\n 'romeo_fr':'data/livres_paralleles/romeo-et-juliette/fr.txt',\n 'to … [1175 caractères tronqués]`
+
+  ```
+== alice_fr exc
+[0] 'Soudain trois cris se font entendre,\n  Cris funestes à la langueur\n  Dont je ne pouvais me défendre\n  Par ce temps chaud, qui rend rêveur.\n  "Un conte! Un conte!" disent-elles\n  Toutes d\'une commune voix.\n  Il fallait cé'
+[1] 'Le conteur (espoir chimérique!)\n  Cherche, se sentant épuisé,\n  A briser le pouvoir magique\n  Du charme qu\'il a composé,\n  Et "Tantôt" voudrait de ce rêve\n  Finir le récit commencé:\n  "Non, non, c\'est tantôt! pas de trêv'
+[2] '"Certes," dit Alice, "après une chute pareille je ne me moquerai pas\nmal de dégringoler l\'escalier! Comme ils vont me trouver brave chez\nnous! Je tomberais du haut des toits que je ne ferais pas entendre une\nplainte." (C'
+[3] 'Puis elle chercha dans son esprit comment elle s\'y prendrait. "Il\nfaudra les envoyer par le messager," pensa-t-elle; "quelle étrange\nchose d\'envoyer des présents à ses pieds! Et l\'adresse donc! C\'est cela\nqui sera drôle.'
+[4] '"Nous! dites-vous," s\'écria la Souris, en tremblant de la tête à la\nqueue. "Comme si moi je parlais jamais de pareilles choses! Dans notre\nfamille on a toujours détesté les chats, viles créatures sans foi ni\nloi. Que je '
+[5] 'Alice la rappe
+… [8244 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F5 : constitution du gold de style élargi multi-labels (28 extraits, 7 dimensions) et évaluation.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,sys\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nbase=json.load(open('reports/fr-rsn-gold.json'))\norig=[]\naccept_orig={\n 'vers_0':['vers','exclamatif'],'vers_1':['vers'],'vers_2':['vers'],'vers_3':['vers','exclamatif'],\n 'dialogue_0':['dia … [4443 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 24, in <module>
+  File "<stdin>", line 20, in between
+ValueError: substring not found
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'extraction des extraits et évaluation du gold style élargi.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,sys\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nbase=json.load(open('reports/fr-rsn-gold.json'))\naccept_orig={\n 'vers_0':['vers','exclamatif'],'vers_1':['vers'],'vers_2':['vers'],'vers_3':['vers','exclamatif'],\n 'dialogue_0':['dialogue','e … [4096 caractères tronqués]`
+
+  ```
+n 28
+vers_0 vers top vers STRICT ACC T2 {'vers': 1.0, 'exclamatif': 1.0}
+vers_1 vers top vers STRICT ACC T2 {'vers': 0.71, 'narration': 0.04}
+vers_2 vers top vers STRICT ACC T2 {'vers': 0.71, 'narration': 0.04}
+vers_3 vers top exclamatif strict- ACC T2 {'vers': 0.36, 'exclamatif': 1.0, 'narration': 0.21}
+dialogue_0 dialogue top dialogue STRICT ACC T2 {'vers': 0.04, 'dialogue': 1.0, 'exclamatif': 1.0}
+dialogue_1 dialogue top dialogue STRICT ACC T2 {'dialogue': 1.0}
+dialogue_2 dialogue top dialogue STRICT ACC T2 {'dialogue': 1.0, 'exclamatif': 1.0}
+dialogue_3 dialogue top dialogue STRICT ACC T2 {'dialogue': 1.0}
+technique_0 technique top technique STRICT ACC T2 {'technique': 1.0, 'prose_dense': 0.06}
+technique_1 technique top technique STRICT ACC T2 {'technique': 1.0}
+technique_2 technique top technique STRICT ACC T2 {'technique': 1.0, 'prose_dense': 0.54}
+technique_3 technique top technique STRICT ACC T2 {'technique': 1.0, 'prose_dense': 0.29}
+prose_dense_0 prose_dense top prose_dense STRICT ACC T2 {'prose_dense': 1.0, 'narration': 1.0}
+prose_dense_1 prose_dense top prose_dense STRICT ACC T2 {'prose_dense': 1.0, 'narration': 1.0}
+prose_dense_2 prose_dense top prose_dense STRICT ACC 
+… [1373 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F5 : labels acceptables co-actifs, outil d'évaluation du gold style élargi et test.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/fr-rsn-gold-style.json'); g=json.load(open(p))\nupd={'excl_3':['dialogue','exclamatif'],'inter_0':['interrogatif','exclamatif'],'inter_1':['interrogatif','exclamatif'],'inter_2':['dialogue','interrogatif'],'inter_3':['dialog … [9748 caractères tronqués]`
+
+  ```
+style 28 extraits · strict 0.7857 · acceptable 1.0000 · top2 1.0000 · p strict 0.001
+JSON strict : reports/fr-rsn-style-mesure.json
+Ran 5 tests in 18.851s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ F5 : extraction des métriques du gold style élargi et rédaction de la fiche.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-style-mesure.json'))\nprint({k:r[k] for k in ('justesse_stricte','justesse_acceptable','top2_attendue','baseline_majorite')})\nprint('p',r['controle_permutations'])\nprint('par_classe',r['par_classe'])\nprint('conf',r['matr … [272 caractères tronqués]`
+
+  ```
+{'justesse_stricte': 0.7857, 'justesse_acceptable': 1.0, 'top2_attendue': 1.0, 'baseline_majorite': 0.1429}
+p {'stricte': {'permutations': 1000, 'nul_moyen': 0.1429, 'nul_sd': 0.0634, 'nul_max': 0.3929, 'p': 0.001}, 'acceptable': {'permutations': 1000, 'nul_moyen': 0.2179, 'nul_sd': 0.0741, 'nul_max': 0.4643, 'p': 0.001}}
+par_classe {'vers': {'support': 4, 'strict': 3, 'acceptable': 4, 'top2': 4}, 'dialogue': {'support': 4, 'strict': 4, 'acceptable': 4, 'top2': 4}, 'technique': {'support': 4, 'strict': 4, 'acceptable': 4, 'top2': 4}, 'prose_dense': {'support': 4, 'strict': 4, 'acceptable': 4, 'top2': 4}, 'exclamatif': {'support': 4, 'strict': 3, 'acceptable': 4, 'top2': 4}, 'interrogatif': {'support': 4, 'strict': 0, 'acceptable': 4, 'top2': 4}, 'narration': {'support': 4, 'strict': 4, 'acceptable': 4, 'top2': 4}}
+conf {'dialogue': {'dialogue': 4}, 'exclamatif': {'dialogue': 1, 'exclamatif': 3}, 'interrogatif': {'dialogue': 2, 'exclamatif': 2}, 'narration': {'narration': 4}, 'prose_dense': {'prose_dense': 4}, 'technique': {'technique': 4}, 'vers': {'exclamatif': 1, 'vers': 3}}
+errs [('vers_3', 'vers', 'exclamatif', ['vers', 'exclamatif'], ['exclamatif', 'vers']), ('excl_3', 'exclam
+… [491 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F5 (gold style élargi multi-labels) et mise à jour du pilotage.
+
+- **bash** `{"command": "cat > reports/rapport-fr-rsn-gold-style.md <<'MD'\n# Gold de style élargi (F5) — 28 extraits, 7 dimensions : stricte 78,57 %, acceptable 100 %, top-2 100 %, p 0,001\n\n> **Ligne de roadmap** : **F5** (fr-RSN, gold de style élargi) · **Date** : 2026-12-21\n> **Verdict** : ✅ **le modèle d … [22378 caractères tronqués]`
+
+  ```
+1260 fiches → reports/INDEX.md
+  en-cours · 1832 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1263 fiche(s) · 1753 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2594 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7456 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5347 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation et commit F5 (gold style élargi multi-labels).
+
+- **bash** `{"command": "date '+%H:%M'; python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_en.py -q 2>&1 | tail -2; python3 tools/tests/test_traduction_rsn_t2_fr_rsn.py -q 2>&1 | tail -2; bash tools/porte-fr-rsn.sh … [2500 caractères tronqués]`

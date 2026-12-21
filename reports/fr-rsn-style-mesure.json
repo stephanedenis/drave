@@ -1,0 +1,799 @@
+{
+ "schema": "drave.fr-rsn.style-mesure",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "gold": {
+  "schema": "drave.fr-rsn.gold-style",
+  "extraits": 28,
+  "dimensions": [
+   "vers",
+   "dialogue",
+   "technique",
+   "prose_dense",
+   "exclamatif",
+   "interrogatif",
+   "narration"
+  ]
+ },
+ "justesse_stricte": 0.7857,
+ "justesse_acceptable": 1.0,
+ "top2_attendue": 1.0,
+ "baseline_majorite": 0.1429,
+ "par_classe": {
+  "vers": {
+   "support": 4,
+   "strict": 3,
+   "acceptable": 4,
+   "top2": 4
+  },
+  "dialogue": {
+   "support": 4,
+   "strict": 4,
+   "acceptable": 4,
+   "top2": 4
+  },
+  "technique": {
+   "support": 4,
+   "strict": 4,
+   "acceptable": 4,
+   "top2": 4
+  },
+  "prose_dense": {
+   "support": 4,
+   "strict": 4,
+   "acceptable": 4,
+   "top2": 4
+  },
+  "exclamatif": {
+   "support": 4,
+   "strict": 3,
+   "acceptable": 4,
+   "top2": 4
+  },
+  "interrogatif": {
+   "support": 4,
+   "strict": 0,
+   "acceptable": 4,
+   "top2": 4
+  },
+  "narration": {
+   "support": 4,
+   "strict": 4,
+   "acceptable": 4,
+   "top2": 4
+  }
+ },
+ "matrice_confusion": {
+  "dialogue": {
+   "dialogue": 4
+  },
+  "exclamatif": {
+   "dialogue": 1,
+   "exclamatif": 3
+  },
+  "interrogatif": {
+   "dialogue": 2,
+   "exclamatif": 2
+  },
+  "narration": {
+   "narration": 4
+  },
+  "prose_dense": {
+   "prose_dense": 4
+  },
+  "technique": {
+   "technique": 4
+  },
+  "vers": {
+   "exclamatif": 1,
+   "vers": 3
+  }
+ },
+ "controle_permutations": {
+  "stricte": {
+   "permutations": 1000,
+   "nul_moyen": 0.1429,
+   "nul_sd": 0.0634,
+   "nul_max": 0.3929,
+   "p": 0.001
+  },
+  "acceptable": {
+   "permutations": 1000,
+   "nul_moyen": 0.2179,
+   "nul_sd": 0.0741,
+   "nul_max": 0.4643,
+   "p": 0.001
+  }
+ },
+ "details": [
+  {
+   "id": "vers_0",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers",
+    "exclamatif"
+   ],
+   "predit": "vers",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "vers",
+    "exclamatif"
+   ],
+   "degres": {
+    "vers": 1.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "vers_1",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers"
+   ],
+   "predit": "vers",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "vers",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.7143,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0408
+   }
+  },
+  {
+   "id": "vers_2",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers"
+   ],
+   "predit": "vers",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "vers",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.7143,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0408
+   }
+  },
+  {
+   "id": "vers_3",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers",
+    "exclamatif"
+   ],
+   "predit": "exclamatif",
+   "strict_ok": false,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "exclamatif",
+    "vers"
+   ],
+   "degres": {
+    "vers": 0.3571,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 0.2066
+   }
+  },
+  {
+   "id": "dialogue_0",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "predit": "dialogue",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "degres": {
+    "vers": 0.0398,
+    "dialogue": 1.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "dialogue_1",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue"
+   ],
+   "predit": "dialogue",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "dialogue",
+    "vers"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 1.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "dialogue_2",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "predit": "dialogue",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 1.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "dialogue_3",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue"
+   ],
+   "predit": "dialogue",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "dialogue",
+    "vers"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 1.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "technique_0",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "predit": "technique",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "technique",
+    "prose_dense"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 1.0,
+    "prose_dense": 0.0593,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "technique_1",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "predit": "technique",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "technique",
+    "vers"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 1.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "technique_2",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "predit": "technique",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "technique",
+    "prose_dense"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 1.0,
+    "prose_dense": 0.5385,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "technique_3",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "predit": "technique",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "technique",
+    "prose_dense"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 1.0,
+    "prose_dense": 0.2857,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "prose_dense_0",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "predit": "prose_dense",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "prose_dense",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 1.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "prose_dense_1",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "predit": "prose_dense",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "prose_dense",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 1.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "prose_dense_2",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "predit": "prose_dense",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "prose_dense",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 1.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "prose_dense_3",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "predit": "prose_dense",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "prose_dense",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 1.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "excl_0",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "exclamatif"
+   ],
+   "predit": "exclamatif",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "exclamatif",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.1377,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.4407,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 0.7436
+   }
+  },
+  {
+   "id": "excl_1",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "exclamatif"
+   ],
+   "predit": "exclamatif",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "exclamatif",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.5556,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "excl_2",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "exclamatif"
+   ],
+   "predit": "exclamatif",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "exclamatif",
+    "narration"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.4533,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 0.85
+   }
+  },
+  {
+   "id": "excl_3",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "predit": "dialogue",
+   "strict_ok": false,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 1.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 1.0,
+    "interrogatif": 0.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "inter_0",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "interrogatif",
+    "exclamatif"
+   ],
+   "predit": "exclamatif",
+   "strict_ok": false,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "exclamatif",
+    "interrogatif"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.5333,
+    "exclamatif": 1.0,
+    "interrogatif": 1.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "inter_1",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "interrogatif",
+    "exclamatif"
+   ],
+   "predit": "exclamatif",
+   "strict_ok": false,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "exclamatif",
+    "interrogatif"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.5333,
+    "exclamatif": 1.0,
+    "interrogatif": 1.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "inter_2",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "dialogue",
+    "interrogatif"
+   ],
+   "predit": "dialogue",
+   "strict_ok": false,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "dialogue",
+    "interrogatif"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 1.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.0,
+    "interrogatif": 1.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "inter_3",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "dialogue",
+    "interrogatif"
+   ],
+   "predit": "dialogue",
+   "strict_ok": false,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "dialogue",
+    "interrogatif"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 1.0,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.0,
+    "interrogatif": 1.0,
+    "narration": 0.0
+   }
+  },
+  {
+   "id": "narr_0",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "predit": "narration",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "narration",
+    "prose_dense"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.4444,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "narr_1",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "predit": "narration",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "narration",
+    "prose_dense"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.4444,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "narr_2",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "predit": "narration",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "narration",
+    "prose_dense"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.5556,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  },
+  {
+   "id": "narr_3",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "predit": "narration",
+   "strict_ok": true,
+   "acceptable_ok": true,
+   "top2_ok": true,
+   "top2": [
+    "narration",
+    "prose_dense"
+   ],
+   "degres": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 0.5333,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   }
+  }
+ ],
+ "limites": [
+  "Gold d'agent déclaré, pas humain ; 28 extraits choisis par contenu (16 F1a + 12 F5), pas un échantillon aléatoire.",
+  "Labels acceptables = dimensions présentes (co-activations incluses), posés après lecture de l'agent ; la frontière strict/acceptable est déclarée.",
+  "Le style est multi-dimensionnel : la justesse stricte (argmax unique) pénalise les co-activations (vers/exclamatif, dialogue/interrogatif, prose/exclamatif).",
+  "Aucune règle de style modifiée (mesure du modèle gelé) ; 1 000 permutations, p résolution 0,001.",
+  "Pas de mesure de frontière de style ni d'accord humain ; 7 classes uniformes (4 extraits chacune) → majorité 1/7."
+ ]
+}

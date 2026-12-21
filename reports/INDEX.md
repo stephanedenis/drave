@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1259 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1260 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -322,6 +322,7 @@
 | [rapport-fpga-jtag-4-sur-4.md](rapport-fpga-jtag-4-sur-4.md) | 4/4 JTAG, 4 cartes reprogrammées, 8 cages avec module — le lien NIC reste à 0/2 |
 | [rapport-fr-rsn-gold-bis.md](rapport-fr-rsn-gold-bis.md) | Gold tenu à l'écart et correctif dialogue/liste (F1a-bis) — gold1 89,77 %, gold2 93,33 %, macro F1 95,24–95,93 % |
 | [rapport-fr-rsn-gold-quater.md](rapport-fr-rsn-gold-quater.md) | Titres, couvertures et numéraux (F1a-quater) — les 6 golds à 100 % (280/280), gold6 aveugle 34/34, style 93,75 % |
+| [rapport-fr-rsn-gold-style.md](rapport-fr-rsn-gold-style.md) | Gold de style élargi (F5) — 28 extraits, 7 dimensions : stricte 78,57 %, acceptable 100 %, top-2 100 %, p 0,001 |
 | [rapport-fr-rsn-gold-ter.md](rapport-fr-rsn-gold-ter.md) | Gold structure final (F1a-ter) — 98,86 / 100 / 97,78 / 97,22 % sur 4 golds, 96,88 % sur gold5 aveugle |
 | [rapport-fr-rsn-gold.md](rapport-fr-rsn-gold.md) | Gold structure/style fr-RSN (F1a) — structure 87,50 % (macro F1 90,54 %, p 0,001), style 93,75 % (macro F1 96,43 %, p 0,001) |
 | [rapport-fr-rsn-lex-en-bis.md](rapport-fr-rsn-lex-en-bis.md) | Morphologie anglaise par défaut (F4-bis) — F2 re-mesuré : sémantique 49,73 (+0,98), couverture 46,84 % (+8,08), hash 3/3 |

@@ -10,6 +10,7 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE))
 
 from tools import fr_rsn_gold as gold_mod  # noqa: E402
+from tools import fr_rsn_style_gold as style_mod  # noqa: E402
 
 
 class TestGold(unittest.TestCase):
@@ -55,6 +56,16 @@ class TestGold(unittest.TestCase):
             self.assertGreater(s["justesse"], seuil)
             self.assertGreater(s["macro_f1"], 0.9)
             self.assertGreater(s["justesse"], s["baseline_majorite"])
+
+    def test_style_gold_elargi(self):
+        gold = style_mod.charger(RACINE / "reports/fr-rsn-gold-style.json")
+        self.assertEqual(len(gold["extraits"]), 28)
+        res = style_mod.evaluer(gold, permutations=50, graine=7)
+        self.assertEqual(res["gold"]["extraits"], 28)
+        self.assertGreaterEqual(res["justesse_acceptable"], res["justesse_stricte"])
+        self.assertGreaterEqual(res["top2_attendue"], res["justesse_acceptable"])
+        self.assertGreater(res["justesse_stricte"], res["baseline_majorite"])
+        self.assertEqual(len(res["details"]), 28)
 
     def test_gold_refus(self):
         with self.assertRaises(gold_mod.RefusGold) as cm:

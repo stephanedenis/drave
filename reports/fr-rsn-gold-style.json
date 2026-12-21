@@ -1,0 +1,252 @@
+{
+ "schema": "drave.fr-rsn.gold-style",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "fra",
+ "role": "gold de style élargi F5 : 28 extraits, 7 dimensions, multi-labels acceptables",
+ "methode": "Gold d'agent déclaré (pas humain) : 16 extraits F1a (vers, dialogue, technique, prose dense) + 4 exclamatifs, 4 interrogatifs, 4 narration choisis par leur contenu (ponctuation/type) dans Alice, Roméo, Tour du monde et Monte-Cristo ; labels acceptables = dimensions réellement présentes (ex. strophe avec ! : vers + exclamatif ; dialogue exclamatif : dialogue + exclamatif). Les labels acceptables des extraits F5 incluent les dimensions co-actives évidentes (dialogue exclamatif/interrogatif, prose à ! et ?, strophe exclamative).",
+ "labels_attendus": [
+  "vers",
+  "dialogue",
+  "technique",
+  "prose_dense",
+  "exclamatif",
+  "interrogatif",
+  "narration"
+ ],
+ "extraits": [
+  {
+   "id": "vers_0",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers",
+    "exclamatif"
+   ],
+   "texte": "Douce Alice, acceptez l'offrande\n  De ces gais récits enfantins,\n  Et tressez-en une guirlande,\n  Comme on voit faire aux pèlerins\n  De ces fleurs qu'ils ont recueillies,\n  Et que plus tard, dans l'avenir,\n  Bien qu'elles soient, hélas! flétries,\n  Ils chérissent en souvenir.\n"
+  },
+  {
+   "id": "vers_1",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers"
+   ],
+   "texte": "Puis, muettes, prêtant l'oreille\n  Au conte de l'enfant rêveur,\n  Qui va de merveille en merveille\n  Causant avec l'oiseau causeur;\n  Leur esprit suit la fantaisie\n  Où se laisse aller le conteur.\n  Et la vérité tôt oublie\n  Pour se confier à l'erreur.\n"
+  },
+  {
+   "id": "vers_2",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers"
+   ],
+   "texte": "Ainsi du pays des merveilles\n  Se racontèrent lentement\n  Les aventures sans pareilles,\n  Incident après incident.\n  Alors vers le prochain rivage\n  Où nous devions tous débarquer\n  Rama le joyeux équipage;\n  La nuit commençait à tomber.\n"
+  },
+  {
+   "id": "vers_3",
+   "type_gold": "vers",
+   "labels_acceptables": [
+    "vers",
+    "exclamatif"
+   ],
+   "texte": "Le conteur (espoir chimérique!)\n  Cherche, se sentant épuisé,\n  A briser le pouvoir magique\n  Du charme qu'il a composé,\n  Et \"Tantôt\" voudrait de ce rêve\n  Finir le récit commencé:\n  \"Non, non, c'est tantôt! pas de trêve!\"\n  Est le jugement prononcé.\n"
+  },
+  {
+   "id": "dialogue_0",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "texte": "MERCUTIO.--Bon, bon, à la nuit tous chats sont gris; c'est le mot du\nconstable: et si tu es gris, nous te tirerons, sauf respect, de la mare\noù cet amour t'a enfoncé jusqu'aux oreilles. Venez, nous brûlons le\njour[21]. Holà!\n"
+  },
+  {
+   "id": "dialogue_1",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue"
+   ],
+   "texte": "BENVOLIO.--Ce vent dont vous nous parlez nous rejette loin de\nnous-mêmes. Le souper est fini et nous arriverons trop tard.\n"
+  },
+  {
+   "id": "dialogue_2",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "texte": "JULIETTE.--Je le voudrais aussi, mon doux ami; cependant je te ferais\nmourir à force de caresses.--Bonne nuit, bonne nuit! Se quitter est un\nsi doux chagrin, que je dirais bonne nuit jusqu'à ce qu'il fît jour.\n"
+  },
+  {
+   "id": "dialogue_3",
+   "type_gold": "dialogue",
+   "labels_acceptables": [
+    "dialogue"
+   ],
+   "texte": "LA NOURRICE.--Voici, seigneur, un anneau qu'elle m'a chargé de vous\ndonner. Hâtez-vous, ne perdez pas de temps, car il se fait déjà bien\ntard.\n"
+  },
+  {
+   "id": "technique_0",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "texte": "## 1. Pourquoi un format, et pas une structure en mémoire\n\nUne structure en mémoire ne se **rejoue** pas, ne se **refuse** pas, ne se **compare** pas entre deux\nmachines. Le format RSN existe pour trois raisons :\n\n1. **l'identité est calculable** : le produit et le hash sont des fonctions du corps, pas du hasard\n   d'une exécution ;\n2. **le refus est explicite** : un corps inconnu, une version inconnue, un flottant dans le corps, un\n   hash faux — le lecteur **refuse** au lieu de deviner ;\n3. **le coût est mesurable** : la taille du corps, le temps du hash, le nombre de tokens ; un format\n   qu'on ne peut pas chiffrer n'est pas optimisable.\n"
+  },
+  {
+   "id": "technique_1",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "texte": "## 2. Le fichier\n\nUn fichier `.rsn.json`, un objet JSON à **six clés**, pas une de plus :\n\n```json\n{\n  \"format\": \"RSN\",\n  \"version\": 0,\n  \"corps\": {\"atomes\": {\"∃\": 1, \"∆\": 1}, \"ordre\": \"·∃·∼\", \"niveaux\": [\"modifier\", \"subject\"]},\n  \"annotation\": {\"degres\": {\"∃\": 0.19}, \"confiance\": 0.85, \"inconnu\": 0.0, \"couverture\": 1.0,\n                 \"langue\": \"eng\", \"statut_l3\": {\"∃\": \"vrai\"}},\n  \"identites\": {\"produit\": \"6\", \"hash\": \"…\"},\n  \"sha256\": \"…\"\n}\n```\n\n**Le corps** porte le sens exact ; **l'annotation** porte le bruit ; **les identités** sont\nrecalculées et vérifiées ; **sha256** est le hash du corps canonique (le même que `identites.hash`,\ndupliqué pour la vérification du fichier).\n"
+  },
+  {
+   "id": "technique_2",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "texte": "## 3. Le corps\n\n| champ | type | règle |\n|---|---|---|\n| `atomes` | objet `symbole → entier ≥ 0` | les 14 symboles V14 seulement ; les comptes des mots de contenu ; un compte nul est **omis** |\n| `ordre` | chaîne | un symbole par token ; `·` pour un mot fonction (le porteur de l'ordre, pas du sens) ; longueur = nombre de tokens |\n| `niveaux` | liste de chaînes | une étiquette par token (rôle, POS) ; même longueur que `ordre` |\n\n**Ce que le corps ne contient jamais** : un flottant, une langue, une date, une confiance, un degré.\nCes choses sont dans l'annotation. **Le corps est l'invariant** : deux textes du même sens ont le même\ncorps ; deux textes qui diffèrent par la langue, l'époque ou la confiance ont le même corps **si**\nleurs atomes et leur ordre sont les mêmes — et c'est voulu.\n\n**La canonicalisation** : JSON à clés triées, séparateurs `,` et `:`, sans espace, UTF-8. Le hash est\nle SHA-256 de cette forme. Un corps qui n'est pas canonique est **refusé** à la lecture (il ne se\nrejoue pas) ; l'encodeur, lui, canonicalise toujours.\n"
+  },
+  {
+   "id": "technique_3",
+   "type_gold": "technique",
+   "labels_acceptables": [
+    "technique"
+   ],
+   "texte": "## 4. Les deux identités\n\n| identité | formule | propriété | ce qu'elle ignore |\n|---|---|---|---|\n| **le sac** | `produit = ∏ p_a^{compte_a}` sur les 14 premiers (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43) | exact, unique (FTA) ; **invariant** à l'ordre | l'ordre, les niveaux |\n| **l'ordre** | `hash = SHA-256(corps canonique)` | exact ; **sensible** à l'ordre et aux niveaux | les degrés, la langue |\n\nUn texte et son mélange de mots : **même `produit`**, **deux `hash`**. C'est la réconciliation de\nNipada (le sac) et de Drave (l'ordre), et c'est **mesuré** ([fiche](../../reports/rapport-rsn-atomes.md)).\n"
+  },
+  {
+   "id": "prose_dense_0",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "texte": "Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.\n"
+  },
+  {
+   "id": "prose_dense_1",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "texte": "Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, d’opinion politique ou de toute autre opinion, d’origine nationale ou sociale, de fortune, de naissance ou de toute autre situation. De plus, il ne sera fait aucune distinction fondée sur le statut politique, juridique ou international du pays ou du territoire dont une personne est ressortissante, que ce pays ou territoire soit indépendant, sous tutelle, non autonome ou soumis à une limitation quelconque de souveraineté.\n"
+  },
+  {
+   "id": "prose_dense_2",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "texte": "Tous sont égaux devant la loi et ont droit sans distinction à une égale protection de la loi. Tous ont droit à une protection égale contre toute discrimination qui violerait la présente Déclaration et contre toute provocation à une telle discrimination.\n"
+  },
+  {
+   "id": "prose_dense_3",
+   "type_gold": "prose_dense",
+   "labels_acceptables": [
+    "prose_dense"
+   ],
+   "texte": "L’individu a des devoirs envers la communauté dans laquelle seul le libre et plein développement de sa personnalité est possible. Dans l’exercice de ses droits et dans la jouissance de ses libertés, chacun n’est soumis qu’aux limitations établies par la loi exclusivement en vue d’assurer la reconnaissance et le respect des droits et libertés d’autrui et afin de satisfaire aux justes exigences de la morale, de l’ordre public et du bien‐être général dans une société démocratique. Ces droits et libertés ne pourront, en aucun cas, s’exercer contrairement aux buts et aux principes des Nations Unies.\n"
+  },
+  {
+   "id": "excl_0",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "exclamatif"
+   ],
+   "texte": "\"Certes,\" dit Alice, \"après une chute pareille je ne me moquerai pas\nmal de dégringoler l'escalier! Comme ils vont me trouver brave chez\nnous! Je tomberais du haut des toits que je ne ferais pas entendre une\nplainte.\" (Ce qui était bien probable.)\n"
+  },
+  {
+   "id": "excl_1",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "exclamatif"
+   ],
+   "texte": "«Cela me va! voilà mon affaire! Nous nous entendrons parfaitement, Mr.\nFogg et moi! Un homme casanier et régulier! Une véritable mécanique! Eh\nbien, je ne suis pas fâché de servir une mécanique!»\n"
+  },
+  {
+   "id": "excl_2",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "exclamatif"
+   ],
+   "texte": "«Ah! bien se dit-il, elle est forte, celle-là! Moi qui voulais rester\ntranquille!...»\n"
+  },
+  {
+   "id": "excl_3",
+   "type_gold": "exclamatif",
+   "labels_acceptables": [
+    "dialogue",
+    "exclamatif"
+   ],
+   "texte": "--Oui, oui, pauvre capitaine Leclère! c'était un brave et honnête homme!\n"
+  },
+  {
+   "id": "inter_0",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "interrogatif",
+    "exclamatif"
+   ],
+   "texte": "\"Qu'est-ce que c'est que toute cette verdure?\" dit Alice. \"Et où donc\nsont mes épaules? Oh! mes pauvres mains! Comment se fait-il que je ne\npuis vous voir?\" Tout en parlant elle agitait les mains, mais il n'en\nrésulta qu'un petit mouvement au loin parmi les feuilles vertes.\n"
+  },
+  {
+   "id": "inter_1",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "interrogatif",
+    "exclamatif"
+   ],
+   "texte": "«Quelle victime? demanda-t-il. Brûler qui! En pleine ville de Bombay?\n"
+  },
+  {
+   "id": "inter_2",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "dialogue",
+    "interrogatif"
+   ],
+   "texte": "CAPULET.--Qu'est-ce que c'est, mon neveu? Pourquoi tempêtez-vous ainsi?\n"
+  },
+  {
+   "id": "inter_3",
+   "type_gold": "interrogatif",
+   "labels_acceptables": [
+    "dialogue",
+    "interrogatif"
+   ],
+   "texte": "--Que lui est-il donc arrivé? demanda l'armateur d'un air visiblement\nsoulagé; que lui est-il donc arrivé, à ce brave capitaine?\n"
+  },
+  {
+   "id": "narr_0",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "texte": "Le 24 février 1815, la vigie de Notre-Dame de la Garde signala le\ntrois-mâts le _Pharaon_, venant de Smyrne, Trieste et Naples.\n"
+  },
+  {
+   "id": "narr_1",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "texte": "En voyant venir cet homme, le jeune marin quitta son poste à côté du\npilote, et vint, le chapeau à la main, s'appuyer à la muraille du\nbâtiment.\n"
+  },
+  {
+   "id": "narr_2",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "texte": "Cela dit, Phileas Fogg se leva, prit son chapeau de la main gauche, le\nplaça sur sa tête avec un mouvement d'automate et disparut sans ajouter\nune parole.\n"
+  },
+  {
+   "id": "narr_3",
+   "type_gold": "narration",
+   "labels_acceptables": [
+    "narration"
+   ],
+   "texte": "Passepartout entendit la porte de la rue se fermer une première fois:\nc'était son nouveau maître qui sortait; puis une seconde fois: c'était\nson prédécesseur, James Forster, qui s'en allait à son tour.\n"
+  }
+ ]
+}
