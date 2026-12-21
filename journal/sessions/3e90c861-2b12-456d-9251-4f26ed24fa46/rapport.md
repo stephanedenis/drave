@@ -7,15 +7,15 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 4.7 h |
+| Durée | 5.0 h |
 | Tours | 2 |
-| Messages | 191 |
-| Appels d'outils | 281 |
-| Fichiers touchés | 10 |
-| Commandes | 236 |
+| Messages | 219 |
+| Appels d'outils | 305 |
+| Fichiers touchés | 11 |
+| Commandes | 259 |
 | Sous-agents | 0 |
-| Commits | 8 |
-| Compactages de contexte | 0 |
+| Commits | 9 |
+| Compactages de contexte | 1 |
 
 ## Objectifs déclarés
 
@@ -96,7 +96,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*112 appels d'outils.* Actions notables :
+*136 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +112,11 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 98 autres
+- … et 122 autres
 
 **Synthèse produite :**
 
-⏵ Commit F1a-ter : golds 97,2–100 %, gold5 aveugle 96,88 %, 17+4 tests.
+⏵ Commit F4 : extension lexicale anglaise (morphologie +0,98 chrF, ridge faible non retenu).
 
 ## 3. Travail accompli
 
@@ -134,6 +134,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn-en.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-gold.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-gold-bis.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-lex-en.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -177,7 +178,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 196 autres
+- … et 219 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -305,7 +306,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ## 5. Erreurs rencontrées
 
-9 sorties en erreur ou divergentes. Les premières :
+13 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
@@ -316,6 +317,10 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** : # Références de non-régression  > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière > passe complète : **21/12 (04 h 10 → 06 h 16) — 115 portes, 112 vertes
 - **T2** : M docs/implantation/fr-rsn.md  M docs/pilotage/capacites.md  M docs/pilotage/en-cours.md  M docs/pilotage/roadmap-fr-rsn.md  M docs/pilotage/roadmap.md  M journal/2026-12-21/README.md  M journal/READM
 - **T2** : [stderr] Traceback (most recent call last):   File "<stdin>", line 19, in <module>   File "<stdin>", line 9, in extrait ValueError: substring not found [exit code: 1]
+- **T2** : words 7542 build sec 0.21 test random 1500 grouped 1568 [stderr] Traceback (most recent call last):   File "<stdin>", line 57, in <module>   File "<stdin>", line 52, in eval_model NameError: name 'tr'
+- **T2** : -rw-r--r--. 1 stephane stephane  96M  8 oct 09:42 data/corpus_en.txt -rw-r--r--. 1 stephane stephane 974K  1 déc 16:05 data/livres_paralleles/germinal/en.txt -rw-r--r--. 1 stephane stephane 2,6M  1 dé
+- **T2** : random k 1 n 1500 sec 8.45 cos 0.6656 top1 0.2653 group k 1 n 1568 sec 9.0 cos 0.6437 top1 0.227 [stderr] Traceback (most recent call last):   File "<stdin>", line 43, in <module>   File "<stdin>", li
+- **T2** : ---------------------------------------------------------------------- Ran 3 tests in 1.090s  FAILED (errors=1) [stderr] Traceback (most recent call last):   File "<stdin>", line 6, in <module>   File
 
 ## 6. Commits
 
@@ -327,4 +332,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN F1a — GOLD STRUCTURE/STYLE DÉCLARÉ, DÉTECTEUR GELÉ : STRUCTURE 87,50 % (MAJORITÉ 52,27 %, MACRO F1 90,54 %, p 0,001), STYLE 93,75 % (MACRO F1 96,43 %, p 
 - FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 
 - FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE
+- FR-RSN F4 — EXTENSION LEXICALE ANGLAISE OPT-IN : MORPHOLOGIE COUVERTURE 38,76 → 46,84 %, chrF SÉMANTIQUE 48,75 → 49,73 (+0,98), HASH 3/3 ; RIDGE CARACTÈRES FAIB
 

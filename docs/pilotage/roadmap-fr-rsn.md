@@ -26,8 +26,12 @@
 > 97,78 / 97,22 %** et **gold5 aveugle 96,88 %** (macro F1 0,9761, p 0,001)
 > ([fiche F1a-ter](../../reports/rapport-fr-rsn-gold-ter.md),
 > [JSON gold5](../../reports/fr-rsn-gold5-final.json)) ; sondes FR 93,75 % / EN 100 %
-> (p EN 0,045). Restent **F3/T2** intégration, **F1a-quater** (titres/couvertures) et
-> **F4** (lexique anglais).
+> (p EN 0,045). **F4 est fait** : extension lexicale anglaise opt-in — morphologie
+> **couverture 38,76 → 46,84 %**, chrF sémantique **48,75 → 49,73**, hash 3/3 ; ridge de
+> caractères **faible** (top1 30,64 % vs 26,92 %, cos 0,7807 vs 0,7654, p 0,048), non retenu
+> par défaut ([fiche F4](../../reports/rapport-fr-rsn-lex-en.md),
+> [JSON F4](../../reports/fr-rsn-lex-en.json)). Restent **F4-bis** (morphologie par défaut ?),
+> **F3/T2** intégration et **F1a-quater** (titres/couvertures).
 > **Ne pas charger** pour une autre tâche : l'état courant est [`en-cours.md`](en-cours.md).
 
 ## 1. Pourquoi cette ligne
@@ -49,7 +53,8 @@ pour T2 (modules langue) et les trois mondes.
 | **F1a-bis** ✅ | Correction dialogue/liste + gold tenu à l'écart | tiret `--` Gutenberg reconnu, priorité liste Markdown, gold2 de 45 blocs sur 3 nouveaux documents (Monte-Cristo, Tour du monde, Trois mondes) | gold2 64,44 → **93,33 %** (macro F1 69,16 → **95,93 %**, p 0,001), gold1 87,50 → **89,77 %** (macro F1 95,24 %), bancs F1b/F2 inchangés (hors comptes de blocs/650 872 o codec), 3 tests gold | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold-bis.md)) |
 | **F1a-ter** ✅ | Prose citée, titres 2 lignes, listes/dialogues | suppression de `quote_court` ; titre 1–2 lignes en majuscules ; puces `•▪◦‣` ; item multi-lignes ; premier tiret = dialogue ; locuteur en tête de bloc | gold1/2/3/4 **98,86/100/97,78/97,22 %** (211/214), gold5 aveugle **96,88 %** (31/32, macro F1 0,9761, p 0,001) ; 6 types hors titre/paragraphe à 100 % ; style 93,75 % | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-gold-ter.md)) |
 | **F1a-quater** (prochaine) | Titres/couvertures et numéraux | couvertures mixtes, « Section 1… », marqueurs Gutenberg, numéral `I` ; évaluer sur un 6e gold aveugle | gain sur gold aveugle sans régression | ⏳ à faire |
-| **F4** | Extension du lexique anglais | combler la couverture 33–48 % du lexique Panini (7 542 mots) par un modèle CPU (n-grammes de caractères ridge) évalué sur mots tenus à l'écart + banc EN | couverture accrue, qualité mesurée, F2 re-mesuré | ⏳ à faire |
+| **F4** ✅ | Extension du lexique anglais (opt-in) | repli morphologique exact (suffixes réguliers) + ridge de caractères 2–4 (1 024 dim, λ 10) évalué sur 2 découpes 80/20 (aléa/groupée), baselines constante/majorité, 20 permutations des cibles ; aval 3 documents × 3 modes | morphologie **couverture 38,76 → 46,84 %**, chrF sém. **48,75 → 49,73**, hash 3/3 ; ridge **faible** (top1 30,64 vs 26,92 %, cos 0,7807 vs 0,7654, p 0,048), mode complet 48,70 et hash 1/3 → non retenu ; défaut F2 inchangé ; 3 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-fr-rsn-lex-en.md)) |
+| **F4-bis** (prochaine) | Morphologie par défaut ? | décider d'activer `morphologie` par défaut dans le pack `en` (mettre à jour F2, JSON, fiches) ou garder opt-in | sorties F2 cohérentes, gain 0,98 chrF conservé | ⏳ à faire |
 | **F1c** ✅ | Codec compact RSN (`FRRSNC1`) | enveloppe LZMA + sha256 du JSON canonique, API/CLI, refus nommés, banc 4 documents | 10,90 Mo → **651,6 ko** (1,46× source, ÷16,73), décodage exact 4/4, déterministe 4/4, 15 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-rsn-compact.md)) |
 | **F2** ✅ | Portabilité linguistique : pack `en` | même moteur universel + POS `en`, lexique V14 Panini 7 542 mots, mots fermés/traits anglais, table anglaise 163 entrées (`germinal/en.txt`, 0 ligne partagée) ; 3 documents anglais | RSN valide 3/3, complet exact 3/3 (chrF 100), structure lignes 3/3, miroir hash 3/3, codec compact 3/3, sémantique **48,75** vs nu 25,03, sonde style 100 % (p 0,005) ; 17 tests | ✅ **fait 21/12** ([fiche](../../reports/rapport-modele-fr-rsn-en.md)) |
 | **F3** ✅ / ⏳ | Porte et intégration | **porte `porte-fr-rsn.sh` faite** (8 cas, 17 tests, 7,3 s, CPU seul, refus nommés) ; reste à brancher le pack `fr-RSN` dans T2 (modules langue de traduction, session T) et trace/rejeu | porte verte ajoutée (116 portes), hors-ligne, JSON strict | porte ✅ **fait 21/12** ([fiche](../../reports/rapport-porte-fr-rsn.md)) ; intégration T2 ⏳ |
@@ -92,6 +97,7 @@ pour T2 (modules langue) et les trois mondes.
 - [La fiche F1a gold](../../reports/rapport-fr-rsn-gold.md) · [JSON gold](../../reports/fr-rsn-gold-mesure.json)
 - [La fiche F1a-bis](../../reports/rapport-fr-rsn-gold-bis.md) · [JSON gold2](../../reports/fr-rsn-gold2-mesure.json) · [JSON gold1 v2](../../reports/fr-rsn-gold-v2-mesure.json)
 - [La fiche F1a-ter](../../reports/rapport-fr-rsn-gold-ter.md) · [JSON gold5 aveugle](../../reports/fr-rsn-gold5-final.json) · [JSON gold3](../../reports/fr-rsn-gold3-final.json) · [JSON gold4](../../reports/fr-rsn-gold4-final.json)
+- [La fiche F4](../../reports/rapport-fr-rsn-lex-en.md) · [JSON F4](../../reports/fr-rsn-lex-en.json)
 - [Spécification fr-RSN](../implantation/fr-rsn.md) · [Format RSN v0](../implantation/format-rsn.md)
 - [Roadmap maître](roadmap.md) · [En-cours](en-cours.md) · [Session F](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md)
 - [Programme T](roadmap-t-traduction.md) · [Trois mondes](../theorie/trois-mondes.md)

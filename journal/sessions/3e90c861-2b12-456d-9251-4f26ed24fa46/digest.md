@@ -7945,3 +7945,876 @@ en-cours · 1864 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
 ⏵ Commit F1a-ter : golds 97,2–100 %, gold5 aveugle 96,88 %, 17+4 tests.
 
 - **bash** `{"command": "git status --short | head -50; python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; git add tools/fr_rsn.py tools/tests/test_fr_rsn_gold.py reports/fr-rsn-gold3.json reports/fr-rsn-gold4.json reports/fr-rsn-gold5.json reports/fr-rsn-gold1-final.json reports/fr-rsn-gold2-final.json repo … [2475 caractères tronqués]`
+
+  ```
+M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M reports/fr-rsn-compact.json
+ M reports/fr-rsn-en.json
+ M reports/fr-rsn-v1.json
+ M reports/rapport-fr-rsn-gold-bis.md
+ M reports/rapport-fr-rsn-gold.md
+ M reports/rapport-modele-fr-rsn-en.md
+ M reports/rapport-modele-fr-rsn-v1.md
+ M reports/rapport-rsn-compact.md
+ M tools/fr_rsn.py
+ M tools/harnais_local.py
+ M tools/tests/test_fr_rsn_gold.py
+?? reports/fr-rsn-gold1-final.json
+?? reports/fr-rsn-gold2-final.json
+?? reports/fr-rsn-gold3-final.json
+?? reports/fr-rsn-gold3.json
+?? reports/fr-rsn-gold4-final.json
+?? reports/fr-rsn-gold4.json
+?? reports/fr-rsn-gold5-final.json
+?? reports/fr-rsn-gold5.json
+?? reports/rapport-fr-rsn-gold-ter.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+
+OK
+[s/v7 a094cb625] FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE 93,75 %, SONDES FR 93,75 % / EN 100 % ; CODEC 652 
+… [603 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype F4 : modèle ridge de n-grammes de caractères pour étendre le lexique V14 anglais (split aléatoire et groupé).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,hashlib,zlib,random,math\nimport numpy as np\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ninst=fr_rsn._instrument_en(); deg=inst['degres']; words=sorted(deg)\nprint('words',len(words))\nDIM=1024\nNGR=(2,3,4)\ndef feats(w):\n    w=w.lower(); s='^'+ … [2527 caractères tronqués]`
+
+  ```
+words 7542
+build sec 0.21
+test random 1500 grouped 1568
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 57, in <module>
+  File "<stdin>", line 52, in eval_model
+NameError: name 'tr' is not defined. Did you mean: 'te'?
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du prototype et mesure des scores ridge (aléatoire/groupé, λ).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,zlib,random,math\nimport numpy as np\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ninst=fr_rsn._instrument_en(); deg=inst['degres']; words=sorted(deg)\nDIM=1024; NGR=(2,3,4)\ndef feats(w):\n    w=w.lower(); s='^'+w+'$'; out={}\n    for n in NGR:\n  … [1845 caractères tronqués]`
+
+  ```
+random lam 0.1 fit_s 0.39 (0.2907, 0.7544, 0.0543, 0.27, 4)
+group  lam 0.1 (0.273, 0.744, 0.0553, 0.2557, 4)
+random lam 1.0 fit_s 0.39 (0.2973, 0.7693, 0.0529, 0.27, 4)
+group  lam 1.0 (0.287, 0.7639, 0.0534, 0.2557, 4)
+random lam 10.0 fit_s 0.39 (0.3087, 0.7809, 0.0522, 0.27, 4)
+group  lam 10.0 (0.2997, 0.783, 0.0519, 0.2557, 4)
+random lam 50.0 fit_s 0.41 (0.282, 0.7768, 0.0531, 0.27, 4)
+group  lam 50.0 (0.2685, 0.7815, 0.0525, 0.2557, 4)
+random lam 200.0 fit_s 0.42 (0.27, 0.7709, 0.0539, 0.27, 4)
+group  lam 200.0 (0.2557, 0.7763, 0.0533, 0.2557, 4)
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure des baselines du modèle de caractères et du potentiel de repli morphologique anglais.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,re,collections,zlib,math\nimport numpy as np\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ninst=fr_rsn._instrument_en(); lex=inst['degres']\n# baselines constant/cos/top1 on test split (random)\nwords=sorted(lex); rng=__import__('random').Random … [2613 caractères tronqués]`
+
+  ```
+const cos 0.7655 top1 maj 0.27
+_eng.txt content 660 unknown 341 0.517 morph resolved 60 0.176 new cov 0.574
+ top stems [('include', 5), ('nation', 4), ('subject', 3), ('other', 3), ('act', 2), ('commit', 2), ('deprive', 2), ('free', 2), ('belong', 1), ('govern', 1)] unk types sample [('right', 33), ('everyone', 30), ('protection', 9), ('against', 5), ('full', 5)]
+en.txt content 12443 unknown 8150 0.655 morph resolved 1195 0.147 new cov 0.441
+ top stems [('th', 49), ('seem', 32), ('eye', 29), ('reply', 29), ('there', 24), ('add', 24), ('ask', 22), ('wait', 20), ('remark', 16), ('cat', 15)] unk types sample [('said', 460), ('alice', 386), ('up', 98), ('know', 87), ('went', 83)]
+en.txt content 13892 unknown 9246 0.666 morph resolved 874 0.095 new cov 0.397
+ top stems [('eye', 29), ('ear', 26), ('love', 20), ('banish', 20), ('li', 19), ('lip', 17), ('lady', 13), ('th', 13), ('br', 12), ('here', 10)] unk types sample [('romeo', 300), ('thou', 277), ('juliet', 178), ('thy', 170), ('capulet', 141)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype F4 alternatif : propagation distributionnelle floue des atomes V14 anglais par co-occurrence (CPU, corpus hors banc).
+
+- **bash** `{"command": "ls -lh data/livres_paralleles/monte-cristo/en.txt data/livres_paralleles/tour-du-monde-80-jours/en.txt data/livres_paralleles/germinal/en.txt data/corpus_en.txt 2>&1; python3 - <<'PY'\nimport sys,time,random,re,pathlib,collections,math\nimport numpy as np\nsys.path.insert(0,'.')\nfrom t … [3416 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane  96M  8 oct 09:42 data/corpus_en.txt
+-rw-r--r--. 1 stephane stephane 974K  1 déc 16:05 data/livres_paralleles/germinal/en.txt
+-rw-r--r--. 1 stephane stephane 2,6M  1 déc 15:02 data/livres_paralleles/monte-cristo/en.txt
+-rw-r--r--. 1 stephane stephane 375K  1 déc 15:02 data/livres_paralleles/tour-du-monde-80-jours/en.txt
+tokens 706216 tokenize s 0.5
+pass s 4.05 types 20560
+eval n 516 cos 0.7258 top1 0.2229
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 43, in <module>
+TypeError: only 0-dimensional arrays can be converted to Python scalars
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test d'un modèle kNN orthographique (n-grammes de caractères) pour prédire les atomes V14 des mots anglais inconnus.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,zlib,random,math\nimport numpy as np\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ninst=fr_rsn._instrument_en(); deg=inst['degres']; words=sorted(deg)\nDIM=1024; NGR=(2,3,4)\ndef feats(w):\n    w=w.lower(); s='^'+w+'$'; out={}\n    for n in NGR:\n  … [2139 caractères tronqués]`
+
+  ```
+random k 1 n 1500 sec 8.45 cos 0.6656 top1 0.2653
+group k 1 n 1568 sec 9.0 cos 0.6437 top1 0.227
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 43, in <module>
+  File "<stdin>", line 36, in eval_knn
+TypeError: only integer scalar arrays can be converted to a scalar index
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps et inspection rapide de l'intégration T2 possible pour le dernier cycle.
+
+- **bash** `{"command": "date '+%H:%M'; git log --oneline -6; git status --short | head -30; sed -n '1,80p' docs/pilotage/roadmap-t-traduction.md; echo ===; ls -la tools/traduction_rsn*; sed -n '1,100p' tools/traduction_rsn_commun.py", "description": "Check time, status, and T2 integration surface", "workdir":  … [50 caractères tronqués]`
+
+  ```
+15:13
+a094cb625 FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE 93,75 %, SONDES FR 93,75 % / EN 100 % ; CODEC 652 092 o ; 17+4 TESTS ; 1 257 FICHES / 1 744 JSON
+c45ecc2fe FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 93,75 % ; BANCS SÉMANTIQUES INCHANGÉS ; 1 256 FICHES / 1 736 JSON
+173302533 FR-RSN F1a — GOLD STRUCTURE/STYLE DÉCLARÉ, DÉTECTEUR GELÉ : STRUCTURE 87,50 % (MAJORITÉ 52,27 %, MACRO F1 90,54 %, p 0,001), STYLE 93,75 % (MACRO F1 96,43 %, p 0,001), ERREURS NOMMÉES ; 1 255 FICHES / 1 733 JSON
+e68f56359 FR-RSN F3 — PORTE porte-fr-rsn VERTE : 8 CAS, 17 TESTS, 7,3 s CPU SEUL, FR+PACK EN, RÉALISATION EXACTE, SÉMANTIQUE, CODEC COMPACT, REFUS NOMMÉS ; 116 PORTES ; 1 254 FICHES / 1 731 JSON
+638744920 FR-RSN F2 — PACK EN SUR LE MÊME MOTEUR UNIVERSEL : 3 DOCUMENTS ANGLAIS COMPLETS, RSN VALIDE 3/3, COMPLET EXACT 3/3 (chrF 100), STRUCTURE/MIROIR/CODEC 3/3, SÉMANTIQUE 48,75 vs NU 25,03, SONDE STYLE 100 % (p 0,005) ; 17 TESTS ; 1 253 FICHES / 1 730 JSON
+314410324 F
+… [12078 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F4 : module d'extension lexicale anglaise (morphologie exacte + ridge de caractères) et intégration optionnelle.
+
+- **bash** `{"command": "cat > tools/fr_rsn_lex_en.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"fr_rsn_lex_en.py — extension optionnelle du lexique V14 anglais (CPU, sans réseau).\n\nDEUX APPORTS, MESURÉS SÉPARÉMENT :\n  1. **repli morphologique** : pour un mot anglais inconnu du lexique Panini (7 542 mots),\n      … [18237 caractères tronqués]`
+
+  ```
+OK
+  ```
+
+
+  ```
+n sample 88 per doc {'udhr_fr': 15, 'alice_fr': 15, 'romeo_fr': 15, 'format_rsn_md': 43}
+udhr_fr:1 | 1 l | Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, d
+udhr_fr:2 | 1 l | Tout individu a droit à la vie, à la liberté et à la sûreté de sa personne.
+udhr_fr:4 | 1 l | Nul ne sera soumis à la torture, ni à des peines ou traitements cruels, inhumains ou dégradants.
+udhr_fr:6 | 1 l | Tous sont égaux devant la loi et ont droit sans distinction à une égale protection de la loi. Tous ont droit à une protection égale contre toute discrimination qui violerait la présente Déclaration et
+udhr_fr:7 | 1 l | Toute personne a droit à un recours effectif devant les juridictions nationales compétentes contre les actes violant les droits fondamentaux qui lui sont reconnus par la constitution ou par la loi.
+udhr_fr:8 | 1 l | Nul ne peut être arbitrairement arrêté, détenu ni exilé.
+udhr_fr:14 | 1 l | Tout individu a droit à une nationalité. Nul ne peut être arbitrairement privé de sa nationalité, ni du droit de changer de nationalité.
+udhr_fr:16 | 1 l 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+15:13
+a094cb625 FR-RSN F1a-ter — STRUCTURE : GOLDS 98,86 / 100 / 97,78 / 97,22 %, GOLD5 AVEUGLE 96,88 % (MACRO F1 0,9761, p 0,001), 6 TYPES HORS TITRE/PARAGRAPHE À 100 %, STYLE 93,75 %, SONDES FR 93,75 % / EN 100 % ; CODEC 652 092 o ; 17+4 TESTS ; 1 257 FICHES / 1 744 JSON
+c45ecc2fe FR-RSN F1a-bis — GOLD TENU À L'ÉCART + CORRECTIF --/LISTES : GOLD2 93,33 % (64,44 → 93,33 ; MACRO F1 95,93 %, p 0,001), GOLD1 89,77 % (MACRO F1 95,24 %), STYLE 93,75 % ; BANCS SÉMANTIQUES INCHANGÉS ; 1 256 FICHES / 1 736 JSON
+173302533 FR-RSN F1a — GOLD STRUCTURE/STYLE DÉCLARÉ, DÉTECTEUR GELÉ : STRUCTURE 87,50 % (MAJORITÉ 52,27 %, MACRO F1 90,54 %, p 0,001), STYLE 93,75 % (MACRO F1 96,43 %, p 0,001), ERREURS NOMMÉES ; 1 255 FICHES / 1 733 JSON
+e68f56359 FR-RSN F3 — PORTE porte-fr-rsn VERTE : 8 CAS, 17 TESTS, 7,3 s CPU SEUL, FR+PACK EN, RÉALISATION EXACTE, SÉMANTIQUE, CODEC COMPACT, REFUS NOMMÉS ; 116 PORTES ; 1 254 FICHES / 1 731 JSON
+638744920 FR-RSN F2 — PACK EN SUR LE MÊME MOTEUR UNIVERSEL : 3 DOCUMENTS ANGLAIS COMPLETS, RSN VALIDE 3/3, COMPLET EXACT 3/3 (chrF 100), STRUCTURE/MIROIR/CODEC 3/3, SÉMANTIQUE 48,75 vs NU 25,03, SONDE STYLE 100 % (p 0,005) ; 17 TESTS ; 1 253 FICHES / 1 730 JSON
+314410324 F
+… [3958 caractères tronqués]
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Original request: “travaille sur un modèle linguistique fr-rsn en logique floue pour cpu”.
+- User correction: “pas n-gram, analyse des documents complets fr-rsn puis rsn-fr comme métrique. tu devras travailler sur des aspects qui ne sont pas unique au français comme les structures de documents et style en plus des aspects plus purement linguistiques”.
+- Follow-up: “continue en autonomie jusqu'à 18h” (current wall clock ~14:25 EST; goal active: `goal-a4e55e97-8b99-4688-ac62-e8232ba2faec`, max_goal_rounds 1000).
+- Work autonomously until 18:00, with each cycle measured, written, committed, and reflected in state/roadmap/journal per `AGENTS.md`.
+- Roadmap plan: F0 done, F1b done, F1c done; F2 (English pack) implementation/done pending docs+commit; next F1a (declared structure/style gold), then F3 (`porte-fr-rsn.sh` + integration).
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`.
+- Drave conventions: RSN v0 (`tools/rsn_codec.py`), exact body `atomes`/`ordre`/`niveaux`, product + sha256; annotation is outside hash; report in `reports/`, state in `docs/pilotage/en-cours.md`, roadmap, journal notes; `verifie_etat_a_jour.py` enforces state accompanying facts; pre-commit hook runs archive/session_report/journal_auto and `git add journal`.
+- Fuzzy logic: trapezoid `appartenance(x,a,b,c,d)`, product t-norm `tn_produit`, max t-conorm `tc_max`, max defuzzification with order; 8 block types (`code, tableau, liste, titre, citation, vers, dialogue, paragraphe`), 7 style degrees (`vers, dialogue, technique, prose_dense, exclamatif, interrogatif, narration`).
+- Three layers: universal structure/style; French/English linguistic pack; RSN v0 body unchanged, extensions in annotation (`modele: "fr-rsn/1"`, `structure`, `style`, `ponctuation`, `morphosyntaxe`, `linguistique`).
+- Modes: `complet`, `sans_style`, `sans_structure`, `semantique` (reads punctuation + closed-class morphosyntax, no content-word forms), `semantique_nu` (ablation skeleton only).
+- Compact codec `FRRSNC1`: magic 7 bytes + version 1 + sha256(canonical JSON) 32 + LZMA preset 6.
+- Bench docs FR: `udhr_fr`, `alice_fr`, `romeo_fr`, `format_rsn_md`; train table `germinal/fr.txt`.
+- Bench docs EN: `udhr_en`, `alice_en`, `romeo_en`; train table `germinal/en.txt`; English V14 lexicon from Panini `lexicon_en` (7542 words).
+- Context budgets: `tools/taille_documents.py` requires en-cours ≤~1872 words because T0 = AGENTS 1181 + en-cours + max task doc ≤4000; en-cours had 1872/1871 committed; keep ≤~1872.
+- `reports/README.md` budget 2800 (base 2799) and `docs/README.md` budget 1000 (base 1000): do NOT add rows there without trimming.
+
+## Files and Code
+- `tools/fr_rsn.py` (~2000 lines): main model.
+  - Constants: `VERSION_MODELE = "fr-rsn/1"`, `ATOMES`, `IDX_ATOME`, `DOCS_BANC`, `DOCS_BANC_EN`, `DOC_ENTRAINEMENT`, `DOC_ENTRAINEMENT_EN`, `MODES_REALISATION = ("complet","sans_style","sans_structure","semantique","semantique_nu")`.
+  - Universal: `parser_document`, `_construire_blocs`, `_style_depuis`, `_traits_typographiques`, `canonicaliser_typographie`, `preparer_document`, `analyser_structure_style`, `sonde_style`.
+  - French pack: `_instrument`, `_info_contenu_fr`, `_traits_morpho`, `_est_ferme`, `_morphosyntaxe_et_ponctuation`, `analyser_fr_detaille`, `analyser_fr`, `construire_table_realisation` (103 entries), `realiser_fr`.
+  - English pack added: `_instrument_en` (suppresses Panini print, normalizes `lexicon_en`), `_info_contenu_en`, `_traits_morpho_en`, `_morphosyntaxe_et_ponctuation_en`, `analyser_en_detaille`, `analyser_en`, `construire_table_realisation_en` (163 entries), `mesurer_en`.
+  - Codec: `encoder_compact`, `decoder_compact`, `mesurer_codec`, constants `MAGIE_COMPACT=b"FRRSNC1"`, `VERSION_COMPACT=1`, `ENTETE_COMPACT=40`; refusals `FR_RSN_COMPACT_MAGIC/VERSION/LZMA/SHA256/JSON`, `FR_RSN_DOC`.
+  - CLI: `--analyser`, `--realiser`, `--construire-table`, `--compacter`, `--decompacter`, `--mesur
+… [7294 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Original request: “travaille sur un modèle linguistique fr-rsn en logique floue pour cpu”.
+- User correction: “pas n-gram, analyse des documents complets fr-rsn puis rsn-fr comme métrique. tu devras travailler sur des aspects qui ne sont pas unique au français comme les structures de documents et style en plus des aspects plus purement linguistiques”.
+- Follow-up: “continue en autonomie jusqu'à 18h” (current wall clock ~14:25 EST; goal active: `goal-a4e55e97-8b99-4688-ac62-e8232ba2faec`, max_goal_rounds 1000).
+- Work autonomously until 18:00, with each cycle measured, written, committed, and reflected in state/roadmap/journal per `AGENTS.md`.
+- Roadmap plan: F0 done, F1b done, F1c done; F2 (English pack) implementation/done pending docs+commit; next F1a (declared structure/style gold), then F3 (`porte-fr-rsn.sh` + integration).
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`.
+- Drave conventions: RSN v0 (`tools/rsn_codec.py`), exact body `atomes`/`ordre`/`niveaux`, product + sha256; annotation is outside hash; report in `reports/`, state in `docs/pilotage/en-cours.md`, roadmap, journal notes; `verifie_etat_a_jour.py` enforces state accompanying facts; pre-commit hook runs archive/session_report/journal_auto and `git add journal`.
+- Fuzzy logic: trapezoid `appartenance(x,a,b,c,d)`, product t-norm `tn_produit`, max t-conorm `tc_max`, max defuzzification with order; 8 block types (`code, tableau, liste, titre, citation, vers, dialogue, paragraphe`), 7 style degrees (`vers, dialogue, technique, prose_dense, exclamatif, interrogatif, narration`).
+- Three layers: universal structure/style; French/English linguistic pack; RSN v0 body unchanged, extensions in annotation (`modele: "fr-rsn/1"`, `structure`, `style`, `ponctuation`, `morphosyntaxe`, `linguistique`).
+- Modes: `complet`, `sans_style`, `sans_structure`, `semantique` (reads punctuation + closed-class morphosyntax, no content-word forms), `semantique_nu` (ablation skeleton only).
+- Compact codec `FRRSNC1`: magic 7 bytes + version 1 + sha256(canonical JSON) 32 + LZMA preset 6.
+- Bench docs FR: `udhr_fr`, `alice_fr`, `romeo_fr`, `format_rsn_md`; train table `germinal/fr.txt`.
+- Bench docs EN: `udhr_en`, `alice_en`, `romeo_en`; train table `germinal/en.txt`; English V14 lexicon from Panini `lexicon_en` (7542 words).
+- Context budgets: `tools/taille_documents.py` requires en-cours ≤~1872 words because T0 = AGENTS 1181 + en-cours + max task doc ≤4000; en-cours had 1872/1871 committed; keep ≤~1872.
+- `reports/README.md` budget 2800 (base 2799) and `docs/README.md` budget 1000 (base 1000): do NOT add rows there without trimming.
+
+## Files and Code
+- `tools/fr_rsn.py` (~2000 lines): main model.
+  - Constants: `VERSION_MODELE = "fr-rsn/1"`, `ATOMES`, `IDX_ATOME`, `DOCS_BANC`, `DOCS_BANC_EN`, `DOC_ENTRAINEMENT`, `DOC_ENTRAINEMENT_EN`, `MODES_REALISATION = ("complet","sans_style","sans_structure","semantique","semantique_nu")`.
+  - Universal: `parser_document`, `_construire_blocs`, `_style_depuis`, `_traits_typographiques`, `canonicaliser_typographie`, `preparer_document`, `analyser_structure_style`, `sonde_style`.
+  - French pack: `_instrument`, `_info_contenu_fr`, `_traits_morpho`, `_est_ferme`, `_morphosyntaxe_et_ponctuation`, `analyser_fr_detaille`, `analyser_fr`, `construire_table_realisation` (103 entries), `realiser_fr`.
+  - English pack added: `_instrument_en` (suppresses Panini print, normalizes `lexicon_en`), `_info_contenu_en`, `_traits_morpho_en`, `_morphosyntaxe_et_ponctuation_en`, `analyser_en_detaille`, `analyser_en`, `construire_table_realisation_en` (163 entries), `mesurer_en`.
+  - Codec: `encoder_compact`, `decoder_compact`, `mesurer_codec`, constants `MAGIE_COMPACT=b"FRRSNC1"`, `VERSION_COMPACT=1`, `ENTETE_COMPACT=40`; refusals `FR_RSN_COMPACT_MAGIC/VERSION/LZMA/SHA256/JSON`, `FR_RSN_DOC`.
+  - CLI: `--analyser`, `--realiser`, `--construire-table`, `--compacter`, `--decompacter`, `--mesurer-codec`, `--analyser-en`, `--construire-table-en`, `--mesurer-en`, `--mesurer`, `--json`, `--work`.
+- `tools/tests/test_fr_rsn.py`: 17 tests passing (~2.7 s), including compact codec and English pack tests.
+- `reports/fr-rsn.json` + `reports/rapport-modele-fr-rsn.md`: F0 baseline (commit `94c952a7a`).
+- `reports/fr-rsn-v1.json` + `reports/rapport-modele-fr-rsn-v1.md`: F1b (commit `bc18bf4e4`).
+- `reports/fr-rsn-compact.json` + `reports/rapport-rsn-compact.md`: F1c (commit `314410324`).
+- `reports/fr-rsn-en.json` + `reports/rapport-modele-fr-rsn-en.md`: F2 outputs, not yet committed.
+  - IMPORTANT BUG: report source sha256 prefixes were patched to WRONG values. Actual prefixes from JSON: `udhr_en 64d0d54d9257`, `alice_en a3a27f8edbf7`, `romeo_en 754d169a16d1`. Fix these three in the table.
+- `docs/implantation/fr-rsn.md`: spec updated through F1c; needs English pack section.
+- `docs/pilotage/roadmap-fr-rsn.md`, `docs/pilotage/roadmap.md`, `docs/pilotage/capacites.md`: updated through F1c; need F2 update.
+- `docs/pilotage/en-cours.md`: 1871 words at last check; committed state F1c 1871; needs F2 update and counters 1253 fiches / 1730 JSON / 170 docs.
+- `journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md`, `journal/2026-12-21/README.md`: updated through F1c; need F2 entries.
+- `reports/INDEX.md`: regenerate via `python3 tools/index_reports.py` after new report.
+- `work/fr-rsn/`, `work/fr-rsn-v1/`, `work/fr-rsn-en/`: ignored artifacts incl. `.rsn.json`, `.frrsn`, tables.
+
+## Errors and Fixes
+- Trapezoid boundary bug (`x >= d` zeroing plateau at 1): fixed to `x > d`, with `GRAND=1e9` for open plateau.
+- Terminal punctuation incorrectly included comma/semicolon: fixed `fin_ponct` to `.?!…`.
+- Markdown list misclassified as dialogue: `- ` short nonterminal lines treated as `md_list` and `dash=False`.
+- Code false positives (English stage directions `[_They fight._]`): require `prof_indent_min >= 3..4` + higher symbol density.
+- `sans_style` / `semantique_nu` interactions: `semantique_nu` now uses single-space join per line (F0-equivalent 18,63); improved `semantique` uses original gaps.
+- English semantic token merge (`upother` on `t’other`): fixed by inserting space when gap=="" and both adjacent rendered chars alnum; French aggregates verified unchanged (`FR aggregate same: True True True`).
+- English `sans_style` changes em dash `—` to `-`, tokenizer merges `distance-but`; documented as declared tokenizer limitation, not complete-mode failure.
+- `docs/README.md`/`reports/README.md` budget overruns: reverted additions; new docs still linked from report/roadmap/en-cours; review passed.
+- T0/T1 en-cours budget overruns: trimmed en-cours to 1871/1872; verify with `python3 tools/verifie_en_cours.py` and `python3 tools/taille_documents.py` each cycle.
+- Concurrent other sessions commit/edit journal/FPGA files; do not clobber; stage explicit paths only; pre-commit adds journal.
+
+## Pending Jobs
+- Finish F2 cycle: fix 3 sha prefixes in `reports/rapport-modele-fr-rsn-en.md`; update spec/roadmaps/capacites/en-cours/plan/journal/counters; regenerate `reports/INDEX.md`; run tests/reviews/taille/table gate; stage explicit files; commit F2 result.
+- Then F1a: declared structure/style gold (structure sample labels + style snippets), measure agreement vs permutation control; update docs/state/commit.
+- Then F3: add `tools/porte-fr-rsn.sh` (counters 115→116), run it and targeted gates, update state/roadmaps/capacites/docs/commit; optionally integration T2 contract.
+- Continue autonomously until 18:00 EST; add further measured cycles if time permits.
+
+## Current Work
+- Just wrote/updated `reports/rapport-modele-fr-rsn-en.md`; last command printed actual EN source sha prefixes and totals, revealing the wrong prefixes inserted in report.
+- F2 benchmark already generated `reports/fr-rsn-en.json` and work artifacts:
+  - aggregate: documents 3, rsn_valides 3, decode_compact_identique 3, complet_exact 3, chrf_complet_macro 100.0, chrf_sans_style_macro 96.9521, chrf_sans_structure_macro 90.3695, chrf_semantique_macro 48.7549, chrf_semantique_nu_macro 25.0309, structure_lignes_complet 3, structure_lignes_semantique 3, miroir_hash_complet 3, miroir_hash_semantique 3, temps_analyse_total_ms 963.538.
+  - per doc: `udhr_en` src 8286 o/1505 tokens/cov 0.4833/sem 41.9528; `alice_en` 151191/33951/cov 0.3450/sem 57.5081; `romeo_en` 144501/32930/cov 0.3344/sem 46.8039; compact totals 462,904 o vs source 303,978 (ratio 1.5228), JSON canonical 7,522,889 o.
+  - sonde style EN: 24 chunks, 3 classes, accuracy 1.0, null 0.33 ± 0.2599, max 0.9167, p 0.005; English table 163 entries, train `germinal/en.txt` 996,801 o sha `8045578ee51afaa3f0f3d661ca1f092ad153823408a3d6b9d1343d0892f003ca`, overlap 0.
+  - Tests 17/17 pass after English semantic merge fix; French benchmark recheck showed unchanged aggregate.
+- Time at checkpoint ~14:25 EST; commits so far this session: `94c952a7a` F0, `bc18bf4e4` F1b, `314410324` F1c; latest repo HEAD before F2 commit is `314410324` (plus concurrent FPGA commit `9c9039693` earlier).
+
+## Next Step
+- Fix the three EN source sha256 prefixes in `reports/rapport-modele-fr-rsn-en.md` (`64d0d54d9257`, `a3a27f8edbf7`, `754d169a16d1`), then update docs/roadmap/en-cours/capacites/plan/journal and counters (1253 fiches / 1730 JSON / 170 docs), regenerate INDEX, run tests+reviews, commit F2.
+
+## Critical Context
+- Exact test/review commands:
+  - `python3 tools/tests/test_fr_rsn.py -v`
+  - `python3 tools/fr_rsn.py --mesurer --json reports/fr-rsn-v1.json --work work/fr-rsn-v1`
+  - `python3 tools/fr_rsn.py --mesurer-codec --json reports/fr-rsn-compact.json --work work/fr-rsn-v1`
+  - `python3 tools/fr_rsn.py --mesurer-en --json reports/fr-rsn-en.json --work work/fr-rsn-en`
+  - `python3 tools/verifie_en_cours.py`, `python3 tools/taille_documents.py`, `python3 tools/revue_documentation.py`, `python3 tools/verifie_journal.py`, `bash tools/porte-tableaux.sh`, `python3 tools/index_reports.py`.
+- Targeted gates already passed: `PORTES="rsn lexique bloc-linguistique sessions" bash tools/toutes-les-portes.sh` all 4 green; full all-gates pass takes ~2h (avoid unless needed).
+- Stage explicit paths only; commit message uppercase French title with numbers/verdict + body with device/controls; current F2 commit message should mention 3 EN docs, RSN 3/3, complet 3/3 chrF 100, sémantique 48,75 vs nu 25,03, lines/hash 3/3, atoms/POS 1,000, codec ratio 1,52×, 17 tests.
+- F0/F1b/F1c key numbers: F0 RSN valid 4/4, complete exact 4/4 chrF 100, sans_structure 85,93 (structure 0/4), sonde style 81,25% p 0.005; F1b semantic 40,82 vs nu 18,63, hash/body unchanged, POS 99,2-100%; F1c compact 10,903,474 → 651,580 o (1.456× source, ÷16.73), decode exact 4/4, deterministic 4/4.
+- No human gold for structure/style yet; keep claims honest; reports/déclarer agent-declared rules/gold if added.
+- New reports preserve prior F0/F1b/F1c files rather than overwrite; each cycle links prior JSON/report.
+- Use status line `⏵ ...` (20 words max) at start of each assistant response; respond in French to user.
+- Other concurrent session dirty journal files may appear; do not touch their content; pre-commit adds journal automatically. `git diff --check` may flag another session's dirty journal EOF; check only own diff.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `bash tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Inspection des fonctions anglaises de `fr_rsn.py` avant intégration optionnelle de l'extension.
+
+- **bash** `{"command": "grep -n \"def _info_contenu_en\\|def analyser_en\\|def construire_table_realisation_en\\|def mesurer_en\\|--mesurer-en\\|--analyser-en\\|--construire-table-en\\|analyser_en(\" tools/fr_rsn.py | head -40", "description": "Locate English pack functions and CLI options", "workdir": "/home/ … [43 caractères tronqués]`
+
+  ```
+1281:def _info_contenu_en(jetons: list[dict]) -> dict:
+1402:def analyser_en_detaille(texte: str) -> tuple[dict, dict]:
+1443:def analyser_en(texte: str) -> dict:
+1448:def construire_table_realisation_en(texte: str) -> dict:
+1490:def mesurer_en(work: pathlib.Path | None = None) -> dict:
+1527:                                  analyser_en(realiser_fr(doc, "complet")))
+1528:        m_complet["determinisme_rsn"] = (analyser_en(realiser_fr(doc, "complet")) == doc)
+1532:            d_o = analyser_en(o)
+1536:            d_o = analyser_en(o)
+1620:            "commande": "python3 tools/fr_rsn.py --mesurer-en --json reports/fr-rsn-en.json --work work/fr-rsn-en",
+2366:    ap.add_argument("--analyser-en", metavar="TEXTE", help="analyser un document anglais → RSN (pack en)")
+2367:    ap.add_argument("--construire-table-en", metavar="TEXTE", help="table de réalisation anglaise")
+2368:    ap.add_argument("--mesurer-en", action="store_true", help="banc anglais (pack en)")
+2397:            doc = analyser_en(texte)
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+- **bash** `{"command": "sed -n '1281,1565p' tools/fr_rsn.py; echo ====; sed -n '2350,2435p' tools/fr_rsn.py", "description": "Read English pack implementation and CLI", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+def _info_contenu_en(jetons: list[dict]) -> dict:
+    inst = _instrument_en()
+    degres_lex = inst["degres"]
+    k = len(ATOMES)
+    degsum = [0.0] * k
+    nb = nb_connus = 0
+    confs: list[float] = []
+    hors: list[str] = []
+    for t in jetons:
+        raw = t["brut"]
+        typ = t["type"]
+        if typ == "ponctuation":
+            t["pos"] = "PONCT"
+        elif typ in ("url", "emoji"):
+            t["pos"] = "SYM"
+        else:
+            t["pos"] = _heuristique()._pos("en", raw)[0]
+        atome = "·"
+        if typ == "mot":
+            low = raw.lower().strip("’'")
+            if len(low) >= 2 and not _est_ferme_en(t["pos"], raw):
+                nb += 1
+                vec = degres_lex.get(low)
+                if vec is None:
+                    hors.append(low)
+                else:
+                    nb_connus += 1
+                    for i, x in enumerate(vec):
+                        degsum[i] += x
+                    confs.append(_concentration(vec))
+                    atome = ATOMES[max(range(k), key=lambda i: (vec[i], -i))]
+        t["atome"] = atome
+    if nb_connus > 0:
+        tot = sum(degsum)
+        degres_bruts = {a: (degsum[i] / tot if tot > 0 else 
+… [15815 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1565,1745p' tools/fr_rsn.py", "description": "Read remainder of English benchmark function", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+"statut_l3": {k: sum(1 for v in doc["annotation"]["statut_l3"].values() if v == k)
+                              for k in ("vrai", "inconnu", "faux")},
+                "style_degres": doc["annotation"]["style"]["degres"],
+                "style_traits": doc["annotation"]["style"]["traits"],
+                "couches": {
+                    "ponctuation": len(doc["annotation"]["ponctuation"]["jetons"]),
+                    "ferme": len(doc["annotation"]["morphosyntaxe"]["ferme"]),
+                    "traits": len(doc["annotation"]["morphosyntaxe"]["traits"]),
+                },
+                "features": ctx["features"],
+            },
+            "codec": {"decode_identique": doc_dec == doc,
+                      "determinisme": encoder_compact(doc) == blob,
+                      "duree_encodage_ms": round(dt_enc * 1000, 3)},
+            "cout_ms": {"analyse": round(dt_analyse * 1000, 3)},
+            "rejeu": {"complet": m_complet, "ablations": ablations,
+                      "controles": {"blocs_melanges": mel}},
+        })
+        for ch in _chunks_document(texte, 8):
+            chunks_style.append((doc_id, ch))
+
+    def moyenne(vals):
+        vals = [v for v in vals if isins
+… [8399 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration optionnelle de l'extension lexicale anglaise dans `fr_rsn.py` (API + CLI).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\n# add constant near MODES_REALISATION\nmarker='MODES_REALISATION = (\"complet\", \"sans_style\", \"sans_structure\", \"semantique\", \"semantique_nu\")'\nassert marker in s\ns=s.replace(marker, marker+ … [11278 caractères tronqués]`
+
+  ```
+1490:def mesurer_en(work: pathlib.Path | None = None) -> dict:
+2464:            res = mesurer_en(work=work)
+            print(f"fr-RSN · {res['agregat']}")
+            print("| document | chrF complet | chrF sans style | chrF sans structure | chrF sémantique |")
+            print("|---|---:|---:|---:|---:|")
+            for d in res["documents"]:
+                r = d["rejeu"]
+                print(f"| {d['id']} | {r['complet']['chrf']} | "
+                      f"{r['ablations']['sans_style']['chrf']} | "
+                      f"{r['ablations']['sans_structure']['chrf']} | "
+                      f"{r['ablations']['semantique']['chrf']} |")
+            print(f"\nJSON strict : {chemin}")
+            return 0
+        ap.print_help()
+        return 0
+    except RefusFrRSN as e:
+        print(f"REFUS fr-RSN : {e}", file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(_main())
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la constante `MODES_REALISATION` et reprise du patch.
+
+- **bash** `{"command": "grep -n \"MODES_REALISATION\\|^VERSION_MODELE\\|^DOCS_BANC_EN\" tools/fr_rsn.py | head; sed -n '30,65p' tools/fr_rsn.py", "description": "Inspect constants at top of fr_rsn.py", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+71:VERSION_MODELE = "fr-rsn/1"
+94:DOCS_BANC_EN = (
+107:MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique",
+980:    if mode not in MODES_REALISATION:
+2357:    ap.add_argument("--mode", choices=MODES_REALISATION, default="complet")
+  - `sans_style` : traits typographiques et indentation remis aux valeurs neutres ;
+  - `sans_structure` : tokens réalisés en une seule ligne, sans mise en page ;
+  - `semantique` : **sans formes lexicales** ; chaque (atome, POS) du corps RSN est
+    réalisé par la forme la plus fréquente d'une **table de réalisation** apprise sur
+    un document d'entraînement hors banc (`germinal/fr.txt`). Ce mode teste ce que le
+    squelette sémantique + structure + style permettent de retrouver.
+
+CONTRÔLES NÉGATIFS. Copie source (plafond trivial), sortie vide, blocs mélangés,
+ablations style/structure, table sémantique, sonde de style avec étiquettes permutées,
+et portabilité des couches universelles sur un document anglais (sans pack français).
+
+CPU seulement : aucune dépendance neuronale, aucun réseau, aucune graine aléatoire
+dans le modèle ; le banc est déterministe (les temps mesurés varient seuls).
+
+USAGE.
+  python3 tools/fr_rsn.py --ana
+… [548 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '100,115p' tools/fr_rsn.py; echo ===; sed -n '2440,2475p' tools/fr_rsn.py", "description": "Read exact constants and mesurer-en CLI branch", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+)
+DOC_ENTRAINEMENT_EN = "data/livres_paralleles/germinal/en.txt"
+
+TYPES_BLOCS = ("code", "tableau", "liste", "titre", "citation", "vers", "dialogue",
+               "paragraphe")
+DIMENSIONS_STYLE = ("vers", "dialogue", "technique", "prose_dense", "exclamatif",
+                    "interrogatif", "narration")
+MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique",
+                     "semantique_nu")
+
+# Tokenisation identique à celle de `bloc_linguistique.Heuristique._mots` (regex
+# générique Unicode : élisions françaises, mots, nombres, URL, emoji, ponctuation).
+MOTIF_JETON = re.compile(
+    r"\b[ldmtsnLDMTNS]['’](?=\w)|\w+(?:['’\-]\w+)*|\d+(?:[.,]\d+)*|https?://\S+"
+    r"|[\U0001F300-\U0001FAFF]|[^\w\s]"
+)
+===
+                sys.stdout.write(json.dumps({
+                    "octets_compact": len(blob), "sha256_compact": hashlib.sha256(blob).hexdigest(),
+                    "format": "FRRSNC1",
+                }, ensure_ascii=False) + "\n")
+            return 0
+        if a.decompacter:
+            doc = decoder_compact(pathlib.Path(a.decompacter).read_bytes())
+            texte = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+  
+… [1198 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application du patch d'intégration de l'extension lexicale anglaise.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\ndef rep(old,new,label):\n    global s\n    assert old in s, 'MISSING: '+label\n    s=s.replace(old,new,1)\nrep('''MODES_REALISATION = (\"complet\", \"sans_style\", \"sans_structure\", \"semantique\",\n … [12163 caractères tronqués]`
+
+  ```
+patched
+COMPILE_OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests de l'extension lexicale anglaise et vérification du contrat RSN optionnel.
+
+- **bash** `{"command": "cat > tools/tests/test_fr_rsn_lex_en.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"test_fr_rsn_lex_en.py — extension lexicale anglaise (morphologie + ridge).\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\nimport unittest\n\nRACINE = pathlib.Path(__file__).resolve(). … [3965 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 3 tests in 1.090s
+
+FAILED (errors=1)
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/fr_rsn.py", line 1479, in analyser_en
+    doc, _ = analyser_en_detaille(texte, extension_lexicale=extension_lexicale)
+             ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/fr_rsn.py", line 1439, in analyser_en_detaille
+    info = _info_contenu_en(jetons, mode)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/fr_rsn.py", line 1320, in _info_contenu_en
+    if vec is None and lexen is not None:
+                       ^^^^^
+NameError: name 'lexen' is not defined. Did you mean: 'exec'?
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du patch `_info_contenu_en` (variable `lexen` manquante).
+
+- **bash** `{"command": "sed -n '1285,1335p' tools/fr_rsn.py", "description": "Inspect _info_contenu_en initialization", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+if low in STOPWORDS_EN:
+        return True
+    return low in _vocabulaire_ferme("en")
+
+
+def verifier_extension_lex_en(mode: str) -> str:
+    if mode not in EXTENSIONS_LEX_EN:
+        raise RefusFrRSN("FR_RSN_EXTENSION", f"extension lexicale anglaise inconnue : {mode!r}")
+    return mode
+
+
+def _info_contenu_en(jetons: list[dict], extension_lexicale: str = "aucune") -> dict:
+    mode = verifier_extension_lex_en(extension_lexicale)
+    inst = _instrument_en()
+    degres_lex = inst["degres"]
+    k = len(ATOMES)
+    degsum = [0.0] * k
+    nb = nb_connus = 0
+    confs: list[float] = []
+    hors: list[str] = []
+    for t in jetons:
+        raw = t["brut"]
+        typ = t["type"]
+        if typ == "ponctuation":
+            t["pos"] = "PONCT"
+        elif typ in ("url", "emoji"):
+            t["pos"] = "SYM"
+        else:
+            t["pos"] = _heuristique()._pos("en", raw)[0]
+        atome = "·"
+        if typ == "mot":
+            low = raw.lower().strip("’'")
+            if len(low) >= 2 and not _est_ferme_en(t["pos"], raw):
+                nb += 1
+                vec = degres_lex.get(low)
+                if vec is None and lexen is not None:
+                    resolu = lexen.resoudr
+… [611 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"ext_morph\\|lexen = None\\|modele_ridge = None\" tools/fr_rsn.py | head -20", "description": "Find misplaced extension initialization", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+631:    ext_morph = ext_modele = 0
+632:    lexen = None
+633:    modele_ridge = None
+1324:                        ext_morph += 1
+1365:            "mode": mode, "lexique": nb_connus - ext_morph - ext_modele,
+1366:            "morphologie": ext_morph, "modele": ext_modele,
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'emplacement des variables d'extension (français vs anglais).
+
+- **bash** `{"command": "sed -n '623,642p' tools/fr_rsn.py; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\nbad='''    ext_morph = ext_modele = 0\n    lexen = None\n    modele_ridge = None\n    if mode != \"aucune\":\n        from tools import fr_rsn_lex_en as _lexen\n      … [1894 caractères tronqués]`
+
+  ```
+return max(0.0, min(1.0, 1.0 - h / math.log(len(ATOMES))))
+
+
+def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
+    """Calcule l'annotation floue standard et pose `pos`/`atome` sur chaque jeton."""
+    k = len(ATOMES)
+    degsum = [0.0] * k
+    nb = nb_connus = 0
+    ext_morph = ext_modele = 0
+    lexen = None
+    modele_ridge = None
+    if mode != "aucune":
+        from tools import fr_rsn_lex_en as _lexen
+        lexen = _lexen
+        if mode == "morphologie+modele":
+            modele_ridge = _lexen.modele_lexique_en()
+    confs: list[float] = []
+    hors: list[str] = []
+    for t in jetons:
+        raw = t["brut"]
+----------------------------------------------------------------------
+Ran 3 tests in 1.865s
+
+OK
+aucune 0.4833 0.5167 None 1505
+morphologie 0.5742 0.4258 {'mode': 'morphologie', 'lexique': 319, 'morphologie': 60, 'modele': 0} 1505
+morphologie+modele 1.0 0.0 {'mode': 'morphologie+modele', 'lexique': 319, 'morphologie': 60, 'modele': 281} 1505
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement du banc F4 (modèle ridge, morphologie, aval 3 modes sur les 3 documents anglais).
+
+- **bash** `{"command": "grep -n \"ext_morph\\|modele_ridge = None\" tools/fr_rsn.py | head -12; time python3 tools/fr_rsn_lex_en.py --evaluer --json reports/fr-rsn-lex-en.json --work work/fr-rsn-en-lex", "description": "Run F4 English lexical extension benchmark", "timeoutMs": 600000, "workdir": "/home/stephan … [36 caractères tronqués]`
+
+  ```
+1295:    ext_morph = ext_modele = 0
+1297:    modele_ridge = None
+1324:                        ext_morph += 1
+1365:            "mode": mode, "lexique": nb_connus - ext_morph - ext_modele,
+1366:            "morphologie": ext_morph, "modele": ext_modele,
+ridge aléa top1 0.3064 cos 0.7807 (const 0.7654)
+aval : {'aucune': {'couverture_moyenne': 0.3876, 'inconnu_moyen': 0.6124, 'confiance_moyenne': 0.1173, 'semantique_chrf_macro': 48.7549, 'semantique_nu_chrf_macro': 25.0309, 'complet_exact': 3, 'structure_lignes_complet': 3, 'miroir_hash_semantique': 3, 'atomes_accord_semantique_min': 1.0}, 'morphologie': {'couverture_moyenne': 0.4684, 'inconnu_moyen': 0.5316, 'confiance_moyenne': 0.1419, 'semantique_chrf_macro': 49.7316, 'semantique_nu_chrf_macro': 26.11, 'complet_exact': 3, 'structure_lignes_complet': 3, 'miroir_hash_semantique': 3, 'atomes_accord_semantique_min': 1.0}, 'morphologie+modele': {'couverture_moyenne': 1.0, 'inconnu_moyen': 0.0, 'confiance_moyenne': 0.2064, 'semantique_chrf_macro': 48.7036, 'semantique_nu_chrf_macro': 27.2446, 'complet_exact': 3, 'structure_lignes_complet': 3, 'miroir_hash_semantique': 1, 'atomes_accord_semantique_min': 1.0}}
+JSON strict : reports/fr-rsn-l
+… [63 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des chiffres F4 pour la fiche (ridge, morphologie synthétique, aval par document).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-lex-en.json'))\nprint('ridge')\nfor k,v in r['modele_ridge']['decoupes'].items():\n print(k,{kk:v[kk] for kk in ('n_train','n_test','top1','cosinus','mae','baseline_constante','baseline_majoritaire_top1','controle_cibles_pe … [743 caractères tronqués]`
+
+  ```
+ridge
+alea {'n_train': 6034, 'n_test': 1508, 'top1': 0.3064, 'cosinus': 0.7807, 'mae': 0.0522, 'baseline_constante': {'top1': 0.2692, 'cosinus': 0.7654, 'mae': 0.0546}, 'baseline_majoritaire_top1': 0.2692, 'controle_cibles_permutees': {'permutations': 20, 'nul_cosinus_moyen': 0.7599, 'nul_top1_moyen': 0.267, 'p_cosinus': 0.0476, 'p_top1': 0.0476}, 'duree_s': 1.099}
+groupe {'n_train': 5974, 'n_test': 1568, 'top1': 0.2997, 'cosinus': 0.783, 'mae': 0.0519, 'baseline_constante': {'top1': 0.2557, 'cosinus': 0.7712, 'mae': 0.0539}, 'baseline_majoritaire_top1': 0.2557, 'controle_cibles_permutees': {'permutations': 20, 'nul_cosinus_moyen': 0.7662, 'nul_top1_moyen': 0.2548, 'p_cosinus': 0.0476, 'p_top1': 0.0476}, 'duree_s': 1.045}
+morpho test
+pluriel_s {'n': 1435, 'corrects': 1341, 'taux': 0.9345}
+pluriel_es {'n': 1454, 'corrects': 1454, 'taux': 1.0}
+passe_ed {'n': 1446, 'corrects': 1446, 'taux': 1.0}
+participe_ing {'n': 1439, 'corrects': 1439, 'taux': 1.0}
+adverbe_ly {'n': 1454, 'corrects': 1454, 'taux': 1.0}
+per doc
+== aucune
+  udhr_en cov 0.4833 inconnu 0.5167 conf 0.1404 ext None sem 41.9528 nu 24.3984 hash True atome_acc 1.0
+  alice_en cov 0.345 inconnu 0.655 conf 0.1073 ext None sem 5
+… [1258 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F4 (extension lexicale anglaise) et mise à jour de la spécification.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-lex-en.md", "content": "# Extension lexicale anglaise (F4) — morphologie : couverture 38,8 → 46,8 %, chrF sémantique +0,98, hash 3/3 ; ridge de caractères : signal faible, non retenu\n\n> **Ligne de roadmap** : **F … [9625 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-lex-en.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du pilotage, de la spécification et des compteurs pour F4, puis revues.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# spec\np=pathlib.Path('docs/implantation/fr-rsn.md'); t=p.read_text()\nold='''  table anglaise (`germinal/en.txt`). API : `analyser_en`, `construire_table_realisation_en`,\n  `mesurer_en` ; CLI : `--analyser-en`, `--construire-table-en`, `--mesurer-en` … [14024 caractères tronqués]`
+
+  ```
+1255 fiches → reports/INDEX.md
+  en-cours · 1896 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4024 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1258 fiche(s) · 1745 JSON · 170 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2588 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7387 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5332 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression d'`en-cours` pour le budget T0 après F4.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=t[t.index(\"- **Ce qu'elle fait** : **F1a-ter/F4 ✅**\"):t.index('\\n- **Ce que font les autres** : T0/T1')]\nnew=\"- **Ce qu'elle fait** : **F1a-ter/F4 ✅** : structure 98,86/100/97,78/97, … [1880 caractères tronqués]`
+
+  ```
+en-cours · 1863 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1258 fiche(s) · 1745 JSON · 170 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit F4 : extension lexicale anglaise (morphologie +0,98 chrF, ridge faible non retenu).
+
+- **bash** `{"command": "git status --short | head -40; git add tools/fr_rsn.py tools/fr_rsn_lex_en.py tools/tests/test_fr_rsn_lex_en.py reports/fr-rsn-lex-en.json reports/rapport-fr-rsn-lex-en.md reports/INDEX.md docs/implantation/fr-rsn.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/roa … [2108 caractères tronqués]`

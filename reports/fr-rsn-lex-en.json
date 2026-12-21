@@ -1,0 +1,653 @@
+{
+ "schema": "drave.fr-rsn-lex-en",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "eng",
+ "modele": "fr-rsn/1",
+ "dispositif": {
+  "commande": "python3 tools/fr_rsn_lex_en.py --evaluer --json reports/fr-rsn-lex-en.json --work work/fr-rsn-en-lex",
+  "lexique_en": {
+   "source": "Panini V14 lexicon_en (7 542 mots, décomposeur Panini/Nipada)",
+   "mots": 7542,
+   "graphe": "/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json"
+  },
+  "ridge": {
+   "caracteristiques": "n-grammes de caracteres 2–4 avec bords ^/$",
+   "hachage_signe": 1024,
+   "lambda": 10.0,
+   "graine": 20261221
+  },
+  "morphologie": {
+   "regles": "possessif 's, pluriel -s/-es/-ies, passe -ed/-ied, participe -ing, adverbe -ly ; base de longueur >= 3",
+   "base": "reprend le vecteur V14 exact de la base au lexique"
+  },
+  "extensions": [
+   "aucune",
+   "morphologie",
+   "morphologie+modele"
+  ],
+  "note": "extension opt-in ; le pack en par défaut reste le lexique Panini seul"
+ },
+ "modele_ridge": {
+  "decoupes": {
+   "alea": {
+    "n_train": 6034,
+    "n_test": 1508,
+    "top1": 0.3064,
+    "cosinus": 0.7807,
+    "mae": 0.0522,
+    "baseline_constante": {
+     "top1": 0.2692,
+     "cosinus": 0.7654,
+     "mae": 0.0546
+    },
+    "baseline_majoritaire_top1": 0.2692,
+    "controle_cibles_permutees": {
+     "permutations": 20,
+     "nul_cosinus_moyen": 0.7599,
+     "nul_top1_moyen": 0.267,
+     "p_cosinus": 0.0476,
+     "p_top1": 0.0476
+    },
+    "duree_s": 1.099
+   },
+   "groupe": {
+    "n_train": 5974,
+    "n_test": 1568,
+    "top1": 0.2997,
+    "cosinus": 0.783,
+    "mae": 0.0519,
+    "baseline_constante": {
+     "top1": 0.2557,
+     "cosinus": 0.7712,
+     "mae": 0.0539
+    },
+    "baseline_majoritaire_top1": 0.2557,
+    "controle_cibles_permutees": {
+     "permutations": 20,
+     "nul_cosinus_moyen": 0.7662,
+     "nul_top1_moyen": 0.2548,
+     "p_cosinus": 0.0476,
+     "p_top1": 0.0476
+    },
+    "duree_s": 1.045
+   }
+  },
+  "duree_evaluation_s": 23.016,
+  "entrainement_plein_s": 0.603,
+  "entrainement_plein": {
+   "mots": 7542,
+   "dim": 1024,
+   "lam": 10.0,
+   "duree_s": 0.411
+  }
+ },
+ "morphologie": {
+  "test_formes_regulieres": {
+   "pluriel_s": {
+    "n": 1435,
+    "corrects": 1341,
+    "taux": 0.9345,
+    "exemples": [
+     [
+      "abels",
+      "abel"
+     ],
+     [
+      "ables",
+      "able"
+     ],
+     [
+      "absolutes",
+      "absolute"
+     ],
+     [
+      "absolutisms",
+      "absolutism"
+     ],
+     [
+      "absorptions",
+      "absorption"
+     ]
+    ]
+   },
+   "pluriel_es": {
+    "n": 1454,
+    "corrects": 1454,
+    "taux": 1.0,
+    "exemples": [
+     [
+      "abeles",
+      "abel"
+     ],
+     [
+      "ablees",
+      "able"
+     ],
+     [
+      "absolutees",
+      "absolute"
+     ],
+     [
+      "absolutismes",
+      "absolutism"
+     ],
+     [
+      "absorptiones",
+      "absorption"
+     ]
+    ]
+   },
+   "passe_ed": {
+    "n": 1446,
+    "corrects": 1446,
+    "taux": 1.0,
+    "exemples": [
+     [
+      "abeled",
+      "abel"
+     ],
+     [
+      "ableed",
+      "able"
+     ],
+     [
+      "absoluteed",
+      "absolute"
+     ],
+     [
+      "absolutismed",
+      "absolutism"
+     ],
+     [
+      "absorptioned",
+      "absorption"
+     ]
+    ]
+   },
+   "participe_ing": {
+    "n": 1439,
+    "corrects": 1439,
+    "taux": 1.0,
+    "exemples": [
+     [
+      "abeling",
+      "abel"
+     ],
+     [
+      "ableing",
+      "able"
+     ],
+     [
+      "absoluteing",
+      "absolute"
+     ],
+     [
+      "absolutisming",
+      "absolutism"
+     ],
+     [
+      "absorptioning",
+      "absorption"
+     ]
+    ]
+   },
+   "adverbe_ly": {
+    "n": 1454,
+    "corrects": 1454,
+    "taux": 1.0,
+    "exemples": [
+     [
+      "abelly",
+      "abel"
+     ],
+     [
+      "ablely",
+      "able"
+     ],
+     [
+      "absolutely",
+      "absolute"
+     ],
+     [
+      "absolutismly",
+      "absolutism"
+     ],
+     [
+      "absorptionly",
+      "absorption"
+     ]
+    ]
+   }
+  },
+  "duree_s": 0.026
+ },
+ "aval": {
+  "aucune": {
+   "agregat": {
+    "documents": 3,
+    "rsn_valides": 3,
+    "decode_compact_identique": 3,
+    "complet_exact": 3,
+    "chrf_complet_macro": 100.0,
+    "chrf_sans_style_macro": 96.9521,
+    "chrf_sans_structure_macro": 90.3695,
+    "chrf_semantique_macro": 48.7549,
+    "chrf_semantique_nu_macro": 25.0309,
+    "structure_lignes_complet": 3,
+    "structure_lignes_semantique": 3,
+    "miroir_hash_complet": 3,
+    "miroir_hash_semantique": 3,
+    "temps_analyse_total_ms": 980.82
+   },
+   "documents": [
+    {
+     "id": "udhr_en",
+     "couverture": 0.4833,
+     "inconnu": 0.5167,
+     "confiance": 0.1404,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "∃": 80,
+      "⊙": 93,
+      "∼": 46,
+      "№": 35,
+      "∆": 2,
+      "◇": 4,
+      "⊞": 3,
+      "⧖": 10,
+      "⊕": 8,
+      "⊗": 36,
+      "λ": 1,
+      "≍": 1
+     },
+     "extension": null,
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 41.9528,
+     "semantique_nu_chrf": 24.3984,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": true
+    },
+    {
+     "id": "alice_en",
+     "couverture": 0.345,
+     "inconnu": 0.655,
+     "confiance": 0.1073,
+     "statut_l3": {
+      "vrai": 12,
+      "inconnu": 2,
+      "faux": 0
+     },
+     "atomes": {
+      "⧖": 409,
+      "⊙": 940,
+      "№": 384,
+      "∆": 261,
+      "∃": 732,
+      "⊞": 123,
+      "∼": 298,
+      "λ": 226,
+      "⊗": 559,
+      "⊕": 198,
+      "◇": 163
+     },
+     "extension": null,
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 57.5081,
+     "semantique_nu_chrf": 28.3232,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": true
+    },
+    {
+     "id": "romeo_en",
+     "couverture": 0.3344,
+     "inconnu": 0.6656,
+     "confiance": 0.1041,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "⧖": 455,
+      "∼": 353,
+      "№": 217,
+      "⊕": 309,
+      "λ": 121,
+      "⊞": 171,
+      "⊙": 1540,
+      "∃": 590,
+      "⊗": 599,
+      "≍": 3,
+      "◇": 162,
+      "∆": 126
+     },
+     "extension": null,
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 46.8039,
+     "semantique_nu_chrf": 22.3712,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": true
+    }
+   ]
+  },
+  "morphologie": {
+   "agregat": {
+    "documents": 3,
+    "rsn_valides": 3,
+    "decode_compact_identique": 3,
+    "complet_exact": 3,
+    "chrf_complet_macro": 100.0,
+    "chrf_sans_style_macro": 96.9521,
+    "chrf_sans_structure_macro": 90.3695,
+    "chrf_semantique_macro": 49.7316,
+    "chrf_semantique_nu_macro": 26.11,
+    "structure_lignes_complet": 3,
+    "structure_lignes_semantique": 3,
+    "miroir_hash_complet": 3,
+    "miroir_hash_semantique": 3,
+    "temps_analyse_total_ms": 1007.011
+   },
+   "documents": [
+    {
+     "id": "udhr_en",
+     "couverture": 0.5742,
+     "inconnu": 0.4258,
+     "confiance": 0.1695,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "∃": 87,
+      "⊙": 110,
+      "∼": 57,
+      "№": 35,
+      "∆": 5,
+      "◇": 4,
+      "⊞": 3,
+      "⧖": 14,
+      "⊕": 9,
+      "⊗": 51,
+      "λ": 3,
+      "≍": 1
+     },
+     "extension": {
+      "mode": "morphologie",
+      "lexique": 319,
+      "morphologie": 60,
+      "modele": 0
+     },
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 42.6437,
+     "semantique_nu_chrf": 25.3924,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": true
+    },
+    {
+     "id": "alice_en",
+     "couverture": 0.4369,
+     "inconnu": 0.5631,
+     "confiance": 0.1348,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "⧖": 473,
+      "⊙": 1303,
+      "№": 436,
+      "∆": 288,
+      "∃": 953,
+      "⊕": 273,
+      "⊞": 145,
+      "∼": 351,
+      "λ": 283,
+      "⊗": 764,
+      "◇": 167
+     },
+     "extension": {
+      "mode": "morphologie",
+      "lexique": 4293,
+      "morphologie": 1143,
+      "modele": 0
+     },
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 58.7161,
+     "semantique_nu_chrf": 29.7253,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": true
+    },
+    {
+     "id": "romeo_en",
+     "couverture": 0.394,
+     "inconnu": 0.606,
+     "confiance": 0.1215,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "⧖": 495,
+      "∼": 401,
+      "№": 234,
+      "⊕": 376,
+      "λ": 156,
+      "⊞": 238,
+      "⊗": 689,
+      "∃": 734,
+      "⊙": 1828,
+      "≍": 3,
+      "◇": 181,
+      "∆": 138
+     },
+     "extension": {
+      "mode": "morphologie",
+      "lexique": 4646,
+      "morphologie": 827,
+      "modele": 0
+     },
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 47.835,
+     "semantique_nu_chrf": 23.2123,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": true
+    }
+   ]
+  },
+  "morphologie+modele": {
+   "agregat": {
+    "documents": 3,
+    "rsn_valides": 3,
+    "decode_compact_identique": 3,
+    "complet_exact": 3,
+    "chrf_complet_macro": 100.0,
+    "chrf_sans_style_macro": 96.9521,
+    "chrf_sans_structure_macro": 90.3695,
+    "chrf_semantique_macro": 48.7036,
+    "chrf_semantique_nu_macro": 27.2446,
+    "structure_lignes_complet": 3,
+    "structure_lignes_semantique": 3,
+    "miroir_hash_complet": 3,
+    "miroir_hash_semantique": 1,
+    "temps_analyse_total_ms": 2304.538
+   },
+   "documents": [
+    {
+     "id": "udhr_en",
+     "couverture": 1.0,
+     "inconnu": 0.0,
+     "confiance": 0.2222,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "∃": 96,
+      "⊙": 349,
+      "∼": 57,
+      "№": 35,
+      "∆": 5,
+      "◇": 4,
+      "⊗": 84,
+      "⊞": 3,
+      "⧖": 14,
+      "⊕": 9,
+      "λ": 3,
+      "≍": 1
+     },
+     "extension": {
+      "mode": "morphologie+modele",
+      "lexique": 319,
+      "morphologie": 60,
+      "modele": 281
+     },
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 43.2119,
+     "semantique_nu_chrf": 27.6732,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": true
+    },
+    {
+     "id": "alice_en",
+     "couverture": 1.0,
+     "inconnu": 0.0,
+     "confiance": 0.2032,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "⧖": 473,
+      "⊙": 6859,
+      "∃": 1295,
+      "№": 436,
+      "∆": 288,
+      "⊕": 273,
+      "λ": 317,
+      "⊞": 146,
+      "∼": 351,
+      "⊗": 1838,
+      "◇": 167
+     },
+     "extension": {
+      "mode": "morphologie+modele",
+      "lexique": 4293,
+      "morphologie": 1143,
+      "modele": 7007
+     },
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 57.2319,
+     "semantique_nu_chrf": 30.2657,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": false
+    },
+    {
+     "id": "romeo_en",
+     "couverture": 1.0,
+     "inconnu": 0.0,
+     "confiance": 0.1938,
+     "statut_l3": {
+      "vrai": 11,
+      "inconnu": 3,
+      "faux": 0
+     },
+     "atomes": {
+      "⧖": 495,
+      "⊙": 9032,
+      "∼": 401,
+      "№": 234,
+      "⊕": 376,
+      "λ": 162,
+      "⊞": 239,
+      "⊗": 1398,
+      "∃": 1233,
+      "≍": 3,
+      "◇": 181,
+      "∆": 138
+     },
+     "extension": {
+      "mode": "morphologie+modele",
+      "lexique": 4646,
+      "morphologie": 827,
+      "modele": 8419
+     },
+     "rsn_valide": true,
+     "complet_exact": true,
+     "structure_lignes": true,
+     "semantique_chrf": 45.6669,
+     "semantique_nu_chrf": 23.7949,
+     "atomes_accord_semantique": 1.0,
+     "hash_semantique": false
+    }
+   ]
+  }
+ },
+ "agregat": {
+  "aucune": {
+   "couverture_moyenne": 0.3876,
+   "inconnu_moyen": 0.6124,
+   "confiance_moyenne": 0.1173,
+   "semantique_chrf_macro": 48.7549,
+   "semantique_nu_chrf_macro": 25.0309,
+   "complet_exact": 3,
+   "structure_lignes_complet": 3,
+   "miroir_hash_semantique": 3,
+   "atomes_accord_semantique_min": 1.0
+  },
+  "morphologie": {
+   "couverture_moyenne": 0.4684,
+   "inconnu_moyen": 0.5316,
+   "confiance_moyenne": 0.1419,
+   "semantique_chrf_macro": 49.7316,
+   "semantique_nu_chrf_macro": 26.11,
+   "complet_exact": 3,
+   "structure_lignes_complet": 3,
+   "miroir_hash_semantique": 3,
+   "atomes_accord_semantique_min": 1.0
+  },
+  "morphologie+modele": {
+   "couverture_moyenne": 1.0,
+   "inconnu_moyen": 0.0,
+   "confiance_moyenne": 0.2064,
+   "semantique_chrf_macro": 48.7036,
+   "semantique_nu_chrf_macro": 27.2446,
+   "complet_exact": 3,
+   "structure_lignes_complet": 3,
+   "miroir_hash_semantique": 1,
+   "atomes_accord_semantique_min": 1.0
+  }
+ },
+ "limites": [
+  "Le modèle ridge de caractères est faible : top1 ~31 % contre 27 % pour la majorité et cosinus ~0,78 contre 0,77 pour la constante ; il n'est qu'un dernier recours après le lexique et la morphologie.",
+  "Le repli morphologique ne couvre que les flexions régulières (pas les verbes irréguliers, les noms propres ni les mots jamais vus) ; aucune validation humaine des analyses.",
+  "Le lexique Panini (7 542 mots) est externe au dépôt et sa couverture reste partielle ; l'extension ne crée pas de sens, elle réutilise des vecteurs de base.",
+  "Trois documents anglais du banc seulement ; le mode par défaut du pack en reste le lexique seul (extension opt-in).",
+  "Le test morphologique synthétique ajoute des suffixes sans les règles d'orthographe anglaises complètes ; il mesure la reconnaissance des formes générées, pas la qualité linguistique."
+ ]
+}

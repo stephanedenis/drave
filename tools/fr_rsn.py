@@ -106,6 +106,7 @@ DIMENSIONS_STYLE = ("vers", "dialogue", "technique", "prose_dense", "exclamatif"
                     "interrogatif", "narration")
 MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique",
                      "semantique_nu")
+EXTENSIONS_LEX_EN = ("aucune", "morphologie", "morphologie+modele")
 
 # Tokenisation identique à celle de `bloc_linguistique.Heuristique._mots` (regex
 # générique Unicode : élisions françaises, mots, nombres, URL, emoji, ponctuation).
@@ -1278,12 +1279,27 @@ def _est_ferme_en(pos: str, raw: str) -> bool:
     return low in _vocabulaire_ferme("en")
 
 
-def _info_contenu_en(jetons: list[dict]) -> dict:
+def verifier_extension_lex_en(mode: str) -> str:
+    if mode not in EXTENSIONS_LEX_EN:
+        raise RefusFrRSN("FR_RSN_EXTENSION", f"extension lexicale anglaise inconnue : {mode!r}")
+    return mode
+
+
+def _info_contenu_en(jetons: list[dict], extension_lexicale: str = "aucune") -> dict:
+    mode = verifier_extension_lex_en(extension_lexicale)
     inst = _instrument_en()
     degres_lex = inst["degres"]
     k = len(ATOMES)
     degsum = [0.0] * k
     nb = nb_connus = 0
+    ext_morph = ext_modele = 0
+    lexen = None
+    modele_ridge = None
+    if mode != "aucune":
+        from tools import fr_rsn_lex_en as _lexen
+        lexen = _lexen
+        if mode == "morphologie+modele":
+            modele_ridge = _lexen.modele_lexique_en()
     confs: list[float] = []
     hors: list[str] = []
     for t in jetons:
@@ -1301,6 +1317,16 @@ def _info_contenu_en(jetons: list[dict]) -> dict:
             if len(low) >= 2 and not _est_ferme_en(t["pos"], raw):
                 nb += 1
                 vec = degres_lex.get(low)
+                if vec is None and lexen is not None:
+                    resolu = lexen.resoudre_morphologie(low, degres_lex)
+                    if resolu is not None:
+                        vec = resolu[0]
+                        ext_morph += 1
+                    elif modele_ridge is not None:
+                        pred = lexen.predire_ridge(modele_ridge, low)
+                        if sum(pred) > 0:
+                            vec = pred
+                            ext_modele += 1
                 if vec is None:
                     hors.append(low)
                 else:
@@ -1328,12 +1354,18 @@ def _info_contenu_en(jetons: list[dict]) -> dict:
             statut[a] = "inconnu"
         else:
             statut[a] = "faux"
-    return {
+    info = {
         "degres": {a: round(v, 6) for a, v in degres_bruts.items()},
         "confiance": round(confiance, 4) if confiance is not None else None,
         "inconnu": round(inconnu, 4), "couverture": round(couverture, 4),
         "statut_l3": statut, "contenus": nb, "connus": nb_connus, "hors": hors,
     }
+    if mode != "aucune":
+        info["extension"] = {
+            "mode": mode, "lexique": nb_connus - ext_morph - ext_modele,
+            "morphologie": ext_morph, "modele": ext_modele,
+        }
+    return info
 
 
 def _traits_morpho_en(jetons: list[dict], i: int) -> dict:
@@ -1399,11 +1431,12 @@ def _morphosyntaxe_et_ponctuation_en(jetons: list[dict]) -> tuple[dict, dict]:
             {"version": 0, "ferme": ferme, "traits": traits})
 
 
-def analyser_en_detaille(texte: str) -> tuple[dict, dict]:
+def analyser_en_detaille(texte: str, extension_lexicale: str = "aucune") -> tuple[dict, dict]:
     """Analyse un document anglais complet avec le même moteur universel → (RSN, contexte)."""
+    mode = verifier_extension_lex_en(extension_lexicale)
     ctx = preparer_document(texte)
     jetons = ctx["jetons"]
-    info = _info_contenu_en(jetons)
+    info = _info_contenu_en(jetons, mode)
     atomes_counts = collections.Counter()
     ordre: list[str] = []
     niveaux: list[str] = []
@@ -1432,6 +1465,8 @@ def analyser_en_detaille(texte: str) -> tuple[dict, dict]:
         "style": ctx["style"], "ponctuation": ponctuation,
         "morphosyntaxe": morphosyntaxe, "linguistique": {"version": 0, "unites": unites},
     }
+    if mode != "aucune":
+        annotation["extension_lexicale"] = info["extension"]
     doc = rsn_codec.encoder(corps, annotation)
     refus = rsn_codec.verifier(doc)
     if refus:
@@ -1440,15 +1475,16 @@ def analyser_en_detaille(texte: str) -> tuple[dict, dict]:
     return doc, ctx
 
 
-def analyser_en(texte: str) -> dict:
-    doc, _ = analyser_en_detaille(texte)
+def analyser_en(texte: str, extension_lexicale: str = "aucune") -> dict:
+    doc, _ = analyser_en_detaille(texte, extension_lexicale=extension_lexicale)
     return doc
 
 
-def construire_table_realisation_en(texte: str) -> dict:
+def construire_table_realisation_en(texte: str, extension_lexicale: str = "aucune") -> dict:
     """Table de réalisation anglaise `(atome, POS[, traits]) → forme`, hors banc."""
+    mode = verifier_extension_lex_en(extension_lexicale)
     jetons, _ = parser_document(texte)
-    _info_contenu_en(jetons)
+    _info_contenu_en(jetons, mode)
     traits_par_idx = {}
     for i, t in enumerate(jetons):
         if t["type"] == "mot" and not _est_ferme_en(t["pos"], t["brut"]):
@@ -1487,15 +1523,16 @@ def construire_table_realisation_en(texte: str) -> dict:
     return dict(sorted(table.items()))
 
 
-def mesurer_en(work: pathlib.Path | None = None) -> dict:
+def mesurer_en(work: pathlib.Path | None = None, extension_lexicale: str = "aucune") -> dict:
     """Banc fr-rsn/1 avec le pack anglais sur les documents complets anglais."""
+    mode_ext = verifier_extension_lex_en(extension_lexicale)
     chemin_train = RACINE / DOC_ENTRAINEMENT_EN
     if not chemin_train.exists():
         raise RefusFrRSN("FR_RSN_TRAIN", f"document d'entraînement anglais introuvable : {chemin_train}")
     texte_train = chemin_train.read_text(encoding="utf-8")
     inst = _instrument_en()
     t0 = time.perf_counter()
-    table = construire_table_realisation_en(texte_train)
+    table = construire_table_realisation_en(texte_train, extension_lexicale=mode_ext)
     t_table = time.perf_counter() - t0
     if work is not None:
         work.mkdir(parents=True, exist_ok=True)
@@ -1511,7 +1548,7 @@ def mesurer_en(work: pathlib.Path | None = None) -> dict:
         texte = chemin.read_text(encoding="utf-8")
         st = _stats_texte(texte)
         t0 = time.perf_counter()
-        doc, ctx = analyser_en_detaille(texte)
+        doc, ctx = analyser_en_detaille(texte, extension_lexicale=mode_ext)
         dt_analyse = time.perf_counter() - t0
         brut = json.dumps(doc, ensure_ascii=False, sort_keys=True,
                           separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -1524,19 +1561,19 @@ def mesurer_en(work: pathlib.Path | None = None) -> dict:
             _ecrire_json_strict(work / f"{doc_id}.rsn.json", doc)
             (work / f"{doc_id}.frrsn").write_bytes(blob)
         m_complet = mesurer_rejeu(texte, realiser_fr(doc, "complet"), doc,
-                                  analyser_en(realiser_fr(doc, "complet")))
-        m_complet["determinisme_rsn"] = (analyser_en(realiser_fr(doc, "complet")) == doc)
+                                  analyser_en(realiser_fr(doc, "complet"), extension_lexicale=mode_ext))
+        m_complet["determinisme_rsn"] = (analyser_en(realiser_fr(doc, "complet"), extension_lexicale=mode_ext) == doc)
         ablations = {}
         for mode in ("sans_style", "sans_structure"):
             o = realiser_fr(doc, mode)
-            d_o = analyser_en(o)
+            d_o = analyser_en(o, extension_lexicale=mode_ext)
             ablations[mode] = mesurer_rejeu(texte, o, doc, d_o)
         for mode in ("semantique", "semantique_nu"):
             o = realiser_fr(doc, mode, table=table)
-            d_o = analyser_en(o)
+            d_o = analyser_en(o, extension_lexicale=mode_ext)
             ablations[mode] = mesurer_rejeu(texte, o, doc, d_o)
         texte_mel = _blocs_melanges(texte, graine=20261221)
-        doc_mel, _ = analyser_en_detaille(texte_mel)
+        doc_mel, _ = analyser_en_detaille(texte_mel, extension_lexicale=mode_ext)
         out_mel = realiser_fr(doc_mel, "complet")
         mel_orig = mesurer_rejeu(texte, out_mel, doc, doc_mel)
         mel = {
@@ -1572,6 +1609,8 @@ def mesurer_en(work: pathlib.Path | None = None) -> dict:
                     "traits": len(doc["annotation"]["morphosyntaxe"]["traits"]),
                 },
                 "features": ctx["features"],
+                **({"extension_lexicale": doc["annotation"].get("extension_lexicale")}
+                   if mode_ext != "aucune" else {}),
             },
             "codec": {"decode_identique": doc_dec == doc,
                       "determinisme": encoder_compact(doc) == blob,
@@ -1627,6 +1666,7 @@ def mesurer_en(work: pathlib.Path | None = None) -> dict:
                 "chevauchement_lignes_longues_avec_banc": chevauchements,
             },
             "table_realisation": table_serialisable(table),
+            **({"extension_lexicale": mode_ext} if mode_ext != "aucune" else {}),
         },
         "documents": docs_res, "agregat": agr, "sonde_style": probe,
         "limites": [
@@ -2366,6 +2406,10 @@ def _main(argv=None) -> int:
     ap.add_argument("--analyser-en", metavar="TEXTE", help="analyser un document anglais → RSN (pack en)")
     ap.add_argument("--construire-table-en", metavar="TEXTE", help="table de réalisation anglaise")
     ap.add_argument("--mesurer-en", action="store_true", help="banc anglais (pack en)")
+    ap.add_argument("--extension-lex-en", choices=EXTENSIONS_LEX_EN, default="aucune",
+                    help="extension lexicale anglaise opt-in (morphologie, morphologie+modele)")
+    ap.add_argument("--mesurer-lex-en", action="store_true",
+                    help="banc F4 de l'extension lexicale anglaise (morphologie + ridge)")
     ap.add_argument("--mesurer", action="store_true", help="lancer le banc complet")
     ap.add_argument("--json", default=str(RACINE / "reports/fr-rsn.json"))
     ap.add_argument("--work", help="répertoire de travail (documents RSN complets)")
@@ -2394,7 +2438,7 @@ def _main(argv=None) -> int:
             return 0
         if a.analyser_en:
             texte = pathlib.Path(a.analyser_en).read_text(encoding="utf-8")
-            doc = analyser_en(texte)
+            doc = analyser_en(texte, extension_lexicale=a.extension_lex_en)
             sortie = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
             if a.sortie:
                 pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
@@ -2405,10 +2449,12 @@ def _main(argv=None) -> int:
         if a.construire_table_en:
             p = pathlib.Path(a.construire_table_en)
             texte = p.read_text(encoding="utf-8")
-            table = construire_table_realisation_en(texte)
+            table = construire_table_realisation_en(texte, extension_lexicale=a.extension_lex_en)
             obj = {"schema": "fr-rsn.table-realisation", "version": 2, "langue": "eng",
                    "source": str(p), "sha256_source": _sha256_texte(texte),
                    "entrees": len(table), "table": table_serialisable(table)}
+            if a.extension_lex_en != "aucune":
+                obj["extension_lexicale"] = a.extension_lex_en
             texte_json = json.dumps(obj, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
             if a.sortie:
                 pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
@@ -2461,10 +2507,19 @@ def _main(argv=None) -> int:
             return 0
         if a.mesurer_en:
             work = pathlib.Path(a.work) if a.work else None
-            res = mesurer_en(work=work)
+            res = mesurer_en(work=work, extension_lexicale=a.extension_lex_en)
             chemin = pathlib.Path(a.json)
             _ecrire_json_strict(chemin, res)
             print(f"fr-RSN pack en · {res['agregat']}")
+            print(f"JSON strict : {chemin}")
+            return 0
+        if a.mesurer_lex_en:
+            from tools import fr_rsn_lex_en
+            work = pathlib.Path(a.work) if a.work else None
+            res = fr_rsn_lex_en.mesurer(work=work)
+            chemin = pathlib.Path(a.json)
+            _ecrire_json_strict(chemin, res)
+            print(f"fr-RSN lexique en · {res['agregat']}")
             print(f"JSON strict : {chemin}")
             return 0
         if a.mesurer:

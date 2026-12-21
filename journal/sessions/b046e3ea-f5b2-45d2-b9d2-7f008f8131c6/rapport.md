@@ -7,12 +7,12 @@
 | Identifiant | `b046e3ea-f5b2-45d2-b9d2-7f008f8131c6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 13:40 |
-| Durée | 1.1 h |
-| Tours | 2 |
-| Messages | 122 |
-| Appels d'outils | 170 |
+| Durée | 1.7 h |
+| Tours | 3 |
+| Messages | 139 |
+| Appels d'outils | 200 |
 | Fichiers touchés | 0 |
-| Commandes | 158 |
+| Commandes | 188 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -22,6 +22,8 @@
 **Tour 1** — la carte fpga est branché dans ce pc. accessible via usb et pcie x8x8
 
 **Tour 2** — la carte est directement sur slot1-cpu2. Vérifie qu'elle est bien programmée dans un mode compatible pour cet ordinateur. tu n'est pas obligé de faire fonctionner les 2 IP pcie x8, mais c'Est souhhaitable
+
+**Tour 3** — peux-tu l'utiliser sans redémarrer, jaimerais qu'on fasse des tests de modules fpga de drave
 
 ## 2. Déroulé, étape par étape
 
@@ -105,6 +107,30 @@ Note : j'ai retiré temporairement le serveur JTAG distant `10.42.0.21` de `~/.j
 
 Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est cohérent avec les essais publiés sur cette carte ([part 8](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-8.html)).
 
+### Tour 3 — peux-tu l'utiliser sans redémarrer, jaimerais qu'on fasse des tests de modules fpga de drave
+
+*30 appels d'outils.* Actions notables :
+
+- bash — Read FPGA blocks plan and MLP/poids-fixe reports
+- bash — Read FPGA repo overview and list RTL/designs
+- bash — Locate Drave FPGA implementation docs and recent sessions
+- bash — Check two newest sessions for FPGA Drave context
+- bash — Find test wrappers and bitstreams for Drave modules
+- bash — Check pending work and git state for FPGA module tests
+- bash — Inspect current/history session reports and time
+- bash — Inspect Drave FPGA module interfaces and existing builds
+- bash — Inspect event_engine self-test configs and planned card tests
+- bash — Inspect module ports and NIPADA pin setup
+- bash — Check VJTAG examples and Nios toolchain availability
+- bash — Inspect VJTAG RTL patterns and MLP test vectors
+- bash — Extract known-good VJTAG OpenOCD commands from prior session
+- bash — Locate MLP vectors, Nios tools, and VJTAG scripts
+- … et 16 autres
+
+**Synthèse produite :**
+
+⏵ Attente de la compilation Quartus du banc MLP
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -154,7 +180,7 @@ Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est coh
 - **T1** Inspect PCIe link status of all root ports
 - **T1** Look for PCIe kernel logs accessible without root
 - **T1** Check boot log and sysfs link widths
-- … et 118 autres
+- … et 148 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -282,7 +308,7 @@ Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est coh
 
 ## 5. Erreurs rencontrées
 
-15 sorties en erreur ou divergentes. Les premières :
+18 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub Bus 001 Device 002: ID 8087:800a Intel Corp. Hub Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub Bus 002 Device 002: ID 80
 - **T1** : 65:- **4/4 cartes reprogrammées** (`ring_top.svf`, md5 `3912e270…`, 20 commandes, 0 erreur, 43 s chacune) : toutes lisent **`0xA5A501E6`** (`tx_lanes_stable=1`, `local_fault=1`, `deskewed=0`). 251:- *

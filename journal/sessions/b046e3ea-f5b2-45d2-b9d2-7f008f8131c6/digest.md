@@ -5104,3 +5104,696 @@ jic_ok
 
 Note technique : le mapping voies/HIP (« PCIE1 = lanes 0-7, Port #1 ») est cohérent avec les essais publiés sur cette carte ([part 8](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-8.html)).
 
+
+## Tour 3
+
+### 👤 Utilisateur
+
+peux-tu l'utiliser sans redémarrer, jaimerais qu'on fasse des tests de modules fpga de drave
+
+### 🤖 Assistant
+
+⏵ Exploration des modules FPGA Drave et de leur accès USB/JTAG
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,160p' docs/implantation/plan-blocs-fpga.md; echo '=== rapport tuile MLP ==='; sed -n '1,120p' reports/rapport-tuile-mlp-fpga.md 2>/dev/null; echo '=== rapport poids fixe ==='; sed -n '1,100p' reports/rapport-modele-poids-fixe … [89 caractères tronqués]`
+
+  ```
+# Plan des blocs fonctionnels pour le FPGA (19/12/2026)
+
+> **Résumé.** Plan de candidature et d'ordre des **blocs fonctionnels** qui bénéficieront du FPGA quand l'infrastructure A5.4 sera fonctionnelle. Ce n'est pas un engagement RTL : chaque bloc doit d'abord passer le contrat [`blocs-fonctionnels.md`](../theorie/blocs-fonctionnels.md), un A/B CPU/GPU, puis les portes du ring. L'infra est en cours : **horloge MAC/PCS 312,5 MHz corrigée**, 4/4 loopback, 3 liens DAC carte↔carte, **NIC 0/2** (`Disabled`) → design deux ports QSFP0+QSFP1 puis isoler NIC/AOC ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md)). **Ne pas charger** pour une autre tâche ; les stratégies matérielles détaillées sont dans [`strategies-fpga.md`](strategies-fpga.md) et [`plan-4-fpga-40g.md`](plan-4-fpga-40g.md).
+
+## 1. Critères de sélection
+
+Un bloc est candidat FPGA seulement si les **quatre conditions** sont réunies :
+
+1. **Gain mesuré** contre CPU/GPU sur le même contrat : débit (événements/s, jetons/s, octets/s), latence, énergie par événement ou par jeton, ou résidence/déterminisme.
+2. **Profil matériel** : flux d'événements creux, codec/routeur de faits, matrice dense à DSP, ou service résident à
+… [20832 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; sed -n '1,220p' README.md; echo '=== docs list ==='; ls docs/; echo '=== rtl list ==='; ls rtl/ tb/ syn/ 2>/dev/null | head -100; echo '=== qsf docs ==='; ls qsf/output_files/ 2>/dev/null | head -30", "description": "Read FPGA r … [35 caractères tronqués]`
+
+  ```
+# FPGA-Stratix-V
+
+Kernels RTL NIPADA pour la carte **Microsoft Storey Peak** (Stratix V GS `5SGSKF40I3LNAC`).
+
+Ce repo est la couche hardware du projet [Panini-Research](https://github.com/stephanedenis/Panini-Research). Il contient le code RTL, les testbenches, les fichiers de projet Quartus, et depuis le 2026-09-25 la **base de connaissances et l'outillage de la carte**.
+
+---
+
+## Structure
+
+```
+rtl/
+  v14_l2_distance.sv        Kernel 1 — Distance L2 V14 (Q0.16, 14 DSP, 2 cycles)
+  v14_graph_dijkstra.sv     Kernel 2 — Bellman-Ford graphe §334 (Q4.12, FSM COO)
+
+tb/
+  Makefile                  Flow Questa FSE + cocotb 2.0 (qisqrun)
+  tb_v14_l2_distance.py     Testbench K1 — 16836 paires oracle §334
+  tb_v14_graph_dijkstra.py  Testbench K2 — 10 sources, oracle Dijkstra Python
+
+qsf/
+  nipada_k1.qsf.template    Projet Quartus K1
+  nipada_k2.qsf.template    Projet Quartus K2
+  nipada_k1.sdc             Contraintes timing 200 MHz
+  nipada_k2.sdc             Contraintes timing 200 MHz
+
+pcie_x1/                    Chantier séparé : endpoint PCIe x1 (plan + squelette)
+  README.md                 Point d'entrée, règles et premiers jalons
+
+safe_idle/                 Bitstream « inerte » : la 
+… [10247 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls docs/implantation/; echo '--- grep fpga tests in docs ---'; grep -rln -i \"fpga\" docs/implantation docs/pilotage/backlog reports/ 2>/dev/null | head -30; echo '--- journal recent FPGA sessions ---'; ls -t journal/sessions | head -1 … [79 caractères tronqués]`
+
+  ```
+adaptateurs-i12.md
+banc-lecture.md
+bloc-code.md
+bloc-linguistique.md
+bloc-maths.md
+bloc-tableaux.md
+configuration-nvme-raid-amd.md
+contexte-long.md
+convertisseur.md
+corpus-gele.md
+diehl-cook.md
+document-graph.md
+encodeur-visuel.md
+format-clusters.md
+format-flux.md
+format-liste-h.md
+format-rsn.md
+fr-rsn.md
+lecteur-controleur.md
+llm-externe.md
+modele-natif-3-niveaux.md
+moteur-de-pensee.md
+numa-segregation.md
+pipeline-lecture.md
+plan-4-fpga-40g.md
+plan-blocs-fpga.md
+strategies-fpga.md
+tete-balayage.md
+tokenisation.md
+--- grep fpga tests in docs ---
+docs/implantation/convertisseur.md
+docs/implantation/diehl-cook.md
+docs/implantation/strategies-fpga.md
+docs/implantation/plan-4-fpga-40g.md
+docs/implantation/plan-blocs-fpga.md
+docs/pilotage/backlog/index.md
+docs/pilotage/backlog/A5.4-fpga.md
+reports/rapport-minimal.md
+reports/rapport-eparsite.md
+reports/rapport-precision.md
+reports/rapport-cpu-aer.md
+reports/rapport-mode-listes.md
+reports/rapport-optimisations.md
+reports/rapport-inference.md
+reports/bilan-multi-materiel.md
+reports/rapport-capteur-hebbien.md
+reports/rapport-croisement-push-pull.md
+reports/rapport-architecture-memoire.md
+reports/rapport-coherence-docs-2.md
+reports/rapport-c
+… [936 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des bancs matériels FPGA Drave et de l'état des sessions récentes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; for d in a88d9124-5036-4493-a0e8-417f79e4d75c b046e3ea-f5b2-45d2-b9d2-7f008f8131c6; do echo \"=== $d ===\"; ls -la journal/sessions/$d 2>/dev/null; head -30 journal/sessions/$d/plan.md 2>/dev/null; grep -a -m3 -n '^#\\|Demande\\|Utilis … [204 caractères tronqués]`
+
+  ```
+=== a88d9124-5036-4493-a0e8-417f79e4d75c ===
+total 596
+drwxr-xr-x. 1 stephane stephane     80 21 déc 14:15 .
+drwxr-xr-x. 1 stephane stephane  39328 21 déc 14:11 ..
+-rw-r--r--. 1 stephane stephane 100654 21 déc 15:04 digest.md
+-rw-r--r--. 1 stephane stephane  14888 21 déc 15:06 rapport.md
+-rw-------. 1 stephane stephane 487809 21 déc 14:19 session.v4.jsonl.zstd
+1:# Session a88d9124 — Lancer une instance Drave autonome sans internet
+20:## 1. Ce qui a été demandé
+24:## 2. Déroulé, étape par étape
+=== b046e3ea-f5b2-45d2-b9d2-7f008f8131c6 ===
+total 1516
+drwxr-xr-x. 1 stephane stephane      80 21 déc 14:11 .
+drwxr-xr-x. 1 stephane stephane   39328 21 déc 14:11 ..
+-rw-r--r--. 1 stephane stephane  257455 21 déc 15:04 digest.md
+-rw-r--r--. 1 stephane stephane   26401 21 déc 15:06 rapport.md
+-rw-------. 1 stephane stephane 1265156 21 déc 14:44 session.v4.jsonl.zstd
+1:# Session b046e3ea — FPGA branchée en USB et PCIe
+20:## 1. Ce qui a été demandé
+26:## 2. Déroulé, étape par étape
+--- manifest tail ---
+| `session-` | 2026-11-15 22:35 | 1.0 Mo | 179 Ko | 1 | 148 | 177 | 1 | 0 |
+| `session-` | 2026-11-15 23:43 | 1.0 Mo | 248 Ko | 1 | 257 | 287 | 2 | 0 |
+| `session-` | 2026-11-23 11:34 | 0.0 Mo |
+… [1190 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; echo '--- module test wrappers/harness refs ---'; grep -rn -i -E 'mlp_tile|mlp_block|v14_l2|v14_graph|event_engine|event_pe|event_reader' syn/*.qsf syn/*/*.qsf tools/*.sh 2>/dev/null | head -60; echo '--- outputs ---'; find syn  … [277 caractères tronqués]`
+
+  ```
+--- module test wrappers/harness refs ---
+syn/event_pe_dsp0.qsf:5:set_global_assignment -name TOP_LEVEL_ENTITY event_pe
+syn/event_pe_dsp0.qsf:7:set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/event_pe.sv
+syn/event_pe_dsp0.qsf:8:set_global_assignment -name SDC_FILE event_pe.sdc
+syn/event_pe_dsp1.qsf:5:set_global_assignment -name TOP_LEVEL_ENTITY event_pe
+syn/event_pe_dsp1.qsf:7:set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/event_pe.sv
+syn/event_pe_dsp1.qsf:8:set_global_assignment -name SDC_FILE event_pe.sdc
+syn/mlp_block.qsf:4:set_global_assignment -name TOP_LEVEL_ENTITY mlp_block
+syn/mlp_block.qsf:5:set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../work/syn_mlp_block
+syn/mlp_block.qsf:6:set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/mlp_tile.sv
+syn/mlp_block.qsf:7:set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/mlp_block.sv
+syn/mlp_block.qsf:8:set_global_assignment -name SDC_FILE mlp_tile.sdc
+syn/mlp_tile_down.qsf:4:set_global_assignment -name TOP_LEVEL_ENTITY mlp_tile
+syn/mlp_tile_down.qsf:5:set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../work/syn_mlp_tile_down
+syn/mlp_tile_down.qsf:6:set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/ml
+… [3048 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo '--- FPGA work dirs with bitstreams ---'; ls -d ~/fpga-work/*/ 2>/dev/null | wc -l; ls ~/fpga-work/ | grep -i -E 'mlp|nipada|event|drave|test|k1|k2' | head; echo '--- work recent ---'; ls -lat work/ | head -15; echo '--- git statu … [220 caractères tronqués]`
+
+  ```
+--- FPGA work dirs with bitstreams ---
+102
+e40ck2
+--- work recent ---
+total 7132
+drwxr-xr-x. 1 stephane stephane     232 21 déc 14:21 fr-rsn-en
+drwxr-xr-x. 1 stephane stephane   10280 21 déc 14:21 .
+drwxr-xr-x. 1 stephane stephane      54 21 déc 14:17 chat-web
+drwxr-xr-x. 1 stephane stephane     308 21 déc 14:14 fr-rsn-v1
+drwxr-xr-x. 1 stephane stephane     174 21 déc 10:48 portes-1221-10h47
+drwxr-xr-x. 1 stephane stephane     188 21 déc 10:43 fr-rsn
+drwxr-xr-x. 1 stephane stephane     170 21 déc 10:40 portes-1221-11h00
+drwxr-xr-x. 1 stephane stephane     238 21 déc 10:39 portes-1221-10h55
+drwxr-xr-x. 1 stephane stephane     372 21 déc 10:30 traduction-rsn
+drwxr-xr-x. 1 stephane stephane     170 21 déc 10:20 portes-1221-10h50
+drwxr-xr-x. 1 stephane stephane      78 21 déc 10:10 traduction-rsn-test
+drwxr-xr-x. 1 stephane stephane     206 21 déc 09:32 portes-1221-09h32
+drwxr-xr-x. 1 stephane stephane     258 21 déc 06:27 portes-1221-06h27
+drwxr-xr-x. 1 stephane stephane    4602 21 déc 06:03 portes-1221-04h10
+--- git status ---
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+?? tools/chat_web.py
+?? tools/fr_rsn_lex_en.py
+?? tools/tests/test_chat_web.py
+--- FPGA repo status ---
+… [596 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du rapport de la session FPGA en cours et de l'heure
+
+- **bash** `{"command": "date -Is; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,60p' journal/sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/rapport.md; echo '--- tail ---'; tail -60 journal/sessions/b046e3ea-f5b2-45d2-b9d2-7f008f8131c6/rapport.md; echo '--- a88 head ---'; sed -n '1,40p' journal/ … [125 caractères tronqués]`
+
+  ```
+2026-12-21T15:15:21-05:00
+# Session b046e3ea — FPGA branchée en USB et PCIe
+
+> **Journaux :** [le jour](../../2026-12-21/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `b046e3ea-f5b2-45d2-b9d2-7f008f8131c6` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-21 13:40 |
+| Durée | 1.1 h |
+| Tours | 2 |
+| Messages | 122 |
+| Appels d'outils | 170 |
+| Fichiers touchés | 0 |
+| Commandes | 158 |
+| Sous-agents | 0 |
+| Commits | 0 |
+| Compactages de contexte | 0 |
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — la carte fpga est branché dans ce pc. accessible via usb et pcie x8x8
+
+**Tour 2** — la carte est directement sur slot1-cpu2. Vérifie qu'elle est bien programmée dans un mode compatible pour cet ordinateur. tu n'est pas obligé de faire fonctionner les 2 IP pcie x8, mais c'Est souhhaitable
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — la carte fpga est branché dans ce pc. accessible via usb et pcie x8x8
+
+*104 appels d'outils.* Actions notables :
+
+- bash — List USB and PCIe devices
+- bash — Explore workspace and search FPGA references
+- job_kill
+- grep
+- bash — List 
+… [8998 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; echo '--- syn/mlp qsf ---'; cat syn/mlp_tile.qsf; echo '---'; cat syn/mlp_block.qsf; echo '--- outputs dirs ---'; ls -la work/syn_mlp_block work/syn_mlp_tile work/syn_mlp_tile_down 2>/dev/null | head -40; echo '--- mlp tile port … [192 caractères tronqués]`
+
+  ```
+--- syn/mlp qsf ---
+# Synthèse de la tuile MLP dense int8 — Stratix V GS 5SGSMD5K1F40C1
+# P=40 voies, NIN=224 : 8 bancs M20K de 40 bits, 40 DSP 18×18, accumulateur int32.
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY mlp_tile
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../work/syn_mlp_tile
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/mlp_tile.sv
+set_global_assignment -name SDC_FILE mlp_tile.sdc
+set_parameter -name P 40
+set_parameter -name NIN 224
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+set_global_assignment -name ALLOW_REGISTER_RETIMING ON
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 16
+set_global_assignment -name LAST_QUARTUS_VERSION "21.1.1 Standard Edition"
+---
+# Synthèse du bloc MLP complet (tuile + biais + ReLU + requantification) — up.
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY mlp_block
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../work/syn_mlp_block
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/mlp_tile.sv
+se
+… [11970 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des auto-tests matériels prévus (event_engine, MLP, VJTAG)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; echo '=== event_engine.qsf ==='; cat syn/eng/event_engine.qsf; echo '=== event_pe qsf ==='; cat syn/event_pe_dsp0.qsf; echo '=== reader qsf ==='; cat syn/reader/event_reader.qsf; echo '=== grep SYNTH/VJTAG/auto-test docs ==='; g … [284 caractères tronqués]`
+
+  ```
+=== event_engine.qsf ===
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY event_engine
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/event_engine.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/event_pe.sv
+set_global_assignment -name SDC_FILE ../event_pe.sdc
+set_parameter -name N_PE 32
+set_parameter -name USE_DSP 0
+set_parameter -name SYNTH 1
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 16
+
+set_global_assignment -name LAST_QUARTUS_VERSION "21.1.1 Standard Edition"
+# Les entrées de flux ne doivent pas consommer de broches : on ne mesure que la
+# logique. Sur la carte, ces entrées viendront du lecteur DDR3 (IP DMA), pas de
+# broches utilisateur.
+set_instance_assignment -name VIRTUAL_PIN ON -to s_data_flat[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to s_valid[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to x_flat[*]
+set_instance_assignment -name VIRTUAL_PIN ON -to x_load[*]
+set_instance_assignment -name VIRTUAL_PIN ON 
+… [4997 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; sed -n '100,260p' rtl/event_engine.sv; echo '=== event_pe end ==='; tail -80 rtl/event_pe.sv; echo '=== mlp_block ports ==='; sed -n '1,120p' rtl/mlp_block.sv | tail -60; echo '=== qsf/nipada_k1 ==='; cat qsf/nipada_k1.qsf.templ … [88 caractères tronqués]`
+
+  ```
+end
+        end
+    endgenerate
+
+    logic run;
+    logic [N_PE*16-1:0] pe_data;
+    logic [N_PE-1:0]    pe_valid, pe_xload;
+    logic [N_PE*8-1:0]  pe_x;
+
+    assign pe_data  = SYNTH ? synth_data  : s_data_flat;
+    assign pe_valid = SYNTH ? synth_valid : s_valid;
+    assign pe_x     = SYNTH ? synth_x     : x_flat;
+    assign pe_xload = SYNTH ? synth_xload : x_load;
+
+    genvar i;
+    generate
+        for (i = 0; i < N_PE; i++) begin : g_pe
+            event_pe #(.ACC_AW(ACC_AW), .ACC_W(ACC_W), .USE_DSP(USE_DSP)) pe (
+                .clk(clk), .rst_n(rst_n),
+                .s_data(pe_data[i*16 +: 16]),
+                .s_valid(pe_valid[i]),
+                .s_ready(s_ready[i]),
+                .x(pe_x[i*8 +: 8]),
+                .x_load(pe_xload[i]),
+                .clear(clear),
+                .busy(pe_busy[i]),
+                .rd_addr(rd_addr_flat),
+                .rd_data(rd_data[i]),
+                .n_events(n_events_flat[i*32 +: 32]),
+                .n_escapes(n_escapes_flat[i*32 +: 32])
+            );
+        end
+    endgenerate
+
+    // Le PE sort sa donnée de lecture un cycle après l'adresse : on enregistre
+    // l'adresse et les données pour aligner la somme.
+    
+… [7517 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; echo '=== e40 VJTAG example ==='; ls e40/*.v e40/*.sv 2>/dev/null | head; grep -rln 'sld_virtual_jtag\\|vj_out\\|vj_' e40 ring 2>/dev/null | head -10; echo '=== check Nios tools ==='; source /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tools/quartu … [329 caractères tronqués]`
+
+  ```
+=== e40 VJTAG example ===
+e40/i2c_qsfp.v
+e40/ring_top.v
+e40/ring_top.v
+e40/ring_top_1port.v.bak
+e40/ring_top_1port2.v.bak
+e40/ring_top_1p_ok.v.bak
+e40/ring_top_1p_v2.v.bak
+e40/ring_top_1p_v3.v.bak
+e40/ring_top_1p_v4.v.bak
+e40/db/ring_top.map.qmsg
+e40/db/ring_top.hier_info
+e40/db/ip/sld25a354ce/alt_sld_fab.sopcinfo
+=== check Nios tools ===
+which: no nios2-download in (/home/stephane/intelFPGA/21.1/quartus/bin:/home/stephane/IA/outils:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/IA/outils:/home/stephane/.local/share/../bin:/home/stephane/.cargo/bin:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/.local/bin:/usr/local/bin:/usr/bin:/bin:/home/stephane/.dotnet/tools:/home/stephane/.lmstudio/bin:/home/stephane/.lmstudio/bin:/home/stephane/.lmstudio/bin)
+which: no nios2-elf-gdb in (/home/stephane/intelFPGA/21.1/quartus/bin:/home/stephane/IA/outils:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/IA/outils:/home/stephane/.local/share/../bin:/home/stephane/.cargo/bin:/usr/local/cuda-13/bin:/home/stephane/.lmstudio/bin:/home/stephane/.local/bin:/usr/local/bin:/usr/bin:/bin:/home/stephane/.dotnet/tools:/home/stephane/.lmstudio/bin:/ho
+… [1513 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Récupération de la recette VJTAG éprouvée et des vecteurs de test MLP
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; echo '=== i2c_qsfp.sv VJTAG part ==='; sed -n '80,180p' rtl/i2c_qsfp.sv; echo '=== idt_read.sv VJTAG part ==='; sed -n '90,180p' rtl/idt_read.sv; echo '=== sim vectors ==='; ls -la sim/mlp_tile/up sim/mlp_tile/down 2>/dev/null;  … [153 caractères tronqués]`
+
+  ```
+=== i2c_qsfp.sv VJTAG part ===
+                ph <= ph + 2'd1;
+            end
+            S_NEXT: begin
+                ph <= 2'd0; bit <= 4'd0;
+                case (txn)
+                    TX_ADDRW: begin txn <= TX_OFF;   sh <= 8'h83; st <= S_BIT;   end
+                    TX_OFF:   begin txn <= TX_ADDRR; sh <= 8'hA1; st <= S_START; end
+                    TX_ADDRR: begin txn <= TX_READ;  sh <= 8'h00; st <= S_BIT;   end
+                    default: begin
+                        if (bus == 1'b0) begin
+                            id0 <= sh; bus <= 1'b1; txn <= TX_ADDRW; sh <= 8'hA0; st <= S_START;
+                        end else begin
+                            id1 <= sh; st <= S_DONE;
+                        end
+                    end
+                endcase
+            end
+            default: st <= S_DONE;
+            endcase
+        end
+    end
+
+    // VJTAG : 32 bits pleins (marqueur 8 bits + ID + ACK)
+    wire [31:0] vj_status = {8'hA5, id1, id0, 6'd0, ack[1], ack[0]};
+    wire [1:0]  vj_ir;
+    wire        vj_tck, vj_tdi, vj_tdo, vj_cdr, vj_sdr;
+    reg  [31:0] vj_sr;
+    always @(posedge vj_tck) begin
+        if (vj_cdr)      vj_sr <= vj_status;
+        else if (vj_sd
+… [2762 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -a -n -E 'drscan|irscan|vj|VJTAG|USER1|hub' /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md | grep -a -E 'drscan|irscan|USER1|vjmono|vjstat|vj_e40' | tail -40", "description": "Extract known-good VJTAG OpenOCD commands … [21 caractères tronqués]`
+
+  ```
+32028:  drscan auto0.tap 7 $v
+32029:  irscan auto0.tap 0x00C
+32030:  set d [drscan auto0.tap 32 0x0]
+32040:  irscan auto0.tap 0x00E
+32041:  drscan auto0.tap 7 $v
+32042:  irscan auto0.tap 0x00C
+32043:  set d [drscan auto0.tap 32 0x0]
+32047:===vjstat
+32052:irscan auto0.tap 0x00E
+32053:drscan auto0.tap 7 33
+32054:irscan auto0.tap 0x00C
+32056:  set d [drscan auto0.tap 32 0x0]
+32861:printf "rst stat: "; timeout 50 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.1" -f /tmp/vjstat.cfg 2>&1 | grep -E "^S " | tail -1
+33134:for k in 1 2; do printf "1-3.1 q1 byte93: "; timeout 50 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.1" -f /tmp/vjmono_i2c.cfg 2>&1 | grep -E "^V 18"; sleep 1; done') finished [status: completed, exit code: 0]. Read its output with job_output.
+33681:printf "stat: "; timeout 50 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.2" -f /tmp/vjstat.cfg 2>&1 | grep -E "^S " | tail -1
+34466:prog 1-3.2 /tmp/i2cmon.svf; sleep 1; echo "== INA219 bytes reg1-2 (shunt MSB/LSB bus MSB/LSB)"; timeout 50 openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.2" -f /tmp/vjmono_i2c.cfg 2>&1 | grep -E "^V "') finished [status: completed, exit code: 0]. 
+… [6453 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/sim 2>/dev/null; find /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V -maxdepth 3 -name 'weights*.hex' -o -maxdepth 3 -name 'x.hex' -o -maxdepth 3 -name 'expect*.hex' 2>/dev/null | head -20; echo '--- nios/quartus tools -- … [374 caractères tronqués]`
+
+  ```
+counts.hex
+events.hex
+expect.hex
+Makefile
+mem.hex
+meta.txt
+mlp_tile
+xvals.hex
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/sim/expect.hex
+--- nios/quartus tools ---
+nios2-gdb-server
+nios2-gdb-server.dep
+nios_bash
+nios_sh
+--- old vj openocd configs on disk ---
+  ```
+
+### 🤖 Assistant
+
+⏵ Reconstruction du protocole SLD hub/VJTAG et des vecteurs MLP
+
+- **bash** `{"command": "sed -n '32020,32065p' /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md; echo '=== 34843 ==='; sed -n '34840,34885p' /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest … [224 caractères tronqués]`
+
+  ```
+```
+===vjpcs
+adapter speed 2000
+transport select jtag
+jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd
+init
+foreach v {33 34 35 36 37 38 39 40 41 42} {
+  irscan auto0.tap 0x00E
+  drscan auto0.tap 7 $v
+  irscan auto0.tap 0x00C
+  set d [drscan auto0.tap 32 0x0]
+  echo "R $v : $d"
+}
+shutdown
+===vjmon
+adapter speed 2000
+transport select jtag
+jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd
+init
+foreach v {33 34 35 36 37 38 39 40 41 42 43} {
+  irscan auto0.tap 0x00E
+  drscan auto0.tap 7 $v
+  irscan auto0.tap 0x00C
+  set d [drscan auto0.tap 32 0x0]
+  echo "M $v : $d"
+}
+shutdown
+===vjstat
+adapter speed 2000
+transport select jtag
+jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd
+init
+irscan auto0.tap 0x00E
+drscan auto0.tap 7 33
+irscan auto0.tap 0x00C
+for {set i 0} {$i < 3} {incr i} {
+  set d [drscan auto0.tap 32 0x0]
+  echo "S $i $d"
+}
+shutdown
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du design sonde e40mon (VIR PCS/CDR) et de sa base
+
+=== 34843 ===
+
+⏵ Recréation config VJTAG et lecture Vcc/modules sur la seule carte alimentée
+
+- **bash** `{"command": "cat > /tmp/vjmono_i2c.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 
+… [3290 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; echo '=== ring_top VJTAG instances ==='; grep -n -B2 -A14 'sld_virtual_jtag' e40fast/ring_top.v e40clk/ring_top.v i2cr1A/ring_top.v 2>/dev/null | head -100; echo '=== sl_ir_width values ==='; grep -rn 'sld_ir_width' e40fast/ring_top.v e40clk/ring_top.v i2cr1 … [216 caractères tronqués]`
+
+  ```
+=== ring_top VJTAG instances ===
+e40fast/ring_top.v-56-    end
+e40fast/ring_top.v-57-    assign vj_tdo = vj_sr[0];
+e40fast/ring_top.v:58:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+e40fast/ring_top.v-59-        .tck                (vj_tck),
+e40fast/ring_top.v-60-        .tdi                (vj_tdi),
+e40fast/ring_top.v-61-        .tdo                (vj_tdo),
+e40fast/ring_top.v-62-        .ir_in              (vj_ir),
+e40fast/ring_top.v-63-        .ir_out             (2'b00),
+e40fast/ring_top.v-64-        .virtual_state_cdr  (vj_cdr),
+e40fast/ring_top.v-65-        .virtual_state_sdr  (vj_sdr),
+e40fast/ring_top.v-66-        .virtual_state_e1dr (),
+e40fast/ring_top.v-67-        .virtual_state_e2dr (),
+e40fast/ring_top.v-68-        .virtual_state_udr  (),
+e40fast/ring_top.v-69-        .virtual_state_uir  (),
+e40fast/ring_top.v-70-        .tms                ()
+e40fast/ring_top.v-71-    );
+e40fast/ring_top.v-72-
+--
+e40clk/ring_top.v-56-    end
+e40clk/ring_top.v-57-    assign vj_tdo = vj_sr[0];
+e40clk/ring_top.v:58:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+e40clk/ring_top.v-59-        .tck                (vj_tck),
+e40clk/ring_top.v-60-        .tdi                (vj_tdi),
+e40clk
+… [6669 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; echo '=== mlp meta up ==='; cat sim/mlp_tile/up/meta.json; echo; echo '=== weights head/tail ==='; head -3 sim/mlp_tile/up/weights.hex; wc -l sim/mlp_tile/up/weights.hex sim/mlp_tile/up/x.hex sim/mlp_tile/up/expect.hex; head -3  … [205 caractères tronqués]`
+
+  ```
+=== mlp meta up ===
+{
+  "schema": "drave.tuile-mlp-vecteurs",
+  "version": 1,
+  "couche": "up",
+  "drvm": "../Qtrinet/work/n2h/base-propre.drvm",
+  "drvm_sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "corpus": "../Qtrinet/data/wiki_mix/propre/val.txt",
+  "p": 40,
+  "nin": 224,
+  "nb": 8,
+  "ligne_debut": 0,
+  "poids_int8_par_tenseur": true,
+  "echelle_poids_up": 0.0016578309179291011,
+  "echelle_poids_down": 0.0016381392094093983,
+  "echelle_activation_entree_sx": 0.02220876385846476,
+  "echelle_activation_cachee_sh": 0.04871063658669719,
+  "max_abs_accumulateur": 29679,
+  "int32_ok": true,
+  "premiers_attendus": [
+    22024,
+    -8894,
+    11433,
+    -5381
+  ],
+  "premiers_poids_int8": [
+    -33,
+    -67,
+    -4,
+    41,
+    8,
+    22,
+    -35,
+    -56
+  ],
+  "premiere_entree_int8": 24,
+  "fichiers": {
+    "weights": "weights.hex",
+    "x": "x.hex",
+    "expect": "expect.hex",
+    "expect_negatif": "expect_negatif.hex"
+  }
+}
+
+=== weights head/tail ===
+292820fadf
+e10814e0bd
+3234f90efc
+ 1792 sim/mlp_tile/up/weights.hex
+  224 sim/mlp_tile/up/x.hex
+   40 sim/mlp_tile/up/expect.hex
+ 2056 total
+18
+0c
+17
+00005608
+ffffdd42
+00002ca9
+ffffeafb
+00004213
+=== ml
+… [3335 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des métadonnées SLD hub et du format des scans VJTAG
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/otma1hip; ls -la project/output_files/*.sld 2>/dev/null; cat project/output_files/otma_bringup.sld 2>/dev/null | head -40; echo '=== nipada sld ==='; cat /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/qsf/output_files/nipada_k1.sld 2>/dev/null | head  … [375 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 596 21 déc 14:41 project/output_files/otma_bringup.sld
+<sld_project_info>
+  <sld_infos>
+    <sld_info hpath="system:inst_system" name="inst_system">
+      <assignment_values>
+        <assignment_value text="QSYS_NAME system HAS_SOPCINFO 1 GENERATION_ID 1797880555"/>
+      </assignment_values>
+    </sld_info>
+    <sld_info hpath="sld_hub:auto_hub|alt_sld_fab:\instrumentation_fabric_with_node_gen:instrumentation_fabric" library="alt_sld_fab" name="instrumentation_fabric">
+      <assignment_values>
+        <assignment_value text="QSYS_NAME alt_sld_fab HAS_SOPCINFO 1"/>
+      </assignment_values>
+    </sld_info>
+  </sld_infos>
+</sld_project_info>
+=== nipada sld ===
+<sld_project_info/>
+=== old ring sld? ===
+/home/stephane/fpga-work/i2cq/ring_top.sld
+/home/stephane/fpga-work/idtr/ring_top.sld
+/home/stephane/fpga-work/idtw/ring_top.sld
+/home/stephane/fpga-work/clkq/ring_top.sld
+/home/stephane/fpga-work/i2cr/ring_top.sld
+/home/stephane/fpga-work/clkmeas/ring_top.sld
+/home/stephane/fpga-work/clkmeas2/ring_top.sld
+/home/stephane/fpga-work/i2cr32/ring_top.sld
+/home/stephane/fpga-work/i2cr26/ring_top.sld
+/home/stephane/fpga-work/i2cr00/ring_top.sld
+/home/stephan
+… [5028 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V; echo '=== tb_mlp_full loading ==='; sed -n '1,200p' tb/tb_mlp_full.sv | head -170; echo '=== sim/mlp_tile meta full? ==='; ls sim/mlp_tile; echo '=== up weights format ==='; head -2 sim/mlp_tile/up/weights.hex; head -3 sim/mlp_t … [107 caractères tronqués]`
+
+  ```
+=== tb_mlp_full loading ===
+// =============================================================================
+// tb_mlp_full.sv — chaîne MLP complète 224→2304→224 en simulation bit-exacte.
+//
+// Instancie deux `mlp_block` : layer-up (NIN=224, biais + ReLU + requantification
+// M/S) et layer-down (NIN=2304, accumulateurs int32). La même tuile de 40 voies
+// est réutilisée séquentiellement sur les 58 groupes de la couche up, puis sur
+// les 6 groupes de la couche down (poids rechargés par groupe ; le stockage
+// résident permanent est l'extrapolation M3).
+//
+// Vérifie :
+//   - les 2 320 sorties int8 de la couche up (2 304 + 16 pad) contre la référence
+//     CPU du chemin entier fixe (M=793, S=20) ;
+//   - les 240 accumulateurs int32 de la couche down (224 + 16 pad) contre la
+//     référence CPU, à partir des sorties int8 calculées par le RTL.
+//
+// Plusargs : +UP_W +UP_B +X +HIDDEN +DN_W +DN_B +DN_EXP (chemins .hex).
+// Les fichiers `*_negatif.hex` servent de contrôle négatif : le banc doit
+// alors échouer (rc=1).
+// =============================================================================
+
+`timescale 1ns/1ps
+
+module tb_mlp_full;
+    localparam int P      = 40;
+    localparam 
+… [5782 caractères tronqués]
+  ```
+

@@ -148,6 +148,12 @@ codec sémantique ; l'empreinte est une intégrité, pas une signature.
   table anglaise (`germinal/en.txt`). API : `analyser_en`, `construire_table_realisation_en`,
   `mesurer_en` ; CLI : `--analyser-en`, `--construire-table-en`, `--mesurer-en`. Le pack
   français n'est pas lu par le pack anglais.
+- **Extension lexicale anglaise (F4, opt-in)** : `extension_lexicale="aucune"` par défaut
+  (F2 inchangé) ; `"morphologie"` essaie des formes de base par suffixe (pluriel, passé,
+  participe, adverbe, possessif) et reprend le vecteur V14 exact de la base au lexique ;
+  `"morphologie+modele"` ajoute un ridge de n-grammes de caractères (dernier recours,
+  signal faible). CLI : `--extension-lex-en {aucune,morphologie,morphologie+modele}`,
+  banc : `--mesurer-lex-en`. Résultats : `reports/rapport-fr-rsn-lex-en.md`.
 - **Ce que le modèle ne fait pas** : prédire le mot suivant, apprendre des poids, produire
   une traduction, ou reconstruire le lexique sans formes de contenu. Le mode `semantique`
   restaure la grammaire fermée et la ponctuation mais réalise les mots de contenu depuis une
