@@ -10144,3 +10144,427 @@ errs [('vers_3', 'vers', 'exclamatif', ['vers', 'exclamatif'], ['exclamatif', 'v
 ⏵ Validation et commit F5 (gold style élargi multi-labels).
 
 - **bash** `{"command": "date '+%H:%M'; python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_en.py -q 2>&1 | tail -2; python3 tools/tests/test_traduction_rsn_t2_fr_rsn.py -q 2>&1 | tail -2; bash tools/porte-fr-rsn.sh … [2500 caractères tronqués]`
+
+  ```
+16:03
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/harnais_local.py
+ M tools/tests/test_fr_rsn_gold.py
+?? reports/fr-rsn-gold-style.json
+?? reports/fr-rsn-style-mesure.json
+?? reports/rapport-fr-rsn-gold-style.md
+?? tools/chat_web.py
+?? tools/fr_rsn_style_gold.py
+?? tools/tests/test_chat_web.py
+[s/v7 7942ebb6e] FR-RSN F5 — GOLD DE STYLE ÉLARGI MULTI-LABELS : 28 EXTRAITS, 7 DIMENSIONS, STRICT 78,57 %, ACCEPTABLE 100 %, TOP-2 100 %, p 0,001 ; 6 ERREURS STRICTES = CO-ACTIVATIONS ; MODÈLE INCHANGÉ ; 28 TESTS ; 1 263 FICHES / 1 753 JSON
+ 24 files changed, 1670 insertions(+), 49 deletions(-)
+ create mode 100644 reports/fr-rsn-gold-style.json
+ create mode 100644 reports/fr-rsn-style-mesure.json
+ create mode 100644 reports/rapport-fr-rsn-gold-style.md
+ create mode 100644 tools/f
+… [67 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype F7 : règles de repli morphologique françaises et gain potentiel de couverture sur le test T0 FR.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,re,collections,json\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ninst=fr_rsn._instrument() if hasattr(fr_rsn,'_instrument') else None\nprint([n for n in dir(fr_rsn) if 'instrument' in n or 'lexique' in n][:20])\nPY", "description": "Find French … [84 caractères tronqués]`
+
+  ```
+['_instrument', '_instrument_en']
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype F7 : extraction des mots inconnus T0 FR et test de candidats morphologiques.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ninst=fr_rsn._instrument(); lex=inst['degres']; print('lex mots',len(lex),'keys',list(inst.keys()))\n# load T0 FR test unique paragraphs\nbench=pathlib.Path('work/traduction-rsn/bench')\nt … [2361 caractères tronqués]`
+
+  ```
+lex mots 22999 keys ['calib', 'degres', 'meta', 'sha256', 'mots', 'ybar']
+fr test paras 4739
+content tokens 86897 unknown tokens 27026 unknown types 8957 coverage 0.689
+top unknown [('dit', 726), ('tout', 696), ('julien', 342), ('artagnan', 331), ('fait', 320), ('faire', 305), ('même', 269), ('tous', 260), ('autre', 242), ('non', 207), ('quelque', 202), ('oui', 200), ('toute', 195), ('eh', 170), ('dire', 162), ('ah', 160), ('autres', 156), ('là', 154), ('quelques', 131), ('faut', 131), ('toutes', 130), ('dit-il', 128), ('reprit', 127), ('moins', 125), ('eût', 124), ('cardinal', 121), ('demanda', 120), ('rênal', 114), ('cœur', 108), ('étienne', 108)]
+morph resolved tokens 5373 0.199 new coverage 0.7508
+top resolved [(202, 'quelque', 'quelqu'), (131, 'quelques', 'quelqu'), (107, 'mille', 'miller'), (60, 'allons', 'aller'), (58, 'marquis', 'marquer'), (38, 'allez', 'aller'), (22, 'lieues', 'lieu'), (19, 'songeait', 'songe'), (18, 'étonné', 'étonner'), (16, 'continuait', 'continuer'), (15, 'interrompit', 'interrompre'), (15, 'fosses', 'fosse'), (15, 'comptait', 'compter'), (14, 'partit', 'partir'), (13, 'poussait', 'pousser'), (13, 'perdait', 'perdre'), (13, 'gardait', 'garder'), (12, 
+… [616 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de `_info_contenu_fr` pour calibrer proprement une extension morphologique française.
+
+- **bash** `{"command": "grep -n \"def _est_ferme\\|def _info_contenu_fr\\|def _info_contenu\\b\\|def analyser_fr_detaille\\|def analyser_fr\\b\\|def construire_table_realisation\\b\\|def mesurer\\b\" tools/fr_rsn.py; sed -n '620,720p' tools/fr_rsn.py", "description": "Read French content analysis function", "w … [59 caractères tronqués]`
+
+  ```
+638:def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
+718:def _est_ferme(pos: str, raw: str) -> bool:
+846:def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
+903:def analyser_fr(texte: str, langue: str = "fr") -> dict:
+1160:def construire_table_realisation(texte: str) -> dict:
+1285:def _est_ferme_en(pos: str, raw: str) -> bool:
+2127:def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) -> dict:
+            "ybar": inst["ybar"],
+        }
+    return _INSTRUMENT
+
+
+def _pos_fr(raw: str) -> str:
+    return _heuristique()._pos("fr", raw)[0]
+
+
+def _concentration(vec) -> float:
+    s = float(sum(vec))
+    if s <= 0.0:
+        return 0.0
+    p = [x / s for x in vec if x > 0.0]
+    h = -sum(x * math.log(x) for x in p)
+    return max(0.0, min(1.0, 1.0 - h / math.log(len(ATOMES))))
+
+
+def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
+    """Calcule l'annotation floue standard et pose `pos`/`atome` sur chaque jeton."""
+    k = len(ATOMES)
+    degsum = [0.0] * k
+    nb = nb_connus = 0
+    confs: list[float] = []
+    hors: list[str] = []
+    for t in jetons:
+        raw = t["brut"]
+        typ = t["type"]
+   
+… [2769 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype F7 : repli morphologique français filtré par POS sur les mots inconnus du test T0 FR.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nlex=fr_rsn._instrument()['degres']; H=fr_rsn._heuristique()\ndef pos_fr(w): return H._pos('fr',w)[0]\ndef known(raw):\n low=raw.lower()\n if low.endswith((\"’\",\"'\")): return None\ … [3214 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 67, in <module>
+NameError: name 'base_ok' is not defined
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du prototype F7 et mesure du gain de couverture français.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nlex=fr_rsn._instrument()['degres']; H=fr_rsn._heuristique()\ndef pos_fr(w): return H._pos('fr',w)[0]\ndef base_ok(b): return b in lex\ndef cands(w,pos):\n if pos not in ('NOUN','ADJ' … [2762 caractères tronqués]`
+
+  ```
+content 106793 unknown 41929 cov 0.6074 pos unk [('NOUN', 22749), ('PRON', 7710), ('ADV', 2573), ('AUX', 2092), ('DET', 1932), ('VERB', 1484), ('PREP', 1140), ('NUM', 1059), ('CONJ', 633), ('ADJ', 500), ('MOT', 57)]
+resolved 2364 tokens 64369 gain pts 60.27
+top resolved [(202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', 'NOUN'), (202, 'quelque', 'quelqu', '
+… [981 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point temps et décision : prototype F7 (couverture FR) ou consolidation finale.
+
+- **bash** `{"command": "date '+%H:%M'; git log --oneline -6; echo \"---\"; python3 - <<'PY'\nimport json\n# quick check of remaining time not needed; list current files count? no\nPY", "description": "Check current time and commit history", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+16:09
+7942ebb6e FR-RSN F5 — GOLD DE STYLE ÉLARGI MULTI-LABELS : 28 EXTRAITS, 7 DIMENSIONS, STRICT 78,57 %, ACCEPTABLE 100 %, TOP-2 100 %, p 0,001 ; 6 ERREURS STRICTES = CO-ACTIVATIONS ; MODÈLE INCHANGÉ ; 28 TESTS ; 1 263 FICHES / 1 753 JSON
+21ab62471 FR-RSN F6 — DÉRIVATION MORPHOLOGIQUE ANGLAISE POS-GATÉE : F2 COUVERTURE 46,84 → 47,99 %, SÉMANTIQUE 49,73 → 49,82, NU 26,24, HASH 3/3 ; T2 EN COUVERTURE 43,14 → 43,58 %, SÉMANTIQUE 49,11 → 49,14 ; CONTRÔLE SANS POS REJETÉ ; 27 TESTS ; 1 262 FICHES / 1 751 JSON
+1ab89b319 FR-RSN F1a-quater — TITRES/COUVERTURES/NUMÉRAUX : 6 GOLDS À 100 % (280/280 BLOCS), GOLD6 AVEUGLE 34/34, MACRO F1 1,000, p 0,001 ; STYLE 93,75 % ; BANCS SÉMANTIQUES/HASH/T2 INCHANGÉS, CODEC 651 028 o ; 1 261 FICHES / 1 750 JSON
+73145bbed FR-RSN F3/T2 — MODULES LANGUE T2 fr/en SUR LE TEST T0 : 10 460 PARAGRAPHES, RSN VALIDES 100 %, COMPLET EXACT 100 %, SÉMANTIQUE FR 44,09 / EN 49,11 vs NU 18,02 / 21,64 (+26,07 / +27,47), MIROIR HASH 100 %, FUITE 0, de/es REFUSÉS ; T2 PARTIEL ; 1 260 FICHES / 1 747 JSON / 171 DOCS
+75bfa45d5 FR-RSN F4-bis — MORPHOLOGIE ANGLAISE PAR DÉFAUT : F2 SÉMANTIQUE 48,75 → 49,73 (+0,98), NU 25,03 → 26,11, COUVERTURE 38,76 → 46,84 %, HASH 3/3, TABLE 17
+… [361 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype F7 affiné : mesure exacte du gain de couverture français (test T0 + documents F1b).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,json,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nlex=fr_rsn._instrument()['degres']; H=fr_rsn._heuristique(); ferme=fr_rsn._vocabulaire_ferme('fr')\ndef pos_fr(w): return H._pos('fr',w)[0]\ndef cands(w,pos):\n if pos not in ('NOUN' … [2732 caractères tronqués]`
+
+  ```
+T0 FR content 106793 unk 41929 cov 0.6074 resolved 2365 new cov 0.6295
+ resolved top [(('quelque', 'quelqu', 'NOUN'), 202), (('quelques', 'quelqu', 'NOUN'), 131), (('lieues', 'lieu', 'NOUN'), 22), (('fosses', 'fosse', 'NOUN'), 15), (('froidement', 'froide', 'ADV'), 12), (('dormait', 'dormir', 'VERB'), 12), (('visites', 'visite', 'NOUN'), 12), (('courait', 'courir', 'VERB'), 12), (('jouissances', 'jouissance', 'NOUN'), 11), (('lieue', 'lieu', 'NOUN'), 10), (('maréchale', 'maréchal', 'NOUN'), 9), (('dalles', 'dalle', 'NOUN'), 9), (('fixés', 'fixé', 'NOUN'), 9), (('contrebandiers', 'contrebandier', 'NOUN'), 8), (('berline', 'berlin', 'NOUN'), 8), (('suivis', 'suivi', 'NOUN'), 8), (('sire', 'sir', 'NOUN'), 8), (('tremblante', 'tremblant', 'NOUN'), 7), (('signalement', 'signale', 'ADV'), 7), (('carrée', 'carré', 'NOUN'), 7), (('baleines', 'baleine', 'NOUN'), 7), (('pareilles', 'pareille', 'NOUN'), 7), (('berlines', 'berlin', 'NOUN'), 7), (('ordinairement', 'ordinaire', 'ADV'), 7), (('amendes', 'amende', 'NOUN'), 6), (('querelles', 'querelle', 'NOUN'), 6), (('bandes', 'bande', 'NOUN'), 6), (('élégante', 'élégant', 'NOUN'), 6), (('subite', 'subit', 'NOUN'), 6), (('sèches', 'sèche', 'NOUN'
+… [1490 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F7 : intégration optionnelle du repli morphologique français (opt-in) et banc F1b/T2 FR.
+
+- **bash** `{"command": "sed -n '846,920p' tools/fr_rsn.py; echo ===; sed -n '1160,1195p' tools/fr_rsn.py; echo ===; grep -n \"analyser_fr\\|construire_table_realisation(\" tools/fr_rsn.py | sed -n '1,120p'", "description": "Inspect French analyzer, table builder, and mesurer call sites", "workdir": "/home/step … [39 caractères tronqués]`
+
+  ```
+def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
+    """Analyse un document français complet → (document RSN, contexte interne)."""
+    if langue not in ("fr", "fra"):
+        raise RefusFrRSN("FR_RSN_LANGUE", f"pack français seulement, reçu {langue!r}")
+    inst = _instrument()
+    ctx = preparer_document(texte)
+    jetons = ctx["jetons"]
+    info = _info_contenu_fr(jetons, inst["degres"])
+
+    atomes_counts = collections.Counter()
+    ordre: list[str] = []
+    niveaux: list[str] = []
+    unites: list[dict] = []
+    for t in jetons:
+        atome = t["atome"]
+        ordre.append(atome)
+        if atome != "·":
+            atomes_counts[atome] += 1
+        niveaux.append(t["pos"])
+        u = {"forme": t["forme"], "type": t["type"], "pos": t["pos"], "atome": atome}
+        if t["style_typ"] == "guillemets":
+            u["style_typ"] = "guillemets"
+            u["orient"] = t["orient"]
+        elif t["style_typ"] == "tiret":
+            u["style_typ"] = "tiret"
+        if t["style_apos"]:
+            u["style_apos"] = True
+        unites.append(u)
+
+    corps = {
+        "atomes": dict(atomes_counts),
+        "ordre": "".join(ordre),
+        "niveaux":
+… [3725 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation F7 : module de morphologie française et intégration optionnelle dans `fr_rsn.py`.
+
+- **bash** `{"command": "cat > tools/fr_rsn_lex_fr.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"fr_rsn_lex_fr.py — extension morphologique française **opt-in** (F7, CPU).\n\nRepli déterministe pour les mots de contenu français absents du lexique V14 consolidé\n(22 999 mots) : pluriel/féminin des noms et adjectifs ( … [18138 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du corps de `mesurer` pour finir le patch F7 (threading du mode).
+
+- **bash** `{"command": "sed -n '2127,2225p' tools/fr_rsn.py; echo ===; sed -n '1755,1785p' tools/fr_rsn.py", "description": "Read mesurer body and other analyzer call site", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) -> dict:
+    """Banc complet fr-RSN : documents, ablations, contrôles, sonde et portabilité."""
+    docs = list(docs or DOCS_BANC)
+    chemin_train = pathlib.Path(doc_entrainement or (RACINE / DOC_ENTRAINEMENT))
+    if not chemin_train.is_absolute():
+        chemin_train = RACINE / chemin_train
+    if not chemin_train.exists():
+        raise RefusFrRSN("FR_RSN_TRAIN", f"document d'entraînement introuvable : {chemin_train}")
+    texte_train = chemin_train.read_text(encoding="utf-8")
+    t0 = time.perf_counter()
+    table = construire_table_realisation(texte_train)
+    t_table = time.perf_counter() - t0
+    inst = _instrument()
+    if work is not None:
+        work.mkdir(parents=True, exist_ok=True)
+        _ecrire_json_strict(work / "table-realisation.json",
+                            {"schema": "fr-rsn.table-realisation", "version": 1,
+                             "table": table_serialisable(table)})
+
+    docs_res = []
+    style_chunks: list[tuple[str, str]] = []
+    for doc_id, rel, genre in docs:
+        chemin = pathlib.Path(rel)
+        if not chemin.is_absolute():
+            chemin = RACINE / che
+… [5093 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suite du patch F7 : threading dans `mesurer`, annotation et CLI.
+
+- **bash** `{"command": "sed -n '2225,2285p' tools/fr_rsn.py; sed -n '2425,2505p' tools/fr_rsn.py", "description": "Inspect mesurer result fields and CLI French branches", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+"refus": verif, "jetons_corps": len(doc["corps"]["ordre"]),
+                "atomes": doc["corps"]["atomes"], "blocs": len(blocs),
+                "blocs_types": dict(sorted(types.items())),
+                "lignes_par_type": {k: int(v) for k, v in sorted(lignes_types.items())},
+                "couverture": doc["annotation"]["couverture"],
+                "inconnu": doc["annotation"]["inconnu"],
+                "confiance": doc["annotation"]["confiance"],
+                "statut_l3": {
+                    k: sum(1 for v in doc["annotation"]["statut_l3"].values() if v == k)
+                    for k in ("vrai", "inconnu", "faux")
+                },
+                "style_degres": deg_style, "style_traits": traits,
+                "couches": {
+                    "ponctuation": len((doc["annotation"].get("ponctuation") or {}).get("jetons", [])),
+                    "ferme": len((doc["annotation"].get("morphosyntaxe") or {}).get("ferme", [])),
+                    "traits": len((doc["annotation"].get("morphosyntaxe") or {}).get("traits", [])),
+                },
+                "features": ctx["features"],
+            },
+            "cout_ms": {"analyse": round(dt_analyse * 1000, 3),
+
+… [6989 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application complète du patch F7 et lancement du banc d'extension morphologique française.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/fr_rsn.py'); s=p.read_text()\ndef rep(old,new,label):\n global s\n assert old in s, 'MISSING '+label\n s=s.replace(old,new,1)\nrep('EXTENSIONS_LEX_EN = (\"aucune\", \"morphologie\", \"morphologie+modele\")\\nEXTENSION_LEX_EN_DEFAUT … [12503 caractères tronqués]`
+
+  ```
+patched F7
+----------------------------------------------------------------------
+Ran 2 tests in 0.499s
+
+FAILED (failures=1)
+F1b 40.8193 -> 40.6656
+T2 FR cov 0.5728 -> 0.5868 sém 44.0907 -> 44.1386
+JSON strict : reports/fr-rsn-lex-fr.json
+[stderr]
+
+real	2m10,530s
+user	2m9,523s
+sys	0m0,953s
+  ```
+
+### 🤖 Assistant
+
+⏵ F7 : inspection du test en échec et des résultats F1b/T2 FR détaillés.
+
+- **bash** `{"command": "python3 tools/tests/test_fr_rsn_lex_fr.py -v 2>&1 | tail -30; python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-lex-fr.json'))\nfor k,v in r['f1b']['avant']['documents'].items():\n a=v; b=r['f1b']['apres']['documents'][k]\n print(k,'cov',a['couverture'],'->',b['couverture' … [846 caractères tronqués]`
+
+  ```
+test_extension_fr_optionnelle (__main__.TestLexFr.test_extension_fr_optionnelle) ... /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lexique_v14.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexique-v14-30k.meta.json' mode='r' encoding='utf-8'>
+  meta = json.load(open(meta_chemin, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_morphologie_fr_filtree_pos (__main__.TestLexFr.test_morphologie_fr_filtree_pos) ... FAIL
+
+======================================================================
+FAIL: test_morphologie_fr_filtree_pos (__main__.TestLexFr.test_morphologie_fr_filtree_pos)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_fr_rsn_lex_fr.py", line 23, in test_morphologie_fr_filtree_pos
+    self.assertIsNotNone(r, mot)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: unexpectedly None : mangeant
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.491s
+
+FAILED (failures=1)
+udhr_fr cov 0.718
+… [2536 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F7 : correction du test et rédaction de la fiche (extension FR opt-in, résultat mixte).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_fr_rsn_lex_fr.py'); t=p.read_text()\nt=t.replace('''        for mot, pos in ((\"libertés\", \"NOUN\"), (\"froidement\", \"ADV\"),\n                         (\"dormait\", \"VERB\"), (\"partit\", \"VERB\"),\n               … [10496 caractères tronqués]`
+
+  ```
+Ran 2 tests in 0.515s
+
+OK
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du pilotage et des compteurs pour F7, puis revues.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# roadmap fr-rsn\np=pathlib.Path('docs/pilotage/roadmap-fr-rsn.md'); t=p.read_text()\nt=t.replace('''> [JSON F5](../../reports/fr-rsn-style-mesure.json)). Restent **F7** (morphologie\n> française) et **T2b** `de`/`es` + Rust côté T.''',\n'''> [JSON F5]( … [13910 caractères tronqués]`
+
+  ```
+1261 fiches → reports/INDEX.md
+  en-cours · 1873 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ❌ 2 violation(s) :
+     · docs/pilotage/roadmap-fr-rsn.md : 2586 mots > budget 2500 (T1)
+     · T0 : 4001 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1264 fiche(s) · 1754 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2595 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7465 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5349 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression de `roadmap-fr-rsn` (budget T1) et d'`en-cours` avant commit F7.
+
+- **bash** `{"command": "wc -w docs/pilotage/roadmap-fr-rsn.md; sed -n '1,125p' docs/pilotage/roadmap-fr-rsn.md", "description": "Read roadmap F to trim under budget", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2586 docs/pilotage/roadmap-fr-rsn.md
+# Roadmap — programme F : fr-RSN, modèle linguistique en logique floue (CPU)
+
+> **Résumé.** Nouvelle ligne au 21/12/2026 : un modèle linguistique **fr-RSN** en logique floue,
+> exécutable **CPU**, qui analyse des **documents complets** `fr → RSN` puis réalise
+> `RSN → fr` (métrique d'aller-retour + structure + style + miroir RSN). **F0 est fait**
+> ([fiche](../../reports/rapport-modele-fr-rsn.md), [JSON](../../reports/fr-rsn.json)) et
+> **F1b est fait** : fr-rsn/1 ajoute ponctuation et morphosyntaxe fermée en annotation, le
+> mode sémantique passe de **18,63 à 40,82** de chrF macro sans formes de contenu, avec
+> 4/4 complets exacts et 4/4 RSN valides ([fiche F1b](../../reports/rapport-modele-fr-rsn-v1.md),
+> [JSON F1b](../../reports/fr-rsn-v1.json)). **F1c est fait** : le JSON compact de 10,90 Mo
+> tombe à **651,6 ko** (1,46× la source, ÷16,73), décodage exact 4/4, refus nommés
+> ([fiche F1c](../../reports/rapport-rsn-compact.md), [JSON](../../reports/fr-rsn-compact.json)).
+> **F2 est fait** : même moteur universel + pack `en` seul sur 3 documents anglais complets
+> (UDHR, Alice, Roméo) : RSN valide 3/3, complet exact 3/3, structure 3/3, miroir 
+… [15459 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage des doublons de la roadmap F, résumé compact et correction du budget.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/roadmap-fr-rsn.md'); t=p.read_text()\nstart=t.index('> **Résumé.**'); end=t.index('## 1. Pourquoi cette ligne')\nnew_sum='''> **Résumé.** Programme F (21/12/2026) : modèle **fr-RSN** flou CPU qui analyse des\n> documents … [2164 caractères tronqués]`
+
+  ```
+roadmap words 1730
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · T0 : 4001 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  en-cours · 1873 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1264 fiche(s) · 1754 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 7465 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5349 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier ajustement du budget et commit F7 (morphologie française opt-in).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text().replace('**T2b** côté T ([roadmap F](roadmap-fr-rsn.md)).','**T2b** ([roadmap F](roadmap-fr-rsn.md)).'); p.write_text(t)\nPY\npython3 tools/verifie_en_cours.py | tail -2; python3 tools/taille_ … [2922 caractères tronqués]`

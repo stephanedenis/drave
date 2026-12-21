@@ -108,6 +108,8 @@ MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique",
                      "semantique_nu")
 EXTENSIONS_LEX_EN = ("aucune", "morphologie", "morphologie+modele")
 EXTENSION_LEX_EN_DEFAUT = "morphologie"
+EXTENSIONS_LEX_FR = ("aucune", "morphologie")
+EXTENSION_LEX_FR_DEFAUT = "aucune"
 
 # Tokenisation identique à celle de `bloc_linguistique.Heuristique._mots` (regex
 # générique Unicode : élisions françaises, mots, nombres, URL, emoji, ponctuation).
@@ -635,11 +637,24 @@ def _concentration(vec) -> float:
     return max(0.0, min(1.0, 1.0 - h / math.log(len(ATOMES))))
 
 
-def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
+def verifier_extension_lex_fr(mode: str) -> str:
+    if mode not in EXTENSIONS_LEX_FR:
+        raise RefusFrRSN("FR_RSN_EXTENSION", f"extension lexicale française inconnue : {mode!r}")
+    return mode
+
+
+def _info_contenu_fr(jetons: list[dict], degres_lex: dict,
+                     extension_lexicale_fr: str = EXTENSION_LEX_FR_DEFAUT) -> dict:
     """Calcule l'annotation floue standard et pose `pos`/`atome` sur chaque jeton."""
+    mode = verifier_extension_lex_fr(extension_lexicale_fr)
+    lexfr = None
+    if mode != "aucune":
+        from tools import fr_rsn_lex_fr as _lexfr
+        lexfr = _lexfr
     k = len(ATOMES)
     degsum = [0.0] * k
     nb = nb_connus = 0
+    ext_morph = 0
     confs: list[float] = []
     hors: list[str] = []
     for t in jetons:
@@ -662,6 +677,11 @@ def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
                     vec = degres_lex.get(low) or degres_lex.get(norm)
                     if vec is None:
                         vec = degres_lex.get(low.rstrip("’'")) or None
+                    if vec is None and lexfr is not None:
+                        resolu = lexfr.resoudre_morphologie_fr(norm, degres_lex, pos=t["pos"])
+                        if resolu is not None:
+                            vec = resolu[0]
+                            ext_morph += 1
                     if vec is None:
                         hors.append(low)
                     else:
@@ -689,13 +709,17 @@ def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
             statut[a] = "inconnu"
         else:
             statut[a] = "faux"
-    return {
+    info = {
         "degres": {a: round(v, 6) for a, v in degres_bruts.items()},
         "confiance": round(confiance, 4) if confiance is not None else None,
         "inconnu": round(inconnu, 4), "couverture": round(couverture, 4),
         "statut_l3": statut,
         "contenus": nb, "connus": nb_connus, "hors": hors,
     }
+    if mode != "aucune":
+        info["extension"] = {"mode": mode, "lexique": nb_connus - ext_morph,
+                             "morphologie": ext_morph}
+    return info
 
 
 _FERMES: dict[str, set[str]] = {}
@@ -843,14 +867,16 @@ def _unite_depuis_record(rec: dict, type_: str = "ponctuation") -> dict:
     return u
 
 
-def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
+def analyser_fr_detaille(texte: str, langue: str = "fr",
+                         extension_lexicale_fr: str = EXTENSION_LEX_FR_DEFAUT) -> tuple[dict, dict]:
     """Analyse un document français complet → (document RSN, contexte interne)."""
     if langue not in ("fr", "fra"):
         raise RefusFrRSN("FR_RSN_LANGUE", f"pack français seulement, reçu {langue!r}")
+    mode_fr = verifier_extension_lex_fr(extension_lexicale_fr)
     inst = _instrument()
     ctx = preparer_document(texte)
     jetons = ctx["jetons"]
-    info = _info_contenu_fr(jetons, inst["degres"])
+    info = _info_contenu_fr(jetons, inst["degres"], mode_fr)
 
     atomes_counts = collections.Counter()
     ordre: list[str] = []
@@ -892,6 +918,8 @@ def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
         "morphosyntaxe": morphosyntaxe,
         "linguistique": {"version": 0, "unites": unites},
     }
+    if mode_fr != "aucune":
+        annotation["extension_lexicale_fr"] = info["extension"]
     doc = rsn_codec.encoder(corps, annotation)
     refus = rsn_codec.verifier(doc)
     if refus:
@@ -900,9 +928,10 @@ def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
     return doc, ctx
 
 
-def analyser_fr(texte: str, langue: str = "fr") -> dict:
+def analyser_fr(texte: str, langue: str = "fr",
+                extension_lexicale_fr: str = EXTENSION_LEX_FR_DEFAUT) -> dict:
     """Analyse un document français complet → document RSN v0 étendu."""
-    doc, _ = analyser_fr_detaille(texte, langue)
+    doc, _ = analyser_fr_detaille(texte, langue, extension_lexicale_fr=extension_lexicale_fr)
     return doc
 
 
@@ -1157,7 +1186,8 @@ def _auto_tokenisable(raw: str) -> bool:
     return len(tm) == 1 and tm[0][0] == 0 and tm[0][1] == len(raw) and tm[0][2] == raw
 
 
-def construire_table_realisation(texte: str) -> dict:
+def construire_table_realisation(texte: str,
+                                 extension_lexicale_fr: str = EXTENSION_LEX_FR_DEFAUT) -> dict:
     """Table de réalisation `(atome, POS[, traits]) → forme` apprise sur un texte hors banc.
 
     Ne retient que des formes auto-tokenisables dont le POS recalculé est stable ;
@@ -1165,10 +1195,11 @@ def construire_table_realisation(texte: str) -> dict:
     des précisions, avec repli sur `(atome, POS)`. Complète les clés de base manquantes
     avec des mots du lexique V14 (même atome, même POS).
     """
+    mode_fr = verifier_extension_lex_fr(extension_lexicale_fr)
     inst = _instrument()
     degres_lex = inst["degres"]
     jetons, _ = parser_document(texte)
-    _info_contenu_fr(jetons, degres_lex)
+    _info_contenu_fr(jetons, degres_lex, mode_fr)
     traits_par_idx = {}
     for i, t in enumerate(jetons):
         if t["type"] == "mot" and not _est_ferme(t["pos"], t["brut"]):
@@ -2124,8 +2155,10 @@ def _ecrire_json_strict(chemin: pathlib.Path, objet) -> str:
     return texte
 
 
-def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) -> dict:
+def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None,
+            extension_lexicale_fr: str = EXTENSION_LEX_FR_DEFAUT) -> dict:
     """Banc complet fr-RSN : documents, ablations, contrôles, sonde et portabilité."""
+    mode_fr = verifier_extension_lex_fr(extension_lexicale_fr)
     docs = list(docs or DOCS_BANC)
     chemin_train = pathlib.Path(doc_entrainement or (RACINE / DOC_ENTRAINEMENT))
     if not chemin_train.is_absolute():
@@ -2134,7 +2167,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
         raise RefusFrRSN("FR_RSN_TRAIN", f"document d'entraînement introuvable : {chemin_train}")
     texte_train = chemin_train.read_text(encoding="utf-8")
     t0 = time.perf_counter()
-    table = construire_table_realisation(texte_train)
+    table = construire_table_realisation(texte_train, extension_lexicale_fr=mode_fr)
     t_table = time.perf_counter() - t0
     inst = _instrument()
     if work is not None:
@@ -2154,7 +2187,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
         texte = chemin.read_text(encoding="utf-8")
         st = _stats_texte(texte)
         t0 = time.perf_counter()
-        doc, ctx = analyser_fr_detaille(texte)
+        doc, ctx = analyser_fr_detaille(texte, extension_lexicale_fr=mode_fr)
         dt_analyse = time.perf_counter() - t0
         t_rsn = len(json.dumps(doc, ensure_ascii=False, sort_keys=True,
                                separators=(",", ":")).encode("utf-8"))
@@ -2165,7 +2198,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
         t0 = time.perf_counter()
         out = realiser_fr(doc, "complet")
         dt_real = time.perf_counter() - t0
-        doc_out = analyser_fr(out)
+        doc_out = analyser_fr(out, extension_lexicale_fr=mode_fr)
         m_complet = mesurer_rejeu(texte, out, doc, doc_out)
         m_complet["determinisme_rsn"] = (doc_out == doc)
         # ablations
@@ -2174,7 +2207,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
             t0 = time.perf_counter()
             o = realiser_fr(doc, mode)
             dt = time.perf_counter() - t0
-            d_o = analyser_fr(o)
+            d_o = analyser_fr(o, extension_lexicale_fr=mode_fr)
             mm = mesurer_rejeu(texte, o, doc, d_o)
             mm["duree_ms"] = round(dt * 1000, 3)
             ablations[mode] = mm
@@ -2183,7 +2216,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
             t0 = time.perf_counter()
             o_sem = realiser_fr(doc, mode_sem, table=table)
             dt_sem = time.perf_counter() - t0
-            d_sem = analyser_fr(o_sem)
+            d_sem = analyser_fr(o_sem, extension_lexicale_fr=mode_fr)
             m_sem = mesurer_rejeu(texte, o_sem, doc, d_sem)
             m_sem["duree_ms"] = round(dt_sem * 1000, 3)
             ablations[mode_sem] = m_sem
@@ -2193,7 +2226,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
         vide = {"chrf": 0.0, "texte_exact": False, "lignes_exactes": 0.0,
                 "structure_signature_identique": False, "role": "sortie vide"}
         texte_mel = _blocs_melanges(texte, graine=20261221)
-        doc_mel = analyser_fr(texte_mel)
+        doc_mel = analyser_fr(texte_mel, extension_lexicale_fr=mode_fr)
         out_mel = realiser_fr(doc_mel, "complet")
         mel = {
             "auto_identique": out_mel == texte_mel,
@@ -2240,6 +2273,8 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
                     "traits": len((doc["annotation"].get("morphosyntaxe") or {}).get("traits", [])),
                 },
                 "features": ctx["features"],
+                **({"extension_lexicale_fr": doc["annotation"].get("extension_lexicale_fr")}
+                   if mode_fr != "aucune" else {}),
             },
             "cout_ms": {"analyse": round(dt_analyse * 1000, 3),
                          "realisation_complet": round(dt_real * 1000, 3)},
@@ -2420,6 +2455,8 @@ def _main(argv=None) -> int:
     ap.add_argument("--mesurer-en", action="store_true", help="banc anglais (pack en)")
     ap.add_argument("--extension-lex-en", choices=EXTENSIONS_LEX_EN, default=EXTENSION_LEX_EN_DEFAUT,
                     help="extension lexicale anglaise (défaut : morphologie ; aucune pour désactiver)")
+    ap.add_argument("--extension-lex-fr", choices=EXTENSIONS_LEX_FR, default=EXTENSION_LEX_FR_DEFAUT,
+                    help="extension morphologique française opt-in (défaut : aucune)")
     ap.add_argument("--mesurer-lex-en", action="store_true",
                     help="banc F4 de l'extension lexicale anglaise (morphologie + ridge)")
     ap.add_argument("--mesurer", action="store_true", help="lancer le banc complet")
@@ -2430,7 +2467,7 @@ def _main(argv=None) -> int:
     try:
         if a.analyser:
             texte = pathlib.Path(a.analyser).read_text(encoding="utf-8")
-            doc = analyser_fr(texte, langue=a.langue)
+            doc = analyser_fr(texte, langue=a.langue, extension_lexicale_fr=a.extension_lex_fr)
             sortie = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
             if a.sortie:
                 pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
@@ -2477,7 +2514,7 @@ def _main(argv=None) -> int:
         if a.construire_table:
             p = pathlib.Path(a.construire_table)
             texte = p.read_text(encoding="utf-8")
-            table = construire_table_realisation(texte)
+            table = construire_table_realisation(texte, extension_lexicale_fr=a.extension_lex_fr)
             obj = {"schema": "fr-rsn.table-realisation", "version": 1,
                    "source": str(p), "sha256_source": _sha256_texte(texte),
                    "entrees": len(table), "table": table_serialisable(table)}
@@ -2536,7 +2573,7 @@ def _main(argv=None) -> int:
             return 0
         if a.mesurer:
             work = pathlib.Path(a.work) if a.work else None
-            res = mesurer(work=work)
+            res = mesurer(work=work, extension_lexicale_fr=a.extension_lex_fr)
             chemin = pathlib.Path(a.json)
             _ecrire_json_strict(chemin, res)
             print(f"fr-RSN · {res['agregat']}")

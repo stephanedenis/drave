@@ -148,6 +148,14 @@ codec sémantique ; l'empreinte est une intégrité, pas une signature.
   table anglaise (`germinal/en.txt`). API : `analyser_en`, `construire_table_realisation_en`,
   `mesurer_en` ; CLI : `--analyser-en`, `--construire-table-en`, `--mesurer-en`. Le pack
   français n'est pas lu par le pack anglais.
+- **Extension morphologique française (F7, opt-in)** : `extension_lexicale_fr="aucune"`
+  par défaut (F1b/F1c/F2/T2 inchangés) ; `"morphologie"` essaie pluriel/féminin
+  (`NOUN/ADJ`), adverbes `-ment`, conjugaisons (`VERB`), `-é/-ant` (`ADJ/VERB`) selon le
+  POS heuristique et reprend le vecteur V14 exact de la base au lexique V14 (fermés
+  exclus, base en `qu` refusée). CLI : `--extension-lex-fr {aucune,morphologie}`, banc :
+  `tools/fr_rsn_lex_fr.py --evaluer`. Résultats : `reports/rapport-fr-rsn-lex-fr.md`
+  (T2 FR légèrement positif, F1b sémantique légèrement négatif et hash UDHR perdu → non
+  activé par défaut ; F7-bis).
 - **Extension lexicale anglaise (F4/F4-bis/F6)** : **`"morphologie"` est le défaut depuis
   F4-bis**, enrichi par la **dérivation F6 contrôlée par POS** : flexions (possessif,
   pluriel, passé, participe, adverbe) + dérivations noms (`-ness/-ity/-ment/-ation/-tion/-sion`)
