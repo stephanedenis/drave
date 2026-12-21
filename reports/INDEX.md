@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1247 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1248 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -502,6 +502,7 @@
 | [rapport-mode-listes.md](rapport-mode-listes.md) | Drave — « mode listes » : exécuter sans GPU |
 | [rapport-mode4-lot-listes.md](rapport-mode4-lot-listes.md) | Mode 4 — le lot en listes : ÷2,3 sur les octets, et ce qu'il coûte |
 | [rapport-modele-drave.md](rapport-modele-drave.md) | DÉVELOPPER UN MODÈLE **NATIF DRAVE** — étude, et le plan pour le mesurer |
+| [rapport-modele-fr-rsn-v1.md](rapport-modele-fr-rsn-v1.md) | FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 40,82) |
 | [rapport-modele-fr-rsn.md](rapport-modele-fr-rsn.md) | FR-RSN — le modèle linguistique français en logique floue (CPU) : analyse fr→RSN→fr de documents complets |
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
 | [rapport-modele-moteur.md](rapport-modele-moteur.md) | Le modèle produit ici tourne dans Drave — et se découpe |

@@ -67,7 +67,7 @@ if str(RACINE) not in sys.path:
 from tools import rsn_codec  # noqa: E402
 from tools.llm.mesure import chrf  # noqa: E402
 
-VERSION_MODELE = "fr-rsn/0"
+VERSION_MODELE = "fr-rsn/1"
 ATOMES = [s for s, _ in rsn_codec.ATOMES]
 TAU_VRAI = 0.01                    # seuil Ł3 mesuré (flou-calibration, N6.2c)
 GRAND = 1e9                        # borne haute des trapèzes à plateau ouvert
@@ -94,7 +94,8 @@ TYPES_BLOCS = ("code", "tableau", "liste", "titre", "citation", "vers", "dialogu
                "paragraphe")
 DIMENSIONS_STYLE = ("vers", "dialogue", "technique", "prose_dense", "exclamatif",
                     "interrogatif", "narration")
-MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique")
+MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique",
+                     "semantique_nu")
 
 # Tokenisation identique à celle de `bloc_linguistique.Heuristique._mots` (regex
 # générique Unicode : élisions françaises, mots, nombres, URL, emoji, ponctuation).
@@ -671,6 +672,152 @@ def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
     }
 
 
+_FERME = None
+
+
+def _vocabulaire_ferme() -> set[str]:
+    """Mots grammaticaux fermés du pack français (repris de `bloc_linguistique`)."""
+    global _FERME
+    if _FERME is None:
+        try:
+            from tools.bloc_linguistique import POS_FERME
+            mots = set()
+            for classes in POS_FERME.get("fr", {}).values():
+                mots.update(w.lower() for w in classes)
+            _FERME = mots
+        except Exception:
+            _FERME = set(STOPWORDS_FR)
+    return _FERME
+
+
+def _est_ferme(pos: str, raw: str) -> bool:
+    """Vrai pour un mot grammatical fermé (déterminant, préposition, pronom, conjonction,
+    auxiliaire, ou mot de la liste fermée française)."""
+    low = raw.lower().strip("’'")
+    if pos in ("DET", "PREP", "PRON", "CONJ", "AUX"):
+        return True
+    return low in _vocabulaire_ferme()
+
+
+_MOTS_PLURIELS = {
+    "les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "plusieurs",
+    "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "aux",
+    "quelques", "certains", "certaines", "divers", "diverses",
+}
+_DET_FEMININ = {"la", "une", "cette", "ma", "ta", "sa"}
+_DET_MASCULIN = {"le", "un", "ce", "cet", "mon", "ton", "son", "du", "au"}
+_SUFFIXES_FEMININS = ("e", "tion", "sion", "té", "tés", "ité", "ités", "ance", "ence",
+                      "esse", "ette", "elle", "ine", "ure", "ude", "ade", "ie", "ée",
+                      "ées", "euse", "euses", "trice", "trices")
+_SUFFIXES_PARTICIPE = ("é", "ée", "és", "ées", "i", "ie", "is", "it", "u", "ue", "us",
+                       "ues", "ert", "erte")
+
+
+def _traits_morpho(jetons: list[dict], i: int) -> dict:
+    """Traits morphologiques abstraits d'un mot (nombre/genre pour NOM/ADJ, mode verbal).
+
+    Heuristique déclarée, calculée sur la surface et le contexte gauche immédiat ; elle
+    sert uniquement à choisir une forme dans la table de réalisation, jamais à stocker
+    la forme elle-même.
+    """
+    t = jetons[i]
+    if t.get("type") != "mot" or not t.get("pos"):
+        return {}
+    pos = t["pos"]
+    raw = t["brut"]
+    low = raw.lower()
+    if low.endswith(("’", "'")):
+        return {}
+    norm = low.replace("’", "'")
+    if pos in ("NOUN", "ADJ"):
+        # contexte gauche : le dernier mot non ponctuation avant i
+        prev = ""
+        for j in range(i - 1, max(-1, i - 4), -1):
+            tj = jetons[j]
+            if tj.get("type") == "ponctuation":
+                continue
+            prev = tj["brut"].lower().replace("’", "'")
+            break
+        if prev in _MOTS_PLURIELS:
+            n = "p"
+        elif norm.endswith(("s", "x", "z")) and len(norm) >= 2:
+            n = "p"
+        else:
+            n = "s"
+        if prev in _DET_FEMININ or norm.endswith(_SUFFIXES_FEMININS):
+            g = "f"
+        elif prev in _DET_MASCULIN:
+            g = "m"
+        else:
+            g = "m"
+        return {"n": n, "g": g}
+    if pos == "VERB":
+        if norm.endswith(("er", "ir", "re", "oir")):
+            mode = "inf"
+        elif norm.endswith(_SUFFIXES_PARTICIPE):
+            mode = "part"
+        elif norm.endswith("ant"):
+            mode = "ppres"
+        elif norm.endswith(("ais", "ait", "aient", "ions", "iez")):
+            mode = "imp"
+        elif norm.endswith(("ai", "as", "a", "ons", "ez", "ent", "es", "e", "s", "t", "d")):
+            mode = "pres"
+        else:
+            mode = "autre"
+        return {"m": mode}
+    return {}
+
+
+def _chaine_traits(tr: dict) -> str:
+    return ";".join(f"{k}={tr[k]}" for k in sorted(tr))
+
+
+def _morphosyntaxe_et_ponctuation(jetons: list[dict]) -> tuple[dict, dict]:
+    """Couches universelles/linguistiques sans formes de contenu : ponctuation exacte
+    (avec marques typographiques) et morphosyntaxe (mots fermés + traits abstraits)."""
+    ponct, ferme, traits = [], [], []
+    for i, t in enumerate(jetons):
+        typ = t["type"]
+        if typ == "ponctuation":
+            rec = {"i": i, "f": t["forme"]}
+            if t["style_typ"] == "guillemets":
+                rec["st"] = "g"
+                rec["or"] = t["orient"]
+            elif t["style_typ"] == "tiret":
+                rec["st"] = "t"
+            ponct.append(rec)
+            continue
+        if typ != "mot":
+            continue
+        if _est_ferme(t["pos"], t["brut"]):
+            rec = {"i": i, "f": t["forme"]}
+            if t["style_apos"]:
+                rec["a"] = 1
+            ferme.append(rec)
+        else:
+            tr = _traits_morpho(jetons, i)
+            if tr:
+                rec = {"i": i}
+                rec.update(tr)
+                traits.append(rec)
+    return ({"version": 0, "jetons": ponct},
+            {"version": 0, "ferme": ferme, "traits": traits})
+
+
+def _unite_depuis_record(rec: dict, type_: str = "ponctuation") -> dict:
+    u = {"forme": rec.get("f", ""), "type": type_, "pos": "PONCT" if type_ == "ponctuation" else "",
+         "atome": "·"}
+    st = rec.get("st")
+    if st == "g":
+        u["style_typ"] = "guillemets"
+        u["orient"] = rec.get("or")
+    elif st == "t":
+        u["style_typ"] = "tiret"
+    if rec.get("a"):
+        u["style_apos"] = True
+    return u
+
+
 def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
     """Analyse un document français complet → (document RSN, contexte interne)."""
     if langue not in ("fr", "fra"):
@@ -705,6 +852,7 @@ def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
         "ordre": "".join(ordre),
         "niveaux": niveaux,
     }
+    ponctuation, morphosyntaxe = _morphosyntaxe_et_ponctuation(jetons)
     annotation = {
         "degres": info["degres"],
         "confiance": info["confiance"],
@@ -715,6 +863,8 @@ def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
         "modele": VERSION_MODELE,
         "structure": _structure_rsn(ctx["lignes"], ctx["blocs"]),
         "style": ctx["style"],
+        "ponctuation": ponctuation,
+        "morphosyntaxe": morphosyntaxe,
         "linguistique": {"version": 0, "unites": unites},
     }
     doc = rsn_codec.encoder(corps, annotation)
@@ -778,19 +928,32 @@ def _normaliser_table(table) -> dict:
         raise RefusFrRSN("FR_RSN_TABLE", "table de réalisation attendue (objet)")
     out = {}
     for k, v in table.items():
-        if isinstance(k, (tuple, list)) and len(k) == 2:
-            cle = (str(k[0]), str(k[1]))
+        if isinstance(k, (tuple, list)) and len(k) in (2, 3):
+            cle = tuple(str(x) for x in k)
         elif isinstance(k, str) and "|" in k:
-            cle = tuple(k.split("|", 1))
+            parts = k.split("|")
+            if len(parts) not in (2, 3):
+                raise RefusFrRSN("FR_RSN_TABLE", f"clé de table invalide : {k!r}")
+            cle = tuple(parts)
         else:
             raise RefusFrRSN("FR_RSN_TABLE", f"clé de table invalide : {k!r}")
+        if len(cle) == 2:
+            cle = (cle[0], cle[1], "")
         if not isinstance(v, str) or not v:
             raise RefusFrRSN("FR_RSN_TABLE", f"forme invalide pour {cle!r}")
         out[cle] = v
     return out
 
 
-def _forme_table(atom: str, pos: str, table: dict) -> str:
+def _forme_table(atom: str, pos: str, table: dict, traits: str = "") -> str:
+    cles = []
+    if traits:
+        cles.append((atom, pos, traits))
+    cles.extend(((atom, pos, ""), (atom, "NOUN", ""), ("·", pos, ""), ("·", "NOUN", "")))
+    for cle in cles:
+        if cle in table:
+            return table[cle]
+    # compatibilité avec une table ancienne à clés (atome, POS)
     for cle in ((atom, pos), (atom, "NOUN"), ("·", pos), ("·", "NOUN")):
         if cle in table:
             return table[cle]
@@ -817,13 +980,65 @@ def realiser_fr(doc: dict, mode: str = "complet", table=None) -> str:
     traits = _traits_effectifs(ann, mode)
     unite = traits.get("indentation_unite", "")
 
-    if mode == "semantique":
+    if mode in ("semantique", "semantique_nu"):
         struct = ann.get("structure")
         if not isinstance(struct, dict) or not isinstance(struct.get("lignes"), list):
             raise RefusFrRSN("FR_RSN_STRUCTURE", "structure absente pour le mode sémantique")
         table_n = _normaliser_table(table) if table is not None else None
         if table_n is None:
             raise RefusFrRSN("FR_RSN_TABLE", "table absente pour le mode sémantique")
+        if mode == "semantique_nu":
+            out = []
+            vus = set()
+            for l in struct["lignes"]:
+                if not isinstance(l, dict):
+                    raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne invalide")
+                idxs = l.get("jetons", [])
+                espaces = l.get("espaces", [])
+                fin = l.get("fin", "")
+                indent = int(l.get("indent", 0) or 0)
+                if (not isinstance(idxs, list) or not isinstance(espaces, list)
+                        or len(espaces) != len(idxs) + 1):
+                    raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne malformée")
+                s = (unite * indent) if (unite and indent > 0) else ""
+                if not idxs:
+                    s += espaces[0] if espaces else ""
+                else:
+                    formes = []
+                    for idx in idxs:
+                        if not isinstance(idx, int) or idx < 0 or idx >= len(ordre):
+                            raise RefusFrRSN("FR_RSN_CORPS", f"indice de jeton hors corps : {idx!r}")
+                        if idx in vus:
+                            raise RefusFrRSN("FR_RSN_CORPS", f"jeton référencé deux fois : {idx}")
+                        vus.add(idx)
+                        formes.append(_forme_table(ordre[idx], niveaux[idx], table_n))
+                    s += " ".join(formes)
+                out.append(s + fin)
+            if vus != set(range(len(ordre))):
+                raise RefusFrRSN("FR_RSN_CORPS", "jetons non référencés par la structure")
+            return "".join(out)
+        ponct_map: dict[int, dict] = {}
+        ferme_map: dict[int, dict] = {}
+        traits_map: dict[int, str] = {}
+        if mode == "semantique":
+            lay_p = ann.get("ponctuation")
+            if isinstance(lay_p, dict) and isinstance(lay_p.get("jetons"), list):
+                for rec in lay_p["jetons"]:
+                    if isinstance(rec, dict) and isinstance(rec.get("i"), int):
+                        ponct_map[rec["i"]] = rec
+            lay_m = ann.get("morphosyntaxe")
+            if isinstance(lay_m, dict):
+                if isinstance(lay_m.get("ferme"), list):
+                    for rec in lay_m["ferme"]:
+                        if isinstance(rec, dict) and isinstance(rec.get("i"), int):
+                            ferme_map[rec["i"]] = rec
+                if isinstance(lay_m.get("traits"), list):
+                    for rec in lay_m["traits"]:
+                        if isinstance(rec, dict) and isinstance(rec.get("i"), int):
+                            tr = {k: v for k, v in rec.items() if k != "i" and isinstance(v, str)}
+                            if tr:
+                                traits_map[rec["i"]] = _chaine_traits(tr)
+        vus = set()
         out = []
         for l in struct["lignes"]:
             if not isinstance(l, dict):
@@ -832,19 +1047,35 @@ def realiser_fr(doc: dict, mode: str = "complet", table=None) -> str:
             espaces = l.get("espaces", [])
             fin = l.get("fin", "")
             indent = int(l.get("indent", 0) or 0)
-            if not isinstance(idxs, list) or not isinstance(espaces, list) or len(espaces) != len(idxs) + 1:
+            if (not isinstance(idxs, list) or not isinstance(espaces, list)
+                    or len(espaces) != len(idxs) + 1):
                 raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne malformée")
             s = (unite * indent) if (unite and indent > 0) else ""
-            if not idxs:
-                s += espaces[0] if espaces else ""
-            else:
-                formes = []
-                for idx in idxs:
-                    if not isinstance(idx, int) or idx < 0 or idx >= len(ordre):
-                        raise RefusFrRSN("FR_RSN_CORPS", f"indice de jeton hors corps : {idx!r}")
-                    formes.append(_forme_table(ordre[idx], niveaux[idx], table_n))
-                s += " ".join(formes)
-            out.append(s + fin)
+            for k, idx in enumerate(idxs):
+                if not isinstance(idx, int) or idx < 0 or idx >= len(ordre):
+                    raise RefusFrRSN("FR_RSN_CORPS", f"indice de jeton hors corps : {idx!r}")
+                if idx in vus:
+                    raise RefusFrRSN("FR_RSN_CORPS", f"jeton référencé deux fois : {idx}")
+                vus.add(idx)
+                s += espaces[k]
+                if mode == "semantique" and idx in ponct_map:
+                    s += _rendre_forme(_unite_depuis_record(ponct_map[idx]), traits)
+                elif mode == "semantique" and idx in ferme_map:
+                    rec = ferme_map[idx]
+                    f = rec.get("f", "")
+                    if not isinstance(f, str) or not f:
+                        raise RefusFrRSN("FR_RSN_MORPHOSYNTAXE", f"mot fermé invalide : {rec!r}")
+                    if rec.get("a"):
+                        f = f.replace("'", traits["apostrophe"])
+                    s += f
+                else:
+                    s += _forme_table(ordre[idx], niveaux[idx], table_n,
+                                      traits_map.get(idx, "") if mode == "semantique" else "")
+            s += espaces[len(idxs)] + fin
+            out.append(s)
+        if vus != set(range(len(ordre))):
+            manquants = sorted(set(range(len(ordre))) - vus)[:8]
+            raise RefusFrRSN("FR_RSN_CORPS", f"jetons non référencés par la structure : {manquants}")
         return "".join(out)
 
     ling = ann.get("linguistique")
@@ -897,43 +1128,44 @@ def _auto_tokenisable(raw: str) -> bool:
 
 
 def construire_table_realisation(texte: str) -> dict:
-    """Table de réalisation `(atome, POS) → forme` apprise sur un texte hors banc.
+    """Table de réalisation `(atome, POS[, traits]) → forme` apprise sur un texte hors banc.
 
     Ne retient que des formes auto-tokenisables dont le POS recalculé est stable ;
-    complète les clés manquantes avec des mots du lexique V14 (même atome, même POS).
+    les clés à traits (`n=p;g=f` pour les noms/adjectifs, `m=pres` pour les verbes) sont
+    des précisions, avec repli sur `(atome, POS)`. Complète les clés de base manquantes
+    avec des mots du lexique V14 (même atome, même POS).
     """
     inst = _instrument()
     degres_lex = inst["degres"]
     jetons, _ = parser_document(texte)
-    cnt: dict[tuple[str, str], collections.Counter] = collections.defaultdict(collections.Counter)
-    for t in jetons:
+    _info_contenu_fr(jetons, degres_lex)
+    traits_par_idx = {}
+    for i, t in enumerate(jetons):
+        if t["type"] == "mot" and not _est_ferme(t["pos"], t["brut"]):
+            tr = _traits_morpho(jetons, i)
+            if tr:
+                traits_par_idx[i] = _chaine_traits(tr)
+    cnt: dict[tuple, collections.Counter] = collections.defaultdict(collections.Counter)
+    for i, t in enumerate(jetons):
         raw, typ = t["brut"], t["type"]
         if not _auto_tokenisable(raw):
             continue
-        if typ == "ponctuation":
-            pos = "PONCT"
-        elif typ in ("url", "emoji"):
-            pos = "SYM"
-        else:
-            pos = _pos_fr(raw)
-        if typ == "mot":
-            low = raw.lower()
-            if low.endswith(("’", "'")):
-                continue
-            norm = low.replace("’", "'")
-            if len(norm) < 2 or norm in STOPWORDS_FR:
-                atom = "·"
-            else:
-                vec = degres_lex.get(low) or degres_lex.get(norm)
-                atom = ATOMES[max(range(len(ATOMES)), key=lambda i: (vec[i], -i))] if vec is not None else "·"
-        else:
-            atom = "·"
+        pos = t["pos"] if t["pos"] else ("PONCT" if typ == "ponctuation" else "SYM")
+        # POS de contrôle recalculé pour les mots (stabilité de la table)
+        if typ == "mot" and _pos_fr(raw) != pos:
+            continue
+        if typ == "ponctuation" and pos != "PONCT":
+            continue
+        atom = t["atome"] or "·"
         cnt[(atom, pos)][raw] += 1
+        feats = traits_par_idx.get(i)
+        if feats:
+            cnt[(atom, pos, feats)][raw] += 1
     table = {}
     for k, c in cnt.items():
         best = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
         table[k] = best
-    # Complément déterministe depuis le lexique V14 pour les clés manquantes.
+    # Complément déterministe depuis le lexique V14 pour les clés de base manquantes.
     par_cle: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
     for mot in sorted(degres_lex):
         if not mot.isalpha() or len(mot) < 2 or not _auto_tokenisable(mot):
@@ -948,7 +1180,11 @@ def construire_table_realisation(texte: str) -> dict:
 
 
 def table_serialisable(table: dict) -> dict:
-    return {f"{k[0]}|{k[1]}": v for k, v in sorted(table.items())}
+    out = {}
+    for k, v in sorted(table.items(), key=lambda kv: tuple(str(x) for x in kv[0])):
+        cle = f"{k[0]}|{k[1]}" + (f"|{k[2]}" if len(k) > 2 and k[2] else "")
+        out[cle] = v
+    return out
 
 
 def charger_table(chemin) -> dict:
@@ -1286,14 +1522,15 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
             mm = mesurer_rejeu(texte, o, doc, d_o)
             mm["duree_ms"] = round(dt * 1000, 3)
             ablations[mode] = mm
-        # mode sémantique : aucune forme lexicale
-        t0 = time.perf_counter()
-        o_sem = realiser_fr(doc, "semantique", table=table)
-        dt_sem = time.perf_counter() - t0
-        d_sem = analyser_fr(o_sem)
-        m_sem = mesurer_rejeu(texte, o_sem, doc, d_sem)
-        m_sem["duree_ms"] = round(dt_sem * 1000, 3)
-        ablations["semantique"] = m_sem
+        # modes sémantiques : sans formes de contenu
+        for mode_sem in ("semantique", "semantique_nu"):
+            t0 = time.perf_counter()
+            o_sem = realiser_fr(doc, mode_sem, table=table)
+            dt_sem = time.perf_counter() - t0
+            d_sem = analyser_fr(o_sem)
+            m_sem = mesurer_rejeu(texte, o_sem, doc, d_sem)
+            m_sem["duree_ms"] = round(dt_sem * 1000, 3)
+            ablations[mode_sem] = m_sem
         # contrôles
         copie = {"chrf": 100.0, "texte_exact": True, "lignes_exactes": 1.0,
                  "structure_signature_identique": True, "role": "plafond trivial (identité)"}
@@ -1341,6 +1578,11 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
                     for k in ("vrai", "inconnu", "faux")
                 },
                 "style_degres": deg_style, "style_traits": traits,
+                "couches": {
+                    "ponctuation": len((doc["annotation"].get("ponctuation") or {}).get("jetons", [])),
+                    "ferme": len((doc["annotation"].get("morphosyntaxe") or {}).get("ferme", [])),
+                    "traits": len((doc["annotation"].get("morphosyntaxe") or {}).get("traits", [])),
+                },
                 "features": ctx["features"],
             },
             "cout_ms": {"analyse": round(dt_analyse * 1000, 3),
@@ -1363,6 +1605,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
         "chrf_sans_style_macro": moyenne([d["rejeu"]["ablations"]["sans_style"]["chrf"] for d in docs_res]),
         "chrf_sans_structure_macro": moyenne([d["rejeu"]["ablations"]["sans_structure"]["chrf"] for d in docs_res]),
         "chrf_semantique_macro": moyenne([d["rejeu"]["ablations"]["semantique"]["chrf"] for d in docs_res]),
+        "chrf_semantique_nu_macro": moyenne([d["rejeu"]["ablations"]["semantique_nu"]["chrf"] for d in docs_res]),
         "texte_exact_complet": sum(1 for d in docs_res if d["rejeu"]["complet"]["texte_exact"]),
         "documents": len(docs_res),
         "rsn_valides": sum(1 for d in docs_res if d["rsn"]["refus"] == []),
@@ -1374,10 +1617,18 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
             1 for d in docs_res if d["rejeu"]["ablations"]["sans_structure"]["structure_lignes_identique"]),
         "structure_lignes_semantique": sum(
             1 for d in docs_res if d["rejeu"]["ablations"]["semantique"]["structure_lignes_identique"]),
+        "structure_lignes_semantique_nu": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["semantique_nu"]["structure_lignes_identique"]),
         "blocs_signature_complet": sum(
             1 for d in docs_res if d["rejeu"]["complet"]["blocs_signature_identique"]),
         "blocs_signature_semantique": sum(
             1 for d in docs_res if d["rejeu"]["ablations"]["semantique"]["blocs_signature_identique"]),
+        "blocs_signature_semantique_nu": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["semantique_nu"]["blocs_signature_identique"]),
+        "miroir_hash_semantique": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["semantique"]["hash_identique"]),
+        "miroir_hash_semantique_nu": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["semantique_nu"]["hash_identique"]),
         "structure_signature_complet": sum(
             1 for d in docs_res if d["rejeu"]["complet"]["structure_signature_identique"]),
         "miroir_hash_complet": sum(
@@ -1436,7 +1687,7 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
         chevauchements[doc_id] = len(ls & lignes_train)
 
     res = {
-        "schema": "drave.fr-rsn", "version": 1,
+        "schema": "drave.fr-rsn", "version": 2,
         "date": __import__("datetime").date.today().isoformat(),
         "modele": VERSION_MODELE,
         "dispositif": {
@@ -1477,8 +1728,10 @@ def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) 
             "Quatre documents français, un par genre : les chiffres décrivent ce banc, pas le français entier.",
             "Le mode complet est réversible par construction (formes lexicales dans l'annotation) : "
             "c'est un test de non-perte des couches, pas une compréhension sémantique.",
-            "Le mode sémantique réalise (atome, POS) par la forme la plus fréquente : il mesure la "
-            "perte lexicale du squelette RSN, pas une génération libre.",
+            "Le mode semantique lit structure, style, ponctuation et morphosyntaxe fermée (déterminants, "
+            "prépositions, pronoms, conjonctions, auxiliaires) mais aucune forme de mot de contenu : "
+            "les mots de contenu viennent de la table (atome, POS, traits) ; semantique_nu ne lit ni "
+            "ponctuation ni morphosyntaxe (squelette atome|POS seul).",
             "La sonde de style est fermée sur 4 documents et 8 chunks par document ; les chunks "
             "viennent des mêmes documents que l'entraînement.",
             "La couverture lexicale V14 reste partielle (mots hors lexique → inconnu) et la "

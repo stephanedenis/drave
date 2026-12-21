@@ -1,6 +1,6 @@
 # fr-RSN — le modèle linguistique français en logique floue (CPU)
 
-> **Ce que cette page est.** La **spécification** du modèle `fr-rsn/0` : son contrat d'entrée/
+> **Ce que cette page est.** La **spécification** du modèle `fr-rsn/1` : son contrat d'entrée/
 > sortie, ses **trois couches** (structure et style universelles, linguistique française), son
 > extension d'annotation de la RSN v0 et son API. Les **mesures** et les contrôles sont dans
 > [`reports/rapport-modele-fr-rsn.md`](../../reports/rapport-modele-fr-rsn.md) ; le code est
@@ -17,6 +17,8 @@ une autre langue** :
 |---|---|---|
 | **structure** | **non** | lignes, espaces, blocs (titre, paragraphe, vers, dialogue, liste, tableau, code, citation), segmentation des lignes vides, typage **flou** des blocs |
 | **style** | **non** (traits typographiques de la mise en page) | sept degrés flous (vers, dialogue, technique, prose dense, exclamatif, interrogatif, narration) + traits réversibles (apostrophe, guillemets, tiret, unité d'indentation) |
+| **ponctuation** | **non** | jetons de ponctuation exacts (canoniques + marques de guillemets/tirets) pour la réalisation |
+| **morphosyntaxe** | **oui** (`fr`) | mots grammaticaux fermés (déterminants, prépositions, pronoms, conjonctions, auxiliaires) et traits abstraits des mots de contenu (nombre/genre, mode verbal) |
 | **linguistique** | **oui** (`fr`) | tokens et POS, mots de contenu, atomes V14 flous, couverture/`inconnu`/confiance/Ł3, unités de réalisation |
 
 La RSN v0 (`docs/implantation/format-rsn.md`) est **inchangée** : ses six clés, son corps
@@ -53,14 +55,20 @@ Le document reste un **RSN v0** valide (`format`, `version`, `corps`, `annotatio
 - **annotation standard** : `degres` (14 atomes, somme 1), `confiance` (concentration moyenne
   des distributions par mot, 0 pour un inconnu, `null` sans mot de contenu), `inconnu`,
   `couverture`, `langue` (`fra`), `statut_l3` (14 symboles).
-- **extension `fr-rsn/0`** (clés ajoutées à l'annotation, hors hash) :
-  - `modele`: `"fr-rsn/0"` ;
+- **extension `fr-rsn/1`** (clés ajoutées à l'annotation, hors hash) :
+  - `modele`: `"fr-rsn/1"` ;
   - `structure`: `{version: 0, lignes: [{jetons, espaces, fin, indent}], blocs: [{id, debut,
     fin, type, degres}]}` — lignes avec indices de jetons, `espaces` (n+1 chaînes d'espaces
     entre/autour des jetons), terminaison `fin`, niveau d'indentation `indent` (unités de
     `style.traits.indentation_unite`) ; blocs en demi-ouverts `[debut, fin)` sur les lignes ;
   - `style`: `{degres: {7 dimensions}, traits: {apostrophe, guillemets: {ouvrant, fermant},
     tiret, indentation_unite}}` ;
+  - `ponctuation`: `{version: 0, jetons: [{i, f, st?, or?}]}` — jetons de ponctuation exacts
+    par indice ; `st` (`g` guillemets, `t` tiret) et `or` (`o`/`f`) portent la marque
+    typographique à restaurer via `style.traits` ;
+  - `morphosyntaxe`: `{version: 0, ferme: [{i, f, a?}], traits: [{i, n?, g?, m?}]}` — mots
+    grammaticaux fermés (forme canonique + marque d'apostrophe `a`) et traits abstraits des
+    mots de contenu (nombre/genre pour NOM/ADJ, mode verbal pour VERBE) ;
   - `linguistique`: `{version: 0, unites: [{forme, type, pos, atome, style_typ?, orient?,
     style_apos?}]}` — chaque unité porte sa forme canonique (apostrophe majoritaire mise sous
     `'`, guillemets majoritaires sous `"`, tiret sous `-`), son type (`mot`, `nombre`,
@@ -81,12 +89,14 @@ nommément (`RefusFrRSN`, code) :
 | `complet` | structure + style + linguistique | le texte source exact (non-perte des couches) |
 | `sans_style` | structure + linguistique, traits neutres | texte sans indentation, apostrophes `'`, guillemets `"`, tiret `-` |
 | `sans_structure` | linguistique + style | les jetons réalisés en une seule ligne (sans mise en page) |
-| `semantique` | corps (`ordre`, `niveaux`) + structure + style + **table** | chaque `(atome, POS)` réalisé par la forme de la table, une espace entre unités, sans `linguistique.unites` |
+| `semantique` | corps (`ordre`, `niveaux`) + structure + style + **`ponctuation`** + **`morphosyntaxe` fermée** + **table à traits** | ponctuation et mots fermés restaurés depuis l'annotation ; chaque mot de contenu réalisé par la forme de la table `(atome, POS, traits)` ; **aucune** forme de mot de contenu lue dans `linguistique.unites` |
+| `semantique_nu` | corps + structure + style + **table de base** | ablation : chaque `(atome, POS)` réalisé par la forme de base, sans ponctuation ni morphosyntaxe (squelette RSN seul) |
 
-**Table de réalisation** : `construire_table_realisation(texte)` choisit, par `(atome, POS)`,
-la forme brute la plus fréquente parmi les jetons **auto-tokenisables** dont le POS recalculé
-est stable ; elle complète les clés manquantes par des mots du lexique V14 (même atome, même
-POS). Elle est sérialisable (`table_serialisable` → clés `"atome|POS"`), rechargeable
+**Table de réalisation** : `construire_table_realisation(texte)` choisit, par `(atome, POS)`
+et par clé à traits `(atome, POS, n=…;g=… ou m=…)`, la forme brute la plus fréquente parmi les
+jetons **auto-tokenisables** dont le POS recalculé est stable ; elle complète les clés de base
+manquantes par des mots du lexique V14 (même atome, même POS). Elle est sérialisable
+(`table_serialisable` → clés `"atome|POS"` ou `"atome|POS|traits"`), rechargeable
 (`charger_table`) et refusable (`FR_RSN_TABLE`). Dans le banc, elle est apprise sur
 `data/livres_paralleles/germinal/fr.txt`, **hors banc**.
 
@@ -122,8 +132,10 @@ invalide, hash faux), `FR_RSN_MODE`, `FR_RSN_STRUCTURE`, `FR_RSN_LINGUISTIQUE`,
   et saute le corps/annotation V14 ; la structure, le style et la réalisation typographique
   restent les mêmes.
 - **Ce que le modèle ne fait pas** : prédire le mot suivant, apprendre des poids, produire
-  une traduction, ou reconstruire le sens sans formes lexicales au-delà du squelette
-  `atome|POS`. Le mode `semantique` est une **borne basse** mesurée, pas un générateur.
+  une traduction, ou reconstruire le lexique sans formes de contenu. Le mode `semantique`
+  restaure la grammaire fermée et la ponctuation mais réalise les mots de contenu depuis une
+  table `(atome, POS, traits)` de 103 entrées : c'est une **borne basse** mesurée, pas un
+  générateur. `semantique_nu` isole le squelette `atome|POS`.
 - **Limites de format** : l'extension `structure/style/linguistique` vit dans l'annotation
   (les lecteurs RSN v0 la tolèrent) ; le corps reste petit mais le JSON complet est plus
   gros que la source (ratio 14–24× sur le banc). Un codec binaire compact est un travail
@@ -131,7 +143,8 @@ invalide, hash faux), `FR_RSN_MODE`, `FR_RSN_STRUCTURE`, `FR_RSN_LINGUISTIQUE`,
 
 ## 7. Voir aussi
 
-- [La fiche de résultat](../../reports/rapport-modele-fr-rsn.md) · [le JSON](../../reports/fr-rsn.json)
+- [La fiche F0](../../reports/rapport-modele-fr-rsn.md) · [le JSON F0](../../reports/fr-rsn.json)
+- [La fiche F1b](../../reports/rapport-modele-fr-rsn-v1.md) · [le JSON F1b](../../reports/fr-rsn-v1.json)
 - [Le format RSN v0](format-rsn.md) · [les trois mondes](../theorie/trois-mondes.md)
 - [Roadmap F](../pilotage/roadmap-fr-rsn.md) · [En-cours](../pilotage/en-cours.md)
 - [`tools/fr_rsn.py`](../../tools/fr_rsn.py) · [`tools/tests/test_fr_rsn.py`](../../tools/tests/test_fr_rsn.py)

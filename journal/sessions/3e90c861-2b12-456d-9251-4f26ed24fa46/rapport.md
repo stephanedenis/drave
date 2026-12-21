@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 0.6 h |
-| Tours | 1 |
-| Messages | 88 |
-| Appels d'outils | 169 |
-| Fichiers touchés | 5 |
-| Commandes | 130 |
+| Durée | 3.8 h |
+| Tours | 2 |
+| Messages | 108 |
+| Appels d'outils | 194 |
+| Fichiers touchés | 6 |
+| Commandes | 153 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -23,10 +23,14 @@
 … [80 caractères tronqués]
 - **complete** — Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles négatifs et ablati
 … [80 caractères tronqués]
+- **create** — Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSO
+… [43 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — travaille sur un modèle linguistique fr-rsn en logique floue pour cpu
+
+**Tour 2** — continue en autonomie jusqu'à 18h
 
 ## 2. Déroulé, étape par étape
 
@@ -90,6 +94,30 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 *Note : une autre session a
 … [81 caractères tronqués]
 
+### Tour 2 — continue en autonomie jusqu'à 18h
+
+*25 appels d'outils.* Actions notables :
+
+- bash — Check time, repository status, and state freshness
+- bash — Read session plan and fr-RSN roadmap
+- bash — Inspect concurrent worktree changes and today's journal
+- bash — Inspect new concurrent session and current state
+- bash — Check time and current fr-RSN results
+- bash — Inspect fr_rsn API for next improvements
+- create_goal
+- bash — Check Panini English decomposer assets availability
+- bash — Test English decomposer availability and output
+- bash — Read current analysis and realization code for patching
+- bash — Add punctuation and morphosyntax layers to analyzer
+- bash — Patch realization table and semantic decoder
+- bash — Read benchmark section to add semantique_nu
+- bash — Add semantique_nu metrics to benchmark
+- … et 11 autres
+
+**Synthèse produite :**
+
+⏵ Commit F1b : fr-rsn/1, sémantique 40,82, 14 tests.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -101,6 +129,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn.md` | 1 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/fr-rsn.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-fr-rsn.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn-v1.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -144,7 +173,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 90 autres
+- … et 113 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -272,7 +301,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ## 5. Erreurs rencontrées
 
-7 sorties en erreur ou divergentes. Les premières :
+8 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
@@ -281,8 +310,10 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** : [stderr] /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lexique_v14.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexiqu
 - **T1** : en-cours · 2080 mots · 7 sections · 4 session(s) · 9 puces · 5 questions   ❌ 1 anomalie(s) :      · 2080 mots > budget 2 000 [exit code: 1]
 - **T1** : # Références de non-régression  > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière > passe complète : **21/12 (04 h 10 → 06 h 16) — 115 portes, 112 vertes
+- **T2** : M docs/implantation/fr-rsn.md  M docs/pilotage/capacites.md  M docs/pilotage/en-cours.md  M docs/pilotage/roadmap-fr-rsn.md  M docs/pilotage/roadmap.md  M journal/2026-12-21/README.md  M journal/READM
 
 ## 6. Commits
 
 - MODÈLE FR-RSN — LOGIQUE FLOUE CPU, DOCUMENTS COMPLETS fr→RSN→fr : RSN valide 4/4, COMPLET EXACT 4/4 (chrF 100), SANS STRUCTURE 85,93 (signature 0/4), SÉMANTIQUE
+- FR-RSN/1 F1b — PONCTUATION + MORPHOSYNTAXE FERMÉE : SÉMANTIQUE 40,82 vs 18,63 (ABLATION NU), 4/4 COMPLETS EXACTS, 4/4 RSN VALIDES, 4/4 LIGNES, ATOMES 1,000, HAS
 

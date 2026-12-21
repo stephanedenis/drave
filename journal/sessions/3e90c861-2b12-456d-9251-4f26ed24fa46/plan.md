@@ -7,14 +7,15 @@
 - **Rôle** : **modèle linguistique fr-RSN en logique floue pour CPU**
 - **Périmètre** : modèle documentaire `fr → RSN` puis `RSN → fr`, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
 - **Fichiers réservés** : `tools/fr_rsn.py`, `tools/tests/test_fr_rsn.py`, `reports/rapport-modele-fr-rsn.md`, `reports/fr-rsn*.json`, `docs/implantation/fr-rsn.md`, `docs/pilotage/roadmap-fr-rsn.md`, `work/fr-rsn/`, `journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/`.
-- **Heartbeat** : 2026-12-21 11:00 EST
-- **Prochaine action** : **F1** — gold structure/style (humain ou semi-humain déclaré) + réalisation sémantique contextuelle ; puis **F2** pack `en`.
+- **Heartbeat** : 2026-12-21 14:15 EST
+- **Prochaine action** : **F1c** — codec compact du JSON RSN ; **F1a** — gold structure/style déclaré ; puis **F2** pack `en`.
 - **État** : actif
 
 ## Avancement
 
 - **F0 ✅ fait 21/12** : `tools/fr_rsn.py` (structure/style universels flous, pack `fr`, RSN v0 étendue en annotation, réalisation 4 modes, table hors banc, banc complet, CLI), 14 tests verts ; 4 documents complets (juridique, roman/vers, théâtre, technique Markdown) : RSN valide 4/4, aller-retour complet exact 4/4 (chrF 100,00), sans style 99,37, sans structure 85,93 (signature 0/4), sémantique 18,63 (atomes 1,000, lignes 4/4), miroir hash 4/4, déterminisme 4/4, sonde de style universelle 81,25 % (nul 26,16 % ± 16,97 %, p 0,005), portabilité structure/style sur deux documents anglais ; fiche [`rapport-modele-fr-rsn.md`](../../../reports/rapport-modele-fr-rsn.md), JSON [`fr-rsn.json`](../../../reports/fr-rsn.json), spec [`fr-rsn.md`](../../../docs/implantation/fr-rsn.md), roadmap [`roadmap-fr-rsn.md`](../../../docs/pilotage/roadmap-fr-rsn.md).
-- **Limites nommées** : 4 documents (un par genre), pas de gold humain structure/style, mode complet réversible par construction, mode sémantique = squelette `atome|POS`, JSON 14–24× la source.
+- **F1b ✅ fait 21/12** : fr-rsn/1 ajoute en annotation `ponctuation` (exacte), `morphosyntaxe.ferme` (déterminants, prépositions, pronoms, conjonctions, auxiliaires) et `morphosyntaxe.traits` (nombre/genre, mode) ; table `(atome,POS,traits)` 103 entrées hors banc ; mode `semantique` **40,82** de chrF macro contre **18,63** pour `semantique_nu` (ablation) ; 4/4 RSN valides, 4/4 complets exacts, 4/4 lignes, accord atomes 1,000, hash du corps identique à fr-rsn/0, 14 tests ; JSON 10,90 Mo (ratio 18,4–29,7×) ([fiche](../../../reports/rapport-modele-fr-rsn-v1.md), [JSON](../../../reports/fr-rsn-v1.json)).
+- **Limites nommées** : 4 documents (un par genre), pas de gold humain structure/style, mode complet réversible par construction, morphosyntaxe fermée stockée en annotation, traits heuristiques, JSON 18–30× la source.
 
 ## Mandat (2026-12-21)
 

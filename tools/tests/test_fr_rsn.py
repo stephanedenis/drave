@@ -140,6 +140,16 @@ class TestFrRSN(unittest.TestCase):
         self.assertEqual(ann["structure"]["lignes"][0]["fin"], "\n")
         self.assertEqual(ann["style"]["traits"]["apostrophe"], "’")
         self.assertEqual(ann["style"]["traits"]["indentation_unite"], "")
+        self.assertEqual(ann["modele"], "fr-rsn/1")
+        self.assertEqual(ann["ponctuation"]["version"], 0)
+        self.assertEqual(ann["morphosyntaxe"]["version"], 0)
+        self.assertEqual(len(ann["ponctuation"]["jetons"]), 160)
+        self.assertGreater(len(ann["morphosyntaxe"]["ferme"]), 0)
+        self.assertGreater(len(ann["morphosyntaxe"]["traits"]), 0)
+        self.assertTrue(all("f" in r and isinstance(r["i"], int)
+                            for r in ann["ponctuation"]["jetons"]))
+        self.assertTrue(all("f" in r and isinstance(r["i"], int)
+                            for r in ann["morphosyntaxe"]["ferme"]))
 
     def test_annotation_floue_et_inconnu(self):
         vide = fr_rsn.analyser_fr("")
@@ -210,29 +220,40 @@ class TestFrRSN(unittest.TestCase):
     def test_mode_semantique_sans_formes_lexicales(self):
         doc = copy.deepcopy(self.doc)
         ann = doc["annotation"]
-        # Le mode sémantique ne doit PAS lire les formes lexicales : on les retire.
+        # Les modes sémantiques ne doivent PAS lire les formes lexicales : on les retire.
         del ann["linguistique"]
         with self.assertRaises(fr_rsn.RefusFrRSN) as cm:
             fr_rsn.realiser_fr(doc, "complet")
         self.assertEqual(cm.exception.code, "FR_RSN_LINGUISTIQUE")
         sem = fr_rsn.realiser_fr(doc, "semantique", table=self.table)
-        self.assertTrue(sem)
+        sem_nu = fr_rsn.realiser_fr(doc, "semantique_nu", table=self.table)
+        self.assertTrue(sem and sem_nu)
         self.assertNotEqual(sem, self.texte)
         doc_sem = fr_rsn.analyser_fr(sem)
+        doc_nu = fr_rsn.analyser_fr(sem_nu)
         m = fr_rsn.mesurer_rejeu(self.texte, sem, self.doc, doc_sem)
+        m_nu = fr_rsn.mesurer_rejeu(self.texte, sem_nu, self.doc, doc_nu)
         self.assertTrue(m["structure_lignes_identique"])
+        self.assertTrue(m_nu["structure_lignes_identique"])
         self.assertGreater(m["accord_atomes"], 0.95)
-        self.assertLess(m["chrf"], 60.0)
+        self.assertGreater(m["chrf"], m_nu["chrf"])
+        self.assertLess(m_nu["chrf"], 30.0)
         self.assertFalse(m["texte_exact"])
+        self.assertLess(m["chrf"], 70.0)
         with self.assertRaises(fr_rsn.RefusFrRSN) as cm:
             fr_rsn.realiser_fr(self.doc, "semantique")
+        self.assertEqual(cm.exception.code, "FR_RSN_TABLE")
+        with self.assertRaises(fr_rsn.RefusFrRSN) as cm:
+            fr_rsn.realiser_fr(self.doc, "semantique_nu")
         self.assertEqual(cm.exception.code, "FR_RSN_TABLE")
 
     # ------------------------------------------------------------------ table de réalisation
 
     def test_table_realisation_serialisable_refusable(self):
         self.assertTrue(self.table)
-        for (atome, pos), forme in self.table.items():
+        for cle, forme in self.table.items():
+            self.assertIn(len(cle), (2, 3))
+            atome, pos = cle[0], cle[1]
             self.assertTrue(atome == "·" or atome in fr_rsn.ATOMES)
             self.assertTrue(isinstance(pos, str) and pos)
             self.assertTrue(fr_rsn._auto_tokenisable(forme))
@@ -241,11 +262,12 @@ class TestFrRSN(unittest.TestCase):
         self.assertEqual(self.table, t2)
         s = fr_rsn.table_serialisable(self.table)
         self.assertTrue(all("|" in k for k in s))
+        self.assertTrue(any(k.count("|") == 2 for k in s))
         with tempfile.TemporaryDirectory() as td:
             p = pathlib.Path(td) / "table.json"
             fr_rsn._ecrire_json_strict(p, {"schema": "test", "table": s})
             t3 = fr_rsn.charger_table(p)
-            self.assertEqual(t3, self.table)
+            self.assertEqual(t3, fr_rsn._normaliser_table(self.table))
             with self.assertRaises(fr_rsn.RefusFrRSN) as cm:
                 fr_rsn.charger_table(pathlib.Path(td) / "absent.json")
             self.assertEqual(cm.exception.code, "FR_RSN_TABLE")

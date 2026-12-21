@@ -38164,3 +38164,69 @@ started background job bash-1099
 ⏵ Attente du commit A5.4 (hook journal)
 
 - **job_output** `{"job_id": "bash-1099", "wait": true, "timeout_ms": 120000}`
+
+  ```
+docs/pilotage/backlog/A5.4-fpga.md                 |   3 +-
+ docs/pilotage/en-cours.md                          |  16 ++--
+ docs/pilotage/roadmap-a-moteur.md                  |   2 +-
+ .../a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md   |  17 ++++
+ reports/fpga-40g-horloge-loopback.json             | 105 +++++++++++++++++++--
+ reports/rapport-fpga-40g-horloge-loopback.md       |  37 ++++++++
+ 6 files changed, 160 insertions(+), 20 deletions(-)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du hook de commit
+
+- **job_output** `{"job_id": "bash-1099", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 9c9039693] A5.4 AOC — CAUSE ISOLÉE : rail QSFP 2,68 V côté cartes vs 3,25 V NIC (hors spec 3,135–3,465 V) ; boucle AOC NIC↔NIC 40G 2/2, 3 DAC E3, AOC carte E6/TxLOS ; prochain test carte en slot PC direct hors rig ; 1 250 fiches / 1 727 JSON
+ 20 files changed, 1247 insertions(+), 61 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push du commit A5.4 et vérification de l’état git
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | head -20; git show --stat --oneline HEAD | head -30; git remote -v; git push 2>&1 | tail -20", "description": "Push A5.4 commit and verify repository status"}`
+
+  ```
+9c9039693 A5.4 AOC — CAUSE ISOLÉE : rail QSFP 2,68 V côté cartes vs 3,25 V NIC (hors spec 3,135–3,465 V) ; boucle AOC NIC↔NIC 40G 2/2, 3 DAC E3, AOC carte E6/TxLOS ; prochain test carte en slot PC direct hors rig ; 1 250 fiches / 1 727 JSON
+ docs/pilotage/backlog/A5.4-fpga.md                 |   3 +-
+ docs/pilotage/en-cours.md                          |  16 +-
+ docs/pilotage/roadmap-a-moteur.md                  |   2 +-
+ journal/2026-12-21/README.md                       |   9 +-
+ journal/2026-12-21/distribue.md                    |   4 +-
+ journal/2026-12-21/docs.md                         |   4 +-
+ journal/2026-12-21/memoire.md                      |   4 +-
+ journal/2026-12-21/mesures.md                      |   4 +-
+ journal/2026-12-21/modele.md                       |  10 +-
+ journal/2026-12-21/portes.md                       |   4 +-
+ journal/README.md                                  |   4 +-
+ journal/THEMES.md                                  |   2 +-
+ .../3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md | 176 +++++
+ .../rapport.md                                     |  54 +-
+ journal/sessions/MANIFEST.md                       |   6 +-
+ .../a1801d4d-74cf-44ec-a409-c240e11ff56c
+… [519 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan test AOC après riser et préparation de la carte en direct
+
+Test fait après ton changement de riser + reboot :
+
+- **Vcc du module AOC côté carte : toujours 2,68 V** (`0x68b4` / `0x68b5` = 2,680–2,681 V), contre **3,25 V** côté NIC (`0x7f00`).
+- Le lien AOC reste donc **E6 / Tx LOS `0xF0`**, carrier NIC 0. Le changement de riser n’a pas corrigé la tension d’alimentation des cages.
+- J’ai consigné le diagnostic, le JSON, le backlog A5.4, la roadmap et `en-cours`, puis commité et poussé : `9c9039693` sur `s/v7`.
+- Portes rapides passées : revue documentation, tableaux/liens, état, journal, tailles, schémas.
+
+Conclusion : soit le riser fournit encore du 3,3 V bas, soit la carte elle-même chute à 2,68 V avant les cages. Le test « carte directement dans un slot PCIe du PC, hors rig » tranchera : si Vcc remonte vers 3,25 V, on reteste l’AOC et on saura que le problème était l’alimentation du rig/riser. Dis-moi quand la carte est installée dans le PC ; je pourrai relire Vcc et adapter la suite de l’implémentation sans rig.
+

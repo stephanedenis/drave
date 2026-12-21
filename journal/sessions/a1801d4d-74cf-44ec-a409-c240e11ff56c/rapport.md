@@ -9,10 +9,10 @@
 | Début | 2026-12-19 12:13 |
 | Durée | 46.7 h |
 | Tours | 5 |
-| Messages | 1199 |
-| Appels d'outils | 1475 |
+| Messages | 1201 |
+| Appels d'outils | 1476 |
 | Fichiers touchés | 10 |
-| Commandes | 1099 |
+| Commandes | 1100 |
 | Sous-agents | 3 |
 | Commits | 8 |
 | Compactages de contexte | 4 |
@@ -171,7 +171,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ### Tour 5 — je viens de faire changement matériel. la ccarte est maintenant alimenté par un riser qui a son propre 12v avec ses dc-d … [66 caractères tronqués]
 
-*53 appels d'outils.* Actions notables :
+*54 appels d'outils.* Actions notables :
 
 - bash — Inspect rig USB/JTAG state after hardware/riser change
 - bash — Wait for rig boot and check USB JTAG devices
@@ -187,11 +187,20 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - bash — Locate Stratix V D5 F40 device pin/bank files
 - bash — Inspect IBIS file pin/bank format
 - bash — Extract all user I/O pins by bank from IBIS model
-- … et 32 autres
+- … et 33 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du hook de commit
+⏵ Bilan test AOC après riser et préparation de la carte en direct
+
+Test fait après ton changement de riser + reboot :
+
+- **Vcc du module AOC côté carte : toujours 2,68 V** (`0x68b4` / `0x68b5` = 2,680–2,681 V), contre **3,25 V** côté NIC (`0x7f00`).
+- Le lien AOC reste donc **E6 / Tx LOS `0xF0`**, carrier NIC 0. Le changement de riser n’a pas corrigé la tension d’alimentation des cages.
+- J’ai consigné le diagnostic, le JSON, le backlog A5.4, la roadmap et `en-cours`, puis commité et poussé : `9c9039693` sur `s/v7`.
+- Portes rapides passées : revue documentation, tableaux/liens, état, journal, tailles, schémas.
+
+Conclusion : soit le riser fournit encore du 3,3 V bas, soit la carte elle-même chute à 2,68 V avant les cages. Le test « carte directement dans un slot PCIe du PC, hors rig » tranchera : si Vcc remonte vers 3,25 V, on reteste l’AOC et on saura que le problème était l’alimentation du rig/riser. Dis-moi quand la carte est installée dans le PC ; je pourrai relire Vcc et adapter la suite de l’implémentation sans rig.
 
 ## 3. Travail accompli
 
@@ -258,7 +267,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 1059 autres
+- … et 1060 autres
 
 ## 4. Mesures et résultats marquants
 
