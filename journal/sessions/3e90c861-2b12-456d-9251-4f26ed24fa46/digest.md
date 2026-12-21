@@ -6871,3 +6871,273 @@ en-cours · 1852 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
 ⏵ Commit F3 : porte `porte-fr-rsn.sh` verte (8 cas, 17 tests, 116 portes).
 
 - **bash** `{"command": "git status --short | head -40; git add tools/porte-fr-rsn.sh reports/porte-fr-rsn.json reports/rapport-porte-fr-rsn.md reports/INDEX.md docs/pilotage/capacites.md docs/pilotage/en-cours.md docs/pilotage/roadmap-fr-rsn.md docs/pilotage/roadmap.md docs/pilotage/references-non-regression.m … [1285 caractères tronqués]`
+
+  ```
+M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/harnais_local.py
+?? reports/porte-fr-rsn.json
+?? reports/rapport-porte-fr-rsn.md
+?? tools/chat_web.py
+?? tools/porte-fr-rsn.sh
+?? tools/tests/test_chat_web.py
+[s/v7 e68f56359] FR-RSN F3 — PORTE porte-fr-rsn VERTE : 8 CAS, 17 TESTS, 7,3 s CPU SEUL, FR+PACK EN, RÉALISATION EXACTE, SÉMANTIQUE, CODEC COMPACT, REFUS NOMMÉS ; 116 PORTES ; 1 254 FICHES / 1 731 JSON
+ 25 files changed, 2012 insertions(+), 64 deletions(-)
+ create mode 100644 journal/2026-12-21/moteur.md
+ create mode 100644 reports/porte-fr-rsn.json
+ create mode 100644 reports/rapport-porte-fr-rsn.md
+ create mode 100755 tools/porte-fr-rsn.sh
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Cycle F1a : échantillonnage stratifié de blocs pour le gold structure (sans voir les prédictions).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,random,json\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nrng=random.Random(20261221)\ndocs=list(fr_rsn.DOCS_BANC)\nsample=[]\nfor doc_id,rel,genre in docs:\n t=(fr_rsn.RACINE/rel).read_text(encoding='utf-8')\n doc,ctx=fr_rsn.analyser_fr_detaill … [889 caractères tronqués]`
+
+  ```
+n sample 88 per doc {'udhr_fr': 15, 'alice_fr': 15, 'romeo_fr': 15, 'format_rsn_md': 43}
+udhr_fr:1 | 1 l | Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, d
+udhr_fr:2 | 1 l | Tout individu a droit à la vie, à la liberté et à la sûreté de sa personne.
+udhr_fr:4 | 1 l | Nul ne sera soumis à la torture, ni à des peines ou traitements cruels, inhumains ou dégradants.
+udhr_fr:6 | 1 l | Tous sont égaux devant la loi et ont droit sans distinction à une égale protection de la loi. Tous ont droit à une protection égale contre toute discrimination qui violerait la présente Déclaration et
+udhr_fr:7 | 1 l | Toute personne a droit à un recours effectif devant les juridictions nationales compétentes contre les actes violant les droits fondamentaux qui lui sont reconnus par la constitution ou par la loi.
+udhr_fr:8 | 1 l | Nul ne peut être arbitrairement arrêté, détenu ni exilé.
+udhr_fr:14 | 1 l | Tout individu a droit à une nationalité. Nul ne peut être arbitrairement privé de sa nationalité, ni du droit de changer de nationalité.
+udhr_fr:16 | 1 l 
+… [12500 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Constitution du gold structure (88 blocs, 8 types) et mesure de l'accord du détecteur gelé.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nsample=json.load(open('/tmp/gold_sample.json'))\nlabels={\n# UDHR\n**{f'udhr_fr:{i}':'paragraphe' for i in [1,2,4,6,7,8,14,16,17,18,21,22,27,28,29]},\n# Alice\n'alice_fr:19':'titre','alice_fr:109':'paragraphe','alice_fr:152':'paragraphe','alice_fr: … [4285 caractères tronqués]`
+
+  ```
+gold blocs 88
+acc 0.875 majority 0.5227272727272727
+gold counts Counter({'paragraphe': 46, 'titre': 13, 'dialogue': 13, 'tableau': 6, 'liste': 4, 'code': 4, 'vers': 1, 'citation': 1})
+pred counts Counter({'paragraphe': 39, 'dialogue': 23, 'titre': 12, 'tableau': 6, 'code': 4, 'liste': 2, 'vers': 1, 'citation': 1})
+confusion gold->pred
+  code {'code': 4}
+  tableau {'tableau': 6}
+  liste {'liste': 2, 'dialogue': 2}
+  titre {'titre': 12, 'paragraphe': 1}
+  citation {'citation': 1}
+  vers {'vers': 1}
+  dialogue {'dialogue': 13}
+  paragraphe {'paragraphe': 38, 'dialogue': 8}
+  ```
+
+### 🤖 Assistant
+
+⏵ Constitution du gold style (16 extraits, 4 classes) et mesure de la sonde gelée.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,sys,json,collections,random\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nalice=pathlib.Path('data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt').read_text(encoding='utf-8')\nromeo=pathlib.Path('data/livres_paralleles/romeo-et-juliette/fr.t … [2964 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "<stdin>", line 9, in extrait
+ValueError: substring not found
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Localisation des bornes exactes des extraits de style avant évaluation.
+
+- **bash** `{"command": "for s in \"Ils chérissent en souvenir\" \"Pour se confier\" \"La nuit commençait\" \"Est le jugement prononcé\" \"jour\\[21\\]\" \"trop tard\" \"jusqu'à ce qu'il fasse jour\" \"bien tard\"; do echo \"== $s\"; grep -n \"$s\" data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt data … [384 caractères tronqués]`
+
+  ```
+== Ils chérissent en souvenir
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt:159:  Ils chérissent en souvenir.
+== Pour se confier
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt:132:  Pour se confier à l'erreur.
+== La nuit commençait
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt:150:  La nuit commençait à tomber.
+== Est le jugement prononcé
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt:141:  Est le jugement prononcé.
+== jour\[21\]
+data/livres_paralleles/romeo-et-juliette/fr.txt:1346:jour[21]. Holà!
+== trop tard
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt:217:j'arriverai trop tard!" (En y songeant après, il lui sembla bien
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt:992:Hélas! il était trop tard; elle grandissait, grandissait, et eut
+data/livres_paralleles/romeo-et-juliette/fr.txt:1439:nous-mêmes. Le souper est fini et nous arriverons trop tard.
+== jusqu'à ce qu'il fasse jour
+== bien tard
+docs/implantation/format-rsn.md:56:dupliqué pour la vérification du fichier).
+docs/implantation/format-rsn.md:64:| `niveaux` | liste de chaînes | une étiquette par token (rôle, POS) ; même longueur que `ordre` |
+
+… [1946 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n -A14 \"JULIETTE.--Je le voudrais aussi\" data/livres_paralleles/romeo-et-juliette/fr.txt | head -18; echo ===; grep -n -A12 \"LA NOURRICE.--Voici\" data/livres_paralleles/romeo-et-juliette/fr.txt | head -16; echo ===; grep -n \"## 1. Pourquoi\\|## 2. Le fichier\\|## 3. Le corps\ … [174 caractères tronqués]`
+
+  ```
+2055:JULIETTE.--Je le voudrais aussi, mon doux ami; cependant je te ferais
+2056-mourir à force de caresses.--Bonne nuit, bonne nuit! Se quitter est un
+2057-si doux chagrin, que je dirais bonne nuit jusqu'à ce qu'il fît jour.
+2058-
+2059-(Elle sort.)
+2060-
+2061-ROMÉO.--Que le sommeil descende sur tes yeux, et la paix dans ton coeur!
+2062-Que ne suis-je le sommeil et la paix, pour obtenir un si doux lieu
+2063-de repos!--Je vais chercher dans sa cellule mon père spirituel pour
+2064-implorer son assistance et lui apprendre mon heureuse chance.
+2065-
+2066-(Il sort.)
+2067-
+2068-
+2069-SCÈNE III
+===
+3453:LA NOURRICE.--Voici, seigneur, un anneau qu'elle m'a chargé de vous
+3454-donner. Hâtez-vous, ne perdez pas de temps, car il se fait déjà bien
+3455-tard.
+3456-
+3457-(Elle sort.)
+3458-
+3459-ROMÉO.--Comme ce don a ranimé mon courage!
+3460-
+3461-FRÈRE LAURENCE.--Partez, bonne nuit. Toute votre destinée dépend de
+3462-ceci: ou sortez de la ville avant que la garde soit postée, ou au point
+3463-du jour sortez déguisé. Restez à Mantoue; je trouverai votre domestique;
+3464-de temps en temps, il vous instruira de tout ce qu'il arrivera de
+3465-favorable pour vous ici. Donn
+… [172 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction robuste des 16 extraits de style et évaluation de l'argmax flou.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,sys,json\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\ndef extrait_bloc(path, start_prefix, max_lignes=20):\n    lignes=pathlib.Path(path).read_text(encoding='utf-8').splitlines(keepends=True)\n    idx=next(i for i,l in enumerate(lignes) if l.lstrip … [2495 caractères tronqués]`
+
+  ```
+vers 0 -> vers {'vers': 1.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 1.0, 'interrogatif': 0.0, 'narration': 0.0} len 277
+vers 1 -> vers {'vers': 0.714, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 0.041} len 253
+vers 2 -> vers {'vers': 0.714, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 0.041} len 238
+vers 3 -> exclamatif {'vers': 0.357, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 1.0, 'interrogatif': 0.0, 'narration': 0.207} len 252
+dialogue 0 -> dialogue {'vers': 0.04, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 1.0, 'interrogatif': 0.0, 'narration': 0.0} len 225
+dialogue 1 -> dialogue {'vers': 0.0, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 0.0} len 123
+dialogue 2 -> dialogue {'vers': 0.0, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 1.0, 'interrogatif': 0.0, 'narration': 0.0} len 210
+dialogue 3 -> dialogue {'vers': 0.0, 'dialogue': 1.0, 'technique': 0.0, 'prose_dense': 0.0, 'exclamatif': 0
+… [1364 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation de l'évaluateur du gold structure/style et de ses tests.
+
+- **bash** `{"command": "cat > tools/fr_rsn_gold.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"fr_rsn_gold.py — évalue le gold structure/style déclaré contre le détecteur gelé.\n\nLe gold (`reports/fr-rsn-gold.json`) est un gold **d'agent déclaré**, pas humain :\n88 blocs (15 aléatoires par document Gutenberg + les  … [13047 caractères tronqués]`
+
+  ```
+structure · n=88 · justesse 0.8750 (majorité 0.5227, hasard stratifié 0.2984, macro F1 0.9054, p=0.001)
+style · n=16 · justesse 0.9375 (majorité 0.2500, macro F1 0.9643, p=0.001)
+JSON strict : reports/fr-rsn-gold-mesure.json
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_gold_refus (__main__.TestGold.test_gold_refus) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.891s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des chiffres du gold et rédaction de la fiche F1a.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-gold-mesure.json'))\ns=r['structure']\nprint('per_doc',s['par_document'])\nprint('classes')\nfor k,v in s['par_classe'].items(): print(k,v)\nprint('conf')\nfor g,row in s['matrice_confusion'].items():\n if len(row)>1 or lis … [361 caractères tronqués]`
+
+  ```
+per_doc {'alice_fr': {'justesse': 0.4667, 'n': 15}, 'format_rsn_md': {'justesse': 0.9535, 'n': 43}, 'romeo_fr': {'justesse': 0.9333, 'n': 15}, 'udhr_fr': {'justesse': 1.0, 'n': 15}}
+classes
+citation {'support': 1, 'predit': 1, 'tp': 1, 'precision': 1.0, 'rappel': 1.0, 'f1': 1.0}
+code {'support': 4, 'predit': 4, 'tp': 4, 'precision': 1.0, 'rappel': 1.0, 'f1': 1.0}
+dialogue {'support': 13, 'predit': 23, 'tp': 13, 'precision': 0.5652, 'rappel': 1.0, 'f1': 0.7222}
+liste {'support': 4, 'predit': 2, 'tp': 2, 'precision': 1.0, 'rappel': 0.5, 'f1': 0.6667}
+paragraphe {'support': 46, 'predit': 39, 'tp': 38, 'precision': 0.9744, 'rappel': 0.8261, 'f1': 0.8941}
+tableau {'support': 6, 'predit': 6, 'tp': 6, 'precision': 1.0, 'rappel': 1.0, 'f1': 1.0}
+titre {'support': 13, 'predit': 12, 'tp': 12, 'precision': 1.0, 'rappel': 0.9231, 'f1': 0.96}
+vers {'support': 1, 'predit': 1, 'tp': 1, 'precision': 1.0, 'rappel': 1.0, 'f1': 1.0}
+conf
+liste {'dialogue': 2, 'liste': 2}
+paragraphe {'dialogue': 8, 'paragraphe': 38}
+titre {'paragraphe': 1, 'titre': 12}
+ctrl {'permutations': 1000, 'graine': 20261221, 'nul_moyen': 0.2981, 'nul_sd': 0.0411, 'nul_max': 0.4432, 'p': 0.001}
+style {'dialogue': {'support': 4,
+… [823 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche F1a (gold structure/style), mise à jour de la spécification et du pilotage.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-gold.md", "content": "# Gold structure/style fr-RSN (F1a) — structure 87,50 % (macro F1 90,54 %, p 0,001), style 93,75 % (macro F1 96,43 %, p 0,001)\n\n> **Ligne de roadmap** : **F1a** (fr-RSN, gold structure/style … [9056 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-gold.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la répartition des erreurs du gold par document et correction de la fiche.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,sys,pathlib,collections\nsys.path.insert(0,'.')\nfrom tools import fr_rsn, fr_rsn_gold\ng=fr_rsn_gold.charger_gold('reports/fr-rsn-gold.json')\npreds={}\nfor doc_id in sorted({b['doc'] for b in g['blocs']}):\n rel=next(r for i,r,_ in fr_rsn.DOCS_BANC if i== … [601 caractères tronqués]`
+
+  ```
+alice_fr:152 gold paragraphe pred dialogue | "Vous m'avez promis de me raconter votre histoire," dit Alice, "et / d
+alice_fr:280 gold paragraphe pred dialogue | "Un côté de quoi, l'autre côté de quoi?" pensa Alice.
+alice_fr:445 gold paragraphe pred dialogue | ("Je le voudrais bien," dit tout bas le Lièvre.)
+alice_fr:521 gold paragraphe pred dialogue | "Je me nomme Alice, s'il plaît à Votre Majesté," dit Alice fort / poli
+alice_fr:523 gold paragraphe pred dialogue | "Comment voulez-vous que je le sache?" dit Alice avec un courage qui /
+alice_fr:630 gold paragraphe pred dialogue | "Elle!" dit le Griffon. "C'est une idée qu'elle se fait; jamais on / n
+alice_fr:640 gold paragraphe pred dialogue | "Quand nous étions petits," continua la Fausse-Tortue d'un ton plus / 
+alice_fr:683 gold paragraphe pred dialogue | "D'abord," dit le Griffon, "on se met en rang le long des bords de la 
+romeo_fr:0 gold titre pred paragraphe | The Project Gutenberg eBook of Roméo et Juliette
+format_rsn_md:31 gold liste pred dialogue | - sans `--rsn-blocs` explicite, quand le manifeste DRVM porte une sect
+format_rsn_md:35 gold liste pred dialogue | - égalité vérifiée sur 3 articles réels de la DUDH anglaise (co
+… [7 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la fiche gold et mise à jour du pilotage pour F1a.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-fr-rsn-gold.md'); t=p.read_text()\nt=t.replace('''**Les 11 erreurs, nommées** : **8 `paragraphe` → `dialogue`** (blocs de prose d'Alice\ncontenant des citations) ; **2 `liste` → `dialogue`** (listes Markdown à tirets long … [13169 caractères tronqués]`
+
+  ```
+1252 fiches → reports/INDEX.md
+  en-cours · 1868 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1255 fiche(s) · 1733 JSON · 170 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 79 jour(s) · 529 session(s) · 5319 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit F1a : gold structure 87,50 % / style 93,75 %, p 0,001.
+
+- **bash** `{"command": "git status --short | head -40; git add tools/fr_rsn_gold.py tools/tests/test_fr_rsn_gold.py reports/fr-rsn-gold.json reports/fr-rsn-gold-mesure.json reports/rapport-fr-rsn-gold.md reports/INDEX.md docs/pilotage/roadmap-fr-rsn.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md docs/pi … [1663 caractères tronqués]`

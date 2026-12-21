@@ -1,0 +1,982 @@
+{
+ "schema": "drave.fr-rsn.gold",
+ "version": 1,
+ "date": "2026-12-21",
+ "langue": "fra",
+ "methode": "Gold d'agent déclaré (pas humain) : 88 blocs tirés sans regarder les prédictions — 15 blocs aléatoires (graine 20261221) pour UDHR, Alice, Roméo et les 43 blocs de format-rsn.md ; types assignés sur l'extrait brut (3 premières lignes, 220 car.) selon la taxonomie des 8 types de blocs ; détecteur gelé avant l'annotation.",
+ "taxonomie": {
+  "titre": "titre de chapitre/section (Markdown #,##, ligne de couverture ou de crédit courte en majuscules)",
+  "paragraphe": "prose (paragraphe narratif, juridique, technique, notice, didascalie isolée)",
+  "vers": "strophe/lignes de poème courtes et régulières",
+  "dialogue": "bloc de réplique théâtrale (locuteur.-- ou suite de répliques)",
+  "liste": "liste à puces ou numérotée Markdown",
+  "tableau": "lignes de tableau Markdown (|)",
+  "code": "bloc de code clôturé ```…```",
+  "citation": "citation Markdown (>)"
+ },
+ "blocs": [
+  {
+   "id": "udhr_fr:1",
+   "doc": "udhr_fr",
+   "bloc": 1,
+   "debut": 1,
+   "fin": 2,
+   "n_lignes": 1,
+   "extrait": "Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, d’opinion politique o",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:2",
+   "doc": "udhr_fr",
+   "bloc": 2,
+   "debut": 2,
+   "fin": 3,
+   "n_lignes": 1,
+   "extrait": "Tout individu a droit à la vie, à la liberté et à la sûreté de sa personne.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:4",
+   "doc": "udhr_fr",
+   "bloc": 4,
+   "debut": 4,
+   "fin": 5,
+   "n_lignes": 1,
+   "extrait": "Nul ne sera soumis à la torture, ni à des peines ou traitements cruels, inhumains ou dégradants.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:6",
+   "doc": "udhr_fr",
+   "bloc": 6,
+   "debut": 6,
+   "fin": 7,
+   "n_lignes": 1,
+   "extrait": "Tous sont égaux devant la loi et ont droit sans distinction à une égale protection de la loi. Tous ont droit à une protection égale contre toute discrimination qui violerait la présente Déclaration et contre toute provoc",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:7",
+   "doc": "udhr_fr",
+   "bloc": 7,
+   "debut": 7,
+   "fin": 8,
+   "n_lignes": 1,
+   "extrait": "Toute personne a droit à un recours effectif devant les juridictions nationales compétentes contre les actes violant les droits fondamentaux qui lui sont reconnus par la constitution ou par la loi.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:8",
+   "doc": "udhr_fr",
+   "bloc": 8,
+   "debut": 8,
+   "fin": 9,
+   "n_lignes": 1,
+   "extrait": "Nul ne peut être arbitrairement arrêté, détenu ni exilé.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:14",
+   "doc": "udhr_fr",
+   "bloc": 14,
+   "debut": 14,
+   "fin": 15,
+   "n_lignes": 1,
+   "extrait": "Tout individu a droit à une nationalité. Nul ne peut être arbitrairement privé de sa nationalité, ni du droit de changer de nationalité.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:16",
+   "doc": "udhr_fr",
+   "bloc": 16,
+   "debut": 16,
+   "fin": 17,
+   "n_lignes": 1,
+   "extrait": "Toute personne, aussi bien seule qu’en collectivité, a droit à la propriété. Nul ne peut être arbitrairement privé de sa propriété.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:17",
+   "doc": "udhr_fr",
+   "bloc": 17,
+   "debut": 17,
+   "fin": 18,
+   "n_lignes": 1,
+   "extrait": "Toute personne a droit à la liberté de pensée, de conscience et de religion ; ce droit implique la liberté de changer de religion ou de conviction ainsi que la liberté de manifester sa religion ou sa conviction, seule ou",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:18",
+   "doc": "udhr_fr",
+   "bloc": 18,
+   "debut": 18,
+   "fin": 19,
+   "n_lignes": 1,
+   "extrait": "Tout individu a droit à la liberté d’opinion et d’expression, ce qui implique le droit de ne pas être inquiété pour ses opinions et celui de chercher, de recevoir et de répandre, sans considérations de frontières, les in",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:21",
+   "doc": "udhr_fr",
+   "bloc": 21,
+   "debut": 21,
+   "fin": 22,
+   "n_lignes": 1,
+   "extrait": "Toute personne, en tant que membre de la société, a droit à la sécurité sociale ; elle est fondée à obtenir la satisfaction des droits économiques, sociaux et culturels indispensables à sa dignité et au libre développeme",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:22",
+   "doc": "udhr_fr",
+   "bloc": 22,
+   "debut": 22,
+   "fin": 23,
+   "n_lignes": 1,
+   "extrait": "Toute personne a droit au travail, au libre choix de son travail, à des conditions équitables et satisfaisantes de travail et à la protection contre le chômage. Tous ont droit, sans aucune discrimination, à un salaire ég",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:27",
+   "doc": "udhr_fr",
+   "bloc": 27,
+   "debut": 27,
+   "fin": 28,
+   "n_lignes": 1,
+   "extrait": "Toute personne a droit à ce que règne, sur le plan social et sur le plan international, un ordre tel que les droits et libertés énoncés dans la présente Déclaration puissent y trouver plein effet.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:28",
+   "doc": "udhr_fr",
+   "bloc": 28,
+   "debut": 28,
+   "fin": 29,
+   "n_lignes": 1,
+   "extrait": "L’individu a des devoirs envers la communauté dans laquelle seul le libre et plein développement de sa personnalité est possible. Dans l’exercice de ses droits et dans la jouissance de ses libertés, chacun n’est soumis q",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "udhr_fr:29",
+   "doc": "udhr_fr",
+   "bloc": 29,
+   "debut": 29,
+   "fin": 30,
+   "n_lignes": 1,
+   "extrait": "Aucune disposition de la présente Déclaration ne peut être interprétée comme impliquant pour un État, un groupement ou un individu un droit quelconque de se livrer à une activité ou d’accomplir un acte visant à la destru",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:19",
+   "doc": "alice_fr",
+   "bloc": 19,
+   "debut": 60,
+   "fin": 61,
+   "n_lignes": 1,
+   "extrait": "PAR",
+   "type_gold": "titre"
+  },
+  {
+   "id": "alice_fr:109",
+   "doc": "alice_fr",
+   "bloc": 109,
+   "debut": 592,
+   "fin": 602,
+   "n_lignes": 10,
+   "extrait": "\"Si j'adressais la parole à cette souris? Tout est si extraordinaire / ici qu'il se pourrait bien qu'elle sût parler: dans tous les cas, il / n'y a pas de mal à essayer.\" Elle commença donc: \"O Souris, savez-vous",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:152",
+   "doc": "alice_fr",
+   "bloc": 152,
+   "debut": 803,
+   "fin": 806,
+   "n_lignes": 3,
+   "extrait": "\"Vous m'avez promis de me raconter votre histoire,\" dit Alice, \"et / de m'expliquer pourquoi vous détestez--les chats et les chiens,\" / ajouta-t-elle tout bas, craignant encore de déplaire.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:191",
+   "doc": "alice_fr",
+   "bloc": 191,
+   "debut": 1035,
+   "fin": 1040,
+   "n_lignes": 5,
+   "extrait": "\"Marianne! Marianne!\" criait la voix; \"allez chercher mes gants bien / vite!\" Puis Alice entendit des piétinements dans l'escalier. Elle / savait que c'était le Lapin qui la cherchait; elle trembla si fort",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:280",
+   "doc": "alice_fr",
+   "bloc": 280,
+   "debut": 1402,
+   "fin": 1403,
+   "n_lignes": 1,
+   "extrait": "\"Un côté de quoi, l'autre côté de quoi?\" pensa Alice.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:401",
+   "doc": "alice_fr",
+   "bloc": 401,
+   "debut": 1899,
+   "fin": 1904,
+   "n_lignes": 5,
+   "extrait": "Bien que la table fût très-grande, ils étaient tous trois serrés l'un / contre l'autre à un des coins. \"Il n'y a pas de place! Il n'y a pas de / place!\" crièrent-ils en voyant Alice. \"Il y a abondance de place,\" dit",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:445",
+   "doc": "alice_fr",
+   "bloc": 445,
+   "debut": 2043,
+   "fin": 2044,
+   "n_lignes": 1,
+   "extrait": "(\"Je le voudrais bien,\" dit tout bas le Lièvre.)",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:521",
+   "doc": "alice_fr",
+   "bloc": 521,
+   "debut": 2315,
+   "fin": 2318,
+   "n_lignes": 3,
+   "extrait": "\"Je me nomme Alice, s'il plaît à Votre Majesté,\" dit Alice fort / poliment. Mais elle ajouta en elle-même: \"Ces gens-là ne sont, après / tout, qu'un paquet de cartes. Pourquoi en aurais-je peur?\"",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:523",
+   "doc": "alice_fr",
+   "bloc": 523,
+   "debut": 2326,
+   "fin": 2328,
+   "n_lignes": 2,
+   "extrait": "\"Comment voulez-vous que je le sache?\" dit Alice avec un courage qui / la surprit elle-même. \"Cela n'est pas mon affaire à moi.\"",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:630",
+   "doc": "alice_fr",
+   "bloc": 630,
+   "debut": 2753,
+   "fin": 2755,
+   "n_lignes": 2,
+   "extrait": "\"Elle!\" dit le Griffon. \"C'est une idée qu'elle se fait; jamais on / n'exécute personne, vous comprenez. Venez donc!\"",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:640",
+   "doc": "alice_fr",
+   "bloc": 640,
+   "debut": 2793,
+   "fin": 2797,
+   "n_lignes": 4,
+   "extrait": "\"Quand nous étions petits,\" continua la Fausse-Tortue d'un ton plus / calme, quoiqu'elle laissât encore de temps à autre échapper un sanglot, / \"nous allions à l'école au fond de la mer. La maîtresse était une",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:683",
+   "doc": "alice_fr",
+   "bloc": 683,
+   "debut": 2936,
+   "fin": 2938,
+   "n_lignes": 2,
+   "extrait": "\"D'abord,\" dit le Griffon, \"on se met en rang le long des bords de la / mer----\"",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:834",
+   "doc": "alice_fr",
+   "bloc": 834,
+   "debut": 3505,
+   "fin": 3506,
+   "n_lignes": 1,
+   "extrait": "\"Rien,\" répondit-elle.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "alice_fr:867",
+   "doc": "alice_fr",
+   "bloc": 867,
+   "debut": 3602,
+   "fin": 3606,
+   "n_lignes": 4,
+   "extrait": "_\"On m'a dit que tu fus chez elle / Afin de lui pouvoir parler, / Et qu'elle assura, la cruelle,",
+   "type_gold": "vers"
+  },
+  {
+   "id": "alice_fr:910",
+   "doc": "alice_fr",
+   "bloc": 910,
+   "debut": 3823,
+   "fin": 3824,
+   "n_lignes": 1,
+   "extrait": "PLEASE READ THIS BEFORE YOU DISTRIBUTE OR USE THIS WORK",
+   "type_gold": "titre"
+  },
+  {
+   "id": "romeo_fr:0",
+   "doc": "romeo_fr",
+   "bloc": 0,
+   "debut": 0,
+   "fin": 1,
+   "n_lignes": 1,
+   "extrait": "The Project Gutenberg eBook of Roméo et Juliette",
+   "type_gold": "titre"
+  },
+  {
+   "id": "romeo_fr:72",
+   "doc": "romeo_fr",
+   "bloc": 72,
+   "debut": 570,
+   "fin": 572,
+   "n_lignes": 2,
+   "extrait": "GRÉGOIRE.--C'est ce qui prouve que tu n'es qu'un faible esclave, car ce / sont les plus faibles qu'on met au pied du mur[5].",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:148",
+   "doc": "romeo_fr",
+   "bloc": 148,
+   "debut": 825,
+   "fin": 826,
+   "n_lignes": 1,
+   "extrait": "ROMÉO.--La privation de ce qui les rendrait courtes si je le possédais.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:301",
+   "doc": "romeo_fr",
+   "bloc": 301,
+   "debut": 1437,
+   "fin": 1439,
+   "n_lignes": 2,
+   "extrait": "BENVOLIO.--Ce vent dont vous nous parlez nous rejette loin de / nous-mêmes. Le souper est fini et nous arriverons trop tard.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:363",
+   "doc": "romeo_fr",
+   "bloc": 363,
+   "debut": 1658,
+   "fin": 1659,
+   "n_lignes": 1,
+   "extrait": "JULIETTE.--Et celui qui le suit, qui ne voulait pas danser?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:381",
+   "doc": "romeo_fr",
+   "bloc": 381,
+   "debut": 1718,
+   "fin": 1720,
+   "n_lignes": 2,
+   "extrait": "ROMÉO.--Puis-je aller plus loin lorsque mon coeur est ici? Marche, terre / insensible, et retourne vers ton centre.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:466",
+   "doc": "romeo_fr",
+   "bloc": 466,
+   "debut": 2054,
+   "fin": 2057,
+   "n_lignes": 3,
+   "extrait": "JULIETTE.--Je le voudrais aussi, mon doux ami; cependant je te ferais / mourir à force de caresses.--Bonne nuit, bonne nuit! Se quitter est un / si doux chagrin, que je dirais bonne nuit jusqu'à ce qu'il fît jour.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:476",
+   "doc": "romeo_fr",
+   "bloc": 476,
+   "debut": 2115,
+   "fin": 2116,
+   "n_lignes": 1,
+   "extrait": "ROMÉO.--Bonjour, père.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:833",
+   "doc": "romeo_fr",
+   "bloc": 833,
+   "debut": 3452,
+   "fin": 3455,
+   "n_lignes": 3,
+   "extrait": "LA NOURRICE.--Voici, seigneur, un anneau qu'elle m'a chargé de vous / donner. Hâtez-vous, ne perdez pas de temps, car il se fait déjà bien / tard.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:880",
+   "doc": "romeo_fr",
+   "bloc": 880,
+   "debut": 3623,
+   "fin": 3624,
+   "n_lignes": 1,
+   "extrait": "LA SIGNORA CAPULET.--Eh bien! Juliette, comment cela va-t-il maintenant?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:1073",
+   "doc": "romeo_fr",
+   "bloc": 1073,
+   "debut": 4383,
+   "fin": 4386,
+   "n_lignes": 3,
+   "extrait": "PIERRE.--O musiciens, parce que mon coeur joue de lui-même _Mon coeur / est plein de tristesse_[68]. Jouez-moi quelque complainte un peu gaie / pour me réconforter.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:1080",
+   "doc": "romeo_fr",
+   "bloc": 1080,
+   "debut": 4400,
+   "fin": 4402,
+   "n_lignes": 2,
+   "extrait": "PIERRE.--Pas d'argent, sur ma foi[69], mais une danse. Vous aurez de ma / musique.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:1163",
+   "doc": "romeo_fr",
+   "bloc": 1163,
+   "debut": 4724,
+   "fin": 4725,
+   "n_lignes": 1,
+   "extrait": "(Ils se battent.)",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "romeo_fr:1178",
+   "doc": "romeo_fr",
+   "bloc": 1178,
+   "debut": 4799,
+   "fin": 4800,
+   "n_lignes": 1,
+   "extrait": "FRÈRE LAURENCE.--Entrez avec moi sous la voûte.",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "romeo_fr:1188",
+   "doc": "romeo_fr",
+   "bloc": 1188,
+   "debut": 4845,
+   "fin": 4847,
+   "n_lignes": 2,
+   "extrait": "PREMIER SOLDAT, _derrière le théâtre_.--Conduis-nous, jeune homme. Par / quel chemin?",
+   "type_gold": "dialogue"
+  },
+  {
+   "id": "format_rsn_md:0",
+   "doc": "format_rsn_md",
+   "bloc": 0,
+   "debut": 0,
+   "fin": 1,
+   "n_lignes": 1,
+   "extrait": "# Le format RSN v0 — le corps exact, l'annotation floue, deux identités",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:1",
+   "doc": "format_rsn_md",
+   "bloc": 1,
+   "debut": 2,
+   "fin": 24,
+   "n_lignes": 22,
+   "extrait": "> **Ce que ce document est.** La **spécification** du format qui fait voyager le « sens » entre les / > blocs de Drave : un **corps exact** (comptes d'atomes, ordre, niveaux), une **annotation floue** / > (degrés, confia",
+   "type_gold": "citation"
+  },
+  {
+   "id": "format_rsn_md:2",
+   "doc": "format_rsn_md",
+   "bloc": 2,
+   "debut": 25,
+   "fin": 26,
+   "n_lignes": 1,
+   "extrait": "## 1. Pourquoi un format, et pas une structure en mémoire",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:3",
+   "doc": "format_rsn_md",
+   "bloc": 3,
+   "debut": 27,
+   "fin": 29,
+   "n_lignes": 2,
+   "extrait": "Une structure en mémoire ne se **rejoue** pas, ne se **refuse** pas, ne se **compare** pas entre deux / machines. Le format RSN existe pour trois raisons :",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:4",
+   "doc": "format_rsn_md",
+   "bloc": 4,
+   "debut": 30,
+   "fin": 36,
+   "n_lignes": 6,
+   "extrait": "1. **l'identité est calculable** : le produit et le hash sont des fonctions du corps, pas du hasard / d'une exécution ; / 2. **le refus est explicite** : un corps inconnu, une version inconnue, un flottant dans le corps,",
+   "type_gold": "liste"
+  },
+  {
+   "id": "format_rsn_md:5",
+   "doc": "format_rsn_md",
+   "bloc": 5,
+   "debut": 37,
+   "fin": 38,
+   "n_lignes": 1,
+   "extrait": "## 2. Le fichier",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:6",
+   "doc": "format_rsn_md",
+   "bloc": 6,
+   "debut": 39,
+   "fin": 40,
+   "n_lignes": 1,
+   "extrait": "Un fichier `.rsn.json`, un objet JSON à **six clés**, pas une de plus :",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:7",
+   "doc": "format_rsn_md",
+   "bloc": 7,
+   "debut": 41,
+   "fin": 52,
+   "n_lignes": 11,
+   "extrait": "```json / { / \"format\": \"RSN\",",
+   "type_gold": "code"
+  },
+  {
+   "id": "format_rsn_md:8",
+   "doc": "format_rsn_md",
+   "bloc": 8,
+   "debut": 53,
+   "fin": 56,
+   "n_lignes": 3,
+   "extrait": "**Le corps** porte le sens exact ; **l'annotation** porte le bruit ; **les identités** sont / recalculées et vérifiées ; **sha256** est le hash du corps canonique (le même que `identites.hash`, / dupliqué pour la vérific",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:9",
+   "doc": "format_rsn_md",
+   "bloc": 9,
+   "debut": 57,
+   "fin": 58,
+   "n_lignes": 1,
+   "extrait": "## 3. Le corps",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:10",
+   "doc": "format_rsn_md",
+   "bloc": 10,
+   "debut": 59,
+   "fin": 64,
+   "n_lignes": 5,
+   "extrait": "| champ | type | règle | / |---|---|---| / | `atomes` | objet `symbole → entier ≥ 0` | les 14 symboles V14 seulement ; les comptes des mots de contenu ; un compte nul est **omis** |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "format_rsn_md:11",
+   "doc": "format_rsn_md",
+   "bloc": 11,
+   "debut": 65,
+   "fin": 69,
+   "n_lignes": 4,
+   "extrait": "**Ce que le corps ne contient jamais** : un flottant, une langue, une date, une confiance, un degré. / Ces choses sont dans l'annotation. **Le corps est l'invariant** : deux textes du même sens ont le même / corps ; deux",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:12",
+   "doc": "format_rsn_md",
+   "bloc": 12,
+   "debut": 70,
+   "fin": 73,
+   "n_lignes": 3,
+   "extrait": "**La canonicalisation** : JSON à clés triées, séparateurs `,` et `:`, sans espace, UTF-8. Le hash est / le SHA-256 de cette forme. Un corps qui n'est pas canonique est **refusé** à la lecture (il ne se / rejoue pas) ; l'",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:13",
+   "doc": "format_rsn_md",
+   "bloc": 13,
+   "debut": 74,
+   "fin": 75,
+   "n_lignes": 1,
+   "extrait": "## 4. Les deux identités",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:14",
+   "doc": "format_rsn_md",
+   "bloc": 14,
+   "debut": 76,
+   "fin": 80,
+   "n_lignes": 4,
+   "extrait": "| identité | formule | propriété | ce qu'elle ignore | / |---|---|---|---| / | **le sac** | `produit = ∏ p_a^{compte_a}` sur les 14 premiers (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43) | exact, unique (FTA) ; **",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "format_rsn_md:15",
+   "doc": "format_rsn_md",
+   "bloc": 15,
+   "debut": 81,
+   "fin": 83,
+   "n_lignes": 2,
+   "extrait": "Un texte et son mélange de mots : **même `produit`**, **deux `hash`**. C'est la réconciliation de / Nipada (le sac) et de Drave (l'ordre), et c'est **mesuré** ([fiche](../../reports/rapport-rsn-atomes.md)).",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:16",
+   "doc": "format_rsn_md",
+   "bloc": 16,
+   "debut": 84,
+   "fin": 85,
+   "n_lignes": 1,
+   "extrait": "## 5. L'annotation",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:17",
+   "doc": "format_rsn_md",
+   "bloc": 17,
+   "debut": 86,
+   "fin": 94,
+   "n_lignes": 8,
+   "extrait": "| champ | type | sens | / |---|---|---| / | `degres` | objet `symbole → flottant [0,1]` | la distribution V14 du texte (somme 1) — le monde flou |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "format_rsn_md:18",
+   "doc": "format_rsn_md",
+   "bloc": 18,
+   "debut": 95,
+   "fin": 97,
+   "n_lignes": 2,
+   "extrait": "**L'annotation n'entre jamais dans le hash.** Deux textes de même corps peuvent avoir deux / annotations (deux langues, deux confiances) : c'est la même identité de sens, deux chemins.",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:19",
+   "doc": "format_rsn_md",
+   "bloc": 19,
+   "debut": 98,
+   "fin": 99,
+   "n_lignes": 1,
+   "extrait": "## 6. Les refus",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:20",
+   "doc": "format_rsn_md",
+   "bloc": 20,
+   "debut": 100,
+   "fin": 101,
+   "n_lignes": 1,
+   "extrait": "Le lecteur **refuse** (il ne devine pas) :",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:21",
+   "doc": "format_rsn_md",
+   "bloc": 21,
+   "debut": 102,
+   "fin": 120,
+   "n_lignes": 18,
+   "extrait": "| refus | condition | code | / |---|---|---| / | format inconnu | `format != \"RSN\"` | `RSN_FORMAT` |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "format_rsn_md:22",
+   "doc": "format_rsn_md",
+   "bloc": 22,
+   "debut": 121,
+   "fin": 124,
+   "n_lignes": 3,
+   "extrait": "C'est la règle déjà écrite pour DRVM : **l'inconnu est une erreur, pas une extension**. Le refus / `RSN_BLOC` est rendu par le moteur avec le **code de sortie 3**, jamais ignoré. L'ancien refus / Rust `RSN_PREUVE_RUST` (",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:23",
+   "doc": "format_rsn_md",
+   "bloc": 23,
+   "debut": 125,
+   "fin": 126,
+   "n_lignes": 1,
+   "extrait": "## 7. L'intégration DRVM (lue, validée, exécutée par les deux moteurs)",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:24",
+   "doc": "format_rsn_md",
+   "bloc": 24,
+   "debut": 127,
+   "fin": 129,
+   "n_lignes": 2,
+   "extrait": "Le manifeste DRVM porte une section **optionnelle** `rsn` — un manifeste sans `rsn` reste valide / comme avant :",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:25",
+   "doc": "format_rsn_md",
+   "bloc": 25,
+   "debut": 130,
+   "fin": 139,
+   "n_lignes": 9,
+   "extrait": "```json / { / \"rsn\": {",
+   "type_gold": "code"
+  },
+  {
+   "id": "format_rsn_md:26",
+   "doc": "format_rsn_md",
+   "bloc": 26,
+   "debut": 140,
+   "fin": 147,
+   "n_lignes": 7,
+   "extrait": "**La section est LUE et VALIDÉE par les deux lecteurs** (`tools/drvm.py` et / `drave-core/src/drvm.rs`). Clés **fermées** : `schema`, `version`, `ports`, `blocs` ; chaque port / est `{nom, type, bloc}` (chaînes non vides",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:27",
+   "doc": "format_rsn_md",
+   "bloc": 27,
+   "debut": 148,
+   "fin": 151,
+   "n_lignes": 3,
+   "extrait": "Les **types de blocs** (`identite`, `flou` et `preuve` sont **exécutés par le moteur Python** et / par le **moteur Rust** : `identite`/`flou` sur entrée structurée, `preuve` seul ou en / composition) :",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:28",
+   "doc": "format_rsn_md",
+   "bloc": 28,
+   "debut": 152,
+   "fin": 157,
+   "n_lignes": 5,
+   "extrait": "| kind | rôle | entrées | sorties | nature | / |---|---|---|---|---| / | `identite` | calcule le corps, le produit, le hash | `v14` (degrés), `ordre`, `niveaux` | `rsn` | classique, déterministe |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "format_rsn_md:29",
+   "doc": "format_rsn_md",
+   "bloc": 29,
+   "debut": 158,
+   "fin": 162,
+   "n_lignes": 4,
+   "extrait": "**L'instrument et le texte restent Python.** L'entrée de `identite`/`flou` est la **même** : ce / que l'instrument rend de la surface (`tools/rsn_atomes.py:surface` — comptes, ordre, niveaux, / degrés bruts, couverture).",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:30",
+   "doc": "format_rsn_md",
+   "bloc": 30,
+   "debut": 163,
+   "fin": 167,
+   "n_lignes": 4,
+   "extrait": "```bash / python3 tools/drvm_infere.py --rsn-fichier TEXTE.txt --rsn-blocs identite,flou --json / python3 tools/drvm_infere.py --rsn-texte \"La France est un pays\" --rsn-blocs identite,flou --json",
+   "type_gold": "code"
+  },
+  {
+   "id": "format_rsn_md:31",
+   "doc": "format_rsn_md",
+   "bloc": 31,
+   "debut": 168,
+   "fin": 180,
+   "n_lignes": 12,
+   "extrait": "- sans `--rsn-blocs` explicite, quand le manifeste DRVM porte une section `rsn`, le moteur exécute / les **blocs déclarés par le manifeste** ; sinon il retombe sur le défaut `identite,flou` ; / `--rsn-blocs` explicite **",
+   "type_gold": "liste"
+  },
+  {
+   "id": "format_rsn_md:32",
+   "doc": "format_rsn_md",
+   "bloc": 32,
+   "debut": 181,
+   "fin": 190,
+   "n_lignes": 9,
+   "extrait": "**Le bloc `preuve` en Python (N6.6f).** `rsn_blocs.py --preuve ENTRÉE.json` et / `drvm_infere.py --rsn-preuve ENTRÉE.json` exécutent le bloc seul ; `--preuve-fichier CONTRAT.json` / avec `--rsn-blocs identite,flou,preuve",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:33",
+   "doc": "format_rsn_md",
+   "bloc": 33,
+   "debut": 191,
+   "fin": 199,
+   "n_lignes": 8,
+   "extrait": "**L'exécution Rust sur ENTRÉE STRUCTURÉE (N6.6f suite).** Le Rust n'a pas le lexique : le moteur / `drave-core` reçoit par `--rsn-entree FICHIER.json` l'entrée structurée / `{atomes, ordre, niveaux, degres, inconnus, con",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:34",
+   "doc": "format_rsn_md",
+   "bloc": 34,
+   "debut": 200,
+   "fin": 204,
+   "n_lignes": 4,
+   "extrait": "```bash / python3 tools/rsn_blocs.py --entree ENTREE.json --canonique / ./drave-core/target/release/drave --rsn-entree ENTREE.json",
+   "type_gold": "code"
+  },
+  {
+   "id": "format_rsn_md:35",
+   "doc": "format_rsn_md",
+   "bloc": 35,
+   "debut": 205,
+   "fin": 210,
+   "n_lignes": 5,
+   "extrait": "- égalité vérifiée sur 3 articles réels de la DUDH anglaise (corps, annotation, hash, produit, / trace ; 1 125 / 1 720 / 866 octets canoniques) ; le document Rust a les mêmes hash / `4cfe5c19…`, `47651c6e…`, `c3b41454…` ",
+   "type_gold": "liste"
+  },
+  {
+   "id": "format_rsn_md:36",
+   "doc": "format_rsn_md",
+   "bloc": 36,
+   "debut": 211,
+   "fin": 220,
+   "n_lignes": 9,
+   "extrait": "**Le bloc `preuve` en Rust (N6.6f suite).** Le noyau CIC-lite est porté dans / `drave-core/src/cic.rs` et branché dans `rsn_blocs.rs`/`main.rs` : `--rsn-preuve FICHIER.json` / (bloc seul), `--rsn-entree F --rsn-blocs pre",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:37",
+   "doc": "format_rsn_md",
+   "bloc": 37,
+   "debut": 221,
+   "fin": 228,
+   "n_lignes": 7,
+   "extrait": "**Ce que le moteur ne fait pas encore** : exécuter le Rust directement sur du **texte** / (l'instrument reste le décomposeur Python, pas le chef `v14` du natif) ; le RSN sans `--rsn` / passé en argument reste un sidecar ",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:38",
+   "doc": "format_rsn_md",
+   "bloc": 38,
+   "debut": 229,
+   "fin": 230,
+   "n_lignes": 1,
+   "extrait": "## 8. Le coût, et pourquoi il est optimisable",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:39",
+   "doc": "format_rsn_md",
+   "bloc": 39,
+   "debut": 231,
+   "fin": 238,
+   "n_lignes": 7,
+   "extrait": "| opération | coût | ce qui l'optimise | / |---|---|---| / | construire le corps | `O(tokens)` | l'ordre et les niveaux viennent du flux, pas d'un recalcul |",
+   "type_gold": "tableau"
+  },
+  {
+   "id": "format_rsn_md:40",
+   "doc": "format_rsn_md",
+   "bloc": 40,
+   "debut": 239,
+   "fin": 243,
+   "n_lignes": 4,
+   "extrait": "**Le levier d'optimisation** : un modèle qui rend le corps **incrémentalement** (par token) n'a pas / besoin de re-sérialiser tout le texte ; le hash se met à jour par bloc (Merkle), et le produit par / compte. C'est la ",
+   "type_gold": "paragraphe"
+  },
+  {
+   "id": "format_rsn_md:41",
+   "doc": "format_rsn_md",
+   "bloc": 41,
+   "debut": 244,
+   "fin": 245,
+   "n_lignes": 1,
+   "extrait": "## 9. Ce qui pourrait rendre ce format faux",
+   "type_gold": "titre"
+  },
+  {
+   "id": "format_rsn_md:42",
+   "doc": "format_rsn_md",
+   "bloc": 42,
+   "debut": 246,
+   "fin": 259,
+   "n_lignes": 13,
+   "extrait": "1. **La quantification par atome dominant** : le corps ne garde qu'un atome par token ; un token à / deux atomes proches rend le hash instable. Le remède (quantifier par seuils) est une **version 1**. / 2. **Les niveaux ",
+   "type_gold": "liste"
+  }
+ ],
+ "style": [
+  {
+   "id": "vers_0",
+   "type_gold": "vers",
+   "texte": "Douce Alice, acceptez l'offrande\n  De ces gais récits enfantins,\n  Et tressez-en une guirlande,\n  Comme on voit faire aux pèlerins\n  De ces fleurs qu'ils ont recueillies,\n  Et que plus tard, dans l'avenir,\n  Bien qu'elles soient, hélas! flétries,\n  Ils chérissent en souvenir.\n"
+  },
+  {
+   "id": "vers_1",
+   "type_gold": "vers",
+   "texte": "Puis, muettes, prêtant l'oreille\n  Au conte de l'enfant rêveur,\n  Qui va de merveille en merveille\n  Causant avec l'oiseau causeur;\n  Leur esprit suit la fantaisie\n  Où se laisse aller le conteur.\n  Et la vérité tôt oublie\n  Pour se confier à l'erreur.\n"
+  },
+  {
+   "id": "vers_2",
+   "type_gold": "vers",
+   "texte": "Ainsi du pays des merveilles\n  Se racontèrent lentement\n  Les aventures sans pareilles,\n  Incident après incident.\n  Alors vers le prochain rivage\n  Où nous devions tous débarquer\n  Rama le joyeux équipage;\n  La nuit commençait à tomber.\n"
+  },
+  {
+   "id": "vers_3",
+   "type_gold": "vers",
+   "texte": "Le conteur (espoir chimérique!)\n  Cherche, se sentant épuisé,\n  A briser le pouvoir magique\n  Du charme qu'il a composé,\n  Et \"Tantôt\" voudrait de ce rêve\n  Finir le récit commencé:\n  \"Non, non, c'est tantôt! pas de trêve!\"\n  Est le jugement prononcé.\n"
+  },
+  {
+   "id": "dialogue_0",
+   "type_gold": "dialogue",
+   "texte": "MERCUTIO.--Bon, bon, à la nuit tous chats sont gris; c'est le mot du\nconstable: et si tu es gris, nous te tirerons, sauf respect, de la mare\noù cet amour t'a enfoncé jusqu'aux oreilles. Venez, nous brûlons le\njour[21]. Holà!\n"
+  },
+  {
+   "id": "dialogue_1",
+   "type_gold": "dialogue",
+   "texte": "BENVOLIO.--Ce vent dont vous nous parlez nous rejette loin de\nnous-mêmes. Le souper est fini et nous arriverons trop tard.\n"
+  },
+  {
+   "id": "dialogue_2",
+   "type_gold": "dialogue",
+   "texte": "JULIETTE.--Je le voudrais aussi, mon doux ami; cependant je te ferais\nmourir à force de caresses.--Bonne nuit, bonne nuit! Se quitter est un\nsi doux chagrin, que je dirais bonne nuit jusqu'à ce qu'il fît jour.\n"
+  },
+  {
+   "id": "dialogue_3",
+   "type_gold": "dialogue",
+   "texte": "LA NOURRICE.--Voici, seigneur, un anneau qu'elle m'a chargé de vous\ndonner. Hâtez-vous, ne perdez pas de temps, car il se fait déjà bien\ntard.\n"
+  },
+  {
+   "id": "technique_0",
+   "type_gold": "technique",
+   "texte": "## 1. Pourquoi un format, et pas une structure en mémoire\n\nUne structure en mémoire ne se **rejoue** pas, ne se **refuse** pas, ne se **compare** pas entre deux\nmachines. Le format RSN existe pour trois raisons :\n\n1. **l'identité est calculable** : le produit et le hash sont des fonctions du corps, pas du hasard\n   d'une exécution ;\n2. **le refus est explicite** : un corps inconnu, une version inconnue, un flottant dans le corps, un\n   hash faux — le lecteur **refuse** au lieu de deviner ;\n3. **le coût est mesurable** : la taille du corps, le temps du hash, le nombre de tokens ; un format\n   qu'on ne peut pas chiffrer n'est pas optimisable.\n"
+  },
+  {
+   "id": "technique_1",
+   "type_gold": "technique",
+   "texte": "## 2. Le fichier\n\nUn fichier `.rsn.json`, un objet JSON à **six clés**, pas une de plus :\n\n```json\n{\n  \"format\": \"RSN\",\n  \"version\": 0,\n  \"corps\": {\"atomes\": {\"∃\": 1, \"∆\": 1}, \"ordre\": \"·∃·∼\", \"niveaux\": [\"modifier\", \"subject\"]},\n  \"annotation\": {\"degres\": {\"∃\": 0.19}, \"confiance\": 0.85, \"inconnu\": 0.0, \"couverture\": 1.0,\n                 \"langue\": \"eng\", \"statut_l3\": {\"∃\": \"vrai\"}},\n  \"identites\": {\"produit\": \"6\", \"hash\": \"…\"},\n  \"sha256\": \"…\"\n}\n```\n\n**Le corps** porte le sens exact ; **l'annotation** porte le bruit ; **les identités** sont\nrecalculées et vérifiées ; **sha256** est le hash du corps canonique (le même que `identites.hash`,\ndupliqué pour la vérification du fichier).\n"
+  },
+  {
+   "id": "technique_2",
+   "type_gold": "technique",
+   "texte": "## 3. Le corps\n\n| champ | type | règle |\n|---|---|---|\n| `atomes` | objet `symbole → entier ≥ 0` | les 14 symboles V14 seulement ; les comptes des mots de contenu ; un compte nul est **omis** |\n| `ordre` | chaîne | un symbole par token ; `·` pour un mot fonction (le porteur de l'ordre, pas du sens) ; longueur = nombre de tokens |\n| `niveaux` | liste de chaînes | une étiquette par token (rôle, POS) ; même longueur que `ordre` |\n\n**Ce que le corps ne contient jamais** : un flottant, une langue, une date, une confiance, un degré.\nCes choses sont dans l'annotation. **Le corps est l'invariant** : deux textes du même sens ont le même\ncorps ; deux textes qui diffèrent par la langue, l'époque ou la confiance ont le même corps **si**\nleurs atomes et leur ordre sont les mêmes — et c'est voulu.\n\n**La canonicalisation** : JSON à clés triées, séparateurs `,` et `:`, sans espace, UTF-8. Le hash est\nle SHA-256 de cette forme. Un corps qui n'est pas canonique est **refusé** à la lecture (il ne se\nrejoue pas) ; l'encodeur, lui, canonicalise toujours.\n"
+  },
+  {
+   "id": "technique_3",
+   "type_gold": "technique",
+   "texte": "## 4. Les deux identités\n\n| identité | formule | propriété | ce qu'elle ignore |\n|---|---|---|---|\n| **le sac** | `produit = ∏ p_a^{compte_a}` sur les 14 premiers (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43) | exact, unique (FTA) ; **invariant** à l'ordre | l'ordre, les niveaux |\n| **l'ordre** | `hash = SHA-256(corps canonique)` | exact ; **sensible** à l'ordre et aux niveaux | les degrés, la langue |\n\nUn texte et son mélange de mots : **même `produit`**, **deux `hash`**. C'est la réconciliation de\nNipada (le sac) et de Drave (l'ordre), et c'est **mesuré** ([fiche](../../reports/rapport-rsn-atomes.md)).\n"
+  },
+  {
+   "id": "prose_dense_0",
+   "type_gold": "prose_dense",
+   "texte": "Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.\n"
+  },
+  {
+   "id": "prose_dense_1",
+   "type_gold": "prose_dense",
+   "texte": "Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, d’opinion politique ou de toute autre opinion, d’origine nationale ou sociale, de fortune, de naissance ou de toute autre situation. De plus, il ne sera fait aucune distinction fondée sur le statut politique, juridique ou international du pays ou du territoire dont une personne est ressortissante, que ce pays ou territoire soit indépendant, sous tutelle, non autonome ou soumis à une limitation quelconque de souveraineté.\n"
+  },
+  {
+   "id": "prose_dense_2",
+   "type_gold": "prose_dense",
+   "texte": "Tous sont égaux devant la loi et ont droit sans distinction à une égale protection de la loi. Tous ont droit à une protection égale contre toute discrimination qui violerait la présente Déclaration et contre toute provocation à une telle discrimination.\n"
+  },
+  {
+   "id": "prose_dense_3",
+   "type_gold": "prose_dense",
+   "texte": "L’individu a des devoirs envers la communauté dans laquelle seul le libre et plein développement de sa personnalité est possible. Dans l’exercice de ses droits et dans la jouissance de ses libertés, chacun n’est soumis qu’aux limitations établies par la loi exclusivement en vue d’assurer la reconnaissance et le respect des droits et libertés d’autrui et afin de satisfaire aux justes exigences de la morale, de l’ordre public et du bien‐être général dans une société démocratique. Ces droits et libertés ne pourront, en aucun cas, s’exercer contrairement aux buts et aux principes des Nations Unies.\n"
+  }
+ ],
+ "style_methode": "16 extraits réels : 4 strophes d'Alice (vers), 4 répliques de Roméo (dialogue), 4 sections structurées de format-rsn.md (technique), 4 articles de l'UDHR (prose dense) ; classe attendue = dimension dominante (argmax des 7 degrés) ; règles floues gelées avant l'annotation."
+}

@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 4.2 h |
+| Durée | 4.3 h |
 | Tours | 2 |
-| Messages | 140 |
-| Appels d'outils | 230 |
-| Fichiers touchés | 8 |
-| Commandes | 187 |
+| Messages | 152 |
+| Appels d'outils | 242 |
+| Fichiers touchés | 9 |
+| Commandes | 198 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -96,7 +96,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*61 appels d'outils.* Actions notables :
+*73 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +112,11 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 47 autres
+- … et 59 autres
 
 **Synthèse produite :**
 
-⏵ Commit F3 : porte `porte-fr-rsn.sh` verte (8 cas, 17 tests, 116 portes).
+⏵ Commit F1a : gold structure 87,50 % / style 93,75 %, p 0,001.
 
 ## 3. Travail accompli
 
@@ -132,6 +132,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn-v1.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-compact.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn-en.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-fr-rsn-gold.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -175,7 +176,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 147 autres
+- … et 158 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -303,7 +304,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ## 5. Erreurs rencontrées
 
-8 sorties en erreur ou divergentes. Les premières :
+9 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
@@ -313,6 +314,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** : en-cours · 2080 mots · 7 sections · 4 session(s) · 9 puces · 5 questions   ❌ 1 anomalie(s) :      · 2080 mots > budget 2 000 [exit code: 1]
 - **T1** : # Références de non-régression  > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière > passe complète : **21/12 (04 h 10 → 06 h 16) — 115 portes, 112 vertes
 - **T2** : M docs/implantation/fr-rsn.md  M docs/pilotage/capacites.md  M docs/pilotage/en-cours.md  M docs/pilotage/roadmap-fr-rsn.md  M docs/pilotage/roadmap.md  M journal/2026-12-21/README.md  M journal/READM
+- **T2** : [stderr] Traceback (most recent call last):   File "<stdin>", line 19, in <module>   File "<stdin>", line 9, in extrait ValueError: substring not found [exit code: 1]
 
 ## 6. Commits
 
@@ -321,4 +323,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN F1c — CODEC COMPACT FRRSNC1 : JSON 10,90 Mo → 651,6 ko (1,46× SOURCE, ÷16,73), DÉCODAGE EXACT 4/4, DÉTERMINISTE 4/4, REFUS NOMMÉS ; 15 TESTS ; 1 252 FICH
 - FR-RSN F2 — PACK EN SUR LE MÊME MOTEUR UNIVERSEL : 3 DOCUMENTS ANGLAIS COMPLETS, RSN VALIDE 3/3, COMPLET EXACT 3/3 (chrF 100), STRUCTURE/MIROIR/CODEC 3/3, SÉMAN
 - FR-RSN F3 — PORTE porte-fr-rsn VERTE : 8 CAS, 17 TESTS, 7,3 s CPU SEUL, FR+PACK EN, RÉALISATION EXACTE, SÉMANTIQUE, CODEC COMPACT, REFUS NOMMÉS ; 116 PORTES ; 1
+- FR-RSN F1a — GOLD STRUCTURE/STYLE DÉCLARÉ, DÉTECTEUR GELÉ : STRUCTURE 87,50 % (MAJORITÉ 52,27 %, MACRO F1 90,54 %, p 0,001), STYLE 93,75 % (MACRO F1 96,43 %, p 
 
