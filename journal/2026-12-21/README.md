@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **4 session(s)** · **6 thème(s)**
+**10 commits** · **4 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 1 | [mesures.md](mesures.md) |
+| mesures | 2 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 2 | [portes.md](portes.md) |
 
@@ -22,10 +22,10 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` | Continue the task | 2026-12-21 09:44 | 0.9 h | [rapport](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md) · [digest](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md) |
-| `3e90c861-2b12-456d-9251-4f26ed24fa46` | Modèle fr-RSN en logique floue CPU | 2026-12-21 10:18 | 0.4 h | [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md) |
+| `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` | Continue the task | 2026-12-21 09:44 | 1.0 h | [rapport](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md) · [digest](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md) |
+| `3e90c861-2b12-456d-9251-4f26ed24fa46` | Modèle fr-RSN en logique floue CPU | 2026-12-21 10:18 | 0.5 h | [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md) |
 | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 72.2 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
-| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 46.3 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
+| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 46.6 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -40,10 +40,12 @@
 | 07:47 | `d9119886d` | JOURNAL — synthèse automatique de la session 40e0 (nuit autonome, bilan 1 246/1 723) |
 | 09:32 | `c4b315450` | PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs |
 | 10:20 | `dbed8db06` | T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON |
+| 10:40 | `ee25e87eb` | T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
 - **Priorité T — T0 (R53) : banc Gutenberg multilingue au paragraphe figé** — inventaire 17 œuvres / 39 fichiers / 16 paires (12 en→fr, 1 en→es, 3 en→de) + Dracula FR bloquée (fichier erroné) ; alignement Gale-Church + n-grammes rares : **26 321 paires 1:1** ; splits par chapitre/bloc 17 886/2 711/5 724 ; **plancher chrF copie source macro test 23,01** (décalée 14,69, vide 0) ; fuite exacte 0 (10 doublons + 1 quasi retirés du train) ; 15 paires banc V1 + 1 exploratoire (Pride EN→DE) ; deux exécutions → même sha256 canonique ; 17 tests. Prochaine action : **T1** baseline RSN/interlingua en→fr puis fr→en. Fiche [`rapport-traduction-rsn-t0.md`](../../reports/rapport-traduction-rsn-t0.md) · [JSON](../../reports/traduction-rsn-t0.json) · [roadmap T](../../docs/pilotage/roadmap-t-traduction.md).
 - **Priorité T — T1 (R53) : baseline RSN/interlingua NÉGATIVE** — pré-enregistrement `T1-RSN-PREREG-V1` (`work/traduction-rsn/t1/prereg-t1.md`, SHA `ca2bd25e…`, 10 h 30) ; pipeline existant surface→RSN (`n1_surface`)→interlingua (`interlingua.projeter_rsn`/`deprojet_rsn` fidèle 11 180/11 180)→surface (`formats.rendre console-texte`) sur le test T0, 16 paires ×2 sens : macro V1 **plancher 23,33 · RSN 15,42 · RSN+interlingua 15,87** (delta −7,46, **0/30 directions positives**) ; contrôles : référence décalée 11,27 (28/30 directions inférieure), langue cible permutée **0/30 changement** (aucune réalisation L2), sortie vide 0 ; allemand 1,61 prédication/paragraphe et 31,45 % de sorties RSN vides ; espagnol 20,40 % ; 8 tests. Prochaine action : **T2** modules langue (analyse + réalisation) en/fr puis de/es. Fiche [`rapport-traduction-rsn-t1.md`](../../reports/rapport-traduction-rsn-t1.md) · [JSON](../../reports/traduction-rsn-t1.json) · [pré-enregistrement](../../work/traduction-rsn/t1/prereg-t1.md).
+- **Modèle fr-RSN (F0) — logique floue CPU, documents complets fr→RSN→fr** — modèle `tools/fr_rsn.py` : couches **universelles** structure (8 types de blocs flous) et style (7 degrés flous + traits typographiques réversibles) + **pack français** (POS, atomes V14, couverture, Ł3 τ 0,01), extension dans l'annotation d'un RSN v0 valide (corps/hash inchangés) ; réalisation 4 modes (`complet`, `sans_style`, `sans_structure`, `semantique` sans formes lexicales, table hors banc `germinal/fr.txt`). Banc 4 documents complets (UDHR, Alice, Roméo, format-rsn.md) : **RSN valide 4/4**, **complet exact 4/4 (chrF 100,00)**, sans structure 85,93 (signature 0/4), sémantique 18,63 (atomes 1,000, lignes 4/4), **miroir hash 4/4**, déterminisme 4/4 ; **contrôle blocs mélangés** : chrF reste 99,56–99,85 mais lignes exactes 2,7–6,7 %, structure 0/4, hash 0/4 → chrF seul est aveugle à l'ordre ; **sonde de style universelle** 81,25 % LOO (nul 26,16 % ± 16,97 %, p 0,005), **portabilité** structure/style sur Alice EN et Roméo EN ; 14 tests. Prochaine action : **F1** gold structure/style + réalisation sémantique contextuelle, puis **F2** pack `en`. Fiche [`rapport-modele-fr-rsn.md`](../../reports/rapport-modele-fr-rsn.md) · [JSON](../../reports/fr-rsn.json) · [spec](../../docs/implantation/fr-rsn.md) · [roadmap F](../../docs/pilotage/roadmap-fr-rsn.md).
 <!-- /notes -->

@@ -1,0 +1,1570 @@
+#!/usr/bin/env python3
+"""fr_rsn.py — le modèle linguistique fr-RSN en logique floue, pour CPU.
+
+POURQUOI. Un modèle de langue n'est pas forcément un n-gramme ni un réseau : ici, le
+modèle **analyse des documents complets** du français vers une RSN documentaire, puis
+**réalise la RSN en français** (`fr → RSN → fr`). La métrique principale est donc
+l'**aller-retour** sur documents entiers, complété par la fidélité de structure,
+la fidélité de style et le miroir RSN (ré-analyse de la sortie).
+
+TROIS COUCHES SÉPARÉES.
+  1. **structure** (universelle, indépendante de la langue) : lignes, espaces, blocs
+     (titre, paragraphe, vers, dialogue, liste, tableau, code, citation), typés par
+     des **degrés flous** (fonctions d'appartenance trapézoïdales, conjonction par
+     produit, alternative par max, défuzzification par maximum).
+  2. **style** (universel pour l'essentiel) : degrés flous de style (vers, dialogue,
+     technique, prose dense, exclamatif, interrogatif, narration) calculés à partir
+     de la mise en page, de la ponctuation et du rythme ; traits typographiques
+     réversibles (apostrophe, guillemets, tiret, unité d'indentation) pour la
+     réalisation.
+  3. **linguistique française** (pack `fr`) : tokens, POS par l'heuristique du bloc
+     langue (`tools/bloc_linguistique.py`), mots de contenu, degrés V14 du lexique
+     consolidé (`calibration_v14.py`), couverture, `inconnu`, confiance et statut Ł3
+     (τ_haut = 0,01 mesuré). Le corps RSN v0 exact (comptes d'atomes, ordre, niveaux,
+     produit de premiers, SHA-256) est encodé et vérifié par `tools/rsn_codec.py` ;
+     la RSN v0 n'est pas modifiée : structure, style et unités de réalisation vivent
+     dans l'**annotation**, donc hors du hash et du produit.
+
+RÉALISATION `RSN → fr`.
+  - `complet` : toutes les couches → texte identique à la source (test de non-perte) ;
+  - `sans_style` : traits typographiques et indentation remis aux valeurs neutres ;
+  - `sans_structure` : tokens réalisés en une seule ligne, sans mise en page ;
+  - `semantique` : **sans formes lexicales** ; chaque (atome, POS) du corps RSN est
+    réalisé par la forme la plus fréquente d'une **table de réalisation** apprise sur
+    un document d'entraînement hors banc (`germinal/fr.txt`). Ce mode teste ce que le
+    squelette sémantique + structure + style permettent de retrouver.
+
+CONTRÔLES NÉGATIFS. Copie source (plafond trivial), sortie vide, blocs mélangés,
+ablations style/structure, table sémantique, sonde de style avec étiquettes permutées,
+et portabilité des couches universelles sur un document anglais (sans pack français).
+
+CPU seulement : aucune dépendance neuronale, aucun réseau, aucune graine aléatoire
+dans le modèle ; le banc est déterministe (les temps mesurés varient seuls).
+
+USAGE.
+  python3 tools/fr_rsn.py --analyser TEXTE.txt --sortie DOC.rsn.json
+  python3 tools/fr_rsn.py --realiser DOC.rsn.json --mode complet
+  python3 tools/fr_rsn.py --realiser DOC.rsn.json --mode semantique --table TABLE.json
+  python3 tools/fr_rsn.py --mesurer --json reports/fr-rsn.json --work work/fr-rsn
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import math
+import pathlib
+import random
+import re
+import sys
+import time
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools import rsn_codec  # noqa: E402
+from tools.llm.mesure import chrf  # noqa: E402
+
+VERSION_MODELE = "fr-rsn/0"
+ATOMES = [s for s, _ in rsn_codec.ATOMES]
+TAU_VRAI = 0.01                    # seuil Ł3 mesuré (flou-calibration, N6.2c)
+GRAND = 1e9                        # borne haute des trapèzes à plateau ouvert
+SEUIL_COUVERTURE = 0.90            # garde documentée de calibration_v14
+
+# Documents complets du banc (genres et structures différents) et document
+# d'entraînement de la table de réalisation, tenu hors banc.
+DOCS_BANC = (
+    ("udhr_fr", "data/udhr/_fra.txt", "juridique / prose dense"),
+    ("alice_fr", "data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt",
+     "roman / vers / dialogue"),
+    ("romeo_fr", "data/livres_paralleles/romeo-et-juliette/fr.txt",
+     "théâtre / dialogue"),
+    ("format_rsn_md", "docs/implantation/format-rsn.md",
+     "technique / Markdown structuré"),
+)
+DOC_ENTRAINEMENT = "data/livres_paralleles/germinal/fr.txt"
+DOCS_PORTABILITE = (
+    ("alice_en", "data/livres_paralleles/alice-au-pays-des-merveilles/en.txt"),
+    ("romeo_en", "data/livres_paralleles/romeo-et-juliette/en.txt"),
+)
+
+TYPES_BLOCS = ("code", "tableau", "liste", "titre", "citation", "vers", "dialogue",
+               "paragraphe")
+DIMENSIONS_STYLE = ("vers", "dialogue", "technique", "prose_dense", "exclamatif",
+                    "interrogatif", "narration")
+MODES_REALISATION = ("complet", "sans_style", "sans_structure", "semantique")
+
+# Tokenisation identique à celle de `bloc_linguistique.Heuristique._mots` (regex
+# générique Unicode : élisions françaises, mots, nombres, URL, emoji, ponctuation).
+MOTIF_JETON = re.compile(
+    r"\b[ldmtsnLDMTNS]['’](?=\w)|\w+(?:['’\-]\w+)*|\d+(?:[.,]\d+)*|https?://\S+"
+    r"|[\U0001F300-\U0001FAFF]|[^\w\s]"
+)
+STOPWORDS_FR = set(
+    "a au aux avec c ce ces cet cette combien comme comment d dans de des dont du "
+    "elle elles en est et il ils j l la le les leur leurs m mais moins n ne on ou où "
+    "par pas plus pour pourquoi qu quand que quel quelle quelles quels qui quoi s sa "
+    "se ses si son sont sur t tous tout toute toutes un une y à".split()
+)
+
+
+class RefusFrRSN(ValueError):
+    """Refus nommé du modèle fr-RSN."""
+
+    def __init__(self, code: str, message: str = ""):
+        self.code = code
+        self.message = message
+        super().__init__(f"{code}: {message}" if message else code)
+
+
+# --------------------------------------------------------------------------- flou
+
+
+def clip01(x: float) -> float:
+    return max(0.0, min(1.0, float(x)))
+
+
+def appartenance(x: float, a: float, b: float, c: float, d: float) -> float:
+    """Trapèze flou : 0 avant `a`, monte jusqu'à `b`, plateau 1 sur `[b, c]`,
+    redescend jusqu'à `d`, 0 après. `b == a` ou `d == c` sont permis."""
+    if x < a or x > d:
+        return 0.0
+    if x <= b:
+        return clip01((x - a) / (b - a)) if b > a else 1.0
+    if x <= c:
+        return 1.0
+    return clip01((d - x) / (d - c)) if d > c else 0.0
+
+
+def tn_produit(a: float, b: float) -> float:
+    """T-norme du produit (conjonction floue)."""
+    return clip01(a * b)
+
+
+def tc_max(a: float, b: float) -> float:
+    """T-conorme du maximum (alternative floue)."""
+    return max(clip01(a), clip01(b))
+
+
+def defuzzifier_max(degres: dict, ordre: tuple[str, ...]) -> str:
+    """Défuzzification par maximum, avec départage selon l'ordre déclaré."""
+    return max(ordre, key=lambda k: (round(float(degres.get(k, 0.0)), 6), -ordre.index(k)))
+
+
+# --------------------------------------------------------------------------- couches universelles
+
+
+def decouper_jetons(texte: str) -> list[tuple[int, int, str, str]]:
+    """Découpe un texte en (debut, fin, forme, type) sans toucher aux espaces."""
+    sortie = []
+    for m in MOTIF_JETON.finditer(texte):
+        t = m.group()
+        if t.startswith(("http://", "https://")):
+            typ = "url"
+        elif t[0].isdigit():
+            typ = "nombre"
+        elif re.fullmatch(r"[^\w\s]", t):
+            typ = "ponctuation"
+        elif len(t) == 1 and ord(t) >= 0x1F300:
+            typ = "emoji"
+        else:
+            typ = "mot"
+        sortie.append((m.start(), m.end(), t, typ))
+    return sortie
+
+
+def parser_document(texte: str) -> tuple[list[dict], list[dict]]:
+    """Découpe un document en lignes et jetons bruts, en conservant tous les espaces.
+
+    Retourne `(jetons, lignes)`. Les jetons portent leur forme brute, leur type et
+    leur ligne ; les lignes portent leurs indices de jetons, leurs `espaces`
+    (n+1 espaces entre/autour des jetons), leur terminaison `fin` et leur
+    indentation brute. Aucune dépendance à la langue ni au lexique.
+    """
+    if not isinstance(texte, str):
+        raise RefusFrRSN("FR_RSN_TEXTE", f"texte attendu, reçu {type(texte).__name__}")
+    if texte == "":
+        brutes = []
+    else:
+        brutes = texte.splitlines(keepends=True)
+        if not brutes:
+            brutes = [texte]
+    jetons: list[dict] = []
+    lignes: list[dict] = []
+    for li, lb in enumerate(brutes):
+        if lb.endswith("\r\n"):
+            content, fin = lb[:-2], "\r\n"
+        elif lb.endswith("\n") or lb.endswith("\r"):
+            content, fin = lb[:-1], lb[-1]
+        else:
+            content, fin = lb, ""
+        tm = decouper_jetons(content)
+        indices: list[int] = []
+        espaces: list[str] = []
+        prev = 0
+        for d, f, raw, typ in tm:
+            espaces.append(content[prev:d])
+            idx = len(jetons)
+            indices.append(idx)
+            jetons.append({
+                "brut": raw, "type": typ, "ligne": li, "debut": d, "fin": f,
+                "forme": raw, "orient": None, "style_typ": None,
+                "style_apos": False, "pos": None, "atome": None,
+            })
+            prev = f
+        espaces.append(content[prev:])
+        lead = content[:len(content) - len(content.lstrip())]
+        lignes.append({
+            "indice": li, "jetons": indices, "espaces": espaces, "fin": fin,
+            "indent": 0, "_content": content, "_lead": lead,
+        })
+    return jetons, lignes
+
+
+def _features_ligne(ligne: dict, jetons: list[dict]) -> dict:
+    content = ligne["_content"]
+    stripped = content.strip()
+    toks = [jetons[k] for k in ligne["jetons"]]
+    fin_ponct = False
+    for ch in reversed(stripped):
+        if ch in ".!?…":
+            fin_ponct = True
+            break
+        if ch in "»\"”')]}":
+            continue
+        break
+    md_list_brut = bool(re.match(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)", content))
+    dash = (
+        bool(re.match(r"^\s*[-—–]\s+\S", content))
+        or bool(re.search(r"\.--|\.\s*—|\.\s*–", content))
+        or bool(re.match(r"^\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .'’-]{1,30}\.\s*--", content))
+    )
+    # Un tiret de liste markdown court et sans ponctuation finale est une liste,
+    # pas une réplique de dialogue.
+    if md_list_brut and len(stripped) <= 40 and not stripped.endswith((".", "!", "?", "…", ":", ";")):
+        dash = False
+    speaker = (
+        bool(re.match(r"^\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .'’-]{2,30}\.--", content))
+        or bool(re.match(r"^\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .'’-]{2,30}\s*:\s", content))
+        or bool(re.match(r"^\s*[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ .'’-]{2,30}\.\s*$", content))
+    )
+    quote = any(t["brut"] in ('"', "«", "»", "“", "”") for t in toks)
+    md_title = bool(re.match(r"^\s*#{1,6}\s+\S", content))
+    md_list = md_list_brut and not dash
+    md_table = content.count("|") >= 2
+    md_code = bool(re.match(r"^\s*```", content))
+    md_quote = bool(re.match(r"^\s*>\s?", content))
+    letters = [c for c in stripped if c.isalpha()]
+    maj = sum(1 for c in letters if c.isupper()) / max(1, len(letters))
+    return {
+        "li": ligne["indice"], "len": len(stripped), "fin_ponct": fin_ponct,
+        "dash": dash, "speaker": speaker, "quote": quote, "md_title": md_title,
+        "md_list": md_list, "md_table": md_table, "md_code": md_code,
+        "md_quote": md_quote, "maj": maj, "lead_len": len(ligne["_lead"]),
+        "n_tokens": len(toks), "stripped": stripped,
+    }
+
+
+def _construire_blocs(jetons: list[dict], lignes: list[dict]) -> list[dict]:
+    """Découpe le document en blocs (lignes non vides séparées par des lignes vides)
+    et calcule les degrés flous des huit types de blocs."""
+    lf = [_features_ligne(l, jetons) for l in lignes]
+    groupes: list[list[int]] = []
+    cur: list[int] = []
+    for li, l in enumerate(lignes):
+        vide = (not l["jetons"]) and (l["_content"].strip() == "")
+        if vide:
+            if cur:
+                groupes.append(cur)
+                cur = []
+        else:
+            cur.append(li)
+    if cur:
+        groupes.append(cur)
+
+    # Un document sans lignes vides dont chaque ligne est un paragraphe complet
+    # (cas d'un texte d'articles) est découpé ligne par ligne.
+    groupes2: list[list[int]] = []
+    for g in groupes:
+        feats = [lf[i] for i in g]
+        nl = len(g)
+        meanlen = sum(f["len"] for f in feats) / max(1, nl)
+        if nl > 1 and meanlen > 120 and all(f["fin_ponct"] for f in feats):
+            for i in g:
+                groupes2.append([i])
+        else:
+            groupes2.append(g)
+
+    blocs = []
+    for bi, g in enumerate(groupes2):
+        feats = [lf[i] for i in g]
+        nl = len(feats)
+        ntok = sum(f["n_tokens"] for f in feats)
+        lens = [f["len"] for f in feats]
+        mean_len = sum(lens) / nl
+        var = sum((x - mean_len) ** 2 for x in lens) / nl
+        cv = math.sqrt(var) / mean_len if mean_len > 0 else 0.0
+        pf = sum(1 for f in feats if f["fin_ponct"]) / nl
+        pd = sum(1 for f in feats if f["dash"]) / nl
+        pq = sum(1 for f in feats if f["quote"]) / nl
+        pmt = sum(1 for f in feats if f["md_title"]) / nl
+        pml = sum(1 for f in feats if f["md_list"]) / nl
+        pmtb = sum(1 for f in feats if f["md_table"]) / nl
+        pmc = sum(1 for f in feats if f["md_code"]) / nl
+        pmq = sum(1 for f in feats if f["md_quote"]) / nl
+        plead = sum(1 for f in feats if f["lead_len"] > 0) / nl
+        prof_indent_min = min(f["lead_len"] for f in feats) if feats else 0
+        maj = sum(f["maj"] for f in feats) / nl
+        d: dict[str, float] = {}
+
+        # code : clôture fencée, ou lignes toutes indentées et denses en symboles
+        fence = any(f["md_code"] for f in feats)
+        code_fence = 1.0 if fence and (sum(1 for f in feats if f["md_code"]) >= 2
+                                       or (feats and feats[0]["md_code"])) else 0.0
+        sym = sum(1 for f in feats for c in f["stripped"]
+                  if c in "{}[]()=;:<>/\\|_`*#") / max(1, sum(f["len"] for f in feats))
+        dense_sym = tn_produit(appartenance(prof_indent_min, 3, 4, GRAND, GRAND),
+                               tn_produit(appartenance(sym, 0.12, 0.25, GRAND, GRAND),
+                                          appartenance(mean_len, 0, 10, 80, 110)))
+        d["code"] = max(code_fence, dense_sym)
+
+        # titre : markdown explicite, ou ligne unique courte en majuscules sans dialogue
+        mark_titre = 1.0 if pmt > 0 else 0.0
+        court = appartenance(mean_len, 0, 5, 60, 95)
+        une = appartenance(nl, 0, 1, 1, 2.5)
+        maj_m = appartenance(maj, 0.50, 0.80, 1.0, 1.0)
+        sans_dialogue = 0.0 if (pd > 0 or pml > 0 or pmtb > 0) else 1.0
+        d["titre"] = max(mark_titre,
+                         tn_produit(une, tn_produit(court, tn_produit(maj_m, sans_dialogue))))
+
+        # marqueurs explicites universels (markdown / mise en page)
+        d["liste"] = appartenance(pml, 0.15, 0.40, 1.0, 1.0)
+        d["tableau"] = appartenance(pmtb, 0.15, 0.50, 1.0, 1.0)
+        d["citation"] = appartenance(pmq, 0.15, 0.50, 1.0, 1.0)
+
+        # vers : lignes courtes, régulières, sans ponctuation finale, plusieurs lignes
+        score_court = appartenance(mean_len, 0, 10, 45, 65)
+        regular = 1.0 - appartenance(cv, 0.20, 0.45, 2.5, 4.0)
+        sans_ponct_fin = 1.0 - appartenance(pf, 0.15, 0.50, 1.0, 1.0)
+        plusieurs = appartenance(nl, 1, 2, GRAND, GRAND)
+        no_md = max(0.0, 1.0 - max(pmt, pml, pmtb, pmq, pmc))
+        d["vers"] = tn_produit(
+            plusieurs, tn_produit(score_court, tn_produit(regular,
+                                                         tn_produit(sans_ponct_fin, no_md))))
+
+        # dialogue : marqueur de réplique (tiret ou locuteur.--) ou citations sur
+        # lignes courtes ; les blocs markdown en sont exclus.
+        has_speaker = (
+            any(f["speaker"] and (nl >= 2 or "--" in f["stripped"]) for f in feats)
+            or any(f["speaker"] for f in feats if "--" in f["stripped"])
+        )
+        r_speaker = 1.0 if has_speaker else 0.0
+        r_dash = appartenance(pd, 0.15, 0.40, 1.0, 1.0)
+        quote_court = tn_produit(appartenance(pq, 0.35, 0.60, 1.0, 1.0),
+                                 appartenance(mean_len, 20, 35, 75, 110))
+        d["dialogue"] = tc_max(max(r_speaker, r_dash), quote_court) * no_md
+
+        # paragraphe : complément flou des types spécifiques, bonus prose longue
+        autres = max(d["code"], d["titre"], d["liste"], d["tableau"], d["citation"],
+                     d["vers"], d["dialogue"])
+        prose_bonus = appartenance(mean_len, 25, 45, GRAND, GRAND)
+        d["paragraphe"] = max(0.0, min(1.0, (1.0 - autres) * max(0.5, prose_bonus)))
+        if autres >= 0.95:
+            d["paragraphe"] = min(d["paragraphe"], 0.05)
+
+        type_ = defuzzifier_max(d, TYPES_BLOCS)
+        blocs.append({
+            "id": bi, "debut": g[0], "fin": g[-1] + 1, "type": type_,
+            "degres": {k: round(v, 4) for k, v in d.items()},
+            "n_lignes": nl, "n_jetons": ntok,
+        })
+    return blocs
+
+
+def _traits_typographiques(jetons: list[dict], lignes: list[dict]) -> dict:
+    """Traits de style réversibles : apostrophe, guillemets, tiret, indentation."""
+    n_apos_curly = sum(t["brut"].count("’") for t in jetons)
+    n_apos_straight = sum(t["brut"].count("'") for t in jetons)
+    apostrophe = "’" if n_apos_curly > n_apos_straight and n_apos_curly > 0 else "'"
+
+    c_g = sum(1 for t in jetons if t["brut"] in ("«", "»"))
+    c_c = sum(1 for t in jetons if t["brut"] in ("“", "”"))
+    c_s = sum(1 for t in jetons if t["brut"] == '"')
+    fam = max((("g", c_g), ("c", c_c), ("s", c_s)), key=lambda kv: (kv[1], -ord(kv[0])))
+    if fam[1] == 0:
+        guillemets = {"ouvrant": '"', "fermant": '"'}
+    elif fam[0] == "g":
+        guillemets = {"ouvrant": "«", "fermant": "»"}
+    elif fam[0] == "c":
+        guillemets = {"ouvrant": "“", "fermant": "”"}
+    else:
+        guillemets = {"ouvrant": '"', "fermant": '"'}
+
+    cnt_dash = {g: sum(1 for t in jetons
+                       if t["type"] == "ponctuation" and t["brut"] == g)
+                for g in ("—", "–", "-")}
+    best_dash = max(cnt_dash, key=lambda k: (cnt_dash[k], -ord(k)))
+    tiret = best_dash if cnt_dash[best_dash] > 0 else "-"
+
+    cand = collections.Counter(
+        l["_lead"] for l in lignes
+        if l["_lead"] and l["_lead"].strip() == "" and len(l["_lead"]) <= 8
+        and l["jetons"]
+    )
+    unite = ""
+    if cand:
+        meilleur = sorted(cand.items(), key=lambda kv: (-kv[1], kv[0]))[0]
+        if meilleur[1] >= 2:
+            unite = meilleur[0]
+    return {"apostrophe": apostrophe, "guillemets": guillemets, "tiret": tiret,
+            "indentation_unite": unite}
+
+
+def _style_depuis(texte: str, jetons: list[dict], lignes: list[dict],
+                  blocs: list[dict]) -> tuple[dict, dict]:
+    """Degrés flous de style du document et traits de mesure bruts."""
+    nonblank = [l for l in lignes if l["jetons"]]
+    total_lignes = sum(b["n_lignes"] for b in blocs)
+
+    def moy(cle: str) -> float:
+        if total_lignes <= 0:
+            return 0.0
+        return sum(b["degres"][cle] * b["n_lignes"] for b in blocs) / total_lignes
+
+    vers = moy("vers")
+    dialogue = moy("dialogue")
+    parag = moy("paragraphe")
+    tech_lignes = 0.0
+    for b in blocs:
+        d = b["degres"]
+        m = max(d["code"], d["tableau"], d["liste"], d["citation"], d["titre"])
+        tech_lignes += b["n_lignes"] * m
+    tech_part = tech_lignes / total_lignes if total_lignes else 0.0
+    technique = appartenance(tech_part, 0.05, 0.30, GRAND, GRAND)
+
+    lens = [len(l["_content"].strip()) for l in nonblank]
+    med = sorted(lens)[len(lens) // 2] if lens else 0
+    mean = sum(lens) / len(lens) if lens else 0.0
+    prose_dense = tn_produit(parag, appartenance(med, 45, 90, GRAND, GRAND))
+    nchar = max(1, len(texte))
+    exc = texte.count("!") * 1000.0 / nchar
+    inter = texte.count("?") * 1000.0 / nchar
+    exclamatif = appartenance(exc, 0.0, 3.0, GRAND, GRAND)
+    interrogatif = appartenance(inter, 0.0, 2.0, GRAND, GRAND)
+    narration = tn_produit(parag, max(0.0, 1.0 - max(dialogue, vers, technique)))
+
+    degres = {
+        "vers": round(vers, 4), "dialogue": round(dialogue, 4),
+        "technique": round(technique, 4), "prose_dense": round(prose_dense, 4),
+        "exclamatif": round(exclamatif, 4), "interrogatif": round(interrogatif, 4),
+        "narration": round(narration, 4),
+    }
+    traits = _traits_typographiques(jetons, lignes)
+    features = {
+        "lignes": len(lignes), "lignes_non_vides": len(nonblank),
+        "blocs": len(blocs), "jetons": len(jetons),
+        "longueur_ligne_mediane": med, "longueur_ligne_moyenne": round(mean, 2),
+        "densite_exclamation_pm": round(exc, 3),
+        "densite_interrogation_pm": round(inter, 3),
+        "part_lignes_structurelles": round(tech_part, 4),
+    }
+    return {"degres": degres, "traits": traits}, features
+
+
+def canonicaliser_typographie(jetons: list[dict], lignes: list[dict], traits: dict) -> None:
+    """Rend la typographie majoritaire réversible via les traits, en laissant les
+    variantes rares intactes (exceptions littérales) pour que le complet soit exact."""
+    unite = traits["indentation_unite"]
+    for l in lignes:
+        gap0 = l["espaces"][0] if l["espaces"] else ""
+        indent = 0
+        if (unite and gap0 and gap0.strip() == ""
+                and len(gap0) % len(unite) == 0
+                and gap0 == unite * (len(gap0) // len(unite))):
+            indent = len(gap0) // len(unite)
+            l["espaces"][0] = ""
+        l["indent"] = indent
+
+    apos = traits["apostrophe"]
+    autre_apos = "'" if apos == "’" else "’"
+    gui = traits["guillemets"]
+    famille_g = "g" if gui["ouvrant"] == "«" else ("c" if gui["ouvrant"] == "“" else "s")
+    tiret = traits["tiret"]
+    etat_quote = {"open": True}
+    for t in jetons:
+        brut = t["brut"]
+        typ = t["type"]
+        if typ == "ponctuation" and brut in ("«", "»", "“", "”", '"'):
+            if brut in ("«", "»"):
+                fam = "g"
+            elif brut in ("“", "”"):
+                fam = "c"
+            else:
+                fam = "s"
+            if fam == famille_g:
+                t["forme"] = '"'
+                t["style_typ"] = "guillemets"
+                if brut in ("«", "“"):
+                    t["orient"] = "o"
+                elif brut in ("»", "”"):
+                    t["orient"] = "f"
+                else:
+                    t["orient"] = "o" if etat_quote["open"] else "f"
+                    etat_quote["open"] = not etat_quote["open"]
+        elif typ == "ponctuation" and brut in ("—", "–", "-"):
+            if brut == tiret:
+                t["forme"] = "-"
+                t["style_typ"] = "tiret"
+                t["orient"] = "dash"
+        elif typ == "mot":
+            if apos in brut and autre_apos not in brut:
+                if apos == "’":
+                    t["forme"] = brut.replace("’", "'")
+                t["style_apos"] = True
+
+
+def preparer_document(texte: str) -> dict:
+    """Couches universelles complètes : parse, blocs, style, canonisation."""
+    jetons, lignes = parser_document(texte)
+    blocs = _construire_blocs(jetons, lignes)
+    style, features = _style_depuis(texte, jetons, lignes, blocs)
+    canonicaliser_typographie(jetons, lignes, style["traits"])
+    return {"jetons": jetons, "lignes": lignes, "blocs": blocs,
+            "style": style, "features": features}
+
+
+def _structure_rsn(lignes: list[dict], blocs: list[dict]) -> dict:
+    return {
+        "version": 0,
+        "lignes": [
+            {"jetons": list(l["jetons"]), "espaces": list(l["espaces"]),
+             "fin": l["fin"], "indent": l["indent"]}
+            for l in lignes
+        ],
+        "blocs": [
+            {"id": b["id"], "debut": b["debut"], "fin": b["fin"],
+             "type": b["type"], "degres": dict(b["degres"])}
+            for b in blocs
+        ],
+    }
+
+
+def analyser_structure_style(texte: str) -> dict:
+    """Couches universelles seules (aucun lexique, aucune donnée française).
+
+    Rend `{structure, style, features}` : c'est l'API portable pour une autre langue.
+    """
+    ctx = preparer_document(texte)
+    return {
+        "structure": _structure_rsn(ctx["lignes"], ctx["blocs"]),
+        "style": ctx["style"],
+        "features": ctx["features"],
+    }
+
+
+# --------------------------------------------------------------------------- pack français
+
+
+_INSTRUMENT = None
+_HEUR = None
+
+
+def _heuristique():
+    global _HEUR
+    if _HEUR is None:
+        import tools.bloc_linguistique as bl
+        _HEUR = bl.Heuristique()
+    return _HEUR
+
+
+def _instrument():
+    global _INSTRUMENT
+    if _INSTRUMENT is None:
+        from tools import calibration_v14 as calib
+        inst = calib.charger_instrument()
+        _INSTRUMENT = {
+            "calib": calib,
+            "degres": inst["degres_par_mot"],
+            "meta": inst["meta"],
+            "sha256": inst["sha256_calcule"],
+            "mots": len(inst["lexique"]),
+            "ybar": inst["ybar"],
+        }
+    return _INSTRUMENT
+
+
+def _pos_fr(raw: str) -> str:
+    return _heuristique()._pos("fr", raw)[0]
+
+
+def _concentration(vec) -> float:
+    s = float(sum(vec))
+    if s <= 0.0:
+        return 0.0
+    p = [x / s for x in vec if x > 0.0]
+    h = -sum(x * math.log(x) for x in p)
+    return max(0.0, min(1.0, 1.0 - h / math.log(len(ATOMES))))
+
+
+def _info_contenu_fr(jetons: list[dict], degres_lex: dict) -> dict:
+    """Calcule l'annotation floue standard et pose `pos`/`atome` sur chaque jeton."""
+    k = len(ATOMES)
+    degsum = [0.0] * k
+    nb = nb_connus = 0
+    confs: list[float] = []
+    hors: list[str] = []
+    for t in jetons:
+        raw = t["brut"]
+        typ = t["type"]
+        if typ == "ponctuation":
+            t["pos"] = "PONCT"
+        elif typ in ("url", "emoji"):
+            t["pos"] = "SYM"
+        else:
+            t["pos"] = _pos_fr(raw)
+        atome = "·"
+        vec = None
+        if typ == "mot":
+            low = raw.lower()
+            if not low.endswith(("’", "'")):
+                norm = low.replace("’", "'")
+                if len(norm) >= 2 and norm not in STOPWORDS_FR:
+                    nb += 1
+                    vec = degres_lex.get(low) or degres_lex.get(norm)
+                    if vec is None:
+                        vec = degres_lex.get(low.rstrip("’'")) or None
+                    if vec is None:
+                        hors.append(low)
+                    else:
+                        nb_connus += 1
+                        for i, x in enumerate(vec):
+                            degsum[i] += x
+                        confs.append(_concentration(vec))
+                        atome = ATOMES[max(range(k), key=lambda i: (vec[i], -i))]
+        t["atome"] = atome
+    if nb_connus > 0:
+        tot = sum(degsum)
+        degres_bruts = {a: (degsum[i] / tot if tot > 0 else 0.0)
+                        for i, a in enumerate(ATOMES)}
+    else:
+        degres_bruts = {a: 0.0 for a in ATOMES}
+    couverture = nb_connus / nb if nb else 0.0
+    inconnu = 1.0 - couverture if nb else 1.0
+    confiance = (sum(confs) / nb) if nb else None
+    statut = {}
+    for a in ATOMES:
+        v = degres_bruts[a]
+        if nb > 0 and v >= TAU_VRAI:
+            statut[a] = "vrai"
+        elif v > 0 or nb == 0 or nb_connus < nb:
+            statut[a] = "inconnu"
+        else:
+            statut[a] = "faux"
+    return {
+        "degres": {a: round(v, 6) for a, v in degres_bruts.items()},
+        "confiance": round(confiance, 4) if confiance is not None else None,
+        "inconnu": round(inconnu, 4), "couverture": round(couverture, 4),
+        "statut_l3": statut,
+        "contenus": nb, "connus": nb_connus, "hors": hors,
+    }
+
+
+def analyser_fr_detaille(texte: str, langue: str = "fr") -> tuple[dict, dict]:
+    """Analyse un document français complet → (document RSN, contexte interne)."""
+    if langue not in ("fr", "fra"):
+        raise RefusFrRSN("FR_RSN_LANGUE", f"pack français seulement, reçu {langue!r}")
+    inst = _instrument()
+    ctx = preparer_document(texte)
+    jetons = ctx["jetons"]
+    info = _info_contenu_fr(jetons, inst["degres"])
+
+    atomes_counts = collections.Counter()
+    ordre: list[str] = []
+    niveaux: list[str] = []
+    unites: list[dict] = []
+    for t in jetons:
+        atome = t["atome"]
+        ordre.append(atome)
+        if atome != "·":
+            atomes_counts[atome] += 1
+        niveaux.append(t["pos"])
+        u = {"forme": t["forme"], "type": t["type"], "pos": t["pos"], "atome": atome}
+        if t["style_typ"] == "guillemets":
+            u["style_typ"] = "guillemets"
+            u["orient"] = t["orient"]
+        elif t["style_typ"] == "tiret":
+            u["style_typ"] = "tiret"
+        if t["style_apos"]:
+            u["style_apos"] = True
+        unites.append(u)
+
+    corps = {
+        "atomes": dict(atomes_counts),
+        "ordre": "".join(ordre),
+        "niveaux": niveaux,
+    }
+    annotation = {
+        "degres": info["degres"],
+        "confiance": info["confiance"],
+        "inconnu": info["inconnu"],
+        "couverture": info["couverture"],
+        "langue": "fra",
+        "statut_l3": info["statut_l3"],
+        "modele": VERSION_MODELE,
+        "structure": _structure_rsn(ctx["lignes"], ctx["blocs"]),
+        "style": ctx["style"],
+        "linguistique": {"version": 0, "unites": unites},
+    }
+    doc = rsn_codec.encoder(corps, annotation)
+    refus = rsn_codec.verifier(doc)
+    if refus:
+        raise RefusFrRSN("FR_RSN_DOC", "document RSN invalide : " + ",".join(refus))
+    ctx["info"] = info
+    return doc, ctx
+
+
+def analyser_fr(texte: str, langue: str = "fr") -> dict:
+    """Analyse un document français complet → document RSN v0 étendu."""
+    doc, _ = analyser_fr_detaille(texte, langue)
+    return doc
+
+
+# --------------------------------------------------------------------------- réalisation
+
+
+def _traits_neutres() -> dict:
+    return {"apostrophe": "'", "guillemets": {"ouvrant": '"', "fermant": '"'},
+            "tiret": "-", "indentation_unite": ""}
+
+
+def _traits_effectifs(ann: dict, mode: str) -> dict:
+    if mode == "sans_style":
+        return _traits_neutres()
+    style = ann.get("style")
+    traits = style.get("traits") if isinstance(style, dict) else None
+    if not isinstance(traits, dict):
+        return _traits_neutres()
+    base = _traits_neutres()
+    base.update(traits)
+    gui = base.get("guillemets")
+    if not isinstance(gui, dict) or "ouvrant" not in gui or "fermant" not in gui:
+        base["guillemets"] = {"ouvrant": '"', "fermant": '"'}
+    return base
+
+
+def _rendre_forme(u: dict, traits: dict) -> str:
+    if not isinstance(u, dict) or not isinstance(u.get("forme"), str):
+        raise RefusFrRSN("FR_RSN_LINGUISTIQUE", "unité sans forme textuelle")
+    f = u["forme"]
+    st = u.get("style_typ")
+    if st == "guillemets":
+        orient = u.get("orient")
+        if orient == "o":
+            return traits["guillemets"]["ouvrant"]
+        if orient == "f":
+            return traits["guillemets"]["fermant"]
+        raise RefusFrRSN("FR_RSN_LINGUISTIQUE", "guillemet sans orientation")
+    if st == "tiret":
+        return traits["tiret"]
+    if u.get("style_apos"):
+        return f.replace("'", traits["apostrophe"])
+    return f
+
+
+def _normaliser_table(table) -> dict:
+    if table is None or not isinstance(table, dict):
+        raise RefusFrRSN("FR_RSN_TABLE", "table de réalisation attendue (objet)")
+    out = {}
+    for k, v in table.items():
+        if isinstance(k, (tuple, list)) and len(k) == 2:
+            cle = (str(k[0]), str(k[1]))
+        elif isinstance(k, str) and "|" in k:
+            cle = tuple(k.split("|", 1))
+        else:
+            raise RefusFrRSN("FR_RSN_TABLE", f"clé de table invalide : {k!r}")
+        if not isinstance(v, str) or not v:
+            raise RefusFrRSN("FR_RSN_TABLE", f"forme invalide pour {cle!r}")
+        out[cle] = v
+    return out
+
+
+def _forme_table(atom: str, pos: str, table: dict) -> str:
+    for cle in ((atom, pos), (atom, "NOUN"), ("·", pos), ("·", "NOUN")):
+        if cle in table:
+            return table[cle]
+    for k in sorted(table):
+        if k[0] == atom:
+            return table[k]
+    return "?"
+
+
+def realiser_fr(doc: dict, mode: str = "complet", table=None) -> str:
+    """Réalise un document RSN fr-RSN en français (`RSN → fr`)."""
+    if mode not in MODES_REALISATION:
+        raise RefusFrRSN("FR_RSN_MODE", f"mode inconnu : {mode!r}")
+    if not isinstance(doc, dict):
+        raise RefusFrRSN("FR_RSN_DOC", "document RSN attendu")
+    refus = rsn_codec.verifier(doc)
+    if refus:
+        raise RefusFrRSN("FR_RSN_DOC", ",".join(refus))
+    ann = doc.get("annotation")
+    if not isinstance(ann, dict):
+        raise RefusFrRSN("FR_RSN_DOC", "annotation absente")
+    corps = doc["corps"]
+    ordre, niveaux = corps["ordre"], corps["niveaux"]
+    traits = _traits_effectifs(ann, mode)
+    unite = traits.get("indentation_unite", "")
+
+    if mode == "semantique":
+        struct = ann.get("structure")
+        if not isinstance(struct, dict) or not isinstance(struct.get("lignes"), list):
+            raise RefusFrRSN("FR_RSN_STRUCTURE", "structure absente pour le mode sémantique")
+        table_n = _normaliser_table(table) if table is not None else None
+        if table_n is None:
+            raise RefusFrRSN("FR_RSN_TABLE", "table absente pour le mode sémantique")
+        out = []
+        for l in struct["lignes"]:
+            if not isinstance(l, dict):
+                raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne invalide")
+            idxs = l.get("jetons", [])
+            espaces = l.get("espaces", [])
+            fin = l.get("fin", "")
+            indent = int(l.get("indent", 0) or 0)
+            if not isinstance(idxs, list) or not isinstance(espaces, list) or len(espaces) != len(idxs) + 1:
+                raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne malformée")
+            s = (unite * indent) if (unite and indent > 0) else ""
+            if not idxs:
+                s += espaces[0] if espaces else ""
+            else:
+                formes = []
+                for idx in idxs:
+                    if not isinstance(idx, int) or idx < 0 or idx >= len(ordre):
+                        raise RefusFrRSN("FR_RSN_CORPS", f"indice de jeton hors corps : {idx!r}")
+                    formes.append(_forme_table(ordre[idx], niveaux[idx], table_n))
+                s += " ".join(formes)
+            out.append(s + fin)
+        return "".join(out)
+
+    ling = ann.get("linguistique")
+    unites = ling.get("unites") if isinstance(ling, dict) else None
+    if not isinstance(unites, list):
+        raise RefusFrRSN("FR_RSN_LINGUISTIQUE", "unités de réalisation absentes")
+    if len(unites) != len(ordre) or len(ordre) != len(niveaux):
+        raise RefusFrRSN("FR_RSN_CORPS", "longueurs corps/unités incohérentes")
+
+    if mode == "sans_structure":
+        return " ".join(_rendre_forme(u, traits) for u in unites)
+
+    struct = ann.get("structure")
+    if not isinstance(struct, dict) or not isinstance(struct.get("lignes"), list):
+        raise RefusFrRSN("FR_RSN_STRUCTURE", "structure absente")
+    vus = set()
+    out = []
+    for l in struct["lignes"]:
+        if not isinstance(l, dict):
+            raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne invalide")
+        idxs = l.get("jetons", [])
+        espaces = l.get("espaces", [])
+        fin = l.get("fin", "")
+        indent = int(l.get("indent", 0) or 0)
+        if (not isinstance(idxs, list) or not isinstance(espaces, list)
+                or len(espaces) != len(idxs) + 1):
+            raise RefusFrRSN("FR_RSN_STRUCTURE", "ligne malformée")
+        s = (unite * indent) if (unite and indent > 0) else ""
+        for k, idx in enumerate(idxs):
+            if not isinstance(idx, int) or idx < 0 or idx >= len(unites):
+                raise RefusFrRSN("FR_RSN_CORPS", f"indice de jeton invalide : {idx!r}")
+            if idx in vus:
+                raise RefusFrRSN("FR_RSN_CORPS", f"jeton référencé deux fois : {idx}")
+            vus.add(idx)
+            s += espaces[k] + _rendre_forme(unites[idx], traits)
+        s += espaces[len(idxs)] + fin
+        out.append(s)
+    if vus != set(range(len(unites))):
+        manquants = sorted(set(range(len(unites))) - vus)[:8]
+        raise RefusFrRSN("FR_RSN_CORPS", f"jetons non référencés par la structure : {manquants}")
+    return "".join(out)
+
+
+# --------------------------------------------------------------------------- table de réalisation
+
+
+def _auto_tokenisable(raw: str) -> bool:
+    tm = decouper_jetons(raw)
+    return len(tm) == 1 and tm[0][0] == 0 and tm[0][1] == len(raw) and tm[0][2] == raw
+
+
+def construire_table_realisation(texte: str) -> dict:
+    """Table de réalisation `(atome, POS) → forme` apprise sur un texte hors banc.
+
+    Ne retient que des formes auto-tokenisables dont le POS recalculé est stable ;
+    complète les clés manquantes avec des mots du lexique V14 (même atome, même POS).
+    """
+    inst = _instrument()
+    degres_lex = inst["degres"]
+    jetons, _ = parser_document(texte)
+    cnt: dict[tuple[str, str], collections.Counter] = collections.defaultdict(collections.Counter)
+    for t in jetons:
+        raw, typ = t["brut"], t["type"]
+        if not _auto_tokenisable(raw):
+            continue
+        if typ == "ponctuation":
+            pos = "PONCT"
+        elif typ in ("url", "emoji"):
+            pos = "SYM"
+        else:
+            pos = _pos_fr(raw)
+        if typ == "mot":
+            low = raw.lower()
+            if low.endswith(("’", "'")):
+                continue
+            norm = low.replace("’", "'")
+            if len(norm) < 2 or norm in STOPWORDS_FR:
+                atom = "·"
+            else:
+                vec = degres_lex.get(low) or degres_lex.get(norm)
+                atom = ATOMES[max(range(len(ATOMES)), key=lambda i: (vec[i], -i))] if vec is not None else "·"
+        else:
+            atom = "·"
+        cnt[(atom, pos)][raw] += 1
+    table = {}
+    for k, c in cnt.items():
+        best = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        table[k] = best
+    # Complément déterministe depuis le lexique V14 pour les clés manquantes.
+    par_cle: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
+    for mot in sorted(degres_lex):
+        if not mot.isalpha() or len(mot) < 2 or not _auto_tokenisable(mot):
+            continue
+        vec = degres_lex[mot]
+        atom = ATOMES[max(range(len(ATOMES)), key=lambda i: (vec[i], -i))]
+        par_cle[(atom, _pos_fr(mot))].append(mot)
+    for k in sorted(par_cle):
+        if k not in table and par_cle[k]:
+            table[k] = par_cle[k][0]
+    return dict(sorted(table.items()))
+
+
+def table_serialisable(table: dict) -> dict:
+    return {f"{k[0]}|{k[1]}": v for k, v in sorted(table.items())}
+
+
+def charger_table(chemin) -> dict:
+    p = pathlib.Path(chemin)
+    if not p.exists():
+        raise RefusFrRSN("FR_RSN_TABLE", f"table introuvable : {p}")
+    try:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise RefusFrRSN("FR_RSN_TABLE", f"table illisible : {e}") from e
+    if isinstance(obj, dict) and "table" in obj and isinstance(obj["table"], dict):
+        obj = obj["table"]
+    return _normaliser_table(obj)
+
+
+# --------------------------------------------------------------------------- métriques et banc
+
+
+def _sha256_texte(texte: str) -> str:
+    return hashlib.sha256(texte.encode("utf-8")).hexdigest()
+
+
+def _lignes_avec_fin(texte: str) -> list[str]:
+    return texte.splitlines(keepends=True) if texte else []
+
+
+def signature_structure(doc: dict):
+    if not isinstance(doc, dict):
+        return None
+    ann = doc.get("annotation") or {}
+    struct = ann.get("structure") if isinstance(ann, dict) else None
+    if not isinstance(struct, dict):
+        return None
+    lignes = struct.get("lignes") or []
+    blocs = struct.get("blocs") or []
+    try:
+        sig_lignes = tuple(
+            (len(l.get("jetons", [])), l.get("fin", ""), int(l.get("indent", 0) or 0))
+            for l in lignes
+        )
+        sig_blocs = tuple((b.get("debut"), b.get("fin"), b.get("type")) for b in blocs)
+    except Exception:
+        return None
+    return {"lignes": sig_lignes, "blocs": sig_blocs}
+
+
+def _ecart_degres(a: dict, b: dict) -> float | None:
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return None
+    cles = sorted(set(a) | set(b))
+    if not cles:
+        return 0.0
+    vals = []
+    for k in cles:
+        va, vb = a.get(k, 0.0), b.get(k, 0.0)
+        if not isinstance(va, (int, float)) or not isinstance(vb, (int, float)):
+            return None
+        vals.append(abs(float(va) - float(vb)))
+    return round(max(vals), 6)
+
+
+def _style_de(doc: dict) -> tuple[dict, dict]:
+    ann = doc.get("annotation") if isinstance(doc, dict) else None
+    style = ann.get("style") if isinstance(ann, dict) else None
+    if not isinstance(style, dict):
+        return {}, {}
+    return style.get("degres") or {}, style.get("traits") or {}
+
+
+def comparer_rsn(doc_ref: dict, doc_out: dict) -> dict:
+    """Miroir RSN : la sortie ré-analysée garde-t-elle le corps et l'annotation ?"""
+    if not isinstance(doc_ref, dict) or not isinstance(doc_out, dict):
+        return {"refus": ["FR_RSN_DOC"]}
+    refus = rsn_codec.verifier(doc_out)
+    cr = doc_ref.get("corps") or {}
+    co = doc_out.get("corps") or {}
+    or_, oo = cr.get("ordre", ""), co.get("ordre", "")
+    nr, no = cr.get("niveaux", []), co.get("niveaux", [])
+    if len(or_) == len(oo) and oo:
+        accord_atomes = sum(1 for a, b in zip(or_, oo) if a == b) / len(or_)
+    elif len(or_) == len(oo) == 0:
+        accord_atomes = 1.0
+    else:
+        accord_atomes = 0.0
+    if len(nr) == len(no) and no:
+        accord_pos = sum(1 for a, b in zip(nr, no) if a == b) / len(nr)
+    elif len(nr) == len(no) == 0:
+        accord_pos = 1.0
+    else:
+        accord_pos = 0.0
+    ar = doc_ref.get("annotation") or {}
+    ao = doc_out.get("annotation") or {}
+    deg_ecart = _ecart_degres(ar.get("degres"), ao.get("degres"))
+    sig_r = signature_structure(doc_ref)
+    sig_o = signature_structure(doc_out)
+    lignes_ok = bool(sig_r and sig_o and sig_r["lignes"] == sig_o["lignes"])
+    blocs_ok = bool(sig_r and sig_o and sig_r["blocs"] == sig_o["blocs"])
+    style_r, traits_r = _style_de(doc_ref)
+    style_o, traits_o = _style_de(doc_out)
+    return {
+        "refus": refus,
+        "hash_identique": doc_ref.get("sha256") == doc_out.get("sha256"),
+        "corps_identique": (
+            cr.get("atomes") == co.get("atomes") and or_ == oo and nr == no
+        ),
+        "accord_atomes": round(accord_atomes, 6),
+        "accord_pos": round(accord_pos, 6),
+        "degres_ecart_max": deg_ecart,
+        "couverture_recon": ao.get("couverture"),
+        "inconnu_recon": ao.get("inconnu"),
+        "statut_vrai_recon": sum(1 for v in (ao.get("statut_l3") or {}).values() if v == "vrai"),
+        "structure_lignes_identique": lignes_ok,
+        "blocs_signature_identique": blocs_ok,
+        "structure_signature_identique": bool(lignes_ok and blocs_ok),
+        "style_ecart_max": _ecart_degres(style_r, style_o),
+        "traits_style_identiques": traits_r == traits_o,
+    }
+
+
+def _lignes_exactes(a: str, b: str) -> float:
+    la, lb = _lignes_avec_fin(a), _lignes_avec_fin(b)
+    if not la and not lb:
+        return 1.0
+    n = max(len(la), len(lb))
+    return sum(1 for i in range(min(len(la), len(lb))) if la[i] == lb[i]) / n
+
+
+def mesurer_rejeu(texte_ref: str, texte_out: str, doc_ref: dict, doc_out: dict) -> dict:
+    """Métriques surface + structure + style + miroir RSN pour un aller-retour."""
+    m = {
+        "octets_sortie": len(texte_out.encode("utf-8")),
+        "chrf": round(chrf(texte_out, texte_ref), 4),
+        "texte_exact": texte_out == texte_ref,
+        "lignes_exactes": round(_lignes_exactes(texte_ref, texte_out), 6),
+    }
+    m.update(comparer_rsn(doc_ref, doc_out))
+    return m
+
+
+def _stats_texte(texte: str) -> dict:
+    lignes = _lignes_avec_fin(texte)
+    return {
+        "octets": len(texte.encode("utf-8")),
+        "caracteres": len(texte),
+        "lignes": len(lignes),
+        "jetons": len(decouper_jetons(texte)),
+        "sha256": _sha256_texte(texte),
+    }
+
+
+def melanger_lignes_texte(texte: str, graine: int = 20261221) -> str:
+    """Contrôle négatif : mélange déterministe des lignes du document source."""
+    lignes = _lignes_avec_fin(texte)
+    rng = random.Random(graine)
+    rng.shuffle(lignes)
+    return "".join(lignes)
+
+
+def _blocs_melanges(texte: str, graine: int = 20261221) -> str:
+    """Mélange déterministe des paquets de lignes non vides (contrôle d'ordre)."""
+    lignes = _lignes_avec_fin(texte)
+    if not lignes:
+        return texte
+    if not any(lb.strip() == "" for lb in lignes):
+        # Document sans ligne vide (ex. suite d'articles) : chaque ligne est un bloc.
+        paquets = [lb for lb in lignes if lb.strip() != ""]
+        rng = random.Random(graine)
+        rng.shuffle(paquets)
+        return "".join(paquets)
+    paquets: list[list[str]] = []
+    vides: list[str] = []
+    cur: list[str] = []
+    for lb in lignes:
+        if lb.strip() == "":
+            if cur:
+                paquets.append(cur)
+                cur = []
+            vides.append(lb)
+        else:
+            cur.append(lb)
+    if cur:
+        paquets.append(cur)
+    rng = random.Random(graine)
+    rng.shuffle(paquets)
+    out = []
+    for i, p in enumerate(paquets):
+        out.extend(p)
+        if i < len(paquets) - 1 and vides:
+            out.append(vides[i % len(vides)])
+    return "".join(out)
+
+
+def _style_vecteur(texte: str) -> tuple[list[float], dict]:
+    uni = analyser_structure_style(texte)
+    deg = uni["style"]["degres"]
+    return [float(deg.get(k, 0.0)) for k in DIMENSIONS_STYLE], uni
+
+
+def _centroide(vecteurs: list[list[float]]) -> list[float]:
+    if not vecteurs:
+        return [0.0] * len(DIMENSIONS_STYLE)
+    return [sum(v[i] for v in vecteurs) / len(vecteurs) for i in range(len(DIMENSIONS_STYLE))]
+
+
+def _predire(vec: list[float], centroides: dict) -> str:
+    return min(centroides, key=lambda lab: (
+        sum((vec[i] - centroides[lab][i]) ** 2 for i in range(len(vec))),
+        lab,
+    ))
+
+
+def sonde_style(chunks: list[tuple[str, str]], permutations: int = 200,
+                graine: int = 20261221) -> dict:
+    """Sonde fermée : les degrés de style universels séparent-ils les documents ?
+
+    `chunks` = liste [(document_id, texte_du_chunk)]. Validation croisée
+    **leave-one-out** : le centroïde de chaque document est recalculé sans le chunk
+    testé. Contrôle : les étiquettes d'entraînement de tous les chunks sont
+    permutées `permutations` fois ; `p = (1 + #{nul ≥ observé}) / (1 + tirages)`.
+    """
+    par_chunk = []
+    for nom, texte in chunks:
+        vec, uni = _style_vecteur(texte)
+        par_chunk.append({"doc": nom, "vec": vec, "style": uni["style"]["degres"]})
+    labels = sorted({c["doc"] for c in par_chunk})
+
+    def justesse_loo(etiquettes: list[str] | None = None) -> float:
+        ok = 0
+        for i, c in enumerate(par_chunk):
+            autres = [j for j in range(len(par_chunk)) if j != i]
+            cents = {}
+            for lab in labels:
+                vs = [par_chunk[j]["vec"] for j in autres
+                      if (etiquettes[j] if etiquettes is not None else par_chunk[j]["doc"]) == lab]
+                cents[lab] = _centroide(vs) if vs else [0.0] * len(DIMENSIONS_STYLE)
+            if _predire(c["vec"], cents) == c["doc"]:
+                ok += 1
+        return ok / len(par_chunk) if par_chunk else 0.0
+
+    acc = justesse_loo()
+    rng = random.Random(graine)
+    labels_vrais = [c["doc"] for c in par_chunk]
+    nulls = []
+    for _ in range(permutations):
+        perm = labels_vrais[:]
+        rng.shuffle(perm)
+        nulls.append(justesse_loo(perm))
+    moyenne = sum(nulls) / len(nulls) if nulls else 0.0
+    sd = (math.sqrt(sum((x - moyenne) ** 2 for x in nulls) / len(nulls))
+          if nulls else 0.0)
+    p = (1 + sum(1 for x in nulls if x >= acc)) / (1 + len(nulls))
+    return {
+        "methode": "leave-one-out par chunk (centroïde recalculé sans le chunk testé)",
+        "chunks": len(par_chunk), "classes": labels,
+        "justesse": round(acc, 4), "nul_moyen": round(moyenne, 4),
+        "nul_sd": round(sd, 4), "nul_max": round(max(nulls), 4) if nulls else None,
+        "p": round(p, 4), "permutations": permutations,
+        "chance": round(1.0 / max(1, len(labels)), 4),
+    }
+
+def _chunks_document(texte: str, n_chunks: int = 6) -> list[str]:
+    lignes = _lignes_avec_fin(texte)
+    if not lignes:
+        return [""] * n_chunks
+    bornes = [round(i * len(lignes) / n_chunks) for i in range(n_chunks + 1)]
+    out = []
+    for i in range(n_chunks):
+        out.append("".join(lignes[bornes[i]:bornes[i + 1]]))
+    return out
+
+
+def _ecrire_json_strict(chemin: pathlib.Path, objet) -> str:
+    texte = json.dumps(objet, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
+
+    def _refuse(x):
+        raise ValueError(f"constante JSON non standard : {x!r}")
+
+    json.loads(texte, parse_constant=_refuse)
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(texte, encoding="utf-8")
+    return texte
+
+
+def mesurer(work: pathlib.Path | None = None, docs=None, doc_entrainement=None) -> dict:
+    """Banc complet fr-RSN : documents, ablations, contrôles, sonde et portabilité."""
+    docs = list(docs or DOCS_BANC)
+    chemin_train = pathlib.Path(doc_entrainement or (RACINE / DOC_ENTRAINEMENT))
+    if not chemin_train.is_absolute():
+        chemin_train = RACINE / chemin_train
+    if not chemin_train.exists():
+        raise RefusFrRSN("FR_RSN_TRAIN", f"document d'entraînement introuvable : {chemin_train}")
+    texte_train = chemin_train.read_text(encoding="utf-8")
+    t0 = time.perf_counter()
+    table = construire_table_realisation(texte_train)
+    t_table = time.perf_counter() - t0
+    inst = _instrument()
+    if work is not None:
+        work.mkdir(parents=True, exist_ok=True)
+        _ecrire_json_strict(work / "table-realisation.json",
+                            {"schema": "fr-rsn.table-realisation", "version": 1,
+                             "table": table_serialisable(table)})
+
+    docs_res = []
+    style_chunks: list[tuple[str, str]] = []
+    for doc_id, rel, genre in docs:
+        chemin = pathlib.Path(rel)
+        if not chemin.is_absolute():
+            chemin = RACINE / chemin
+        if not chemin.exists():
+            raise RefusFrRSN("FR_RSN_CORPUS", f"document du banc introuvable : {chemin}")
+        texte = chemin.read_text(encoding="utf-8")
+        st = _stats_texte(texte)
+        t0 = time.perf_counter()
+        doc, ctx = analyser_fr_detaille(texte)
+        dt_analyse = time.perf_counter() - t0
+        t_rsn = len(json.dumps(doc, ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":")).encode("utf-8"))
+        verif = rsn_codec.verifier(doc)
+        if work is not None:
+            _ecrire_json_strict(work / f"{doc_id}.rsn.json", doc)
+        # réalisation complète et miroir
+        t0 = time.perf_counter()
+        out = realiser_fr(doc, "complet")
+        dt_real = time.perf_counter() - t0
+        doc_out = analyser_fr(out)
+        m_complet = mesurer_rejeu(texte, out, doc, doc_out)
+        m_complet["determinisme_rsn"] = (doc_out == doc)
+        # ablations
+        ablations = {}
+        for mode in ("sans_style", "sans_structure"):
+            t0 = time.perf_counter()
+            o = realiser_fr(doc, mode)
+            dt = time.perf_counter() - t0
+            d_o = analyser_fr(o)
+            mm = mesurer_rejeu(texte, o, doc, d_o)
+            mm["duree_ms"] = round(dt * 1000, 3)
+            ablations[mode] = mm
+        # mode sémantique : aucune forme lexicale
+        t0 = time.perf_counter()
+        o_sem = realiser_fr(doc, "semantique", table=table)
+        dt_sem = time.perf_counter() - t0
+        d_sem = analyser_fr(o_sem)
+        m_sem = mesurer_rejeu(texte, o_sem, doc, d_sem)
+        m_sem["duree_ms"] = round(dt_sem * 1000, 3)
+        ablations["semantique"] = m_sem
+        # contrôles
+        copie = {"chrf": 100.0, "texte_exact": True, "lignes_exactes": 1.0,
+                 "structure_signature_identique": True, "role": "plafond trivial (identité)"}
+        vide = {"chrf": 0.0, "texte_exact": False, "lignes_exactes": 0.0,
+                "structure_signature_identique": False, "role": "sortie vide"}
+        texte_mel = _blocs_melanges(texte, graine=20261221)
+        doc_mel = analyser_fr(texte_mel)
+        out_mel = realiser_fr(doc_mel, "complet")
+        mel = {
+            "auto_identique": out_mel == texte_mel,
+            "rsn_valide": rsn_codec.verifier(doc_mel) == [],
+            "hash_different_original": doc_mel.get("sha256") != doc.get("sha256"),
+        }
+        mel_orig = mesurer_rejeu(texte, out_mel, doc, doc_mel)
+        mel.update({
+            "chrf_vs_original": mel_orig["chrf"],
+            "lignes_exactes_vs_original": mel_orig["lignes_exactes"],
+            "structure_lignes_identique_vs_original": mel_orig["structure_lignes_identique"],
+            "blocs_signature_identique_vs_original": mel_orig["blocs_signature_identique"],
+            "accord_atomes_vs_original": mel_orig["accord_atomes"],
+        })
+        # distribution des blocs
+        blocs = ctx["blocs"]
+        types = collections.Counter(b["type"] for b in blocs)
+        lignes_types = collections.Counter()
+        for b in blocs:
+            lignes_types[b["type"]] += b["n_lignes"]
+        deg_style = doc["annotation"]["style"]["degres"]
+        traits = doc["annotation"]["style"]["traits"]
+        doc_res = {
+            "id": doc_id, "chemin": rel, "genre": genre, "source": st,
+            "rsn": {
+                "octets": t_rsn, "ratio_rsn_source": round(t_rsn / max(1, st["octets"]), 3),
+                "sha256_canonique": _sha256_texte(json.dumps(
+                    doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))),
+                "refus": verif, "jetons_corps": len(doc["corps"]["ordre"]),
+                "atomes": doc["corps"]["atomes"], "blocs": len(blocs),
+                "blocs_types": dict(sorted(types.items())),
+                "lignes_par_type": {k: int(v) for k, v in sorted(lignes_types.items())},
+                "couverture": doc["annotation"]["couverture"],
+                "inconnu": doc["annotation"]["inconnu"],
+                "confiance": doc["annotation"]["confiance"],
+                "statut_l3": {
+                    k: sum(1 for v in doc["annotation"]["statut_l3"].values() if v == k)
+                    for k in ("vrai", "inconnu", "faux")
+                },
+                "style_degres": deg_style, "style_traits": traits,
+                "features": ctx["features"],
+            },
+            "cout_ms": {"analyse": round(dt_analyse * 1000, 3),
+                         "realisation_complet": round(dt_real * 1000, 3)},
+            "rejeu": {"complet": m_complet, "ablations": ablations,
+                      "controles": {"copie_source": copie, "sortie_vide": vide,
+                                    "blocs_melanges": mel}},
+        }
+        docs_res.append(doc_res)
+        for i, ch in enumerate(_chunks_document(texte, 8)):
+            style_chunks.append((doc_id, ch))
+
+    # agrégats macro
+    def moyenne(vals):
+        vals = [v for v in vals if isinstance(v, (int, float))]
+        return round(sum(vals) / len(vals), 4) if vals else None
+
+    agr = {
+        "chrf_complet_macro": moyenne([d["rejeu"]["complet"]["chrf"] for d in docs_res]),
+        "chrf_sans_style_macro": moyenne([d["rejeu"]["ablations"]["sans_style"]["chrf"] for d in docs_res]),
+        "chrf_sans_structure_macro": moyenne([d["rejeu"]["ablations"]["sans_structure"]["chrf"] for d in docs_res]),
+        "chrf_semantique_macro": moyenne([d["rejeu"]["ablations"]["semantique"]["chrf"] for d in docs_res]),
+        "texte_exact_complet": sum(1 for d in docs_res if d["rejeu"]["complet"]["texte_exact"]),
+        "documents": len(docs_res),
+        "rsn_valides": sum(1 for d in docs_res if d["rsn"]["refus"] == []),
+        "structure_lignes_complet": sum(
+            1 for d in docs_res if d["rejeu"]["complet"]["structure_lignes_identique"]),
+        "structure_lignes_sans_style": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["sans_style"]["structure_lignes_identique"]),
+        "structure_lignes_sans_structure": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["sans_structure"]["structure_lignes_identique"]),
+        "structure_lignes_semantique": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["semantique"]["structure_lignes_identique"]),
+        "blocs_signature_complet": sum(
+            1 for d in docs_res if d["rejeu"]["complet"]["blocs_signature_identique"]),
+        "blocs_signature_semantique": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["semantique"]["blocs_signature_identique"]),
+        "structure_signature_complet": sum(
+            1 for d in docs_res if d["rejeu"]["complet"]["structure_signature_identique"]),
+        "miroir_hash_complet": sum(
+            1 for d in docs_res if d["rejeu"]["complet"]["hash_identique"]),
+        "miroir_hash_sans_style": sum(
+            1 for d in docs_res if d["rejeu"]["ablations"]["sans_style"]["hash_identique"]),
+        "temps_analyse_total_ms": round(sum(d["cout_ms"]["analyse"] for d in docs_res), 3),
+        "temps_realisation_total_ms": round(sum(d["cout_ms"]["realisation_complet"] for d in docs_res), 3),
+    }
+
+    # sonde de style universelle
+    style_probe = sonde_style(style_chunks)
+    style_probe["degres_moyens_par_doc"] = {}
+    for doc_id, _, _ in docs:
+        cs = [c for c in style_chunks if c[0] == doc_id]
+        vecs = []
+        for _, txt in cs:
+            v, _ = _style_vecteur(txt)
+            vecs.append(v)
+        if vecs:
+            style_probe["degres_moyens_par_doc"][doc_id] = {
+                k: round(sum(v[i] for v in vecs) / len(vecs), 4)
+                for i, k in enumerate(DIMENSIONS_STYLE)
+            }
+
+    # portabilité des couches universelles (sans pack français)
+    portabilite = {}
+    for nom, rel in DOCS_PORTABILITE:
+        p = RACINE / rel
+        if not p.exists():
+            portabilite[nom] = {"absent": True, "chemin": rel}
+            continue
+        t = p.read_text(encoding="utf-8")
+        t0 = time.perf_counter()
+        u = analyser_structure_style(t)
+        dt = time.perf_counter() - t0
+        bt = collections.Counter(b["type"] for b in u["structure"]["blocs"])
+        portabilite[nom] = {
+            "chemin": rel, "octets": len(t.encode("utf-8")),
+            "lignes": u["features"]["lignes"], "jetons": u["features"]["jetons"],
+            "blocs": u["features"]["blocs"], "blocs_types": dict(sorted(bt.items())),
+            "style_degres": u["style"]["degres"], "style_traits": u["style"]["traits"],
+            "duree_ms": round(dt * 1000, 3),
+            "note": "couches structure+style seules, aucun lexique ni POS français",
+        }
+
+    # contrôle de non-fuite table ↔ banc (lignes longues exactes)
+    lignes_train = {l.strip() for l in texte_train.splitlines() if len(l.strip()) >= 40}
+    chevauchements = {}
+    for doc_id, rel, _ in docs:
+        p = pathlib.Path(rel)
+        if not p.is_absolute():
+            p = RACINE / p
+        ls = {l.strip() for l in p.read_text(encoding="utf-8").splitlines()
+              if len(l.strip()) >= 40}
+        chevauchements[doc_id] = len(ls & lignes_train)
+
+    res = {
+        "schema": "drave.fr-rsn", "version": 1,
+        "date": __import__("datetime").date.today().isoformat(),
+        "modele": VERSION_MODELE,
+        "dispositif": {
+            "principe": "fr → RSN (structure+style universels, linguistique française floue) → fr ; "
+                        "métrique d'aller-retour + miroir RSN ; CPU seulement, déterministe.",
+            "commande": "python3 tools/fr_rsn.py --mesurer --json reports/fr-rsn.json --work work/fr-rsn",
+            "lexique": {"meta": "reports/lexique-v14-30k.meta.json",
+                        "sha256": inst["sha256"], "mots": inst["mots"],
+                        "atomes": 14},
+            "entrainement_table": {
+                "chemin": str(chemin_train.relative_to(RACINE)) if chemin_train.is_relative_to(RACINE) else str(chemin_train),
+                "octets": len(texte_train.encode("utf-8")),
+                "sha256": _sha256_texte(texte_train),
+                "duree_ms": round(t_table * 1000, 3),
+                "entrees": len(table),
+                "chevauchement_lignes_longues_avec_banc": chevauchements,
+            },
+            "table_realisation": table_serialisable(table),
+            "parametres": {
+                "tau_vrai": TAU_VRAI, "seuil_couverture": SEUIL_COUVERTURE,
+                "types_blocs": list(TYPES_BLOCS),
+                "dimensions_style": list(DIMENSIONS_STYLE),
+                "flou": {"intersection": "produit (t-norme)", "alternative": "max (t-conorme)",
+                         "defuzzification": "maximum avec ordre de départage",
+                         "appartenance": "trapèze [a,b,c,d]"},
+                "table": "forme la plus fréquente par (atome, POS), formes auto-tokenisables ; "
+                         "complément par mots du lexique V14 ; hors banc (germinal/fr.txt).",
+                "tokenisation": "regex Unicode identique à bloc_linguistique.Heuristique._mots",
+                "pos": "bloc_linguistique.Heuristique._pos (fr)",
+            },
+            "cpu": {"coeurs": __import__("os").cpu_count(), "cpu_only": True},
+        },
+        "documents": docs_res,
+        "agregat": agr,
+        "sonde_style": style_probe,
+        "portabilite": portabilite,
+        "limites": [
+            "Quatre documents français, un par genre : les chiffres décrivent ce banc, pas le français entier.",
+            "Le mode complet est réversible par construction (formes lexicales dans l'annotation) : "
+            "c'est un test de non-perte des couches, pas une compréhension sémantique.",
+            "Le mode sémantique réalise (atome, POS) par la forme la plus fréquente : il mesure la "
+            "perte lexicale du squelette RSN, pas une génération libre.",
+            "La sonde de style est fermée sur 4 documents et 8 chunks par document ; les chunks "
+            "viennent des mêmes documents que l'entraînement.",
+            "La couverture lexicale V14 reste partielle (mots hors lexique → inconnu) et la "
+            "structure/style sont des heuristiques floues, sans gold humain.",
+            "La portabilité est mesurée sur les couches universelles seulement (structure/style), "
+            "pas sur un pack linguistique non français.",
+        ],
+    }
+    return res
+
+
+# --------------------------------------------------------------------------- CLI
+
+
+def _main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Modèle linguistique fr-RSN en logique floue (CPU)")
+    ap.add_argument("--analyser", metavar="TEXTE", help="analyser un document français → RSN")
+    ap.add_argument("--realiser", metavar="DOC", help="réaliser un document RSN → français")
+    ap.add_argument("--mode", choices=MODES_REALISATION, default="complet")
+    ap.add_argument("--table", help="table de réalisation JSON (mode sémantique)")
+    ap.add_argument("--sortie", help="fichier de sortie (analyser/realiser)")
+    ap.add_argument("--langue", default="fr")
+    ap.add_argument("--construire-table", metavar="TEXTE",
+                    help="construire une table de réalisation (atome|POS → forme) depuis un texte")
+    ap.add_argument("--mesurer", action="store_true", help="lancer le banc complet")
+    ap.add_argument("--json", default=str(RACINE / "reports/fr-rsn.json"))
+    ap.add_argument("--work", help="répertoire de travail (documents RSN complets)")
+    a = ap.parse_args(argv)
+
+    try:
+        if a.analyser:
+            texte = pathlib.Path(a.analyser).read_text(encoding="utf-8")
+            doc = analyser_fr(texte, langue=a.langue)
+            sortie = json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            if a.sortie:
+                pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
+                pathlib.Path(a.sortie).write_text(sortie + "\n", encoding="utf-8")
+            else:
+                print(sortie)
+            return 0
+        if a.realiser:
+            doc = json.loads(pathlib.Path(a.realiser).read_text(encoding="utf-8"))
+            table = charger_table(a.table) if a.table else None
+            texte = realiser_fr(doc, mode=a.mode, table=table)
+            if a.sortie:
+                pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
+                pathlib.Path(a.sortie).write_text(texte, encoding="utf-8")
+            else:
+                sys.stdout.write(texte)
+            return 0
+        if a.construire_table:
+            p = pathlib.Path(a.construire_table)
+            texte = p.read_text(encoding="utf-8")
+            table = construire_table_realisation(texte)
+            obj = {"schema": "fr-rsn.table-realisation", "version": 1,
+                   "source": str(p), "sha256_source": _sha256_texte(texte),
+                   "entrees": len(table), "table": table_serialisable(table)}
+            texte_json = json.dumps(obj, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
+            if a.sortie:
+                pathlib.Path(a.sortie).parent.mkdir(parents=True, exist_ok=True)
+                pathlib.Path(a.sortie).write_text(texte_json, encoding="utf-8")
+            else:
+                sys.stdout.write(texte_json)
+            return 0
+        if a.mesurer:
+            work = pathlib.Path(a.work) if a.work else None
+            res = mesurer(work=work)
+            chemin = pathlib.Path(a.json)
+            _ecrire_json_strict(chemin, res)
+            print(f"fr-RSN · {res['agregat']}")
+            print("| document | chrF complet | chrF sans style | chrF sans structure | chrF sémantique |")
+            print("|---|---:|---:|---:|---:|")
+            for d in res["documents"]:
+                r = d["rejeu"]
+                print(f"| {d['id']} | {r['complet']['chrf']} | "
+                      f"{r['ablations']['sans_style']['chrf']} | "
+                      f"{r['ablations']['sans_structure']['chrf']} | "
+                      f"{r['ablations']['semantique']['chrf']} |")
+            print(f"\nJSON strict : {chemin}")
+            return 0
+        ap.print_help()
+        return 0
+    except RefusFrRSN as e:
+        print(f"REFUS fr-RSN : {e}", file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(_main())

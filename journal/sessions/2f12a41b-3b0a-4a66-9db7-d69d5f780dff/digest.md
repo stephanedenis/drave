@@ -5502,3 +5502,76 @@ A  tools/traduction_rsn_t1.py
   ```
 
 - **bash** `{"command": "git commit -m \"T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RS … [1477 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-206]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-206", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 ee25e87eb] T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON
+ 27 files changed, 8683 insertions(+), 95 deletions(-)
+ create mode 100644 journal/2026-12-21/distribue.md
+ create mode 100644 journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ create mode 100644 reports/rapport-traduction-rsn-t1.md
+ create mode 100644 reports/traduction-rsn-t1.json
+ create mode 100644 tools/tests/test_traduction_rsn_t1.py
+ create mode 100644 tools/traduction_rsn_t1.py
+ee25e87eb T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON
+dbed8db06 T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 
+… [99 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Verifying T1 commit and final repository checks.
+
+- **bash** `{"command": "git status --short | head -20; echo ---; git show --stat --oneline HEAD | head -35; echo ---; python3 tools/revue_documentation.py; python3 tools/verifie_en_cours.py; python3 -m pytest tools/tests/test_traduction_rsn_t0.py tools/tests/test_traduction_rsn_t1.py -q 2>&1 | tail -3; cat wor … [96 caractères tronqués]`
+
+  ```
+?? reports/fr-rsn.json
+?? tools/fr_rsn.py
+?? tools/tests/test_fr_rsn.py
+---
+ee25e87eb T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON
+ .../backlog/R53-traduction-rsn-paragraphe.md       |    8 +-
+ docs/pilotage/en-cours.md                          |   64 +-
+ docs/pilotage/roadmap-t-traduction.md              |   12 +-
+ docs/pilotage/roadmap.md                           |    6 +-
+ journal/2026-12-21/README.md                       |   11 +-
+ journal/2026-12-21/distribue.md                    |   33 +
+ journal/2026-12-21/docs.md                         |    6 +-
+ journal/2026-12-21/memoire.md                      |    6 +-
+ journal/2026-12-21/mesures.md                      |    6 +-
+ journal/2026-12-21/modele.md                       |    6 +-
+ journal/2026-12-21/portes.md                       |    6 +-
+ journal/README.md                                  |    6 +-
+ journal/THEMES.md                                  |    1 +
+ ..
+… [1479 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ T1 livré, mesuré, validé et commité — baseline RSN/interlingua négative
+
+**Commit** : `ee25e87eb` — `T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON`.
+
+**Ce qui est acquis**
+- **Pré-enregistrement** : `T1-RSN-PREREG-V1` (`work/traduction-rsn/t1/prereg-t1.md`, SHA-256 `ca2bd25e…`, écrit à 10 h 30, 5 min avant les sorties) ; banc T0 figé, **split test seul**, 16 paires × 2 sens (15 `banc_v1` + 1 exploratoire), **11 448 exécutions**, aucun entraînement ni réseau.
+- **Pipeline existant** : surface → RSN (`n1_surface.encoder`/`corps_canonique`/`decoder`) → pivot interlingua (`creer_objet`/`projeter_rsn`/`deprojet_rsn`) → surface (`formats.rendre console-texte`).
+- **Résultat négatif** : macro V1 **plancher 23,33 · RSN 15,42 · RSN+interlingua 15,87** (**delta −7,46**), **0/30 directions positives** ; micro 23,80 / 16,38 / 16,84 ; Pride exploratoire 20,82 → 8,00.
+- **Contrôles** : surface source = plancher ; sortie vide = 0 ; référence décalée = **11,27** (28/30 directions inférieures ; les 2 exceptions `de→en` sont au bruit) ; **langue cible permutée = 0/30 changement** (aucune réalisation en langue cible) ; **interlingua fidèle 11 180/11 180**, format OK 11 180/11 180, 0 refus RSN.
+- **Diagnostic langues source** (prédications/paragraphe, sorties RSN vides) : en 8,97 / 3,79 % · fr 14,80 / 1,12 % · es 4,04 / 20,40 % · de **1,61 / 31,45 %**.
+- **Validation** : 25 tests verts (T0 + T1) ; `porte-interlingua` (128 tests, 48 s) et `porte-rsn` (12 cas, 17 s) vertes ; `porte-etat`, `porte-sessions`, `porte-tableaux`, `porte-bloc-tableaux` vertes ; revue de documentation, journal, en-cours et budgets verts au moment du commit.
+
+**Fichiers livrés** : `tools/traduction_rsn_t1.py`, `tools/tests/test_traduction_rsn_t1.py`, `reports/rapport-traduction-rsn-t1.md`, `reports/traduction-rsn-t1.json` ; mises à jour roadmap T, roadmap maître, R53, `en-cours` (1 868 mots, session fr-RSN parallèle `3e90c861` ajoutée), journal et plan de session.
+
+**Prochaine action** : **T2 — modules langue** (analyse + réalisation RSN→surface) pour en/fr puis de/es, spécification d'implantation dans `docs/implantation/`, couverture lexicale et parité Python/Rust, en priorité sur l'allemand et l'espagnol.
+
+*Note : la session parallèle `3e90c861` a laissé des fichiers non suivis (`tools/fr_rsn.py`, `reports/fr-rsn.json`, `tools/tests/test_fr_rsn.py`) ; ils n'ont pas été modifiés ni commités par ce cycle.*
+

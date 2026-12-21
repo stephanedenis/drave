@@ -7,15 +7,15 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 46.3 h |
+| Durée | 46.6 h |
 | Tours | 5 |
-| Messages | 1164 |
-| Appels d'outils | 1444 |
+| Messages | 1185 |
+| Appels d'outils | 1461 |
 | Fichiers touchés | 10 |
-| Commandes | 1071 |
+| Commandes | 1088 |
 | Sous-agents | 3 |
-| Commits | 6 |
-| Compactages de contexte | 3 |
+| Commits | 7 |
+| Compactages de contexte | 4 |
 
 ## Objectifs déclarés
 
@@ -171,7 +171,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ### Tour 5 — je viens de faire changement matériel. la ccarte est maintenant alimenté par un riser qui a son propre 12v avec ses dc-d … [66 caractères tronqués]
 
-*22 appels d'outils.* Actions notables :
+*39 appels d'outils.* Actions notables :
 
 - bash — Inspect rig USB/JTAG state after hardware/riser change
 - bash — Wait for rig boot and check USB JTAG devices
@@ -187,11 +187,11 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - bash — Locate Stratix V D5 F40 device pin/bank files
 - bash — Inspect IBIS file pin/bank format
 - bash — Extract all user I/O pins by bank from IBIS model
-- … et 4 autres
+- … et 21 autres
 
 **Synthèse produite :**
 
-⏵ Résultat Vcc toujours 2,68 V après riser : question sur le 3,3 V du riser
+⏵ Attente de la fin du commit F0 concurrent
 
 ## 3. Travail accompli
 
@@ -258,7 +258,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 1031 autres
+- … et 1048 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -412,4 +412,5 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - ps -eo pid,etime,cmd | grep -E "git commit|journal_auto|session_report|archive_sessions|python3 tools" | grep -v grep; echo ---; cd /home/stephane/Data13TB/step
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'EOF' import pathlib p=pathlib.Path('journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -i 's/2026-12-19, 15 h 10 HNE/2026-12-19, 15 h 20 HNE/' docs/pilotage/en-cours.md; git add docs/pilotage
+- sleep 10; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git log --oneline -3; git status --short | head -30; ps -ef | grep -E "session_report|git commit|j
 

@@ -1,0 +1,1055 @@
+{
+ "schema": "drave.fr-rsn",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/0",
+ "dispositif": {
+  "principe": "fr → RSN (structure+style universels, linguistique française floue) → fr ; métrique d'aller-retour + miroir RSN ; CPU seulement, déterministe.",
+  "commande": "python3 tools/fr_rsn.py --mesurer --json reports/fr-rsn.json --work work/fr-rsn",
+  "lexique": {
+   "meta": "reports/lexique-v14-30k.meta.json",
+   "sha256": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+   "mots": 22999,
+   "atomes": 14
+  },
+  "entrainement_table": {
+   "chemin": "data/livres_paralleles/germinal/fr.txt",
+   "octets": 1054417,
+   "sha256": "12a9096746edc04588ccbcbe71edf9d0159be18ec98fac476c82960bd10dbfd2",
+   "duree_ms": 3374.592,
+   "entrees": 49,
+   "chevauchement_lignes_longues_avec_banc": {
+    "udhr_fr": 0,
+    "alice_fr": 0,
+    "romeo_fr": 0,
+    "format_rsn_md": 0
+   }
+  },
+  "table_realisation": {
+   "·|ADJ": "tous",
+   "·|ADV": "ne",
+   "·|AUX": "était",
+   "·|CONJ": "et",
+   "·|DET": "la",
+   "·|NOUN": "Étienne",
+   "·|NUM": "deux",
+   "·|PONCT": ",",
+   "·|PREP": "de",
+   "·|PRON": "il",
+   "·|VERB": "dit",
+   "λ|ADV": "doublement",
+   "λ|NOUN": "effrayant",
+   "№|ADV": "boitillement",
+   "№|NOUN": "monotone",
+   "№|VERB": "exagérer",
+   "↗|ADJ": "sentimental",
+   "↗|NOUN": "retenant",
+   "∃|ADJ": "yeux",
+   "∃|ADV": "ainsi",
+   "∃|AUX": "avait",
+   "∃|CONJ": "lorsque",
+   "∃|DET": "C’était",
+   "∃|NOUN": "air",
+   "∃|PREP": "devant",
+   "∃|PRON": "qu’on",
+   "∃|VERB": "voir",
+   "∆|NOUN": "durerait",
+   "∼|ADJ": "initiative",
+   "∼|NOUN": "mèche",
+   "∼|VERB": "reconquérir",
+   "≍|NOUN": "mutuel",
+   "⊕|ADV": "correctment",
+   "⊕|NOUN": "laine",
+   "⊕|VERB": "déshabiller",
+   "⊗|ADJ": "ennuyeuse",
+   "⊗|ADV": "dédaigneusement",
+   "⊗|NOUN": "délégués",
+   "⊗|VERB": "procéder",
+   "⊙|ADJ": "inaugural",
+   "⊙|NOUN": "regret",
+   "⊙|PRON": "qu’arrive-t-il",
+   "⊙|VERB": "lamenter",
+   "⊞|NOUN": "malentendus",
+   "⊞|VERB": "envoyeer",
+   "◇|ADJ": "équitable",
+   "⧖|ADJ": "indestructible",
+   "⧖|NOUN": "lâches",
+   "⧖|VERB": "révolter"
+  },
+  "parametres": {
+   "tau_vrai": 0.01,
+   "seuil_couverture": 0.9,
+   "types_blocs": [
+    "code",
+    "tableau",
+    "liste",
+    "titre",
+    "citation",
+    "vers",
+    "dialogue",
+    "paragraphe"
+   ],
+   "dimensions_style": [
+    "vers",
+    "dialogue",
+    "technique",
+    "prose_dense",
+    "exclamatif",
+    "interrogatif",
+    "narration"
+   ],
+   "flou": {
+    "intersection": "produit (t-norme)",
+    "alternative": "max (t-conorme)",
+    "defuzzification": "maximum avec ordre de départage",
+    "appartenance": "trapèze [a,b,c,d]"
+   },
+   "table": "forme la plus fréquente par (atome, POS), formes auto-tokenisables ; complément par mots du lexique V14 ; hors banc (germinal/fr.txt).",
+   "tokenisation": "regex Unicode identique à bloc_linguistique.Heuristique._mots",
+   "pos": "bloc_linguistique.Heuristique._pos (fr)"
+  },
+  "cpu": {
+   "coeurs": 40,
+   "cpu_only": true
+  }
+ },
+ "documents": [
+  {
+   "id": "udhr_fr",
+   "chemin": "data/udhr/_fra.txt",
+   "genre": "juridique / prose dense",
+   "source": {
+    "octets": 9734,
+    "caracteres": 9305,
+    "lignes": 30,
+    "jetons": 1746,
+    "sha256": "60afb568319a860cc16966b2146af15c52d027a85df58b9b062cbbafeb7f3dec"
+   },
+   "rsn": {
+    "octets": 139990,
+    "ratio_rsn_source": 14.382,
+    "sha256_canonique": "5aabdcdf30f100c70c781cf7930074e85245cfef4181c63ffe9a6e5871506bf3",
+    "refus": [],
+    "jetons_corps": 1746,
+    "atomes": {
+     "∃": 583,
+     "⊙": 1,
+     "⊗": 2,
+     "◇": 1
+    },
+    "blocs": 30,
+    "blocs_types": {
+     "paragraphe": 30
+    },
+    "lignes_par_type": {
+     "paragraphe": 30
+    },
+    "couverture": 0.7185,
+    "inconnu": 0.2815,
+    "confiance": 0.1943,
+    "statut_l3": {
+     "vrai": 11,
+     "inconnu": 3,
+     "faux": 0
+    },
+    "style_degres": {
+     "vers": 0.0,
+     "dialogue": 0.0,
+     "technique": 0.0,
+     "prose_dense": 1.0,
+     "exclamatif": 0.0,
+     "interrogatif": 0.0,
+     "narration": 1.0
+    },
+    "style_traits": {
+     "apostrophe": "’",
+     "guillemets": {
+      "ouvrant": "\"",
+      "fermant": "\""
+     },
+     "tiret": "-",
+     "indentation_unite": ""
+    },
+    "features": {
+     "lignes": 30,
+     "lignes_non_vides": 30,
+     "blocs": 30,
+     "jetons": 1746,
+     "longueur_ligne_mediane": 268,
+     "longueur_ligne_moyenne": 309.2,
+     "densite_exclamation_pm": 0.0,
+     "densite_interrogation_pm": 0.0,
+     "part_lignes_structurelles": 0.0
+    }
+   },
+   "cout_ms": {
+    "analyse": 26.234,
+    "realisation_complet": 2.413
+   },
+   "rejeu": {
+    "complet": {
+     "octets_sortie": 9734,
+     "chrf": 100.0,
+     "texte_exact": true,
+     "lignes_exactes": 1.0,
+     "refus": [],
+     "hash_identique": true,
+     "corps_identique": true,
+     "accord_atomes": 1.0,
+     "accord_pos": 1.0,
+     "degres_ecart_max": 0.0,
+     "couverture_recon": 0.7185,
+     "inconnu_recon": 0.2815,
+     "statut_vrai_recon": 11,
+     "structure_lignes_identique": true,
+     "blocs_signature_identique": true,
+     "structure_signature_identique": true,
+     "style_ecart_max": 0.0,
+     "traits_style_identiques": true,
+     "determinisme_rsn": true
+    },
+    "ablations": {
+     "sans_style": {
+      "octets_sortie": 9606,
+      "chrf": 97.5918,
+      "texte_exact": false,
+      "lignes_exactes": 0.366667,
+      "refus": [],
+      "hash_identique": true,
+      "corps_identique": true,
+      "accord_atomes": 1.0,
+      "accord_pos": 1.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.7185,
+      "inconnu_recon": 0.2815,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": true,
+      "blocs_signature_identique": true,
+      "structure_signature_identique": true,
+      "style_ecart_max": 0.0,
+      "traits_style_identiques": false,
+      "duree_ms": 2.999
+     },
+     "sans_structure": {
+      "octets_sortie": 9947,
+      "chrf": 93.922,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "refus": [],
+      "hash_identique": false,
+      "corps_identique": false,
+      "accord_atomes": 0.0,
+      "accord_pos": 0.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.7185,
+      "inconnu_recon": 0.2815,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": false,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.0,
+      "traits_style_identiques": true,
+      "duree_ms": 1.724
+     },
+     "semantique": {
+      "octets_sortie": 7161,
+      "chrf": 21.6747,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "refus": [],
+      "hash_identique": true,
+      "corps_identique": true,
+      "accord_atomes": 1.0,
+      "accord_pos": 1.0,
+      "degres_ecart_max": 0.024089,
+      "couverture_recon": 0.7081,
+      "inconnu_recon": 0.2919,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": true,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.0,
+      "traits_style_identiques": true,
+      "duree_ms": 2.989
+     }
+    },
+    "controles": {
+     "copie_source": {
+      "chrf": 100.0,
+      "texte_exact": true,
+      "lignes_exactes": 1.0,
+      "structure_signature_identique": true,
+      "role": "plafond trivial (identité)"
+     },
+     "sortie_vide": {
+      "chrf": 0.0,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "structure_signature_identique": false,
+      "role": "sortie vide"
+     },
+     "blocs_melanges": {
+      "auto_identique": true,
+      "rsn_valide": true,
+      "hash_different_original": true,
+      "chrf_vs_original": 99.8462,
+      "lignes_exactes_vs_original": 0.066667,
+      "structure_lignes_identique_vs_original": false,
+      "blocs_signature_identique_vs_original": false,
+      "accord_atomes_vs_original": 0.549828
+     }
+    }
+   }
+  },
+  {
+   "id": "alice_fr",
+   "chemin": "data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt",
+   "genre": "roman / vers / dialogue",
+   "source": {
+    "octets": 180075,
+    "caracteres": 176506,
+    "lignes": 4142,
+    "jetons": 38475,
+    "sha256": "74bb4f85e41c474d12e60ffae1423a1699b54a71ae8dc3d6fde41a16aa40cbbb"
+   },
+   "rsn": {
+    "octets": 3437239,
+    "ratio_rsn_source": 19.088,
+    "sha256_canonique": "e48ca21d947c0c0a68cb694c6271d5696999bd81f3b825b42ec819b2a3fe7150",
+    "refus": [],
+    "jetons_corps": 38475,
+    "atomes": {
+     "∃": 10037,
+     "∼": 3,
+     "⊙": 16,
+     "⊞": 1,
+     "⊗": 4,
+     "№": 1,
+     "⧖": 1
+    },
+    "blocs": 956,
+    "blocs_types": {
+     "dialogue": 537,
+     "liste": 10,
+     "paragraphe": 324,
+     "titre": 55,
+     "vers": 30
+    },
+    "lignes_par_type": {
+     "dialogue": 1302,
+     "liste": 10,
+     "paragraphe": 1520,
+     "titre": 56,
+     "vers": 207
+    },
+    "couverture": 0.5336,
+    "inconnu": 0.4664,
+    "confiance": 0.1543,
+    "statut_l3": {
+     "vrai": 11,
+     "inconnu": 3,
+     "faux": 0
+    },
+    "style_degres": {
+     "vers": 0.0882,
+     "dialogue": 0.3943,
+     "technique": 0.0,
+     "prose_dense": 0.2285,
+     "exclamatif": 0.6893,
+     "interrogatif": 0.5071,
+     "narration": 0.2966
+    },
+    "style_traits": {
+     "apostrophe": "'",
+     "guillemets": {
+      "ouvrant": "\"",
+      "fermant": "\""
+     },
+     "tiret": "-",
+     "indentation_unite": "  "
+    },
+    "features": {
+     "lignes": 4142,
+     "lignes_non_vides": 3095,
+     "blocs": 956,
+     "jetons": 38475,
+     "longueur_ligne_mediane": 66,
+     "longueur_ligne_moyenne": 55.19,
+     "densite_exclamation_pm": 2.068,
+     "densite_interrogation_pm": 1.014,
+     "part_lignes_structurelles": 0.0206
+    }
+   },
+   "cout_ms": {
+    "analyse": 590.708,
+    "realisation_complet": 53.283
+   },
+   "rejeu": {
+    "complet": {
+     "octets_sortie": 180075,
+     "chrf": 100.0,
+     "texte_exact": true,
+     "lignes_exactes": 1.0,
+     "refus": [],
+     "hash_identique": true,
+     "corps_identique": true,
+     "accord_atomes": 1.0,
+     "accord_pos": 1.0,
+     "degres_ecart_max": 0.0,
+     "couverture_recon": 0.5336,
+     "inconnu_recon": 0.4664,
+     "statut_vrai_recon": 11,
+     "structure_lignes_identique": true,
+     "blocs_signature_identique": true,
+     "structure_signature_identique": true,
+     "style_ecart_max": 0.0,
+     "traits_style_identiques": true,
+     "determinisme_rsn": true
+    },
+    "ablations": {
+     "sans_style": {
+      "octets_sortie": 178627,
+      "chrf": 100.0,
+      "texte_exact": false,
+      "lignes_exactes": 0.922743,
+      "refus": [],
+      "hash_identique": true,
+      "corps_identique": true,
+      "accord_atomes": 1.0,
+      "accord_pos": 1.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.5336,
+      "inconnu_recon": 0.4664,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": false,
+      "blocs_signature_identique": true,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.0057,
+      "traits_style_identiques": false,
+      "duree_ms": 52.33
+     },
+     "sans_structure": {
+      "octets_sortie": 186032,
+      "chrf": 88.1013,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "refus": [],
+      "hash_identique": false,
+      "corps_identique": false,
+      "accord_atomes": 0.0,
+      "accord_pos": 0.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.5336,
+      "inconnu_recon": 0.4664,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": false,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.7715,
+      "traits_style_identiques": false,
+      "duree_ms": 33.967
+     },
+     "semantique": {
+      "octets_sortie": 159910,
+      "chrf": 20.4931,
+      "texte_exact": false,
+      "lignes_exactes": 0.252776,
+      "refus": [],
+      "hash_identique": false,
+      "corps_identique": false,
+      "accord_atomes": 1.0,
+      "accord_pos": 0.997921,
+      "degres_ecart_max": 0.016403,
+      "couverture_recon": 0.5963,
+      "inconnu_recon": 0.4037,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": true,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.6893,
+      "traits_style_identiques": false,
+      "duree_ms": 45.653
+     }
+    },
+    "controles": {
+     "copie_source": {
+      "chrf": 100.0,
+      "texte_exact": true,
+      "lignes_exactes": 1.0,
+      "structure_signature_identique": true,
+      "role": "plafond trivial (identité)"
+     },
+     "sortie_vide": {
+      "chrf": 0.0,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "structure_signature_identique": false,
+      "role": "sortie vide"
+     },
+     "blocs_melanges": {
+      "auto_identique": true,
+      "rsn_valide": true,
+      "hash_different_original": true,
+      "chrf_vs_original": 99.5704,
+      "lignes_exactes_vs_original": 0.05746,
+      "structure_lignes_identique_vs_original": false,
+      "blocs_signature_identique_vs_original": false,
+      "accord_atomes_vs_original": 0.616504
+     }
+    }
+   }
+  },
+  {
+   "id": "romeo_fr",
+   "chemin": "data/livres_paralleles/romeo-et-juliette/fr.txt",
+   "genre": "théâtre / dialogue",
+   "source": {
+    "octets": 240768,
+    "caracteres": 235567,
+    "lignes": 5395,
+    "jetons": 52451,
+    "sha256": "dd8daf987fe0fc1d0181a00628032e76c6d244cd77b8193873e75a6763db1e20"
+   },
+   "rsn": {
+    "octets": 4599448,
+    "ratio_rsn_source": 19.103,
+    "sha256_canonique": "1dffa54d628ba9d7b06ccbe1709e5dc7ae3c8ad76d25276e1956331f68a999a8",
+    "refus": [],
+    "jetons_corps": 52451,
+    "atomes": {
+     "∃": 14260,
+     "∼": 9,
+     "⊞": 3,
+     "⊗": 7,
+     "⧖": 3,
+     "№": 4,
+     "⊙": 8,
+     "λ": 2,
+     "∆": 2,
+     "⊕": 1,
+     "≍": 1
+    },
+    "blocs": 1284,
+    "blocs_types": {
+     "code": 1,
+     "dialogue": 867,
+     "paragraphe": 339,
+     "titre": 67,
+     "vers": 10
+    },
+    "lignes_par_type": {
+     "code": 6,
+     "dialogue": 2825,
+     "paragraphe": 1059,
+     "titre": 67,
+     "vers": 44
+    },
+    "couverture": 0.5436,
+    "inconnu": 0.4564,
+    "confiance": 0.1585,
+    "statut_l3": {
+     "vrai": 11,
+     "inconnu": 3,
+     "faux": 0
+    },
+    "style_degres": {
+     "vers": 0.0347,
+     "dialogue": 0.7057,
+     "technique": 0.0,
+     "prose_dense": 0.1146,
+     "exclamatif": 0.7768,
+     "interrogatif": 0.7344,
+     "narration": 0.069
+    },
+    "style_traits": {
+     "apostrophe": "'",
+     "guillemets": {
+      "ouvrant": "«",
+      "fermant": "»"
+     },
+     "tiret": "-",
+     "indentation_unite": "  "
+    },
+    "features": {
+     "lignes": 5395,
+     "lignes_non_vides": 4001,
+     "blocs": 1284,
+     "jetons": 52451,
+     "longueur_ligne_mediane": 67,
+     "longueur_ligne_moyenne": 57.36,
+     "densite_exclamation_pm": 2.331,
+     "densite_interrogation_pm": 1.469,
+     "part_lignes_structurelles": 0.0173
+    }
+   },
+   "cout_ms": {
+    "analyse": 741.347,
+    "realisation_complet": 70.045
+   },
+   "rejeu": {
+    "complet": {
+     "octets_sortie": 240768,
+     "chrf": 100.0,
+     "texte_exact": true,
+     "lignes_exactes": 1.0,
+     "refus": [],
+     "hash_identique": true,
+     "corps_identique": true,
+     "accord_atomes": 1.0,
+     "accord_pos": 1.0,
+     "degres_ecart_max": 0.0,
+     "couverture_recon": 0.5436,
+     "inconnu_recon": 0.4564,
+     "statut_vrai_recon": 11,
+     "structure_lignes_identique": true,
+     "blocs_signature_identique": true,
+     "structure_signature_identique": true,
+     "style_ecart_max": 0.0,
+     "traits_style_identiques": true,
+     "determinisme_rsn": true
+    },
+    "ablations": {
+     "sans_style": {
+      "octets_sortie": 240066,
+      "chrf": 99.8982,
+      "texte_exact": false,
+      "lignes_exactes": 0.962929,
+      "refus": [],
+      "hash_identique": true,
+      "corps_identique": true,
+      "accord_atomes": 1.0,
+      "accord_pos": 1.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.5436,
+      "inconnu_recon": 0.4564,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": false,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.0021,
+      "traits_style_identiques": false,
+      "duree_ms": 70.738
+     },
+     "sans_structure": {
+      "octets_sortie": 252837,
+      "chrf": 87.1002,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "refus": [],
+      "hash_identique": false,
+      "corps_identique": false,
+      "accord_atomes": 0.0,
+      "accord_pos": 0.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.5436,
+      "inconnu_recon": 0.4564,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": false,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.931,
+      "traits_style_identiques": false,
+      "duree_ms": 46.945
+     },
+     "semantique": {
+      "octets_sortie": 216642,
+      "chrf": 18.71,
+      "texte_exact": false,
+      "lignes_exactes": 0.258387,
+      "refus": [],
+      "hash_identique": false,
+      "corps_identique": false,
+      "accord_atomes": 1.0,
+      "accord_pos": 0.992088,
+      "degres_ecart_max": 0.017896,
+      "couverture_recon": 0.6117,
+      "inconnu_recon": 0.3883,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": true,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.7768,
+      "traits_style_identiques": false,
+      "duree_ms": 62.014
+     }
+    },
+    "controles": {
+     "copie_source": {
+      "chrf": 100.0,
+      "texte_exact": true,
+      "lignes_exactes": 1.0,
+      "structure_signature_identique": true,
+      "role": "plafond trivial (identité)"
+     },
+     "sortie_vide": {
+      "chrf": 0.0,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "structure_signature_identique": false,
+      "role": "sortie vide"
+     },
+     "blocs_melanges": {
+      "auto_identique": true,
+      "rsn_valide": true,
+      "hash_different_original": true,
+      "chrf_vs_original": 99.5566,
+      "lignes_exactes_vs_original": 0.060797,
+      "structure_lignes_identique_vs_original": false,
+      "blocs_signature_identique_vs_original": false,
+      "accord_atomes_vs_original": 0.60363
+     }
+    }
+   }
+  },
+  {
+   "id": "format_rsn_md",
+   "chemin": "docs/implantation/format-rsn.md",
+   "genre": "technique / Markdown structuré",
+   "source": {
+    "octets": 16854,
+    "caracteres": 16498,
+    "lignes": 259,
+    "jetons": 4757,
+    "sha256": "eff282aaba40906b2e0c480429202198a500f2cb5b4c32da00bcc44ed341695c"
+   },
+   "rsn": {
+    "octets": 398155,
+    "ratio_rsn_source": 23.624,
+    "sha256_canonique": "49601d61dcb5ada85984288015756d7ef8ce4db441a80fca6d98a31dbe8010ed",
+    "refus": [],
+    "jetons_corps": 4757,
+    "atomes": {
+     "∃": 754,
+     "⧖": 2,
+     "⊞": 1
+    },
+    "blocs": 43,
+    "blocs_types": {
+     "citation": 1,
+     "code": 4,
+     "dialogue": 2,
+     "liste": 2,
+     "paragraphe": 18,
+     "tableau": 6,
+     "titre": 10
+    },
+    "lignes_par_type": {
+     "citation": 22,
+     "code": 28,
+     "dialogue": 17,
+     "liste": 19,
+     "paragraphe": 74,
+     "tableau": 47,
+     "titre": 10
+    },
+    "couverture": 0.507,
+    "inconnu": 0.493,
+    "confiance": 0.1414,
+    "statut_l3": {
+     "vrai": 11,
+     "inconnu": 3,
+     "faux": 0
+    },
+    "style_degres": {
+     "vers": 0.0,
+     "dialogue": 0.1057,
+     "technique": 1.0,
+     "prose_dense": 0.3211,
+     "exclamatif": 0.0808,
+     "interrogatif": 0.0,
+     "narration": 0.0
+    },
+    "style_traits": {
+     "apostrophe": "'",
+     "guillemets": {
+      "ouvrant": "\"",
+      "fermant": "\""
+     },
+     "tiret": "-",
+     "indentation_unite": "  "
+    },
+    "features": {
+     "lignes": 259,
+     "lignes_non_vides": 217,
+     "blocs": 43,
+     "jetons": 4757,
+     "longueur_ligne_mediane": 87,
+     "longueur_ligne_moyenne": 74.39,
+     "densite_exclamation_pm": 0.242,
+     "densite_interrogation_pm": 0.0,
+     "part_lignes_structurelles": 0.577
+    }
+   },
+   "cout_ms": {
+    "analyse": 63.722,
+    "realisation_complet": 5.857
+   },
+   "rejeu": {
+    "complet": {
+     "octets_sortie": 16854,
+     "chrf": 100.0,
+     "texte_exact": true,
+     "lignes_exactes": 1.0,
+     "refus": [],
+     "hash_identique": true,
+     "corps_identique": true,
+     "accord_atomes": 1.0,
+     "accord_pos": 1.0,
+     "degres_ecart_max": 0.0,
+     "couverture_recon": 0.507,
+     "inconnu_recon": 0.493,
+     "statut_vrai_recon": 11,
+     "structure_lignes_identique": true,
+     "blocs_signature_identique": true,
+     "structure_signature_identique": true,
+     "style_ecart_max": 0.0,
+     "traits_style_identiques": true,
+     "determinisme_rsn": true
+    },
+    "ablations": {
+     "sans_style": {
+      "octets_sortie": 16808,
+      "chrf": 100.0,
+      "texte_exact": false,
+      "lignes_exactes": 0.92278,
+      "refus": [],
+      "hash_identique": true,
+      "corps_identique": true,
+      "accord_atomes": 1.0,
+      "accord_pos": 1.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.507,
+      "inconnu_recon": 0.493,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": false,
+      "blocs_signature_identique": true,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.0002,
+      "traits_style_identiques": false,
+      "duree_ms": 5.9
+     },
+     "sans_structure": {
+      "octets_sortie": 18973,
+      "chrf": 74.5838,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "refus": [],
+      "hash_identique": false,
+      "corps_identique": false,
+      "accord_atomes": 0.0,
+      "accord_pos": 0.0,
+      "degres_ecart_max": 0.0,
+      "couverture_recon": 0.507,
+      "inconnu_recon": 0.493,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": false,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 0.3211,
+      "traits_style_identiques": false,
+      "duree_ms": 4.499
+     },
+     "semantique": {
+      "octets_sortie": 17396,
+      "chrf": 13.6583,
+      "texte_exact": false,
+      "lignes_exactes": 0.162162,
+      "refus": [],
+      "hash_identique": false,
+      "corps_identique": false,
+      "accord_atomes": 1.0,
+      "accord_pos": 0.997477,
+      "degres_ecart_max": 0.025907,
+      "couverture_recon": 0.4627,
+      "inconnu_recon": 0.5373,
+      "statut_vrai_recon": 11,
+      "structure_lignes_identique": true,
+      "blocs_signature_identique": false,
+      "structure_signature_identique": false,
+      "style_ecart_max": 1.0,
+      "traits_style_identiques": false,
+      "duree_ms": 5.387
+     }
+    },
+    "controles": {
+     "copie_source": {
+      "chrf": 100.0,
+      "texte_exact": true,
+      "lignes_exactes": 1.0,
+      "structure_signature_identique": true,
+      "role": "plafond trivial (identité)"
+     },
+     "sortie_vide": {
+      "chrf": 0.0,
+      "texte_exact": false,
+      "lignes_exactes": 0.0,
+      "structure_signature_identique": false,
+      "role": "sortie vide"
+     },
+     "blocs_melanges": {
+      "auto_identique": true,
+      "rsn_valide": true,
+      "hash_different_original": true,
+      "chrf_vs_original": 99.6382,
+      "lignes_exactes_vs_original": 0.027027,
+      "structure_lignes_identique_vs_original": false,
+      "blocs_signature_identique_vs_original": false,
+      "accord_atomes_vs_original": 0.732394
+     }
+    }
+   }
+  }
+ ],
+ "agregat": {
+  "chrf_complet_macro": 100.0,
+  "chrf_sans_style_macro": 99.3725,
+  "chrf_sans_structure_macro": 85.9268,
+  "chrf_semantique_macro": 18.634,
+  "texte_exact_complet": 4,
+  "documents": 4,
+  "rsn_valides": 4,
+  "structure_lignes_complet": 4,
+  "structure_lignes_sans_style": 1,
+  "structure_lignes_sans_structure": 0,
+  "structure_lignes_semantique": 4,
+  "blocs_signature_complet": 4,
+  "blocs_signature_semantique": 0,
+  "structure_signature_complet": 4,
+  "miroir_hash_complet": 4,
+  "miroir_hash_sans_style": 4,
+  "temps_analyse_total_ms": 1422.011,
+  "temps_realisation_total_ms": 131.598
+ },
+ "sonde_style": {
+  "methode": "leave-one-out par chunk (centroïde recalculé sans le chunk testé)",
+  "chunks": 32,
+  "classes": [
+   "alice_fr",
+   "format_rsn_md",
+   "romeo_fr",
+   "udhr_fr"
+  ],
+  "justesse": 0.8125,
+  "nul_moyen": 0.2616,
+  "nul_sd": 0.1697,
+  "nul_max": 0.7188,
+  "p": 0.005,
+  "permutations": 200,
+  "chance": 0.25,
+  "degres_moyens_par_doc": {
+   "udhr_fr": {
+    "vers": 0.0,
+    "dialogue": 0.0,
+    "technique": 0.0,
+    "prose_dense": 1.0,
+    "exclamatif": 0.0,
+    "interrogatif": 0.0,
+    "narration": 1.0
+   },
+   "alice_fr": {
+    "vers": 0.0879,
+    "dialogue": 0.3998,
+    "technique": 0.0178,
+    "prose_dense": 0.2257,
+    "exclamatif": 0.695,
+    "interrogatif": 0.5168,
+    "narration": 0.3115
+   },
+   "romeo_fr": {
+    "vers": 0.0342,
+    "dialogue": 0.7137,
+    "technique": 0.0,
+    "prose_dense": 0.1132,
+    "exclamatif": 0.7253,
+    "interrogatif": 0.7217,
+    "narration": 0.1207
+   },
+   "format_rsn_md": {
+    "vers": 0.0,
+    "dialogue": 0.1036,
+    "technique": 0.8404,
+    "prose_dense": 0.296,
+    "exclamatif": 0.0793,
+    "interrogatif": 0.0,
+    "narration": 0.0865
+   }
+  }
+ },
+ "portabilite": {
+  "alice_en": {
+   "chemin": "data/livres_paralleles/alice-au-pays-des-merveilles/en.txt",
+   "octets": 151191,
+   "lignes": 3384,
+   "jetons": 33951,
+   "blocs": 819,
+   "blocs_types": {
+    "dialogue": 582,
+    "liste": 9,
+    "paragraphe": 206,
+    "titre": 5,
+    "vers": 17
+   },
+   "style_degres": {
+    "vers": 0.0693,
+    "dialogue": 0.5017,
+    "technique": 0.0,
+    "prose_dense": 0.2151,
+    "exclamatif": 1.0,
+    "interrogatif": 0.7049,
+    "narration": 0.2192
+   },
+   "style_traits": {
+    "apostrophe": "’",
+    "guillemets": {
+     "ouvrant": "“",
+     "fermant": "”"
+    },
+    "tiret": "—",
+    "indentation_unite": "    "
+   },
+   "duree_ms": 214.857,
+   "note": "couches structure+style seules, aucun lexique ni POS français"
+  },
+  "romeo_en": {
+   "chemin": "data/livres_paralleles/romeo-et-juliette/en.txt",
+   "octets": 144501,
+   "lignes": 5273,
+   "jetons": 32930,
+   "blocs": 1100,
+   "blocs_types": {
+    "dialogue": 841,
+    "paragraphe": 240,
+    "titre": 13,
+    "vers": 6
+   },
+   "style_degres": {
+    "vers": 0.1272,
+    "dialogue": 0.8867,
+    "technique": 0.0,
+    "prose_dense": 0.0,
+    "exclamatif": 0.5798,
+    "interrogatif": 1.0,
+    "narration": 0.0068
+   },
+   "style_traits": {
+    "apostrophe": "’",
+    "guillemets": {
+     "ouvrant": "“",
+     "fermant": "”"
+    },
+    "tiret": "—",
+    "indentation_unite": " "
+   },
+   "duree_ms": 239.358,
+   "note": "couches structure+style seules, aucun lexique ni POS français"
+  }
+ },
+ "limites": [
+  "Quatre documents français, un par genre : les chiffres décrivent ce banc, pas le français entier.",
+  "Le mode complet est réversible par construction (formes lexicales dans l'annotation) : c'est un test de non-perte des couches, pas une compréhension sémantique.",
+  "Le mode sémantique réalise (atome, POS) par la forme la plus fréquente : il mesure la perte lexicale du squelette RSN, pas une génération libre.",
+  "La sonde de style est fermée sur 4 documents et 8 chunks par document ; les chunks viennent des mêmes documents que l'entraînement.",
+  "La couverture lexicale V14 reste partielle (mots hors lexique → inconnu) et la structure/style sont des heuristiques floues, sans gold humain.",
+  "La portabilité est mesurée sur les couches universelles seulement (structure/style), pas sur un pack linguistique non français."
+ ]
+}

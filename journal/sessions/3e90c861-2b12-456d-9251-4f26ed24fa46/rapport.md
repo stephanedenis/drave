@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 0.4 h |
+| Durée | 0.5 h |
 | Tours | 1 |
-| Messages | 61 |
-| Appels d'outils | 123 |
-| Fichiers touchés | 2 |
-| Commandes | 93 |
+| Messages | 84 |
+| Appels d'outils | 163 |
+| Fichiers touchés | 5 |
+| Commandes | 126 |
 | Sous-agents | 0 |
-| Commits | 0 |
+| Commits | 1 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — travaille sur un modèle linguistique fr-rsn en logique floue pour cpu
 
-*123 appels d'outils.* Actions notables :
+*163 appels d'outils.* Actions notables :
 
 - bash — Inspect repository status and files
 - read
@@ -46,11 +46,11 @@
 - bash — Check French corpus sizes and lexicon metadata
 - bash — Inspect RSN fuzzy block and V14 mapping interfaces
 - bash — Read native and intelligence roadmaps
-- … et 84 autres
+- … et 122 autres
 
 **Synthèse produite :**
 
-⏵ Nettoyage du module et écriture des tests unitaires du modèle fr-RSN.
+⏵ Indexation explicite des fichiers fr-RSN et création du commit de résultat.
 
 ## 3. Travail accompli
 
@@ -60,6 +60,9 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/fr_rsn.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-modele-fr-rsn.md` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/fr-rsn.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-fr-rsn.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -103,7 +106,7 @@
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 53 autres
+- … et 86 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -231,11 +234,17 @@
 
 ## 5. Erreurs rencontrées
 
-5 sorties en erreur ou divergentes. Les premières :
+7 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
 - **T1** : [stderr] Traceback (most recent call last):   File "/tmp/proto_fr_rsn3.py", line 316, in <module>     t0=time.perf_counter(); doc,ctx=analyser(t); dta=time.perf_counter()-t0                           
 - **T1** : Younger than she are happy mothers made.  CAPULET. And too soon marr’d are those so early made. The earth hath swallowed all my hopes but she, She is the hopeful lady of my earth: But woo her, gentle 
 - **T1** : [stderr] /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lexique_v14.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexiqu
+- **T1** : en-cours · 2080 mots · 7 sections · 4 session(s) · 9 puces · 5 questions   ❌ 1 anomalie(s) :      · 2080 mots > budget 2 000 [exit code: 1]
+- **T1** : # Références de non-régression  > **Résumé.** Les **rouges tolérées**, les **repères stables** et où lire les chiffres. Dernière > passe complète : **21/12 (04 h 10 → 06 h 16) — 115 portes, 112 vertes
+
+## 6. Commits
+
+- MODÈLE FR-RSN — LOGIQUE FLOUE CPU, DOCUMENTS COMPLETS fr→RSN→fr : RSN valide 4/4, COMPLET EXACT 4/4 (chrF 100), SANS STRUCTURE 85,93 (signature 0/4), SÉMANTIQUE
 

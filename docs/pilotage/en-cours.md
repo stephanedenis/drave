@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-21, 10 h 48 HNE (priorité T — T0 et T1 faits, T1 négatif ; 1 249 fiches / 1 726 JSON)**
+**Mis à jour : 2026-12-21, 11 h 00 HNE (priorité T — T0/T1 faits ; F0 fr-RSN fait ; 1 250 fiches / 1 727 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -24,16 +24,15 @@
 
 - **Id** : `3e90c861-2b12-456d-9251-4f26ed24fa46` — [`plan.md`](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md).
 - **Rôle** : modèle fr-RSN flou (CPU).
-- **Plan** : **fr→RSN→fr** documentaire (structure/style universels + linguistique FR, aller-retour, contrôles).
+- **Plan** : **F0 ✅** modèle fr→RSN→fr flou CPU (structure/style + pack FR, 4 documents, contrôles) ; **F1** gold/sémantique (prochaine) ([F](roadmap-fr-rsn.md)).
 - **Ambition** : analyser/réaliser des documents français complets vers/depuis la RSN floue.
-- **Stratégie** : implémenter `fr→RSN` et `RSN→fr`, mesurer l'aller-retour (ablations, contrôles).
-- **Objectif final** : aller-retour fr-RSN mesuré, reproductible, couche universelle portable.
-- **Ce qu'elle fait** : implémente `tools/fr_rsn.py` et son banc.
-- **Ce que font les autres** : priorité T T0/T1 faits ; FPGA et 40e0 en pause.
-- **Prochaine action** : `fr→RSN` puis `RSN→fr`, mesure aller-retour + ablations ([plan](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md)).
+- **Stratégie** : couches séparées, aller-retour + miroir, ablations, portabilité.
+- **Objectif final** : modèle fr-RSN mesuré, reproductible, couches universelles portables.
+- **Ce qu'elle fait** : **F0 ✅** RSN valide 4/4, complet exact 4/4 (chrF 100), sans structure 85,93 (0/4), sémantique 18,63 (atomes 1,000), sonde style 81,25 % (p 0,005), portabilité EN ; 14 tests ([fiche](../../reports/rapport-modele-fr-rsn.md), [JSON](../../reports/fr-rsn.json)).
+- **Ce que font les autres** : T0/T1 ; FPGA/40e0 en pause.
+- **Prochaine action** : **F1** — gold structure/style + réalisation sémantique ; puis **F2** pack `en` ([roadmap F](roadmap-fr-rsn.md)).
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/).
-
 ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
 
 - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
@@ -64,8 +63,9 @@
 
 ## Ce qui est en cours
 
-- **Maintenant** : priorité **T/R53** — **T0/T1 faits** (T1 négatif : 15,87 contre plancher 23,33, 0/30) ; **T2** modules langue prochaine ; P0, R31, N1, N2 48k, H 30B, passe 115 → 113/2 ([roadmap](roadmap.md)).
-- **Priorité T — traduction RSN/Gutenberg** : **T0 ✅** 16 paires, 26 321 paires 1:1, plancher macro **23,01**, fuite 0, 15 paires V1 + 1 exploratoire ([T0](../../reports/rapport-traduction-rsn-t0.md)) ; **T1 ✅ négatif** : baseline RSN/interlingua **15,87** contre plancher **23,33** (−7,46, 0/30), interlingua fidèle 11 180/11 180, langue permutée 0/30 ([T1](../../reports/rapport-traduction-rsn-t1.md), [JSON](../../reports/traduction-rsn-t1.json)) ; **T2** modules langue ([T](roadmap-t-traduction.md), [R53](backlog/R53-traduction-rsn-paragraphe.md)).
+- **Maintenant** : **T/R53** T0/T1 faits, **T2** prochaine ; **F0 fr-RSN fait** ; P0, R31, N1, N2 48k, H 30B ([roadmap](roadmap.md)).
+- **Priorité T — traduction RSN/Gutenberg** : **T0 ✅** 16 paires, 26 321 paires 1:1, plancher macro **23,01**, fuite 0 ; **T1 ✅ négatif** RSN/interlingua **15,87** contre plancher **23,33** (−7,46, 0/30), langue permutée 0/30 ([T0](../../reports/rapport-traduction-rsn-t0.md), [T1](../../reports/rapport-traduction-rsn-t1.md), [T](roadmap-t-traduction.md)).
+- **Modèle fr-RSN (F0) — fait 21/12** : RSN valide 4/4, complet exact 4/4 (chrF 100), sans structure 85,93 (0/4), sémantique 18,63 (atomes 1,000) ; sonde style 81,25 % (p 0,005), portabilité EN ([fiche](../../reports/rapport-modele-fr-rsn.md), [JSON](../../reports/fr-rsn.json), [F](roadmap-fr-rsn.md)).
 - **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel`/`natif`, porte 115 (4,1 s), `Native::open` modèle complet (9,5e-6), A/B MLP 0,0 ; 181 Rust + 19 Python ([porte](../../reports/rapport-bloc-fonctionnel-porte-natif.md), [modèle](../../reports/rapport-bloc-fonctionnel-modele-complet.md)).
 - **Hors-ligne (H) — fait 20/12** : porte `unshare -rn`, harnais 9 outils, banc 12 tâches (oracle 12/12, vide 0/12, 0,6B 4/12, 30B 11/12) ([notice](../produit/hors-ligne.md), [porte](../../reports/rapport-hors-ligne-porte.md)).
 - **Nuit autonome 19:45→08:00** : P0, R31 (72/72, 0 code), N2 48k 2,6898/2,6904, N1 lr5e-6 répliqué partiel, 2 passes 115 → 113/2 ([bilan](../../reports/rapport-nuit-autonome-1221.md)).
@@ -79,8 +79,8 @@
 |---|---|---|
 | portes | **115** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1249** / **1726** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **168** | `docs/**/*.md` |
+| fichiers / JSON de résultats | **1250** / **1727** | `reports/*.md` / `reports/*.json` |
+| documents de `docs/` | **170** | `docs/**/*.md` |
 | dernière passe complète | **21/12 04 h 10 → 06 h 16** : 115 portes, 112 vertes, 2 tolérées (`indice`, `melange`), 1 transitoire (`n3-court`, CV 25 %) corrigée/rejouée verte → 113/2 effectif | `work/portes-1221-04h10/registre.txt` (local) |
 
 ## Les chantiers et leurs bloquants
@@ -93,19 +93,20 @@
 | **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation neg seule 2 graines : 8/24, 72/72, 0 code ; 112 o format 6/6 contenu 0/6 ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : seed1 11/24, seed2 9/24, 72/72+72/72, 0 code, resumer 0/6 → primaire réussi** ; **copie : seed1 11/24, seed2 10/24, 72/72+72/72, 0 code, resumer 0/6 → léger +1 test** | **R31** lecture ciblée distracteurs/contrastif, test ≥ 80 %, hors synthétique ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 | **H — hors-ligne** | porte hors-ligne verte ; harnais local 9 outils ; banc 12 tâches (30B 11/12, 0.6B 4/12) ; 30B et harnais bout en bout sous unshare | **H** 30B sous porte + tâches réelles variées ; **W4** qualité native | [notice](../produit/hors-ligne.md) · [bilan 8 h](../../reports/rapport-hors-ligne-8h.md) |
 | **T — traduction RSN** | **T0 ✅** 16 paires, 26 321 paires 1:1, plancher test macro 23,01, fuite 0 ; **T1 ✅ négatif** baseline RSN/interlingua 15,87 contre plancher 23,33 (0/30), interlingua fidèle 11 180/11 180, langue cible permutée 0/30 | **T2** modules langue (prochaine) ; **T3** décodeur | [T](roadmap-t-traduction.md) · [T1](../../reports/rapport-traduction-rsn-t1.md) · [T0](../../reports/rapport-traduction-rsn-t0.md) · [audit](../../reports/rapport-rsn-traduction-gutenberg.md) |
+| **F — fr-RSN** | **F0 ✅** structure/style + pack FR, RSN v0 étendue, 4 modes ; complet exact 4/4 (chrF 100), sémantique 18,63 (atomes 1,000), sonde style 81,25 % (p 0,005), portabilité EN | **F1** gold + sémantique ; **F2** pack `en` | [F](roadmap-fr-rsn.md) · [fiche](../../reports/rapport-modele-fr-rsn.md) |
 
 ## Ce qui reste
 
-**Prochaine action** : **Priorité T — R53/T2** modules langue (analyse + réalisation RSN→surface) pour en/fr puis de/es, spécifier l'implantation dans `docs/implantation/`, mesurer couverture lexicale et parité Python/Rust ([roadmap T](roadmap-t-traduction.md), [T1](../../reports/rapport-traduction-rsn-t1.md)) ; le reste hors priorité : **P0** trace surface modèle + A/B corpus/GPU, **R31** lecture ciblée distracteurs/contrastif, **N2** 56k/curriculum, **N1** objectif contrastif, **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **Priorité T — R53/T2** modules langue (analyse + réalisation RSN→surface) pour en/fr puis de/es, spécifier l'implantation dans `docs/implantation/`, mesurer couverture lexicale et parité Python/Rust ([roadmap T](roadmap-t-traduction.md), [T1](../../reports/rapport-traduction-rsn-t1.md)) ; **F1** — gold structure/style + réalisation sémantique contextuelle ([roadmap F](roadmap-fr-rsn.md)) ; le reste hors priorité : **P0** trace surface modèle + A/B corpus/GPU, **R31** lecture ciblée distracteurs/contrastif, **N2** 56k/curriculum, **N1** objectif contrastif, **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 
-- **A5.4 / FPGA** : **reporté (décision humaine 19/12)** — horloge 312,5 MHz et 3 liens DAC acquis ; lien NIC 0/2 → intervention matérielle NIC/AOC/optique pour le lien 40G ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md), [backlog A5.4](backlog/A5.4-fpga.md)) ; plan FPGA [`plan-blocs-fpga.md`](../implantation/plan-blocs-fpga.md).
-- **A3.4 / Colab** : compte fourni le 19/12 → valider l'accès/runtime et lancer la recette ([roadmap A](roadmap-a-moteur.md)).
-- **N1/N2** : N1 16k **répliqué 2 graines** : reel 19/61 F1 0,5358 et 18/61 F1 0,560 (moyenne 18,5/61, F1 0,548), externe 51/53, nature 48/45, gabarits ≥95 % — **24k lr1e-5 plateau (16/61) ; 24k lr5e-6 2 graines : reel 16/17 (moyenne 16,5, F1 0,553), nature 57/47 (moyenne 52), externe 59/58 (58,5), gabarits 199/199-192/193 → positif partiel répliqué nature/externe/gabarits/F1, reel sous 16k** ; 50 % exact loin ; N2 large **32k : 2,7280/2,7150, val appariée 2,86/2,68/2,80**, test bat la référence 10 époques (2,7368) mais val au-dessus (2,6835) ; porte 2,5 manque ~0,22, test≤val → 40k/curriculum ([manques](manques.md)).
-- **R4.4 / R31** : R31 ablation neg seule 2 graines (8/24, 72/72, 0 code) ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : 11/24+9/24, 72/72 sur 2 graines, 0 code cible, resumer 0/6 → primaire réussi** ; **copie/lecture : 11/24+10/24, 72/72, 0 code, resumer 0/6 → léger +1 test** → lecture ciblée distracteurs/contrastif ; R4.4 : 10 pages à transcrire ([manques](manques.md)).
+- **A5.4 / A3.4** : A5.4 **reporté (décision humaine 19/12)** — horloge 312,5 MHz et 3 liens DAC acquis, NIC 0/2 → intervention matérielle NIC/AOC/optique ([fiche](../../reports/rapport-fpga-40g-horloge-loopback.md), [backlog A5.4](backlog/A5.4-fpga.md)) ; A3.4 compte Colab fourni → valider accès/runtime et lancer la recette ([roadmap A](roadmap-a-moteur.md)).
+- **N1/N2** : N1 16k répliqué 2 graines (reel 18,5/61, F1 0,548 ; nature 48/45 ; externe 51/53 ; gabarits ≥95 %) ; 24k lr5e-6 positif partiel (reel 16,5/61) ; 50 % exact loin ; N2 large 40k val 2,7087/test 2,7068, porte 2,5 manque ~0,21, test≤val → 56k/curriculum ([manques](manques.md)).
+- **R4.4 / R31** : R31 curriculum 11/24+9/24 et copie 11/24+10/24, 72/72 sur 2 graines, 0 code cible, `resumer` 0/6 → lecture ciblée distracteurs/contrastif ; R4.4 10 pages réelles à transcrire ([manques](manques.md)).
 - **T — traduction RSN** : T0/T1 faits (T1 négatif : 15,87 vs 23,33, 0/30 ; allemand 1,61 préd./par, 31,45 % vides) → restent : « simple », élargissement du corpus, Qwen local, modules T2 ([roadmap T](roadmap-t-traduction.md), [T1](../../reports/rapport-traduction-rsn-t1.md)).
+- **F — fr-RSN** : pas de gold humain structure/style ; sémantique = squelette `atome|POS` (chrF 18,63) → **F1** gold/validation et réalisation contextuelle, puis pack `en` ([roadmap F](roadmap-fr-rsn.md)).
 
 ## La carte
 
-[`capacites.md`](capacites.md) · [`manques.md`](manques.md) · [`roadmap.md`](roadmap.md) · [programme A](roadmap-a-moteur.md) · [T](roadmap-t-traduction.md) · [B](roadmap-b-intelligence.md) · [N](roadmap-n-natif.md) · [R](roadmap-r-lecteur.md) · [blocs fonctionnels](../theorie/blocs-fonctionnels.md) · [plan FPGA](../implantation/plan-blocs-fpga.md) · [archive détaillée](../archive/etat-detail-2026-12-19.md) · [reports](../../reports/README.md) · [journal](../../journal/README.md).
+[`capacites.md`](capacites.md) · [`manques.md`](manques.md) · [`roadmap.md`](roadmap.md) · [programme A](roadmap-a-moteur.md) · [T](roadmap-t-traduction.md) · [F](roadmap-fr-rsn.md) · [B](roadmap-b-intelligence.md) · [N](roadmap-n-natif.md) · [R](roadmap-r-lecteur.md) · [blocs fonctionnels](../theorie/blocs-fonctionnels.md) · [plan FPGA](../implantation/plan-blocs-fpga.md) · [archive détaillée](../archive/etat-detail-2026-12-19.md) · [reports](../../reports/README.md) · [journal](../../journal/README.md).

@@ -7,12 +7,12 @@
 | Identifiant | `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 09:44 |
-| Durée | 0.9 h |
+| Durée | 1.0 h |
 | Tours | 2 |
-| Messages | 170 |
-| Appels d'outils | 232 |
+| Messages | 172 |
+| Appels d'outils | 233 |
 | Fichiers touchés | 7 |
-| Commandes | 206 |
+| Commandes | 207 |
 | Sous-agents | 0 |
 | Commits | 3 |
 | Compactages de contexte | 0 |
@@ -65,7 +65,7 @@
 
 ### Tour 2 — continue
 
-*62 appels d'outils.* Actions notables :
+*63 appels d'outils.* Actions notables :
 
 - bash — Check state and list RSN/interlingua tools
 - bash — Read RSN format and semantic protocol docs
@@ -81,11 +81,28 @@
 - bash — Read interlingua projection and actions
 - bash — Read real interlingua corpus construction
 - bash — Read interlingua formats rendering
-- … et 46 autres
+- … et 47 autres
 
 **Synthèse produite :**
 
-⏵ Staging and committing the T1 baseline result.
+⏵ T1 livré, mesuré, validé et commité — baseline RSN/interlingua négative
+
+**Commit** : `ee25e87eb` — `T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON`.
+
+**Ce qui est acquis**
+- **Pré-enregistrement** : `T1-RSN-PREREG-V1` (`work/traduction-rsn/t1/prereg-t1.md`, SHA-256 `ca2bd25e…`, écrit à 10 h 30, 5 min avant les sorties) ; banc T0 figé, **split test seul**, 16 paires × 2 sens (15 `banc_v1` + 1 exploratoire), **11 448 exécutions**, aucun entraînement ni réseau.
+- **Pipeline existant** : surface → RSN (`n1_surface.encoder`/`corps_canonique`/`decoder`) → pivot interlingua (`creer_objet`/`projeter_rsn`/`deprojet_rsn`) → surface (`formats.rendre console-texte`).
+- **Résultat négatif** : macro V1 **plancher 23,33 · RSN 15,42 · RSN+interlingua 15,87** (**delta −7,46**), **0/30 directions positives** ; micro 23,80 / 16,38 / 16,84 ; Pride exploratoire 20,82 → 8,00.
+- **Contrôles** : surface source = plancher ; sortie vide = 0 ; référence décalée = **11,27** (28/30 directions inférieures ; les 2 exceptions `de→en` sont au bruit) ; **langue cible permutée = 0/30 changement** (aucune réalisation en langue cible) ; **interlingua fidèle 11 180/11 180**, format OK 11 180/11 180, 0 refus RSN.
+- **Diagnostic langues source** (prédications/paragraphe, sorties RSN vides) : en 8,97 / 3,79 % · fr 14,80 / 1,12 % · es 4,04 / 20,40 % · de **1,61 / 31,45 %**.
+- **Validation** : 25 tests verts (T0 + T1) ; `porte-interlingua` (128 tests, 48 s) et `porte-rsn` (12 cas, 17 s) vertes ; `porte-etat`, `porte-sessions`, `porte-tableaux`, `porte-bloc-tableaux` vertes ; revue de documentation, journal, en-cours et budgets verts au moment du commit.
+
+**Fichiers livrés** : `tools/traduction_rsn_t1.py`, `tools/tests/test_traduction_rsn_t1.py`, `reports/rapport-traduction-rsn-t1.md`, `reports/traduction-rsn-t1.json` ; mises à jour roadmap T, roadmap maître, R53, `en-cours` (1 868 mots, session fr-RSN parallèle `3e90c861` ajoutée), journal et plan de session.
+
+**Prochaine action** : **T2 — modules langue** (analyse + réalisation RSN→surface) pour en/fr puis de/es, spécification d'implantation dans `docs/implantation/`, couverture lexicale et parité Python/Rust, en priorité sur l'allemand et l'espagnol.
+
+*Note : la session parallèle `3e90c86
+… [164 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -143,7 +160,7 @@
 - **T1** Read aligneur_litteraire alignment code
 - **T1** Check Project Gutenberg markers in all files
 - **T1** Inspect cut metadata for corpus files
-- … et 166 autres
+- … et 167 autres
 
 ## 4. Mesures et résultats marquants
 

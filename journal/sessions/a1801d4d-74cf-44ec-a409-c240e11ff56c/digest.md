@@ -36981,3 +36981,358 @@ hwmon1
 ⏵ Résultat Vcc toujours 2,68 V après riser : question sur le 3,3 V du riser
 
 - **ask_user_question** `{"questions": [{"id": "riser_3v3_output", "header": "Vcc AOC toujours 2,68 V après riser", "question": "Après le changement de riser + reboot, le module AOC lit toujours exactement 2,68 V côté carte (et 3,25 V côté NIC). Le riser fournit-il bien une sortie 3,3 V à la carte, ou seulement 12 V (et 5 V … [566 caractères tronqués]`
+
+  ```
+{"answers":[{"id":"riser_3v3_output","selected":[],"custom":"on change de stratégie. je vais retirer la NIC du PC et mettre le FPGA directement pour qu'on implémente sans rig. on multipliera les fpgs quand j'aurai réglé les problèmes d'alimentation du rig"}]}
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la consignation du résultat (état git, fiche et journaux existants)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | head -50; echo ---; git log --oneline -8; echo ---; ls reports | grep -E \"40g|fpga|jtag|aoc|nIC|nic\" | tail -20; echo ---; tail -80 docs/pilotage/en-cours.md", "description": "Inspect repo state and pilotage docs … [25 caractères tronqués]`
+
+  ```
+M docs/README.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M reports/README.md
+?? docs/implantation/fr-rsn.md
+?? docs/pilotage/roadmap-fr-rsn.md
+?? reports/fr-rsn.json
+?? reports/rapport-modele-fr-rsn.md
+?? tools/fr_rsn.py
+?? tools/tests/test_fr_rsn.py
+---
+ee25e87eb T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON
+dbed8db06 T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON
+c4b315450 PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+d9119886d JOURNAL — 
+… [13311 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des modifications en-cours non commitées (autre session) avant édition
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff --stat; echo ---; git diff docs/pilotage/en-cours.md | head -120; echo ---; ls journal/sessions | tail -10; git status --short | cat", "description": "Check uncommitted other-session changes and journal sessions"}`
+
+  ```
+docs/README.md                                     |  3 +-
+ docs/pilotage/capacites.md                         |  1 +
+ docs/pilotage/en-cours.md                          | 32 ++++++++++++----------
+ docs/pilotage/roadmap.md                           | 19 +++++++------
+ journal/2026-12-21/README.md                       |  1 +
+ .../3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md   |  9 ++++--
+ reports/INDEX.md                                   |  3 +-
+ reports/README.md                                  |  1 +
+ 8 files changed, 42 insertions(+), 27 deletions(-)
+---
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 3884193d7..f0f39b2fa 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-12-21, 10 h 48 HNE (priorité T — T0 et T1 faits, T1 négatif ; 1 249 fiches / 1 726 JSON)**
++**Mis à jour : 2026-12-21, 11 h 00 HNE (priorité T — T0/T1 faits ; F0 fr-RSN fait ; 1 250 fiches / 1 727 JSON)**
+ 
+ > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.m
+… [13387 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du hook pre-commit et règles de commit avant consignation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls -la .git/hooks | head; sed -n '1,200p' .git/hooks/pre-commit 2>/dev/null; echo ---; git status --short", "description": "Inspect pre-commit hook constraints"}`
+
+  ```
+total 68
+drwxr-xr-x. 1 stephane stephane  576 31 oct 12:55 .
+drwxr-xr-x. 1 stephane stephane  220 21 déc 10:46 ..
+-rw-r--r--. 1 stephane stephane  478 25 sep 13:48 applypatch-msg.sample
+-rw-r--r--. 1 stephane stephane 1972 25 sep 13:48 commit-msg.sample
+-rw-r--r--. 1 stephane stephane 4611 25 sep 13:48 fsmonitor-watchman.sample
+-rw-r--r--. 1 stephane stephane  189 25 sep 13:48 post-update.sample
+-rw-r--r--. 1 stephane stephane  424 25 sep 13:48 pre-applypatch.sample
+-rwxr-xr-x. 1 stephane stephane 1470 31 oct 12:55 pre-commit
+-rw-r--r--. 1 stephane stephane 1649 25 sep 13:48 pre-commit.sample
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    ech
+… [1255 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la fiche/JSON A5.4 existants pour y intégrer le diagnostic AOC 2,68 V
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; wc -l reports/rapport-fpga-40g-horloge-loopback.md reports/fpga-40g-horloge-loopback.json docs/pilotage/backlog/A5.4-fpga.md journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md; sed -n '1,220p' reports/rapport-fpga-40g-horlog … [126 caractères tronqués]`
+
+  ```
+106 reports/rapport-fpga-40g-horloge-loopback.md
+   81 reports/fpga-40g-horloge-loopback.json
+  541 docs/pilotage/backlog/A5.4-fpga.md
+   12 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+  740 total
+# Le lien 40G FPGA était bloqué par l'horloge MAC/PCS à 125 MHz — corrigé à 312,5 MHz
+
+> **Le chiffre.** `clk_txmac`/`clk_rxmac` de l'IP `alt_e40` étaient câblées sur `CLK_125M` ; l'IP
+> exige **≥ 312,5 MHz** (`MAC + PCS clock - at least 312.5Mhz` dans l'adaptateur, ~315 MHz dans
+> l'exemple Intel). Après PLL **125 → 312,5 MHz** : **4/4 cartes** en loopback PMA à `0xA5A503E3`
+> (`lanes_deskewed=1`, `local_fault=0`), **3 liens DAC carte↔carte** à `0xA5A503E3`, NIC toujours
+> **0/2** malgré lumière dans les deux sens.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`fpga-40g-horloge-loopback.json`](fpga-40g-horloge-loopback.json) ·
+> **Designs** : `~/fpga-work/e40clk`, `e40probe`, `e40probe2`, `e40q0`, `e40rx`, `e40rx22` (hors dépôt).
+
+## 1. Ce que cela dit
+
+- Le **bug logiciel** qui maintenait le lien down est l'**horloge MAC/PCS à 125 MHz** au lieu de
+  ≥ 312,5 MHz ; le transceiver, la PCS 40GBASE-R et le MAC fonctionnent une fois l'horloge corrigée.
+- Le **loopback série 
+… [9828 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des sections A5.4 du backlog et de la roadmap pour mise à jour
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,80p' docs/pilotage/backlog/A5.4-fpga.md; echo ===; grep -n \"A5.4\\|40G\\|NIC/AOC\" docs/pilotage/roadmap-a-moteur.md | head -40; echo ===; cat journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md", "description": "R … [53 caractères tronqués]`
+
+  ```
+# A5.4 — Opérateur FPGA complet
+
+> **Statut** : bloquée · **Priorité** : P3 · **Programme** : A · **Dépend de** : A5 · **Bloqué par** : le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel
+> **État matériel (19/12)** : licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B ; **4/4 cartes en JTAG** ; **horloge MAC/PCS 312,5 MHz corrigée** ; **4/4 loopback** `0xA5A503E3` ; **3 liens DAC** carte↔carte `0xA5A503E3` ; **NIC 0/2** (`phys_state Disabled`, lumière présente dans les deux sens).
+> **Ligne de roadmap** : A5.4 · **Fiche de résultat attendue** : rapport-a54-fpga.md (à créer dans `reports/`)
+> **Résumé** : Exécuter un opérateur complet sur FPGA, alimenté par le même format de flux.
+> **Glossaire** : [FPGA](../../theorie/glossaire/entrees/fpga.md) · [PE](../../theorie/glossaire/entrees/pe.md) · [événement](../../theorie/glossaire/entrees/evenement.md).
+
+## Le besoin
+
+Le PE événementiel et le lecteur DDR3 existent et sont vérifiés ; il manque l'accès au matériel
+Stratix V **et** les quatre pièces qui font un opérateur complet : contrôleur DDR3 réel, séquenceur
+sur les 168 matrices, chemin retour accumulateur → liste, opérations non matricielles 
+… [6215 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du validateur d’état pour préparer un commit propre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,240p' tools/verifie_etat_a_jour.py", "description": "Read en-cours validation rules for commit"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [7182 caractères tronqués]
+  ```
+
+
+  ```
+# U5 monitor-path test — 2026-10-21
+
+**Direct-slot follow-up,2026-10-22:** [FPGA temperature reads now work](DIRECT_SLOT_FPGA_MANAGEMENT.md).
+Host access identified TMP41155/12. The old FPGA pointer reader received55 then
+12 with its final-NACK-low flag and stopped before temperatures. A target model
+with40ns delayed data release reproduced the failure. Adding a complete low
+phase before the final NACK passes both simulators, a fresh fitted review and
+all8 live reads: manufacturer55/device12, config00/rate08, local31.5°C and
+remote33.3125°C. Remote diode route/fault status remains unqualified. Pads are
+high in all8 subsequent passive samples. This supersedes the old low-line
+blocker; that report below describes the earlier riser setup. No persistent write.
+
+**CONFIRMED on our card in the earlier riser setup:** AW26/AV26 remain digitally low with fitted weak
+pull-ups On in a reviewed volatile observer. The probe aborts at bus preflight,
+before START or any address/pointer transmission. No U5 identity or temperature
+was read. Exact ABI07 is restored READY; Adaptec and RAID remain intact.
+This is a failed device-access prerequisite, not a temperature-sensor failure.
+
+## Source evidenc
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+ring_top.v:58:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+1422:; sld_hub:auto_hub|alt_sld_fab_with_jtag_input:\instrumentation_fabric_with_node_gen:fabric_gen_new_way:with_jtag_input_gen:instrumentation_fabric|alt_sld_fab:instrumentation_fabric|alt_sld_fab_alt_sld_fab:alt_sld_fab|alt_sld_fab_alt_sld_fab_sldfabric:sldfabric|sld_jtag_hub:\jtag_hub_gen:real_sld_jtag_hub|sld_rom_sr:hub_info_reg|word_counter[1]                                                                                                                                                                            ; Duplicated      ; Router Logic Cell Insertion and Logic Duplication ; Routability optimization   ;              ;                ; sld_hub:auto_hub|alt_sld_fab_with_jtag_input:\instrumentation_fabric_with_node_gen:fabric_gen_new_way:with_jtag_input_gen:instrumentation_fabric|alt_sld_fab:instrumentation_fabric|alt_sld_fab_alt_sld_fab:alt_sld_fab|alt_sld_fab_alt_sld_fab_sldfabric:sldfabric|sld_jtag_hub:\jtag_hub_gen:real_sld_jtag_hub|sld_rom_sr:hub_info_reg|word_counter[1]~DUPLICATE                                                                                                                                
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+M docs/README.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M reports/README.md
+?? docs/implantation/fr-rsn.md
+?? docs/pilotage/roadmap-fr-rsn.md
+?? reports/fr-rsn.json
+?? reports/rapport-modele-fr-rsn.md
+?? tools/fr_rsn.py
+?? tools/tests/test_fr_rsn.py
+---
+ee25e87eb T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 1 249 fiches / 1 726 JSON
+dbed8db06 T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON
+c4b315450 PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+d9119886d JOURNAL — 
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+docs/README.md                                     |  3 +-
+ docs/pilotage/capacites.md                         |  1 +
+ docs/pilotage/en-cours.md                          | 32 ++++++++++++----------
+ docs/pilotage/roadmap.md                           | 19 +++++++------
+ journal/2026-12-21/README.md                       |  1 +
+ .../3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md   |  9 ++++--
+ reports/INDEX.md                                   |  3 +-
+ reports/README.md                                  |  1 +
+ 8 files changed, 42 insertions(+), 27 deletions(-)
+---
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 3884193d7..f0f39b2fa 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-12-21, 10 h 48 HNE (priorité T — T0 et T1 faits, T1 négatif ; 1 249 fiches / 1 726 JSON)**
++**Mis à jour : 2026-12-21, 11 h 00 HNE (priorité T — T0/T1 faits ; F0 fr-RSN fait ; 1 250 fiches / 1 727 JSON)**
+ 
+ > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.m
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+106 reports/rapport-fpga-40g-horloge-loopback.md
+   81 reports/fpga-40g-horloge-loopback.json
+  541 docs/pilotage/backlog/A5.4-fpga.md
+   12 journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md
+  740 total
+# Le lien 40G FPGA était bloqué par l'horloge MAC/PCS à 125 MHz — corrigé à 312,5 MHz
+
+> **Le chiffre.** `clk_txmac`/`clk_rxmac` de l'IP `alt_e40` étaient câblées sur `CLK_125M` ; l'IP
+> exige **≥ 312,5 MHz** (`MAC + PCS clock - at least 312.5Mhz` dans l'adaptateur, ~315 MHz dans
+> l'exemple Intel). Après PLL **125 → 312,5 MHz** : **4/4 cartes** en loopback PMA à `0xA5A503E3`
+> (`lanes_deskewed=1`, `local_fault=0`), **3 liens DAC carte↔carte** à `0xA5A503E3`, NIC toujours
+> **0/2** malgré lumière dans les deux sens.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`fpga-40g-horloge-loopback.json`](fpga-40g-horloge-loopback.json) ·
+> **Designs** : `~/fpga-work/e40clk`, `e40probe`, `e40probe2`, `e40q0`, `e40rx`, `e40rx22` (hors dépôt).
+
+## 1. Ce que cela dit
+
+- Le **bug logiciel** qui maintenait le lien down est l'**horloge MAC/PCS à 125 MHz** au lieu de
+  ≥ 312,5 MHz ; le transceiver, la PCS 40GBASE-R et le MAC fonctionnent une fois l'horloge corrigée.
+- Le **loopback série 
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la fin de la fiche 40G pour y ajouter la section diagnostic AOC
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '60,130p' reports/rapport-fpga-40g-horloge-loopback.md; echo ===; grep -n \"A5.4\\|Session \\`a1801\\|## Ce qui est en cours\\|Questions\" docs/pilotage/en-cours.md | head -40; sed -n '1,55p' docs/pilotage/en-cours.md", "descrip … [52 caractères tronqués]`
+
+  ```
+modules optiques aux extrémités NIC (`1-3.1 QSFP0`, `1-3.3 QSFP1`) sont confirmés par le **bias TX**
+I2C `0x2A` non nul (`0x08180004`, `0x1123111D`), nul sur les cages DAC.
+
+## 4. NIC et lumière (0/2 lien)
+
+- `p6p1`/`p6p2` : admin UP, `carrier=0`, `phys_state=3 Disabled`, module `QSFP-40G-SR4` (MPO),
+  `ethtool -m` : bias ~7 mA, puissance TX `0.0000 mW / -inf`.
+- **Lumière FPGA → NIC** : OMA 4/4 sur `p6p2` (module 1-3.3 QSFP1) ; `p6p1` passe de 2/4 à 3/4
+  quand 1-3.1 QSFP0 est piloté (canal 2 éteint).
+- **Lumière NIC → FPGA** (RX power QSFP, offset `0x22`) : `1-3.1 QSFP0` `0x1FF11D3B`, `1-3.3 QSFP1`
+  `0x1535099A`, cages DAC `0x00000000`.
+- **Correction I2C** : offset `0x22` = puissance reçue (2 premiers canaux) ; offset `0x2A` =
+  **bias TX**, pas puissance reçue (vérifié par corrélation dump module NIC / OMA : `0x22=0x0022`
+  → −24,7 dBm, `0x24=0x0001` → −40 dBm, `0x26=0x0037` → −22,6 dBm, `0x28=0x00d4` → −16,9 dBm).
+- **Test inversion d'ordre des voies** (QSFP1 TX/RX 0↔3, 1↔2, `e40rev`) sur `1-3.3` avec horloge
+  corrigée : statut `0xA5A503E6`, carrier 0 — négatif.
+
+## 5. Contrôles négatifs
+
+- Sans écriture `0x61`, statut `0xA5A503E6` (`lanes_deskewed=0`, `local_fault=1`) ; ave
+… [9147 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche/JSON/backlog/roadmap/plan et préparation de en-cours
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%Y-%m-%d %H:%M %Z'; python3 - <<'EOF'\nimport pathlib,json\n# 1. Append report section\np=pathlib.Path('reports/rapport-fpga-40g-horloge-loopback.md'); s=p.read_text()\nif '## 8. Diagnostic AOC' not in s:\n    s += '''\n## 8. Di … [9228 caractères tronqués]`
+
+  ```
+2026-12-21 10:48 EST
+8:> **Mise à jour AOC 21/12** : le couple NIC/AOC est isolé — module AOC alimenté à **2,68 V** (0x68c1/0x68b4/0x68b5) dans les cages FPGA contre **3,25 V** (0x7f00) sur p6p1/p6p2 ; hors spec QSFP+ 3,135–3,465 V. AOC NIC↔NIC 40G **2/2** mesuré, DAC carte↔carte 3 liens `E3`, AOC carte `Tx LOS=0xF0/0xFF`, PCS `WORD_LOCKS=0`/`AM_LOCKS=0`. Éliminé : VOD/EQ 1–16, polarités/ordre, common mode, réglages usine, reset/power override, scans GPIO banques 3C/7B, changements carte/cage/câble/riser. Prochaine étape : tester une carte alimentée directement dans un slot PCIe de PC (hors rig) et confirmer ~3,25 V, puis retester le lien NIC/AOC ([fiche](../../../reports/rapport-fpga-40g-horloge-loopback.md#8-diagnostic-aoc-2112--rail-qsfp-à-268-v-côté-cartes-325-v-côté-nic), [JSON](../../../reports/fpga-40g-horloge-loopback.json)).
+3:> **Résumé.** Le moteur est **mature** sur A1–A8 (bus, DRVM/DRVF, trace/rejeu, placement, grappe) ; les lignes ouvertes sont **A5.4** (lien NIC/AOC, design 2 ports), **A6.2** (robustesse/30B), **A3.4** (runtime Colab, compte fourni) et **A8.3e** (défaut/opt-in). Les détails et mesures complètes sont dans [`archive/etat-detail-2026-12-19.md`](../archi
+… [1576 caractères tronqués]
+  ```
+
