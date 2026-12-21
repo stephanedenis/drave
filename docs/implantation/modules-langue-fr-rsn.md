@@ -74,6 +74,16 @@ port Rust de fr-RSN) — critère ouvert ; aucune langue hors corpus prétendue.
 Durée totale : 92,1 s CPU. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact
 par construction ; table T0 = réalisation, pas traduction ; pas de gold humain.
 
+## 4 bis. Rendement (F9)
+
+Le banc T2 séquentiel reste la référence ; `tools/fr_rsn_parallele.py --mesurer --jobs 1,8,16,32`
+parallélise l'évaluation par processus `fork` (blocs de 64 paragraphes, tables héritées en
+copy-on-write) avec agrégation ordonnée et **égalité stricte** des métriques hors temps :
+évaluation FR 29,33 → 1,90 s (×15,40 à 32 jobs ; ×11,64 à 16), EN 35,42 → 2,29 s (×15,45 ;
+×12,06 à 16), `cpu/wall` 26,5–27,0 ; construction des tables 12,76 + 15,27 = 28,03 s non
+parallélisée (85 % du total à froid à 32 jobs ; total 92,8 → 32,4 s, ×2,86). Détails :
+[`rapport-fr-rsn-rendement.md`](../../reports/rapport-fr-rsn-rendement.md).
+
 ## 5. Hors périmètre / prochaines actions
 
 - `de` et `es` : non couverts (1 425 et 2 023 exemples test T0 non prétendus) → modules

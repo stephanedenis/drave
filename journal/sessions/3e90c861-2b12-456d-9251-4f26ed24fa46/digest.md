@@ -11001,3 +11001,325 @@ T2 avant {'n': 4739, 'table_entrees': 115, 'table_duree_s': 11.886, 'rsn_valides
 ⏵ Compression d'`en-cours`, validation et commit F7-bis.
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(' F7-bis opt-in T2 69,48 %/44,14 mais F1b 41,21/hash perdu',' F7-bis opt-in T2 69,48 %/44,14 mais F1b 41,21/hash perdu')\nt=t.replace('- **Modèle fr-RSN (F7-bis) — fait 21/12** :  … [3835 caractères tronqués]`
+
+  ```
+en-cours · 1872 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M reports/rapport-fr-rsn-lex-fr.md
+ M tools/harnais_local.py
+?? reports/fr-rsn-lex-fr-bis.json
+?? reports/rapport-fr-rsn-lex-fr-bis.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+[s/v7 a29b2f5c7] FR-RSN F7-bis — MORPHOLOGIE FRANÇAISE RE-MESURÉE APRÈS F8 : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 → 41,21 ET HASH UDHR 1/4 → 0/4 → OPT-IN MAINTENU ; 1 266 FICHES / 1 756 JSON
+ 25 files changed, 853 insertions(+), 61 deletions(-)
+ create mode 100644 reports
+… [128 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Consolidation finale : état des lieux, temps réel et portes ciblées du programme F.
+
+- **bash** `{"command": "date '+%H:%M'; git status --short | head -20; git log --oneline -18 | head -20", "description": "Check real time and final commit list", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+16:38
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+a29b2f5c7 FR-RSN F7-bis — MORPHOLOGIE FRANÇAISE RE-MESURÉE APRÈS F8 : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 → 41,21 ET HASH UDHR 1/4 → 0/4 → OPT-IN MAINTENU ; 1 266 FICHES / 1 756 JSON
+eadbda59a FR-RSN F8 — MOTS FERMÉS EXCLUS DU CONTENU FRANÇAIS : F1b SÉMANTIQUE 40,82 → 41,31, COUVERTURE UDHR 71,85 → 75,13 %, T2 FR COUVERTURE 57,28 → 67,74 %, NU 17,52, CODEC 647 100 o ; EN INCHANGÉ ; 30 TESTS ; 1 265 FICHES / 1 755 JSON
+d365e079a FR-RSN F7 — MORPHOLOGIE FRANÇAISE OPT-IN : T2 FR COUVERTURE 57,28 → 58,68 %, SÉMANTIQUE 44,09 → 44,14 ; F1b SÉMANTIQUE 40,82 → 40,67 ET HASH UDHR PERDU (1/4 → 0/4) → NON ACTIVÉE PAR DÉFAUT ; 2 TESTS ; 1 264 FICHES / 1 754 JSON
+7942ebb6e FR-RSN F5 — GOLD DE STYLE ÉLARGI MULTI-LABELS : 28 EXTRAITS, 7 DIMENSIONS, STRICT 78,57 %, ACCEPTABLE 100 %, TOP-2 100 %, p 0,001 ; 6 ERREURS STRICTES = CO-ACTIVATIONS ; MODÈLE INCHANGÉ ; 28 TESTS ; 1 263 FICHES / 1 753 JSON
+21ab62471 FR-RSN F6 — DÉRIVATION MORPHOLOGIQUE ANGLAISE POS-GATÉE : F2 COUVERTURE 46,84 → 47,99 %, SÉMANTIQU
+… [3345 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F7-ter : activation de la morphologie française par défaut dans les modules T2 FR uniquement, puis re-mesure T0.
+
+- **bash** `{"command": "cp tools/traduction_rsn_t2_fr_rsn.py /tmp/t2_before_ter.py\npython3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/traduction_rsn_t2_fr_rsn.py'); s=p.read_text()\ndef rep(old,new,label):\n global s\n assert old in s, 'MISSING '+label\n s=s.replace(old,new,1)\nrep('''LANGUES_COUVERTES = … [5754 caractères tronqués]`
+
+  ```
+OK
+Ran 2 tests in 1.583s
+
+OK
+fr n=4739 RSN 4739 cov 0.6948 exact 1.0 chrF compl 100.0 sém 44.1386 nu 17.5253
+en n=5721 RSN 5721 cov 0.4358 exact 1.0 chrF compl 100.0 sém 49.1363 nu 21.6715
+JSON strict : /tmp/t2-ter.json
+  ```
+
+### 👤 Utilisateur
+
+utilise-t-on bien toutes les ressources matérielles pour paralléliser/cacher et optimiser
+
+### 🤖 Assistant
+
+⏵ Vérification du parallélisme et des caches réels de fr-RSN sur la machine.
+
+- **bash** `{"command": "date '+%H:%M'; nproc; lscpu | grep -E '^(Model name|CPU\\(s\\)|Thread|Core|Socket|NUMA)' || true; free -h | head -2; grep -n \"multiprocessing\\|ProcessPool\\|ThreadPool\\|concurrent\\.futures\\|joblib\\|lru_cache\\|_INSTRUMENT\\|_MODELE_CACHE\" tools/fr_rsn.py tools/fr_rsn_lex_en.py to … [208 caractères tronqués]`
+
+  ```
+16:41
+40
+CPU(s):                                  40
+Model name:                              Intel(R) Xeon(R) CPU E5-2687W v3 @ 3.10GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               2
+CPU(s) scaling MHz:                      40%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-9,20-29
+NUMA node1 CPU(s):                       10-19,30-39
+               total        used        free      shared  buff/cache   available
+Mem:           125Gi        12Gi        61Gi       560Mi        52Gi       113Gi
+tools/fr_rsn.py:599:_INSTRUMENT = None
+tools/fr_rsn.py:612:    global _INSTRUMENT
+tools/fr_rsn.py:613:    if _INSTRUMENT is None:
+tools/fr_rsn.py:616:        _INSTRUMENT = {
+tools/fr_rsn.py:624:    return _INSTRUMENT
+tools/fr_rsn.py:1266:_INSTRUMENT_EN = None
+tools/fr_rsn.py:1280:    global _INSTRUMENT_EN
+tools/fr_rsn.py:1281:    if _INSTRUMENT_EN is None:
+tools/fr_rsn.py:1309:        _INSTRUMENT_EN = {
+tools/fr_rsn.py:1313:    return _INSTRUMENT_EN
+tools/fr_rsn_lex_en.py:49:_MODELE_CACHE = None
+tools/fr_rsn_lex_en.py:235:    global _MODELE_CACHE
+tools/fr_rsn_lex_en.py:236
+… [157 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rétablissement du fichier T2 modifié avant de répondre sur les ressources matérielles.
+
+- **bash** `{"command": "git checkout -- tools/traduction_rsn_t2_fr_rsn.py && git status --short | head -10", "description": "Revert uncommitted T2 experiment to keep tree clean", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan honnête de l'usage CPU, caches et parallélisme dans fr-RSN.
+
+Non, pas encore pleinement — et c'est mesurable.
+
+**Ce que la machine offre**
+- **40 threads** : 2 sockets × 10 cœurs × 2 (Xeon E5-2687W v3), **2 nœuds NUMA**, **125 GiB de RAM**.
+- Pour fr-RSN, on utilise en pratique **1 processus et 1 thread** : les temps des bancs sont `real ≈ user` (T2 : **92 s** pour 10 460 paragraphes ; F7-bis : **132,7 s** pour les deux modes F1b + T2 FR). Aucun `multiprocessing`, `ThreadPoolExecutor`, `concurrent.futures` ni `joblib` dans `fr_rsn.py`, `fr_rsn_lex_en.py`, `fr_rsn_lex_fr.py` ou `traduction_rsn_t2_fr_rsn.py`.
+- **NumPy/BLAS** n'intervient que dans le ridge de caractères F4 (petite partie du temps) ; le reste est du Python séquentiel.
+- **Aucun GPU ni FPGA** pour fr-RSN : c'est un choix de portabilité CPU du modèle ; le port **Rust** de fr-RSN n'existe pas encore (la parité Python/Rust de T2 est d'ailleurs un critère ouvert).
+
+**Ce qui est déjà caché**
+- Lexique V14 français (`_INSTRUMENT`), lexique Panini anglais (`_INSTRUMENT_EN`) et modèle ridge (`_MODELE_CACHE`) sont chargés une seule fois en mémoire.
+- Les tables de réalisation sont construites une fois par banc (12–15 s de construction dans T2), et les paragraphes T0 sont dédupliqués par texte.
+- **Ce qui n'est pas caché** : les analyses par paragraphe, les ré-analyses du miroir, les POS/atomes par mot, les résultats de morphologie EN/FR, les tables d'un banc à l'autre, et aucune mémoïsation par empreinte de texte + options. Les portes Drave sont aussi exécutées séquentiellement (116 portes, ~2 h pour la passe complète).
+
+**Où sont les vrais gains**
+1. **Parallélisme par paragraphe/document** (`ProcessPoolExecutor`) : le test T0 est embarrass embarrassant-parallèle (10 460 paragraphes indépendants, RAM largement suffisante). Avec 8–16 processus, on peut viser un facteur ~8–12 sur les 92 s de T2, en gardant une fusion ordonnée déterministe et des tests de non-régression.
+2. **Caches fins** : mémoïser `(sha256(texte), options) → RSN` pour les paragraphes répétés, cacher par type de mot le POS/atome/vecteur morphologique, et éviter les ré-analyses redondantes de banc (le miroir réanalyse déjà les sorties ; il faut un cache qui ne masque pas les contrôles de déterminisme).
+3. **Vectorisation/natif** : remplacer les boucles Python de tokenisation/lookup/réalisation par des tables vectorisées ou un port Rust (utile aussi pour la parité T2) ; le codec compact LZMA peut être parallélisé par document.
+4. **GPU/FPGA** : hors périmètre du contrat CPU de fr-RSN ; à consider seulement si on veut passer à l'échelle sur des corpus massifs ou entraîner d'autres modèles.
+
+**En résumé** : pour les 4+3 documents du banc, le coût actuel (< 2 min) n'est pas un obstacle ; pour T2/T0 et la production, on laisse aujourd'hui **39 threads sur 40 inutilisés** et on recalcule beaucoup. Le prochain cycle utile côté F serait donc un cycle **F9 « rendement »** : parallélisation du banc T2 par processus + mémoïsation par paragraphe, avec mesure du speedup et vérification que déterminisme, JSON strict, hash et porte `porte-fr-rsn` restent verts — puis, si la parité T2 l'exige, un port Rust ciblé.
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit."
+Round: 1/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Cycle F9 : parallélisation du banc T2 par processus et mesure du gain sur 40 threads.
+
+- **bash** `{"command": "date '+%H:%M'; sed -n '115,235p' tools/traduction_rsn_t2_fr_rsn.py", "description": "Read T2 evaluation loop to refactor parallel version", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+16:42
+
+
+def _chrf_moyen(valeurs: list[float]) -> float:
+    return round(sum(valeurs) / len(valeurs), 4) if valeurs else 0.0
+
+
+def evaluer_langue(langue: str, train_textes: list[str], test_textes: list[str],
+                   limite: int | None = None, echantillon_det: int = 50) -> dict:
+    """Évalue le module T2 fr-RSN sur les paragraphes test d'une langue."""
+    t0 = time.perf_counter()
+    texte_train = "\n\n".join(train_textes) + "\n"
+    table = table_depuis_textes(texte_train, langue)
+    duree_table = time.perf_counter() - t0
+    lignes_train = {l.strip() for l in texte_train.splitlines() if len(l.strip()) >= 40}
+    a_evaluer = test_textes if limite is None else test_textes[:limite]
+    lignes_test = set()
+    for txt in a_evaluer:
+        for l in txt.splitlines():
+            if len(l.strip()) >= 40:
+                lignes_test.add(l.strip())
+    fuite = len(lignes_train & lignes_test)
+
+    n = len(a_evaluer)
+    octets = sum(len(t.encode("utf-8")) for t in a_evaluer)
+    rsn_valides = 0
+    couverture = inconnu = confiance = 0.0
+    jetons = 0
+    exacts = 0
+    chrf_complet, chrf_sem, chrf_nu = [], [], []
+    lignes_complet = lignes_sem = 0
+    hash_sem = 0
+    accor
+… [3729 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation du module F9 de banc T2 parallèle (processus, agrégation ordonnée, égalité stricte au séquentiel).
+
+- **bash** `{"command": "cat > tools/fr_rsn_parallele.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"fr_rsn_parallele.py — banc T2 fr-RSN parallèle (multiprocessus) et mesure du rendement (F9).\n\nLe banc T2 séquentiel (`traduction_rsn_t2_fr_rsn.py`) évalue les paragraphes test T0 un par\nun sur **un seul thread** al … [18958 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 1 test in 1.213s
+
+OK
+fr : table 12.449 s ; j1 1.102 s x1.0 ; j4 0.403 s x2.73
+en : table 14.494 s ; j1 1.342 s x1.0 ; j4 0.434 s x3.09
+égalité référence T2 : {'fr': False, 'en': False}
+JSON strict : /tmp/rendement-test.json
+[stderr]
+
+real	0m31,193s
+user	0m32,402s
+sys	0m0,943s
+  ```
+
+### 🤖 Assistant
+
+⏵ Measured F9 full T2 parallel benchmark with jobs 1, 8, 16, 32 on the test set.
+
+- **bash** `{"command": "date '+%H:%M'; time python3 tools/fr_rsn_parallele.py --mesurer --jobs 1,8,16,32 --json reports/fr-rsn-rendement.json", "description": "Run full parallel T2 benchmark with 1, 8, 16, 32 processes", "timeoutMs": 900000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+16:43
+fr : table 12.762 s ; j1 29.331 s x1.0 ; j8 4.044 s x7.25 ; j16 2.52 s x11.64 ; j32 1.904 s x15.4
+en : table 15.266 s ; j1 35.421 s x1.0 ; j8 5.113 s x6.93 ; j16 2.936 s x12.06 ; j32 2.292 s x15.45
+égalité référence T2 : {'fr': True, 'en': True}
+JSON strict : reports/fr-rsn-rendement.json
+[stderr]
+
+real	1m53,092s
+user	5m47,314s
+sys	0m4,394s
+  ```
+
+### 🤖 Assistant
+
+⏵ F9 : extraction des chiffres de rendement et rédaction de la fiche.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-rendement.json'))\nprint('machine',r['machine'])\nprint('controles',r['controles'])\nprint('duree totale',r['duree_totale_banc_s'])\nfor l,v in r['langues'].items():\n print('==',l,'table',v['table_duree_s'],'n',v['n_paragr … [626 caractères tronqués]`
+
+  ```
+machine {'cpu_logiques': 40, 'modele': 'Intel(R) Xeon(R) CPU E5-2687W v3 @ 3.10GHz', 'plateforme': 'Linux-7.3.0-1-default-x86_64-with-glibc2.44', 'python': '3.13.18', 'ram_go': 125.8}
+controles {'egalite_strict_entre_jobs': True, 'egalite_strict_reference_t2': {'fr': True, 'en': True}, 'determinisme_analyse': {'fr': {'n': 50, 'identiques': 50}, 'en': {'n': 50, 'identiques': 50}}}
+duree totale 112.601
+== fr table 12.762 n 4739 egal ref True
+ j 1 wall_eval 29.331 cpu 29.322 cpu/wall 1.0 speedup 1.0 eff 1.0 egal True
+ j 8 wall_eval 4.044 cpu 30.635 cpu/wall 7.58 speedup 7.25 eff 0.906 egal True
+ j 16 wall_eval 2.52 cpu 35.05 cpu/wall 13.91 speedup 11.64 eff 0.728 egal True
+ j 32 wall_eval 1.904 cpu 50.534 cpu/wall 26.54 speedup 15.4 eff 0.481 egal True
+  cold j8 16.806
+  cold j16 15.282
+  cold j32 14.666
+== en table 15.266 n 5721 egal ref True
+ j 1 wall_eval 35.421 cpu 35.408 cpu/wall 1.0 speedup 1.0 eff 1.0 egal True
+ j 8 wall_eval 5.113 cpu 37.639 cpu/wall 7.36 speedup 6.93 eff 0.866 egal True
+ j 16 wall_eval 2.936 cpu 41.658 cpu/wall 14.19 speedup 12.06 eff 0.754 egal True
+ j 32 wall_eval 2.292 cpu 61.941 cpu/wall 27.03 speedup 15.45 eff 0.483 egal True
+  cold j8 20.379
+  cold j16 
+… [67 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche F9 (rendement T2 parallèle) et mise à jour du pilotage.
+
+- **bash** `{"command": "cat > reports/rapport-fr-rsn-rendement.md <<'MD'\n# Rendement T2 parallèle (F9) — évaluation ×11,64–15,45 sur 40 threads, métriques strictement identiques ; construction des tables = 12,8–15,3 s restants\n\n> **Ligne de roadmap** : **F9** (fr-RSN, rendement CPU : parallélisme des proces … [24892 caractères tronqués]`
+
+  ```
+1264 fiches → reports/INDEX.md
+  en-cours · 1888 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4016 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1267 fiche(s) · 1757 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2598 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7504 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5355 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression d'`en-cours` pour le budget T0 après F9.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=t[t.index(\"- **Ce qu'elle fait** : **F0→F9 ✅**\"):t.index('\\n- **Ce que font les autres** : T0/T1')]\nnew=\"- **Ce qu'elle fait** : **F0→F9 ✅** : structure **6 golds 100 %** (280/280, g … [2024 caractères tronqués]`
+
+  ```
+en-cours · 1875 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ❌ 1 violation(s) :
+     · T0 : 4003 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  revue de documentation · 1267 fiche(s) · 1757 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier trim d'`en-cours` et validation avant commit F9.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('style strict 78,57 %, acceptable/top-2 100 % ; sémantique FR **41,31** / EN 49,82 ; T2 fr/en 10 460 par. : RSN 100 %, FR couverture **67,74 %**, sémantique 44,09 / 49,14',\n      … [2872 caractères tronqués]`

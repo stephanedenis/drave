@@ -9,10 +9,10 @@
 | Début | 2026-12-21 14:10 |
 | Durée | 2.5 h |
 | Tours | 4 |
-| Messages | 60 |
-| Appels d'outils | 102 |
+| Messages | 71 |
+| Appels d'outils | 113 |
 | Fichiers touchés | 2 |
-| Commandes | 91 |
+| Commandes | 102 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -146,7 +146,7 @@ L'instance a été relancée : PID `206949`, toujours sur http://127.0.0.1:8780,
 
 ### Tour 4 — Le harnais n'a pas produit de réponse finale (raison : max_etapes).
 
-*6 appels d'outils.* Actions notables :
+*17 appels d'outils.* Actions notables :
 
 - bash — Inspect server and llama logs around max_etapes error
 - bash — Check recent llama request patterns
@@ -154,10 +154,35 @@ L'instance a été relancée : PID `206949`, toujours sur http://127.0.0.1:8780,
 - bash — Fetch failed job snapshot to inspect trace
 - bash — Fetch failed job snapshot with urllib
 - bash — Print conversation history of the failed job
+- bash — Read harness prompt and lister implementation
+- bash — Show exact harness executer lines for patching
+- bash — Patch harness with loop detection, lister note, finalization
+- bash — Patch chat web for 12 steps, truncated listing trace, detailed error log
+- bash — Add and run tests for loop detection and finalization
+- bash — Fix test repetition and finalization error key
+- bash — Rotate logs and restart instance with loop fixes
+- bash — Reproduce two-turn conversation after fixes
+- … et 3 autres
 
 **Synthèse produite :**
 
-⏵ Analyse de l'historique du job pour corriger la boucle d'outils
+⏵ Cause trouvée (boucle `lister` + observation tronquée) et correction validée
+
+J'ai récupéré le job en erreur (`4e791048…`) : le modèle appelait **6 fois de suite le même `lister`** sur `915-SPO.com.sbd/Logement étudiant/cur`, d'où `max_etapes`. Et la réponse « 100 » venait d'un second bug : l'observation de `lister` dépassait 8 000 caractères et était coupée **avant** les champs `total`, `tronque` et `note`, que le modèle ne voyait donc jamais.
+
+Corrections appliquées :
+
+- **détection des répétitions** : un appel identique répété n'est plus réexécuté et renvoie `ACTION_REPETEE` avec une consigne de conclure ;
+- **métadonnées préservées** : `total`, `tronque`, `note` et un résumé `extensions` (`.eml: 166276`) passent avant la liste, et la sérialisation raccourcit la liste sans casser le JSON ;
+- **limite d'étapes portée à 12** avec tentative de **réponse finale de secours** si la limite est atteinte ;
+- **logs d'erreur enrichis** : `server.log` contient désormais les erreurs avec les 4 dernières étapes de trace.
+
+Testé sur la conversation problématique :
+
+- « compte les emails » → **166276**, en 2 étapes ;
+- « est-ce que 100 est une limite ou le vrai chiffre ? » → *« 100 est une limite de visualisation, pas le vrai chiffre. Le vrai nombre d'emails est 166276 »*, en 4 étapes, sans boucle.
+
+25 tests verts. Instance relancée : PID `221433`, http://127.0.0.1:8780, sandbox `emails/`.
 
 ## 3. Travail accompli
 
@@ -210,7 +235,7 @@ L'instance a été relancée : PID `206949`, toujours sur http://127.0.0.1:8780,
 - **T1** Add optional event callback to harness and test
 - **T1** Apply harness callback patch and verify tests
 - **T1** Fix and run new chat web tests
-- … et 51 autres
+- … et 62 autres
 
 ## 4. Mesures et résultats marquants
 

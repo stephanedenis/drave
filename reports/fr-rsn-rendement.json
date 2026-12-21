@@ -1,0 +1,461 @@
+{
+ "schema": "drave.fr-rsn-rendement",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "machine": {
+  "cpu_logiques": 40,
+  "modele": "Intel(R) Xeon(R) CPU E5-2687W v3 @ 3.10GHz",
+  "plateforme": "Linux-7.3.0-1-default-x86_64-with-glibc2.44",
+  "python": "3.13.18",
+  "ram_go": 125.8
+ },
+ "dispositif": {
+  "commande": "python3 tools/fr_rsn_parallele.py --mesurer --jobs 1,8,16 --json reports/fr-rsn-rendement.json",
+  "principe": "multiprocessus fork Linux par blocs de paragraphes (table et lexiques hérités en copy-on-write) ; agrégation ordonnée par index ; comparaison stricte au banc T2 séquentiel ; jobs = 1, 8, 16.",
+  "jobs": [
+   1,
+   8,
+   16,
+   32
+  ],
+  "limite": null,
+  "taille_bloc": 64,
+  "phase_non_parallelisee": "construction des tables de réalisation (mesurée à part)"
+ },
+ "langues": {
+  "fr": {
+   "n_paragraphes": 4739,
+   "table_entrees": 115,
+   "table_duree_s": 12.762,
+   "runs": {
+    "1": {
+     "resultat": {
+      "langue": "fr",
+      "n_paragraphes_test": 4739,
+      "octets_test": 1106487,
+      "octets_train_table": 3418152,
+      "table": {
+       "entrees": 115,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 4739,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 221214,
+       "couverture_moyenne": 0.6774,
+       "inconnu_moyen": 0.3226,
+       "confiance_moyenne": 0.1976,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 4739,
+       "taux_exact": 1.0,
+       "lignes_identiques": 4739,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 44.0907,
+       "lines_structure_identiques": 4739,
+       "taux_lignes_identiques": 1.0,
+       "miroir_hash_identique": 4739,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 17.517,
+       "delta_semantique_moins_nu": 26.5737
+      }
+     },
+     "wall_eval_s": 29.331,
+     "cpu_s": 29.322,
+     "cpu_par_wall": 1.0,
+     "speedup_vs_1": 1.0,
+     "efficacite": 1.0,
+     "egal_sequentiel_1": true
+    },
+    "8": {
+     "resultat": {
+      "langue": "fr",
+      "n_paragraphes_test": 4739,
+      "octets_test": 1106487,
+      "octets_train_table": 3418152,
+      "table": {
+       "entrees": 115,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 4739,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 221214,
+       "couverture_moyenne": 0.6774,
+       "inconnu_moyen": 0.3226,
+       "confiance_moyenne": 0.1976,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 4739,
+       "taux_exact": 1.0,
+       "lignes_identiques": 4739,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 44.0907,
+       "lines_structure_identiques": 4739,
+       "taux_lignes_identiques": 1.0,
+       "miroir_hash_identique": 4739,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 17.517,
+       "delta_semantique_moins_nu": 26.5737
+      }
+     },
+     "wall_eval_s": 4.044,
+     "cpu_s": 30.635,
+     "cpu_par_wall": 7.58,
+     "speedup_vs_1": 7.25,
+     "efficacite": 0.906,
+     "egal_sequentiel_1": true
+    },
+    "16": {
+     "resultat": {
+      "langue": "fr",
+      "n_paragraphes_test": 4739,
+      "octets_test": 1106487,
+      "octets_train_table": 3418152,
+      "table": {
+       "entrees": 115,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 4739,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 221214,
+       "couverture_moyenne": 0.6774,
+       "inconnu_moyen": 0.3226,
+       "confiance_moyenne": 0.1976,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 4739,
+       "taux_exact": 1.0,
+       "lignes_identiques": 4739,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 44.0907,
+       "lines_structure_identiques": 4739,
+       "taux_lignes_identiques": 1.0,
+       "miroir_hash_identique": 4739,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 17.517,
+       "delta_semantique_moins_nu": 26.5737
+      }
+     },
+     "wall_eval_s": 2.52,
+     "cpu_s": 35.05,
+     "cpu_par_wall": 13.91,
+     "speedup_vs_1": 11.64,
+     "efficacite": 0.728,
+     "egal_sequentiel_1": true
+    },
+    "32": {
+     "resultat": {
+      "langue": "fr",
+      "n_paragraphes_test": 4739,
+      "octets_test": 1106487,
+      "octets_train_table": 3418152,
+      "table": {
+       "entrees": 115,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 4739,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 221214,
+       "couverture_moyenne": 0.6774,
+       "inconnu_moyen": 0.3226,
+       "confiance_moyenne": 0.1976,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 4739,
+       "taux_exact": 1.0,
+       "lignes_identiques": 4739,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 44.0907,
+       "lines_structure_identiques": 4739,
+       "taux_lignes_identiques": 1.0,
+       "miroir_hash_identique": 4739,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 17.517,
+       "delta_semantique_moins_nu": 26.5737
+      }
+     },
+     "wall_eval_s": 1.904,
+     "cpu_s": 50.534,
+     "cpu_par_wall": 26.54,
+     "speedup_vs_1": 15.4,
+     "efficacite": 0.481,
+     "egal_sequentiel_1": true
+    }
+   },
+   "egal_reference_t2": true
+  },
+  "en": {
+   "n_paragraphes": 5721,
+   "table_entrees": 181,
+   "table_duree_s": 15.266,
+   "runs": {
+    "1": {
+     "resultat": {
+      "langue": "en",
+      "n_paragraphes_test": 5721,
+      "octets_test": 1308551,
+      "octets_train_table": 3948132,
+      "table": {
+       "entrees": 181,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 5721,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 282342,
+       "couverture_moyenne": 0.4358,
+       "inconnu_moyen": 0.5642,
+       "confiance_moyenne": 0.1372,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 5721,
+       "taux_exact": 1.0,
+       "lignes_identiques": 5721,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 49.1363,
+       "lines_structure_identiques": 5406,
+       "taux_lignes_identiques": 0.9449,
+       "miroir_hash_identique": 5721,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 21.6715,
+       "delta_semantique_moins_nu": 27.4648
+      }
+     },
+     "wall_eval_s": 35.421,
+     "cpu_s": 35.408,
+     "cpu_par_wall": 1.0,
+     "speedup_vs_1": 1.0,
+     "efficacite": 1.0,
+     "egal_sequentiel_1": true
+    },
+    "8": {
+     "resultat": {
+      "langue": "en",
+      "n_paragraphes_test": 5721,
+      "octets_test": 1308551,
+      "octets_train_table": 3948132,
+      "table": {
+       "entrees": 181,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 5721,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 282342,
+       "couverture_moyenne": 0.4358,
+       "inconnu_moyen": 0.5642,
+       "confiance_moyenne": 0.1372,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 5721,
+       "taux_exact": 1.0,
+       "lignes_identiques": 5721,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 49.1363,
+       "lines_structure_identiques": 5406,
+       "taux_lignes_identiques": 0.9449,
+       "miroir_hash_identique": 5721,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 21.6715,
+       "delta_semantique_moins_nu": 27.4648
+      }
+     },
+     "wall_eval_s": 5.113,
+     "cpu_s": 37.639,
+     "cpu_par_wall": 7.36,
+     "speedup_vs_1": 6.93,
+     "efficacite": 0.866,
+     "egal_sequentiel_1": true
+    },
+    "16": {
+     "resultat": {
+      "langue": "en",
+      "n_paragraphes_test": 5721,
+      "octets_test": 1308551,
+      "octets_train_table": 3948132,
+      "table": {
+       "entrees": 181,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 5721,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 282342,
+       "couverture_moyenne": 0.4358,
+       "inconnu_moyen": 0.5642,
+       "confiance_moyenne": 0.1372,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 5721,
+       "taux_exact": 1.0,
+       "lignes_identiques": 5721,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 49.1363,
+       "lines_structure_identiques": 5406,
+       "taux_lignes_identiques": 0.9449,
+       "miroir_hash_identique": 5721,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 21.6715,
+       "delta_semantique_moins_nu": 27.4648
+      }
+     },
+     "wall_eval_s": 2.936,
+     "cpu_s": 41.658,
+     "cpu_par_wall": 14.19,
+     "speedup_vs_1": 12.06,
+     "efficacite": 0.754,
+     "egal_sequentiel_1": true
+    },
+    "32": {
+     "resultat": {
+      "langue": "en",
+      "n_paragraphes_test": 5721,
+      "octets_test": 1308551,
+      "octets_train_table": 3948132,
+      "table": {
+       "entrees": 181,
+       "fuite_lignes_longues_train_test": 0
+      },
+      "analyse": {
+       "rsn_valides": 5721,
+       "taux_rsn_valides": 1.0,
+       "jetons_corps_total": 282342,
+       "couverture_moyenne": 0.4358,
+       "inconnu_moyen": 0.5642,
+       "confiance_moyenne": 0.1372,
+       "determinisme_echantillon": {
+        "n": 50,
+        "identiques": 50
+       },
+       "refus": []
+      },
+      "realisation_complet": {
+       "texte_exact": 5721,
+       "taux_exact": 1.0,
+       "lignes_identiques": 5721,
+       "chrf_moyen": 100.0
+      },
+      "realisation_semantique": {
+       "chrf_moyen": 49.1363,
+       "lines_structure_identiques": 5406,
+       "taux_lignes_identiques": 0.9449,
+       "miroir_hash_identique": 5721,
+       "taux_miroir_hash": 1.0,
+       "accord_atomes_moyen": 1.0
+      },
+      "ablation_semantique_nu": {
+       "chrf_moyen": 21.6715,
+       "delta_semantique_moins_nu": 27.4648
+      }
+     },
+     "wall_eval_s": 2.292,
+     "cpu_s": 61.941,
+     "cpu_par_wall": 27.03,
+     "speedup_vs_1": 15.45,
+     "efficacite": 0.483,
+     "egal_sequentiel_1": true
+    }
+   },
+   "egal_reference_t2": true
+  }
+ },
+ "controles": {
+  "egalite_strict_entre_jobs": true,
+  "egalite_strict_reference_t2": {
+   "fr": true,
+   "en": true
+  },
+  "determinisme_analyse": {
+   "fr": {
+    "n": 50,
+    "identiques": 50
+   },
+   "en": {
+    "n": 50,
+    "identiques": 50
+   }
+  }
+ },
+ "duree_totale_banc_s": 112.601,
+ "limites": [
+  "La construction des tables (12–15 s par langue) reste séquentielle dans ce cycle ; elle peut être mise en cache ou parallélisée en F9-bis.",
+  "Pool fork Linux uniquement (pas de portabilité Windows/macOS testée) ; tables et lexiques hérités en copy-on-write, mémoire par processus non mesurée.",
+  "Gain mesuré sur l'évaluation seule (jobs = 1, 8, 16) ; le speedup inclut la fusion et l'agrégation dans le processus principal.",
+  "Aucune modification du modèle : l'égalité stricte des métriques scientifiques (hors temps) est exigée et contrôlée.",
+  "La machine peut être partagée avec d'autres sessions ; les temps muraux varient, le CPU par wall et le speedup sont des mesures ponctuelles."
+ ]
+}

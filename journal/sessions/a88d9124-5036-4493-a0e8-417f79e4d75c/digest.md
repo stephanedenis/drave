@@ -2318,3 +2318,403 @@ Drave autonome — chat web hors-ligne · 0.1.0
 … [258 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification des nouveaux journaux et d'une requête après redémarrage
+
+- **bash** `{"command": "echo '--- test capture 400 dans server.log'; curl -sS -m 3 -o /dev/null -w '%{http_code}\\n' -X POST http://127.0.0.1:8780/api/chat -H 'Content-Type: application/json' --data '{}'; tail -3 work/chat-web/server.log\necho '--- chat apres redemarrage'; python3 - <<'PY'\nimport json, time,  … [1303 caractères tronqués]`
+
+  ```
+--- test capture 400 dans server.log
+400
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+[http 400] 2026-12-21T16:35:20-0500 POST /api/chat code=USAGE client=127.0.0.1 message=champ 'message' non vide requis
+--- chat apres redemarrage
+termine 2.4 s
+Le dossier Copilotage est un système de gestion de contexte pour GitHub Copilot, comprenant des fichiers pour maintenir le contexte de travail, documenter les découvertes, stocker des scripts utiles e
+[('lire', True)]
+--- erreurs llama.log
+(aucune erreur dans le nouveau log)
+--- log ancien sauvegarde
+-rw-------. 1 stephane stephane 17087 21 déc 16:35 work/chat-web/llama-16384-avant.log
+-rw-r--r--. 1 stephane stephane  2805 21 déc 16:35 work/chat-web/llama.log
+-rw-r--r--. 1 stephane stephane   572 21 déc 16:35 work/chat-web/server.log
+--- processus
+pid=206949
+206949 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --racine /home/stephane/Data13TB/stephane/GitHub/emails --sans-amorcer
+206954 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/ste
+… [134 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Oui : cause trouvée dans le log llama-server et corrective appliquée
+
+Oui. Le log de `llama-server` montrait exactement la cause :
+
+```text
+E srv send_error: task id = 574, error: request (18142 tokens)
+exceeds the available context size (16384 tokens), try increasing it
+```
+
+C'était donc un **HTTP 400 renvoyé par llama-server** : le prompt accumulé (historique + observations des outils sur plusieurs étapes) atteignait 18 142 tokens pour un contexte de 16 384.
+
+J'ai conservé l'ancien journal dans `work/chat-web/llama-16384-avant.log` et corrigé :
+
+- **contexte porté à 32 768 tokens** (`n_ctx_slot = 32768`, vérifié dans `work/chat-web/llama.log`) ;
+- **historique borné à 40 000 caractères** avant envoi au modèle, en gardant le système, la tâche et les observations récentes ;
+- **journalisation persistante** : `work/chat-web/llama.log` pour llama-server et `work/chat-web/server.log` pour les refus HTTP 4xx/5xx et erreurs de job ;
+- erreur backend désormais remontée dans le job (`Erreur backend : ...`) au lieu du simple message générique.
+
+L'instance a été relancée : PID `206949`, toujours sur http://127.0.0.1:8780, sandbox `emails/`. Vérifié : requête chat OK, capture d'un 400 dans `server.log`, 20 tests verts. Si un autre bad request se reproduit, le détail sera maintenant dans `work/chat-web/server.log`.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+Le harnais n'a pas produit de réponse finale (raison : max_etapes).
+
+### 🤖 Assistant
+
+⏵ Inspection des logs du dernier job en erreur max_etapes
+
+- **bash** `{"command": "echo '--- server.log'; cat work/chat-web/server.log\necho '--- processus'; cat work/chat-web/launch.pid; pgrep -af 'tools/chat_web.py|llama-server.*--port 8000' | grep -v 'bash -c'\necho '--- llama.log recent'; tail -80 work/chat-web/llama.log\necho '--- erreurs llama'; grep -nE \"E srv … [136 caractères tronqués]`
+
+  ```
+--- server.log
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  contexte : 32768 jetons · historique borné à 40000 car.
+  log llama: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/llama.log
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+[http 400] 2026-12-21T16:35:20-0500 POST /api/chat code=USAGE client=127.0.0.1 message=champ 'message' non vide requis
+[erreur job] 2026-12-21T16:36:40-0500 job=4e7910489efd4e22b0c43b83c9d7d090 Le harnais n'a pas produit de réponse finale (raison : max_etapes).
+--- processus
+pid=206949
+206949 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --racine /home/stephane/Data13TB/stephane/GitHub/emails --sans-amorcer
+206954 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --host 127.0.0.1 --port 8000 -c 32768 -ngl 99 --no-webui -sm tensor -t 20 -fa on -np 1
+--- llama.log rece
+… [9180 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- stats requetes llama.log'; grep -c \"processing task\" work/chat-web/llama.log 2>/dev/null; grep -c \"stop processing\" work/chat-web/llama.log 2>/dev/null; echo '--- derniers timings'; grep -E \"task [0-9]+ \\| processing task|prompt eval|stop processing\" work/chat-web/llama … [71 caractères tronqués]`
+
+  ```
+--- stats requetes llama.log
+10
+10
+--- derniers timings
+0.11.391.743 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.12.212.922 I slot print_timing: id  0 | task 0 | prompt eval time =     363.76 ms /   418 tokens (    0.87 ms per token,  1149.12 tokens per second)
+0.12.213.186 I slot      release: id  0 | task 0 | stop processing: n_tokens = 440, truncated = 0
+0.12.233.523 I slot launch_slot_: id  0 | task 24 | processing task, is_child = 0
+0.13.647.955 I slot print_timing: id  0 | task 24 | prompt eval time =     374.65 ms /   664 tokens (    0.56 ms per token,  1772.34 tokens per second)
+0.13.648.190 I slot      release: id  0 | task 24 | stop processing: n_tokens = 1170, truncated = 0
+0.57.350.276 I slot launch_slot_: id  0 | task 92 | processing task, is_child = 0
+0.57.857.110 I slot print_timing: id  0 | task 92 | prompt eval time =     159.47 ms /    99 tokens (    1.61 ms per token,   620.80 tokens per second)
+0.57.857.205 I slot      release: id  0 | task 92 | stop processing: n_tokens = 512, truncated = 0
+0.57.882.795 I slot launch_slot_: id  0 | task 112 | processing task, is_child = 0
+0.58.238.073 I slot print_timing: id  0 | task 112 | prompt eval
+… [2214 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- git status modifications'; git status --short | grep -E 'chat_web|harnais_local|hors-ligne|test_chat_web|test_harnais'", "description": "Review current code modification status"}`
+
+  ```
+--- git status modifications
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Récupération du job en erreur via l'API pour voir les étapes exécutées
+
+- **bash** `{"command": "curl -sS -m 5 http://127.0.0.1:8780/api/chat/4e7910489efd4e22b0c43b83c9d7d090 | python3 - <<'PY'\nimport json, sys\nd = json.load(sys.stdin)\nif \"erreur\" in d and \"message\" not in d:\n    print(\"INTROUVABLE:\", d); raise SystemExit\nprint(\"message:\", d.get(\"message\"))\nprint(\" … [300 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+  File "/usr/lib64/python3.13/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib64/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib64/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+curl: Failed writing body
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, urllib.request\nurl=\"http://127.0.0.1:8780/api/chat/4e7910489efd4e22b0c43b83c9d7d090\"\nwith urllib.request.urlopen(url, timeout=5) as r:\n    d=json.loads(r.read())\nif \"job_id\" not in d:\n    print(\"INTROUVABLE:\", d); raise SystemExit\nprint(\"messa … [331 caractères tronqués]`
+
+  ```
+message: est-ce que 100 est un limite ou le vrai chiffre
+historique: 3
+statut: erreur raison: max_etapes etapes: 8 duree: 34.191
+{'etape': 1, 'outil': 'lire', 'args': {'chemin': 'emails.md'}, 'ok': False, 'erreur': 'FICHIER_ABSENT:emails.md'}
+{'etape': 2, 'outil': 'lister', 'args': {'dossier': '.'}, 'ok': True, 'resume': '166536 fichier(s)'}
+{'etape': 3, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '170 fichier(s)'}
+{'etape': 4, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '170 fichier(s)'}
+{'etape': 5, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '170 fichier(s)'}
+{'etape': 6, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '170 fichier(s)'}
+{'etape': 7, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '170 fichier(s)'}
+{'etape': 8, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '170 fichier(s)'}
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse de l'historique du job pour corriger la boucle d'outils
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, urllib.request\nwith urllib.request.urlopen(\"http://127.0.0.1:8780/api/chat/4e7910489efd4e22b0c43b83c9d7d090\", timeout=5) as r:\n    d=json.loads(r.read())\nfor i,m in enumerate(d.get(\"historique\") or []):\n    print(f\"--- hist {i} {m.get('role')} len … [138 caractères tronqués]`
+
+  ```
+--- hist 0 user len=17
+compte les emails
+--- hist 1 assistant len=34
+Il y a 100 emails dans le dossier.
+--- hist 2 user len=47
+est-ce que 100 est un limite ou le vrai chiffre
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la boucle d'outils, du comptage tronqué et de la finalisation
+
+- **bash** `{"command": "sed -n '36,64p' tools/harnais_local.py; echo '---'; sed -n '430,560p' tools/harnais_local.py | head -20; echo '--- lister'; sed -n '330,365p' tools/harnais_local.py", "description": "Read harness prompt and lister implementation"}`
+
+  ```
+"plus", "mais", "comme", "son", "ses", "aux", "leur", "leurs", "tout", "tous", "cette",
+    "the", "and", "for", "with", "that", "this", "from", "are", "was", "not", "have",
+}
+SYSTEME = """Tu es un agent local Drave travaillant HORS LIGNE, dans une sandbox.
+Tu dois résoudre la tâche en appelant uniquement les outils ci-dessous.
+Réponds TOUJOURS par UN SEUL objet JSON valide, sans texte autour :
+  {"outil": "lire", "args": {"chemin": "fichier.md"}}
+ou pour terminer :
+  {"final": "ta réponse finale"}
+Outils disponibles :
+- lire {"chemin": "..."} : lit un fichier de la sandbox.
+- lister {"dossier": "."} : liste les fichiers de la sandbox.
+- chercher {"motif": "...", "dossier": "."} : cherche un motif texte/regex dans la sandbox.
+- ecrire {"chemin": "...", "contenu": "..."} : écrit un fichier dans la sandbox.
+- remplacer {"chemin": "...", "ancien": "...", "nouveau": "...", "tous": false} : remplace un texte.
+- retrouver {"requete": "...", "dossier": ".", "limite": 5} : recherche BM25 locale dans les fichiers texte.
+- inspecter {"chemin": "modele.drvm"} : inspecte un DRVM local avec le binaire drave (sans réseau).
+- commande {"nom": "..."} : exécute une commande autorisée du manifeste (
+… [3206 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def _outil_lister\" -A20 tools/harnais_local.py; echo '--- executer'; sed -n '505,615p' tools/harnais_local.py", "description": "Show exact harness executer lines for patching"}`
+
+  ```
+290:    def _outil_lister(self, a: dict) -> dict:
+291-        p = self._chemin(a.get("dossier") or ".")
+292-        if not p.is_dir():
+293-            raise RefusHarnais(f"DOSSIER_ABSENT:{a.get('dossier')}")
+294-        fichiers = sorted(self._rel(x) for x in p.rglob("*") if x.is_file()
+295-                          and ".git" not in x.parts)
+296-        return {"ok": True, "fichiers": fichiers[:self.max_resultats],
+297-                "total": len(fichiers), "tronque": len(fichiers) > self.max_resultats}
+298-
+299-    def _outil_chercher(self, a: dict) -> dict:
+300-        motif = a.get("motif")
+301-        if not isinstance(motif, str) or not motif:
+302-            raise RefusHarnais("MOTIF_VIDE")
+303-        try:
+304-            rx = re.compile(motif)
+305-        except re.error:
+306-            rx = re.compile(re.escape(motif))
+307-        p = self._chemin(a.get("dossier") or ".")
+308-        if not p.exists():
+309-            raise RefusHarnais(f"DOSSIER_ABSENT:{a.get('dossier')}")
+310-        cibles = [p] if p.is_file() else sorted(x for x in p.rglob("*")
+--- executer
+def executer(tache: str, racine: pathlib.Path, backend: Backend,
+             commandes: dict[str, list[str]] 
+… [5020 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/harnais_local.py')\nt = p.read_text(encoding='utf-8')\n\n# 1) Prompt systeme : troncature + repetition\nold = '''Aucun accès Internet n'est disponible ; n'essaie pas d'appeler de service externe.\nN'utilise que des chemins rela … [10078 caractères tronqués]`
+
+  ```
+harnais patch 2 ok
+523:             finaliser_apres_limite: bool = False) -> dict:
+617:    if (final is None and raison == "max_etapes" and finaliser_apres_limite
+705:                         finaliser_apres_limite=a.finaliser_apres_limite)
+712:                         finaliser_apres_limite=a.finaliser_apres_limite)
+718:                         finaliser_apres_limite=a.finaliser_apres_limite)
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/chat_web.py')\nt = p.read_text(encoding='utf-8')\n\nold = '''            elif \"fichiers\" in obs:\n                out[\"resume\"] = f\"{obs.get('total', len(obs['fichiers']))} fichier(s)\"\n            elif \"resultats\" in o … [2666 caractères tronqués]`
+
+  ```
+chat_web patch 2 ok
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/tests/test_harnais_local.py')\nt = p.read_text(encoding='utf-8')\nmarker = '''    def test_script_epuise_et_etapes(self):\n'''\naddition = '''    def test_lister_note_troncature(self):\n        with tempfile.TemporaryDirectory( … [3256 caractères tronqués]`
+
+  ```
+tests ok
+[erreur job] 2026-12-21T16:38:36-0500 job=6078f0e4df6b4c5b938f5d5120df90cf Erreur backend : RuntimeError: HTTP Error 400: Bad Request | trace=[{"etape": 1, "erreur_backend": "RuntimeError: HTTP Error 400: Bad Request"}]
+[erreur job] 2026-12-21T16:38:36-0500 job=53887a1f7047462d9bee55a3fd20ecdf Erreur backend : RefusHarnais: SCRIPT_EPUISE | trace=[{"etape": 2, "brut": "{\"outil\": \"lire\", \"args\": {\"chemin\": \"absent.md\"}}", "outil": "lire", "args": {"chemin": "absent.md"}, "observation": {"ok": false, "erreur": "ACTION_REPETEE", "message": "Même outil avec les mêmes arguments qu'à l'étape précédente. Utilise l'observation déjà reçue, change d'arguments, ou réponds maintenant par {\"final\": \"ta réponse\"}."}}, {"etape": 3, "brut": "{\"outil\": \"lire\", \"args\": {\"chemin\": \"absent.md\"}}", "outil": "lire", "args": {"chemin": "absent.md"}, "observation": {"ok": false, "erreur": "ACTION_REPETEE", "message": "Même outil avec les mêmes arguments qu'à l'étape précédente. Utilise l'observation déjà reçue, change d'arguments, ou réponds maintenant par {\"final\": \"ta réponse\"}."}}, {"etape": 4, "brut": "{\"outil\": \"lire\", \"args\": {\"chemin\": \"absent.md\"}}", "
+… [2791 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/harnais_local.py')\nt = p.read_text(encoding='utf-8')\nold = '''        except Exception as e:  # noqa: BLE001\n            _tracer({\"etape\": max_etapes + 1,\n                     \"erreur_backend\": f\"{type(e).__name__}: {e … [2010 caractères tronqués]`
+
+  ```
+ok
+[erreur job] 2026-12-21T16:38:44-0500 job=c2cfa1f9b1044de2baec8494bebea410 Erreur backend : RuntimeError: HTTP Error 400: Bad Request | trace=[{"etape": 1, "erreur_backend": "RuntimeError: HTTP Error 400: Bad Request"}]
+[erreur job] 2026-12-21T16:38:44-0500 job=340125e6828d41f7ae009430ac240232 Le harnais n'a pas produit de réponse finale (raison : max_etapes). | trace=[{"etape": 2, "brut": "{\"outil\": \"lire\", \"args\": {\"chemin\": \"absent.md\"}}", "outil": "lire", "args": {"chemin": "absent.md"}, "observation": {"ok": false, "erreur": "ACTION_REPETEE", "message": "Même outil avec les mêmes arguments qu'à l'étape précédente. Utilise l'observation déjà reçue, change d'arguments, ou réponds maintenant par {\"final\": \"ta réponse\"}."}}, {"etape": 3, "brut": "{\"outil\": \"lire\", \"args\": {\"chemin\": \"absent.md\"}}", "outil": "lire", "args": {"chemin": "absent.md"}, "observation": {"ok": false, "erreur": "ACTION_REPETEE", "message": "Même outil avec les mêmes arguments qu'à l'étape précédente. Utilise l'observation déjà reçue, change d'arguments, ou réponds maintenant par {\"final\": \"ta réponse\"}."}}, {"etape": 4, "brut": "{\"outil\": \"lire\", \"args\": {\"chemin\": \"
+… [1590 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Redémarrage de l'instance et test de la conversation qui bouclait
+
+- **bash** `{"command": "cp work/chat-web/llama.log work/chat-web/llama-avant-fix-boucle.log 2>/dev/null || true\ncp work/chat-web/server.log work/chat-web/server-avant-fix-boucle.log 2>/dev/null || true\nOLD=$(cut -d= -f2 work/chat-web/launch.pid 2>/dev/null || true)\nif [ -n \"$OLD\" ] && kill -0 \"$OLD\" 2>/ … [865 caractères tronqués]`
+
+  ```
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  contexte : 32768 jetons · historique borné à 40000 car.
+  log llama: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/llama.log
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+max_etapes= 12 contexte_car= 40000
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, time, urllib.request\nbase=\"http://127.0.0.1:8780\"\ndef chat(message, historique=None):\n    corps=json.dumps({\"message\":message,\"historique\":historique or []}).encode()\n    req=urllib.request.Request(base+\"/api/chat\", data=corps, headers={\"Conte … [1270 caractères tronqués]`
+
+  ```
+=== message: 'compte les emails'
+statut: termine raison: final etapes: 4 duree: 16.8
+reponse: Il y a 100 fichiers .eml dans le dossier 915-SPO.com.sbd/Logement étudiant/cur, chacun représentant un email.
+   {'etape': 1, 'outil': 'lister', 'args': {'dossier': '.'}, 'ok': True, 'resume': '100 affiché(s) / 166536 au total (tronqué)'}
+   {'etape': 2, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '100 affiché(s) / 170 au total (tronqué)'}
+   {'etape': 3, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': False, 'erreur': 'ACTION_REPETEE'}
+   {'etape': 4, 'final': 'Il y a 100 fichiers .eml dans le dossier 915-SPO.com.sbd/Logement étudiant/cur, chacun représentant un email.'}
+=== message: 'est-ce que 100 est un limite ou le vrai chiffre'
+statut: termine raison: final etapes: 2 duree: 4.5
+reponse: 100 est le vrai chiffre. Le dossier contient exactement 100 fichiers .eml, donc le compte est précis et non une limite.
+   {'etape': 1, 'outil': 'lister', 'args': {'dossier': '915-SPO.com.sbd/Logement étudiant/cur'}, 'ok': True, 'resume': '100 affiché(s) / 170 au total (tronqué)'}
+   {'etape': 2, 'final':
+… [123 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'observation tronquée qui masquait `total` et note de troncature
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np = Path('tools/harnais_local.py')\nt = p.read_text(encoding='utf-8')\n\nold = '''        affiches = fichiers[:self.max_resultats]\n        total = len(fichiers)\n        tronque = total > self.max_resultats\n        res = {\"ok\": True, \"fic … [4662 caractères tronqués]`
+
+  ```
+patch observation ok
+test observation ok
+[http 403] 2026-12-21T16:39:46-0500 POST /api/chat code=ACCES_REFUSE client=127.0.0.1 message=hôte ou origine non autorisé
+[http 400] 2026-12-21T16:39:46-0500 POST /api/chat code=USAGE client=127.0.0.1 message=champ 'message' non vide requis
+[http 400] 2026-12-21T16:39:46-0500 POST /api/chat code=USAGE client=127.0.0.1 message=historique invalide (liste de 40 max)
+[http 415] 2026-12-21T16:39:46-0500 POST /api/chat code=TYPE_NON_SUPPORTE client=127.0.0.1 message=Content-Type application/json requis
+[http 404] 2026-12-21T16:39:46-0500 GET /api/chat/00000000000000000000000000000000 code=JOB_INCONNU client=127.0.0.1 message=job inconnu
+[http 404] 2026-12-21T16:39:46-0500 GET /inconnu code=INTROUVABLE client=127.0.0.1 message=chemin inconnu
+[http 405] 2026-12-21T16:39:46-0500 PUT /api/chat code=METHODE_NON_AUTORISEE client=127.0.0.1 message=méthode non autorisée
+[http 413] 2026-12-21T16:39:46-0500 POST /api/chat code=CORPS_TROP_GRAND client=127.0.0.1 message=corps trop grand (max 65536 octets)
+----------------------------------------------------------------------
+Ran 25 tests in 0.842s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Redémarrage et nouveau test de la conversation « compte les emails »
+
+- **bash** `{"command": "OLD=$(cut -d= -f2 work/chat-web/launch.pid 2>/dev/null || true)\nif [ -n \"$OLD\" ] && kill -0 \"$OLD\" 2>/dev/null; then kill -TERM \"$OLD\"; fi\nfor i in $(seq 1 60); do kill -0 \"$OLD\" 2>/dev/null || break; sleep 0.25; done\nLOG=work/chat-web/server.log\n: > \"$LOG\"\nnohup setsid p … [1975 caractères tronqués]`
+
+  ```
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  contexte : 32768 jetons · historique borné à 40000 car.
+  log llama: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/llama.log
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+=== message: 'compte les emails'
+statut: termine raison: final etapes: 2 duree: 12.7
+reponse: 166276
+   {'etape': 1, 'outil': 'lister', 'args': {'dossier': '.'}, 'ok': True, 'resume': '100 affiché(s) / 166536 au total (tronqué)'}
+   {'etape': 2, 'final': '166276'}
+=== message: 'est-ce que 100 est un limite ou le vrai chiffre'
+statut: termine raison: final etapes: 4 duree: 22.5
+reponse: 100 est une limite de visualisation, pas le vrai chiffre. Le vrai nombre d'emails est 166276, comme indiqué précédemment.
+   {'etape': 1, 'outil': 'lire', 'args': {'chemin': 'compte_emails.md'}, 'ok': False, 'erreur': 'FICHIER_ABSENT:compte_emails.md'}
+   {'etape': 2, 'outil': 'chercher', 'args': {'motif': '100', 'dossier': '.'}, 'ok': True, 'resume': '100 résultat(
+… [293 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final de l'instance et des tests après correction
+
+- **bash** `{"command": "cat work/chat-web/launch.pid; pgrep -af 'tools/chat_web.py|llama-server.*--port 8000' | grep -v 'bash -c' | head -3; echo '--- server.log'; cat work/chat-web/server.log; echo '--- tests'; python3 -m unittest tools.tests.test_chat_web tools.tests.test_harnais_local tools.tests.test_banc_ … [86 caractères tronqués]`
+
+  ```
+pid=221433
+221433 python3 tools/chat_web.py --hote 127.0.0.1 --port 8780 --llama-modele /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --racine /home/stephane/Data13TB/stephane/GitHub/emails --sans-amorcer
+221442 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --host 127.0.0.1 --port 8000 -c 32768 -ngl 99 --no-webui -sm tensor -t 20 -fa on -np 1
+--- server.log
+Drave autonome — chat web hors-ligne · 0.1.0
+  URL      : http://127.0.0.1:8780
+  modèle   : qwen3-30b-a3b-Q4_K_M.gguf
+  backend  : llama-local · http://127.0.0.1:8000
+  contexte : 32768 jetons · historique borné à 40000 car.
+  log llama: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/chat-web/llama.log
+  sandbox  : /home/stephane/Data13TB/stephane/GitHub/emails
+  garanties: 127.0.0.1 uniquement · CSP self · aucune ressource externe
+--- tests
+Ran 25 tests in 0.857s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Cause trouvée (boucle `lister` + observation tronquée) et correction validée
+
+J'ai récupéré le job en erreur (`4e791048…`) : le modèle appelait **6 fois de suite le même `lister`** sur `915-SPO.com.sbd/Logement étudiant/cur`, d'où `max_etapes`. Et la réponse « 100 » venait d'un second bug : l'observation de `lister` dépassait 8 000 caractères et était coupée **avant** les champs `total`, `tronque` et `note`, que le modèle ne voyait donc jamais.
+
+Corrections appliquées :
+
+- **détection des répétitions** : un appel identique répété n'est plus réexécuté et renvoie `ACTION_REPETEE` avec une consigne de conclure ;
+- **métadonnées préservées** : `total`, `tronque`, `note` et un résumé `extensions` (`.eml: 166276`) passent avant la liste, et la sérialisation raccourcit la liste sans casser le JSON ;
+- **limite d'étapes portée à 12** avec tentative de **réponse finale de secours** si la limite est atteinte ;
+- **logs d'erreur enrichis** : `server.log` contient désormais les erreurs avec les 4 dernières étapes de trace.
+
+Testé sur la conversation problématique :
+
+- « compte les emails » → **166276**, en 2 étapes ;
+- « est-ce que 100 est une limite ou le vrai chiffre ? » → *« 100 est une limite de visualisation, pas le vrai chiffre. Le vrai nombre d'emails est 166276 »*, en 4 étapes, sans boucle.
+
+25 tests verts. Instance relancée : PID `221433`, http://127.0.0.1:8780, sandbox `emails/`.
+

@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 6.3 h |
-| Tours | 2 |
-| Messages | 318 |
-| Appels d'outils | 409 |
+| Durée | 6.5 h |
+| Tours | 3 |
+| Messages | 332 |
+| Appels d'outils | 420 |
 | Fichiers touchés | 12 |
-| Commandes | 359 |
+| Commandes | 370 |
 | Sous-agents | 0 |
-| Commits | 17 |
+| Commits | 18 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -31,6 +31,8 @@
 **Tour 1** — travaille sur un modèle linguistique fr-rsn en logique floue pour cpu
 
 **Tour 2** — continue en autonomie jusqu'à 18h
+
+**Tour 3** — <goal_round> Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit." Round: 1/1000  Continue workin … [513 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -96,7 +98,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 
 ### Tour 2 — continue en autonomie jusqu'à 18h
 
-*240 appels d'outils.* Actions notables :
+*244 appels d'outils.* Actions notables :
 
 - bash — Check time, repository status, and state freshness
 - bash — Read session plan and fr-RSN roadmap
@@ -112,11 +114,47 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - bash — Patch realization table and semantic decoder
 - bash — Read benchmark section to add semantique_nu
 - bash — Add semantique_nu metrics to benchmark
-- … et 224 autres
+- … et 228 autres
 
 **Synthèse produite :**
 
-⏵ Compression d'`en-cours`, validation et commit F7-bis.
+⏵ Bilan honnête de l'usage CPU, caches et parallélisme dans fr-RSN.
+
+Non, pas encore pleinement — et c'est mesurable.
+
+**Ce que la machine offre**
+- **40 threads** : 2 sockets × 10 cœurs × 2 (Xeon E5-2687W v3), **2 nœuds NUMA**, **125 GiB de RAM**.
+- Pour fr-RSN, on utilise en pratique **1 processus et 1 thread** : les temps des bancs sont `real ≈ user` (T2 : **92 s** pour 10 460 paragraphes ; F7-bis : **132,7 s** pour les deux modes F1b + T2 FR). Aucun `multiprocessing`, `ThreadPoolExecutor`, `concurrent.futures` ni `joblib` dans `fr_rsn.py`, `fr_rsn_lex_en.py`, `fr_rsn_lex_fr.py` ou `traduction_rsn_t2_fr_rsn.py`.
+- **NumPy/BLAS** n'intervient que dans le ridge de caractères F4 (petite partie du temps) ; le reste est du Python séquentiel.
+- **Aucun GPU ni FPGA** pour fr-RSN : c'est un choix de portabilité CPU du modèle ; le port **Rust** de fr-RSN n'existe pas encore (la parité Python/Rust de T2 est d'ailleurs un critère ouvert).
+
+**Ce qui est déjà caché**
+- Lexique V14 français (`_INSTRUMENT`), lexique Panini anglais (`_INSTRUMENT_EN`) et modèle ridge (`_MODELE_CACHE`) sont chargés une seule fois en mémoire.
+- Les tables de réalisation sont construites une fois par banc (12–15 s de construction dans T2), et les paragraphes T0 sont dédupliqués par texte.
+- **Ce qui n'est pas caché** : les analyses par paragraphe, les ré-analyses du miroir, les POS/atomes par mot, les résultats de morphologie EN/FR, les tables d'un banc à l'autre, et aucune mémoïsation par empreinte de texte + options. Les portes Drave sont aussi exécutées séquentiellement (116 portes, ~2 h pour la passe complète).
+
+**Où sont les vrais gains**
+1. **Parallélisme par paragraphe/document** (`ProcessPoolExecutor`) : le test T0 est embarrass embarrassant-parallèle (10 460 paragraphes indépendants, RAM largement suffisante). Avec 8–16 processus, on peut viser un facteur ~8–12 sur les 92 s de T2, en gardant une fusion ordonnée déterministe et des tests de non-régression.
+2. **Caches fins** : mémoïser `(sha256(texte), options) → RSN` pour les paragraphes répétés, cacher par type de mot le POS/atome/vecteur morphologique, et éviter les ré-analyses redondantes de banc (le miroir réanalyse déjà les sorties ; il faut un cache qui ne masque pas les contrôles de déterminisme).
+3. **Vectorisation/natif** : remplacer les boucles Python de tokenisation/lookup/réalisation par des tables vectorisées ou un port Rust (utile aussi pour la parité T2) ; le codec compact LZMA peut être parallélisé par document.
+4.
+… [682 caractères tronqués]
+
+### Tour 3 — <goal_round> Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalis … [793 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Read T2 evaluation loop to refactor parallel version
+- bash — Implement parallel T2 benchmark module and test on 256 paragraphs
+- bash — Run full parallel T2 benchmark with 1, 8, 16, 32 processes
+- bash — Read F9 JSON metrics for report
+- bash — Write F9 report and update state/docs
+- bash — Trim en-cours and recheck budgets
+- bash — Trim en-cours, test, and commit F9 parallel benchmark
+
+**Synthèse produite :**
+
+⏵ Dernier trim d'`en-cours` et validation avant commit F9.
 
 ## 3. Travail accompli
 
@@ -179,7 +217,7 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 319 autres
+- … et 330 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -344,4 +382,5 @@ Le premier cycle du modèle **fr-RSN** est mesuré, écrit, testé et committé 
 - FR-RSN F7 — MORPHOLOGIE FRANÇAISE OPT-IN : T2 FR COUVERTURE 57,28 → 58,68 %, SÉMANTIQUE 44,09 → 44,14 ; F1b SÉMANTIQUE 40,82 → 40,67 ET HASH UDHR PERDU (1/4 → 0
 - FR-RSN F8 — MOTS FERMÉS EXCLUS DU CONTENU FRANÇAIS : F1b SÉMANTIQUE 40,82 → 41,31, COUVERTURE UDHR 71,85 → 75,13 %, T2 FR COUVERTURE 57,28 → 67,74 %, NU 17,52, 
 - FR-RSN F7-bis — MORPHOLOGIE FRANÇAISE RE-MESURÉE APRÈS F8 : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 → 41,21 ET HASH UD
+- FR-RSN F9 — RENDEMENT T2 PARALLÈLE : ÉVALUATION ×11,64–15,40 FR / ×12,06–15,45 EN SUR 40 THREADS (16–32 JOBS), ÉGALITÉ STRICTE DES MÉTRIQUES T2, TABLES 28,03 s 
 
