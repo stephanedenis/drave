@@ -19,6 +19,7 @@
   "principe": "analyse des paragraphes uniques test T0 fr/en par fr-RSN ; tables de réalisation apprises sur le split train T0 uniquement ; réalisation complet (réversible), sémantique (ponctuation + morphosyntaxe fermée) et sémantique_nu ; contrôle de fuite par lignes longues train/test.",
   "limite": null,
   "langue_defaut_en": "morphologie",
+  "extension_lexicale_fr_t2": "morphologie",
   "parite_python_rust": "non faite (aucun port Rust de fr-RSN)"
  },
  "resultats": {
@@ -28,22 +29,22 @@
    "octets_test": 1106487,
    "octets_train_table": 3418152,
    "table": {
-    "entrees": 115,
-    "duree_s": 12.358,
+    "entrees": 120,
+    "duree_s": 12.797,
     "fuite_lignes_longues_train_test": 0
    },
    "analyse": {
     "rsn_valides": 4739,
     "taux_rsn_valides": 1.0,
     "jetons_corps_total": 221214,
-    "couverture_moyenne": 0.6774,
-    "inconnu_moyen": 0.3226,
-    "confiance_moyenne": 0.1976,
+    "couverture_moyenne": 0.6948,
+    "inconnu_moyen": 0.3052,
+    "confiance_moyenne": 0.203,
     "determinisme_echantillon": {
      "n": 50,
      "identiques": 50
     },
-    "duree_analyse_s": 4.073,
+    "duree_analyse_s": 4.142,
     "refus": []
    },
    "realisation_complet": {
@@ -51,20 +52,20 @@
     "taux_exact": 1.0,
     "lignes_identiques": 4739,
     "chrf_moyen": 100.0,
-    "duree_s": 0.476
+    "duree_s": 0.477
    },
    "realisation_semantique": {
-    "chrf_moyen": 44.0907,
+    "chrf_moyen": 44.1386,
     "lines_structure_identiques": 4739,
     "taux_lignes_identiques": 1.0,
     "miroir_hash_identique": 4739,
     "taux_miroir_hash": 1.0,
     "accord_atomes_moyen": 1.0,
-    "duree_s": 1.5
+    "duree_s": 1.505
    },
    "ablation_semantique_nu": {
-    "chrf_moyen": 17.517,
-    "delta_semantique_moins_nu": 26.5737
+    "chrf_moyen": 17.5253,
+    "delta_semantique_moins_nu": 26.6133
    }
   },
   "en": {
@@ -74,7 +75,7 @@
    "octets_train_table": 3948132,
    "table": {
     "entrees": 181,
-    "duree_s": 15.172,
+    "duree_s": 14.091,
     "fuite_lignes_longues_train_test": 0
    },
    "analyse": {
@@ -88,7 +89,7 @@
      "n": 50,
      "identiques": 50
     },
-    "duree_analyse_s": 5.128,
+    "duree_analyse_s": 4.831,
     "refus": []
    },
    "realisation_complet": {
@@ -96,7 +97,7 @@
     "taux_exact": 1.0,
     "lignes_identiques": 5721,
     "chrf_moyen": 100.0,
-    "duree_s": 0.625
+    "duree_s": 0.601
    },
    "realisation_semantique": {
     "chrf_moyen": 49.1363,
@@ -105,7 +106,7 @@
     "miroir_hash_identique": 5721,
     "taux_miroir_hash": 1.0,
     "accord_atomes_moyen": 1.0,
-    "duree_s": 2.201
+    "duree_s": 2.152
    },
    "ablation_semantique_nu": {
     "chrf_moyen": 21.6715,
@@ -123,7 +124,7 @@
    "es": 2023
   },
   "ablation_semantique_nu": {
-   "fr": 26.5737,
+   "fr": 26.6133,
    "en": 27.4648
   },
   "fuite_lignes_longues": {
@@ -141,7 +142,7 @@
    }
   }
  },
- "duree_totale_s": 92.14,
+ "duree_totale_s": 89.969,
  "limites": [
   "Modules T2 fr/en seulement : de et es sont refusés nommément (`FR_RSN_LANGUE`) et non mesurés ; aucune langue hors corpus n'est prétendue.",
   "Parité Python/Rust non faite : aucun port Rust de fr-RSN ; le critère de parité T2 reste ouvert.",

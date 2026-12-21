@@ -1,6 +1,7 @@
 # Cache disque des tables (F9-bis) — total à chaud 4,12 s pour 10 460 paragraphes (×22,5 vs 92,8 s séquentiel à froid), tables 3–4 Ko, égalité stricte conservée
 
 > **Ligne de roadmap** : **F9-bis** (fr-RSN, cache disque des tables de réalisation) · **Date** : 2026-12-21
+> **Note F7-ter** : T2 FR active la morphologie française par défaut depuis F7-ter ; les mesures F9/F9-bis restent celles du T2 sans extension (avant F7-ter), voir [`rapport-fr-rsn-lex-fr-ter.md`](rapport-fr-rsn-lex-fr-ter.md).
 > **Verdict** : ✅ **le cache disque supprime les 28 s de construction des tables au prix de
 > 3,1–4,2 Ko** : les tables T0 (115 entrées FR, 181 EN) sont sérialisées en JSON (`sha256`
 > du train + langue + version), relues en **< 1 ms** (arrondi 0,0 s), **strictement

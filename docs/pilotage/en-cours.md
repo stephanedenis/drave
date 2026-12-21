@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-21, 17 h 10 HNE (F9-bis : cache tables 3–4 Ko, total à chaud 4,12 s pour 10 460 par. ×22,5 ; 1 268 fiches / 1 758 JSON)**
+**Mis à jour : 2026-12-21, 17 h 15 HNE (F7-ter : morphologie FR dans T2 FR seulement, T2 FR 69,48 % / 44,14, F1b 41,31 ; 1 269 fiches / 1 759 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -24,13 +24,13 @@
 
 - **Id** : `3e90c861-2b12-456d-9251-4f26ed24fa46` — [`plan.md`](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md).
 - **Rôle** : modèle fr-RSN flou (CPU).
-- **Plan** : **F0→F9-bis ✅** (F7-bis opt-in, F9/F9-bis rendement) ; **F9-ter**, **F7-ter**, **T2b** ([F](roadmap-fr-rsn.md)).
+- **Plan** : **F0→F9-bis, F7-ter ✅** ; **F9-ter**, **F7-quater**, **T2b** ([F](roadmap-fr-rsn.md)).
 - **Ambition** : analyser/réaliser des documents français complets vers/depuis la RSN floue.
 - **Stratégie** : couches séparées, aller-retour + miroir, ablations, portabilité, golds tenus à l'écart.
 - **Objectif final** : modèle fr-RSN mesuré, reproductible, couches universelles portables.
-- **Ce qu'elle fait** : **F0→F9-bis ✅** : structure **6 golds 100 %** (280/280, gold6 34/34) ; style 78,57 %/100 % ; sémantique FR **41,31** / EN 49,82 ; T2 fr/en 10 460 par. : FR **67,74 %**, sémantique 44,09 / 49,14 ; **F9/F9-bis** éval T2 ×11,6–15,5 et **4,12 s à chaud** (cache tables), égalité stricte T2 ([F9-bis](../../reports/rapport-fr-rsn-rendement-bis.md), [F9](../../reports/rapport-fr-rsn-rendement.md)).
+- **Ce qu'elle fait** : **F0→F9-bis, F7-ter ✅** : structure **6 golds 100 %** (280/280, gold6 34/34) ; style 78,57 %/100 % ; sémantique FR **41,31** / EN 49,82 ; T2 fr/en 10 460 par. : FR **69,48 %**, sémantique 44,14 / 49,14 ; **F9/F9-bis** éval T2 ×11,6–15,5 et **4,12 s à chaud** ([F9-bis](../../reports/rapport-fr-rsn-rendement-bis.md), [F7-ter](../../reports/rapport-fr-rsn-lex-fr-ter.md)).
 - **Ce que font les autres** : T0/T1 faits ; FPGA/40e0 en pause.
-- **Prochaine action** : **F9-ter** (cache d'analyses / invalidation / Rust) ; **F7-ter** ; **T2b** ([roadmap F](roadmap-fr-rsn.md)).
+- **Prochaine action** : **F9-ter** (cache d'analyses/invalidation/Rust) ; **F7-quater** ; **T2b** ([roadmap F](roadmap-fr-rsn.md)).
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/).
 ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
@@ -63,7 +63,7 @@
 
 ## Ce qui est en cours
 
-- **Maintenant** : **T/R53** T0/T1 faits, **T2 partiel fr/en via fr-RSN** ; **F0→F9-bis faits** ; P0/R31/N1/N2/H ([roadmap](roadmap.md)).
+- **Maintenant** : **T/R53** T0/T1 faits, **T2 partiel fr/en via fr-RSN** ; **F0→F9-bis/F7-ter faits** ; P0/R31/N1/N2/H ([roadmap](roadmap.md)).
 - **Priorité T — traduction RSN/Gutenberg** : **T0 ✅**, **T1 ✅ négatif** (15,87 vs 23,33, 0/30) ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, FR couverture 67,74 %, sémantique FR 44,09 / EN 49,14 vs nu 17,52 / 21,67, fuite 0 ([T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md), [T](roadmap-t-traduction.md)).
 - **Modèle fr-RSN (F8) — fait 21/12** : fermés exclus ; F1b **41,31** ; T2 FR **67,74 %**, sémantique 44,09, nu 17,52 ; codec **647 100 o** ; EN inchangé ([F8](../../reports/rapport-fr-rsn-fermes-fr.md), [JSON](../../reports/fr-rsn-fermes-fr.json)).
 - **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel`/`natif`, porte 115→116 (4,1 s), `Native::open` modèle complet (9,5e-6), A/B MLP 0,0 ; 181 Rust + 19 Python ([porte](../../reports/rapport-bloc-fonctionnel-porte-natif.md), [modèle](../../reports/rapport-bloc-fonctionnel-modele-complet.md)).
@@ -79,7 +79,7 @@
 |---|---|---|
 | portes | **116** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1268** / **1758** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1269** / **1759** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **171** | `docs/**/*.md` |
 | dernière passe complète | **21/12 04 h 10 → 06 h 16** : 115 portes, 112 vertes, 2 tolérées (`indice`, `melange`), 1 transitoire (`n3-court`, CV 25 %) corrigée/rejouée verte → 113/2 effectif | `work/portes-1221-04h10/registre.txt` (local) |
 
@@ -93,7 +93,7 @@
 | **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation neg seule 2 graines : 8/24, 72/72, 0 code ; 112 o format 6/6 contenu 0/6 ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : seed1 11/24, seed2 9/24, 72/72+72/72, 0 code, resumer 0/6 → primaire réussi** ; **copie : seed1 11/24, seed2 10/24, 72/72+72/72, 0 code, resumer 0/6 → léger +1 test** | **R31** lecture ciblée distracteurs/contrastif, test ≥ 80 %, hors synthétique ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 | **H — hors-ligne** | porte hors-ligne verte ; harnais local 9 outils ; banc 12 tâches (30B 11/12, 0.6B 4/12) ; 30B et harnais bout en bout sous unshare | **H** 30B sous porte + tâches réelles variées ; **W4** qualité native | [notice](../produit/hors-ligne.md) · [bilan 8 h](../../reports/rapport-hors-ligne-8h.md) |
 | **T — traduction RSN** | **T0/T1 ✅** ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, complet 100 %, sémantique 44/49 vs nu 18/22, fuite 0, de/es refusés | **T2b** de/es + parité Rust ; **T3** décodeur | [T](roadmap-t-traduction.md) · [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md) · [T1](../../reports/rapport-traduction-rsn-t1.md) |
-| **F — fr-RSN** | **F0→F9-bis ✅** : 6 golds 100 %, style 78,57 %/100 %, sémantique FR 41,31 / EN 49,82, codec 647 100 o ; T2 fr/en 10 460 par., FR 67,74 %, sémantique 44/49 ; F9/F9-bis éval T2 ×11,6–15,5, 4,12 s à chaud | **F9-ter** ; **F7-ter** ; **T2b** | [F](roadmap-fr-rsn.md) · [F9-bis](../../reports/rapport-fr-rsn-rendement-bis.md) |
+| **F — fr-RSN** | **F0→F9-bis/F7-ter ✅** : 6 golds 100 %, style 78,57 %/100 %, sémantique FR 41,31 / EN 49,82, codec 647 100 o ; T2 fr/en 10 460 par., FR 69,48 %, sémantique 44/49 ; F9/F9-bis 4,12 s à chaud | **F9-ter** ; **F7-quater** ; **T2b** | [F](roadmap-fr-rsn.md) · [F7-ter](../../reports/rapport-fr-rsn-lex-fr-ter.md) |
 
 ## Ce qui reste
 

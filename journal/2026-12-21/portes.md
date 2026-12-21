@@ -18,7 +18,7 @@
 | 15:56 | `21ab62471` | FR-RSN F6 — DÉRIVATION MORPHOLOGIQUE ANGLAISE POS-GATÉE : F2 COUVERTURE 46,84 → 47,99 %, SÉMANTIQUE 49,73 → 49,82, NU 26,24, HASH 3/3 ; T2 EN COUVERTURE 43,14 → 43,58 %, SÉMANTIQUE 49,11 → 49,14 ; CONTRÔLE SANS POS REJETÉ ; 27 TESTS ; 1 262 FICHES / 1 751 JSON | `fr-rsn.md`, `modules-langue-fr-rsn.md`, `capacites.md` (+28) |
 | 16:15 | `d365e079a` | FR-RSN F7 — MORPHOLOGIE FRANÇAISE OPT-IN : T2 FR COUVERTURE 57,28 → 58,68 %, SÉMANTIQUE 44,09 → 44,14 ; F1b SÉMANTIQUE 40,82 → 40,67 ET HASH UDHR PERDU (1/4 → 0/4) → NON ACTIVÉE PAR DÉFAUT ; 2 TESTS ; 1 264 FICHES / 1 754 JSON | `fr-rsn.md`, `capacites.md`, `en-cours.md` (+22) |
 | 16:27 | `eadbda59a` | FR-RSN F8 — MOTS FERMÉS EXCLUS DU CONTENU FRANÇAIS : F1b SÉMANTIQUE 40,82 → 41,31, COUVERTURE UDHR 71,85 → 75,13 %, T2 FR COUVERTURE 57,28 → 67,74 %, NU 17,52, CODEC 647 100 o ; EN INCHANGÉ ; 30 TESTS ; 1 265 FICHES / 1 755 JSON | `modules-langue-fr-rsn.md`, `capacites.md`, `en-cours.md` (+28) |
-| 16:56 | `cb46d03f3` | FR-RSN F9-bis — CACHE DISQUE DES TABLES : 3,1–4,2 Ko, LECTURE < 1 ms, TABLES ÉQUIVALENTES ; TOTAL À CHAUD 4,12 s POUR 10 460 PARAGRAPHES (×22,5 vs 92,8 s SÉQUENTIEL FROID, ×7,9 vs 32,4 s PARALLÈLE FROID), ÉGALITÉ STRICTE T2 ; 2 TESTS ; 1 268 FICHES / 1 758 JSON | `modules-langue-fr-rsn.md`, `capacites.md`, `en-cours.md` (+22) |
+| 16:56 | `9a5eb655e` | FR-RSN F9-bis — CACHE DISQUE DES TABLES : 3,1–4,2 Ko, LECTURE < 1 ms, TABLES ÉQUIVALENTES ; TOTAL À CHAUD 4,12 s POUR 10 460 PARAGRAPHES (×22,5 vs 92,8 s SÉQUENTIEL FROID, ×7,9 vs 32,4 s PARALLÈLE FROID), ÉGALITÉ STRICTE T2 ; 2 TESTS ; 1 268 FICHES / 1 758 JSON | `modules-langue-fr-rsn.md`, `capacites.md`, `en-cours.md` (+22) |
 
 ## Chiffres du jour
 
@@ -29,7 +29,7 @@
 ## Sessions actives ce jour
 
 - `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` — Continue the task (début 2026-12-21 09:44, 1.0 h) → [rapport](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md) · [digest](../sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md)
-- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 6.8 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
+- `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle fr-RSN en logique floue CPU (début 2026-12-21 10:18, 6.9 h) → [rapport](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) · [digest](../sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md)
 - `40e0ebff-e131-4bc9-8561-8c483e28d8b8` — Vérification état projet vision roadmap (début 2026-12-18 09:23, 72.2 h) → [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md)
 - `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Reprise des chantiers FPGA (début 2026-12-19 12:13, 46.7 h) → [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md)
 - `a88d9124-5036-4493-a0e8-417f79e4d75c` — Lancer une instance Drave autonome sans internet (début 2026-12-21 14:10, 2.8 h) → [rapport](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/rapport.md) · [digest](../sessions/a88d9124-5036-4493-a0e8-417f79e4d75c/digest.md)

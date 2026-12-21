@@ -1,6 +1,7 @@
 # Rendement T2 parallèle (F9) — évaluation ×11,64–15,45 sur 40 threads, métriques strictement identiques ; construction des tables = 12,8–15,3 s restants
 
 > **Ligne de roadmap** : **F9** (fr-RSN, rendement CPU : parallélisme des processus) · **Date** : 2026-12-21
+> **Note F7-ter** : T2 FR active la morphologie française par défaut depuis F7-ter ; les mesures F9/F9-bis restent celles du T2 sans extension (avant F7-ter), voir [`rapport-fr-rsn-lex-fr-ter.md`](rapport-fr-rsn-lex-fr-ter.md).
 > **Verdict** : ✅ **l'évaluation T2 est embarrassamment parallèle et le gain est mesuré** :
 > sur la machine (Intel Xeon E5-2687W v3, **40 threads**, 2 nœuds NUMA, **125,8 Go** de RAM,
 > Python 3.13.18), le banc T2 séquentiel évalue **4 739 paragraphes FR** en **29,33 s** et

@@ -43,6 +43,7 @@ from tools import fr_rsn  # noqa: E402
 from tools import rsn_codec  # noqa: E402
 
 LANGUES_COUVERTES = ("fr", "en")
+EXTENSION_LEX_FR_T2 = "morphologie"
 LANGUES_NON_COUVERTES = ("de", "es")
 LANGUE_ANNOTATION = {"fr": "fra", "en": "eng"}
 MODES_T2 = fr_rsn.MODES_REALISATION
@@ -55,12 +56,18 @@ def refuser_langue(langue: str):
     )
 
 
-def analyser(texte: str, langue: str) -> dict:
-    """Analyse T2 : analyse un texte de langue `fr` ou `en` vers RSN fr-rsn/1."""
+def analyser(texte: str, langue: str,
+             extension_lexicale_fr: str = EXTENSION_LEX_FR_T2) -> dict:
+    """Analyse T2 : analyse un texte de langue `fr` ou `en` vers RSN fr-rsn/1.
+
+    Pour `fr`, la morphologie française est activée par défaut dans T2 (F7-ter, décision
+    limitée aux modules T2 : F1b garde `aucune` comme défaut car la morphologie y baisse
+    le sémantique et perd le hash UDHR). `en` utilise la morphologie anglaise (F4/F6).
+    """
     if langue not in LANGUES_COUVERTES:
         refuser_langue(langue)
     if langue == "fr":
-        return fr_rsn.analyser_fr(texte)
+        return fr_rsn.analyser_fr(texte, extension_lexicale_fr=extension_lexicale_fr)
     return fr_rsn.analyser_en(texte)
 
 
@@ -73,11 +80,13 @@ def realiser(doc: dict, mode: str = "complet", table: dict | None = None) -> str
     return fr_rsn.realiser_fr(doc, mode=mode, table=table)
 
 
-def table_depuis_textes(texte: str, langue: str) -> dict:
+def table_depuis_textes(texte: str, langue: str,
+                        extension_lexicale_fr: str = EXTENSION_LEX_FR_T2) -> dict:
     if langue not in LANGUES_COUVERTES:
         refuser_langue(langue)
     if langue == "fr":
-        return fr_rsn.construire_table_realisation(texte)
+        return fr_rsn.construire_table_realisation(
+            texte, extension_lexicale_fr=extension_lexicale_fr)
     return fr_rsn.construire_table_realisation_en(texte)
 
 
@@ -119,11 +128,12 @@ def _chrf_moyen(valeurs: list[float]) -> float:
 
 
 def evaluer_langue(langue: str, train_textes: list[str], test_textes: list[str],
-                   limite: int | None = None, echantillon_det: int = 50) -> dict:
+                   limite: int | None = None, echantillon_det: int = 50,
+                   extension_lexicale_fr: str = EXTENSION_LEX_FR_T2) -> dict:
     """Évalue le module T2 fr-RSN sur les paragraphes test d'une langue."""
     t0 = time.perf_counter()
     texte_train = "\n\n".join(train_textes) + "\n"
-    table = table_depuis_textes(texte_train, langue)
+    table = table_depuis_textes(texte_train, langue, extension_lexicale_fr)
     duree_table = time.perf_counter() - t0
     lignes_train = {l.strip() for l in texte_train.splitlines() if len(l.strip()) >= 40}
     a_evaluer = test_textes if limite is None else test_textes[:limite]
@@ -150,7 +160,7 @@ def evaluer_langue(langue: str, train_textes: list[str], test_textes: list[str],
     for i, texte in enumerate(a_evaluer):
         t0 = time.perf_counter()
         try:
-            doc = analyser(texte, langue)
+            doc = analyser(texte, langue, extension_lexicale_fr=extension_lexicale_fr)
         except fr_rsn.RefusFrRSN as e:
             refus_doc.append(e.code)
             continue
@@ -174,7 +184,7 @@ def evaluer_langue(langue: str, train_textes: list[str], test_textes: list[str],
         out_s = realiser(doc, "semantique", table=table)
         temps_sem += time.perf_counter() - t0
         chrf_sem.append(fr_rsn.chrf(out_s, texte))
-        doc_s = analyser(out_s, langue)
+        doc_s = analyser(out_s, langue, extension_lexicale_fr=extension_lexicale_fr)
         if doc_s["annotation"]["structure"]["lignes"] == ann["structure"]["lignes"]:
             lignes_sem += 1
         if doc_s.get("sha256") == doc.get("sha256"):
@@ -188,8 +198,8 @@ def evaluer_langue(langue: str, train_textes: list[str], test_textes: list[str],
     det_ok = det_n = 0
     for texte in a_evaluer[:echantillon_det]:
         try:
-            d1 = analyser(texte, langue)
-            d2 = analyser(texte, langue)
+            d1 = analyser(texte, langue, extension_lexicale_fr=extension_lexicale_fr)
+            d2 = analyser(texte, langue, extension_lexicale_fr=extension_lexicale_fr)
         except fr_rsn.RefusFrRSN:
             continue
         det_n += 1
@@ -235,7 +245,8 @@ def evaluer_langue(langue: str, train_textes: list[str], test_textes: list[str],
     return res
 
 
-def mesurer(work: pathlib.Path, limite: int | None = None) -> dict:
+def mesurer(work: pathlib.Path, limite: int | None = None,
+             extension_lexicale_fr: str = EXTENSION_LEX_FR_T2) -> dict:
     t0 = time.perf_counter()
     data = charger_t0(work)
     resultats = {}
@@ -245,6 +256,7 @@ def mesurer(work: pathlib.Path, limite: int | None = None) -> dict:
             data["train"][langue],
             data["test"][langue],
             limite=limite,
+            extension_lexicale_fr=(extension_lexicale_fr if langue == "fr" else "aucune"),
         )
     # contrôle des langues non couvertes
     refus_declenches = {}
@@ -271,6 +283,7 @@ def mesurer(work: pathlib.Path, limite: int | None = None) -> dict:
                         "et sémantique_nu ; contrôle de fuite par lignes longues train/test.",
             "limite": limite,
             "langue_defaut_en": fr_rsn.EXTENSION_LEX_EN_DEFAUT,
+            "extension_lexicale_fr_t2": extension_lexicale_fr,
             "parite_python_rust": "non faite (aucun port Rust de fr-RSN)",
         },
         "resultats": resultats,
@@ -308,12 +321,15 @@ def main(argv=None) -> int:
     ap.add_argument("--work", default=str(RACINE / "work/traduction-rsn"))
     ap.add_argument("--json", default=str(RACINE / "reports/fr-rsn-t2.json"))
     ap.add_argument("--limite", type=int, default=None, help="limiter le nombre de paragraphes test par langue")
+    ap.add_argument("--extension-lex-fr", choices=("aucune", "morphologie"), default=EXTENSION_LEX_FR_T2,
+                    help="extension morphologique française dans T2 (défaut : morphologie)")
     a = ap.parse_args(argv)
     if not a.mesurer:
         ap.print_help()
         return 0
     try:
-        res = mesurer(pathlib.Path(a.work), limite=a.limite)
+        res = mesurer(pathlib.Path(a.work), limite=a.limite,
+                      extension_lexicale_fr=a.extension_lex_fr)
     except fr_rsn.RefusFrRSN as e:
         print(f"REFUS fr-RSN : {e}", file=sys.stderr)
         return 3

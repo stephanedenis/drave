@@ -1,0 +1,58 @@
+{
+ "schema": "drave.fr-rsn-lex-fr-ter",
+ "version": 1,
+ "date": "2026-12-21",
+ "modele": "fr-rsn/1",
+ "decision": "morphologie française activée par défaut dans les modules T2 FR uniquement ; F1b/fr_rsn gardent aucune",
+ "avant": {
+  "t2_fr": {
+   "couverture": 0.6774,
+   "inconnu": 0.3226,
+   "confiance": 0.1976,
+   "semantique": 44.0907,
+   "semantique_nu": 17.517,
+   "delta": 26.5737,
+   "table_entrees": 115
+  },
+  "f1b_semantique_chrf_macro": 41.3082
+ },
+ "apres": {
+  "t2_fr": {
+   "couverture": 0.6948,
+   "inconnu": 0.3052,
+   "confiance": 0.203,
+   "semantique": 44.1386,
+   "semantique_nu": 17.5253,
+   "delta": 26.6133,
+   "table_entrees": 120
+  },
+  "f1b_semantique_chrf_macro": 41.3082
+ },
+ "t2_en_inchange": {
+  "couverture": 0.4358,
+  "semantique": 49.1363,
+  "semantique_nu": 21.6715,
+  "table_entrees": 181
+ },
+ "controles": {
+  "t2_fr_rsn_valides": 4739,
+  "t2_fr_complet_exact": 4739,
+  "t2_fr_lignes_identiques": 1.0,
+  "t2_fr_miroir_hash": 1.0,
+  "t2_fr_determinisme": "50/50",
+  "t2_fr_fuite_lignes_longues": 0,
+  "t2_de_es_refuses": {
+   "de": "FR_RSN_LANGUE",
+   "es": "FR_RSN_LANGUE"
+  },
+  "f1b_inchange": true,
+  "tests_t2": 2
+ },
+ "limites": [
+  "Décision limitée à T2 FR : F1b garde extension_lexicale_fr='aucune' (41,31) car la morphologie y baisse le sémantique et perd le hash UDHR ; le défaut de fr_rsn.py ne change pas.",
+  "Gain T2 FR modeste : +0,0479 chrF sémantique, +1,74 pt de couverture ; pas de gold humain.",
+  "Règles morphologiques régulières et faux positifs possibles (berline→berlin, sire→sir) ; POS heuristique.",
+  "Les mesures F9/F9-bis (parallélisme/cache tables) restent celles du T2 avant F7-ter ; le banc T2 par défaut reflète désormais F7-ter.",
+  "Table T2 FR 120 entrées (vs 115) ; EN inchangé 181."
+ ]
+}

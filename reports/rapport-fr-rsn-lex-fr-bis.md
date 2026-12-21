@@ -1,6 +1,7 @@
 # Morphologie française après F8 (F7-bis) — T2 FR couverture 67,74 → 69,48 %, sémantique 44,09 → 44,14 ; F1b 41,31 → 41,21 et hash UDHR 1/4 → 0/4 → toujours non activée par défaut
 
 > **Ligne de roadmap** : **F7-bis** (fr-RSN, re-mesure de la morphologie française sur la définition F8) · **Date** : 2026-12-21
+> **Suite** : **F7-ter** active cette morphologie **par défaut dans T2 FR uniquement** (T2 FR couverture 0,6948, sémantique 44,1386 ; F1b garde `aucune` et 41,31) ; voir [`rapport-fr-rsn-lex-fr-ter.md`](rapport-fr-rsn-lex-fr-ter.md).
 > **Verdict** : ⚠️ **le résultat mixte de F7 se confirme après F8, en plus faible** :
 > l'extension morphologique française **opt-in** fait passer sur le test T0 FR la couverture
 > de **67,74 % à 69,48 %** (+1,74 pt), le chrF sémantique de **44,0907 à 44,1386**

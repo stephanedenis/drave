@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1265 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1266 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -330,6 +330,7 @@
 | [rapport-fr-rsn-lex-en-derivation.md](rapport-fr-rsn-lex-en-derivation.md) | Dérivation morphologique anglaise (F6) — couverture F2 46,84 → 47,99 %, sémantique 49,73 → 49,82, hash 3/3 ; T2 EN couverture 43,14 → 43,58 %, sémantique 49,11 → 49,14 |
 | [rapport-fr-rsn-lex-en.md](rapport-fr-rsn-lex-en.md) | Extension lexicale anglaise (F4) — morphologie : couverture 38,8 → 46,8 %, chrF sémantique +0,98, hash 3/3 ; ridge de caractères : signal faible, non retenu |
 | [rapport-fr-rsn-lex-fr-bis.md](rapport-fr-rsn-lex-fr-bis.md) | Morphologie française après F8 (F7-bis) — T2 FR couverture 67,74 → 69,48 %, sémantique 44,09 → 44,14 ; F1b 41,31 → 41,21 et hash UDHR 1/4 → 0/4 → toujours non activée par défaut |
+| [rapport-fr-rsn-lex-fr-ter.md](rapport-fr-rsn-lex-fr-ter.md) | Activation de la morphologie française dans T2 FR (F7-ter) — T2 FR couverture 67,74 → 69,48 %, sémantique 44,09 → 44,14, table 120 ; F1b reste à 41,31 |
 | [rapport-fr-rsn-lex-fr.md](rapport-fr-rsn-lex-fr.md) | Extension morphologique française opt-in (F7) — T2 FR couverture 57,28 → 58,68 %, sémantique 44,09 → 44,14 ; F1b sémantique 40,82 → 40,67 et hash UDHR perdu → non activée par défaut |
 | [rapport-fr-rsn-rendement-bis.md](rapport-fr-rsn-rendement-bis.md) | Cache disque des tables (F9-bis) — total à chaud 4,12 s pour 10 460 paragraphes (×22,5 vs 92,8 s séquentiel à froid), tables 3–4 Ko, égalité stricte conservée |
 | [rapport-fr-rsn-rendement.md](rapport-fr-rsn-rendement.md) | Rendement T2 parallèle (F9) — évaluation ×11,64–15,45 sur 40 threads, métriques strictement identiques ; construction des tables = 12,8–15,3 s restants |
@@ -1227,7 +1228,7 @@
 | [rapport-trace-v3.md](rapport-trace-v3.md) | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 %, pour +0,12 % de PPL au rejeu |
 | [rapport-traduction-rsn-t0.md](rapport-traduction-rsn-t0.md) | T0 — Le banc Gutenberg multilingue au paragraphe est figé : 16 paires, 26 321 paires 1:1, plancher chrF macro 23,01, fuite 0 |
 | [rapport-traduction-rsn-t1.md](rapport-traduction-rsn-t1.md) | T1 — La baseline RSN/interlingua est négative sur les 30 directions du banc V1 : chrF 15,87 contre plancher 23,33 (−7,46) ; le pivot interlingua est fidèle (11 180/11 180) mais ne transfère pas la langue |
-| [rapport-traduction-rsn-t2-fr-rsn.md](rapport-traduction-rsn-t2-fr-rsn.md) | Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,09 / EN 49,14 contre nu 17,52 / 21,67 |
+| [rapport-traduction-rsn-t2-fr-rsn.md](rapport-traduction-rsn-t2-fr-rsn.md) | Modules langue T2 fr/en portés par fr-RSN (F3/T2) — 10 460 paragraphes test T0 : RSN valides 100 %, complet exact 100 %, sémantique FR 44,14 / EN 49,14 contre nu 17,53 / 21,67 |
 | [rapport-translation.md](rapport-translation.md) | Traduction mgmt → UIF confirmée : `ADDR_XR_MIF_BASE = 0x38` |
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |

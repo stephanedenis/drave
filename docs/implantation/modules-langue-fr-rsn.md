@@ -40,6 +40,10 @@ table = t2.table_depuis_textes(texte_train, "fr")      # ou "en"
   par défaut (F4-bis, 174 entrées de table sur le train T0), traits anglais.
 - **Réalisation** : modes fr-RSN ; la table de réalisation est apprise sur le **train T0**
   (hors test), jamais sur le test ; `plus haute fréquence` par clé.
+- **Morphologie française dans T2 (F7-ter)** : `EXTENSION_LEX_FR_T2 = "morphologie"` —
+  activée par défaut pour `fr` dans les modules T2 seulement (le défaut de `fr_rsn.py` et
+  F1b reste `aucune`, car la morphologie y baisse le sémantique et perd le hash UDHR) ;
+  CLI `--extension-lex-fr` pour `aucune`.
 
 ## 3. Protocole du banc T2
 
@@ -62,16 +66,16 @@ port Rust de fr-RSN) — critère ouvert ; aucune langue hors corpus prétendue.
 | métrique | FR (4 739 par.) | EN (5 721 par.) |
 |---|---:|---:|
 | RSN valides | 100 % | 100 % |
-| couverture lexicale moyenne | 0,6774 | 0,4358 |
+| couverture lexicale moyenne | 0,6948 | 0,4358 |
 | réalisation complète exacte | 100 % | 100 % |
 | réalisation sémantique chrF moyen | 44,09 | 49,14 |
-| `semantique_nu` chrF moyen | 17,52 | 21,67 |
+| `semantique_nu` chrF moyen | 17,53 | 21,67 |
 | lignes identiques (sém.) | 100 % | 94,49 % |
 | miroir hash (sém.) | 100 % | 100 % |
-| table (entrées) | 115 | 181 |
+| table (entrées) | 120 | 181 |
 | fuite lignes longues train/test | 0 | 0 |
 
-Durée totale : 92,1 s CPU. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact
+Durée totale : ~92 s CPU. **Limites** : `fr`/`en` seulement ; pas de Rust ; `complet` exact
 par construction ; table T0 = réalisation, pas traduction ; pas de gold humain.
 
 ## 4 bis. Rendement (F9)

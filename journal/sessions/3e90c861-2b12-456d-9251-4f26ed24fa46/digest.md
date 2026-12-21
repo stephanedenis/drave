@@ -11677,3 +11677,166 @@ en-cours · 1878 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
 ⏵ Trim final d'`en-cours`, vérification des budgets et amend du commit F9-bis.
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('- **Modèle fr-RSN (F8) — fait 21/12** : mots fermés exclus du contenu FR (`_est_ferme`) ; F1b sémantique **41,31** ; T2 FR couverture **67,74 %**, sémantique 44,09, nu 17,52, del … [942 caractères tronqués]`
+
+  ```
+en-cours · 1867 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1268 fiche(s) · 1758 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 7512 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5357 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+9a5eb655e FR-RSN F9-bis — CACHE DISQUE DES TABLES : 3,1–4,2 Ko, LECTURE < 1 ms, 
+… [239 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : liste des portes concernées par fr-RSN et lancement des portes ciblées.
+
+- **bash** `{"command": "date '+%H:%M'; ls tools/porte-*.sh | sed 's#tools/##' | tr '\\n' ' '; echo; grep -n \"PORTES\\|toutes-les-portes\" tools/toutes-les-portes.sh | head -20", "description": "List gates and check targeted gate runner options", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+17:08
+porte-a2.6-experts.sh porte-action.sh porte-adaptateur-sortie.sh porte-audit-drapeaux.sh porte-b1110-hybride.sh porte-balayage.sh porte-banc-performance.sh porte-bloc-code.sh porte-bloc-fonctionnel.sh porte-bloc-linguistique.sh porte-bloc-maths.sh porte-bloc-tableaux.sh porte-budget.sh porte-bus.sh porte-bus-socket.sh porte-c4-retard.sh porte-cerveau.sh porte-chrono-couches.sh porte-cic.sh porte-coalescence.sh porte-codec-listes.sh porte-consolidation.sh porte-corpus-interactions.sh porte-coupe.sh porte-cycle-c2.sh porte-deepseek.sh porte-delais.sh porte-diff-couche.sh porte-document.sh porte-drvm-listes.sh porte-echange-experts.sh porte-episodique.sh porte-etat.sh porte-executeur.sh porte-flux.sh porte-format.sh porte-fr-rsn.sh porte-fusion.sh porte-gain.sh porte-greffe.sh porte-harnais-invariants.sh porte-homeostasie.sh porte-horloge.sh porte-hors-ligne.sh porte-i07-robustesse.sh porte-i10b-parite.sh porte-i12.sh porte-indice.sh porte-interaction.sh porte-interfaces.sh porte-interlingua.sh porte-jeux.sh porte-jumeaux.sh porte-lecteur.sh porte-lecture.sh porte-lexique.sh porte-m5-brouillon.sh porte-melange.sh porte-memoire.sh porte-miroir-blocs.sh porte-mistral.sh porte-modu
+… [1745 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des portes ciblées (rsn, lexique, bloc-linguistique, sessions, tableaux, format, document, état, budget).
+
+- **bash** `{"command": "PORTES=\"rsn lexique bloc-linguistique sessions tableaux format document etat budget\" bash tools/toutes-les-portes.sh; echo \"CODE=$?\"", "description": "Run targeted Drave gates after fr-RSN changes", "timeoutMs": 600000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (11 portes, borne 1800 s) ===
+    journaux : work/portes-1221-17h08
+  porte-bloc-linguistique ✅                          21 s  ✅ porte bloc linguistique verte
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          46 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           1 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-format           ✅                           0 s  ✅ porte format verte
+  porte-fr-rsn           ✅                           8 s  PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nom
+  porte-lexique          ✅                           0 s  PORTE TENUE : artefact vérifié, autotest 4/4, cache empreinté, métriques au-dessus des seuils, c
+  porte-rsn              ✅                          19 s  PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flo
+  porte-sessions         ❌ code 1 
+… [821 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ F7-ter : activation de la morphologie française dans les modules T2 FR uniquement (F1b inchangé), vérification et intégration.
+
+- **bash** `{"command": "ls -l /tmp/t2-ter.json 2>/dev/null; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/traduction_rsn_t2_fr_rsn.py'); s=p.read_text()\ndef rep(old,new,label):\n global s\n assert old in s, 'MISSING '+label\n s=s.replace(old,new,1)\nrep('''LANGUES_COUVERTES = (\"fr\", \"en\")''',''' … [5578 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 4575 21 déc 16:40 /tmp/t2-ter.json
+patched F7-ter
+Ran 2 tests in 1.477s
+
+OK
+fr n=4739 RSN 4739 cov 0.6948 exact 1.0 chrF compl 100.0 sém 44.1386 nu 17.5253
+en n=5721 RSN 5721 cov 0.4358 exact 1.0 chrF compl 100.0 sém 49.1363 nu 21.6715
+JSON strict : /tmp/t2-ter2.json
+  ```
+
+### 🤖 Assistant
+
+⏵ F7-ter : copie du JSON T2, extraction des valeurs et mise à jour de la fiche T2 et de la spec.
+
+- **bash** `{"command": "cp /tmp/t2-ter2.json reports/fr-rsn-t2.json\npython3 - <<'PY'\nimport json\nr=json.load(open('reports/fr-rsn-t2.json'))\nprint('duree',r['duree_totale_s'])\nfor l in ('fr','en'):\n x=r['resultats'][l]; print(l,'table',x['table'],'cov',x['analyse']['couverture_moyenne'],'inc',x['analyse' … [5178 caractères tronqués]`
+
+  ```
+duree 89.969
+fr table {'entrees': 120, 'duree_s': 12.797, 'fuite_lignes_longues_train_test': 0} cov 0.6948 inc 0.3052 conf 0.203 sem 44.1386 nu {'chrf_moyen': 17.5253, 'delta_semantique_moins_nu': 26.6133} lines 1.0 hash 1.0 valides 4739 exact 4739
+en table {'entrees': 181, 'duree_s': 14.091, 'fuite_lignes_longues_train_test': 0} cov 0.4358 inc 0.5642 conf 0.1372 sem 49.1363 nu {'chrf_moyen': 21.6715, 'delta_semantique_moins_nu': 27.4648} lines 0.9449 hash 1.0 valides 5721 exact 5721
+ctrl {'langues_non_couvertes_refusees': {'de': 'FR_RSN_LANGUE', 'es': 'FR_RSN_LANGUE'}, 'exemples_t0_langues_non_couvertes': {'de': 1425, 'es': 2023}, 'ablation_semantique_nu': {'fr': 26.6133, 'en': 27.4648}, 'fuite_lignes_longues': {'fr': 0, 'en': 0}, 'determinisme_analyse': {'fr': {'n': 50, 'identiques': 50}, 'en': {'n': 50, 'identiques': 50}}}
+MISSING T2: 'delta **+26,57**'
+MISSING T2: '44,09 / EN 49,14'
+note old not found
+T2/spec updated
+  ```
+
+### 🤖 Assistant
+
+⏵ F7-ter : fiche et JSON d'activation T2 FR, notes historiques F9, pilotage et compteurs.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,json,datetime\n# T2 report note and leftovers\np=pathlib.Path('reports/rapport-traduction-rsn-t2-fr-rsn.md'); t=p.read_text()\nif 'Mise à jour F7-ter' not in t:\n old='> **Mise à jour F8 (21/12)** : FR couverture **0,6774**, nu 17,52, table 115 entrées ; … [23469 caractères tronqués]`
+
+  ```
+note old unavailable
+F7-ter JSON written
+  1266 fiches → reports/INDEX.md
+  en-cours · 1853 mots · 7 sections · 4 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1269 fiche(s) · 1759 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2600 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7528 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+  journal · 79 jour(s) · 529 session(s) · 5359 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale F7-ter (tests, porte, fiches T2) et commit.
+
+- **bash** `{"command": "date '+%H:%M'; grep -n \"Mise à jour F7-ter\\|67,74\\|44,09\\|17,52\\|26,57\\|table 115\\|115 entrées\" reports/rapport-traduction-rsn-t2-fr-rsn.md | head -20\npython3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/ … [498 caractères tronqués]`
+
+  ```
+17:13
+4:> **Mise à jour F8 (21/12)** : FR couverture **0,6948**, nu 17,52, table 115 entrées ; EN inchangé ; voir [`rapport-fr-rsn-fermes-fr.md`](rapport-fr-rsn-fermes-fr.md).
+5:> **Mise à jour F7-ter (21/12)** : morphologie FR par défaut dans T2 FR → couverture **0,6948**, sémantique **44,14**, nu 17,53, delta 26,61, table 120 entrées ; EN inchangé ; voir [`rapport-fr-rsn-lex-fr-ter.md`](rapport-fr-rsn-lex-fr-ter.md).
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M reports/fr-rsn-t2.json
+ M reports/rapport-fr-rsn-lex-fr-bis.md
+ M reports/rapport-fr-rsn-rendement-bis.md
+ M reports/rapport-fr-rsn-rendement.md
+ M reports/rapport-traduction-rsn-t2-fr-rsn.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+ M tools/t
+… [153 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la note F8 de la fiche T2, horodatage, et commit F7-ter.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-traduction-rsn-t2-fr-rsn.md'); t=p.read_text()\nt=t.replace('> **Mise à jour F8 (21/12)** : FR couverture **0,6948**, nu 17,52, table 115 entrées ; EN inchangé ; voir [`rapport-fr-rsn-fermes-fr.md`](rapport-fr-rsn-fermes- … [2841 caractères tronqués]`
