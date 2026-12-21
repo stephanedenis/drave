@@ -53169,3 +53169,292 @@ pas   5950 · perte 1.0196 · PPL val 3.061 · 4396 s
 ⏵ Corpus P0 modèle complet : 6 prompts, écart variante max 1,14e-5 ≤ bruit base 1,53e-5 ; je mets à jour fiche/en-cours et committe
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('reports/bloc-fonctionnel-modele-complet.json'); d=json.loads(p.read_text())\nc=json.load(open('work/autonomie-1220/modele-complet-corpus.json'))\nd['chiffres']['corpus_n_prompts']=c['n_prompts']\nd['chiffres']['corpus_ecart_variante … [3756 caractères tronqués]`
+
+  ```
+en-cours · 1717 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1238 fiche(s) · 1715 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[s/v7 172d7c8e3] P0 MODÈLE COMPLET — A/B corpus 6 prompts (1 à 31 octets, UTF-8) : écart variante Rust vs Python dense max 1,1444e-5 ≤ bruit f32 de base 1,5259e-5 ; ok true ; 1 238 fiches / 1 715 JSON (inchangé)
+ 16 files changed, 555 insertions(+), 37 deletions(-)
+To github.com:stephanedenis/drave.git
+   833ba4652..172d7c8e3  s/v7 -> s/v7
+## s/v7...origin/s/v7
+ M tools/r31_sft.py
+ M tools/tests/test_r31_supervision.py
+22:59:40
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 24k en éval externe (reel 16/61 F1 0,5366, naturel 48/300 F1 0,4673), N2 40k vers 6 500/8 000 ; j'attends la fin ~23:20–23:30
+
+- **bash** `{"command": "sleep 500; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train.log; echo '--- GPU'; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,nohead … [146 caractères tronqués]`
+
+  ```
+23:08:07
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   6900 · perte 0.9628 · PPL val 3.040 · 5099 s
+pas   6950 · perte 1.0150 · PPL val 3.037 · 5136 s
+--- GPU
+0, 7773 MiB, 100 %
+1, 13295 MiB, 98 %
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 40k à 6 950/8 000, N1 eval externe en cours ; j'attends ~23:18 pour lancer R31 curriculum sur GPU1 dès libération
+
+- **bash** `{"command": "sleep 480; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; ls work/autonomie-1220/n1-24k/.done 2>/dev/null || true; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train.log; echo '--- GPU'; nvidia-smi --query- … [209 caractères tronqués]`
+
+  ```
+23:16:15
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   7600 · perte 0.9634 · PPL val 3.038 · 5616 s
+pas   7650 · perte 0.9928 · PPL val 3.038 · 5653 s
+--- GPU
+1772412, /home/stephane/gpu-env/bin/python, 6662 MiB
+1856309, /home/stephane/gpu-env/bin/python, 5992 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 eval externe fini à 23:11:52 ; gabarits en cours, N2 à 7 650/8 000 ; je lance R31 curriculum dès que N1 libère GPU1
+
+- **bash** `{"command": "sleep 130; date +%T; cat work/autonomie-1220/n1-24k/status.log; ls work/autonomie-1220/n1-24k/.done 2>/dev/null || true; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train.log; nvidia-smi --query-compute-apps=pid,process_name,u … [183 caractères tronqués]`
+
+  ```
+23:18:33
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+eval template_random rc=0 23:18:16
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   7750 · perte 0.9764 · PPL val 3.034 · 5727 s
+pas   7800 · perte 0.9774 · PPL val 3.044 · 5764 s
+1772412, /home/stephane/gpu-env/bin/python, 6662 MiB
+1860638, /home/stephane/gpu-env/bin/python, 5050 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ N1 gabarit random fini ; lexical et N2 40k se terminent vers 23:20 ; je lance ensuite R31 curriculum sur GPU1
+
+- **bash** `{"command": "sleep 150; date +%T; cat work/autonomie-1220/n1-24k/status.log; ls work/autonomie-1220/n1-24k/.done 2>/dev/null || true; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -3 work/autonomie-1220/n2-large-40k/train.log; tail -2 work/autonomie-1220/n2-large-40k/mesure.lo … [244 caractères tronqués]`
+
+  ```
+23:21:07
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+eval template_random rc=0 23:18:16
+--- N2
+sft large 40k 2026-12-20 21:41:47
+train rc=0 2026-12-20 23:20:36
+ "sha256_drvm": "59334056cb82418bbe2b06dfc5782b6c86fc26269c49883af8f2cbaf90b995b3",
+ "duree_s": 5919.1452605724335
+}
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,7087   (14.9 s)
+1862775, /home/stephane/gpu-env/bin/python, 4248 MiB
+1860638, /home/stephane/gpu-env/bin/python, 7430 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 40k entraînement fini (5 919 s), val 1024 = 2,7087 (progrès vs 32k 2,7280) ; j'attends N1 lexical puis lance R31 curriculum
+
+- **bash** `{"command": "sleep 100; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; ls work/autonomie-1220/n1-24k/.done 2>/dev/null || true; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; cat work/autonomie-1220/n2-large-40k/mesure.log 2>/dev/null | tail -20; echo '--- gpu'; … [232 caractères tronqués]`
+
+  ```
+23:22:55
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+eval template_random rc=0 23:18:16
+--- N2
+sft large 40k 2026-12-20 21:41:47
+train rc=0 2026-12-20 23:20:36
+mesure rc=0 23:21:38
+courbe rc=0 23:22:01
+val val-litt rc=0 23:22:20
+val val-wiki rc=0 23:22:39
+=== PORTE N2 — perplexité RoPE à 1 024 octets sur le corpus propre ===
+  point        : work/autonomie-1220/n2-large-40k/142m_large_40k.pt (567 785 444 o)
+  sha256       : c85bae55984b1898…bbc7  (HORS RÉFÉRENCE)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre_large/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,7087   (14.9 s)
+  val   1 024 : 2,7087   (15.0 s, exécution 2)
+  test  1 024 : 2,7068   (14.9 s)
+  perm. 1 024 : 436,7137   (15.1 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test SOUS le val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ⚠️  t
+… [289 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 40k : val 2,7087 / test 2,7068 (progrès, test≤val), val appariée en cours ; j'attends N1 lexical (≈1 min) puis lance R31 curriculum
+
+- **bash** `{"command": "sleep 60; date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; ls work/autonomie-1220/n1-24k/.done 2>/dev/null || true; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; ls work/autonomie-1220/n2-large-40k/.done 2>/dev/null || true; nvidia-smi --query-comput … [195 caractères tronqués]`
+
+  ```
+23:24:04
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+eval template_random rc=0 23:18:16
+--- N2
+sft large 40k 2026-12-20 21:41:47
+train rc=0 2026-12-20 23:20:36
+mesure rc=0 23:21:38
+courbe rc=0 23:22:01
+val val-litt rc=0 23:22:20
+val val-wiki rc=0 23:22:39
+val val-mix rc=0 23:22:58
+work/autonomie-1220/n2-large-40k/.done
+1860638, /home/stephane/gpu-env/bin/python, 7430 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 40k est terminé ; je vérifie le processus GPU1 restant et l'éval lexicale N1 avant de lancer R31 curriculum
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,pcpu,pmem,cmd | awk '/n1_neural_rsn|n2ac|eval_longueurs/ && !/awk/ {print}'; echo '--- N1 logs'; ls -l work/autonomie-1220/n1-24k/ | tail -12; tail -5 work/autonomie-1220/n1-24k/q28_24k_template_lexical.log 2>/dev/null; echo '--- GPU1'; nvidia-smi --query-gpu=index … [195 caractères tronqués]`
+
+  ```
+1860638 1824408       05:57  101  0.7 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/autonomie-1220/n1-24k/q28_nat10_40k_20x_24k.pt --data work/n1-neural/corpus_grand/test_lexical.jsonl --json work/autonomie-1220/n1-24k/q28_24k_template_lexical.json --device cuda --max-octets 320
+--- N1 logs
+-rw-r--r--. 1 stephane stephane       224 20 déc 23:11 q28_24k_externe.log
+-rw-r--r--. 1 stephane stephane      5379 20 déc 22:53 q28_24k_naturel.json
+-rw-r--r--. 1 stephane stephane       224 20 déc 22:53 q28_24k_naturel.log
+-rw-r--r--. 1 stephane stephane      4063 20 déc 22:45 q28_24k_reel64.json
+-rw-r--r--. 1 stephane stephane       217 20 déc 22:45 q28_24k_reel64.log
+-rw-r--r--. 1 stephane stephane         0 20 déc 23:18 q28_24k_template_lexical.log
+-rw-r--r--. 1 stephane stephane      4307 20 déc 23:18 q28_24k_template_random.json
+-rw-r--r--. 1 stephane stephane       233 20 déc 23:18 q28_24k_template_random.log
+-rw-r--r--. 1 stephane stephane 567786439 20 déc 22:45 q28_nat10_40k_20x_24k.pt
+-rw-r--r--. 1 stephane stephane      5008 20 déc 22:45 q28_nat10_40k_20x_24k.pt.json
+-rw-r--r--. 1 stephane stephane      3129 20 déc 22:45 sft.log
+-rw-r--r--. 1 stephane s
+… [95 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 terminé libère GPU0 ; je libère son claim et lance R31 curriculum sur GPU0 pendant que N1 lexical finit sur GPU1
+
+- **bash** `{"command": "sed -i 's/CUDA_VISIBLE_DEVICES=1/CUDA_VISIBLE_DEVICES=0/' work/autonomie-1220/lancer_r31_curriculum.sh; python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n2-large-40k 2>&1 | tail -2; python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc … [1138 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n2-large-40k
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / r31-curriculum
+pid=1864248
+r31 curriculum 2026-12-20 23:24:25
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+--- N2 results
+mesure keys ['porte', 'version', 'date_utc', 'duree_s', 'mode', 'commande', 'reference_active', 'archive', 'checkpoint', 'corpus', 'metre', 'mesures', 'durees_s', 'controles', 'seuils', 'verdict', 'limites']
+resultats {"porte": "porte-n2", "version": 2, "date_utc": "2026-12-21T04:21:38+00:00", "duree_s": 61.6, "mode": "mesure", "commande": "tools/porte-n2.sh work/autonomie-1220/n2-large-40k/142m_large_40k.pt --mode mesure --json work/autonomie-1220/n2-large-40k/mesure.json", "reference_active": {"nom": "active", "pt": "work/n2-clean-nuit/142m_rope_8k.pt", "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f", "octets": 567785178, "parametres": 141935400, "window": 512, "positions": "rope", "corpus": "data/corpus_propre/train.txt", "val_1024": 2.6835, "test_1024": 2.7368, "tolerance": 0.01}, "archive": {"nom": "archive", "pt": "work/n2ac/propre512-8k.pt", "sha256": "37c5673
+… [1165 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N2 40k : val 2,7087 / test 2,7068, appariée 2,846/2,695/2,808 ; je vérifie N1 lexical et prépare la fiche N2 40k
+
+- **bash** `{"command": "date +%T; echo '--- N1'; cat work/autonomie-1220/n1-24k/status.log; ls work/autonomie-1220/n1-24k/.done 2>/dev/null || true; ps -eo pid,etime,pcpu,cmd | awk '/n1_neural_rsn.py eval/ && !/awk/ {print}'; tail -3 work/autonomie-1220/n1-24k/q28_24k_template_lexical.log 2>/dev/null; echo '-- … [861 caractères tronqués]`
+
+  ```
+23:24:43
+--- N1
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+eval template_random rc=0 23:18:16
+1860638       06:26  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/autonomie-1220/n1-24k/q28_nat10_40k_20x_24k.pt --data work/n1-neural/corpus_grand/test_lexical.jsonl --json work/autonomie-1220/n1-24k/q28_24k_template_lexical.json --device cuda --max-octets 320
+--- N2 mesure
+mesures {"val": 2.7087, "val_bis": 2.7087, "test": 2.7068, "permute": 436.7137}
+durees {'val': 14.9, 'val_bis': 15.0, 'test': 14.9, 'permute': 15.1}
+controles {"determinisme": true, "permutation": {"graine": 0, "ppl": 436.7137, "seuil": 100.0, "sensible": true}, "test_superieur_val": false, "reference": null}
+verdict {'code': 0, 'seuils_appliques': False, 'non_regression': None, 'marge_non_regression': None, 'porte_chantier_atteinte': None, 'manque_chantier': None, 'anomalies': [], 'avertissements': ['test (2,7068) ≤ val (2,7087) : vérifier le split']}
+--- R31
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+--- N1 eval json
+q28_24k_reel64.json {'n': 61, 'exac
+… [393 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rédige la fiche/JSON N2 40k (val 2,7087 / test 2,7068, réf. 10 époques 2,6835/2,7368, porte 2,5 manque ~0,21) et mets à jour roadmap/en-cours
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,hashlib\nD=pathlib.Path('work/autonomie-1220/n2-large-40k')\nm=json.load(open(D/'mesure.json'))\nck=json.load(open('work/autonomie-1220/r31-curriculum/status.log').read_text() and open('/dev/null')) if False else None\nsha=hashlib.sha256((D/'142m_la … [3085 caractères tronqués]`
+
+  ```
+json ok 3049
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-40k.md", "content": "# N2 large 40k — val 2,7087 / test 2,7068 : progrès vers la référence 10 époques, porte 2,5 manque ~0,21\n\n**Ligne N2** · **Verdict** : ✅ **progrès continu** — le large poursuivi à **40 000  … [2881 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-40k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# README add N2 40k, trim one word to stay <=2800\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('## Les autres fiches — par famille','## Autres fiches — par famille')\nt=t.replace('[`R31sup`](rapport-r31-supervision.md).','[`R31sup` … [4982 caractères tronqués]`
+
+  ```
+docs N2 40k ok
+2801 reports/README.md
+--- N1 lexical
+sft n1 24k 2026-12-20 22:24:22
+sft rc=0 2026-12-20 22:45:07
+eval reel64 rc=0 22:45:49
+eval naturel rc=0 22:53:55
+eval externe rc=0 23:11:52
+eval template_random rc=0 23:18:16
+1860638       07:10 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/autonomie-1220/n1-24k/q28_nat10_40k_20x_24k.pt --data work/n1-neural/corpus_grand/test_lexical.jsonl --json work/autonomie-1220/n1-24k/q28_24k_template_lexical.json --device cuda --max-octets 320
+23:25:27
+  ```
+
+### 🤖 Assistant
+
+⏵ README à 2 801 mots : je retire un séparateur (≤2 800), valide et committe N2 40k (1 239/1 716)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); t=p.read_text().replace('## Autres fiches — par famille','## Autres fiches par famille'); p.write_text(t)\nPY\nwc -w reports/README.md; python3 tools/index_reports.py >/dev/null; python3 tools/verifie_en_cours.py; py … [1088 caractères tronqués]`

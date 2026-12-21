@@ -1,0 +1,94 @@
+{
+ "schema": "drave.n2-large-40k",
+ "version": 1,
+ "date": "2026-12-20",
+ "ligne": "N2",
+ "verdict": "progres continu — val 2,7087 / test 2,7068 (vs 32k 2,7280/2,7150) ; le test bat la reference 10 epoques (2,7368) de 0,0300, la val reste au-dessus (2,6835) de 0,0252 ; val appariee litt 2,8461 (mieux), wiki 2,695 et mix 2,8083 (legerement degrades vs 32k) ; porte 2,5 manque ~0,2087 ; test<=val signale",
+ "question": "poursuivre le large de 8 000 pas depuis 32k (2,7280/2,7150) rapproche-t-il la val de la reference 10 epoques (2,6835) et de la porte <2,5 sans degrader hors depot ?",
+ "prereg": {
+  "fichier": "work/autonomie-1220/prereg-n2-large-40k.md"
+ },
+ "dispositif": {
+  "outil": "work/n2ac/entrainer_rope.py",
+  "init": "work/nuit-1218/n2-large-32k/142m_large_32k.pt (optimiseur reinitialise)",
+  "corpus": "data/corpus_propre_large/ + canal",
+  "seq": 512,
+  "window": 512,
+  "lot": 8,
+  "lr": 0.0001,
+  "graine": 1,
+  "pas_supplementaires": 8000,
+  "total_pas": 40000,
+  "epochs": 5.64,
+  "gpu": "0",
+  "duree_train_s": 5919.145,
+  "checkpoint": "work/autonomie-1220/n2-large-40k/142m_large_40k.pt",
+  "checkpoint_sha256": "c85bae55984b18985e360996c2efe15422b28379b8ab86c3c6bc95171392bbc7",
+  "drvm_sha256": "59334056cb82418bbe2b06dfc5782b6c86fc26269c49883af8f2cbaf90b995b3",
+  "eval": "porte-n2 --mode mesure, eval_longueurs --rope, val appariee litt/wiki/mix"
+ },
+ "resultats": {
+  "val": 2.7087,
+  "val_bis": 2.7087,
+  "test": 2.7068,
+  "permute": 436.7137,
+  "courbe": {
+   "L128": 3.0857,
+   "L256": 2.8917,
+   "L512": 2.788,
+   "L1024": 2.7087
+  },
+  "val_appariee": {
+   "litt": 2.8461,
+   "wiki": 2.695,
+   "mix": 2.8083
+  },
+  "comparaison": {
+   "32k": {
+    "val": 2.728,
+    "test": 2.715,
+    "appariee": [
+     2.8562,
+     2.6846,
+     2.7977
+    ]
+   },
+   "24k": {
+    "val": 2.7709,
+    "test": 2.7541
+   },
+   "reference_10ep": {
+    "val": 2.6835,
+    "test": 2.7368
+   },
+   "reference_1ep": {
+    "val": 3.1656,
+    "test": 3.1683
+   },
+   "ecart_val_ref10": 0.0252,
+   "ecart_test_ref10": -0.03,
+   "manque_porte_2_5": 0.2087
+  }
+ },
+ "controles": {
+  "determinisme": "val == val bis (2,7087)",
+  "permutation": 436.7137,
+  "permutation_seuil": 100.0,
+  "test_superieur_val": false,
+  "avertissements": [
+   "test (2,7068) ≤ val (2,7087) : vérifier le split"
+  ],
+  "3mo": "2 graines 3,58/3,64 pires",
+  "meme_graine_lr_code_que_24k/32k": true
+ },
+ "conclusion": "progression reelle (val -0,0193, test -0,0082 vs 32k) et test sous la reference 10 epoques ; mais val encore 0,0252 au-dessus de 2,6835 et porte 2,5 manque ~0,21 ; wiki/mix appariees legerement degradees ; test<=val persiste",
+ "limites": [
+  "une graine, un lr, reprise des poids sans etat d optimiseur, pas de curriculum, test<=val non resolu, PPL != lecture, eval appariee echantillons 180 ko"
+ ],
+ "prochaine_action": "poursuivre 48k/curriculum ou verifier le split test<=val ; viser la val 2,6835 puis la porte <2,5",
+ "fichiers": [
+  "reports/rapport-n2-large-40k.md",
+  "reports/n2-large-40k.json",
+  "work/autonomie-1220/n2-large-40k/"
+ ]
+}

@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**24 commits** · **5 session(s)** · **6 thème(s)**
+**25 commits** · **5 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,7 +15,7 @@
 | docs | 3 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 6 | [mesures.md](mesures.md) |
-| modele | 2 | [modele.md](modele.md) |
+| modele | 3 | [modele.md](modele.md) |
 | portes | 6 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -23,7 +23,7 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `38c7e53b-fd13-4c30-882e-34cc35c01892` | Réponds simplement: OK | 2026-12-20 17:57 | 0.0 h | [rapport](../sessions/38c7e53b-fd13-4c30-882e-34cc35c01892/rapport.md) · [digest](../sessions/38c7e53b-fd13-4c30-882e-34cc35c01892/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 61.5 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 62.0 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 34.2 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 | `dac51306-af09-4c7d-8502-d93a26a212f0` | Analyse les deux photos haute | 2026-12-20 15:21 | 0.0 h | [rapport](../sessions/dac51306-af09-4c7d-8502-d93a26a212f0/rapport.md) · [digest](../sessions/dac51306-af09-4c7d-8502-d93a26a212f0/digest.md) |
 | `dcb05e37-4279-4184-8f2d-008460d9323e` | Regarde l'image /tmp/ppics/top_small.jpg | 2026-12-20 16:37 | 0.0 h | [rapport](../sessions/dcb05e37-4279-4184-8f2d-008460d9323e/rapport.md) · [digest](../sessions/dcb05e37-4279-4184-8f2d-008460d9323e/digest.md) |
@@ -56,6 +56,7 @@
 | 21:50 | `a019f8480` | P0 NATIF + PORTE 115 — profil natif événementiel creux (listes des non-nuls) : A/B réel MLP 224→2304→224 écart 0,0, SHA de trace identique au matriciel, rejeu identique ; porte-bloc-fonctionnel.sh verte 4,1 s (P1–P6, 7 tests Rust ciblés, 18 Python P0) ; 1 236 fiches / 1 713 JSON ; 115 portes |
 | 22:26 | `e219fed83` | P0 MODÈLE COMPLET — Native::open/Native::ffn intègrent un bloc fonctionnel b0 (FFN dense ffn_up/ffn_down, tenseurs bf.b0.*) ; variante DRVM 51,4 Mo, 256 logits vs référence Python dense écart max 9,5e-6 (bruit f32 de base), écart vs base 3,20 (FFN dense ≠ routé k-WTA), GGUF toujours refusé ; 181 tests Rust, 19 Python P0 ; 1 237 fiches / 1 714 JSON |
 | 22:31 | `833ba4652` | R31 SUPERVISION + REFUS CONDITIONNÉ — contenu 2x, refus 2x, pénalité p_code 0,1 : seed1 10/24 72/72 0 code cible (corrige le code hors gist), seed2 8/24 71/72 (typo inconnnu, 0 code), resumer contenu 0/6 → mitigé, pas de gain reproductible ; options r31_sft + 3 tests CPU ; 1 238 fiches / 1 715 JSON |
+| 22:55 | `172d7c8e3` | P0 MODÈLE COMPLET — A/B corpus 6 prompts (1 à 31 octets, UTF-8) : écart variante Rust vs Python dense max 1,1444e-5 ≤ bruit f32 de base 1,5259e-5 ; ok true ; 1 238 fiches / 1 715 JSON (inchangé) |
 
 ## Le récit de la journée (écrit à la main)
 

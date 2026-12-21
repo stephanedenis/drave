@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-20, 22 h 55 HNE (P0 corpus 6 prompts ; R31 supervision mitigé ; 1 238 fiches / 1 715 JSON)**
+**Mis à jour : 2026-12-20, 23 h 30 HNE (N2 40k val 2,7087/test 2,7068 ; P0 corpus ; 1 239 fiches / 1 716 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -28,7 +28,7 @@
 - **Ambition** : documents vivants courts et exacts, décisions techniques écrites.
 - **Stratégie** : archiver les détails, référencer les fiches, valider par les portes Drave.
 - **Objectif final** : suites immédiates mesurées/écrites/committées, prochaine action unique par programme.
-- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur + **profils exécutables `matriciel` et `natif` Rust (tenseurs `bf.*`, trace/rejeu DRVF v4 de surface SHA identique, A/B réel écart 0,0 pour les deux, porte shell P1–P6 verte 4,1 s, 115 portes, 181 tests Rust, 18 Python P0)** ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seule 2 graines 8/24, 72/72, 0 code ; **+57 docs : 9/24+9/24, 72/72, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code émis, seed2 9/24 72/72 → mitigé** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code → négatif** ; **supervision contenu 2x + refus conditionné : seed1 10/24 72/72 0 code, seed2 8/24 71/72 (typo), resumer 0/6 → mitigé** ; N1 20× **8k 2 graines (16/61 F1 0,5225 ; 14/61 F1 0,5165) + 16k 2 graines (reel 19/61 F1 0,5358 et 18/61 F1 0,560 ; nature 48/45 ; externe 51/53 ; gabarits 99,0–99,5/95,0–96,0 %) → réplication positive 2 graines, 50 % exact loin** ; N2 large **32k : val 2,7280 / test 2,7150, val appariée 2,86/2,68/2,80** (test bat réf. 10 époques 2,7368, val au-dessus) ; **hors-ligne H : porte verte, harnais 9 outils, banc 12 tâches (30B 11/12), 30B et bout en bout sous unshare, emballage/démo/manifeste** ; A5.4 reporté.
+- **Ce qu'elle fait** : P0 DRVM + A/B MLP réel (×6,24) + `Bloc`/garde moteur + **profils exécutables `matriciel` et `natif` Rust (tenseurs `bf.*`, trace/rejeu DRVF v4 de surface SHA identique, A/B réel écart 0,0 pour les deux, porte shell P1–P6 verte 4,1 s, 115 portes, 181 tests Rust, 18 Python P0)** ; P1 ring hôte (5 hops bit-exact, 12/12 négatifs) ; A6.2 politique quantifiée ; R31 ablation neg seule 2 graines 8/24, 72/72, 0 code ; **+57 docs : 9/24+9/24, 72/72, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code émis, seed2 9/24 72/72 → mitigé** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code → négatif** ; **supervision contenu 2x + refus conditionné : seed1 10/24 72/72 0 code, seed2 8/24 71/72 (typo), resumer 0/6 → mitigé** ; N1 20× **8k 2 graines (16/61 F1 0,5225 ; 14/61 F1 0,5165) + 16k 2 graines (reel 19/61 F1 0,5358 et 18/61 F1 0,560 ; nature 48/45 ; externe 51/53 ; gabarits 99,0–99,5/95,0–96,0 %) → réplication positive 2 graines, 50 % exact loin** ; N2 large **32k : 2,7280/2,7150** ; **40k : val 2,7087 / test 2,7068, appariée 2,846/2,695/2,808** (test bat réf. 10 époques 2,7368, val au-dessus de 0,0252, porte 2,5 manque ~0,21) ; **hors-ligne H : porte verte, harnais 9 outils, banc 12 tâches (30B 11/12), 30B et bout en bout sous unshare, emballage/démo/manifeste** ; A5.4 reporté.
 - **Ce que font les autres** : session FPGA A5.4 ci-dessus (reportée) ; session Coût en pause (Windows).
 - **Prochaine action** : P0 trace/rejeu surface modèle + A/B corpus/GPU (GGUF refusé documenté) ; R31 checkpoints/curriculum ; N2 40k (en cours) ; N1 24k (en cours) ; A5.4 reporté.
 - **Bloquants** : aucun.
@@ -36,7 +36,7 @@
 
 ## Ce qui est en cours
 
-- **Maintenant** : P0 profils `matriciel`/`natif` + porte shell verte (A/B réel écart 0,0, 115 portes) ; P1 ring 5 hops ; A6.2 politique quantifiée ; R31 supervision mitigé → checkpoints/curriculum ; N1 16k 2 graines répliqué (reel 19/61 et 18/61, 50 % loin) ; N2 32k 2,7280/2,7150, **40k en cours** ; hors-ligne H : 30B + harnais bout en bout (11/12) ; passe 114 portes : 109 vertes, 2 tolérées, 3 corrigées ([roadmap](roadmap.md)).
+- **Maintenant** : P0 profils `matriciel`/`natif` + porte shell verte (A/B réel écart 0,0, 115 portes) ; P1 ring 5 hops ; A6.2 politique quantifiée ; R31 supervision mitigé → checkpoints/curriculum ; N1 16k 2 graines répliqué (reel 19/61 et 18/61, 50 % loin) ; N2 32k 2,7280/2,7150 ; **40k val 2,7087/test 2,7068** ; hors-ligne H : 30B + harnais bout en bout (11/12) ; passe 114 portes : 109 vertes, 2 tolérées, 3 corrigées ([roadmap](roadmap.md)).
 - **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel` dense et `natif` creux, trace/rejeu DRVF v4 de surface SHA identique, refus nommés, porte verte 4,1 s (P1–P6) ; `Native::open` intégré au modèle complet (variante `b0` FFN dense, 256 logits écart 9,5e-6, GGUF refusé) ; A/B MLP 0,0 ; corpus 6 prompts modèle (1,14e-5 ≤ bruit 1,53e-5) ; 181 tests Rust + 19 Python P0 ([porte/natif](../../reports/rapport-bloc-fonctionnel-porte-natif.md), [modèle](../../reports/rapport-bloc-fonctionnel-modele-complet.md)) ; reste trace modèle, GGUF, A/B corpus/GPU.
 - **Hors-ligne (H) — fait 20/12** : porte verte sous `unshare -rn` (réseau externe bloqué, sockets produit interdites, CLI/drave inspect/harnais + 0,6 B local) ; **30 B et harnais+0,6B/30B auto-démarrés vérifiés sous `unshare -rn`** (lecture `note.md`, réponse correcte, externe bloqué) ; harnais 9 outils allowlistés/sandbox/trace SHA ; banc 12 tâches : oracle 12/12, vide 0/12, 0,6B 4/12, 30B 11/12 ([notice](../produit/hors-ligne.md), [porte](../../reports/rapport-hors-ligne-porte.md), [harnais](../../reports/rapport-harnais-local.md)).
 - **A5.4 — reporté (décision humaine 19/12)** : horloge 312,5 MHz, loopback 4/4, 3 liens DAC, NIC 0/2 ; P2-lite MLP int8 413 M20K (21 %), 3,25 µs, erreur 1,26–1,33 % ; tuile M2/M3 bit-exact, 1 115/1 119 ALM, 40 DSP, 9/66 M20K, 224/221 MHz ; lien 40G en attente d'intervention NIC/AOC/optique ([plan FPGA](../implantation/plan-blocs-fpga.md)).
@@ -50,7 +50,7 @@
 |---|---|---|
 | portes | **115** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1238** / **1715** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1239** / **1716** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **166** | `docs/**/*.md` |
 | dernière passe complète | **20/12 14 h 52 → 16 h 57** : 114 portes, 109 vertes, 2 tolérées + 3 transitoires corrigées/rejouées vertes | `work/portes-1220-14h52/registre.txt` (local) |
 
@@ -60,13 +60,13 @@
 |---|---|---|---|
 | **A — le moteur** | A1–A8 mesurés ; P0 `Bloc`/garde + **profils `matriciel`/`natif` Rust** + **porte shell P1–P6 (115 portes)** + **intégration `Native::open` modèle complet** (logits 9,5e-6) + A/B MLP réel ; A5.4 4/4 loopback, 3 liens DAC, NIC 0/2, P2-lite/M2-M3 ; A6.2 ÷10 local + politique quantifiée | **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **A5.4 reporté** (NIC/AOC/optique, intervention matérielle) ; **A6.2** robustesse/30B ; **A3.4** runtime Colab | [A](roadmap-a-moteur.md) |
 | **B — l'intelligence** | étage 1 : R0.7, B1–B12, I13 ; étage 2 : B13 partiel | **B10.3** encodeur ; **B13** T15/T132/T133 | [B](roadmap-b-intelligence.md) |
-| **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 20× **8k 2 graines (16/61, 14/61) + 16k 2 graines (19/61 F1 0,5358 ; 18/61 F1 0,560 ; nature 48/45 ; externe 51/53 ; gabarits 99,0–99,5/95,0–96,0 %) — répliqué** ; **N2 large 32k : 2,7280/2,7150, val appariée 2,86/2,68/2,80 (test bat réf. 10 époques)** | **N1** lr/contrastif ou 24k (50 % exact loin, 30,3 %) ; **N2** 40k/curriculum (porte 2,5 manque ~0,22, test≤val), 3mo épuisé ; **N4** zéro-shot ; **N6.6f** intégration ; N5 gelé | [N](roadmap-n-natif.md) |
+| **N — le natif** | DRVM, N3, N6.6f, N6.7 clos, N4 règles couvertes ; N1 20× **8k 2 graines (16/61, 14/61) + 16k 2 graines (19/61 F1 0,5358 ; 18/61 F1 0,560 ; nature 48/45 ; externe 51/53 ; gabarits 99,0–99,5/95,0–96,0 %) — répliqué** ; **N2 large 32k : 2,7280/2,7150 ; 40k : 2,7087/2,7068, appariée 2,846/2,695/2,808 (test bat réf. 10 époques, val manque 0,0252)** | **N1** lr/contrastif ou 24k (50 % exact loin, 30,3 %) ; **N2** 40k/curriculum (porte 2,5 manque ~0,22, test≤val), 3mo épuisé ; **N4** zéro-shot ; **N6.6f** intégration ; N5 gelé | [N](roadmap-n-natif.md) |
 | **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation neg seule 2 graines : 8/24, 72/72, 0 code ; 112 o format 6/6 contenu 0/6 ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : seed1 10/24 72/72 0 code, seed2 8/24 71/72 (typo), resumer 0/6 → mitigé** | **R31** checkpoints/curriculum + supervision de copie/lecture ciblée, test ≥ 80 %, hors synthétique ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 | **H — hors-ligne** | porte hors-ligne verte ; harnais local 9 outils ; banc 12 tâches (30B 11/12, 0.6B 4/12) ; 30B et harnais bout en bout sous unshare | **H** 30B sous porte + tâches réelles variées ; **W4** qualité native | [notice](../produit/hors-ligne.md) · [bilan 8 h](../../reports/rapport-hors-ligne-8h.md) |
 
 ## Ce qui reste
 
-**Prochaine action** : **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **R31** checkpoints/curriculum ; **N2** 40k (en cours) ; **N1** 24k (en cours) ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **P0** trace surface modèle + A/B corpus/GPU (GGUF refusé) ; **R31** checkpoints/curriculum ; **N2** 48k/curriculum ; **N1** 24k (résultats en cours) ; **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 

@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 61.5 h |
+| Durée | 62.0 h |
 | Tours | 25 |
-| Messages | 1907 |
-| Appels d'outils | 2574 |
-| Fichiers touchés | 179 |
-| Commandes | 1653 |
+| Messages | 1918 |
+| Appels d'outils | 2587 |
+| Fichiers touchés | 180 |
+| Commandes | 1665 |
 | Sous-agents | 76 |
-| Commits | 74 |
+| Commits | 75 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*161 appels d'outils.* Actions notables :
+*174 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 136 autres
+- … et 149 autres
 
 **Synthèse produite :**
 
-⏵ Corpus P0 modèle complet : 6 prompts, écart variante max 1,14e-5 ≤ bruit base 1,53e-5 ; je mets à jour fiche/en-cours et committe
+⏵ README à 2 801 mots : je retire un séparateur (≤2 800), valide et committe N2 40k (1 239/1 716)
 
 ## 3. Travail accompli
 
@@ -1270,6 +1270,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-curriculum.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_curriculum.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/eval_val_controles.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-large-40k.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1392,7 +1393,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1613 autres
+- … et 1625 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1614,4 +1615,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - P0 MODÈLE COMPLET — Native::open/Native::ffn intègrent un bloc fonctionnel b0 (FFN dense ffn_up/ffn_down, tenseurs bf.b0.*) ; variante DRVM 51,4 Mo, 256 logits 
 - R31 SUPERVISION + REFUS CONDITIONNÉ — contenu 2x, refus 2x, pénalité p_code 0,1 : seed1 10/24 72/72 0 code cible (corrige le code hors gist), seed2 8/24 71/72 (
 - P0 MODÈLE COMPLET — A/B corpus 6 prompts (1 à 31 octets, UTF-8) : écart variante Rust vs Python dense max 1,1444e-5 ≤ bruit f32 de base 1,5259e-5 ; ok true ; 1 
+- N2 LARGE 40K — val 2,7087 / test 2,7068 (vs 32k 2,7280/2,7150) : le test bat la référence 10 époques (2,7368) de 0,0300, la val reste au-dessus (2,6835) de 0,02
 
