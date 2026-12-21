@@ -7,25 +7,27 @@
 | Identifiant | `2f12a41b-3b0a-4a66-9db7-d69d5f780dff` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 09:44 |
-| Durée | 0.6 h |
-| Tours | 1 |
-| Messages | 119 |
-| Appels d'outils | 166 |
-| Fichiers touchés | 4 |
-| Commandes | 147 |
+| Durée | 0.9 h |
+| Tours | 2 |
+| Messages | 170 |
+| Appels d'outils | 232 |
+| Fichiers touchés | 7 |
+| Commandes | 206 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — continue
 
+**Tour 2** — continue
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — continue
 
-*166 appels d'outils.* Actions notables :
+*170 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Inspect repo status and recent commits
@@ -41,11 +43,49 @@
 - bash — Inspect works metadata and newer reports
 - bash — List recent reports and Panini verified corpus
 - bash — Inspect livres-traductions metadata JSON
-- … et 141 autres
+- … et 144 autres
 
 **Synthèse produite :**
 
-Next I will commit the staged T0 deliverables, then read back the commit summary and working-tree status.
+⏵ T0 livré, validé et commité — banc Gutenberg au paragraphe figé
+
+**Commit** : `dbed8db06` — `T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON`.
+
+**Ce qui est acquis**
+- **Inventaire** : 17 œuvres / 39 fichiers / 4 langues (`en, fr, de, es`) ; **16 paires** (12 en→fr, 1 en→es, 3 en→de) + **1 paire bloquée** (Dracula en→fr, `dracula_fr.txt` est un autre texte anglais) ; versions manquantes/partielles nommées (Monte-Cristo FR tome I 31/117, Crime ES 40 vs EN 41, préface Roméo, appareil Bovary, Vingt mille lieues EN abrégé, bel-ami partiel écarté).
+- **Alignement** : Gale-Church au paragraphe + n-grammes de caractères rares (3–4, df ≤ 30, λ = 20, sans modèle ni réseau) ; **26 321 paires 1:1** ; validation sur n-grammes tenus à l'écart + nombres + mélange ; échantillon 32 paires : **31/32 exactes**.
+- **Splits** : par chapitre/bloc, graine 20261221 : **17 886 train / 2 711 val / 5 724 test** ; **10 doublons exacts + 1 quasi-doublon retirés du train**, **fuite exacte résiduelle 0**.
+- **Plancher chrF copie source** (test) : **macro banc V1 23,01** (15 paires ; 19,49–28,00), micro 23,61, inverse 23,66, **référence décalée 14,69**, sortie vide 0. `pride_prejudice_en-de` est **exploratoire** (traduction allemande libre de 1830, alignement instable), hors macro.
+- **Rejeu** : deux exécutions complètes → même sha256 canonique `df656ad1…` ; **17 tests** passent.
+- **Portes** : `etat`, `sessions`, `tableaux`, `bloc-tableaux` vertes ; revue de documentation, journal, en-cours, schémas, budgets : verts.
+
+**Fichiers livrés** : `tools/traduction_rsn_commun.py`, `tools/traduction_rsn_t0.py`, `tools/tests/test_traduction_rsn_t0.py`, `reports/rapport-traduction-rsn-t0.md`, `reports/traduction-rsn-t0.json` ; mises à jour roadmap T, roadmap maître, R53, `en-cours`, journal et plan de session.
+
+**Prochaine action** : **T1** — pré-enregistrer puis mesurer la baseline RSN/interlingua sur le banc T0 (en→fr puis fr→en), avec contrôles surface source, langue cible permutée, paragraphes mélangés et sortie vide.
+
+### Tour 2 — continue
+
+*62 appels d'outils.* Actions notables :
+
+- bash — Check state and list RSN/interlingua tools
+- bash — Read RSN format and semantic protocol docs
+- bash — Read R52 and list interlingua/RSN reports
+- bash — List interlingua/RSN tools and functions
+- bash — Read RSN atomes analysis tool
+- bash — Read interlingua decoder and synthesis reports
+- bash — Read RSN analyzer and restitution module
+- bash — Read decomposition and V14 French modules
+- bash — Inspect interlingua and formats APIs
+- bash — Search translation/realization functions in tools
+- bash — Read word decoder and RSN comparable reports
+- bash — Read interlingua projection and actions
+- bash — Read real interlingua corpus construction
+- bash — Read interlingua formats rendering
+- … et 46 autres
+
+**Synthèse produite :**
+
+⏵ Staging and committing the T1 baseline result.
 
 ## 3. Travail accompli
 
@@ -57,6 +97,9 @@ Next I will commit the staged T0 deliverables, then read back the commit summary
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t0.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_traduction_rsn_t0.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t0.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_traduction_rsn_t1.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t1.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -100,7 +143,7 @@ Next I will commit the staged T0 deliverables, then read back the commit summary
 - **T1** Read aligneur_litteraire alignment code
 - **T1** Check Project Gutenberg markers in all files
 - **T1** Inspect cut metadata for corpus files
-- … et 107 autres
+- … et 166 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -179,17 +222,66 @@ Next I will commit the staged T0 deliverables, then read back the commit summary
 - **T1** `markdown + test torch encodeur_reel n=90) et `n3-court` (CV 4–5 % au rejeu) corrigées`
 - **T1** `# 1 951 octets à 97,7 % d'activité, 1 096 à 50 % — mesuré). Un contrôle au démarrage ne`
 - **T1** `[still running after 60000ms; moved to background job bash-147]`
+- **T2** `- Le coût des blocs est négligeable (0,1–0,2 ms par bloc sur 12–77 jetons) ; le coût du moteur`
+- **T2** `pour octet à `identite,flou` seul et au codec ; coût moyen **4,38 ms** par bloc`
+- **T2** `**5,24 ms** contre **87,33 ms** côté Python ([fiche](../../reports/rapport-rsn-preuve-rust.md)).`
+- **T2** `écart relatif réel (4,40 %) mais **transitoire** : à 1 000 pas, le contrôle repasse, et à 30 langues l'effet se`
+- **T2** `- **batch 16, seq 384** : le GPU est à ~95 %, la mémoire à ~15 Go par carte ; le CPU ne fait qu'un fil par`
+- **T2** `one-hot déterministe, codec classique pour la surface. Le codec lit **100 %** des coups B5/B7 ; le parseur`
+- **T2** `natif typé **surapprend** (48,3 % train / 0 % validation). Fond : [`semantique-universaux.md`](semantique-universaux.md) ;`
+- **T2** `L'ancien rapport T-3 donnait exact 0/180, char 11,15 % (même ordre ; écart léger GPU/seed).`
+- **T2** `**recopier** le contenu via pointeur ; le symbolique reste 100 % fidèle et ~27× plus rapide`
+- **T2** `référence fidèle 100 %.`
+- **T2** `| **C3 corpus/gold** | [`corpus_interlingua.py`](../tools/interactions/corpus_interlingua.py) | 60 docs × 6 formats × 3 seeds = **1 080 surfaces**, 5 folds disjoints, fuite=0 ; chutes négatives 1,0 / `
+- **T2** `| **C5 Panini hub** | [`panini_hub.py`](../tools/interactions/panini_hub.py) | index 3 303 o reconstruit/vérifié, 6 requêtes [4,2,1,1,2,0], 24 projections 100 % fidèles, export 4 046→4 233 o (**non co`
+- **T2** `- **C5c Panini hub** : **FUSE réel** (montage 102,1 ms, 4/4 objets, 18 fichiers/4 142 o, fidélité`
+- **T2** `100 %, démontage rc=0 sans résidu, refus nommé `FUSE_INDISPONIBLE`) ; **persistance verrouillée**`
+- **T2** `processus × 3 annotations → 6/6 sans perte) ; tests 9 (0,58 s).`
+- **T2** `fit moyen 115 ms, mesure 3 seeds 33,7 s ; contrôles négatifs tous vrais.`
+- **T2** `(46 Mo, 11,8 M params, 6 blocs, d_model 224, bytes) chargé en torch CUDA ; **parité torch/numpy`
+- **T2** `(6 formats), CUDA, 15 époques, 56 s ; **exact test 0/180 = 0,0** (char accuracy 11,15 %,`
+- **T2** `similarité 19,46 %) contre **symbolique `formats.rendre` 180/180 = 1,0 en 8,6 ms** → négatif`
+- **T2** `surfaces permutées char 3,21 %, cible aléatoire 0,51 %, refus nommés.`
+- **T2** ``work/n2h/base-propre.drvm` (47,3 Mo, 6 blocs, 8 experts, top-2) + `data/corpus_en_val.txt``
+- **T2** `"""MRR vectorisé par blocs : la version O(n²) avec 2 000 tests × 100 permutations`
+- **T2** `| **la couverture** (phrases avec ≥ 1 prédication) | **19/20 = 95,0 %** | une phrase sans syntagme n'en a pas |`
+- **T2** `- **20 phrases** n'est pas un banc : la couverture 95 % est un **démarrage**, pas une preuve. Le`
+- **T2** `2. `corpus_actions()` : 12 actions canoniques × 3 surfaces (`actions._surfaces`), exemples`
+- **T2** `4. `exemples_actions_stratifies()` : depuis `corpus_actions()` (12 actions × 3 surfaces),`
+- **T2** `"""Corpus sémantique : n documents × 6 formats, bruités, étiquetés, 5 folds."""`
+- **T2** `le rapport de normes va de ×6 à ×100 selon la couche ; avec, il tombe entre`
+- **T2** `| **M5** contexte | `source`, ordre 1, split 80/20 par partie, 160 parties test | **18,70 %** (majoritaire 6,49 %) ; surprise **2,423** vs **3,539** |`
+- **T2** `| **M5** sans contexte | même split | **12,60 %** ; surprise **3,112** |`
+- **T2** `| **M6** | conjonction 88 essais | **94,32 %** (base 75 %) |`
+- **T2** `| **M6** | tâche sens/langue 792 essais | **94,95 %** (base 50 %), commutation 0 |`
+- **T2** `| **M8** | prototypes sur les 528 épisodes (non tenus à l'écart) | champs **96,14 %**, exact **57,95 %**, 7 prototypes |`
+- **T2** `| **M9** | M1 sans contexte | **70,83 %** |`
+- **T2** `- **M8** est mesuré **sur les épisodes stockés** : 57,95 % d'exact ne dit rien de la généralisation ;`
+- **T2** `> verdict au `sha256` du document. **18/18 contrôles**. Coût moyen du bloc : **4,38 ms**.`
+- **T2** `séparé `tools/bloc_preuve.py` (42/42, 36/36, 4,27 ms). Il fallait **brancher le bloc `preuve``
+- **T2** `| coût moyen du bloc `preuve` dans le moteur (42 entrées) | **4,384 ms** (juge seul : 3,902 ms ; `eq(2,2)` : 0,09 ms) |`
+- **T2** `| coût CLI `rsn_blocs.py --preuve` / `drvm_infere.py --rsn-preuve` | 83 ms / 159 ms (chargement noyau inclus) |`
+- **T2** `| 1 | 30 | `4cfe5c1924e9406d` | oui | oui | `accepte`/`OK` | oui | 0,150 ms |`
+- **T2** `| 2 | 77 | `47651c6ee79ca626` | oui | oui | `accepte`/`OK` | oui | 0,181 ms |`
+- **T2** `| 3 | 12 | `c3b414545fb15a22` | oui | oui | `accepte`/`OK` | oui | 0,129 ms |`
+- **T2** `Le coût CLI de la composition (1 160 ms) reste le **chargement du décomposeur** ; les trois`
+- **T2** `blocs coûtent 0,18–0,24 ms. **18/18 contrôles** dans `reports/rsn-preuve.json`.`
+- **T2** `41f217729 N1 24K — plateau/négatif sur l'exact réel : reel 16/61 F1 0,5366 (vs 19/61 seed1 16k, moyenne 18,5), nature 48/300 F1 0,4673, externe 55/500 F1 0,4124 (parse 498/500), gabarits 196/192 sur 2`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 
-4 sorties en erreur ou divergentes. Les premières :
+5 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : ===== vingt-mille-lieues_en-fr A 2197 B 3358 Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/traduction-rsn/exp_ancres.py", line 127, in <module>     t=
 - **T1** : [stderr] Traceback (most recent call last):   File "<stdin>", line 48, in <module>   File "/usr/lib64/python3.13/site-packages/scipy/sparse/_base.py", line 1010, in __matmul__     return self._matmul_
 - **T1** : [stderr] Traceback (most recent call last):   File "<stdin>", line 47, in <module>   File "<stdin>", line 35, in tfidf   File "/usr/lib64/python3.13/site-packages/scipy/sparse/_base.py", line 836, in 
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+- **T2** : Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", line 512, in <module>     raise SystemExit(main())                      ~~~~^^  
 
 ## 6. Commits
 
 - T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 explorato
+- cat .git/hooks/pre-commit; ps -ef --forest | grep -A5 -B2 "git commit" | head -30
+- T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 1
 

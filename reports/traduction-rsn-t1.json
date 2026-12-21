@@ -1,0 +1,2480 @@
+{
+  "banc": {
+    "directions": 2,
+    "manifeste": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/traduction-rsn/bench-manifest.json",
+    "paires": [
+      "alice-au-pays-des-merveilles_en-fr",
+      "bel-ami_en-fr",
+      "crime-et-chatiment_en-es",
+      "frankenstein_en-de",
+      "germinal_en-fr",
+      "la-mare-au-diable_en-fr",
+      "le-pere-goriot_en-fr",
+      "le-rouge-et-le-noir_en-fr",
+      "madame-bovary_en-fr",
+      "metamorphosis_en-de",
+      "monte-cristo_en-fr",
+      "pride_prejudice_en-de",
+      "romeo-et-juliette_en-fr",
+      "tour-du-monde-80-jours_en-fr",
+      "trois-mousquetaires_en-fr",
+      "vingt-mille-lieues_en-fr"
+    ],
+    "sha256_canonique": "df656ad1bd046931933875cbfa6f42ce1a12c4f490c4876678c1ec024adb0a60",
+    "split": "test"
+  },
+  "controles": {
+    "langue_cible_permutee": "même pipeline avec langue_tgt=langue_src ; taux_changement_parmi_non_vides par direction",
+    "paragraphes_melanges": "chrF(sortie_pleine_i, référence_{i+1}) dans chaque direction",
+    "sortie_vide": 0.0,
+    "surface_source": "copie source = plancher par direction (colonne plancher)"
+  },
+  "controles_macro_banc_v1": {
+    "directions_avec_changement_langue_permutee": 0,
+    "directions_banc_v1": 30,
+    "directions_reference_decalee_inferieure": 28,
+    "format_ok_total": 11180,
+    "interlingua_ok_total": 11180,
+    "n_exemples_directions_v1": 11180,
+    "reference_decalee_macro_v1": 11.27,
+    "refus_rsn_total": 0,
+    "sortie_vide": 0.0,
+    "sorties_pleines_vides_total": 0,
+    "sorties_rsn_vides_total": 442,
+    "surface_source_macro_v1": 23.33,
+    "taux_changement_langue_permutee_max": 0.0
+  },
+  "date": "2026-12-21",
+  "diagnostic_langues_source": {
+    "de": {
+      "candidats_moyens": 338.86,
+      "caracteres_source_moyens": 438.7,
+      "faits_moyens": 337.25,
+      "format_ok": 283,
+      "interlingua_null": 0,
+      "interlingua_ok": 283,
+      "n": 283,
+      "predications_moyennes": 1.61,
+      "taux_refus_rsn": 0.0,
+      "taux_sorties_pleines_vides": 0.0,
+      "taux_sorties_rsn_vides": 0.3145
+    },
+    "en": {
+      "candidats_moyens": 228.27,
+      "caracteres_source_moyens": 225.0,
+      "faits_moyens": 219.3,
+      "format_ok": 5724,
+      "interlingua_null": 0,
+      "interlingua_ok": 5724,
+      "n": 5724,
+      "predications_moyennes": 8.97,
+      "taux_refus_rsn": 0.0,
+      "taux_sorties_pleines_vides": 0.0,
+      "taux_sorties_rsn_vides": 0.0379
+    },
+    "es": {
+      "candidats_moyens": 187.49,
+      "caracteres_source_moyens": 199.7,
+      "faits_moyens": 183.45,
+      "format_ok": 701,
+      "interlingua_null": 0,
+      "interlingua_ok": 701,
+      "n": 701,
+      "predications_moyennes": 4.04,
+      "taux_refus_rsn": 0.0,
+      "taux_sorties_pleines_vides": 0.0,
+      "taux_sorties_rsn_vides": 0.204
+    },
+    "fr": {
+      "candidats_moyens": 229.63,
+      "caracteres_source_moyens": 222.6,
+      "faits_moyens": 214.83,
+      "format_ok": 4740,
+      "interlingua_null": 0,
+      "interlingua_ok": 4740,
+      "n": 4740,
+      "predications_moyennes": 14.8,
+      "taux_refus_rsn": 0.0,
+      "taux_sorties_pleines_vides": 0.0,
+      "taux_sorties_rsn_vides": 0.0112
+    }
+  },
+  "fichiers_work": {
+    "echantillon": "work/traduction-rsn/t1/echantillon-t1.md",
+    "echantillon_sha256": "9a078e79c2784a47fc9a4d0ed716d829dfeb95e4bb886a7ec1519beff69855a9",
+    "prereg": "work/traduction-rsn/t1/prereg-t1.md",
+    "trace_par_exemple": "work/traduction-rsn/t1/resultats-par-exemple.jsonl",
+    "trace_sha256": "79c23c6a12a846455211c29fe8d2b9f6cd73f427ee3d9d49558b4a99a600866a"
+  },
+  "graine": 20261221,
+  "groupes_directions": {
+    "de->en": {
+      "directions": 3,
+      "n": 283,
+      "plancher_moyen": 23.17,
+      "plein_moyen": 2.4,
+      "reference_decalee_moyenne": 2.63,
+      "rsn_moyen": 1.8,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "en->de": {
+      "directions": 3,
+      "n": 283,
+      "plancher_moyen": 22.38,
+      "plein_moyen": 15.58,
+      "reference_decalee_moyenne": 14.12,
+      "rsn_moyen": 15.14,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "en->es": {
+      "directions": 1,
+      "n": 701,
+      "plancher_moyen": 19.49,
+      "plein_moyen": 11.6,
+      "reference_decalee_moyenne": 8.96,
+      "rsn_moyen": 10.8,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "en->fr": {
+      "directions": 12,
+      "n": 4740,
+      "plancher_moyen": 23.23,
+      "plein_moyen": 14.43,
+      "reference_decalee_moyenne": 10.68,
+      "rsn_moyen": 13.66,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "es->en": {
+      "directions": 1,
+      "n": 701,
+      "plancher_moyen": 19.62,
+      "plein_moyen": 8.89,
+      "reference_decalee_moyenne": 7.92,
+      "rsn_moyen": 7.88,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "fr->en": {
+      "directions": 12,
+      "n": 4740,
+      "plancher_moyen": 23.92,
+      "plein_moyen": 20.38,
+      "reference_decalee_moyenne": 13.08,
+      "rsn_moyen": 20.29,
+      "taux_changement_langue_permutee_max": 0.0
+    }
+  },
+  "groupes_directions_banc_v1": {
+    "de->en": {
+      "directions": 2,
+      "n": 149,
+      "plancher_moyen": 24.12,
+      "plein_moyen": 2.2,
+      "reference_decalee_moyenne": 2.46,
+      "rsn_moyen": 1.8,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "en->de": {
+      "directions": 2,
+      "n": 149,
+      "plancher_moyen": 23.39,
+      "plein_moyen": 16.77,
+      "reference_decalee_moyenne": 15.55,
+      "rsn_moyen": 16.47,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "en->es": {
+      "directions": 1,
+      "n": 701,
+      "plancher_moyen": 19.49,
+      "plein_moyen": 11.6,
+      "reference_decalee_moyenne": 8.96,
+      "rsn_moyen": 10.8,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "en->fr": {
+      "directions": 12,
+      "n": 4740,
+      "plancher_moyen": 23.23,
+      "plein_moyen": 14.43,
+      "reference_decalee_moyenne": 10.68,
+      "rsn_moyen": 13.66,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "es->en": {
+      "directions": 1,
+      "n": 701,
+      "plancher_moyen": 19.62,
+      "plein_moyen": 8.89,
+      "reference_decalee_moyenne": 7.92,
+      "rsn_moyen": 7.88,
+      "taux_changement_langue_permutee_max": 0.0
+    },
+    "fr->en": {
+      "directions": 12,
+      "n": 4740,
+      "plancher_moyen": 23.92,
+      "plein_moyen": 20.38,
+      "reference_decalee_moyenne": 13.08,
+      "rsn_moyen": 20.29,
+      "taux_changement_langue_permutee_max": 0.0
+    }
+  },
+  "ligne_roadmap": "T1 / R53",
+  "limites": [
+    "aucun module existant ne réalise une surface en langue cible : le décodeur RSN n1_surface.decoder rend les formes de la langue source, et l'étape interlingua n'ajoute qu'un contrat de transport/format (console-texte) ; les scores sont donc un plancher de ce qui manque (T2/T3)",
+    "n1_surface.encoder est l'heuristique linguistique existante (rôles v3), sans modèle d'apprentissage ; sa couverture par langue est rapportée dans diagnostic_langues_source",
+    "le rendu console-texte ajoute TITRE:/PARAGRAPHE: autour du texte : l'écart plein − rsn mesure ce conteneur, pas une traduction",
+    "mesure sur le split test du banc T0 uniquement, sans réglage ni sélection ; paires exploratoires Pride EN→DE rapportées à part du macro",
+    "chrF mesure la surface ; une sortie inverse (langue source) peut conserver des cognates/ponctuation sans aucun transfert de langue",
+    "le pipeline ne lit que des paragraphes 1:1 du banc T0 ; les paires 1:2/2:1 restent hors mesure"
+  ],
+  "paires": {
+    "alice-au-pays-des-merveilles_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 12.89,
+              "non_vides": 104,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.4,
+            "sortie_vide": 0.0,
+            "surface_source": 19.59
+          },
+          "couverture": {
+            "candidats_moyens": 174.32,
+            "caracteres_sortie_pleine_moyens": 107.2,
+            "caracteres_sortie_rsn_moyens": 83.3,
+            "faits_moyens": 167.58,
+            "format_ok": 104,
+            "interlingua_null": 0,
+            "interlingua_ok": 104,
+            "predications_moyennes": 6.74,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 1
+          },
+          "delta_plein_vs_rsn": 0.81,
+          "direction": "en->fr",
+          "n": 104,
+          "plancher": {
+            "ic95": [
+              18.7,
+              20.52
+            ],
+            "moyenne": 19.59
+          },
+          "plein": {
+            "delta_ic95": [
+              -7.38,
+              -6.02
+            ],
+            "delta_vs_plancher": -6.7,
+            "gagne_plancher": 0,
+            "ic95": [
+              12.09,
+              13.74
+            ],
+            "moyenne": 12.89
+          },
+          "rsn": {
+            "delta_ic95": [
+              -8.27,
+              -6.8
+            ],
+            "delta_vs_plancher": -7.51,
+            "gagne_plancher": 0,
+            "ic95": [
+              11.14,
+              13.06
+            ],
+            "moyenne": 12.08
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 18.36,
+              "non_vides": 104,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 13.34,
+            "sortie_vide": 0.0,
+            "surface_source": 20.45
+          },
+          "couverture": {
+            "candidats_moyens": 188.22,
+            "caracteres_sortie_pleine_moyens": 162.8,
+            "caracteres_sortie_rsn_moyens": 138.8,
+            "faits_moyens": 175.97,
+            "format_ok": 104,
+            "interlingua_null": 0,
+            "interlingua_ok": 104,
+            "predications_moyennes": 12.25,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 0
+          },
+          "delta_plein_vs_rsn": 0.01,
+          "direction": "fr->en",
+          "n": 104,
+          "plancher": {
+            "ic95": [
+              19.59,
+              21.39
+            ],
+            "moyenne": 20.45
+          },
+          "plein": {
+            "delta_ic95": [
+              -2.46,
+              -1.78
+            ],
+            "delta_vs_plancher": -2.1,
+            "gagne_plancher": 3,
+            "ic95": [
+              17.51,
+              19.27
+            ],
+            "moyenne": 18.36
+          },
+          "rsn": {
+            "delta_ic95": [
+              -2.52,
+              -1.74
+            ],
+            "delta_vs_plancher": -2.11,
+            "gagne_plancher": 9,
+            "ic95": [
+              17.44,
+              19.32
+            ],
+            "moyenne": 18.34
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "alice-au-pays-des-merveilles",
+      "statut": "banc_v1"
+    },
+    "bel-ami_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 14.11,
+              "non_vides": 413,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.37,
+            "sortie_vide": 0.0,
+            "surface_source": 22.38
+          },
+          "couverture": {
+            "candidats_moyens": 183.28,
+            "caracteres_sortie_pleine_moyens": 115.7,
+            "caracteres_sortie_rsn_moyens": 92.0,
+            "faits_moyens": 175.82,
+            "format_ok": 413,
+            "interlingua_null": 0,
+            "interlingua_ok": 413,
+            "predications_moyennes": 7.46,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 10
+          },
+          "delta_plein_vs_rsn": 0.96,
+          "direction": "en->fr",
+          "n": 413,
+          "plancher": {
+            "ic95": [
+              21.76,
+              23.03
+            ],
+            "moyenne": 22.38
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.87,
+              -7.74
+            ],
+            "delta_vs_plancher": -8.27,
+            "gagne_plancher": 1,
+            "ic95": [
+              13.54,
+              14.66
+            ],
+            "moyenne": 14.11
+          },
+          "rsn": {
+            "delta_ic95": [
+              -9.87,
+              -8.69
+            ],
+            "delta_vs_plancher": -9.24,
+            "gagne_plancher": 0,
+            "ic95": [
+              12.51,
+              13.77
+            ],
+            "moyenne": 13.14
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 18.86,
+              "non_vides": 413,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 12.32,
+            "sortie_vide": 0.0,
+            "surface_source": 22.77
+          },
+          "couverture": {
+            "candidats_moyens": 192.74,
+            "caracteres_sortie_pleine_moyens": 167.6,
+            "caracteres_sortie_rsn_moyens": 143.7,
+            "faits_moyens": 180.36,
+            "format_ok": 413,
+            "interlingua_null": 0,
+            "interlingua_ok": 413,
+            "predications_moyennes": 12.38,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 3
+          },
+          "delta_plein_vs_rsn": 0.37,
+          "direction": "fr->en",
+          "n": 413,
+          "plancher": {
+            "ic95": [
+              22.14,
+              23.41
+            ],
+            "moyenne": 22.77
+          },
+          "plein": {
+            "delta_ic95": [
+              -4.34,
+              -3.51
+            ],
+            "delta_vs_plancher": -3.91,
+            "gagne_plancher": 7,
+            "ic95": [
+              18.22,
+              19.5
+            ],
+            "moyenne": 18.86
+          },
+          "rsn": {
+            "delta_ic95": [
+              -4.75,
+              -3.84
+            ],
+            "delta_vs_plancher": -4.28,
+            "gagne_plancher": 16,
+            "ic95": [
+              17.78,
+              19.19
+            ],
+            "moyenne": 18.49
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "bel-ami",
+      "statut": "banc_v1"
+    },
+    "crime-et-chatiment_en-es": {
+      "directions": {
+        "en->es": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 11.6,
+              "non_vides": 701,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 8.96,
+            "sortie_vide": 0.0,
+            "surface_source": 19.49
+          },
+          "couverture": {
+            "candidats_moyens": 215.98,
+            "caracteres_sortie_pleine_moyens": 120.0,
+            "caracteres_sortie_rsn_moyens": 96.6,
+            "faits_moyens": 207.74,
+            "format_ok": 701,
+            "interlingua_null": 0,
+            "interlingua_ok": 701,
+            "predications_moyennes": 8.25,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 32
+          },
+          "delta_plein_vs_rsn": 0.79,
+          "direction": "en->es",
+          "n": 701,
+          "plancher": {
+            "ic95": [
+              19.04,
+              19.97
+            ],
+            "moyenne": 19.49
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.29,
+              -7.53
+            ],
+            "delta_vs_plancher": -7.9,
+            "gagne_plancher": 6,
+            "ic95": [
+              11.19,
+              12.02
+            ],
+            "moyenne": 11.6
+          },
+          "rsn": {
+            "delta_ic95": [
+              -9.11,
+              -8.29
+            ],
+            "delta_vs_plancher": -8.69,
+            "gagne_plancher": 8,
+            "ic95": [
+              10.36,
+              11.26
+            ],
+            "moyenne": 10.8
+          },
+          "src": "en",
+          "tgt": "es"
+        },
+        "es->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 8.89,
+              "non_vides": 701,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 7.92,
+            "sortie_vide": 0.0,
+            "surface_source": 19.62
+          },
+          "couverture": {
+            "candidats_moyens": 187.49,
+            "caracteres_sortie_pleine_moyens": 97.9,
+            "caracteres_sortie_rsn_moyens": 76.5,
+            "faits_moyens": 183.45,
+            "format_ok": 701,
+            "interlingua_null": 0,
+            "interlingua_ok": 701,
+            "predications_moyennes": 4.04,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 143
+          },
+          "delta_plein_vs_rsn": 1.0,
+          "direction": "es->en",
+          "n": 701,
+          "plancher": {
+            "ic95": [
+              19.14,
+              20.11
+            ],
+            "moyenne": 19.62
+          },
+          "plein": {
+            "delta_ic95": [
+              -11.22,
+              -10.24
+            ],
+            "delta_vs_plancher": -10.73,
+            "gagne_plancher": 3,
+            "ic95": [
+              8.51,
+              9.28
+            ],
+            "moyenne": 8.89
+          },
+          "rsn": {
+            "delta_ic95": [
+              -12.26,
+              -11.23
+            ],
+            "delta_vs_plancher": -11.73,
+            "gagne_plancher": 4,
+            "ic95": [
+              7.46,
+              8.33
+            ],
+            "moyenne": 7.88
+          },
+          "src": "es",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "es"
+      ],
+      "oeuvre": "crime-et-chatiment",
+      "statut": "banc_v1"
+    },
+    "frankenstein_en-de": {
+      "directions": {
+        "de->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 2.93,
+              "non_vides": 128,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 3.15,
+            "sortie_vide": 0.0,
+            "surface_source": 22.96
+          },
+          "couverture": {
+            "candidats_moyens": 402.48,
+            "caracteres_sortie_pleine_moyens": 51.1,
+            "caracteres_sortie_rsn_moyens": 30.3,
+            "faits_moyens": 400.6,
+            "format_ok": 128,
+            "interlingua_null": 0,
+            "interlingua_ok": 128,
+            "predications_moyennes": 1.88,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 31
+          },
+          "delta_plein_vs_rsn": 0.54,
+          "direction": "de->en",
+          "n": 128,
+          "plancher": {
+            "ic95": [
+              22.46,
+              23.41
+            ],
+            "moyenne": 22.96
+          },
+          "plein": {
+            "delta_ic95": [
+              -20.76,
+              -19.24
+            ],
+            "delta_vs_plancher": -20.02,
+            "gagne_plancher": 0,
+            "ic95": [
+              2.4,
+              3.52
+            ],
+            "moyenne": 2.93
+          },
+          "rsn": {
+            "delta_ic95": [
+              -21.27,
+              -19.79
+            ],
+            "delta_vs_plancher": -20.56,
+            "gagne_plancher": 0,
+            "ic95": [
+              1.85,
+              3.0
+            ],
+            "moyenne": 2.4
+          },
+          "src": "de",
+          "tgt": "en"
+        },
+        "en->de": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 15.76,
+              "non_vides": 128,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 14.27,
+            "sortie_vide": 0.0,
+            "surface_source": 21.95
+          },
+          "couverture": {
+            "candidats_moyens": 471.25,
+            "caracteres_sortie_pleine_moyens": 318.8,
+            "caracteres_sortie_rsn_moyens": 294.9,
+            "faits_moyens": 451.96,
+            "format_ok": 128,
+            "interlingua_null": 0,
+            "interlingua_ok": 128,
+            "predications_moyennes": 19.29,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 1
+          },
+          "delta_plein_vs_rsn": 0.41,
+          "direction": "en->de",
+          "n": 128,
+          "plancher": {
+            "ic95": [
+              21.48,
+              22.41
+            ],
+            "moyenne": 21.95
+          },
+          "plein": {
+            "delta_ic95": [
+              -6.66,
+              -5.72
+            ],
+            "delta_vs_plancher": -6.19,
+            "gagne_plancher": 0,
+            "ic95": [
+              15.16,
+              16.35
+            ],
+            "moyenne": 15.76
+          },
+          "rsn": {
+            "delta_ic95": [
+              -7.09,
+              -6.13
+            ],
+            "delta_vs_plancher": -6.6,
+            "gagne_plancher": 0,
+            "ic95": [
+              14.71,
+              15.97
+            ],
+            "moyenne": 15.35
+          },
+          "src": "en",
+          "tgt": "de"
+        }
+      },
+      "langues": [
+        "en",
+        "de"
+      ],
+      "oeuvre": "frankenstein",
+      "statut": "banc_v1"
+    },
+    "germinal_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 16.86,
+              "non_vides": 415,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 11.58,
+            "sortie_vide": 0.0,
+            "surface_source": 24.98
+          },
+          "couverture": {
+            "candidats_moyens": 379.02,
+            "caracteres_sortie_pleine_moyens": 259.8,
+            "caracteres_sortie_rsn_moyens": 236.1,
+            "faits_moyens": 363.72,
+            "format_ok": 415,
+            "interlingua_null": 0,
+            "interlingua_ok": 415,
+            "predications_moyennes": 15.3,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 10
+          },
+          "delta_plein_vs_rsn": 0.51,
+          "direction": "en->fr",
+          "n": 415,
+          "plancher": {
+            "ic95": [
+              24.36,
+              25.58
+            ],
+            "moyenne": 24.98
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.58,
+              -7.69
+            ],
+            "delta_vs_plancher": -8.11,
+            "gagne_plancher": 0,
+            "ic95": [
+              16.25,
+              17.47
+            ],
+            "moyenne": 16.86
+          },
+          "rsn": {
+            "delta_ic95": [
+              -9.11,
+              -8.17
+            ],
+            "delta_vs_plancher": -8.62,
+            "gagne_plancher": 3,
+            "ic95": [
+              15.69,
+              17.02
+            ],
+            "moyenne": 16.36
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 22.01,
+              "non_vides": 415,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 13.2,
+            "sortie_vide": 0.0,
+            "surface_source": 25.13
+          },
+          "couverture": {
+            "candidats_moyens": 395.83,
+            "caracteres_sortie_pleine_moyens": 359.1,
+            "caracteres_sortie_rsn_moyens": 335.2,
+            "faits_moyens": 369.4,
+            "format_ok": 415,
+            "interlingua_null": 0,
+            "interlingua_ok": 415,
+            "predications_moyennes": 26.43,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 4
+          },
+          "delta_plein_vs_rsn": 0.05,
+          "direction": "fr->en",
+          "n": 415,
+          "plancher": {
+            "ic95": [
+              24.5,
+              25.73
+            ],
+            "moyenne": 25.13
+          },
+          "plein": {
+            "delta_ic95": [
+              -3.5,
+              -2.78
+            ],
+            "delta_vs_plancher": -3.12,
+            "gagne_plancher": 2,
+            "ic95": [
+              21.34,
+              22.64
+            ],
+            "moyenne": 22.01
+          },
+          "rsn": {
+            "delta_ic95": [
+              -3.56,
+              -2.81
+            ],
+            "delta_vs_plancher": -3.17,
+            "gagne_plancher": 10,
+            "ic95": [
+              21.25,
+              22.63
+            ],
+            "moyenne": 21.96
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "germinal",
+      "statut": "banc_v1"
+    },
+    "la-mare-au-diable_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 14.14,
+              "non_vides": 114,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 12.44,
+            "sortie_vide": 0.0,
+            "surface_source": 22.24
+          },
+          "couverture": {
+            "candidats_moyens": 352.32,
+            "caracteres_sortie_pleine_moyens": 235.8,
+            "caracteres_sortie_rsn_moyens": 211.8,
+            "faits_moyens": 338.4,
+            "format_ok": 114,
+            "interlingua_null": 0,
+            "interlingua_ok": 114,
+            "predications_moyennes": 13.91,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 0
+          },
+          "delta_plein_vs_rsn": 0.59,
+          "direction": "en->fr",
+          "n": 114,
+          "plancher": {
+            "ic95": [
+              21.27,
+              23.25
+            ],
+            "moyenne": 22.24
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.86,
+              -7.39
+            ],
+            "delta_vs_plancher": -8.1,
+            "gagne_plancher": 0,
+            "ic95": [
+              13.16,
+              15.17
+            ],
+            "moyenne": 14.14
+          },
+          "rsn": {
+            "delta_ic95": [
+              -9.52,
+              -7.97
+            ],
+            "delta_vs_plancher": -8.69,
+            "gagne_plancher": 0,
+            "ic95": [
+              12.47,
+              14.69
+            ],
+            "moyenne": 13.54
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 20.28,
+              "non_vides": 114,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 15.24,
+            "sortie_vide": 0.0,
+            "surface_source": 22.74
+          },
+          "couverture": {
+            "candidats_moyens": 375.62,
+            "caracteres_sortie_pleine_moyens": 335.2,
+            "caracteres_sortie_rsn_moyens": 311.2,
+            "faits_moyens": 350.88,
+            "format_ok": 114,
+            "interlingua_null": 0,
+            "interlingua_ok": 114,
+            "predications_moyennes": 24.75,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 0
+          },
+          "delta_plein_vs_rsn": 0.15,
+          "direction": "fr->en",
+          "n": 114,
+          "plancher": {
+            "ic95": [
+              21.81,
+              23.76
+            ],
+            "moyenne": 22.74
+          },
+          "plein": {
+            "delta_ic95": [
+              -2.78,
+              -2.17
+            ],
+            "delta_vs_plancher": -2.46,
+            "gagne_plancher": 0,
+            "ic95": [
+              19.29,
+              21.39
+            ],
+            "moyenne": 20.28
+          },
+          "rsn": {
+            "delta_ic95": [
+              -2.97,
+              -2.27
+            ],
+            "delta_vs_plancher": -2.61,
+            "gagne_plancher": 0,
+            "ic95": [
+              19.07,
+              21.3
+            ],
+            "moyenne": 20.13
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "la-mare-au-diable",
+      "statut": "banc_v1"
+    },
+    "le-pere-goriot_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 14.41,
+              "non_vides": 267,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.19,
+            "sortie_vide": 0.0,
+            "surface_source": 24.33
+          },
+          "couverture": {
+            "candidats_moyens": 265.94,
+            "caracteres_sortie_pleine_moyens": 165.0,
+            "caracteres_sortie_rsn_moyens": 141.5,
+            "faits_moyens": 255.16,
+            "format_ok": 267,
+            "interlingua_null": 0,
+            "interlingua_ok": 267,
+            "predications_moyennes": 10.78,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 10
+          },
+          "delta_plein_vs_rsn": 0.68,
+          "direction": "en->fr",
+          "n": 267,
+          "plancher": {
+            "ic95": [
+              23.5,
+              25.09
+            ],
+            "moyenne": 24.33
+          },
+          "plein": {
+            "delta_ic95": [
+              -10.72,
+              -9.19
+            ],
+            "delta_vs_plancher": -9.92,
+            "gagne_plancher": 0,
+            "ic95": [
+              13.66,
+              15.15
+            ],
+            "moyenne": 14.41
+          },
+          "rsn": {
+            "delta_ic95": [
+              -11.47,
+              -9.81
+            ],
+            "delta_vs_plancher": -10.6,
+            "gagne_plancher": 0,
+            "ic95": [
+              12.91,
+              14.54
+            ],
+            "moyenne": 13.73
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 20.01,
+              "non_vides": 267,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 12.08,
+            "sortie_vide": 0.0,
+            "surface_source": 23.59
+          },
+          "couverture": {
+            "candidats_moyens": 248.34,
+            "caracteres_sortie_pleine_moyens": 220.1,
+            "caracteres_sortie_rsn_moyens": 196.2,
+            "faits_moyens": 232.39,
+            "format_ok": 267,
+            "interlingua_null": 0,
+            "interlingua_ok": 267,
+            "predications_moyennes": 15.94,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 3
+          },
+          "delta_plein_vs_rsn": 0.1,
+          "direction": "fr->en",
+          "n": 267,
+          "plancher": {
+            "ic95": [
+              22.74,
+              24.37
+            ],
+            "moyenne": 23.59
+          },
+          "plein": {
+            "delta_ic95": [
+              -4.1,
+              -3.14
+            ],
+            "delta_vs_plancher": -3.58,
+            "gagne_plancher": 3,
+            "ic95": [
+              19.2,
+              20.74
+            ],
+            "moyenne": 20.01
+          },
+          "rsn": {
+            "delta_ic95": [
+              -4.22,
+              -3.2
+            ],
+            "delta_vs_plancher": -3.68,
+            "gagne_plancher": 10,
+            "ic95": [
+              18.99,
+              20.71
+            ],
+            "moyenne": 19.91
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "le-pere-goriot",
+      "statut": "banc_v1"
+    },
+    "le-rouge-et-le-noir_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 19.69,
+              "non_vides": 587,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 13.76,
+            "sortie_vide": 0.0,
+            "surface_source": 28.0
+          },
+          "couverture": {
+            "candidats_moyens": 283.1,
+            "caracteres_sortie_pleine_moyens": 204.8,
+            "caracteres_sortie_rsn_moyens": 180.9,
+            "faits_moyens": 271.64,
+            "format_ok": 587,
+            "interlingua_null": 0,
+            "interlingua_ok": 587,
+            "predications_moyennes": 11.46,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 6
+          },
+          "delta_plein_vs_rsn": 0.27,
+          "direction": "en->fr",
+          "n": 587,
+          "plancher": {
+            "ic95": [
+              27.52,
+              28.45
+            ],
+            "moyenne": 28.0
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.72,
+              -7.91
+            ],
+            "delta_vs_plancher": -8.31,
+            "gagne_plancher": 0,
+            "ic95": [
+              19.2,
+              20.16
+            ],
+            "moyenne": 19.69
+          },
+          "rsn": {
+            "delta_ic95": [
+              -9.01,
+              -8.16
+            ],
+            "delta_vs_plancher": -8.58,
+            "gagne_plancher": 2,
+            "ic95": [
+              18.9,
+              19.91
+            ],
+            "moyenne": 19.42
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 24.18,
+              "non_vides": 587,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 15.6,
+            "sortie_vide": 0.0,
+            "surface_source": 27.27
+          },
+          "couverture": {
+            "candidats_moyens": 280.32,
+            "caracteres_sortie_pleine_moyens": 256.3,
+            "caracteres_sortie_rsn_moyens": 232.4,
+            "faits_moyens": 262.18,
+            "format_ok": 587,
+            "interlingua_null": 0,
+            "interlingua_ok": 587,
+            "predications_moyennes": 18.13,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 2
+          },
+          "delta_plein_vs_rsn": -0.0,
+          "direction": "fr->en",
+          "n": 587,
+          "plancher": {
+            "ic95": [
+              26.81,
+              27.72
+            ],
+            "moyenne": 27.27
+          },
+          "plein": {
+            "delta_ic95": [
+              -3.32,
+              -2.87
+            ],
+            "delta_vs_plancher": -3.09,
+            "gagne_plancher": 9,
+            "ic95": [
+              23.72,
+              24.64
+            ],
+            "moyenne": 24.18
+          },
+          "rsn": {
+            "delta_ic95": [
+              -3.34,
+              -2.85
+            ],
+            "delta_vs_plancher": -3.09,
+            "gagne_plancher": 15,
+            "ic95": [
+              23.7,
+              24.68
+            ],
+            "moyenne": 24.19
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "le-rouge-et-le-noir",
+      "statut": "banc_v1"
+    },
+    "madame-bovary_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 15.2,
+              "non_vides": 454,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.79,
+            "sortie_vide": 0.0,
+            "surface_source": 23.34
+          },
+          "couverture": {
+            "candidats_moyens": 233.2,
+            "caracteres_sortie_pleine_moyens": 163.7,
+            "caracteres_sortie_rsn_moyens": 140.0,
+            "faits_moyens": 223.62,
+            "format_ok": 454,
+            "interlingua_null": 0,
+            "interlingua_ok": 454,
+            "predications_moyennes": 9.58,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 12
+          },
+          "delta_plein_vs_rsn": 0.74,
+          "direction": "en->fr",
+          "n": 454,
+          "plancher": {
+            "ic95": [
+              22.71,
+              23.98
+            ],
+            "moyenne": 23.34
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.64,
+              -7.65
+            ],
+            "delta_vs_plancher": -8.14,
+            "gagne_plancher": 1,
+            "ic95": [
+              14.61,
+              15.76
+            ],
+            "moyenne": 15.2
+          },
+          "rsn": {
+            "delta_ic95": [
+              -9.42,
+              -8.36
+            ],
+            "delta_vs_plancher": -8.88,
+            "gagne_plancher": 0,
+            "ic95": [
+              13.79,
+              15.08
+            ],
+            "moyenne": 14.46
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 20.43,
+              "non_vides": 454,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 12.82,
+            "sortie_vide": 0.0,
+            "surface_source": 23.76
+          },
+          "couverture": {
+            "candidats_moyens": 244.91,
+            "caracteres_sortie_pleine_moyens": 228.1,
+            "caracteres_sortie_rsn_moyens": 204.3,
+            "faits_moyens": 229.1,
+            "format_ok": 454,
+            "interlingua_null": 0,
+            "interlingua_ok": 454,
+            "predications_moyennes": 15.81,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 7
+          },
+          "delta_plein_vs_rsn": 0.11,
+          "direction": "fr->en",
+          "n": 454,
+          "plancher": {
+            "ic95": [
+              23.13,
+              24.38
+            ],
+            "moyenne": 23.76
+          },
+          "plein": {
+            "delta_ic95": [
+              -3.7,
+              -3.0
+            ],
+            "delta_vs_plancher": -3.33,
+            "gagne_plancher": 6,
+            "ic95": [
+              19.81,
+              21.06
+            ],
+            "moyenne": 20.43
+          },
+          "rsn": {
+            "delta_ic95": [
+              -3.84,
+              -3.07
+            ],
+            "delta_vs_plancher": -3.44,
+            "gagne_plancher": 12,
+            "ic95": [
+              19.67,
+              20.98
+            ],
+            "moyenne": 20.32
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "madame-bovary",
+      "statut": "banc_v1"
+    },
+    "metamorphosis_en-de": {
+      "directions": {
+        "de->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 1.47,
+              "non_vides": 21,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 1.77,
+            "sortie_vide": 0.0,
+            "surface_source": 25.27
+          },
+          "couverture": {
+            "candidats_moyens": 776.86,
+            "caracteres_sortie_pleine_moyens": 56.5,
+            "caracteres_sortie_rsn_moyens": 33.1,
+            "faits_moyens": 773.95,
+            "format_ok": 21,
+            "interlingua_null": 0,
+            "interlingua_ok": 21,
+            "predications_moyennes": 2.9,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 1
+          },
+          "delta_plein_vs_rsn": 0.27,
+          "direction": "de->en",
+          "n": 21,
+          "plancher": {
+            "ic95": [
+              24.38,
+              26.17
+            ],
+            "moyenne": 25.27
+          },
+          "plein": {
+            "delta_ic95": [
+              -24.67,
+              -22.89
+            ],
+            "delta_vs_plancher": -23.8,
+            "gagne_plancher": 0,
+            "ic95": [
+              1.01,
+              2.05
+            ],
+            "moyenne": 1.47
+          },
+          "rsn": {
+            "delta_ic95": [
+              -24.94,
+              -23.16
+            ],
+            "delta_vs_plancher": -24.08,
+            "gagne_plancher": 0,
+            "ic95": [
+              0.74,
+              1.79
+            ],
+            "moyenne": 1.2
+          },
+          "src": "de",
+          "tgt": "en"
+        },
+        "en->de": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 17.79,
+              "non_vides": 21,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 16.84,
+            "sortie_vide": 0.0,
+            "surface_source": 24.83
+          },
+          "couverture": {
+            "candidats_moyens": 961.33,
+            "caracteres_sortie_pleine_moyens": 603.9,
+            "caracteres_sortie_rsn_moyens": 579.9,
+            "faits_moyens": 925.33,
+            "format_ok": 21,
+            "interlingua_null": 0,
+            "interlingua_ok": 21,
+            "predications_moyennes": 36.0,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 0
+          },
+          "delta_plein_vs_rsn": 0.21,
+          "direction": "en->de",
+          "n": 21,
+          "plancher": {
+            "ic95": [
+              24.08,
+              25.57
+            ],
+            "moyenne": 24.83
+          },
+          "plein": {
+            "delta_ic95": [
+              -7.81,
+              -6.32
+            ],
+            "delta_vs_plancher": -7.04,
+            "gagne_plancher": 0,
+            "ic95": [
+              17.28,
+              18.33
+            ],
+            "moyenne": 17.79
+          },
+          "rsn": {
+            "delta_ic95": [
+              -8.02,
+              -6.52
+            ],
+            "delta_vs_plancher": -7.24,
+            "gagne_plancher": 0,
+            "ic95": [
+              17.06,
+              18.13
+            ],
+            "moyenne": 17.59
+          },
+          "src": "en",
+          "tgt": "de"
+        }
+      },
+      "langues": [
+        "en",
+        "de"
+      ],
+      "oeuvre": "metamorphosis",
+      "statut": "banc_v1"
+    },
+    "monte-cristo_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 13.93,
+              "non_vides": 430,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.17,
+            "sortie_vide": 0.0,
+            "surface_source": 21.77
+          },
+          "couverture": {
+            "candidats_moyens": 205.83,
+            "caracteres_sortie_pleine_moyens": 138.7,
+            "caracteres_sortie_rsn_moyens": 115.1,
+            "faits_moyens": 197.9,
+            "format_ok": 430,
+            "interlingua_null": 0,
+            "interlingua_ok": 430,
+            "predications_moyennes": 7.93,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 14
+          },
+          "delta_plein_vs_rsn": 0.62,
+          "direction": "en->fr",
+          "n": 430,
+          "plancher": {
+            "ic95": [
+              21.16,
+              22.38
+            ],
+            "moyenne": 21.77
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.33,
+              -7.36
+            ],
+            "delta_vs_plancher": -7.84,
+            "gagne_plancher": 4,
+            "ic95": [
+              13.36,
+              14.5
+            ],
+            "moyenne": 13.93
+          },
+          "rsn": {
+            "delta_ic95": [
+              -8.97,
+              -7.94
+            ],
+            "delta_vs_plancher": -8.46,
+            "gagne_plancher": 5,
+            "ic95": [
+              12.67,
+              13.95
+            ],
+            "moyenne": 13.31
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 19.91,
+              "non_vides": 430,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 12.41,
+            "sortie_vide": 0.0,
+            "surface_source": 22.66
+          },
+          "couverture": {
+            "candidats_moyens": 225.83,
+            "caracteres_sortie_pleine_moyens": 206.7,
+            "caracteres_sortie_rsn_moyens": 182.8,
+            "faits_moyens": 211.3,
+            "format_ok": 430,
+            "interlingua_null": 0,
+            "interlingua_ok": 430,
+            "predications_moyennes": 14.53,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 4
+          },
+          "delta_plein_vs_rsn": 0.01,
+          "direction": "fr->en",
+          "n": 430,
+          "plancher": {
+            "ic95": [
+              22.01,
+              23.3
+            ],
+            "moyenne": 22.66
+          },
+          "plein": {
+            "delta_ic95": [
+              -3.09,
+              -2.45
+            ],
+            "delta_vs_plancher": -2.75,
+            "gagne_plancher": 18,
+            "ic95": [
+              19.25,
+              20.54
+            ],
+            "moyenne": 19.91
+          },
+          "rsn": {
+            "delta_ic95": [
+              -3.11,
+              -2.44
+            ],
+            "delta_vs_plancher": -2.76,
+            "gagne_plancher": 21,
+            "ic95": [
+              19.2,
+              20.57
+            ],
+            "moyenne": 19.91
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "monte-cristo",
+      "statut": "banc_v1"
+    },
+    "pride_prejudice_en-de": {
+      "directions": {
+        "de->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 2.81,
+              "non_vides": 134,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 2.98,
+            "sortie_vide": 0.0,
+            "surface_source": 21.28
+          },
+          "couverture": {
+            "candidats_moyens": 209.44,
+            "caracteres_sortie_pleine_moyens": 34.4,
+            "caracteres_sortie_rsn_moyens": 15.9,
+            "faits_moyens": 208.29,
+            "format_ok": 134,
+            "interlingua_null": 0,
+            "interlingua_ok": 134,
+            "predications_moyennes": 1.15,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 57
+          },
+          "delta_plein_vs_rsn": 1.0,
+          "direction": "de->en",
+          "n": 134,
+          "plancher": {
+            "ic95": [
+              20.51,
+              22.03
+            ],
+            "moyenne": 21.28
+          },
+          "plein": {
+            "delta_ic95": [
+              -19.33,
+              -17.52
+            ],
+            "delta_vs_plancher": -18.47,
+            "gagne_plancher": 0,
+            "ic95": [
+              2.35,
+              3.33
+            ],
+            "moyenne": 2.81
+          },
+          "rsn": {
+            "delta_ic95": [
+              -20.26,
+              -18.58
+            ],
+            "delta_vs_plancher": -19.47,
+            "gagne_plancher": 0,
+            "ic95": [
+              1.35,
+              2.35
+            ],
+            "moyenne": 1.81
+          },
+          "src": "de",
+          "tgt": "en"
+        },
+        "en->de": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 13.2,
+              "non_vides": 134,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 11.26,
+            "sortie_vide": 0.0,
+            "surface_source": 20.35
+          },
+          "couverture": {
+            "candidats_moyens": 261.62,
+            "caracteres_sortie_pleine_moyens": 164.8,
+            "caracteres_sortie_rsn_moyens": 141.1,
+            "faits_moyens": 251.7,
+            "format_ok": 134,
+            "interlingua_null": 0,
+            "interlingua_ok": 134,
+            "predications_moyennes": 9.92,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 3
+          },
+          "delta_plein_vs_rsn": 0.73,
+          "direction": "en->de",
+          "n": 134,
+          "plancher": {
+            "ic95": [
+              19.57,
+              21.1
+            ],
+            "moyenne": 20.35
+          },
+          "plein": {
+            "delta_ic95": [
+              -7.79,
+              -6.53
+            ],
+            "delta_vs_plancher": -7.15,
+            "gagne_plancher": 0,
+            "ic95": [
+              12.27,
+              14.1
+            ],
+            "moyenne": 13.2
+          },
+          "rsn": {
+            "delta_ic95": [
+              -8.55,
+              -7.25
+            ],
+            "delta_vs_plancher": -7.88,
+            "gagne_plancher": 1,
+            "ic95": [
+              11.48,
+              13.45
+            ],
+            "moyenne": 12.48
+          },
+          "src": "en",
+          "tgt": "de"
+        }
+      },
+      "langues": [
+        "en",
+        "de"
+      ],
+      "oeuvre": "pride_prejudice",
+      "statut": "exploratoire"
+    },
+    "romeo-et-juliette_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 8.67,
+              "non_vides": 178,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 7.47,
+            "sortie_vide": 0.0,
+            "surface_source": 20.99
+          },
+          "couverture": {
+            "candidats_moyens": 152.24,
+            "caracteres_sortie_pleine_moyens": 81.2,
+            "caracteres_sortie_rsn_moyens": 59.3,
+            "faits_moyens": 147.52,
+            "format_ok": 178,
+            "interlingua_null": 0,
+            "interlingua_ok": 178,
+            "predications_moyennes": 4.72,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 29
+          },
+          "delta_plein_vs_rsn": 1.73,
+          "direction": "en->fr",
+          "n": 178,
+          "plancher": {
+            "ic95": [
+              19.97,
+              22.05
+            ],
+            "moyenne": 20.99
+          },
+          "plein": {
+            "delta_ic95": [
+              -13.46,
+              -11.27
+            ],
+            "delta_vs_plancher": -12.32,
+            "gagne_plancher": 0,
+            "ic95": [
+              8.06,
+              9.31
+            ],
+            "moyenne": 8.67
+          },
+          "rsn": {
+            "delta_ic95": [
+              -15.24,
+              -12.93
+            ],
+            "delta_vs_plancher": -14.05,
+            "gagne_plancher": 0,
+            "ic95": [
+              6.26,
+              7.7
+            ],
+            "moyenne": 6.94
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 17.47,
+              "non_vides": 178,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 11.0,
+            "sortie_vide": 0.0,
+            "surface_source": 23.55
+          },
+          "couverture": {
+            "candidats_moyens": 197.44,
+            "caracteres_sortie_pleine_moyens": 171.9,
+            "caracteres_sortie_rsn_moyens": 147.9,
+            "faits_moyens": 184.64,
+            "format_ok": 178,
+            "interlingua_null": 0,
+            "interlingua_ok": 178,
+            "predications_moyennes": 12.8,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 1
+          },
+          "delta_plein_vs_rsn": 0.41,
+          "direction": "fr->en",
+          "n": 178,
+          "plancher": {
+            "ic95": [
+              22.5,
+              24.65
+            ],
+            "moyenne": 23.55
+          },
+          "plein": {
+            "delta_ic95": [
+              -7.2,
+              -5.1
+            ],
+            "delta_vs_plancher": -6.08,
+            "gagne_plancher": 2,
+            "ic95": [
+              16.65,
+              18.27
+            ],
+            "moyenne": 17.47
+          },
+          "rsn": {
+            "delta_ic95": [
+              -7.7,
+              -5.43
+            ],
+            "delta_vs_plancher": -6.48,
+            "gagne_plancher": 3,
+            "ic95": [
+              16.13,
+              17.95
+            ],
+            "moyenne": 17.06
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "romeo-et-juliette",
+      "statut": "banc_v1"
+    },
+    "tour-du-monde-80-jours_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 14.12,
+              "non_vides": 194,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.22,
+            "sortie_vide": 0.0,
+            "surface_source": 23.69
+          },
+          "couverture": {
+            "candidats_moyens": 180.0,
+            "caracteres_sortie_pleine_moyens": 122.0,
+            "caracteres_sortie_rsn_moyens": 98.5,
+            "faits_moyens": 173.15,
+            "format_ok": 194,
+            "interlingua_null": 0,
+            "interlingua_ok": 194,
+            "predications_moyennes": 6.85,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 8
+          },
+          "delta_plein_vs_rsn": 0.77,
+          "direction": "en->fr",
+          "n": 194,
+          "plancher": {
+            "ic95": [
+              22.75,
+              24.71
+            ],
+            "moyenne": 23.69
+          },
+          "plein": {
+            "delta_ic95": [
+              -10.44,
+              -8.7
+            ],
+            "delta_vs_plancher": -9.57,
+            "gagne_plancher": 1,
+            "ic95": [
+              13.23,
+              15.03
+            ],
+            "moyenne": 14.12
+          },
+          "rsn": {
+            "delta_ic95": [
+              -11.27,
+              -9.42
+            ],
+            "delta_vs_plancher": -10.35,
+            "gagne_plancher": 3,
+            "ic95": [
+              12.33,
+              14.39
+            ],
+            "moyenne": 13.34
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 21.29,
+              "non_vides": 194,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 13.09,
+            "sortie_vide": 0.0,
+            "surface_source": 25.4
+          },
+          "couverture": {
+            "candidats_moyens": 207.64,
+            "caracteres_sortie_pleine_moyens": 193.6,
+            "caracteres_sortie_rsn_moyens": 169.9,
+            "faits_moyens": 194.37,
+            "format_ok": 194,
+            "interlingua_null": 0,
+            "interlingua_ok": 194,
+            "predications_moyennes": 13.27,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 4
+          },
+          "delta_plein_vs_rsn": -0.1,
+          "direction": "fr->en",
+          "n": 194,
+          "plancher": {
+            "ic95": [
+              24.43,
+              26.41
+            ],
+            "moyenne": 25.4
+          },
+          "plein": {
+            "delta_ic95": [
+              -4.81,
+              -3.45
+            ],
+            "delta_vs_plancher": -4.11,
+            "gagne_plancher": 3,
+            "ic95": [
+              20.34,
+              22.27
+            ],
+            "moyenne": 21.29
+          },
+          "rsn": {
+            "delta_ic95": [
+              -4.79,
+              -3.31
+            ],
+            "delta_vs_plancher": -4.01,
+            "gagne_plancher": 7,
+            "ic95": [
+              20.36,
+              22.43
+            ],
+            "moyenne": 21.38
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "tour-du-monde-80-jours",
+      "statut": "banc_v1"
+    },
+    "trois-mousquetaires_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 15.29,
+              "non_vides": 1340,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.79,
+            "sortie_vide": 0.0,
+            "surface_source": 25.55
+          },
+          "couverture": {
+            "candidats_moyens": 162.0,
+            "caracteres_sortie_pleine_moyens": 112.3,
+            "caracteres_sortie_rsn_moyens": 89.1,
+            "faits_moyens": 155.84,
+            "format_ok": 1340,
+            "interlingua_null": 0,
+            "interlingua_ok": 1340,
+            "predications_moyennes": 6.16,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 73
+          },
+          "delta_plein_vs_rsn": 0.72,
+          "direction": "en->fr",
+          "n": 1340,
+          "plancher": {
+            "ic95": [
+              25.14,
+              25.95
+            ],
+            "moyenne": 25.55
+          },
+          "plein": {
+            "delta_ic95": [
+              -10.68,
+              -9.86
+            ],
+            "delta_vs_plancher": -10.26,
+            "gagne_plancher": 9,
+            "ic95": [
+              14.89,
+              15.68
+            ],
+            "moyenne": 15.29
+          },
+          "rsn": {
+            "delta_ic95": [
+              -11.43,
+              -10.56
+            ],
+            "delta_vs_plancher": -10.98,
+            "gagne_plancher": 9,
+            "ic95": [
+              14.13,
+              14.99
+            ],
+            "moyenne": 14.57
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 20.94,
+              "non_vides": 1340,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 12.9,
+            "sortie_vide": 0.0,
+            "surface_source": 25.76
+          },
+          "couverture": {
+            "candidats_moyens": 167.11,
+            "caracteres_sortie_pleine_moyens": 154.9,
+            "caracteres_sortie_rsn_moyens": 131.1,
+            "faits_moyens": 156.59,
+            "format_ok": 1340,
+            "interlingua_null": 0,
+            "interlingua_ok": 1340,
+            "predications_moyennes": 10.52,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 21
+          },
+          "delta_plein_vs_rsn": 0.07,
+          "direction": "fr->en",
+          "n": 1340,
+          "plancher": {
+            "ic95": [
+              25.37,
+              26.14
+            ],
+            "moyenne": 25.76
+          },
+          "plein": {
+            "delta_ic95": [
+              -5.12,
+              -4.51
+            ],
+            "delta_vs_plancher": -4.82,
+            "gagne_plancher": 12,
+            "ic95": [
+              20.57,
+              21.32
+            ],
+            "moyenne": 20.94
+          },
+          "rsn": {
+            "delta_ic95": [
+              -5.22,
+              -4.55
+            ],
+            "delta_vs_plancher": -4.89,
+            "gagne_plancher": 45,
+            "ic95": [
+              20.46,
+              21.29
+            ],
+            "moyenne": 20.87
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "trois-mousquetaires",
+      "statut": "banc_v1"
+    },
+    "vingt-mille-lieues_en-fr": {
+      "directions": {
+        "en->fr": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 13.8,
+              "non_vides": 244,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 10.01,
+            "sortie_vide": 0.0,
+            "surface_source": 21.95
+          },
+          "couverture": {
+            "candidats_moyens": 154.54,
+            "caracteres_sortie_pleine_moyens": 108.7,
+            "caracteres_sortie_rsn_moyens": 85.1,
+            "faits_moyens": 148.43,
+            "format_ok": 244,
+            "interlingua_null": 0,
+            "interlingua_ok": 244,
+            "predications_moyennes": 6.11,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 8
+          },
+          "delta_plein_vs_rsn": 0.8,
+          "direction": "en->fr",
+          "n": 244,
+          "plancher": {
+            "ic95": [
+              21.13,
+              22.83
+            ],
+            "moyenne": 21.95
+          },
+          "plein": {
+            "delta_ic95": [
+              -8.82,
+              -7.54
+            ],
+            "delta_vs_plancher": -8.15,
+            "gagne_plancher": 1,
+            "ic95": [
+              13.05,
+              14.6
+            ],
+            "moyenne": 13.8
+          },
+          "rsn": {
+            "delta_ic95": [
+              -9.67,
+              -8.3
+            ],
+            "delta_vs_plancher": -8.95,
+            "gagne_plancher": 1,
+            "ic95": [
+              12.16,
+              13.91
+            ],
+            "moyenne": 13.0
+          },
+          "src": "en",
+          "tgt": "fr"
+        },
+        "fr->en": {
+          "controles": {
+            "langue_cible_permutee": {
+              "changements": 0,
+              "moyenne": 20.83,
+              "non_vides": 244,
+              "taux_changement_parmi_non_vides": 0.0
+            },
+            "reference_decalee": 12.99,
+            "sortie_vide": 0.0,
+            "surface_source": 23.94
+          },
+          "couverture": {
+            "candidats_moyens": 178.95,
+            "caracteres_sortie_pleine_moyens": 171.1,
+            "caracteres_sortie_rsn_moyens": 147.3,
+            "faits_moyens": 167.84,
+            "format_ok": 244,
+            "interlingua_null": 0,
+            "interlingua_ok": 244,
+            "predications_moyennes": 11.11,
+            "refus_rsn": 0,
+            "sorties_pleines_vides": 0,
+            "sorties_rsn_vides": 4
+          },
+          "delta_plein_vs_rsn": -0.14,
+          "direction": "fr->en",
+          "n": 244,
+          "plancher": {
+            "ic95": [
+              23.13,
+              24.8
+            ],
+            "moyenne": 23.94
+          },
+          "plein": {
+            "delta_ic95": [
+              -3.7,
+              -2.63
+            ],
+            "delta_vs_plancher": -3.11,
+            "gagne_plancher": 3,
+            "ic95": [
+              19.91,
+              21.72
+            ],
+            "moyenne": 20.83
+          },
+          "rsn": {
+            "delta_ic95": [
+              -3.61,
+              -2.43
+            ],
+            "delta_vs_plancher": -2.97,
+            "gagne_plancher": 20,
+            "ic95": [
+              20.0,
+              21.94
+            ],
+            "moyenne": 20.97
+          },
+          "src": "fr",
+          "tgt": "en"
+        }
+      },
+      "langues": [
+        "en",
+        "fr"
+      ],
+      "oeuvre": "vingt-mille-lieues",
+      "statut": "banc_v1"
+    }
+  },
+  "pipeline": {
+    "entrainement": false,
+    "pivot_interlingua": "tools.interactions.interlingua creer_objet -> projeter_rsn -> deprojet_rsn (equivalents vérifié)",
+    "projection_canonique": "tools.n1_surface.corps_canonique(etat)",
+    "reseau": false,
+    "rsn_vers_surface": "tools.n1_surface.decoder(etat)",
+    "surface_formate": "tools.interactions.formats.rendre(corps, 'console-texte', langue=langue_tgt)",
+    "surface_vers_rsn": "tools.n1_surface.encoder(texte, langue_src)"
+  },
+  "pre_enregistrement": {
+    "chemin": "work/traduction-rsn/t1/prereg-t1.md",
+    "marqueur": "T1-RSN-PREREG-V1",
+    "mtime": "2026-12-21T10:30:36.729440",
+    "mtime_trace": "2026-12-21T10:35:10.390920",
+    "respecte": true,
+    "sha256": "ca2bd25e74531c88a7c831188ad2610daa763851311d6d119fbd7468e7a1596c"
+  },
+  "prochaine_action": "T2 — modules langue (analyse + réalisation) pour en/fr puis de/es : lexique, morphologie, rôles et réalisation RSN→surface par langue, mesurer la couverture lexicale avant de rebrancher le décodeur.",
+  "schema": "drave.traduction-rsn.t1",
+  "secondes": 197.46,
+  "totaux": {
+    "delta_plein_moins_plancher_macro_v1": -7.46,
+    "delta_rsn_moins_plancher_macro_v1": -7.91,
+    "directions_banc_v1": 30,
+    "directions_exploratoires": 2,
+    "directions_positives_banc_v1": 0,
+    "paires_mesurees": 16,
+    "plancher_exploratoire": 20.82,
+    "plancher_macro_v1": 23.33,
+    "plancher_micro_v1": 23.8,
+    "plein_exploratoire": 8.0,
+    "plein_macro_v1": 15.87,
+    "plein_micro_v1": 16.84,
+    "rsn_exploratoire": 7.15,
+    "rsn_macro_v1": 15.42,
+    "rsn_micro_v1": 16.38,
+    "verdict": "negatif"
+  },
+  "version": 1
+}

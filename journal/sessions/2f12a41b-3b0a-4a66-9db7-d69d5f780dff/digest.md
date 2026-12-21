@@ -3918,3 +3918,1587 @@ A  tools/traduction_rsn_t0.py
 Next I will commit the staged T0 deliverables, then read back the commit summary and working-tree status.
 
 - **bash** `{"command": "git commit -m \"T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON\" -m \"Dispositif : inventory 17 œuvres / 39 fichiers / 4  … [1190 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-147]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-147", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "ls -la .git/hooks; ps -ef | grep -E \"git|python|hook\" | grep -v grep | head -20; git status --short | head -20", "description": "Inspect hanging git commit hook"}`
+
+  ```
+total 68
+drwxr-xr-x. 1 stephane stephane  576 31 oct 12:55 .
+drwxr-xr-x. 1 stephane stephane  220 21 déc 10:23 ..
+-rw-r--r--. 1 stephane stephane  478 25 sep 13:48 applypatch-msg.sample
+-rw-r--r--. 1 stephane stephane 1972 25 sep 13:48 commit-msg.sample
+-rw-r--r--. 1 stephane stephane 4611 25 sep 13:48 fsmonitor-watchman.sample
+-rw-r--r--. 1 stephane stephane  189 25 sep 13:48 post-update.sample
+-rw-r--r--. 1 stephane stephane  424 25 sep 13:48 pre-applypatch.sample
+-rwxr-xr-x. 1 stephane stephane 1470 31 oct 12:55 pre-commit
+-rw-r--r--. 1 stephane stephane 1649 25 sep 13:48 pre-commit.sample
+-rw-r--r--. 1 stephane stephane  416 25 sep 13:48 pre-merge-commit.sample
+-rw-r--r--. 1 stephane stephane 1492 25 sep 13:48 prepare-commit-msg.sample
+-rw-r--r--. 1 stephane stephane 1374 25 sep 13:48 pre-push.sample
+-rw-r--r--. 1 stephane stephane 4898 25 sep 13:48 pre-rebase.sample
+-rw-r--r--. 1 stephane stephane  544 25 sep 13:48 pre-receive.sample
+-rw-r--r--. 1 stephane stephane 2783 25 sep 13:48 push-to-checkout.sample
+-rw-r--r--. 1 stephane stephane 2308 25 sep 13:48 sendemail-validate.sample
+-rw-r--r--. 1 stephane stephane 3650 25 sep 13:48 update.sample
+root        2277       1  0 déc09
+… [5365 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat .git/hooks/pre-commit; ps -ef --forest | grep -A5 -B2 \"git commit\" | head -30", "description": "Inspect pre-commit hook and child processes"}`
+
+  ```
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+… [4471 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-147", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 dbed8db06] T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON
+ 27 files changed, 10491 insertions(+), 58 deletions(-)
+ create mode 100644 journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md
+ create mode 100644 journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md
+ create mode 100644 journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md
+ create mode 100644 journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+ create mode 100644 reports/rapport-traduction-rsn-t0.md
+ create mode 100644 reports/traduction-rsn-t0.json
+ create mode 100644 tools/tests/test_traduction_rsn_t0.py
+ create mode 100644 tools/traduction_rsn_commun.py
+ create mode 100644 tools/traduction_rsn_t0.py
+dbed8db06 T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON
+c4b315450 PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42
+… [376 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Verifying commit and working tree state after T0.
+
+- **bash** `{"command": "git status --short; echo ---; git show --stat --oneline HEAD | head -40; echo ---; python3 tools/revue_documentation.py; python3 tools/verifie_en_cours.py; python3 -m pytest tools/tests/test_traduction_rsn_t0.py -q 2>&1 | tail -3", "description": "Verify commit outputs and clean validat … [5 caractères tronqués]`
+
+  ```
+---
+dbed8db06 T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON
+ .../backlog/R53-traduction-rsn-paragraphe.md       |    8 +-
+ docs/pilotage/en-cours.md                          |   30 +-
+ docs/pilotage/roadmap-t-traduction.md              |   14 +-
+ docs/pilotage/roadmap.md                           |    6 +-
+ journal/2026-12-21/README.md                       |   11 +-
+ journal/2026-12-21/docs.md                         |    4 +-
+ journal/2026-12-21/memoire.md                      |    4 +-
+ journal/2026-12-21/mesures.md                      |    4 +-
+ journal/2026-12-21/modele.md                       |    8 +-
+ journal/2026-12-21/portes.md                       |    4 +-
+ journal/README.md                                  |    4 +-
+ .../2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md | 3920 ++++++++++++++++++++
+ .../rapport.md                                     |  195 +
+ .../3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md |    7 +
+ .../rapport.md                                     |  157 +
+ .../40e0ebff-e131-4bc9-8561
+… [1230 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ T0 livré, validé et commité — banc Gutenberg au paragraphe figé
+
+**Commit** : `dbed8db06` — `T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON`.
+
+**Ce qui est acquis**
+- **Inventaire** : 17 œuvres / 39 fichiers / 4 langues (`en, fr, de, es`) ; **16 paires** (12 en→fr, 1 en→es, 3 en→de) + **1 paire bloquée** (Dracula en→fr, `dracula_fr.txt` est un autre texte anglais) ; versions manquantes/partielles nommées (Monte-Cristo FR tome I 31/117, Crime ES 40 vs EN 41, préface Roméo, appareil Bovary, Vingt mille lieues EN abrégé, bel-ami partiel écarté).
+- **Alignement** : Gale-Church au paragraphe + n-grammes de caractères rares (3–4, df ≤ 30, λ = 20, sans modèle ni réseau) ; **26 321 paires 1:1** ; validation sur n-grammes tenus à l'écart + nombres + mélange ; échantillon 32 paires : **31/32 exactes**.
+- **Splits** : par chapitre/bloc, graine 20261221 : **17 886 train / 2 711 val / 5 724 test** ; **10 doublons exacts + 1 quasi-doublon retirés du train**, **fuite exacte résiduelle 0**.
+- **Plancher chrF copie source** (test) : **macro banc V1 23,01** (15 paires ; 19,49–28,00), micro 23,61, inverse 23,66, **référence décalée 14,69**, sortie vide 0. `pride_prejudice_en-de` est **exploratoire** (traduction allemande libre de 1830, alignement instable), hors macro.
+- **Rejeu** : deux exécutions complètes → même sha256 canonique `df656ad1…` ; **17 tests** passent.
+- **Portes** : `etat`, `sessions`, `tableaux`, `bloc-tableaux` vertes ; revue de documentation, journal, en-cours, schémas, budgets : verts.
+
+**Fichiers livrés** : `tools/traduction_rsn_commun.py`, `tools/traduction_rsn_t0.py`, `tools/tests/test_traduction_rsn_t0.py`, `reports/rapport-traduction-rsn-t0.md`, `reports/traduction-rsn-t0.json` ; mises à jour roadmap T, roadmap maître, R53, `en-cours`, journal et plan de session.
+
+**Prochaine action** : **T1** — pré-enregistrer puis mesurer la baseline RSN/interlingua sur le banc T0 (en→fr puis fr→en), avec contrôles surface source, langue cible permutée, paragraphes mélangés et sortie vide.
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+continue
+
+### 🤖 Assistant
+
+⏵ Inspecting existing RSN/interlingua modules and T0 bench for T1.
+
+- **bash** `{"command": "git status --short; git log --oneline -2; echo ---; ls tools | grep -Ei \"rsn|interlingua|traduction_rsn|semantique\" | head -60; echo ---; ls tools/semantique | head -40", "description": "Check state and list RSN/interlingua tools"}`
+
+  ```
+dbed8db06 T0 TRADUCTION RSN/GUTENBERG — banc au paragraphe figé : 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite exacte 0 (15 paires V1 + 1 exploratoire, Dracula FR bloquée) ; 1 248 fiches / 1 725 JSON
+c4b315450 PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+---
+banc_semantique.py
+invariance_semantique.py
+n1_neural_rsn.py
+porte-interlingua.sh
+porte-rsn.sh
+premiere_couche_semantique.py
+rsn_atomes.py
+rsn_blocs.py
+rsn_codec.py
+rsn_interface.py
+rsn.py
+semantique
+traduction_rsn_commun.py
+traduction_rsn_t0.py
+---
+corpus_jw.py
+corpus.py
+decodeur_mots.py
+diagnostic.py
+entrainer_nvlink.py
+entrainer.py
+entrainer_type.py
+hybride.py
+__init__.py
+lancer_nvlink.sh
+modele.py
+normalisation.py
+__pycache__
+restitution.py
+synth_corpus.py
+tests
+typed_corpus.py
+universaux.py
+  ```
+
+- **bash** `{"command": "sed -n 1,220p docs/implantation/format-rsn.md; echo ---; sed -n 1,180p docs/theorie/protocole-semantique.md", "description": "Read RSN format and semantic protocol docs"}`
+
+  ```
+# Le format RSN v0 — le corps exact, l'annotation floue, deux identités
+
+> **Ce que ce document est.** La **spécification** du format qui fait voyager le « sens » entre les
+> blocs de Drave : un **corps exact** (comptes d'atomes, ordre, niveaux), une **annotation floue**
+> (degrés, confiance, inconnu, langue), et **deux identités** (le produit de premiers du sac, le hash
+> du corps). C'est le contrat de [`trois-mondes.md`](../theorie/trois-mondes.md) § 4–5, rendu
+> **sérialisable, versionné, refusable et rejouable**. L'implémentation de référence est
+> [`tools/rsn_codec.py`](../../tools/rsn_codec.py) ; la mesure est dans
+> [`reports/rapport-format-rsn.md`](../../reports/rapport-format-rsn.md).
+>
+> **Statut** : **v0, implémenté et exécuté par les deux moteurs.** Le moteur DRVM refuse un
+> `rsn` invalide (`--rsn`, N6.6c), **exécute les blocs `identite`, `flou` et `preuve`** sur un
+> texte (`--rsn-texte`/`--rsn-fichier`, `--rsn-preuve`, `--preuve-fichier`, `--rsn-blocs`,
+> N6.6f), **lit et valide la section optionnelle `rsn` du manifeste** (Python `tools/drvm.py`
+> et Rust `drave-core/src/drvm.rs`), et le moteur **Rust** exécute `identite`/`flou` sur une
+> **entrée structurée** (`--rs
+… [22858 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls docs/pilotage/backlog | grep -Ei \"R52|R53|B10|interlingua\"; echo ---; sed -n 1,160p docs/pilotage/backlog/R52-multilingue-decodeur.md 2>/dev/null; echo ---; ls reports | grep -Ei \"interlingua|rsn|semantique\" | head -50", "description": "Read R52 and list interlingua/RSN reports"}`
+
+  ```
+B10.2bis-decodeur-attention-croisee.md
+B10.3-raisonnement-z.md
+I13-interlingua-semantique.md
+R52-multilingue-decodeur.md
+R53-traduction-rsn-paragraphe.md
+---
+# R52 — Décodeur multilingue (lecture en traduction)
+
+> **Statut** : spécifiée · **Priorité** : P3 · **Programme** : R · **Dépend de** : B10.3, R31, R32
+> **Ligne de roadmap** : R5.2 · **Fiche de résultat attendue** : rapport-r52-multilingue.md (à créer dans `reports/`)
+> **Résumé** : Lire un document dans une langue et répondre dans une autre, sans que la réponse dépende de la surface.
+> **Glossaire** : [chrF](../../theorie/glossaire/entrees/chrf.md) · [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md).
+
+## Le besoin
+
+Lire toutes les langues est dans la mission, mais le décodeur sémantique est sous le plancher chrF (12,7 / 5,3 contre 39,6). Tant qu'il n'y arrive pas, la lecture multilingue n'est pas une lecture, c'est une traduction approximative.
+
+## Le contrat
+
+| élément | contenu |
+|---|---|
+| **entrée** | un document en L1 et une question en L2 |
+| **sortie** | une réponse en L2 avec citations, indépendante de la langue source |
+| **coût** | coût de traduction + lecture ; le décodeur est le goulot 
+… [2637 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploring existing RSN/interlingua analysis and realization APIs.
+
+- **bash** `{"command": "ls tools | grep -Ei \"interlingua|v14|decomp|lexique|restitution|pipeline\"; echo ---; grep -n \"^def \\|^class \" tools/rsn_atomes.py tools/rsn_codec.py tools/rsn_interface.py tools/rsn.py | head -80", "description": "List interlingua/RSN tools and functions"}`
+
+  ```
+adaptateur_v14_mots.py
+calibration_v14.py
+chef_v14_3b.py
+chef_v14_folds.py
+chef_v14_lectures.py
+chef_v14_mlp.py
+chef_v14_mlp_torch.py
+chef_v14_mots.py
+chef_v14.py
+chef_v14_serialiser.py
+decomposition.py
+dhatu_v14_fr.py
+dhatu_v14.py
+lexique_de_cooc.py
+lexique_de.py
+lexique_folds.py
+lexique_transfert.py
+lexique_v14.py
+mesurer_restitution_v0.py
+mesurer_restitution_v1.py
+mesurer_restitution_v2.py
+mesurer_restitution_v3.py
+porte-interlingua.sh
+porte-lexique.sh
+preparer_lexique.py
+proxy_v14.py
+restitution.py
+restitution_udhr.py
+restitution_v2.py
+restitution_v3.py
+v14_filtre.py
+v14_francais.py
+---
+tools/rsn_atomes.py:56:def canonique(objet) -> str:
+tools/rsn_atomes.py:61:def sha(texte: str) -> str:
+tools/rsn_atomes.py:65:def charger_decomposeur():
+tools/rsn_atomes.py:76:def surface(decomp, texte: str) -> dict:
+tools/rsn_atomes.py:126:def corps(decomp, texte: str) -> dict:
+tools/rsn_atomes.py:161:def melange_mots(texte: str, graine: int) -> str:
+tools/rsn_atomes.py:167:def melange_caracteres(texte: str, graine: int) -> str:
+tools/rsn_atomes.py:173:def memes_degres(a: dict, b: dict, tolerance: float = 1e-5) -> bool:
+tools/rsn_atomes.py:179:def main():
+tools/rsn_codec.py:43:def canonique(obj
+… [1734 caractères tronqués]
+  ```
+
+- **bash** `{"command": "find tools -maxdepth 2 -iname \"*interlingua*\" -o -iname \"*decompose*\" | head -40; echo ---; sed -n 1,140p tools/rsn_atomes.py", "description": "Read RSN atomes analysis tool"}`
+
+  ```
+tools/interactions/interlingua.py
+tools/interactions/parcours_interlingua.py
+tools/interactions/corpus_interlingua.py
+tools/interactions/modele_interlingua.py
+tools/interactions/modele_torch_interlingua.py
+tools/interactions/corpus_reel_interlingua.py
+tools/porte-interlingua.sh
+---
+#!/usr/bin/env python3
+"""rsn_atomes.py — le corps RSN à deux identités : le sac exact et l'ordre exact.
+
+POURQUOI. La confrontation du natif et de Nipada a montré que les deux « sens » déclarés
+manquent chacun la moitié de l'objet : la signature V14 est un **sac** (0,000 sur l'ordre),
+et `z` ne sépare pas l'ordre du contenu. Ce banc construit le corps qui les réunit, et il
+le teste :
+
+  - **le sac** : les comptes d'atomes (entiers) → le **produit de premiers**
+    `∏ p_a^{compte_a}` — exact, unique (théorème fondamental de l'arithmétique) ;
+  - **l'ordre** : un atome (ou `·` pour un mot fonction) par token → le **hash** du corps —
+    exact, et sensible à l'ordre ;
+  - **l'annotation** : les degrés (14 flottants), la confiance, l'inconnu, la langue, la
+    généalogie — **hors du hash** : c'est le chemin, pas l'invariant.
+
+LES TESTS (contrôles négatifs compris).
+  1. même texte **mélangé** : le produit e
+… [5295 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,180p reports/rapport-interlingua-decodeur-appris.md; echo ---; sed -n 1,160p reports/rapport-interlingua-synthese.md", "description": "Read interlingua decoder and synthesis reports"}`
+
+  ```
+# Rapport — T-3, décodeur sémantique appris v2 (hybride gabarit appris + COPY)
+
+**Ligne** : C4 (limite : pas de générateur/décodeur neuronal) — mission T-3.
+**Dispositif** : `tools/interactions/decodeur_appris_torch.py` (v2, schéma
+`drave.interlingua.decodeur_appris`, version 2), tests
+`tools/tests/interactions/test_decodeur_appris_torch.py`, chiffres
+`reports/interlingua-decodeur-appris.json`. Aucun autre module modifié, aucun commit.
+
+## Architecture hybride (copie/pointeur + gabarit appris)
+
+- **Part apprise** : un petit réseau MLP (7 traits de structure lus dans la sérialisation
+  neutre : nombre de paragraphes/liste, présence de liste) apprend, par format, à prédire le
+  **gabarit** = suite d'opérations `L(littéral)` (marqueurs/balises/séparateurs) et
+  `C(champ, codec)` (opérations COPY). 3 gabarits appris par format (1 paragraphe, 2
+  paragraphes, 2 paragraphes + 1 item), 1 411 paramètres/format, **8 466 au total**.
+  Le codec d'échappement/citation est choisi sur le train seul parmi
+  `console`, `html`, `xml`, `csv`, `json`, `raw` (console/markdown → console, html/xml → html,
+  json-rsn → json, csv → csv).
+- **Part symbolique** : le **contenu** (titre, paragraphes, items) e
+… [20390 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspecting existing realization/reconstruction modules (rsn, restitution, interlingua).
+
+- **bash** `{"command": "sed -n 1,220p tools/rsn.py; echo ---; sed -n 1,200p tools/restitution.py", "description": "Read RSN analyzer and restitution module"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn.py — la représentation sémantique neutre : les candidats, l'état, l'empreinte.
+
+LA FONDATION. Le produit lit un texte et rend une `Annotation` (le POS, les syntagmes, les
+attachements). Ce module en tire la **RSN** : un **état** fait de **candidats**, chacun avec un
+**corps canonique**, une **annotation** (confiance, provenance), un **statut**, un **coût** et un
+**score**. C'est le matériau que le moteur de pensée manipule (`moteur-de-pensee.md`) : sans RSN, il
+n'a rien à faire tourner.
+
+LE CONTRAT (repris de `docs/implantation/moteur-de-pensee.md`) :
+  - `corps` : un dict canonique — clés triées, pas de flottants, UTF-8. `H(corps)` est stable.
+  - `empreinte` : le Merkle des empreintes des candidats, **triées** — deux états identiques ont la
+    même empreinte quel que soit l'ordre d'insertion.
+  - `statut` : `hypothese` · `retenu` · `refute` · `ouvert`.
+  - `confiance` : la confiance **déclarée** du candidat (celle de l'étiquette source), pas une
+    précision mesurée.
+
+LA SURFACE → LA RSN. Un candidat est une **lecture possible** d'un fait de surface :
+  - une étiquette (POS, syntagme, attachement) devient un candidat « fait » ;
+  - un syntagme avec
+… [15508 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,160p tools/decomposition.py; echo ---; sed -n 1,160p tools/v14_francais.py; echo ---; sed -n 1,120p tools/adaptateur_v14_mots.py", "description": "Read decomposition and V14 French modules"}`
+
+  ```
+#!/usr/bin/env python3
+"""decomposition.py — où va la variance : en LANGUE ou en CONTENU ?
+
+Après quatre causes écartées (§58 à §60), il reste à LOCALISER le défaut. La bonne
+façon n'est pas une similarité cosinus mais une **décomposition de variance**, qui est
+exacte et additive.
+
+Pour chaque entrée (langue L, contenu k), on prend sa moyenne `m_Lk`. On décompose :
+
+    ν_L  = moyenne de `m_Lk` sur les contenus        -> effet LANGUE
+    μ_k  = moyenne de `m_Lk` sur les langues         -> effet CONTENU
+    r_Lk = m_Lk − ν_L − μ_k + m̄                      -> résidu (interaction)
+
+    P_lang = Σ_L n_L ‖ν_L − m̄‖²     énergie portée par la LANGUE
+    P_cont = Σ_k n_k ‖μ_k − m̄‖²     énergie portée par le CONTENU
+
+Le RAPPORT `P_cont / P_lang` est la quantité qui compte : il dit lequel des deux
+axes structure le plus la représentation. On le mesure sur **notre sortie** et sur
+**celle du professeur**, sur les mêmes entrées — c'est une comparaison directe, sans
+cible mouvante.
+
+C'est aussi le remède au défaut du §60.3 : cette mesure ne dépend pas de « quelles
+langues sont dans le panel », seulement de leur nombre et de leur diversité.
+
+Usage : decomposition.py <cache_appr.npz> <cache_tes
+… [18008 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"^def \\|^class \" tools/interactions/interlingua.py | head -80; echo ---; grep -n \"^def \\|^class \" tools/interactions/formats.py | head -60; echo ---; ls tools/interactions | head -80", "description": "Inspect interlingua and formats APIs"}`
+
+  ```
+53:def dictionnaire_interlingua() -> dict:
+63:def _texte(valeur: Any, code: str, message: str) -> str:
+73:def _valeur_neutre(valeur: Any, chemin: str = "corps", code: str = "CORPS_INVALIDE") -> Any:
+99:def _canon_json(valeur: Any) -> str:
+107:def _valide_dictionnaire(dico: Any) -> dict:
+138:def _valide_provenance(prov: Any) -> dict:
+150:def _valide_annotation(annotation: Any, dico: dict) -> dict:
+176:def _cle_annotation(a: dict) -> tuple:
+180:def _valide_annotations(annotations: Any, dico: dict) -> list[dict]:
+205:def _charge_semantique(obj: dict) -> dict:
+215:def _sha_semantique(obj: dict) -> str:
+223:def _construire(type_semantique: Any, corps: Any, annotations: Any,
+252:def creer_objet(type_semantique: str, corps: Any, annotations: Any = (),
+260:def valider_objet(obj: Any) -> dict:
+297:def canoniser(obj: Any) -> dict:
+302:def empreinte_semantique(obj: Any) -> str:
+307:def equivalents(a: Any, b: Any) -> bool:
+314:def ajouter_annotation(obj: Any, annotation: Any) -> dict:
+331:def projeter_rsn(obj: Any) -> dict:
+363:def _extraire_payload(corps: Any) -> dict:
+389:def _objet_depuis_payload(payload: Any) -> dict:
+399:def deprojet_rsn(corps: Any) -> dict:
+405:def vers_socle(obj: Any) -
+… [1847 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Finding existing RSN→surface realization/decoder paths.
+
+- **bash** `{"command": "grep -rn \"traduction.traduire\\|traduire\\|realiser\\|réaliser\\|rendre_surface\" tools --include=\"*.py\" | head -60; echo ---; ls tools | grep -Ei \"decode|restitution|surface|render|tradu\" | head -60", "description": "Search translation/realization functions in tools"}`
+
+  ```
+tools/premiere_couche_semantique.py:19:où le modèle a fini de traduire et commence à raisonner. C'est la cible naturelle
+tools/pensee_silencieuse.py:93:def traduire(etat: np.ndarray, pont) -> np.ndarray:
+tools/pensee_silencieuse.py:183:                etat_pret = traduire(etat, pont)
+tools/pensee_silencieuse.py:192:        etat_pret = traduire(etat, pont)
+tools/adaptateur_langue.py:160:        print("  ⚠️ il améliore le français mais abîme l'anglais ✗ : il ne fait pas que traduire ✓")
+tools/miroir_boucle.py:6:**redît par la sortie** ✓✓. Le test le plus direct : **traduire, puis revenir** — entrée A → sortie B → entrée A ✓.
+tools/miroir_boucle.py:60:    def traduire(texte, langue):
+tools/miroir_boucle.py:68:        direct = traduire(par[src][n], dst)
+tools/miroir_boucle.py:69:        retour = traduire(direct, src)
+tools/traduire_bench.py:2:"""traduire_bench.py — LA QUALITÉ DE TRADUCTEUR, MESURÉE (chrF contre traduction humaine).
+tools/traduire_bench.py:5:propriété de l'état, pas une qualité de **traduction** ✓✗. Ici, on demande au modèle de **traduire** ✓, et on
+tools/traduire_bench.py:12:traduire » ✓✗) et une référence **mélangée** ✓ (le hasard ✓).
+tools/traduire_bench.py:274:     
+… [6387 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,220p tools/semantique/decodeur_mots.py; echo ---; sed -n 1,140p reports/rapport-rsn-comparables.md; echo ---; sed -n 1,120p reports/rapport-rsn.md", "description": "Read word decoder and RSN comparable reports"}`
+
+  ```
+#!/usr/bin/env python3
+"""decodeur_mots.py — B10 : un décodeur au niveau du MOT, conditionné sur le même `z`.
+
+POURQUOI CE FICHIER. B10.2bis a testé quatre leviers et quatre négatifs : l'attention croisée,
+la durée, le corpus (JW) et la capacité (31,77 M) ne franchissent pas le plancher chrF. Le
+décodeur du protocole génère des **octets** (le modèle natif a 256 symboles) : la question qui
+reste est l'**objectif de décodage**. Ce fichier en construit un autre, à protocole constant :
+le même `z` (encodeur gelé, 9,29 M) et le même découpage 24/6, mais un décodeur qui produit des
+**mots** — embedding de mots, embedding de langue, attention croisée sur `z`, sortie softmax
+sur le vocabulaire.
+
+Ce que l'expérience mesure :
+  - le **chrF** de la traduction (fra → spa/deu/ita/por/rus/swh), 3 graines, contre le
+    décodeur octet (11,1 sur les mêmes articles) et contre le **plancher** source→référence ;
+  - les **contrôles** : `z` d'un autre article (le décodeur doit s'effondrer), langue cible
+    changée (il doit changera), et le plancher.
+
+Ce qu'elle ne mesure pas : le cas des langues sans espaces (cmn) — le découpage en mots y est
+approximatif ; et la comparaison des chrF entre unités dif
+… [22363 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 300,460p tools/interactions/interlingua.py; echo ---; sed -n 1,140p tools/interactions/actions.py", "description": "Read interlingua projection and actions"}`
+
+  ```
+def empreinte_semantique(obj: Any) -> str:
+    """L'empreinte SHA-256 stable du sens (type, corps, annotations, provenance, version)."""
+    return valider_objet(obj)["sha256"]
+
+
+def equivalents(a: Any, b: Any) -> bool:
+    """Vrai si même type, corps canonique, annotations (multiensemble), provenance, version."""
+    oa = valider_objet(a)
+    ob = valider_objet(b)
+    return _charge_semantique(oa) == _charge_semantique(ob)
+
+
+def ajouter_annotation(obj: Any, annotation: Any) -> dict:
+    """Retourne une copie enrichie ; refuse doublon/conflit sans perdre les annotations."""
+    o = valider_objet(obj)
+    dico = o["dictionnaire"]
+    nouvelle = _valide_annotation(annotation, dico)
+    for existante in o["annotations"]:
+        if (existante["role"], existante["source"]) == (nouvelle["role"], nouvelle["source"]):
+            if _canon_json(existante["valeur"]) == _canon_json(nouvelle["valeur"]):
+                raise Refus("ANNOTATION_DUPLIQUEE",
+                            f"annotation dupliquée : {nouvelle['role']}/{nouvelle['source']}")
+            raise Refus("ANNOTATION_CONFLIT",
+                        f"annotation en conflit : {nouvelle['role']}/{nouvelle['source']}")
+    tout
+… [11887 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspecting interlingua object construction and rendering on real text.
+
+- **bash** `{"command": "sed -n 1,220p tools/interactions/corpus_reel_interlingua.py; echo ---; sed -n 1,120p tools/interactions/corpus_interlingua.py", "description": "Read real interlingua corpus construction"}`
+
+  ```
+#!/usr/bin/env python3
+"""corpus_reel_interlingua.py — C3d : corpus de contenu réel pour l'interlingua.
+
+Construit **à la demande** un corpus équilibré de 3 classes (≥ 90 documents courts,
+20–80 mots) extrait de **sources réelles locales** (lecture seule, bornée) :
+
+- `litterature` : `data/corpus_fr_litterature.txt` (lignes 170–369, 200 lignes lues) ;
+- `theorie-methode` : `docs/theorie/*.md` et `docs/methode/*.md` (8 premiers fichiers
+  triés par motif, 150 lignes lues par fichier) ;
+- `technique-implantation` : `docs/implantation/*.md` (8 premiers fichiers triés,
+  150 lignes lues par fichier).
+
+Chaque document porte sa **provenance** `{source, ligne, offset}` (fichier relatif,
+ligne 1-based, offset caractères du début de ligne) et son texte extrait est rendu sans
+identifiant de classe dans les **6 formats** (`formats.rendre`), avec une variante
+**bruitée légère** (casse/espaces) dont le gold est conservé.
+
+`corpus_reel(n=90, seed=0)` est déterministe par seed ; `mesurer(seeds=(0, 1, 2))`
+évalue 3 folds disjoints par classe, fuite=0, sonde Naïve Bayes classique
+(`sondes.sonde`), contrôles négatifs (étiquettes permutées, corpus permuté, neutre),
+variantes bruitées, et compare au c
+… [11621 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,180p tools/interactions/formats.py; echo ---; grep -n \"def render\\|def rendre\\|texte\" tools/interactions/interlingua.py | head -40; sed -n 620,730p tools/interactions/formats.py", "description": "Read interlingua formats rendering"}`
+
+  ```
+#!/usr/bin/env python3
+"""formats.py — I01 : le contrat `BlocFormat`, le registre et six formats pilotes.
+
+Un **format** est une **surface** comme une langue : il rend un corps neutre en surface et le
+relit ; le format vit dans l'**annotation**, jamais dans le corps. Six formats pilotes :
+`console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`. Le contrat est dans
+[`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) § 3.1 et la
+fiche [`I01-formats.md`](../../docs/pilotage/backlog/I01-formats.md).
+
+Usage :
+  python3 -m tools.interactions.formats --porte
+  python3 -m tools.interactions.formats --mesure reports/i01-formats.json
+  python3 -m tools.interactions.formats --demo
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import html as _html
+import io
+import json
+import pathlib
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from typing import Any
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions.commun import (  # noqa: E402
+    Refus, canon_json, empreinte, enveloppe, enveloppe_refus, valide_annotat
+… [12111 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"analy\\|analyser\\|texte\\|document\" tools/interactions/corpus_reel_interlingua.py tools/interactions/modele_interlingua.py tools/interactions/decodeur_appris_torch.py | head -80", "description": "Search text analysis API in interlingua modules"}`
+
+  ```
+tools/interactions/corpus_reel_interlingua.py:4:Construit **à la demande** un corpus équilibré de 3 classes (≥ 90 documents courts,
+tools/interactions/corpus_reel_interlingua.py:13:Chaque document porte sa **provenance** `{source, ligne, offset}` (fichier relatif,
+tools/interactions/corpus_reel_interlingua.py:14:ligne 1-based, offset caractères du début de ligne) et son texte extrait est rendu sans
+tools/interactions/corpus_reel_interlingua.py:45:from tools.interactions.sondes import features_texte, mots_texte, sonde  # noqa: E402
+tools/interactions/corpus_reel_interlingua.py:106:    """Lit au plus `limite` lignes à partir de `debut` (1-based) ; renvoie (ligne, offset, texte)."""
+tools/interactions/corpus_reel_interlingua.py:124:    """Retire les marques de format pour ne garder que du texte français lisible."""
+tools/interactions/corpus_reel_interlingua.py:142:def _sensible(texte: str) -> bool:
+tools/interactions/corpus_reel_interlingua.py:144:    return any(motif.search(texte) for motif in _SECRETS)
+tools/interactions/corpus_reel_interlingua.py:156:            paragraphes.append({"texte": " ".join(buf), "ligne": ligne0, "offset": offset0})
+tools/interactions/corpus_reel_interling
+… [7532 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspecting existing RSN/interlingua round-trip and restitution pipelines.
+
+- **bash** `{"command": "sed -n 1,200p tools/restitution_v3.py; echo ---; sed -n 1,160p tools/premiere_couche_semantique.py; echo ---; sed -n 1,120p tools/n1_surface.py", "description": "Read restitution v3 and semantic layer modules"}`
+
+  ```
+"""restitution_v3.py — la restitution v3 : les rôles des groupes prépositionnels.
+
+La v2 lisait la préposition seule. La v3 ajoute le **contexte** et sépare les cinq rôles
+nommés par la tâche : `lieu`, `temps`, `destinataire`, `possession`, `complement`
+(plus `theme`, `moyen`, `but`, `agent`, `maniere`, `concession`, `source`).
+
+Deux mesures, deux ors :
+
+- le **gold v2** (46 textes) n'annote que `agent / prédicat / lieu` : on y mesure la
+  précision et le rappel de ces trois rôles, avant (v2) et après (v3) ;
+- le **gold S** (61 phrases, 144 rôles) annote les cinq catégories : on y mesure la
+  précision et le rappel **par rôle**, avec les effectifs. Les cinq rôles n'y ont que
+  18 occurrences — un `complement` zéro — et c'est une limite nommée, pas un résultat
+  triomphal.
+
+Le **contrôle négatif** permute les rôles prédits (les cinq, puis tous) : la mesure doit
+s'effondrer. Le contrôle « rôle constant » et le contrôle « règles coupées » donnent les
+planchers. Le codec `relire_roles(rendre_roles(a)) == principal` est mesuré à part : il
+ne compte **pas** comme fidélité.
+
+    python3 tools/drave.py restituer "Le voyage à Paris dure deux heures." --roles-v3
+    python3 tools/mesurer_res
+… [19653 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,180p reports/rapport-pipeline-semantique.md; echo ---; sed -n 1,160p reports/rapport-rsn-preuve.md 2>/dev/null | head -120; echo ---; ls /tmp | grep -Ei \"b102bis|natif|semantique|jw-a\" | head -40", "description": "Read semantic pipeline report and check checkpoints"}`
+
+  ```
+# B13 — chaîne sémantique M1 → M5 → M6 → M8
+
+> **Objet.** Vérifier que les briques corrigées se **parlent** sur un seul flux. Ce n'est pas un
+> nouveau module et ce n'est pas une preuve sémantique : chaque score reste celui de son module.
+
+## Mesures
+
+| étage | mesure | résultat |
+|---|---|---:|
+| **M1** | code exact sur 528 surfaces réelles | **528/528** |
+| **M5** contexte | `source`, ordre 1, split 80/20 par partie, 160 parties test | **18,70 %** (majoritaire 6,49 %) ; surprise **2,423** vs **3,539** |
+| **M5** sans contexte | même split | **12,60 %** ; surprise **3,112** |
+| **M6** | conjonction 88 essais | **94,32 %** (base 75 %) |
+| **M6** | tâche sens/langue 792 essais | **94,95 %** (base 50 %), commutation 0 |
+| **M8** | prototypes sur les 528 épisodes (non tenus à l'écart) | champs **96,14 %**, exact **57,95 %**, 7 prototypes |
+| **M9** | M1 sans contexte | **70,83 %** |
+
+## Lecture
+
+- **M1** porte la chaîne : sans lui, rien.
+- **M5** avec le plateau gagne **+6,1 pts** d'exact et **−1,12 nat** de surprise sur `source` ;
+  c'est le gain de contexte déjà mesuré par A6, retrouvé dans le pipeline.
+- **M6** est un **sélecteur** ; la commutation reste nulle.
+- **M8** est mesuré 
+… [9706 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls reports | grep -Ei \"restitution|n1-surface|n1-neural|semantique\" | head -50; echo ---; grep -rn \"restitution.*traduction\\|traduction.*restitution\\|surface.*RSN.*surface\\|RSN.*interlingua\" docs/pilotage/roadmap-t-traduction.md docs/pilotage/backlog/R53-traduction-rsn-paragraphe … [127 caractères tronqués]`
+
+  ```
+banc-semantique-de.json
+banc-semantique.json
+banc-semantique-sans-cognates.json
+indices-semantiques-27b.json
+n1-neural-adapter.json
+n1-neural-decode.json
+n1-neural.json
+n1-neural-naturel-10x.json
+n1-neural-naturel.json
+n1-surface.json
+n1-surface-v2.json
+pensee-anaphore-semantique.json
+pensee-restitution-v0.json
+pensee-restitution-v1.json
+pensee-restitution-v2.json
+pensee-restitution-v3.json
+pipeline-semantique.json
+rapport-banc-semantique.md
+rapport-indices-semantiques-27b.md
+rapport-n1-neural-adapter.md
+rapport-n1-neural-decode.md
+rapport-n1-neural.md
+rapport-n1-neural-naturel-10x.md
+rapport-n1-neural-naturel.md
+rapport-n1-surface.md
+rapport-n1-surface-v2.md
+rapport-pensee-anaphore-semantique.md
+rapport-pipeline-semantique.md
+rapport-plateau-semantique.md
+rapport-pont-semantique.md
+rapport-restitution.md
+rapport-restitution-v0.md
+rapport-restitution-v1.md
+rapport-restitution-v2.md
+rapport-restitution-v3.md
+rapport-semantique.md
+restitution-fra-flux.json
+restitution-fra.json
+restitution.json
+restitution-mesures.json
+restitution-udhr-flux.json
+restitution-udhr.json
+semantique-mesures.json
+---
+docs/pilotage/roadmap-t-traduction.md:3:> **Résumé.** Nouvelle priorité au 21/12/2026 : **t
+… [3797 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Testing n1_surface RSN encoder/decoder baseline on T0 samples.
+
+- **bash** `{"command": "grep -n \"def encoder\\|def decoder\\|def reconstruire_par_faits\\|def corps_canonique\\|def normaliser_rsn\\|def mesurer\\|def --bench\\|if __name__\" tools/n1_surface.py; sed -n 120,340p tools/n1_surface.py", "description": "Read n1_surface encoder/decoder implementation"}`
+
+  ```
+124:def encoder(texte: str, langue: str | None = None) -> rsn.State:
+209:def normaliser_rsn(etat: rsn.State, retirer_langue: bool = True) -> rsn.State:
+237:def corps_canonique(etat: rsn.State) -> dict:
+282:def decoder(etat: rsn.State) -> str:
+319:def reconstruire_par_faits(etat: rsn.State) -> str:
+505:def mesurer_bench(chemin_sortie: pathlib.Path | None = None,
+837:if __name__ == "__main__":
+
+# --------------------------------------------------------------------------- encodeur
+
+
+def encoder(texte: str, langue: str | None = None) -> rsn.State:
+    """Surface → RSN : `Heuristique` natif, rôles GP v3, puis `rsn.depuis_annotation`.
+
+    Déterministe, stdlib seulement. Un texte vide, un non-texte ou un texte sans lettre
+    ni chiffre est refusé par le bloc : on rend un `State` sans candidat, `statut="refus"`.
+    """
+    h = bl.Heuristique()
+    annotation = h.analyser(texte, langue)
+    if annotation.refus:
+        return rsn.State("refus", [], parent=None, profondeur=0,
+                         budget={"noeuds": 0, "max": 50}, statut="refus")
+    v3.preparer_annotation(annotation, texte)
+    return rsn.depuis_annotation(annotation, source=getattr(annotation, "source", "heuristique")
+… [9027 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 360,430p tools/interactions/corpus_reel_interlingua.py; echo ---; sed -n 1,130p tools/interactions/interlingua.py; echo ---; grep -rn \"projeter_rsn\\|deprojet_rsn\\|vers_socle\\|creer_objet\" tools --include=\"*.py\" | grep -v tests | head -40", "description": "Read interlingua  … [38 caractères tronqués]`
+
+  ```
+}
+
+
+def corpus_reel(n: int = 90, seed: int = 0) -> dict:
+    """Corpus réel équilibré : n documents (n multiple de 3), 6 formats, provenance, bruit."""
+    if not isinstance(n, int) or n <= 0 or n % len(CLASSES) != 0:
+        raise ValueError(f"n doit être un entier positif multiple de {len(CLASSES)} (reçu {n!r})")
+    par_classe = n // len(CLASSES)
+    rng_global = random.Random(int(seed) * 1000003 + 31)
+    formats = F.formats_ids()
+    docs: list[dict] = []
+    sources_resume: dict[str, dict] = {}
+    candidats_total = 0
+    for idx_classe, classe in enumerate(CLASSES):
+        candidats, resume = _candidats_classe(classe)
+        candidats_total += resume["candidats"]
+        if len(candidats) < par_classe:
+            raise SourcesIndisponibles(
+                f"classe {classe} : {len(candidats)} candidats < {par_classe} demandés")
+        sources_resume[classe] = resume
+        rng = random.Random(int(seed) * 1009 + idx_classe * 131 + 7)
+        indices = list(range(len(candidats)))
+        rng.shuffle(indices)
+        for cand in (candidats[i] for i in indices[:par_classe]):
+            corps = {"type": "document", "titre": "Extrait",
+                     "paragraphes": [ca
+… [9393 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nfrom tools import n1_surface as N\nfor lang,texte in [('fr','Le chat dort sur le toit.'),('en','The cat sleeps on the roof.'),('en','Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to … [389 caractères tronqués]`
+
+  ```
+=== fr Le chat dort sur le toit. <class 'tools.rsn.State'>
+candidats 36
+  {'type': 'fait', 'niveau': 'graphème', 'classe': 'lettres', 'forme': 'Le', 'debut': 0, 'fin': 2, 'langue': 'fr'}
+  {'type': 'fait', 'niveau': 'mot', 'classe': 'mot', 'forme': 'Le', 'debut': 0, 'fin': 2, 'langue': 'fr'}
+  {'type': 'fait', 'niveau': 'pos', 'classe': 'DET', 'forme': 'Le', 'debut': 0, 'fin': 2, 'langue': 'fr'}
+  {'type': 'fait', 'niveau': 'syntagme', 'classe': 'GN', 'forme': 'Le chat', 'debut': 0, 'fin': 7, 'langue': 'fr'}
+  {'type': 'predication', 'role': 'agent', 'forme': 'Le chat', 'debut': 0, 'fin': 7, 'cible': {'forme': 'dort'}, 'niveau': 1, 'langue': 'fr'}
+  {'type': 'fait', 'niveau': 'discours', 'classe': 'paragraphe', 'forme': 'suite', 'debut': 0, 'fin': 25, 'langue': 'fr'}
+  {'type': 'fait', 'niveau': 'document', 'classe': 'paragraphe', 'forme': 'Le chat dort sur le toit.', 'debut': 0, 'fin': 25, 'langue': 'fr'}
+  {'type': 'fait', 'niveau': 'phrase', 'classe': 'type', 'forme': 'déclarative', 'debut': 0, 'fin': 25, 'langue': 'fr'}
+DEC: 'Le chat dort sur le toit.'
+=== en The cat sleeps on the roof. <class 'tools.rsn.State'>
+candidats 35
+  {'type': 'fait', 'niveau': 'graphème', 'classe': 'l
+… [2140 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Locating existing RSN↔interlingua bridge and translation contract.
+
+- **bash** `{"command": "grep -rn \"client_faux\\|traduction.traduire\\|def traduire\\|traduire\" tools/cas_usage.py tools/cas_usage/*.py tools/interactions/*.py 2>/dev/null | head -60; echo ---; ls tools/cas_usage* 2>/dev/null; find tools -maxdepth 2 -name \"*cas_usage*\" -o -name \"*traduction*\" | head -30", … [67 caractères tronqués]`
+
+  ```
+tools/cas_usage/mesure_cas_usage.py:71:            ("traduire", {"schema": "drave.commande", "version": 1, "commande": "traduire",
+tools/cas_usage/mesure_cas_usage.py:73:             ["--json", "traduire", "Le chat dort.", "--de", "fr", "--vers", "en", "--mode", "natif"]),
+tools/cas_usage/mesure_cas_usage.py:162:    natifs = [TR.traduire(t, de, v, "natif") for t, de, v in paires]
+tools/cas_usage/mesure_cas_usage.py:170:        profs.append(TR.traduire(t, de, v, "professeur", client=faux, cache=cache))
+tools/cas_usage/mesure_cas_usage.py:174:    cache_hit = TR.traduire(paires[0][0], paires[0][1], paires[0][2], "professeur",
+tools/cas_usage/mesure_cas_usage.py:176:    auto_sans = TR.traduire("Le chat dort.", "fr", "en", "auto")
+tools/cas_usage/mesure_cas_usage.py:177:    cascade = TR.traduire("Le chat dort.", "fr", "en", "cascade")
+tools/cas_usage/mesure_cas_usage.py:178:    langue = TR.traduire("Le chat dort.", "fr", "xx", "natif")
+tools/cas_usage/mesure_cas_usage.py:179:    vide = TR.traduire("", "fr", "en", "natif")
+tools/cas_usage/traduction.py:63:def traduire(texte: Any, de: Any, vers: Any, mode: str = "auto",
+tools/cas_usage/traduction.py:68:        return _refus("traduire", st
+… [5824 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,200p tools/rsn_interface.py; echo ---; sed -n 1,140p tools/rsn_codec.py", "description": "Read RSN interface and codec"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_interface.py — l'interface de la RSN : cinq verbes, la substitution des paradigmes.
+
+LE CONTRAT (voir `docs/theorie/rsn-interface.md`) : un paradigme (formel, flou, probabiliste,
+provenance, TMS, Dung) est **substituable** s'il accepte les cinq verbes et rend les mêmes
+structures :
+
+  - `assert(affirmation)` → un id stable (idempotent) ;
+  - `query(terme)` → {statut, degre, preuve, contexte} — le statut est toujours tri-état
+    (`prouve`, `refute`, `inconnu`) — jamais « refusé par défaut » ;
+  - `promote(id, preuve)` → le nouveau statut — **sans** preuve, `refuse` ;
+  - `explain(id)` → {justification, provenance} — la trace jusqu'à la source ;
+  - `context(id)` → {texte, span, version, langue} — le contexte source ne se perd jamais.
+
+ADAPTATEURS ICI : `RSNFlou` (les degrés [0,1], la composition), `RSNProvenance` (le contexte,
+l'explain), `RSNFormel` (le noyau : tri-état, égalité, ordre, implication, preuves vérifiées),
+et `RSNNatif` (la composition des trois niveaux : noyau + faits flous + provenance). Les
+adaptateurs lourds (PSL, ProbLog, Dung) restent à écrire si le besoin est mesuré.
+"""
+from __future__ import annotations
+
+import json
+from typing i
+… [13052 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"surface.*RSN\\|RSN.*surface\\|interlingua\" tools/tests/test_rsn*.py tools/tests/test_n1_surface.py 2>/dev/null | head -60; ls tools/tests | grep -Ei \"n1_surface|rsn|interlingua\" | head -30", "description": "Find tests connecting RSN and interlingua)"}`
+
+  ```
+tools/tests/test_rsn.py:8:  4. la **surface → RSN** : un syntagme à rôle et cible devient une prédication ;
+tools/tests/test_n1_surface.py:10:  5. le **miroir minimum** : RSN(surface) → surface canonique → RSN relue, même corps
+tools/tests/test_n1_surface.py:92:    print("OK miroir minimum : RSN → surface canonique → RSN relue")
+test_n1_neural_rsn.py
+test_n1_surface_neutre.py
+test_n1_surface.py
+test_rsn_noyau.py
+test_rsn_preuve.py
+test_rsn.py
+test_traduction_rsn_t0.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking pre-registration conventions and testing interlingua roundtrip API.
+
+- **bash** `{"command": "git log --oneline --all | grep -i \"protocole\\|pré-enreg\\|preenreg\\|critère\" | head -20; echo ---; grep -rn \"pré-enregistr\\|pre-enregistr\\|protocole.*json\" reports/rapport-r31-*.md reports/rapport-n1-40k-20x-24k-lr5e6.md 2>/dev/null | head -30; echo ---; ls reports | grep -Ei \" … [93 caractères tronqués]`
+
+  ```
+2bb3199a9 N1 24K LR 5E-6 — positif partiel : reel 16/61 F1 0,5394 stable, nature 57/300 (19 %, F1 0,4757) vs 48/45, externe 59/500 (parse 500/500), gabarits 199/192 sur 200 (niveau 16k rétabli) ; critère alternatif nature > 48/300 atteint, réel/50 % toujours verrou ; 1 242 fiches / 1 719 JSON
+25e9c06f1 R31 CURRICULUM REFUS + CHECKPOINTS — warmup 200 négatifs puis 600 pas : seed1 11/24, seed2 9/24, contrôles 72/72 sur les deux graines, 0 code cible émis, resumer contenu 0/6 → critère primaire réussi sur 2 graines (vs supervision/refus 10/24+8/24, 72/72+71/72) ; options --curriculum-refus/--checkpoint-tous + 4 tests CPU ; 1 241 fiches / 1 718 JSON
+41f217729 N1 24K — plateau/négatif sur l'exact réel : reel 16/61 F1 0,5366 (vs 19/61 seed1 16k, moyenne 18,5), nature 48/300 F1 0,4673, externe 55/500 F1 0,4124 (parse 498/500), gabarits 196/192 sur 200 → critère primaire non atteint, 50 % loin ; suite lr/objectif contrastif ; 1 240 fiches / 1 717 JSON
+8cf1411eb N1 16K + BANC 12 TÂCHES — N1 20× contrôle 16k : reel 19/61 F1 0,5358, externe 51/500 F1 0,4058, nature 48/300, gabarits 99,0/95,0 % (positif pré-enregistré, 50 % exact loin) ; banc étendu à 12 tâches dont 2 réelles : oracle 12/12, v
+… [15010 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,json\nsys.path.insert(0,'.')\nfrom tools import n1_surface as N\nfrom tools.interactions import interlingua as IL, formats as F\nfor lang,texte in [('en','Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do … [1001 caractères tronqués]`
+
+  ```
+=== en etat 113 canon preds 4 [{'role': 'agent', 'forme': 'alice', 'cible': 'beginning'}, {'role': 'destinataire', 'forme': 'to get', 'cible': 'beginning'}]
+decoder: 'Alice to get of sitting by her sister on the bank of having.'
+interlingua obj id ok sha256:295e8a9705f2d 295e8a9705f2
+roundtrip equiv True
+format ok True surface 'TITRE: rsn\nPARAGRAPHE: Alice to get of sitting by her sister on the bank of having.\n'
+=== fr etat 69 canon preds 3 [{'role': 'destinataire', 'forme': 'à ne rien', 'cible': 'faire'}, {'role': 'destinataire', 'forme': 'à s', 'cible': 'ennuyer'}]
+decoder: 'à s’ de rester à ne rien.'
+interlingua obj id ok sha256:c579d94812d2e c579d94812d2
+roundtrip equiv True
+format ok True surface 'TITRE: rsn\nPARAGRAPHE: à s’ de rester à ne rien.\n'
+  ```
+
+### 🤖 Assistant
+
+⏵ Timing the existing RSN analyzer before pre-registering T1.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,json\nfrom pathlib import Path\nsys.path.insert(0,'.')\nfrom tools import n1_surface as N\nrecs=[json.loads(l) for l in Path('work/traduction-rsn/bench/alice-au-pays-des-merveilles_en-fr.jsonl').read_text().splitlines()]\ntest=[r for r in recs if r['spl … [344 caractères tronqués]`
+
+  ```
+10 enc+dec 0.063 s
+10 fr 0.088 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Testing RSN analyzer across corpus languages before pre-registration.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,json\nfrom pathlib import Path\nsys.path.insert(0,'.')\nfrom tools import n1_surface as N\nimport glob\nfor lang,pat in [('es','work/traduction-rsn/bench/crime-et-chatiment_en-es.jsonl'),('de','work/traduction-rsn/bench/frankenstein_en-de.jsonl')]:\n    recs … [421 caractères tronqués]`
+
+  ```
+en cands 176 preds 7 refus ouvert dec 'On an exceptionally hot in July a young man of the garret in which he lodged in S though in hesitati'
+es cands 196 preds 6 refus ouvert dec 'de principios de julio que ocupaba de una gran casa de cinco un joven que de K.'
+en cands 368 preds 19 refus ouvert dec 'These reflections the agitation with which I began my letter I my heart glow with an enthusiasm whic'
+de cands 286 preds 1 refus ouvert dec 'Wunsch.'
+  ```
+
+- **bash** `{"command": "sed -n 240,310p tools/interactions/interlingua.py; echo ---; date '+%Y-%m-%d %H:%M %Z'", "description": "Check interlingua creer_objet signature and current time"}`
+
+  ```
+"type_semantique": type_semantique,
+        "corps": corps_c,
+        "annotations": anns_c,
+        "provenance": prov_c,
+        "dictionnaire": dico,
+    }
+    sha = _sha_semantique(base)
+    base["sha256"] = sha
+    base["id"] = "sha256:" + sha
+    return _valeur_neutre(base, "objet", "INTERLINGUA_INVALIDE")
+
+
+def creer_objet(type_semantique: str, corps: Any, annotations: Any = (),
+                provenance: Any = None, dictionnaire: Any = None,
+                version: int = 1) -> dict:
+    """Crée un objet interlingua canonique avec id/sha256 calculés."""
+    return _construire(type_semantique, corps, annotations, provenance,
+                       dictionnaire, version)
+
+
+def valider_objet(obj: Any) -> dict:
+    """Valide un objet et rend sa copie canonique ; refuse tout écart nommément."""
+    if not isinstance(obj, dict) or set(obj) != CLES_OBJET:
+        raise Refus("INTERLINGUA_INVALIDE", "objet : clés fermées attendues")
+    if obj.get("schema") != SCHEMA:
+        raise Refus("INTERLINGUA_INVALIDE", "objet : schema inconnu")
+    dico = _valide_dictionnaire(obj.get("dictionnaire"))
+    type_semantique = obj.get("type_semantique")
+    if (not isinstance(type_semantique, 
+… [1833 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 130,205p tools/interactions/interlingua.py", "description": "Check interlingua annotation validation"}`
+
+  ```
+if item in vus:
+                raise Refus("DICTIONNAIRE_INTERLINGUA_INVALIDE",
+                            f"dictionnaire : doublon {item!r}")
+            vus.add(item)
+        out[cle] = sorted(vus)
+    return out
+
+
+def _valide_provenance(prov: Any) -> dict:
+    if not isinstance(prov, dict) or set(prov) not in ({"source"}, {"source", "date"}):
+        raise Refus("PROVENANCE_INVALIDE",
+                    "provenance : clés {source} ou {source, date}")
+    out = {"source": _texte(prov["source"], "PROVENANCE_INVALIDE",
+                            "provenance : source non vide attendue")}
+    if "date" in prov:
+        out["date"] = _texte(prov["date"], "PROVENANCE_INVALIDE",
+                             "provenance : date textuelle non vide attendue")
+    return out
+
+
+def _valide_annotation(annotation: Any, dico: dict) -> dict:
+    if not isinstance(annotation, dict) or set(annotation) != CLES_ANNOTATION:
+        raise Refus("ANNOTATION_INVALIDE",
+                    "annotation : clés fermées {role, valeur, source, confiance}")
+    role = annotation.get("role")
+    if not isinstance(role, str) or role not in ROLES_ANNOTATION or role not in dico["roles"]:
+        raise Refus("RO
+… [2044 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Pre-registering the T1 baseline protocol before evaluation.
+
+- **bash** `{"command": "mkdir -p work/traduction-rsn/t1\ncat > work/traduction-rsn/t1/prereg-t1.md <<'EOF'\n# T1 — PRÉ-ENREGISTREMENT : baseline RSN/interlingua sur le banc T0 (marqueur T1-RSN-PREREG-V1)\n\n- **Date** : 2026-12-21 10:32 HNE (écrit avant tout calcul de chrF sur le test T0).\n- **Marqueur** : `T … [4517 caractères tronqués]`
+
+  ```
+c00fb586b4a4d0ecbce7583598fb2baba0dafea95d6836c3a4fa0a8cdc73594a  work/traduction-rsn/t1/prereg-t1.md
+2026-12-21 10:30:33.502778889 -0500
+2026-12-21 10:30 EST
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/traduction-rsn/t1/prereg-t1.md')\ns=p.read_text().replace('2026-12-21 10:32 HNE','2026-12-21 10:30 HNE')\np.write_text(s)\nPY\nsha256sum work/traduction-rsn/t1/prereg-t1.md; stat -c '%y' work/traduction-rsn/t1/prereg-t1.md", "desc … [54 caractères tronqués]`
+
+  ```
+ca2bd25e74531c88a7c831188ad2610daa763851311d6d119fbd7468e7a1596c  work/traduction-rsn/t1/prereg-t1.md
+2026-12-21 10:30:36.729440085 -0500
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking n1_surface robustness across corpus paragraphs before writing T1 tool.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,json\nfrom pathlib import Path\nsys.path.insert(0,'.')\nfrom tools import n1_surface as N\nfor lang,texte in [('en','The cat sleeps on the roof.'),('fr','Le chat dort sur le toit.'),('en',json.loads(Path('work/traduction-rsn/bench/alice-au-pays-des-merveille … [332 caractères tronqués]`
+
+  ```
+en OK preds 2
+fr OK preds 3
+en OK preds 11
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the T1 baseline evaluation tool.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", "content": "#!/usr/bin/env python3\n\"\"\"traduction_rsn_t1.py — chantier T1 (R53) : baseline RSN/interlingua sur le banc T0.\n\nApplique, sans entraînement ni réseau, le pipeline pré-enregistré (T1-RSN-PRERE … [26997 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Fixing tool cleanup and testing T1 on the smallest pair.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/traduction_rsn_t1.py')\ns=p.read_text()\ns=s.replace(\"\"\"            for d in directions:\n                pass\n            cle = \"directions_banc_v1\" if statut == \"banc_v1\" else \"directions_exploratoires\\\"\"\"\",\"\"\" … [448 caractères tronqués]`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", line 512, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", line 508, in main
+    return lancer(ap.parse_args())
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", line 214, in lancer
+    work = Path(args.work)
+           ^^^^
+NameError: name 'Path' is not defined
+2026-12-21 10:30:36.729440085 -0500
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/traduction_rsn_t1.py')\ns=p.read_text().replace('import pathlib\\nimport sys','import pathlib\\nfrom pathlib import Path\\nimport sys')\np.write_text(s)\nPY\npython3 -m py_compile tools/traduction_rsn_t1.py\ntimeout 120 python3 t … [140 caractères tronqués]`
+
+  ```
+metamorphosis_en-de                  en->de    plancher=24.83 rsn=17.59 plein=17.79 | de->en    plancher=25.27 rsn= 1.20 plein= 1.47
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", line 513, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", line 509, in main
+    return lancer(ap.parse_args())
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py", line 331, in lancer
+    g = d["direction"]
+        ~^^^^^^^^^^^^^
+KeyError: 'direction'
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/traduction_rsn_t1.py')\ns=p.read_text().replace('''            met = metriques_direction(recs, sorties)\n            met[\"src\"] = src_l\n            met[\"tgt\"] = tgt_l''','''            met = metriques_direction(recs, sorties … [351 caractères tronqués]`
+
+  ```
+metamorphosis_en-de                  en->de    plancher=24.83 rsn=17.59 plein=17.79 | de->en    plancher=25.27 rsn= 1.20 plein= 1.47
+
+=== T1 — synthèse ===
+verdict negatif · directions positives 0/2
+V1 macro : plancher 25.05 · rsn 9.39 · plein 9.63 · delta plein-plancher -15.42
+V1 micro : plancher 25.05 · rsn 9.39 · plein 9.63
+  de->en   n=   21 plancher=25.27 rsn= 1.20 plein= 1.47 decale= 1.77 chg_perm_max=0.000
+  en->de   n=   21 plancher=24.83 rsn=17.59 plein=17.79 decale=16.84 chg_perm_max=0.000
+durée 2.76 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Profiling T1 pipeline to estimate full-run time.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,json,time,random,cProfile,pstats,io\nfrom pathlib import Path\nsys.path.insert(0,'.')\nfrom tools import traduction_rsn_t1 as T\n# collect random test examples across all bench files\nrecs=[]\nfor f in sorted(Path('work/traduction-rsn/bench').glob('*.jsonl') … [812 caractères tronqués]`
+
+  ```
+n samples 32 avg chars 747.15625
+time 0.529 per example ms 16.5
+         534160 function calls (495666 primitive calls) in 0.293 seconds
+
+   Ordered by: cumulative time
+   List reduced from 232 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        8    0.001    0.000    0.293    0.037 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/traduction_rsn_t1.py:53(executer_pipeline)
+       16    0.000    0.000    0.163    0.010 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface.py:201(verifier_rsn)
+       16    0.029    0.002    0.163    0.010 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface.py:142(inspecter_rsn)
+     4556    0.006    0.000    0.115    0.000 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn.py:40(canonicaliser)
+        8    0.000    0.000    0.095    0.012 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface.py:124(encoder)
+        8    0.001    0.000    0.084    0.010 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface.py:282(decoder)
+        8    0.000    0.000    0.083    0.010 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface.py:23
+… [598 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the full T1 baseline evaluation in background.
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=\"\" python3 tools/traduction_rsn_t1.py > work/traduction-rsn/t1/t1-run.log 2>&1; echo EXIT:$? >> work/traduction-rsn/t1/t1-run.log", "description": "Run full T1 baseline evaluation in background", "run_in_background": true}`
+
+  ```
+started background job bash-188
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing unit tests for the T1 baseline tool.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_traduction_rsn_t1.py", "content": "#!/usr/bin/env python3\n\"\"\"Tests du chantier T1 (R53) : pipeline RSN/interlingua, métriques, contrôles, JSON.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport pathlib … [6849 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_traduction_rsn_t1.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "tail -8 work/traduction-rsn/t1/t1-run.log 2>/dev/null; echo \"---\"; ps -p $(pgrep -f \"tools/traduction_rsn_t1.py\" | head -1) -o pid,etime,cmd 2>/dev/null | head", "description": "Check T1 background run progress"}`
+
+  ```
+alice-au-pays-des-merveilles_en-fr   en->fr    plancher=19.59 rsn=12.08 plein=12.89 | fr->en    plancher=20.45 rsn=18.34 plein=18.36
+---
+    PID     ELAPSED CMD
+3223687       00:14 bash -c CUDA_VISIBLE_DEVICES="" python3 tools/traduction_rsn_t1.py > work/traduction-rsn/t1/t1-run.log 2>&1; echo EXIT:$? >> work/traduction-rsn/t1/t1-run.log
+  ```
+
+- **job_output** `{"job_id": "bash-188", "wait": true, "timeout_ms": 240000}`
+
+  ```
+(no new output)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "tail -35 work/traduction-rsn/t1/t1-run.log; echo ---; python3 - <<'PY'\nimport json\nfrom pathlib import Path\nr=json.loads(Path('reports/traduction-rsn-t1.json').read_text())\nprint(json.dumps(r['totaux'],ensure_ascii=False,indent=1))\nprint('pre',json.dumps(r['pre_enregistrement'],ens … [498 caractères tronqués]`
+
+  ```
+alice-au-pays-des-merveilles_en-fr   en->fr    plancher=19.59 rsn=12.08 plein=12.89 | fr->en    plancher=20.45 rsn=18.34 plein=18.36
+  bel-ami_en-fr                        en->fr    plancher=22.38 rsn=13.14 plein=14.11 | fr->en    plancher=22.77 rsn=18.49 plein=18.86
+  crime-et-chatiment_en-es             en->es    plancher=19.49 rsn=10.80 plein=11.60 | es->en    plancher=19.62 rsn= 7.88 plein= 8.89
+  frankenstein_en-de                   en->de    plancher=21.95 rsn=15.35 plein=15.76 | de->en    plancher=22.96 rsn= 2.40 plein= 2.93
+  germinal_en-fr                       en->fr    plancher=24.98 rsn=16.36 plein=16.86 | fr->en    plancher=25.13 rsn=21.96 plein=22.01
+  la-mare-au-diable_en-fr              en->fr    plancher=22.24 rsn=13.54 plein=14.14 | fr->en    plancher=22.74 rsn=20.13 plein=20.28
+  le-pere-goriot_en-fr                 en->fr    plancher=24.33 rsn=13.73 plein=14.41 | fr->en    plancher=23.59 rsn=19.91 plein=20.01
+  le-rouge-et-le-noir_en-fr            en->fr    plancher=28.00 rsn=19.42 plein=19.69 | fr->en    plancher=27.27 rsn=24.19 plein=24.18
+  madame-bovary_en-fr                  en->fr    plancher=23.34 rsn=14.46 plein=15.20 | fr->en    plancher=23.76 rsn=20.32
+… [5447 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extracting T1 per-pair metrics and reviewing sample outputs.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\nr=json.loads(Path('reports/traduction-rsn-t1.json').read_text())\nprint('| paire | sens | n | plancher | RSN | RSN+interlingua | Δ plein−plancher (IC95) | décalée | chg. perm. | interlingua ok |')\nprint('|---|---|---:|---:|---:|- … [824 caractères tronqués]`
+
+  ```
+| paire | sens | n | plancher | RSN | RSN+interlingua | Δ plein−plancher (IC95) | décalée | chg. perm. | interlingua ok |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| `alice-au-pays-des-merveilles_en-fr` | en->fr | 104 | 19.59 | 12.08 | 12.89 | -6.70 [-7.4,-6.0] | 10.40 | 0.000 | 104/104 |
+| `alice-au-pays-des-merveilles_en-fr` | fr->en | 104 | 20.45 | 18.34 | 18.36 | -2.10 [-2.5,-1.8] | 13.34 | 0.000 | 104/104 |
+| `bel-ami_en-fr` | en->fr | 413 | 22.38 | 13.14 | 14.11 | -8.27 [-8.9,-7.7] | 10.37 | 0.000 | 413/413 |
+| `bel-ami_en-fr` | fr->en | 413 | 22.77 | 18.49 | 18.86 | -3.91 [-4.3,-3.5] | 12.32 | 0.000 | 413/413 |
+| `crime-et-chatiment_en-es` | en->es | 701 | 19.49 | 10.80 | 11.60 | -7.90 [-8.3,-7.5] | 8.96 | 0.000 | 701/701 |
+| `crime-et-chatiment_en-es` | es->en | 701 | 19.62 | 7.88 | 8.89 | -10.73 [-11.2,-10.2] | 7.92 | 0.000 | 701/701 |
+| `frankenstein_en-de` | de->en | 128 | 22.96 | 2.40 | 2.93 | -20.02 [-20.8,-19.2] | 3.15 | 0.000 | 128/128 |
+| `frankenstein_en-de` | en->de | 128 | 21.95 | 15.35 | 15.76 | -6.19 [-6.7,-5.7] | 14.27 | 0.000 | 128/128 |
+| `germinal_en-fr` | en->fr | 415 | 24.98 | 16.36 | 16.86 | -8.11 [-8.6,-7.7] | 11.58 | 0.000 | 415/415 |
+| `germina
+… [4900 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Running T1 unit tests before writing the report.
+
+- **bash** `{"command": "python3 -m pytest tools/tests/test_traduction_rsn_t1.py -q 2>&1 | tail -30", "description": "Run T1 unit tests"}`
+
+  ```
+........                                                                 [100%]
+8 passed in 1.10s
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding aggregate controls and pre-registration timing to T1 JSON.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/traduction_rsn_t1.py')\ns=p.read_text()\nold='''    rapport = {\n        \"schema\": SCHEMA, \"version\": VERSION,\n        \"date\": datetime.date.today().isoformat(),\n        \"ligne_roadmap\": \"T1 / R53\",\n        \"graine\ … [5054 caractères tronqués]`
+
+  ```
+{
+ "directions_banc_v1": 30,
+ "surface_source_macro_v1": 23.33,
+ "sortie_vide": 0.0,
+ "reference_decalee_macro_v1": 11.27,
+ "directions_reference_decalee_inferieure": 28,
+ "directions_avec_changement_langue_permutee": 0,
+ "taux_changement_langue_permutee_max": 0.0,
+ "interlingua_ok_total": 11180,
+ "format_ok_total": 11180,
+ "refus_rsn_total": 0,
+ "sorties_rsn_vides_total": 442,
+ "sorties_pleines_vides_total": 0,
+ "n_exemples_directions_v1": 11180
+}
+{'chemin': 'work/traduction-rsn/t1/prereg-t1.md', 'marqueur': 'T1-RSN-PREREG-V1', 'mtime': '2026-12-21T10:30:36.729440', 'respecte': True, 'sha256': 'ca2bd25e74531c88a7c831188ad2610daa763851311d6d119fbd7468e7a1596c', 'mtime_trace': '2026-12-21T10:35:10.390920'}
+........                                                                 [100%]
+8 passed in 1.08s
+  ```
+
+### 🤖 Assistant
+
+⏵ Computing V1-only group stats and compact table for T1 report.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\nr=json.loads(Path('reports/traduction-rsn-t1.json').read_text())\n# v1-only groups\ndef build_groups(pairs_items):\n    from collections import defaultdict\n    acc=defaultdict(lambda: {'directions':0,'n':0,'plancher':[],'rsn':[], … [1942 caractères tronqués]`
+
+  ```
+{
+ "de->en": {
+  "directions": 2,
+  "n": 149,
+  "plancher_moyen": 24.12,
+  "rsn_moyen": 1.8,
+  "plein_moyen": 2.2,
+  "reference_decalee_moyenne": 2.46,
+  "taux_changement_langue_permutee_max": 0.0
+ },
+ "en->de": {
+  "directions": 2,
+  "n": 149,
+  "plancher_moyen": 23.39,
+  "rsn_moyen": 16.47,
+  "plein_moyen": 16.77,
+  "reference_decalee_moyenne": 15.55,
+  "taux_changement_langue_permutee_max": 0.0
+ },
+ "en->es": {
+  "directions": 1,
+  "n": 701,
+  "plancher_moyen": 19.49,
+  "rsn_moyen": 10.8,
+  "plein_moyen": 11.6,
+  "reference_decalee_moyenne": 8.96,
+  "taux_changement_langue_permutee_max": 0.0
+ },
+ "en->fr": {
+  "directions": 12,
+  "n": 4740,
+  "plancher_moyen": 23.23,
+  "rsn_moyen": 13.66,
+  "plein_moyen": 14.43,
+  "reference_decalee_moyenne": 10.68,
+  "taux_changement_langue_permutee_max": 0.0
+ },
+ "es->en": {
+  "directions": 1,
+  "n": 701,
+  "plancher_moyen": 19.62,
+  "rsn_moyen": 7.88,
+  "plein_moyen": 8.89,
+  "reference_decalee_moyenne": 7.92,
+  "taux_changement_langue_permutee_max": 0.0
+ },
+ "fr->en": {
+  "directions": 12,
+  "n": 4740,
+  "plancher_moyen": 23.92,
+  "rsn_moyen": 20.29,
+  "plein_moyen": 20.38,
+  "reference_decalee_moyenne": 13.08,
+  "taux_changement_langue_perm
+… [1957 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the T1 result report.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t1.md", "content": "# T1 — La baseline RSN/interlingua est négative sur les 30 directions du banc V1 : chrF 15,87 contre plancher 23,33 (−7,46) ; le pivot interlingua est fidèle (11 180/11 180) mais ne tran … [11805 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t1.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding V1-only groups to the tool and verifying JSON consistency.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/traduction_rsn_t1.py')\ns=p.read_text()\nold='''    par_groupe = {}\n    for d in v1 + exp:\n        g = d[\"direction\"]\n        acc = par_groupe.setdefault(g, {\"directions\": 0, \"n\": 0, \"plancher\": [],\n                   … [3510 caractères tronqués]`
+
+  ```
+.........................                                                [100%]
+25 passed in 2.55s
+json ok {'delta_plein_moins_plancher_macro_v1': -7.46, 'delta_rsn_moins_plancher_macro_v1': -7.91, 'directions_banc_v1': 30, 'directions_exploratoires': 2, 'directions_positives_banc_v1': 0, 'paires_mesurees': 16, 'plancher_exploratoire': 20.82, 'plancher_macro_v1': 23.33, 'plancher_micro_v1': 23.8, 'plein_exploratoire': 8.0, 'plein_macro_v1': 15.87, 'plein_micro_v1': 16.84, 'rsn_exploratoire': 7.15, 'rsn_macro_v1': 15.42, 'rsn_micro_v1': 16.38, 'verdict': 'negatif'}
+  ```
+
+### 🤖 Assistant
+
+⏵ Updating roadmap, R53, en-cours, and session journal for T1.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\n# roadmap T\np=Path('docs/pilotage/roadmap-t-traduction.md')\ns=p.read_text()\ns=s.replace(\"\"\"> **Résumé.** Nouvelle priorité au 21/12/2026 : **traduire des paragraphes simples entre les langues du corpus Gutenberg multilingue via la RSN/in … [11160 caractères tronqués]`
+
+  ```
+3:> **Résumé.** Nouvelle priorité au 21/12/2026 : **traduire des paragraphes simples entre les langues du corpus Gutenberg multilingue via la RSN/interlingua**. Verdict d'audit : la RSN est **mature comme format/pivot/preuve**, pas comme moteur de traduction — aucun décodeur RSN au-dessus du plancher chrF, pas de banc Gutenberg au paragraphe, pas d'analyseur/réalisateur multilingue pour les langues du corpus ([audit](../../reports/rapport-rsn-traduction-gutenberg.md), [R53](backlog/R53-traduction-rsn-paragraphe.md)). **T0 fait 21/12** (banc 16 paires, 26 321 paires 1:1, plancher chrF macro test 23,01, fuite 0) ; **T1 fait 21/12 et négatif** (baseline RSN/interlingua : macro V1 15,87 contre plancher 23,33, −7,46, 0/30 directions positives ; interlingua fidèle 11 180/11 180 mais aucune réalisation en langue cible) → **T2 modules langue** prochaine ([T0](../../reports/rapport-traduction-rsn-t0.md), [T1](../../reports/rapport-traduction-rsn-t1.md)). **Ne pas charger** pour une autre tâche.
+16:| **T1** ✅ fait 21/12 | Baseline RSN/interlingua | pipeline existant surface→RSN→interlingua→surface (n1_surface + interlingua + formats console-texte) sur le test T0, 16 paires ×2 sens (15 V1 + 1
+… [4459 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Updating en-cours, session plan, and journal for T1.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\ns=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-12-21, 10 h 20 HNE (priorité T — T0 fait, banc Gutenberg figé ; 1 248 fiches / 1 725 JSON)**\",\n            \"**Mis à jour : 2026-12-21, 10 h 48 HNE (prio … [12603 caractères tronqués]`
+
+  ```
+revue de documentation · 1249 fiche(s) · 1726 JSON · 168 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ❌ 3 anomalie(s) :
+     · chemin mort : docs/pilotage/en-cours.md:19 → docs/implantation/traduction-rsn.md
+     · chemin mort : docs/pilotage/en-cours.md:85 → docs/implantation/traduction-rsn.md
+     · chemin mort : docs/pilotage/roadmap-t-traduction.md:17 → docs/implantation/traduction-rsn.md
+  en-cours · 1829 mots · 7 sections · 3 session(s) · 8 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+1829 docs/pilotage/en-cours.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+  T0 max : 3957 mots (budget 4 000)
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Fixing dead doc path references and regenerating report index.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nfor f in ['docs/pilotage/en-cours.md','docs/pilotage/roadmap-t-traduction.md','reports/rapport-traduction-rsn-t1.md']:\n    p=Path(f); s=p.read_text()\n    s=s.replace(\"spécifier `docs/implantation/traduction-rsn.md`\",\"spécifier l'implantat … [782 caractères tronqués]`
+
+  ```
+1246 fiches → reports/INDEX.md
+  revue de documentation · 1249 fiche(s) · 1726 JSON · 168 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+  journal · 79 jour(s) · 526 session(s) · 5274 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+journal=0
+  en-cours · 1833 mots · 7 sections · 3 session(s) · 8 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+encours=0
+  ✅ 2575 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7273 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+tableaux=0
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+schemas=0
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syn
+… [132 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Running T1/T0 tests and relevant gates before commit.
+
+- **bash** `{"command": "python3 -m pytest tools/tests/test_traduction_rsn_t0.py tools/tests/test_traduction_rsn_t1.py -q 2>&1 | tail -4\nPORTES=\"etat sessions tableaux rsn interlingua\" JOURNAUX=\"work/portes-1221-10h55\" timeout 600 bash tools/toutes-les-portes.sh; echo exit=$?; cat work/portes-1221-10h55/re … [65 caractères tronqués]`
+
+  ```
+.........................                                                [100%]
+25 passed in 2.56s
+=== PASSE COMPLÈTE DES PORTES (6 portes, borne 1800 s) ===
+    journaux : work/portes-1221-10h55
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-interlingua      ✅                          48 s  ✅ porte interlingua verte (6 chantiers, 128 tests, 47.15 s)
+[still running after 60000ms; moved to background job bash-199]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-199", "wait": true, "timeout_ms": 120000}`
+
+  ```
+porte-rsn              ✅                          17 s  PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flo
+  porte-sessions         ❌ code 1                    0 s    ❌ plan actif non listé dans en-cours : 3e90c861-2b12-456d-9251-4f26ed24fa46
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-12-21)
+--- 5 vertes, 1 rouges ---
+À RELIRE (les six dernières lignes de chaque rouge) :
+  --- porte-sessions ---
+    autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+      ❌ plan actif non listé dans en-cours : 3e90c861-2b12-456d-9251-4f26ed24fa46
+Journaux complets : work/portes-1221-10h55
+exit=1
+porte-bloc-tableaux 0 2
+porte-etat 0 0
+porte-interlingua 0 48
+porte-rsn 0 17
+porte-sessions 1 0
+porte-tableaux 0 2
+--- 5 vertes, 1 rouges ---
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Investigating new active session flagged by porte-sessions.
+
+- **bash** `{"command": "ls -la journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/ 2>/dev/null; cat journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md 2>/dev/null | head -50; echo ---; git status --short | head -30; echo ---; python3 tools/sessions.py --check --strict 2>&1 | head -30", "descripti … [47 caractères tronqués]`
+
+  ```
+total 28
+drwxr-xr-x. 1 stephane stephane    94 21 déc 10:29 .
+drwxr-xr-x. 1 stephane stephane 39112 21 déc 10:21 ..
+-rw-r--r--. 1 stephane stephane   198 21 déc 10:21 digest.md
+-rw-------. 1 stephane stephane  4383 21 déc 10:29 plan.md
+-rw-r--r--. 1 stephane stephane 11031 21 déc 10:23 rapport.md
+-rw-------. 1 stephane stephane   563 21 déc 10:18 session.v4.jsonl.zstd
+# Plan de session — 3e90c861-2b12-456d-9251-4f26ed24fa46
+
+> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+> et passe `État : en pause` (arrêt) ou `État : terminé` (retrait) quand elle s'arrête.
+
+- **Session** : `3e90c861-2b12-456d-9251-4f26ed24fa46`
+- **Rôle** : **modèle linguistique fr-RSN en logique floue pour CPU**
+- **Périmètre** : modèle documentaire `fr → RSN` puis `RSN → fr`, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
+- **Fichiers réservés** : `tools/fr_rsn.py`, `tools/tests/test_fr_rsn.py`, `reports/rapport-modele-fr-rsn.md`, `reports/fr-rsn*.json`, `docs/implantation/fr-rsn.md`, `docs/pilotage/roadmap-fr-rsn.md`, `work/fr-rsn/`, `journal/sessions/3e90c861-2b12-456d-9251-4f26e
+… [3394 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding the concurrent active fr-RSN session to en-cours and trimming budget.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\ns=p.read_text()\nnew_session='''### Session `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle linguistique fr-RSN en logique floue *(active)*\n\n- **Id** : `3e90c861-2b12-456d-9251-4f26ed24fa46` — [`plan.md`] … [7890 caractères tronqués]`
+
+  ```
+en-cours · 1927 mots · 7 sections · 4 session(s) · 8 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+encours=0
+1927 docs/pilotage/en-cours.md
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · T0 : 4055 mots (AGENTS + en-cours + une tâche) > budget 4 000
+taille=1
+  ✅ plans cohérents
+sessions=0
+  revue de documentation · 1249 fiche(s) · 1726 JSON · 168 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Trimming en-cours to restore the T0 context budget.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\ns=p.read_text()\ns=s.replace(\"\"\"### Session `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle linguistique fr-RSN en logique floue *(active)*\n\n- **Id** : `3e90c861-2b12-456d-9251-4f26ed24fa46` — [`plan.m … [5719 caractères tronqués]`
+
+  ```
+en-cours · 1873 mots · 7 sections · 4 session(s) · 8 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+encours=0
+1873 docs/pilotage/en-cours.md
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · T0 : 4001 mots (AGENTS + en-cours + une tâche) > budget 4 000
+taille=1
+  ```
+
+### 🤖 Assistant
+
+⏵ Final en-cours trim and full check pass.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\ns=p.read_text()\ns=s.replace(\"- **Plan** : **fr→RSN→fr** documentaire (structure/style universels + linguistique FR, flou, aller-retour, contrôles).\",\"- **Plan** : **fr→RSN→fr** documentaire (structure/s … [872 caractères tronqués]`
+
+  ```
+en-cours · 1868 mots · 7 sections · 4 session(s) · 8 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+encours=0
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+taille=0
+  revue de documentation · 1249 fiche(s) · 1726 JSON · 168 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+  journal · 79 jour(s) · 526 session(s) · 5274 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+journal=0
+  ✅ plans cohérents
+sessions=0
+  ✅ 2575 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 7273 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-21)
+tableaux=0
+  ```
+
+- **bash** `{"command": "grep -Rln \"(\\.\\./work/\\|(work/\" reports/*.md | head -10; echo ---; grep -Rln \"\\](.*work/\" reports/*.md | wc -l; echo ---; PORTES=\"etat sessions tableaux\" JOURNAUX=\"work/portes-1221-11h00\" bash tools/toutes-les-portes.sh; echo exit=$?; cat work/portes-1221-11h00/registre.txt" … [71 caractères tronqués]`
+
+  ```
+reports/rapport-adaptateur-v14-mots.md
+reports/rapport-calibration-v14.md
+reports/rapport-dedup-blocs.md
+reports/rapport-dedup-lignes.md
+reports/rapport-flux-a6.2.md
+reports/rapport-n1-40k-48k.md
+reports/rapport-n1-40k-seed2.md
+reports/rapport-n1-40k-seed3.md
+reports/rapport-n1-48k-seed2.md
+reports/rapport-n1-48k-seed3.md
+---
+70
+---
+=== PASSE COMPLÈTE DES PORTES (4 portes, borne 1800 s) ===
+    journaux : work/portes-1221-11h00
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-12-21)
+--- 4 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1221-11h00
+exit=0
+porte-bloc-tableaux 0 2
+porte-etat 0 0
+porte-sessions 0 0
+porte-tableaux 0 2
+--- 4 vertes, 0 rouges ---
+  ```
+
+### 🤖 Assistant
+
+⏵ Staging and committing the T1 baseline result.
+
+- **bash** `{"command": "git add tools/traduction_rsn_t1.py tools/tests/test_traduction_rsn_t1.py reports/rapport-traduction-rsn-t1.md reports/traduction-rsn-t1.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap-t-traduction.md docs/pilotage/roadmap.md docs/pilotage/backlog/R53-traduction-rsn … [238 caractères tronqués]`
+
+  ```
+M  docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap-t-traduction.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-12-21/README.md
+M  journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md
+M  reports/INDEX.md
+A  reports/rapport-traduction-rsn-t1.md
+A  reports/traduction-rsn-t1.json
+A  tools/tests/test_traduction_rsn_t1.py
+A  tools/traduction_rsn_t1.py
+?? journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+?? tools/fr_rsn.py
+---
+ .../backlog/R53-traduction-rsn-paragraphe.md       |    8 +-
+ docs/pilotage/en-cours.md                          |   64 +-
+ docs/pilotage/roadmap-t-traduction.md              |   12 +-
+ docs/pilotage/roadmap.md                           |    6 +-
+ journal/2026-12-21/README.md                       |    1 +
+ .../85de8da3-77bb-49c2-b528-794d39c04040/plan.md   |    5 +-
+ reports/INDEX.md                                   |    3 +-
+ reports/rapport-traduction-rsn-t1.md               |   76 +
+ reports/traduction-rsn-t1.json                     | 2480 ++++++++++++++++++++
+ tools/tests/test_traduction_rsn_t1.py              |  142 ++
+ tools/traduction_rsn_t1.py                         |  548
+… [61 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git commit -m \"T1 TRADUCTION RSN/INTERLINGUA — baseline NÉGATIVE : macro V1 chrF 15,87 contre plancher 23,33 (−7,46, 0/30 directions positives), interlingua fidèle 11 180/11 180, aucune réalisation en langue cible (langue permutée 0/30), allemand 1,61 préd./par et 31,45 % de sorties RS … [1477 caractères tronqués]`

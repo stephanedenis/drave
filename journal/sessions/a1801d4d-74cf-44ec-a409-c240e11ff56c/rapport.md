@@ -7,12 +7,12 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 46.2 h |
+| Durée | 46.3 h |
 | Tours | 5 |
-| Messages | 1153 |
-| Appels d'outils | 1433 |
+| Messages | 1164 |
+| Appels d'outils | 1444 |
 | Fichiers touchés | 10 |
-| Commandes | 1063 |
+| Commandes | 1071 |
 | Sous-agents | 3 |
 | Commits | 6 |
 | Compactages de contexte | 3 |
@@ -171,7 +171,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ### Tour 5 — je viens de faire changement matériel. la ccarte est maintenant alimenté par un riser qui a son propre 12v avec ses dc-d … [66 caractères tronqués]
 
-*11 appels d'outils.* Actions notables :
+*22 appels d'outils.* Actions notables :
 
 - bash — Inspect rig USB/JTAG state after hardware/riser change
 - bash — Wait for rig boot and check USB JTAG devices
@@ -182,10 +182,16 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - bash — Read e40fast virtual JTAG width
 - bash — Find extra SLD nodes in e40fast design
 - bash — Read e40fast status with correct 7-bit hub selector
+- bash — Inspect package table header and pin bank mapping
+- bash — Map LED/monitor pins to bank resource files
+- bash — Locate Stratix V D5 F40 device pin/bank files
+- bash — Inspect IBIS file pin/bank format
+- bash — Extract all user I/O pins by bank from IBIS model
+- … et 4 autres
 
 **Synthèse produite :**
 
-⏵ Lecture statut e40fast avec le bon sélecteur VJTAG (7 bits, 33–35)
+⏵ Résultat Vcc toujours 2,68 V après riser : question sur le 3,3 V du riser
 
 ## 3. Travail accompli
 
@@ -252,7 +258,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 1023 autres
+- … et 1031 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -380,7 +386,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ## 5. Erreurs rencontrées
 
-34 sorties en erreur ou divergentes. Les premières :
+35 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
 - **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 

@@ -5,3 +5,3086 @@
 - créée : 2026-12-21 10:18:58
 - agent : standard
 
+
+## Tour 1
+
+### 👤 Utilisateur
+
+travaille sur un modèle linguistique fr-rsn en logique floue pour cpu
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R… / I…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `bash tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 👤 Utilisateur
+
+<system-reminder>
+A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+If the user names a skill, or the task clearly matches a skill's description, call the `skill` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Lecture de l'état courant et des consignes du dépôt pour cadrer le chantier fr-RSN flou CPU.
+
+- **bash** `{"command": "pwd && git status --short --branch && ls -la", "description": "Inspect repository status and files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet
+## s/v7...origin/s/v7
+M  docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap-t-traduction.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-12-21/README.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+M  journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md
+M  reports/INDEX.md
+A  reports/rapport-traduction-rsn-t0.md
+A  reports/traduction-rsn-t0.json
+A  tools/tests/test_traduction_rsn_t0.py
+A  tools/traduction_rsn_commun.py
+A  tools/traduction_rsn_t0.py
+?? journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/
+?? journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/
+total 212
+drwxr-xr-x. 1 stephane stephane    786 18 déc 12:50 .
+drwxr-xr-x. 1 stephane stephane   2710  5 déc 08:54 ..
+-rw-r--r--. 1 stephane stephane   9928 18 déc 12:50 AGENTS.md
+drwxr-xr-x. 1 stephane stephane    226 19 nov 16:43 bench
+
+… [2286 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-21, 10 h 20 HNE (priorité T — T0 fait, banc Gutenberg figé ; 1 248 fiches / 1 725 JSON)**
+4: 
+5: > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+6: 
+7: ## Sessions en cours
+8: 
+9: ### Session `85de8da3-77bb-49c2-b528-794d39c04040` — Priorité T : traduction RSN du Gutenberg multilingue au paragraphe *(active)*
+10: 
+11: - **Id** : `85de8da3-77bb-49c2-b528-794d39c04040` — [`plan.md`](../../journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md).
+12: - **Rôle** : priorité T — traduction RSN du Gutenberg multilingue au paragraphe.
+13: - **Plan** : audit 21/12 : RSN mature en format/preuve, pas moteur ; **T0 ✅ fait 21/12** (banc 16 paires, 26 321 paires 1:1, plancher macro 23,01, fuite 0) ; **T1** baseline RSN ; **T2** modules ; **T3*
+… [13040 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+1: # La roadmap de Drave — le plan unique
+2: 
+3: > **Résumé.** Un seul plan : **A** (moteur), **B** (intelligence), **N** (natif), **R** (lecteur), **I** (interactions), **T** (traduction RSN, nouvelle priorité) et les lignes **S** (structures), **L** (langue), **D** (données). L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Cette page est un **index de pilotage** : les **capacités acquises** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), l'**état courant** dans [`en-cours.md`](en-cours.md), les détails dans [`archive/etat-detail-2026-12-19.md`](../archive/etat-detail-2026-12-19.md) et [`reports/README.md`](../../reports/README.md).
+4: 
+5: ## Comment lire
+6: 
+7: - **États** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué par une ressource absente.
+8: - **Carpe diem** : un chantier est **fait** quand il est mesuré, écrit (fiche + docs) et committé ; sinon il reste dans la liste.
+9: - **Un seul plan, cinq programmes** : on charge **une** page de programme, jamais tout le plan.
+10: - **Règ
+… [8226 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des travaux existants sur la logique floue, la RSN française et le CPU.
+
+- **grep** `{"pattern": "flou|floue|fuzzy|fr-rsn|fr_rsn|FR-RSN", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs"}`
+
+  ```
+Found 75 matches
+
+docs/README.md
+Line 70: | [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — neuronal, flou, mathématique : contrat RSN, deux identités, ports du natif |
+Line 82: | [`implantation/format-rsn.md`](implantation/format-rsn.md) | **N6** — format du sens : corps, annotation floue, deux identités, refus |
+
+docs/pilotage/natif-plan.md
+Line 155: noyau 18/18, degré `None`, flou 0,40/0,55 jamais promu, 36/36 falsificateurs) ; **N3 pensée**
+
+docs/pilotage/programme-i.md
+Line 78:    (flou) → vérification (noyau/classique : préconditions, permissions) → exécution tracée.
+
+docs/pilotage/utilisation.md
+Line 123: 2. **L'archive vérifiable** — la RSN : le corps exact (sac, ordre), l'annotation floue, la trace ; deux identités,
+
+docs/theorie/lecture-rapide.md
+Line 26: n'a pas été compris ; la **vision périphérique** est floue ; les programmes de lecture rapide entraînent surtout à
+
+docs/theorie/trois-mondes.md
+Line 1: # Les trois mondes — neuronal, flou, mathématique — et le contrat qui les compose
+Line 4: > mondes** : le **neuronal** (apprendre, prédire, couvrir l'ouvert), le **flou** (les degrés,
+Line 50: | flou | `flou` (classique, déterministe) | `v14` (les degrés)
+… [8296 caractères tronqués]
+  ```
+
+- **grep** `{"pattern": "flou|floue|fuzzy|fr-rsn|fr_rsn|FR-RSN", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports", "include": "*.md"}`
+
+  ```
+Found 154 matches
+
+reports/rapport-a80-audit-final.md
+Line 6: > un flou non nommé.
+
+reports/rapport-r44-ocr-pilote.md
+Line 90: | **page dégradée** (photo simulée : 0,35× la définition, flou, JPEG q20, 0,8° de travers) | le WER monte, la parité baisse | **WER 17,08 %** contre 4,48 % · exactitude **12/30 (40 %)** · parité de passage **8/30 (26,67 %)** · confiance **83,7** contre 93,2 |
+
+reports/rapport-r44-scans.md
+Line 15:   10 pages de test, × **5 familles** : `propre` (contrôle), `photocopie` (200 dpi, flou, 1,2°,
+Line 16:   mouchetures, JPEG q45), `photo` (180 dpi, perspective, éclairage inégal + ombre, flou de
+Line 116: ### La robustesse du prétraitement : un gradient fort est corrigé, un flou fort ne l'est pas
+Line 124: | flou σ = 2 | 3,56 % | 3,69 % |
+Line 125: | flou σ = 4 | **49,63 %** | **53,24 %** |
+Line 128: noir) et ramène la page à 3,3 % — c'est le résultat le plus solide du prétraitement. Le **flou
+Line 130: que l'aggraver de 3,6 points. C'est une **limite nommée** : une photo floue ne se répare pas ici.
+Line 293: **L'optimisation qui a payé.** L'estimation du fond d'éclairage (un flou large) se faisait sur
+
+reports/README.md
+Line 47: | [`rapport-flou-calibration.md`](
+… [19153 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la docs/theorie docs/pilotage/backlog work | head -200 && git log --oneline -15", "description": "List theory, backlog, work and recent commits", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+docs/pilotage/backlog:
+total 348
+drwxr-xr-x. 1 stephane stephane  2264 21 déc 09:27 .
+drwxr-xr-x. 1 stephane stephane   730 21 déc 09:27 ..
+-rw-r--r--. 1 stephane stephane  5437 18 déc 11:03 A2.6-ordonnanceur.md
+-rw-r--r--. 1 stephane stephane  2186 18 déc 11:03 A3.2-granularite.md
+-rw-r--r--. 1 stephane stephane  2049 18 déc 11:03 A3.3-seuil.md
+-rw-r--r--. 1 stephane stephane  1314 18 déc 11:03 A3.4-colab.md
+-rw-r--r--. 1 stephane stephane 40297 19 déc 15:10 A5.4-fpga.md
+-rw-r--r--. 1 stephane stephane  7048 18 déc 22:12 A6.2-moe-local.md
+-rw-r--r--. 1 stephane stephane  2676 18 déc 11:03 A8.0-portes-ppl.md
+-rw-r--r--. 1 stephane stephane  3040 18 déc 11:03 A8.3-defaut.md
+-rw-r--r--. 1 stephane stephane  6529 18 déc 11:03 B10.2bis-decodeur-attention-croisee.md
+-rw-r--r--. 1 stephane stephane  1540 18 déc 11:03 B10.3-raisonnement-z.md
+-rw-r--r--. 1 stephane stephane  1322 18 déc 11:03 B11.10-cartes-ambiguites.md
+-rw-r--r--. 1 stephane stephane  2538 18 déc 11:03 B12.10-pipeline-m1-m4-m8.md
+-rw-r--r--. 1 stephane stephane  1268 18 déc 11:03 B1.5-prose-scientifique.md
+-rw-r--r--. 1 stephane stephane  5562 21 déc 09:30 dependances.md
+-rw-------. 1 stephane stephane  4616 16 déc 13:54 
+… [16811 caractères tronqués]
+  ```
+
+- **grep** `{"pattern": "modèle linguistique|langue française|fr\\b|français", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage"}`
+
+  ```
+Found 31 matches
+
+docs/pilotage/natif-plan.md
+Line 56: 1. **La donnée d'abord** (le vrai goulot) : 3–6 Go de français **propre** (le wiki actuel fait
+Line 226: - **N6.7 OCR FR** ([fiche](../../reports/rapport-n6-7-ocr-fr.md)) : 186 docs `fra` (76 contenus
+
+docs/pilotage/roadmap-t-traduction.md
+Line 9: - **Corpus** : `data/livres_paralleles` (13 œuvres : en 13, fr 12, es 1) et Panini verified (6 œuvres en/fr/de) documentent **en, fr, de, es** ; l'inventaire T0 a figé **17 œuvres / 39 fichiers / 16 paires** (12 en→fr, 1 en→es, 3 en→de) + **1 paire bloquée** (Dracula FR, fichier erroné) ; versions manquantes/partielles nommées (Monte-Cristo FR tome I, Crime ES 40 contre EN 41, préface Roméo FR, appareil Bovary, Vingt mille lieues EN abrégé) ([rapport T0](../../reports/rapport-traduction-rsn-t0.md), [JSON T0](../../reports/traduction-rsn-t0.json)).
+Line 16: | **T1** (prochaine) | Baseline RSN/interlingua | pipeline surface→RSN/interlingua→surface sur T0 (en→fr puis fr→en), avec les modules existants ; pré-enregistrer avant de lancer ; mesurer même si négatif | chrF par paire comparé au plancher (23,01 macro V1) ; contrôles négatifs surface source, langue cible permutée, paragraphes mél
+… [10020 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration des composants V14/RSN/flou existants et des corpus français disponibles.
+
+- **bash** `{"command": "date && git branch -vv && git diff --cached --stat && git diff --stat", "description": "Check date, branches, staged and unstaged changes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+lun 21 déc 2026 10:21:50 EST
+  backup/pre-scrub-20261101-133055 5d5c1ee93 DONNÉES — LES DIX LANGUES SONT LÀ : 21,6 M ARTICLES, 31,4 G CARACTÈRES, 38,8 GO, 0 FUITE
+  master                           f80a173b4 [origin/master] Dernier lot du 01/12 — les 9 grammaticalité du banc de nuit et la courbe PPL wikitext2 (16), les sessions des sous-agents (palier 1, porte, OCR) ; état à 899 fiches / 1 370 JSON
+  s/close                          1d2cd6af4 ÉTAT — HEURE 16 H 33 ; B13 165/165 (CANDIDATS VERBES), D RESTAURÉ 62, 2 048 À 3 950 PAS
+* s/v7                             c4b315450 [origin/s/v7] PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+ .../backlog/R53-traduction-rsn-paragraphe.md       |    8 +-
+ docs/pilotage/en-cours.md                          |   30 +-
+ docs/pilotage/roadmap-t-traduction.md              |   14 +-
+ docs/pilotage/roadmap.md                           |    6 +-
+ journal/2026-12-21/README.md  
+… [990 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la models data | head -100 && find tools -maxdepth 1 -type f | sed 's#^tools/##' | sort | head -250", "description": "List models, data, and tools", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+data:
+total 961812
+drwxr-xr-x. 1 stephane stephane      2868 19 déc 00:01 .
+drwxr-xr-x. 1 stephane stephane       786 18 déc 12:50 ..
+drwxr-xr-x. 1 stephane stephane       220 22 oct 22:05 adaptateurs
+drwxr-xr-x. 1 stephane stephane        32 19 oct 14:30 alignement
+-rw-r--r--. 1 stephane stephane  59784525 21 oct 01:02 composition-etats.npz
+-rw-r--r--. 1 stephane stephane  30539912 21 oct 03:44 composition-verne-14b-etats.npz
+-rw-r--r--. 1 stephane stephane  21144969 21 oct 01:38 composition-verne-7b-etats.npz
+-rw-r--r--. 1 stephane stephane  12037642 21 oct 01:30 composition-verne-etats.npz
+-rw-r--r--. 1 stephane stephane 151064111 21 oct 23:31 composition-verne-large-etats.npz
+-rw-r--r--. 1 stephane stephane 147255554 21 oct 23:47 composition-verne-plan-etats.npz
+-rw-r--r--. 1 stephane stephane     97900 29 oct 14:19 consignes_train.jsonl
+-rw-r--r--. 1 stephane stephane      1931 29 oct 14:19 consignes_val.jsonl
+-rw-r--r--. 1 stephane stephane 100276153  8 oct 09:42 corpus_en.txt
+-rw-r--r--. 1 stephane stephane   2032162  8 oct 09:42 corpus_en_val.txt
+-rw-r--r--. 1 stephane stephane  17031747 17 oct 18:26 corpus_fr_litterature.txt
+-rw-r--r--. 1 stephane stephane   4402195 28 oct
+… [10555 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-flou-calibration.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md</path>
+<type>file</type>
+<content>
+1: # Une cible V14 française — le lexique par projection parallèle
+2: 
+3: > **Ligne de roadmap** : **N6.3a** (les trois mondes) · **Date** : 2026-11-27
+4: > **Verdict** : ✅ **la cible française existe, et elle porte un signal.** Sur **1 000** paires
+5: > FR/EN d'OpenSubtitles, le lexique français apprend **2 265** mots par projection parallèle ; sur
+6: > **200** paires tenues à l'écart, la corrélation **centrée** entre la signature prédite et la
+7: > signature anglaise vaut **+0,209**, le **MRR** vaut **0,044** contre **0,029** de hasard, et la
+8: > permutation de l'appariement donne **p = 0,013** (300 permutations). Le signal est **faible mais
+9: > réel** ; la couverture est **57 %**. **La vérification qualitative est nette** : l'atome ⧖ TEMPS
+10: > apprend `aujourd'hui, semaine, demain, hier, moment` — il a trouvé le temps sans qu'on le lui dise.
+11: > **Dispositif** : `data/opensubtitles/opensubtitles_fr_en.json` (1 000 paires) ; la cible est la
+12: > signature V14 **anglaise** (décomposeur à graphe, 7 542 mots) ; les traits sont les **mots de
+13: > contenu fr
+… [9275 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-flou-calibration.md</path>
+<type>file</type>
+<content>
+1: # La calibration floue — le degré est une confiance pour la présence, pas pour l'absence
+2: 
+3: > **Ligne de roadmap** : **N6.2c** (les trois mondes) · **Date** : 2026-11-27
+4: > **Verdict** : ✅ **le degré est calibré pour la présence** : au-dessus de **0,02**, une perturbation
+5: > d'un mot de contenu ne fait **jamais** basculer la présence d'un atome (**0/2 922**) ; en dessous de
+6: > **0,005**, elle bascule **5,8 %** du temps. Le seuil Ł3 `vrai` se **mesure** : **τ_haut = 0,01**
+7: > (la première tranche où le basculement passe sous 5 %). ⚠️ **L'absence ne se certifie pas** : aucune
+8: > tranche n'atteint 50 % de basculements, donc un degré nul ne prouve pas `faux` — il faut la
+9: > **couverture** pour trancher, et c'est exactement la règle `inconnu` du corps. ❌ **L'`inconnu` ne
+10: > prédit pas l'instabilité** de l'article (ρ = **+0,19**, p = **0,29**, n = 30) : la corrélation
+11: > `inconnu` → WER observée sur 5 articles ne se généralise pas à cette mesure.
+12: > **Dispositif** : 30 articles de la DUDH anglaise ; 10 perturbations par article (un mot d
+… [8442 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche ciblée d'un chantier « modèle linguistique fr-RSN » et des briques V14/flou.
+
+- **grep** `{"pattern": "modèle linguistique|fr-rsn|FR-RSN|RSN français|fr_rsn|modele linguistique", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet", "include": "*.md"}`
+
+  ```
+Found 12 matches
+
+tools/tests/documents/corpus/prose/semantique-universaux.md
+Line 129: - Sens-Texte est un modèle linguistique descriptif, pas une théorie cognitive.
+
+docs/theorie/semantique-universaux.md
+Line 129: - Sens-Texte est un modèle linguistique descriptif, pas une théorie cognitive.
+
+reports/bilan-b11.md
+Line 54: Le **meilleur modèle linguistique** pour ce corpus est un **hybride** :
+
+journal/sessions/fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3/rapport.md
+Line 199: **Tour 74** — ok, mdserve va bien. maintenant quel est le plan de travail pour le modèle linguistique entrée-sortie unifié?
+Line 3023: ### Tour 74 — ok, mdserve va bien. maintenant quel est le plan de travail pour le modèle linguistique entrée-sortie unifié?
+Line 3032: ⏵ **Le plan du modèle linguistique unifié — quatre étapes, chacune avec son critère chiffré**
+
+journal/sessions/fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3/digest.md
+Line 24918: ok, mdserve va bien. maintenant quel est le plan de travail pour le modèle linguistique entrée-sortie unifié?
+Line 24974: ⏵ **Le plan du modèle linguistique unifié — quatre étapes, chacune avec son critère chiffré**
+
+journal/sessions/f0969e87-af0c-43b1-93cf-f278d9c90846/rapport.md
+Lin
+… [571 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/contrat-bloc-langue.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/rsn-3-niveaux.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/contrat-bloc-langue.md</path>
+<type>file</type>
+<content>
+1: # Le contrat du bloc langue — un seul contrat, quatre modes
+2: 
+3: > **Rôle.** Ce document est le **premier livrable de L** : le contrat d'entrée/sortie que doivent
+4: > respecter l'**heuristique** et le **neuronal** pour être **substituables** ou **parallèles**.
+5: > Il ne remplace pas une mesure : il fixe l'interface, les niveaux, les modes, la trace, le coût
+6: > et la porte. Les chiffres cités viennent des fiches ; le contrat, lui, ne dépend pas d'eux.
+7: >
+8: > **Ce qu'il n'est pas.** Un plaidoyer « le CPU remplace le réseau » ; ni un contrat de
+9: > **sémantique** (la couche sémantique est un autre bloc, `CoucheSemantique`), ni un contrat de
+10: > **document** (R). Le contrat de L est celui de l'**annotation linguistique**, du graphème au
+11: > pragmatique.
+12: 
+13: ## 1. L'interface
+14: 
+15: ```python
+16: class BlocLinguistique(Protocol):
+17:     nom: str
+18: 
+19:     def analyser(self, texte: str, langue: str | None = None,
+20:                  contexte: str | None = None) -> Annotation: ...
+21: ```
+22: 
+23: - **Entrée** : `texte` (chaîne), `langue
+… [7927 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/rsn-3-niveaux.md</path>
+<type>file</type>
+<content>
+1: # La RSN à trois niveaux — le noyau, les faits, les affirmations
+2: 
+3: > **Ce que ce document est.** La **structure de la RSN** que la base doit adopter, alignée sur
+4: > l'architecture de **Nipada** (le projet parent **Panini-Research**, document de contexte v3.0, hors dépôt)
+5: > — un **noyau formel** qui ne décrit jamais, une **couche descriptive** qui porte le contingent, et
+6: > des **instantiations candidates** qui gardent leur contexte source. Le code :
+7: > [`tools/rsn.py`](../../tools/rsn.py) ; la mesure : [`rapport-rsn.md`](../../reports/rapport-rsn.md).
+8: 
+9: ## Le principe de séparation (la phrase de référence de Nipada)
+10: 
+11: > *Le noyau ne décrit jamais — il infère. NIPADA décrit ce que le noyau ne peut inférer. Les deux ne
+12: > se mélangent pas : ce qui est démontré entre dans le noyau avec sa preuve ; ce qui ne l'est pas
+13: > reste une hypothèse de la couche descriptive, avec son degré et son statut.*
+14: 
+15: C'est exactement la distinction que la RSN doit porter : **un fait démontré** n'est pas **une
+16: affirmation candidate**. Le premi
+… [7405 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la tools/*v14* tools/*lexique* 2>/dev/null; ls -la reports/*v14* reports/*flou* 2>/dev/null | head -100; ls -la work/lexique-v14 work/calibration-v14 work/chef-v14 2>/dev/null", "description": "List V14, lexicon, and fuzzy artifacts", "workdir": "/home/stephane/Data13TB/stephane/Git … [13 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 37476 18 déc 11:35 tools/adaptateur_v14_mots.py
+-rw-------. 1 stephane stephane 38956 18 déc 11:37 tools/calibration_v14.py
+-rw-------. 1 stephane stephane  7900  4 déc 11:55 tools/chef_v14_3b.py
+-rw-r--r--. 1 stephane stephane  6828 27 nov 22:18 tools/chef_v14_folds.py
+-rw-r--r--. 1 stephane stephane  6487 27 nov 17:58 tools/chef_v14_lectures.py
+-rw-r--r--. 1 stephane stephane  8147 28 nov 11:03 tools/chef_v14_mlp.py
+-rw-r--r--. 1 stephane stephane  7317 28 nov 11:25 tools/chef_v14_mlp_torch.py
+-rw-r--r--. 1 stephane stephane  9073 28 nov 11:24 tools/chef_v14_mots.py
+-rw-------. 1 stephane stephane  8385 27 nov 16:42 tools/chef_v14.py
+-rw-------. 1 stephane stephane 47417 18 déc 11:29 tools/chef_v14_serialiser.py
+-rw-------. 1 stephane stephane 34595  3 déc 22:57 tools/dhatu_v14_fr.py
+-rw-------. 1 stephane stephane 19282  1 déc 11:52 tools/dhatu_v14.py
+-rw-------. 1 stephane stephane  8614 30 nov 13:00 tools/lexique_de_cooc.py
+-rw-------. 1 stephane stephane 13978 30 nov 13:21 tools/lexique_de.py
+-rw-r--r--. 1 stephane stephane  3936 28 nov 13:04 tools/lexique_folds.py
+-rw-r--r--. 1 stephane stephane  4864 28 nov 13:04 tools/lexique_transfert.py
+-r
+… [5528 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clarification du sigle RSN et des briques linguistiques françaises disponibles.
+
+- **grep** `{"pattern": "RSN\\b.*(signifie|signif|représente|Représentation)|RSN =|RSN,|Réseau Sémantique", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs"}`
+
+  ```
+Found 56 matches
+
+docs/README.md
+Line 70: | [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — neuronal, flou, mathématique : contrat RSN, deux identités, ports du natif |
+
+docs/implantation/plan-4-fpga-40g.md
+Line 222: | `bus` | `ring_node` + codec, RSN, trace, rejeu | 4 | flash | **G8** |
+Line 317: | **P4** | après P2/P3 | bus : codec, RSN, K1/K2, trace, rejeu | G9 |
+
+docs/implantation/format-rsn.md
+Line 217: **12/12** refus du codec RSN, **3/3** articles DUDH 1–3 : document canonique **identique octet
+
+docs/implantation/modele-natif-3-niveaux.md
+Line 6: > RSN, pensée) et [`rsn-3-niveaux.md`](../theorie/rsn-3-niveaux.md) (noyau, faits,
+Line 41: # la porte dédiée (l'interface RSN, les tests N1/N2/N3 et les invariants JSON)
+
+docs/pilotage/en-cours.md
+Line 14: - **Ambition** : traduire des paragraphes simples dans les langues du corpus Gutenberg multilingue via la RSN, avec chrF/plancher mesurés.
+
+docs/pilotage/capacites.md
+Line 11: | **Langue et formats (B, I, L)** | R0.7 : **398 langues à 0,9687**, rôles/langue, UDHR 418/438 ; B1–B12 mesurés (B10.3 reste bloqué) ; B13 : **183/183 portes internes**, POS 0,9415, cascade 0,9415/0,6088/0,7539/1,0, gold réel 432, pragmatiq
+… [8210 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la tools | grep -Ei 'fr|franc|rsn|flou|fuzzy|lingu|lexique|token|bpe|modele' | head -150", "description": "List French, RSN, fuzzy and language tools", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+-rw-------. 1 stephane stephane   9604 30 nov 13:26 banc_modele.py
+-rw-------. 1 stephane stephane  12751 20 déc 22:55 bloc_fonctionnel_modele.py
+-rw-r--r--. 1 stephane stephane 167604 16 nov 00:01 bloc_linguistique.py
+-rw-------. 1 stephane stephane   7251 21 oct 01:09 composition_multilingue.py
+-rw-------. 1 stephane stephane  34595  3 déc 22:57 dhatu_v14_fr.py
+-rw-r--r--. 1 stephane stephane   5937 30 oct 00:00 entrainer_native_tokens.py
+-rw-------. 1 stephane stephane   8808 27 nov 15:59 flou_calibration.py
+-rwx--x--x. 1 stephane stephane   1978  1 oct 12:17 inventaire_modeles_lourds.sh
+-rwxr-xr-x. 1 stephane stephane   6023 29 oct 14:14 lecteur_modele.py
+-rw-------. 1 stephane stephane   8614 30 nov 13:00 lexique_de_cooc.py
+-rw-------. 1 stephane stephane  13978 30 nov 13:21 lexique_de.py
+-rw-r--r--. 1 stephane stephane   3936 28 nov 13:04 lexique_folds.py
+-rw-r--r--. 1 stephane stephane   4864 28 nov 13:04 lexique_transfert.py
+-rw-r--r--. 1 stephane stephane   6251 28 nov 13:03 lexique_v14.py
+-rw-------. 1 stephane stephane   6161 23 nov 14:44 listes_modele.py
+-rw-r--r--. 1 stephane stephane   9187  3 oct 10:05 manifeste_modeles_lourds.json
+-rw-------. 1 stephane stephane  30
+… [2258 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-atomes.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais-30k.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-atomes.md</path>
+<type>file</type>
+<content>
+1: # Le corps RSN à deux identités — le sac exact et l'ordre exact
+2: 
+3: > **Ligne de roadmap** : **N6.1** (les trois mondes) · **Date** : 2026-11-27
+4: > **Verdict** : ✅ **le contrat qui réunit Nipada et Drave tient, et il est mesuré.** Le corps exact
+5: > porte **deux identités** : le **sac** (`∏ p_a^{compte_a}`, exact, invariant à l'ordre, **8/8**) et
+6: > l'**ordre** (le hash du corps : atomes + ordre + niveaux, **8/8** différent sur un texte mélangé). Les
+7: > **degrés** restent dans l'annotation — ils y sont **invariants au mélange** (**8/8**), preuve qu'ils
+8: > sont un sac, et **hors du hash** (**8/8**). Et l'**`inconnu` déclaré par la couverture** (et non par
+9: > la sortie de l'instrument, qui répond toujours) **prédit l'erreur de restitution** : Spearman
+10: > **ρ = 1,0** sur 5 articles — descriptif, mais c'est la première preuve que le monde flou **informe**.
+11: > **Dispositif** : 8 articles de la DUDH anglaise, décomposeur à graphe de Panini (lexique **7 542**
+12: > mots), 14 atomes et leurs premiers ; corps = comptes entiers + un atome par token (`·
+… [10340 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais-30k.md</path>
+<type>file</type>
+<content>
+1: # Le lexique V14 français élargi — 30 000 paires, la couverture passe à 90 %
+2: 
+3: > **Ligne de roadmap** : **N6.3c** (les trois mondes) · **Date** : 2026-11-27
+4: > **Verdict** : ✅ **le corpus plus grand paie, et pas qu'un peu.** Sur **30 000** paires FR/EN
+5: > extraites du TMX OpenSubtitles et **filtrées** (43,9 % de paires gardées), le lexique apprend
+6: > **22 999** mots ; sur **2 000** paires tenues à l'écart, la corrélation **centrée** monte à
+7: > **+0,346** (contre +0,209 à 1 000 paires), la **couverture** à **90,4 %** (contre 57,4 %), le
+8: > **MRR** à **0,0094** contre **0,0041** de hasard (2,3×, contre 1,5×), et **p = 0,010** (100
+9: > permutations). ⚠️ **Mais la lisibilité baisse** : les mots les plus forts sont des **noms**
+10: > (`osborne`, `mado`, `niki`) — le grand corpus achète la **statistique**, pas le **sens**.
+11: > **Dispositif** : `tools/extraire_tmx.py` (filtre : 3–40 mots, ≥ 2 mots vides par langue, recouvrement
+12: > de 3-grammes < 0,6, rapport de longueur 0,4–2,5) ; la cible reste la signature V14 **anglaise**
+13: > (décomposeu
+… [8089 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche dans les journaux récents d'une demande liée au modèle fr-RSN flou CPU.
+
+- **grep** `{"pattern": "logique floue|fuzzy logic|modèle linguistique|fr-rsn", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal", "include": "*.md"}`
+
+  ```
+Found 49 matches
+
+journal/sessions/fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3/rapport.md
+Line 199: **Tour 74** — ok, mdserve va bien. maintenant quel est le plan de travail pour le modèle linguistique entrée-sortie unifié?
+Line 3023: ### Tour 74 — ok, mdserve va bien. maintenant quel est le plan de travail pour le modèle linguistique entrée-sortie unifié?
+Line 3032: ⏵ **Le plan du modèle linguistique unifié — quatre étapes, chacune avec son critère chiffré**
+
+journal/sessions/f0969e87-af0c-43b1-93cf-f278d9c90846/rapport.md
+Line 1796: \## Le meilleur modèle linguistique du corpus
+
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md
+Line 529: **Tour 225** — Comment trouver la meilleure RSN pour la base et garder une extensibilité de concept? Explore la vision structurelle de Nipada. Tu devrais y retrouver 3 niveaux qui devrait correspondre à un modèle RSN. CÀ'Est à dire un noyau mathématique robuste permettant des inférences fortes, une couche de faits falsifiables et inférables en logique floue , puis une couche d'affirmation candidates dont on gard … [35 caractères tronqués]
+Line 12042: | **la logique floue** | Zadeh, 1965 | le degré de confiance | la théorie complète |
+
+jou
+… [9718 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lat journal/sessions | head -25 && ls -lat journal/2026-12-* | head -40", "description": "List most recent sessions and journals", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+total 44
+-rw-r--r--. 1 stephane stephane 39144 21 déc 10:21 MANIFEST.md
+drwxr-xr-x. 1 stephane stephane    60 21 déc 10:21 3e90c861-2b12-456d-9251-4f26ed24fa46
+drwxr-xr-x. 1 stephane stephane 39112 21 déc 10:21 .
+drwxr-xr-x. 1 stephane stephane    80 21 déc 10:18 2f12a41b-3b0a-4a66-9db7-d69d5f780dff
+drwxr-xr-x. 1 stephane stephane    14 21 déc 09:27 85de8da3-77bb-49c2-b528-794d39c04040
+drwxr-xr-x. 1 stephane stephane  1632 21 déc 00:01 ..
+drwxr-xr-x. 1 stephane stephane    94 20 déc 21:49 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+drwxr-xr-x. 1 stephane stephane    80 20 déc 18:00 38c7e53b-fd13-4c30-882e-34cc35c01892
+drwxr-xr-x. 1 stephane stephane    80 20 déc 17:03 dcb05e37-4279-4184-8f2d-008460d9323e
+drwxr-xr-x. 1 stephane stephane    94 20 déc 16:59 a1801d4d-74cf-44ec-a409-c240e11ff56c
+drwxr-xr-x. 1 stephane stephane    80 20 déc 16:19 dac51306-af09-4c7d-8502-d93a26a212f0
+drwxr-xr-x. 1 stephane stephane    80 19 déc 23:17 0a0f7091-241a-4183-9178-98363e9eba5f
+drwxr-xr-x. 1 stephane stephane    80 19 déc 16:03 f9efb50d-fe70-453e-866f-0e6a0bb8ada8
+drwxr-xr-x. 1 stephane stephane    80 19 déc 16:03 dea081cc-f7c4-4e4b-84d0-bc993bc50109
+drwxr-xr-x. 1 stephane stephane    80 19 déc 16:03 db
+… [2719 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/trois-mondes.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/trois-mondes.md</path>
+<type>file</type>
+<content>
+1: # Les trois mondes — neuronal, flou, mathématique — et le contrat qui les compose
+2: 
+3: > **Ce que cette page est.** La **théorie** du programme qui fait de Drave le **meilleur des trois
+4: > mondes** : le **neuronal** (apprendre, prédire, couvrir l'ouvert), le **flou** (les degrés,
+5: > l'ambiguïté, l'inconnu) et le **mathématique** (l'identité exacte, la preuve, le rejeu). Elle dit
+6: > **ce que chaque monde garantit**, **où il échoue**, et **comment le contrat RSN les compose** sans
+7: > les confondre. Les **mesures** sont dans [`reports/rapport-ecart-natif-nipada.md`](../../reports/rapport-ecart-natif-nipada.md)
+8: > (l'écart mesuré), [`reports/rapport-rsn-atomes.md`](../../reports/rapport-rsn-atomes.md) (le corps
+9: > exact à deux identités) et [`reports/rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md)
+10: > (la sonde cross-lingue des atomes). La **ligne de roadmap** est **N6**.
+11: 
+12: ## 1. La demande, et ce qu'elle exige
+13: 
+14: La demande est : *Drave doit pouvoir devenir le meilleur des trois mondes, et le modèle natif doit
+15: intégr
+… [16732 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md</path>
+<type>file</type>
+<content>
+1: # Registre des manques — état au 2026-12-21
+2: 
+3: > **Résumé.** Ce que Drave **ne sait pas encore faire**, un manque par ligne, avec la mesure qui l'établit et le lien vers la fiche ou le backlog. **Ne pas charger par défaut.** Ne contient pas les chantiers en cours (→ [`roadmap.md`](roadmap.md)), ni les capacités acquises (→ [`capacites.md`](capacites.md)), ni l'historique (→ [`archive/etat-detail-2026-12-19.md`](../archive/etat-detail-2026-12-19.md)).
+4: 
+5: ## 1. Moteur (A)
+6: 
+7: - **A5.4 — lien 40G non établi** : 4/4 JTAG, 4/4 cartes, 8/8 cages, horloge MAC/PCS **312,5 MHz** corrigée, **loopback 4/4** (`0xA5A503E3`), **3 liens DAC** carte↔carte, mais **NIC 0/2 / 0/2 liens** (carrier 0 ; TX `1-3.1`/optique à fiabiliser ; DAC/CDR) → [horloge/loopback](../../reports/rapport-fpga-40g-horloge-loopback.md), [JTAG](../../reports/rapport-fpga-jtag-4-sur-4.md), [backlog A5.4](backlog/A5.4-fpga.md).
+8: - **A5.4 — fit FPGA du natif non acquis** : le 11 M quantifié fenêtre 512 déborde (104 % M20K) ; seul le profil d'inférence 3,25 Mo tient (83 %) → [stratégies FPGA](../imp
+… [7602 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue des briques récentes V14 françaises et de l'adaptateur pour situer le modèle CPU.
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-checkpoint.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-adaptateur-v14-mots.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-pont-dhatu-v14-fr.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-checkpoint.md</path>
+<type>file</type>
+<content>
+1: # Rapport — chef v14 MLP torch : checkpoint sérialisé et rechargé
+2: 
+3: Date : 2026-12-18 · pièce **N6.6f/v14 pièce 1** · statut : **sous le lexique, non intégré**.
+4: 
+5: ## Verdict
+6: 
+7: Le chef v14 MLP torch (384→64→14, ReLU, dropout 0,2, arrêt précoce, 5 folds, graine 0) est sérialisé dans un `.npz` compact avec `.meta.json` (sha256, hyperparamètres, scalers, métriques par fold). Le rechargement sans torch reproduit les prédictions d'entraînement (écart max absolu 1.509e-07 ≤ tolérance 1.0e-05 ; moyenne 8.264e-09 ≤ 1.0e-06) et les métriques par fold et agrégées (égalité exacte après arrondi à 4 décimales).
+8: 
+9: **Le chef reste sous le lexique et n'est pas intégré** : MRR MLP torch 0,0209 (corr. +0.0878) < lexique 0,0262 (corr. +0.1617), écart MRR 0,0053. Le MLP bat le ridge (0,0183) et le nul (0,0168) mais pas l'instrument lexique.
+10: 
+11: ## Chiffres et dispositif
+12: 
+13: | lecture | MRR moyen | écart | corr. moyenne |
+14: |---|---:|---:|---:|
+15: | lexique | 0,0262 | 0,0027 | +0.1617 |
+16: | ridge | 0,0183 | 0,0009 | +0.1046 |
+17: | mlp_torc
+… [3769 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-adaptateur-v14-mots.md</path>
+<type>file</type>
+<content>
+1: # N6.6f — Adaptateur fins-de-mots natif → 14 degrés (pièce n°2)
+2: > **Ligne de roadmap** : N6.6f (les trois mondes, pièce n°2 de l'audit chef v14) · **Date** : 2026-12-18
+3: > **Verdict** : ✅ l'adaptateur est **mesuré** (bornes de mots en octets, états natifs aux fins de mots, alignement sur les tokens du décomposeur) — **pas intégré** ; aucune prétention que le chef bat le lexique.
+4: > **Chiffre** : 3 articles DUDH français : **150** mots adaptateur pour **146** tokens décomposeur, **146 appariés, 0 manquant, 4 en trop** (désalignement symétrique **1,351 %**, couverture des lettres **97,77 %**, des caractères **79,19 %**) ; `SEPARATEURS` : 148 tokens, 146 appariés, 2 en trop (**0,680 %**), mêmes tokens appariés mais 2 fins de mots internes perdues.
+5: > **Mesure** : art. 1 34/34 appariés (0 %) · art. 2 99 vs 95, 95 appariés, 4 en trop (2,062 %, lettres 96,85 %) · art. 3 17/17 (0 %) ; couverture caractères 81,18 % / 78,97 % / 76,00 % ; `SEPARATEURS` identique art. 1 et 3, art. 2 97 vs 95 (2 en trop, 1,042 %) ; états natifs 150×384, déterministes.
+6: >
+… [9622 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-pont-dhatu-v14-fr.md</path>
+<type>file</type>
+<content>
+1: # Le pont dhātu × V14 sur le français — l'artefact de lexique comme source d'atomes (N6.7)
+2: 
+3: > **Statut** : ✅ **mesuré le 2026-12-03** — **319 observables, 149 succès, taux 0,4671** contre un nul de table de **0,1557**, **p 0,0012** (10 000 permutations,
+4: > graine 20261203) ; atomes mélangés 0,1860 (p 0,0001), listes mélangées 0,1596 (p 0,0001). ⚠️ **Réserve** : 17,4 % des clés de l'artefact sont sales ; réparées, le
+5: > taux des mots de contenu tombe à **0,3539** (p 0,0175) — le pont tient, l'ampleur est incertaine. L'UDHR seul n'est pas significatif au contrôle de table (25 obs, p 0,0838).
+6: > **Dispositif** : [`tools/dhatu_v14_fr.py`](../tools/dhatu_v14_fr.py), qui importe `MAPPING`, `FRANCAIS`, `permuter`, `melanger_atomes`, `normaliser` de
+7: > [`dhatu_v14.py`](../tools/dhatu_v14.py) (non modifié) ; artefact [`lexique-v14-30k.npz`](lexique-v14-30k.npz) (sha256 `aaa505f7…`) ; 3 textes ; graine
+8: > **20261203**. **JSON** : [`pont-dhatu-v14-fr.json`](pont-dhatu-v14-fr.json) (sha256 `665be38d…`, deux exécutions identiques bit à bit). **Roadmap*
+… [9431 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la data/udhr | head -60; ls -la data/opensubtitles | head -20; ls -la data/livres_paralleles | head -40; ls -la data/corpus_propre_large data/corpus_propre 2>/dev/null", "description": "Inspect French corpora and parallel data available", "workdir": "/home/stephane/Data13TB/stephane … [17 caractères tronqués]`
+
+  ```
+total 19588
+drwxr-xr-x. 1 stephane stephane     502 25 oct 00:01 .
+drwxr-xr-x. 1 stephane stephane    2868 19 déc 00:01 ..
+-rw-r--r--. 1 stephane stephane 7661342 17 oct 23:14 articles.jsonl
+-rw-r--r--. 1 stephane stephane 6481755 17 oct 23:14 articles_propres.jsonl
+-rw-r--r--. 1 stephane stephane    8286 17 oct 23:49 _eng.txt
+drwxr-xr-x. 1 stephane stephane    1206 27 oct 22:33 familles
+-rw-r--r--. 1 stephane stephane    9734 17 oct 23:49 _fra.txt
+-rw-r--r--. 1 stephane stephane   90808 18 oct 10:30 genealogie.json
+-rw-r--r--. 1 stephane stephane  126982 17 oct 23:14 langues.jsonl
+-rw-r--r--. 1 stephane stephane   57191 17 oct 23:14 meta.json
+-rw-r--r--. 1 stephane stephane   70498 18 oct 01:19 udhr_10_train.txt
+-rw-r--r--. 1 stephane stephane   29232 18 oct 01:19 udhr_10_val.txt
+-rw-r--r--. 1 stephane stephane    6834 18 oct 01:31 udhr_1_train.txt
+-rw-r--r--. 1 stephane stephane    2239 18 oct 01:31 udhr_1_val.txt
+-rw-r--r--. 1 stephane stephane  459299 18 oct 01:19 udhr_50_train.txt
+-rw-r--r--. 1 stephane stephane  180892 18 oct 01:19 udhr_50_val.txt
+-rw-r--r--. 1 stephane stephane    8818 18 oct 00:20 udhr_fra_train.txt
+-rw-r--r--. 1 stephane stephane    5490 18 oct 00:28 udhr_
+… [2337 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des formats RSN/flou et des corpus français exploitables pour un premier prototype CPU.
+
+- **bash** `{"command": "ls -la models; head -60 tools/dhatu_v14_fr.py; head -80 tools/lexique_v14.py; head -80 tools/rsn_atomes.py", "description": "Inspect model directory and key RSN/French tools", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+total 863324
+drwxr-xr-x. 1 stephane stephane       100  3 nov 09:12 .
+drwxr-xr-x. 1 stephane stephane       786 18 déc 12:50 ..
+-rw-r--r--. 1 stephane stephane 352972352 25 sep 17:13 Qwen2.5-0.5B-Q4_0.gguf
+-rw-r--r--. 1 stephane stephane 531068480 25 sep 16:52 Qwen2.5-0.5B-Q8_0.gguf
+drwxr-xr-x. 1 stephane stephane       138 15 oct 09:02 vision
+#!/usr/bin/env python3
+"""dhatu_v14_fr.py — le pont dhātu × V14 mesuré sur le FRANÇAIS, sans décomposeur anglais.
+
+POURQUOI. Le pont des vocabulaires ([`rapport-pont-dhatu-v14.md`]) a été mesuré en anglais :
+le décomposeur de Panini donne à chaque mot son atome V14 dominant, la table déclarée 14 → 7
+prédit un dhātu, et le mot est un succès si ce dhātu est dans ceux que le mot déclenche dans les
+listes. Le français n'était pas testable : le décomposeur est anglais et ne rend que des atomes
+de repli, écartés. L'artefact [`lexique-v14-30k.npz`] change cela : 22 999 mots français, chacun
+porteur d'un vecteur V14 de 14 dimensions appris par ridge sur des paires parallèles. Ce script
+s'en sert comme source d'atomes et rejoue le protocole **sur des textes français**.
+
+LE DISPOSITIF. Pour chaque mot de contenu (non-stopword, longueur ≥ 2) :
+  - l'art
+… [9788 caractères tronqués]
+  ```
+
+- **bash** `{"command": "wc -l data/udhr/_fra.txt data/corpus_fr.txt data/corpus_fr_litterature.txt data/corpus_propre/train.txt data/corpus_propre_large/train.txt 2>/dev/null; head -5 data/udhr/_fra.txt; python3 - <<'PY'\nimport json\np='reports/lexique-v14-30k.meta.json'\nprint(open(p).read())\nPY", "descript … [117 caractères tronqués]`
+
+  ```
+29 data/udhr/_fra.txt
+   48330 data/corpus_fr.txt
+  350641 data/corpus_fr_litterature.txt
+   36291 data/corpus_propre/train.txt
+  375275 data/corpus_propre_large/train.txt
+  810566 total
+Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.
+Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, d’opinion politique ou de toute autre opinion, d’origine nationale ou sociale, de fortune, de naissance ou de toute autre situation. De plus, il ne sera fait aucune distinction fondée sur le statut politique, juridique ou international du pays ou du territoire dont une personne est ressortissante, que ce pays ou territoire soit indépendant, sous tutelle, non autonome ou soumis à une limitation quelconque de souveraineté.
+Tout individu a droit à la vie, à la liberté et à la sûreté de sa personne.
+Nul ne sera tenu en esclavage ni en servitude ; l’esclavage et la traite des esclaves sont interdits sous toutes leurs formes.
+… [654 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/flou_calibration.py"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/flou_calibration.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """flou_calibration.py — le degré est-il une confiance ? l'`inconnu` annonce-t-il l'instabilité ?
+3: 
+4: POURQUOI. Le contrat des trois mondes fait du degré une **annotation** et de l'`inconnu` un
+5: **statut** (Ł3). Une annotation n'est utile que si elle est **calibrée** : un degré élevé doit
+6: être **stable** (une perturbation d'un mot ne le fait pas disparaître), un `inconnu` élevé doit
+7: annoncer une signature **fragile**. Sinon le flou est un vocabulaire, pas une garantie.
+8: 
+9: LE DISPOSITIF. Sur les articles de la DUDH anglaise :
+10:   - on calcule les degrés V14 (décomposeur à graphe) et l'`inconnu` (part des mots de contenu
+11:     non couverts) ;
+12:   - on **perturbe** un mot de contenu : on le remplace par un autre mot de contenu du corpus,
+13:     et on recalcule les degrés ;
+14:   - on mesure le **basculement de présence** d'un atome (présent → absent, ou l'inverse) et la
+15:     **variation** |Δdegré| par atome.
+16: 
+17: DEUX CALIBRATIONS.
+18:   A. **le degré** : taux de basculement par tranche de degré → τ_bas (bascule ≥ 
+… [8486 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def \\|class \\|^ATOMES\\|^SEUIL\\|^TAU\\|LEXIQUE\\|14\" tools/rsn_blocs.py | head -100; grep -n \"def \\|class \\|^ATOMES\\|^MAPPING\\|^FRANCAIS\" tools/dhatu_v14.py | head -80", "description": "Inspect RSN fuzzy block and V14 mapping interfaces", "workdir": "/home/stephane/D … [33 caractères tronqués]`
+
+  ```
+11:  - **`flou`** (F, degrés, déterministe) : les degrés V14 et la couverture du lexique →
+50:TAU_HAUT = 0.01          # seuil Ł3 mesuré (flou-calibration, N6.2c)
+64:class RefusBloc(ValueError):
+67:    def __init__(self, code: str, message: str = ""):
+73:def charger_instrument():
+79:def instrumenter(decomp, texte: str) -> dict:
+96:def normaliser_blocs(blocs=None, requis=BLOCS_REQUIS) -> list[dict]:
+131:def _normaliser_entree(entree: dict) -> dict:
+218:def bloc_identite(entree: dict) -> dict:
+230:def bloc_flou(entree: dict, tau: float = TAU_HAUT) -> dict:
+258:def charger_noyau_preuve():
+269:def _extraire_preuve(entree) -> tuple[dict, dict | None]:
+302:def bloc_preuve(preuve: dict, noyau, rsn_doc: dict | None = None) -> dict:
+327:def _composer_doc(ident: dict, flou: dict) -> dict:
+344:def executer_preuve(entree: dict, blocs=None) -> dict:
+352:def executer_sur_entree(entree: dict, blocs=None, tau: float = TAU_HAUT,
+427:def executer_blocs(texte: str, blocs=None, decomp=None, entree: dict | None = None,
+439:def composer(decomp, texte: str) -> dict:
+476:def _lancer_engine(texte_fichier: str, blocs: str = "identite,flou",
+498:def mesurer(json_path: pathlib.Path, articles: int = 3) -> dict
+… [715 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du plan antérieur « modèle linguistique unifié » pour aligner le chantier fr-RSN.
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3/rapport.md", "offset": 3023, "limit": 180}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3/rapport.md</path>
+<type>file</type>
+<content>
+3023: ### Tour 74 — ok, mdserve va bien. maintenant quel est le plan de travail pour le modèle linguistique entrée-sortie unifié?
+3024: 
+3025: *2 appels d'outils.* Actions notables :
+3026: 
+3027: - bash — Check the auxiliary-loss plumbing and the tied head
+3028: - bash — Write the unified-model work plan
+3029: 
+3030: **Synthèse produite :**
+3031: 
+3032: ⏵ **Le plan du modèle linguistique unifié — quatre étapes, chacune avec son critère chiffré**
+3033: 
+3034: \## Ce qui est déjà en place (vérifié dans le code, pas supposé)
+3035: 
+3036: | pièce | état |
+3037: |---|---|
+3038: | **matrice d'entrée = matrice de sortie** | ✅ **déjà fait** : `tie_word_embeddings=True` et `lm_head.weight` **est** `model.embed_tokens.weight` — *le même objet*, noté dans le code depuis le 10/10 |
+3039: | **perte auxiliaire** | ✅ **le patron existe** : `--enseignant`/`--alpha-distill` ajoutent déjà un terme à la perte → l'alignement est **le même genre d'édition** |
+3040: | **les mesures** | ✅ écrites cette nuit : écart d'échelle, cosinus, erreur de l'identi
+… [11947 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,220p' docs/pilotage/roadmap-n-natif.md; echo ==; sed -n '1,180p' docs/pilotage/roadmap-b-intelligence.md", "description": "Read native and intelligence roadmaps", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Roadmap — programme N, le natif (DRVM, `drave-n0`, distillation)
+
+> **Résumé.** La plomberie native est faite (DRVM, N3, preuve N6.6f, OCR N6.7 clos) ; N1 **classique reste le défaut** ; N2 reste au-dessus de 2,5 ; N4 tient sur les règles couvertes mais pas en zéro-shot ; N6.6f v14 n'est pas intégré ; N5 est suspendu. Capacités acquises : [`capacites.md`](capacites.md) ; manques : [`manques.md`](manques.md) ; détail : [`archive/etat-detail-2026-12-19.md`](../archive/etat-detail-2026-12-19.md).
+
+| # | chantier | état | prochaine action |
+|---|---|---|---|
+| **N0** | format DRVM : manifeste, payload, lecture, convertisseurs, trace/rejeu, refus | ✅ | aucune — N0.3b close, 6/6 |
+| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ / 🔬 | classique = défaut (3 niveaux 22/22, miroir 28/64) ; neural 40k 3 graines 14,33 ± 1,53 ; **20× 8k 2 graines : 16/61 F1 0,5225, 14/61 F1 0,5165** ; **16k 2 graines : reel 19/61 F1 0,5358 et 18/61 F1 0,560 (moyenne 18,5/61, F1 0,548), nature 48/45, externe 51/53, gabarits 99,0–99,5/95,0–96,0 %** — positif pré-enregistré **répliqué** ; **24k lr1e-5 : reel 16/61 F1 0,5366, nature 48/300 F1 0,4673, externe 55/500, gabarits 196/
+… [4490 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def \\|class \\|ATOMES\\|SEUIL\\|TAU\\|stop\" tools/bloc_linguistique.py | head -120; echo ===; grep -n \"def \\|class \" tools/rsn.py | head -80", "description": "Inspect linguistic block and RSN codec APIs", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+67:class Span:
+71:    def json(self) -> dict:
+76:class Etiquette:
+89:    def json(self) -> dict:
+99:def normaliser_role(role: str, strict: bool = True) -> str:
+104:def _meta_json(meta: dict) -> dict:
+127:class Annotation:
+140:    def par_niveau(self) -> dict[str, list[Etiquette]]:
+146:    def couverture(self) -> dict[str, float]:
+151:    def json(self, avec_duree: bool = False) -> dict:
+167:class BlocLinguistique(Protocol):
+170:    def analyser(self, texte: str, langue: str | None = None,
+174:class RefusNeuronal(RuntimeError):
+181:def _normaliser(texte: str) -> str:
+185:def _trigrammes(texte: str) -> list[str]:
+190:def _profil(texte: str, top: int = 200) -> dict[str, int]:
+195:def charger_profils_udhr(chemin: pathlib.Path, train=(0, 14), test=(15, 30),
+229:def _score_profil(tri: collections.Counter, profil: dict[str, int]) -> float:
+236:def detecter_langue(texte: str, profils: dict[str, dict] | None = None,
+267:def _script_char(ch: str) -> str:
+293:def detecter_script(texte: str) -> str:
+518:def _est_adverbe_seul(g: dict) -> bool:
+524:class _IndexGV:
+546:    def __init__(self, gvs: list[dict]):
+574:    def _premier_zero(self, debut: int, fin: int, depuis: int) -> int:
+579:        d
+… [6611 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-lexique-consolide.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-lexique-consolide.md</path>
+<type>file</type>
+<content>
+1: # Le lexique V14 français consolidé — artefact, jeu caché, 5 folds, transfert
+2: 
+3: > **Ligne de roadmap** : **N6.3a** (les trois mondes) · **Date** : 2026-11-28
+4: > **Verdict** : ✅ **le lexique est devenu un instrument.** Il a maintenant un **artefact** versionné
+5: > et refusable (22 999 mots, **0,86 Mo**, float16, sha256, Ȳ), un **jeu de données caché** (30 000
+6: > paires + cibles + mots, empreinté), une évaluation **5 folds** honnête (centroïde corr. **0,342** ;
+7: > ridge λ=1 : corr. **0,340**, MRR **0,0141** — **84×** le hasard), un **transfert hors domaine**
+8: > mesuré (Verne : corr. **0,220** contre **0,067** pour la constante, couverture **68 %**), et un
+9: > **contrôle de quantification** exact (float16 = float32 au bit de la métrique près). ⚠️ **Une fuite
+10: > a été trouvée et corrigée** : le JSON sauvegardé par `v14_francais.py` est le centroïde **plein**
+11: > (le bloc « top mots » écrase le vocabulaire) — l'évaluer sur son propre test donne 0,665, un chiffre
+12: > faux ; l'évaluation honnête est le **5 folds** (procédure) et le **transf
+… [7734 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse exploratoire du lexique V14 français sur les corpus disponibles.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re, pathlib, unicodedata, numpy as np, collections, sys\nsys.path.insert(0,'.')\nfrom tools.lexique_v14 import charger, ATOMES, verifier\nmeta=json.load(open('reports/lexique-v14-30k.meta.json'))\nprint('refus', verifier(meta, pathlib.Path('reports')))\nle … [1068 caractères tronqués]`
+
+  ```
+refus []
+lex 22999 atomes ['∃', '∆', '∼', '↗', '⊙', '⧖', '◇', '№', '⊕', '⊗', 'λ', '⊞', '≍', '≡']
+sample keys ["'club", "'directeur'", "'elegant", "'femme'", "'feuilles", "'forêt", "'groupe'", "'je", "'l'anneau", "'le", "'les", "'mamie", "'non'", "'p'", "'revanche'", "'sainte", "'sculpté", "'speedy'", "'toi", "'top"]
+sample vecs {"'club": {'∃': 0.26220703125, '∆': -0.025177001953125, '∼': -0.04986572265625, '↗': -0.0035457611083984375, '⊙': 0.03863525390625, '⧖': -0.05511474609375, '◇': -0.0301361083984375, '№': -0.018524169921875, '⊕': 0.045166015625, '⊗': -0.08270263671875, 'λ': -0.0269622802734375, '⊞': -0.037567138671875, '≍': -0.0001939535140991211, '≡': -0.002536773681640625}, "'directeur'": {'∃': -0.434814453125, '∆': -0.025177001953125, '∼': -0.04986572265625, '↗': -0.0035457611083984375, '⊙': -0.1431884765625, '⧖': -0.05511474609375, '◇': -0.0301361083984375, '№': -0.018524169921875, '⊕': -0.0760498046875, '⊗': -0.08270263671875, 'λ': -0.0269622802734375, '⊞': -0.037567138671875, '≍': -0.0001939535140991211, '≡': -0.002536773681640625}, "'elegant": {'∃': -0.004528045654296875, '∆': -0.0096282958984375, '∼': 0.021697998046875, '↗': 0.0009641647338867188, '⊙': -0.017288208007
+… [1520 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/resultats.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/rangement.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t0.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/resultats.md</path>
+<type>file</type>
+<content>
+1: # Ce qu'un résultat doit porter
+2: 
+3: > Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant d'écrire une fiche**, un JSON de
+4: > résultats, ou un message de commit.
+5: 
+6: ## Les cinq pièces d'un résultat
+7: 
+8: 1. **Le chiffre** — la valeur, avec son [unité](../theorie/glossaire/entrees/unite.md) et son arrondi utile (jamais plus de chiffres que l'instrument n'en
+9:    [porte](../theorie/glossaire/entrees/porte.md)) ;
+10: 2. **La mesure qui le produit** — le calcul exact, la métrique ([chrF](../theorie/glossaire/entrees/chrf.md), précision, rappel, [AUC](../theorie/glossaire/entrees/auc.md)…), et ce qu'elle ne
+11:    mesure pas ;
+12: 3. **Le dispositif** — quel [corpus](../theorie/glossaire/entrees/corpus.md) (et sa provenance), quel modèle (taille, [quantification](../theorie/glossaire/entrees/quantification.md), date de coupure),
+13:    quelles **couches de neurones** sondées, quel découpage, **quelle unité de mesure** (unité de sens ou unité
+14:    grammaticale ; si c'est un [jeton](../theorie/glossaire/entrees/jeton.md), le dire co
+… [2865 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/rangement.md</path>
+<type>file</type>
+<content>
+1: # Le rangement, et la revue de documentation
+2: 
+3: > Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). La règle la plus souvent violée du dépôt : à lire
+4: > **avant de classer un fichier** ou de clore un sous-chantier.
+5: 
+6: ## Les quatre dossiers (règle stricte)
+7: 
+8: | dossier | ce qu'il contient | ce qu'il ne contient **jamais** |
+9: |---|---|---|
+10: | **`docs/`** | quatre familles : **méthode**, **pilotage**, **théorie**, **implantation** — ce qui reste vrai quand les chiffres changent | des **résultats** de mesure, des tableaux de chiffres, des comptes rendus de round |
+11: | **`reports/`** | les **résultats mesurés** : fiches, séries de mesures, tableaux, erratums, récits de round, JSON de résultats | la documentation de référence |
+12: | **`journal/`** | le **récit daté** : ce qui a été fait, quand, et ce qu'on en a appris | les chiffres seuls (ils vont dans `reports/`) |
+13: | **`data/`** | les corpus et leur généalogie (`data/udhr/`, `data/corpus_*.txt`, `data/eurlex/`) | du code |
+14: 
+15: Dans `docs/`, les quatre familles sont **séparé
+… [4435 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-traduction-rsn-t0.md</path>
+<type>file</type>
+<content>
+1: # T0 — Le banc Gutenberg multilingue au paragraphe est figé : 16 paires, 26 321 paires 1:1, plancher chrF macro 23,01, fuite 0
+2: 
+3: > **Ligne de roadmap** : **T0 / R53** · **Date** : 2026-12-21 · **Verdict** : ✅ **banc T0 figé et reproductible** — l'inventaire est nommé (17 œuvres documentées, 39 fichiers, 4 langues, **16 paires** : 12 en→fr, 1 en→es, 3 en→de, plus **1 paire bloquée** Dracula), l'alignement au paragraphe est mesuré et validé (**26 321 paires 1:1**), les splits train/val/test sont disjoints par chapitre/bloc avec **0 fuite exacte résiduelle**, et le **plancher chrF « copie source »** est calculé par paire : **macro test 23,01**, **micro test 23,61**, **référence décalée 14,69**, sortie vide 0. **15 paires** forment le banc V1 ; **1 paire est exploratoire** (Pride and Prejudice EN→DE, traduction allemande libre de 1830, alignement localement instable).
+4: > **Dispositif** : [`tools/traduction_rsn_t0.py`](../tools/traduction_rsn_t0.py) + [`tools/traduction_rsn_commun.py`](../tools/traduction_rsn_commun.py) + [`test_traduction_rsn_t0.py`](.
+… [11272 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la projection lexicale V14 vers des degrés flous [0,1] exploitables.
+
+- **bash** `{"command": "grep -n \"ybar\\|lexique\\|clip\\|degres\\|atomes\" tools/calibration_v14.py | head -100; echo ===; grep -n \"ybar\\|lexique\\|clip\\|degres\\|normal\" tools/adaptateur_v14_mots.py | head -80; echo ===; grep -n \"ybar\\|lexique\\|clip\\|degres\\|normal\" tools/proxy_v14.py | head -80",  … [121 caractères tronqués]`
+
+  ```
+4:POURQUOI. Le lexique V14 français consolidé (`reports/lexique-v14-30k.npz`) produit des
+5:degrés par mot, mais aucun outil ne rendait le **contrat d'annotation RSN** : `degres`
+6:normalisés (somme 1, 14 atomes), `couverture`, `inconnu`, `confiance` et `statut_l3` au seuil
+7:`TAU_VRAI = 0,01` de `tools/rsn_atomes.py`. Ce module est cette tête : il agrège des degrés
+9:lexique, refuse les entrées non finies et écrit un JSON strict.
+12:  - `degres` : moyenne des distributions par mot des mots de contenu, normalisée (somme 1) ;
+15:    connus / absents du lexique ; `couverture + inconnu = 1` ;
+17:    seuil de garde documenté, paramétrable), ou s'il existe un mot hors lexique, ou un mot
+26:INSTRUMENT. `charger_instrument()` charge `reports/lexique-v14-30k.meta.json` via
+27:`tools/lexique_v14.charger` (qui vérifie format, version, sha256, forme) et construit les
+28:degrés par mot `clip(Ȳ + ligne_du_lexique, 0) / somme` (la prédiction documentée du lexique :
+29:`Ȳ + moyenne des vecteurs`). Les vecteurs du lexique sont centrés (négatifs possibles) ;
+35:La fonction `calibrer_texte` accepte `degres_mots={mot: {atome: float}}` ou `matrice=...,
+40:`CALIB_LEX_SHA256` (empreinte du lexique altér
+… [16648 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,sys,numpy as np,pathlib\nsys.path.insert(0,'.')\nfrom tools.lexique_v14 import charger, ATOMES\nlex,ybar=charger(pathlib.Path('reports/lexique-v14-30k.meta.json'), True)\nprint('ybar', ybar)\nfor w in ['homme','femme','temps','demain','liberté','chat','mang … [533 caractères tronqués]`
+
+  ```
+ybar [0.434549, 0.025151, 0.049861, 0.003572, 0.143049, 0.055143, 0.030144, 0.018588, 0.07613, 0.082609, 0.026937, 0.037624, 0.0002, 0.002544]
+homme raw min/max -0.015 0.028 pred sum 0.994 dom ∃ 0.462 {'∃': np.float64(0.46), '∆': np.float64(0.03), '∼': np.float64(0.04), '↗': np.float64(0.0), '⊙': np.float64(0.15), '⧖': np.float64(0.05), '◇': np.float64(0.03), '№': np.float64(0.02), '⊕': np.float64(0.08), '⊗': np.float64(0.07), 'λ': np.float64(0.02), '⊞': np.float64(0.03), '≍': np.float64(0.0), '≡': np.float64(0.0)}
+femme raw min/max -0.036 0.03 pred sum 0.997 dom ∃ 0.399 {'∃': np.float64(0.4), '∆': np.float64(0.03), '∼': np.float64(0.06), '↗': np.float64(0.0), '⊙': np.float64(0.17), '⧖': np.float64(0.05), '◇': np.float64(0.03), '№': np.float64(0.03), '⊕': np.float64(0.07), '⊗': np.float64(0.07), 'λ': np.float64(0.03), '⊞': np.float64(0.05), '≍': np.float64(0.0), '≡': np.float64(0.0)}
+temps raw min/max -0.048 0.059 pred sum 1.0 dom ∃ 0.386 {'∃': np.float64(0.39), '∆': np.float64(0.03), '∼': np.float64(0.05), '↗': np.float64(0.01), '⊙': np.float64(0.14), '⧖': np.float64(0.11), '◇': np.float64(0.03), '№': np.float64(0.02), '⊕': np.float64(0.07), '⊗': np.float64(0.09), 'λ': np.float64(
+… [2392 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\np='reports/calibration-v14.json'\nd=json.load(open(p))\nprint(json.dumps(d,ensure_ascii=False,indent=1)[:4000])\nPY", "description": "Read calibration-v14 results", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+{
+ "schema": "drave.calibration-v14",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne_roadmap": "N6.6f",
+ "statut": "tete_calibration_lexique_proxy_non_integree",
+ "instrument": {
+  "lexique_npz": "reports/lexique-v14-30k.npz",
+  "lexique_meta": "reports/lexique-v14-30k.meta.json",
+  "sha256_attendu": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+  "sha256_calcule": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+  "sha256_verifie": true,
+  "mots": 22999,
+  "atomes": 14,
+  "ybar_somme": 0.986101,
+  "conversion_par_mot": "clip(Ȳ + ligne_du_lexique, 0) / somme",
+  "confiance_par_mot": "1 - H(p)/log(14) (concentration normalisée)"
+ },
+ "parametres": {
+  "tau_vrai": 0.01,
+  "source_tau": "tools/rsn_atomes.py:TAU_VRAI",
+  "seuil_couverture": 0.9,
+  "seuil_couverture_note": "seuil de garde documenté (non mesuré), paramétrable",
+  "tokenisation": "NFC + minuscules + regex lettres Unicode [^\\W\\d_]+ (élisions coupées)",
+  "mots_contenu": "proxy jetons de longueur >= 2 hors STOPWORDS_FR (repris de dhatu_v14_fr.py)",
+  "normalisation_degres": "moyenne des distributions par mot des mots de contenu avec degré ; somme 1 ; arrondi 6 + ajustement du plus g
+… [2799 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-calibration-v14.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-calibration-v14.md</path>
+<type>file</type>
+<content>
+1: # La tête de calibration V14 — le lexique rend le contrat RSN (degrés, couverture, inconnu, confiance, statut Ł3)
+2: 
+3: > **Ligne de roadmap** : **N6.6f** (pièce n°3, tête de calibration) · **Date** : 2026-12-18
+4: > **Verdict (chiffre)** : ✅ **la tête rend le contrat RSN sur 3 articles DUDH français** : couverture moyenne **0,8053** (art 1 **0,9412**, art 2 **0,6415**, art 3 **0,8333**), `inconnu` moyen **0,1947**, `inconnu_declare` **3/3**, confiance moyenne par article **0,2193** (moyenne poolée **0,1887**, médiane poolée **0,2384**), `statut_l3` **33 vrai / 9 inconnu / 0 faux** sur 42 atomes.
+5: > **Mesure** : `python3 tools/calibration_v14.py --mesurer --json reports/calibration-v14.json --travail work/calibration-v14` → 3 articles `fra` (1, 2, 3) de `data/udhr/articles_propres.jsonl`, 76 mots de contenu dont 55 connus et tous dotés d'un degré, JSON strict relu.
+6: > **Dispositif** : lexique consolidé `reports/lexique-v14-30k.npz` (22 999 mots, 14 atomes, sha256 `aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae` vérifié) chargé par `to
+… [11379 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du contrat RSN v0 et du codec pour concevoir l'entrée/sortie du modèle fr-RSN.
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md</path>
+<type>file</type>
+<content>
+1: # Le format RSN v0 — le corps exact, l'annotation floue, deux identités
+2: 
+3: > **Ce que ce document est.** La **spécification** du format qui fait voyager le « sens » entre les
+4: > blocs de Drave : un **corps exact** (comptes d'atomes, ordre, niveaux), une **annotation floue**
+5: > (degrés, confiance, inconnu, langue), et **deux identités** (le produit de premiers du sac, le hash
+6: > du corps). C'est le contrat de [`trois-mondes.md`](../theorie/trois-mondes.md) § 4–5, rendu
+7: > **sérialisable, versionné, refusable et rejouable**. L'implémentation de référence est
+8: > [`tools/rsn_codec.py`](../../tools/rsn_codec.py) ; la mesure est dans
+9: > [`reports/rapport-format-rsn.md`](../../reports/rapport-format-rsn.md).
+10: >
+11: > **Statut** : **v0, implémenté et exécuté par les deux moteurs.** Le moteur DRVM refuse un
+12: > `rsn` invalide (`--rsn`, N6.6c), **exécute les blocs `identite`, `flou` et `preuve`** sur un
+13: > texte (`--rsn-texte`/`--rsn-fichier`, `--rsn-preuve`, `--preuve-fichier`, `--rsn-blocs`,
+14: > N6.6f), **lit et valide la section optionnelle 
+… [16649 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,260p' tools/rsn_codec.py; echo ====; sed -n '200,480p' tools/rsn_blocs.py", "description": "Read RSN codec and block composition implementation", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_codec.py — le format RSN v0 : encoder, refuser, rejouer.
+
+POURQUOI. Le corps à deux identités existait en mémoire (`tools/rsn_atomes.py`) ; un format
+existe quand il se **sérialise**, se **vérifie** et se **refuse**. Ce codec est la référence
+de [`docs/implantation/format-rsn.md`](../docs/implantation/format-rsn.md) :
+
+  - `encoder(corps, annotation)` → un document à six clés, canonicalisé, avec `produit`,
+    `hash` et `sha256` ;
+  - `verifier(doc)` → la liste des refus (format, version, clé, atome, compte, flottant,
+    ordre, niveaux, hash, produit, fuite d'annotation) ;
+  - `autotest()` → les 11 refus nommés + un aller-retour valide (le contrôle négatif) ;
+  - `--articles N` → construit N documents depuis la DUDH, mesure le coût, écrit le JSON.
+
+SORTIE. `reports/format-rsn.json` et un tableau markdown.
+
+USAGE.
+  python3 tools/rsn_codec.py --autotest
+  python3 tools/rsn_codec.py --articles 8
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import sys
+
+# les produits de premiers des livres dépassent la limite de 4 300 chiffres de Python 3.11+
+sys.set_int_max_str_digits(0)
+import time
+
+RACINE = pathlib.
+… [21422 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '130,360p' tools/calibration_v14.py", "description": "Read calibration V14 core functions", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+def dumps_strict(objet) -> str:
+    """JSON strict : indenté, UTF-8 lisible, `allow_nan=False` (aucun NaN/Infinity)."""
+    return json.dumps(objet, ensure_ascii=False, indent=1, allow_nan=False)
+
+
+def relire_strict(texte: str):
+    """Relit un JSON en refusant les constantes non standard NaN/Infinity."""
+    def _interdit(x):
+        raise ValueError(f"JSON non strict : constante {x!r} refusée")
+    return json.loads(texte, parse_constant=_interdit)
+
+
+def ecrire_strict(chemin, objet) -> str:
+    chemin = pathlib.Path(chemin)
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    texte = dumps_strict(objet) + "\n"
+    chemin.write_text(texte, encoding="utf-8")
+    return texte
+
+
+# --------------------------------------------------------------------------- validation
+
+
+def _nombre_fini(v, ou: str) -> float:
+    if isinstance(v, bool) or not isinstance(v, (int, float, np.integer, np.floating)):
+        raise RefusCalibration("CALIB_VALEUR", f"{ou} : valeur non numérique {v!r}")
+    f = float(v)
+    if math.isnan(f):
+        raise RefusCalibration("CALIB_NAN", f"{ou} = NaN")
+    if math.isinf(f):
+        raise RefusCalibration("CALIB_INF", f"{ou} = {'+inf' if f > 0 else '-inf'}")
+  
+… [8496 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/tests | tail -60; echo ===; sed -n '1,140p' tools/tests/test_calibration_v14.py", "description": "Inspect recent tests for style and conventions", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+test_n1_surface_neutre.py
+test_n1_surface.py
+test_n2_large_diagnostic.py
+test_n2_plongement_probe.py
+test_n2_plongement.py
+test_n4_16_multiseed.py
+test_n4_diacritiques2.py
+test_n4_diacritiques3.py
+test_n4_diacritiques.py
+test_n4_multiseed.py
+test_n4_robustesse.py
+test_n4_seed2.py
+test_ocr_brut_campagne.py
+test_ocr_brut_diagnostic.py
+test_ocr_brut.py
+test_panini_334.py
+test_pensee_politique.py
+test_pensee_store.py
+test_pont_ocr_campagne_brut.py
+test_pont_ocr_fr.py
+test_porte_hors_ligne.py
+test_porte_n2.py
+test_porte_perturbation.py
+test_produit_libre.py
+test_produit.py
+test_profils.py
+test_proxy_v14.py
+test_r21_concurrents.py
+test_r21_entites_bruitees.py
+test_r21_entites.py
+test_r21_gist_appris.py
+test_r22_store.py
+test_r31_ablation.py
+test_r31_baseline.py
+test_r31_contraste.py
+test_r31_copie_lecture.py
+test_r31_diagnostic.py
+test_r31_docs_extra.py
+test_r31_jeux_bornes.py
+test_r31_jeux_courts.py
+test_r31_jeux_difficiles.py
+test_r31_jeux.py
+test_r31_sft.py
+test_r31_supervision.py
+test_r31_variante.py
+test_restitution.py
+test_restitution_v2.py
+test_restitution_v3.py
+test_ring_p1_sim.py
+test_rsn_noyau.py
+test_rsn_preuve.py
+test_rsn.py
+test_schema_produit.py
+test_tagger_api.py
+test_trad
+… [7436 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test des briques d'analyse française (tokenisation, POS, lexique V14) avant conception du modèle.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time\nsys.path.insert(0,'.')\nfrom tools.bloc_linguistique import Heuristique\nh=Heuristique()\nfor txt in [\"Tous les êtres humains naissent libres et égaux en dignité et en droits.\", \"Le chat mange la souris dans la cuisine.\", \"La France est un pays.\" … [522 caractères tronqués]`
+
+  ```
+TXT Tous les êtres humains naissent libres et égaux en dignité et en droits. lang fr ms 3.0 refus  n 63 cov {'graphème': 0.99, 'mot': 0.98, 'pos': 0.95, 'discours': 0.55, 'document': 0.7, 'phrase': 0.85, 'pragmatique': 0.45, 'syntagme': 0.35, 'morphème': 0.32}
+  mot mot Tous 0 4 0.98
+  pos NOUN Tous 0 4 0.55
+  phrase type déclarative 0 72 0.85
+  pragmatique acte assertion 0 72 0.45
+  mot mot les 5 8 0.98
+  pos DET les 5 8 0.92
+  syntagme GN les êtres 5 14 0.35
+  mot mot êtres 9 14 0.98
+  pos NOUN êtres 9 14 0.3
+  mot mot humains 15 22 0.98
+  pos VERB humains 15 22 0.85
+  syntagme GV humains naissent libres et égaux 15 47 0.35
+  mot mot naissent 23 31 0.98
+  pos NOUN naissent 23 31 0.3
+  mot mot libres 32 38 0.98
+  pos VERB libres 32 38 0.85
+  mot mot et 39 41 0.98
+  pos CONJ et 39 41 0.92
+  mot mot égaux 42 47 0.98
+  pos NOUN égaux 42 47 0.3
+  mot mot en 48 50 0.98
+  pos PREP en 48 50 0.92
+  syntagme GP en dignité et en droits 48 71 0.35
+  mot mot dignité 51 58 0.98
+  pos NOUN dignité 51 58 0.45
+  mot mot et 59 61 0.98
+  pos CONJ et 59 61 0.92
+  mot mot en 62 64 0.98
+  pos PREP en 62 64 0.92
+  mot mot droits 65 71 0.98
+  pos NOUN droits 65 71 0.3
+  mot ponctuation . 71 72 0.98
+  po
+… [1571 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,re,unicodedata,json\nsys.path.insert(0,'.')\nfrom tools import calibration_v14 as calib\ninst=calib.charger_instrument()\nprint('loaded', len(inst['degres_par_mot']))\nfor w in ['dans','pour','être','avoir','droits','homme','liberté','autres','person … [312 caractères tronqués]`
+
+  ```
+loaded 22999
+dans False contenu False
+pour False contenu False
+être False contenu True
+avoir False contenu True
+droits True contenu True
+homme True contenu True
+liberté True contenu True
+autres False contenu True
+personne False contenu True
+Au lecteur
+
+  Cette version électronique reproduit dans son intégralité
+  la version originale.
+
+  La ponctuation n'a pas été modifiée hormis quelques corrections
+  mineures.
+
+  L'orthographe a été conservée. Seuls quelques mots ont été modifiés.
+  La liste des modifications se trouve à la fin du texte.
+
+
+
+
+  AVENTURES D'ALICE
+
+  AU
+
+  PAYS DES MERVEILLES.
+
+
+
+
+  AVENTURES D'ALICE
+
+  _AU PAYS DES MERVEILLES_.
+
+
+  PAR
+
+  LEWIS CARROLL.
+
+
+  TRADUIT DE L'ANGLAIS PAR HENRI BUÉ.
+
+
+  _OUVRAGE ILLUSTRÉ DE 42 VIGNETTES PAR
+  JOHN TENNIEL._
+
+
+  Londres:
+
+  MACMILLAN AND CO.
+
+  1869.
+
+
+  [_Le Droit de Traduction et de Reproduction est réservé._]
+
+
+
+
+[L'Auteur désire exprimer ici sa reconnaissance envers le Traducteur
+de ce qu'il a remplacé par des parodies de sa composition quelques
+parodies de morceaux de poésie anglais, qui n'avaient de valeur que
+pour des enfants anglais; et aussi, de ce qu'il a su donner en jeux
+de mots français les équivalents des jeu
+… [1384 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,160p' docs/methode/continuite.md; echo ===; cat journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md; echo ===; cat journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/* 2>/dev/null | head -80", "description": "Inspect continuity protocol and session plans", "workdi … [54 caractères tronqués]`
+
+  ```
+# Continuité — cycles longs, sous-agents, état unique
+
+> **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md) : **qui écrit l'état,
+> quand et comment on reprend**.
+>
+> **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+> porte sa **prochaine action** et que la roadmap est à jour — jamais « le temps est écoulé ».
+
+## 1. Les cycles DSH
+
+| réglage | valeur | pourquoi |
+|---|---|---|
+| `max_goal_rounds` | **1 000** (ou max harnais) | **filet**, pas objectif |
+| goal | **un par programme** (N, B, docs) | recréer casse continuité/historique |
+| reprise | `update_goal resume` | on reprend le **même** goal |
+
+- **Un cycle = un sous-chantier**, pas un round.
+- **Cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ; l'agent lance, vérifie,
+  note ([`plans-tarif`](../pilotage/plans-tarif.md) § 3).
+- **Pas d'arrêt sur un compteur** : écrire `en-cours` + [`REPRISE`](../../REPRISE.md), committer,
+  puis `update_goal resume`.
+- **Cycle bloqué** : le **nommer** et prendre la **ligne suivante**.
+
+## 2. L'agent principal coordonne, les sous-agents exécutent
+
+Ce qui prend > 
+… [15221 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,200p' tools/porte-rsn.sh; echo ===; sed -n '1,180p' tools/porte-lexique.sh", "description": "Read RSN and lexicon gates for integration patterns", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/bin/bash
+# porte-rsn.sh — N6.6c : le MOTEUR refuse un RSN invalide, avant de calculer.
+#
+# POURQUOI CETTE PORTE EXISTE. Le format RSN refuse (12/12) et le bloc preuve est exact, mais
+# tant que le MOTEUR ne refuse pas, le format est un outil, pas une porte. Cette porte exige :
+#   1. un document RSN VALIDE : le moteur tourne et rend l'identité dans sa sortie ;
+#   2. un document au hash FAUX : refus nommé RSN_HASH, code 3, rien n'est calculé ;
+#   3. un fichier ABSENT : refus RSN_LISIBLE, code 3 ;
+#   4. un fichier ILLISIBLE (pas du JSON) : refus RSN_LISIBLE, code 3 ;
+#   5. le codec RUST (`--rsn-doc`) : le valide passe (code 0) et le hash faux est refusé
+#      (code 3, RSN_HASH) — la parité des deux codecs à la porte.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ==="
+T=$(mktemp -d "${TMPDIR:-/tmp}/porte-rsn-XXXXXX")
+trap 'rm -rf "$T"' EXIT
+python3 - "$T" <<'PY'
+import json, sys
+d = json.load(open('reports/format-rsn.json'))['documents']['1']
+json.dump(d, open(sys.argv[1] + '/valide.json', 'w'), ensure_ascii=False)
+bad = json.loads(json.dumps(d)); bad['sha256'] = '0' * 64; bad['identites']['hash'] = '0' * 64
+json.dump(bad, open(sys.argv
+… [12733 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du cadre de session fr-RSN et inspection de son dossier de journal.
+
+- **bash** `{"command": "ls -la journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46; for f in journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/*; do echo ===$f; head -60 \"$f\"; done", "description": "Inspect current session journal files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+total 12
+drwxr-xr-x. 1 stephane stephane    80 21 déc 10:22 .
+drwxr-xr-x. 1 stephane stephane 39112 21 déc 10:21 ..
+-rw-r--r--. 1 stephane stephane   198 21 déc 10:21 digest.md
+-rw-r--r--. 1 stephane stephane  3281 21 déc 10:22 rapport.md
+-rw-------. 1 stephane stephane   563 21 déc 10:18 session.v4.jsonl.zstd
+===journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md
+# Session DSH — relecture
+
+- identifiant : `3e90c861-2b12-456d-9251-4f26ed24fa46`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-12-21 10:18:58
+- agent : standard
+
+===journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+# Session 3e90c861 — Modèle fr-RSN en logique floue CPU
+
+> **Journaux :** [le jour](../../2026-12-21/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-21 10:18 |
+| Durée | 0.1 h |
+| Tours | 1 |
+| Messages | 10 |
+| Appels d'outils | 23 |
+| Fichiers touchés | 0 |
+| Commandes | 7 |
+| Sous-agents | 0 |
+| Commits | 0 |
+| Compactages de contexte |
+… [1857 caractères tronqués]
+  ```
+
+- **bash** `{"command": "nproc; free -h; python3 - <<'PY'\nfor m in ['numpy','scipy','torch']:\n try:\n  mod=__import__(m); print(m, getattr(mod,'__version__','?'))\n except Exception as e: print(m,'absent',e)\nPY\nls tools/verifie_en_cours.py tools/verifie_etat_a_jour.py tools/verifie_journal.py tools/revue_do … [209 caractères tronqués]`
+
+  ```
+40
+               total        used        free      shared  buff/cache   available
+Mem:           125Gi        27Gi        10Gi       9,9Gi        99Gi        98Gi
+Swap:           62Gi       1,6Gi        61Gi
+numpy 2.5.3
+scipy 1.18.1
+torch 2.16.0+cu132
+tools/index_reports.py
+tools/journal_auto.py
+tools/revue_documentation.py
+tools/verifie_en_cours.py
+tools/verifie_etat_a_jour.py
+tools/verifie_journal.py
+  ```
+
+- **bash** `{"command": "sed -n '1,160p' tools/verifie_en_cours.py; echo ===; sed -n '1,180p' tools/verifie_etat_a_jour.py", "description": "Read en-cours verification scripts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifie_en_cours.py — l'état doit rester court, structuré, reprenable et multi-session.
+
+Le fichier `docs/pilotage/en-cours.md` est la seule source de l'état. Ce contrôle vérifie :
+  1. un budget de **2 000 mots** ;
+  2. les **sept sections** du template ;
+  3. « Sessions en cours » : une sous-section `### Session ...` par session active, avec
+     **Id**, **Rôle**, **Plan**, **Ambition**, **Stratégie**, **Objectif final**,
+     **Ce qu'elle fait**, **Ce que font les autres**, **Prochaine action**, **Bloquants** et
+     **Journal** ;
+  4. **10 puces au plus** dans « Ce qui est en cours », sans doublon et sans puce de plus de 80 mots ;
+  5. « Les chantiers et leurs bloquants » : une ligne **A**, **B**, **N**, **R** avec un bloquant
+     **non vide** (le mot « aucun » est une information, une cellule vide est un oubli) ;
+  6. **5 questions ouvertes au plus**, chacune avec ce qui la débloque (`→`) ;
+  7. une **prochaine action nommée** dans « Ce qui reste » (A/B/C/N/R) ;
+  8. aucune ligne de journal A7.x dans l'état (les mesures vont dans `reports/`).
+
+Usage : python3 tools/verifie_en_cours.py   (code 0 = l'état est reprenable)
+"""
+from __future__ import anno
+… [12079 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git log -1 --format='%H %ci %s'; git status --short | head -40; git diff --cached -- docs/pilotage/en-cours.md | head -80", "description": "Check staged en-cours diff and repo state", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+c4b315450294a5b8df0dd1bff4179f38d3f23934 2026-12-21 09:32:52 -0500 PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas de banc Gutenberg) ; nouvelle priorité T, fiche R53 P0, roadmap T ; session DSH 85de8da3 prête (T0 inventaire/alignement/banc) ; 1 247 fiches / 1 724 JSON / 168 docs
+M  docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap-t-traduction.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-12-21/README.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+M  journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md
+ M journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md
+M  reports/INDEX.md
+A  reports/rapport-traduction-rsn-t0.md
+A  reports/traduction-rsn-t0.json
+A  tools/tests/test_traduction_rsn_t0.py
+A  tools/traduction_rsn_commun.py
+A  tools/traduction_rsn_t0.py
+?? journal/sessions/2f12a41b-3b
+… [12788 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des sessions concurrentes et de l'état de l'index avant d'écrire.
+
+- **bash** `{"command": "ls -la journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff; head -40 journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/digest.md 2>/dev/null; head -50 journal/sessions/2f12a41b-3b0a-4a66-9db7-d69d5f780dff/rapport.md 2>/dev/null; cat journal/sessions/MANIFEST.md | tail -40", "descr … [113 caractères tronqués]`
+
+  ```
+total 1652
+drwxr-xr-x. 1 stephane stephane      80 21 déc 10:18 .
+drwxr-xr-x. 1 stephane stephane   39112 21 déc 10:21 ..
+-rw-r--r--. 1 stephane stephane  239080 21 déc 10:21 digest.md
+-rw-r--r--. 1 stephane stephane   15615 21 déc 10:22 rapport.md
+-rw-------. 1 stephane stephane 1433481 21 déc 10:20 session.v4.jsonl.zstd
+# Session DSH — relecture
+
+- identifiant : `2f12a41b-3b0a-4a66-9db7-d69d5f780dff`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-12-21 09:44:35
+- agent : standard
+
+
+## Tour 1
+
+### 👤 Utilisateur
+
+continue
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en
+… [5421 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git check-ignore -v journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md || true; cat .gitignore; sed -n '1,120p' docs/pilotage/roadmap-t-traduction.md", "description": "Check ignore rules and T roadmap", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+/build/
+/dist/
+reports/*.tmp
+models/
+data/
+qtrinet-core/target/
+
+# Traces de session : la copie brute reste sur disque (volumineuse, binaire),
+# le digest markdown est versionné.
+journal/sessions/*/session*.jsonl.zstd
+journal/sessions/archive.log
+
+# Outil de référence : la source est versionnée, le binaire se recompile
+# (commande exacte dans tools/ref_logits.md).
+tools/ref_logits
+target/
+
+# docwatch — SVG générés depuis les sources .puml/.mmd (docwatch les produit)
+docs/**/*.puml.svg
+docs/**/*.mmd.svg
+
+# Campagnes GPU : points de contrôle et journaux de run (hors dépôt, archivés à part)
+work/
+# Roadmap — priorité T : traduction RSN du Gutenberg multilingue au paragraphe
+
+> **Résumé.** Nouvelle priorité au 21/12/2026 : **traduire des paragraphes simples entre les langues du corpus Gutenberg multilingue via la RSN/interlingua**. Verdict d'audit : la RSN est **mature comme format/pivot/preuve**, pas comme moteur de traduction — aucun décodeur RSN au-dessus du plancher chrF, pas de banc Gutenberg au paragraphe, pas d'analyseur/réalisateur multilingue pour les langues du corpus ([audit](../../reports/rapport-rsn-traduction-gutenberg.md), [R53](back
+… [5919 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,160p' docs/pilotage/backlog/index.md; echo ===; grep -R \"fr-RSN\\|fr_rsn\\|modele.*rsn\\|modèle.*RSN\" -n docs/pilotage tools/tests 2>/dev/null | head -50", "description": "Check backlog for fr-RSN entry or related work", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qt … [7 caractères tronqués]`
+
+  ```
+# Le backlog des fonctionnalités — index
+
+> **Ce que ce dossier est.** Une **fiche par fonctionnalité** à documenter et à implémenter : le programme
+> **R (le lecteur)**, les lignes ouvertes des programmes A, B et N, et le **programme I** (formats, actions,
+> interactions, socle sémantique). Une fiche n'est **pas** un résultat :
+> elle porte le besoin, le contrat, la porte, les contrôles négatifs et ce qui pourrait la rendre fausse. Le
+> résultat, quand il existe, vit dans `reports/`.
+>
+> **La roadmap** est [`../roadmap.md`](../roadmap.md) ; l'**analyse** qui a ouvert le programme R est
+> [`../../theorie/lecture-rapide.md`](../../theorie/lecture-rapide.md) ; l'**état courant** est
+> [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **51 fiches** : 21 pour R, 17 pour les lignes
+> A/B/N, 13 pour le **programme I** ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
+
+## Comment utiliser une fiche
+
+1. **Lire le besoin et le contrat** — c'est ce qui dit si la fonctionnalité est prête à être codée.
+2. **Vérifier la porte et les contrôles négatifs** — sans eux, la fonctionnalité n'est pas mesurable.
+3. **Écrire la 
+… [11200 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype exploratoire du modèle flou fr-RSN (analyse + prédiction) sur corpus littéraire français.
+
+- **bash** `{"command": "cat > /tmp/proto_fr_rsn.py <<'PY'\nimport sys,re,time,math,pathlib,random,unicodedata,collections\nimport numpy as np\nsys.path.insert(0,'.')\nfrom tools import calibration_v14 as calib\nATOMES=calib.ATOMES; K=len(ATOMES)\ninst=calib.charger_instrument()\ndeg=inst['degres_par_mot']\nSTO … [6051 caractères tronqués]`
+
+  ```
+paras 67958 53968 6742 6743 tokens content 1350110 169296 168799
+lexique coverage content tokens train 0.5192613935160839
+R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.043
+ 0.    0.003]
+[stderr]
+/tmp/proto_fr_rsn.py:54: UserWarning: 'where' used without 'out', expect uninitialized memory in output. If this is intentional, use out=None.
+  row=R.sum(axis=1,keepdims=True); R=np.divide(R,row,where=row>0)
+/tmp/proto_fr_rsn.py:56: UserWarning: 'where' used without 'out', expect uninitialized memory in output. If this is intentional, use out=None.
+  col=Pwb.sum(axis=1,keepdims=True); Pwb_norm=np.divide(Pwb,col,where=col>0)
+Traceback (most recent call last):
+  File "/tmp/proto_fr_rsn.py", line 141, in <module>
+    t=time.perf_counter(); stats=eval_all(); print('elapsed',time.perf_counter()-t)
+                                 ~~~~~~~~^^
+  File "/tmp/proto_fr_rsn.py", line 133, in eval_all
+    d = lam*pb + (1-lam)*(dist_f if m=='mix_fuzzy' else dist_h)
+                 ~~~~~~~^^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction et relance du prototype pour obtenir les premières métriques.
+
+- **bash** `{"command": "python3 - <<'PY'\np='/tmp/proto_fr_rsn.py'\ns=open(p).read()\ns=s.replace(\"                p_fuzzy=pu; p_hard=pu; dist_f=None; dist_h=None\",\n\"                p_fuzzy=pu; p_hard=pu; dist_f=np.full(VV,1.0/VV); dist_h=np.full(VV,1.0/VV)\")\ns=s.replace(\"                elif m in ('mix … [1203 caractères tronqués]`
+
+  ```
+paras 67958 53968 6742 6743 tokens content 1350110 169296 168799
+lexique coverage content tokens train 0.5192613935160839
+R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.043
+ 0.    0.003]
+[stderr]
+/tmp/proto_fr_rsn.py:54: UserWarning: 'where' used without 'out', expect uninitialized memory in output. If this is intentional, use out=None.
+  row=R.sum(axis=1,keepdims=True); R=np.divide(R,row,where=row>0)
+/tmp/proto_fr_rsn.py:56: UserWarning: 'where' used without 'out', expect uninitialized memory in output. If this is intentional, use out=None.
+  col=Pwb.sum(axis=1,keepdims=True); Pwb_norm=np.divide(Pwb,col,where=col>0)
+Traceback (most recent call last):
+  File "/tmp/proto_fr_rsn.py", line 147, in <module>
+    t=time.perf_counter(); stats=eval_all(); print('elapsed',time.perf_counter()-t)
+                                 ~~~~~~~~^^
+  File "/tmp/proto_fr_rsn.py", line 114, in eval_all
+    pu=p_uni[j]
+       ~~~~~^^^
+IndexError: index 10000 is out of bounds for axis 0 with size 10000
+[exit code: 1]
+  ```
+
+### 👤 Utilisateur
+
+pas n-gram, analyse des documents complets fr-rsn puis rsn-fr comme métrique. tu devras travailler sur des aspects qui ne sont pas unique au français comme les structures de documents et style en plus des aspects plus purement linguistiques
+
+### 🤖 Assistant
+
+⏵ Recadrage : recherche des notions existantes de structure documentaire et de style dans la RSN.
+
+- **bash** `{"command": "grep -RIn \"structure.*document\\|style\\|registre\\|paragraphe\\|heading\\|titre\" docs/theorie/rsn* docs/implantation/format-rsn.md docs/theorie/trois-mondes.md docs/theorie/vision.md | head -120", "description": "Search document structure and style in RSN docs", "workdir": "/home/ste … [40 caractères tronqués]`
+
+  ```
+docs/theorie/vision.md:61:1. **L'entrée-sortie linguistique** — lire et produire toutes les langues, dialectes et styles, jugée en **qualité
+  ```
+
+- **bash** `{"command": "find data/livres_paralleles -type f | sort | head -80; echo ===; find data/livres_paralleles -type f -name '*fr*' -printf '%s %p\\n' | sort -nr | head -30; echo ===; ls -la data/livres_paralleles/alice-au-pays-des-merveilles data/livres_paralleles/bel-ami", "description": "List parallel … [106 caractères tronqués]`
+
+  ```
+data/livres_paralleles/alice-au-pays-des-merveilles/en.txt
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt
+data/livres_paralleles/bel-ami/en.txt
+data/livres_paralleles/bel-ami/en_wikisource_partiel.txt
+data/livres_paralleles/bel-ami/fr.txt
+data/livres_paralleles/crime-et-chatiment/en.txt
+data/livres_paralleles/crime-et-chatiment/es.txt
+data/livres_paralleles/germinal/en.txt
+data/livres_paralleles/germinal/fr.txt
+data/livres_paralleles/la-mare-au-diable/en.txt
+data/livres_paralleles/la-mare-au-diable/fr.txt
+data/livres_paralleles/le-pere-goriot/en.txt
+data/livres_paralleles/le-pere-goriot/fr.txt
+data/livres_paralleles/le-rouge-et-le-noir/en.txt
+data/livres_paralleles/le-rouge-et-le-noir/fr.txt
+data/livres_paralleles/madame-bovary/en.txt
+data/livres_paralleles/madame-bovary/fr.txt
+data/livres_paralleles/monte-cristo/en.txt
+data/livres_paralleles/monte-cristo/fr.txt
+data/livres_paralleles/README.md
+data/livres_paralleles/romeo-et-juliette/en.txt
+data/livres_paralleles/romeo-et-juliette/fr.txt
+data/livres_paralleles/tour-du-monde-80-jours/en.txt
+data/livres_paralleles/tour-du-monde-80-jours/fr.txt
+data/livres_paralleles/trois-mousquetaires/en.txt
+data/livres_paralleles/trois
+… [1420 caractères tronqués]
+  ```
+
+- **bash** `{"command": "find data -maxdepth 2 -type f \\( -name '*document*' -o -name '*style*' -o -name '*structure*' \\) | head -50; ls -la data/udhr/familles | head -20; wc -c data/udhr/_fra.txt data/corpus_fr_litterature.txt data/corpus_fr.txt data/corpus_litt_propre/* data/corpus_propre_large/train.txt 2> … [136 caractères tronqués]`
+
+  ```
+total 8728
+drwxr-xr-x. 1 stephane stephane    1206 27 oct 22:33 .
+drwxr-xr-x. 1 stephane stephane     502 25 oct 00:01 ..
+-rw-r--r--. 1 stephane stephane   61462 25 oct 00:01 abkhaz-adyge.jsonl
+-rw-r--r--. 1 stephane stephane  634366 27 oct 22:33 ac_benue.jsonl
+-rw-r--r--. 1 stephane stephane  191720 25 oct 00:01 afro-asiatic.jsonl
+-rw-r--r--. 1 stephane stephane   90909 27 oct 22:33 afro_ouest.jsonl
+-rw-r--r--. 1 stephane stephane  120522 25 oct 00:01 arawakan.jsonl
+-rw-r--r--. 1 stephane stephane   35295 25 oct 00:01 artificial-language.jsonl
+-rw-r--r--. 1 stephane stephane 1032940 25 oct 00:01 atlantic-congo.jsonl
+-rw-r--r--. 1 stephane stephane   87333 25 oct 00:01 austroasiatic.jsonl
+-rw-r--r--. 1 stephane stephane  168760 27 oct 22:33 austro_est.jsonl
+-rw-r--r--. 1 stephane stephane  514853 25 oct 00:01 austronesian.jsonl
+-rw-r--r--. 1 stephane stephane   41922 25 oct 00:01 barbacoan.jsonl
+-rw-r--r--. 1 stephane stephane   54726 25 oct 00:01 chicham.jsonl
+-rw-r--r--. 1 stephane stephane  147754 25 oct 00:01 dravidian.jsonl
+-rw-r--r--. 1 stephane stephane   41481 25 oct 00:01 hmong-mien.jsonl
+-rw-r--r--. 1 stephane stephane  260125 27 oct 21:47 ie_baltique.jsonl
+-rw-r--r--. 1 
+… [410 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -RIn \"def chrf\\|chrF\\|def.*chrf\" tools | head -40; grep -RIn \"chrf\" tools/tests | head -20", "description": "Find chrF implementation in tools", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+tools/miroir_boucle.py:9:  · **chrF direct** (A→B contre la référence humaine) ✓ : la qualité de la sortie ;
+tools/miroir_boucle.py:10:  · **chrF de boucle** (A→B→A contre la source) ✓✓ : la **cohérence** du miroir — c'est le juge de l'entrée ;
+tools/miroir_boucle.py:24:def chrf(hyp: str, ref: str, n_max: int = 6, beta: float = 2.0) -> float:
+tools/miroir_boucle.py:75:    print(f"  {a.paire} · {len(res)} articles · chrF direct {d:5.1f} · chrF boucle {b:5.1f} · plancher 100")
+tools/traduire_bench.py:2:"""traduire_bench.py — LA QUALITÉ DE TRADUCTEUR, MESURÉE (chrF contre traduction humaine).
+tools/traduire_bench.py:9:LA MÉTRIQUE. **chrF** (Popović 2015 ✓) : F-score de n-grammes de **caractères** (n = 1..6, β = 2 ✓), insensible à
+tools/traduire_bench.py:14:⚠️ CE QUE CE BANC NE DIT PAS ✗ : chrF mesure la **ressemblance de surface** avec UNE référence humaine ✓✗ — une
+tools/traduire_bench.py:33:def chrf(hyp: str, ref: str, n_max: int = 6, beta: float = 2.0) -> float:
+tools/traduire_bench.py:34:    """chrF : F-beta sur les n-grammes de caractères (n=1..6) ✓."""
+tools/traduire_bench.py:123:                    help="retirer le préambule (« Here is the translation: ») avant chrF ✓")
+tools/t
+… [4792 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Choix du banc de documents français complets (littéraire, théâtre, juridique, structuré).
+
+- **bash** `{"command": "for f in data/udhr/_fra.txt data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt data/livres_paralleles/romeo-et-juliette/fr.txt; do echo \"=== $f\"; wc -l -w -c \"$f\"; head -80 \"$f\" | sed -n '1,40p'; done", "description": "Inspect structure of candidate French documents", "wor … [57 caractères tronqués]`
+
+  ```
+=== data/udhr/_fra.txt
+  29 1533 9734 data/udhr/_fra.txt
+Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.
+Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, d’opinion politique ou de toute autre opinion, d’origine nationale ou sociale, de fortune, de naissance ou de toute autre situation. De plus, il ne sera fait aucune distinction fondée sur le statut politique, juridique ou international du pays ou du territoire dont une personne est ressortissante, que ce pays ou territoire soit indépendant, sous tutelle, non autonome ou soumis à une limitation quelconque de souveraineté.
+Tout individu a droit à la vie, à la liberté et à la sûreté de sa personne.
+Nul ne sera tenu en esclavage ni en servitude ; l’esclavage et la traite des esclaves sont interdits sous toutes leurs formes.
+Nul ne sera soumis à la torture, ni à des peines ou traitements cruels, inhumains ou dégradants.
+Chacun a le droit à la reconnais
+… [11088 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== alice later'; sed -n '120,220p' data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt; echo '=== romeo'; sed -n '1,140p' data/livres_paralleles/romeo-et-juliette/fr.txt; echo '=== udhr'; sed -n '1,35p' data/udhr/_fra.txt", "description": "Inspect dialogue, verse, and lega … [76 caractères tronqués]`
+
+  ```
+=== alice later
+  Des choses à ne pas y croire.
+  Nous ne fûmes interrompus
+  Par la troisième, c'est notoire,
+  Qu'une fois par minute, au plus.
+
+  Puis, muettes, prêtant l'oreille
+  Au conte de l'enfant rêveur,
+  Qui va de merveille en merveille
+  Causant avec l'oiseau causeur;
+  Leur esprit suit la fantaisie
+  Où se laisse aller le conteur.
+  Et la vérité tôt oublie
+  Pour se confier à l'erreur.
+
+  Le conteur (espoir chimérique!)
+  Cherche, se sentant épuisé,
+  A briser le pouvoir magique
+  Du charme qu'il a composé,
+  Et "Tantôt" voudrait de ce rêve
+  Finir le récit commencé:
+  "Non, non, c'est tantôt! pas de trêve!"
+  Est le jugement prononcé.
+
+  Ainsi du pays des merveilles
+  Se racontèrent lentement
+  Les aventures sans pareilles,
+  Incident après incident.
+  Alors vers le prochain rivage
+  Où nous devions tous débarquer
+  Rama le joyeux équipage;
+  La nuit commençait à tomber.
+
+  Douce Alice, acceptez l'offrande
+  De ces gais récits enfantins,
+  Et tressez-en une guirlande,
+  Comme on voit faire aux pèlerins
+  De ces fleurs qu'ils ont recueillies,
+  Et que plus tard, dans l'avenir,
+  Bien qu'elles soient, hélas! flétries,
+  Ils chériss
+… [17090 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\nfor p in ['docs/theorie/rsn-3-niveaux.md','docs/theorie/vision.md','docs/implantation/format-rsn.md','reports/rapport-flou-calibration.md']:\n t=pathlib.Path(p).read_text(encoding='utf-8')\n print(p, len(t), 'lines',t.count('\\n'),'headings',len(re.f … [362 caractères tronqués]`
+
+  ```
+docs/theorie/rsn-3-niveaux.md 7951 lines 120 headings 11 tables 11 lists 10
+docs/theorie/vision.md 10741 lines 147 headings 12 tables 0 lists 13
+docs/implantation/format-rsn.md 16498 lines 259 headings 10 tables 47 lists 8
+reports/rapport-flou-calibration.md 8817 lines 153 headings 9 tables 23 lists 6
+test.txt
+train.txt
+val.txt
+train.canal
+train.txt
+29057860 data/corpus_propre_large/train.canal
+29057860 data/corpus_propre_large/train.txt
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' tools/miroir_boucle.py; echo ===; python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nfrom tools.llm.mesure import chrf\nprint(chrf('bonjour le monde','bonjour le monde'))\nprint(chrf('bonjour','bonjour monde'))\nPY", "description": "Inspect chrF scoring utility", "wor … [57 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""miroir_boucle.py — LE MIROIR DE SORTIE VALIDE-T-IL L'ENTRÉE ? (boucle de traduction)
+
+LE PRINCIPE (AGENTS.md §7). La sortie (**sens → texte**) est plus fiable que l'entrée (**texte → sens**) parce
+qu'elle part d'un sens propre. On s'en sert comme **miroir** : ce que l'entrée a compris doit pouvoir être
+**redît par la sortie** ✓✓. Le test le plus direct : **traduire, puis revenir** — entrée A → sortie B → entrée A ✓.
+
+TROIS CHIFFRES ✗ :
+  · **chrF direct** (A→B contre la référence humaine) ✓ : la qualité de la sortie ;
+  · **chrF de boucle** (A→B→A contre la source) ✓✓ : la **cohérence** du miroir — c'est le juge de l'entrée ;
+  · **plancher** (la source contre elle-même = 100, et la sortie directe contre la référence) ✓.
+
+⚠️ CE QUE LA BOUCLE NE DIT PAS ✗ : une boucle fidèle peut être **fidèle à une erreur** ✓✗ (le modèle traduit mal
+puis retraduit sa propre erreur) — c'est pourquoi on lit les deux chiffres **ensemble** ✓✓ : boucle haute **et**
+direct haut = miroir fiable ; boucle haute **seule** = le modèle est cohérent avec lui-même, pas avec la référence
+✗✓.
+"""
+from __future__ import annotations
+import argparse, json, pathlib, unicodedata
+import numpy a
+… [3182 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'outils de morphologie/conjugaison français disponible pour une réalisation non triviale.
+
+- **bash** `{"command": "grep -RIn \"morpholog\\|conjug\\|flexion\\|lemme\\|lemma\" tools --include='*.py' | head -100", "description": "Search French morphology or lemmatization tools", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+tools/leviers_pont.py:68:    # massivement propre à la langue — écriture, morphologie — qui ne dit aucun
+tools/pont_generatif.py:708:    # morphologie) et ne dit aucun contenu — c'est le premier suspect de l'écart
+tools/decomposition.py:90:    # morphologie) et ne dit aucun contenu. C'est le seul levier du dépôt qui attaque
+tools/ou_entre_la_langue.py:14:     la morphologie ;
+tools/blanchiment_entree.py:15:elle aussi massivement propre à la langue (écriture, morphologie, longueur des mots).
+tools/traduire_bench.py:10:la tokenisation ✓ — c'est la métrique standard pour les langues à morphologie riche et les écritures non latines
+tools/jeux/codecs/cartes.py:89:    Les libellés Wikidata sont des **lemmes** : « tuз » (as), « черви » (cœurs).
+tools/llm/prompts_publics.py:78:            "system": "Tu es un professeur de jeux de réflexion. Réponds en français, avec des exemples concrets.",
+tools/docwatch/.venv/lib/python3.13/site-packages/pip/_vendor/pygments/lexers/python.py:1139:        'compare_chararrays', 'compress', 'concatenate', 'conj', 'conjugate',
+tools/docwatch/.venv/lib/python3.13/site-packages/pygments/lexers/_asy_builtins.py:586:    'isogonalconjugate',
+tools/docwatch/.venv/
+… [7311 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -RIn \"style\\|structure\" tools/rsn*.py tools/*document*.py tools/bloc_tableaux.py tools/bloc_code.py 2>/dev/null | head -100; ls tools/*structure* tools/*style* 2>/dev/null", "description": "Search existing document structure and style models", "workdir": "/home/stephane/Data13TB … [26 caractères tronqués]`
+
+  ```
+tools/rsn_interface.py:6:structures :
+tools/graphe_document_html.py:24:IGNORES = frozenset({"script", "style", "noscript", "nav"})
+tools/graphe_document_html.py:133:        `tout=True` parcourt un conteneur structurel (body, div) : tout bloc du DOM
+tools/graphe_document.py:15:  3. **la structure** — les types de région ne sont pas triviaux : un texte plat ne doit
+tools/graphe_document.py:293:    if plat:  # contrôle négatif : le même flux, mais une seule région — la structure meurt
+tools/graphe_document.py:481:            # pas « marque1 ». Les éléments ignorés par le parseur (script, style, nav) le
+tools/graphe_document.py:483:            if not isinstance(noeud.tag, str) or noeud.tag in ("script", "style", "noscript", "nav"):
+tools/graphe_document.py:608:    # 1. la couverture et la structure
+tools/graphe_document.py:613:        erreurs.append(f"{len(types_vus)} types de région seulement : la structure est trop pauvre")
+tools/revue_documentation.py:6:  2. structure  : les sept chantiers de en-cours.md ont leur entrée, leur état et leur fiche ;
+tools/revue_documentation.py:63:SOUS_MODULES = {("tools", "structures"), ("tools", "docwatch")}
+tools/revue_documentation.py:152:        a
+… [715 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,140p' tools/bloc_linguistique.py; grep -n \"POS_FR\\|MOTS_\\|LEXIQUE\\|verbes\\|fonction\" tools/bloc_linguistique.py | head -80", "description": "Inspect linguistic heuristic lexicon and POS resources", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""bloc_linguistique.py — le bloc d'étiquetage linguistique, du graphème à la pragmatique.
+
+Un seul contrat (`BlocLinguistique.analyser`) et **plusieurs implémentations** :
+
+  - `Heuristique` : CPU, déterministe, ultra-rapide ; elle étiquette la surface et produit des
+    **candidats** pour l'ambigu ; elle déclare sa couverture et sa confiance ;
+  - `MockNeuronal` : une implémentation neuronale **de contrat**, déterministe, pour tester la
+    substitution et le parallèle sans GPU ;
+  - `NeuronalLLM` : l'adaptateur réel, qui interroge un modèle local (`llama-cli`) et rend le
+    même type d'annotation ;
+  - `NeuronalLLMPOS` : le **tagger** neuronal réel — un modèle local, une liste de tokens, des
+    POS alignés par grammaire GBNF ; c'est l'implémentation qualifiée sur le gold ;
+  - `Parallele` et `Cascade` : les deux modes de composition. Le parallèle fusionne les
+    étiquettes par confiance ; la cascade n'envoie au neuronal que le **résidu** des niveaux
+    que l'heuristique ne couvre pas.
+
+La sortie est une **annotation typée** — pas le corps de la RSN : chaque étiquette porte son
+`niveau`, son `span`, sa `source`, sa `confiance`, sa `langue`, son `script`
+… [7838 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib\nfor p in ['data/udhr/meta.json','reports/lexique-v14-30k.meta.json']:\n print('===',p); print(open(p).read()[:1000])\nPY\nfind data -maxdepth 2 -iname '*morph*' -o -iname '*lexique*' -o -iname '*dict*' | head -40", "description": "Look for lexical … [90 caractères tronqués]`
+
+  ```
+=== data/udhr/meta.json
+{
+"udhr_007.xml": {
+"iso3": "cri",
+"nom": "Sãotomense",
+"script": "Latn",
+"sens": "ltr",
+"variante": "007",
+"nb_articles": 30
+},
+"udhr_008.xml": {
+"iso3": "pov",
+"nom": "Crioulo, Upper Guinea (008)",
+"script": "Latn",
+"sens": "ltr",
+"variante": "008",
+"nb_articles": 30
+},
+"udhr_009.xml": {
+"iso3": "kmb",
+"nom": "Mbundu (009)",
+"script": "Latn",
+"sens": "ltr",
+"variante": "009",
+"nb_articles": 30
+},
+"udhr_010.xml": {
+"iso3": "tdt",
+"nom": "Tetun Dili",
+"script": "Latn",
+"sens": "ltr",
+"variante": "010",
+"nb_articles": 30
+},
+"udhr_011.xml": {
+"iso3": "umb",
+"nom": "Umbundu (011)",
+"script": "Latn",
+"sens": "ltr",
+"variante": "011",
+"nb_articles": 30
+},
+"udhr_012.xml": {
+"iso3": "und",
+"nom": "(Bizisa)",
+"script": "Latn",
+"sens": "ltr",
+"variante": "012",
+"nb_articles": 30
+},
+"udhr_013.xml": {
+"iso3": "und",
+"nom": "(Mijisa)",
+"script": "Latn",
+"sens": "ltr",
+"variante": "013",
+"nb_articles": 30
+},
+"udhr_014.xml": {
+"iso3": "und",
+"nom": "(Maiunan)",
+"script": "Latn",
+"sens": "ltr",
+"vari
+=== reports/lexique-v14-30k.meta.json
+{
+ "format": "LEXVIE",
+ "version": 0,
+ "type": "lexique-v14",
+ "npz": "lexique-v14-30k.npz",
+ "sha256": "aaa505f70c333eceb41782d3cf6eae2f
+… [419 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des acquis sur la structure, le style et la surface lexicale RSN.
+
+- **bash** `{"command": "sed -n '1,160p' tools/style_traducteur.py; echo ===; sed -n '1,180p' tools/canal_structure.py", "description": "Read style and structure tools", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""style_traducteur.py — LE STYLE DU TRADUCTEUR EST-IL LISIBLE ? ET LE SENS SURVIT-IL AU STYLE ?
+
+LA TROISIÈME DISTINCTION DE LA SÉRIE ✓✓, après les langues (448 ✓) et les variantes (7 ✓) : **le style** ✗✓.
+Deux **traductions anglaises de la MÊME œuvre** (L'Odyssée : Samuel Butler ✓ et Alexander Pope ✓) partagent la
+langue et le contenu ✓ — elles ne diffèrent que par le **style du traducteur** ✓✓. C'est le dispositif le plus
+propre pour cette question ✓.
+
+TROIS MESURES DANS LE MÊME OUTIL ✗ :
+  · **le style est-il lisible ?** ✓ : un classifieur binaire (traducteur A contre B), entraîné sur la moitié des
+    segments, testé sur l'autre moitié ✓✓ — hasard 50 % ✓ ;
+  · **le sens survit-il au style ?** ✓✓ : le segment *i* de A se retrouve-t-il dans B ? ✓ (retrieval, hasard
+    1/N ✓) — c'est la **traduction** au sens de « même contenu, autre surface » ✓ ;
+  · **le contrôle négatif** ✓✓ : étiquettes mélangées (le style doit retomber à 50 %) et segments mélangés (le
+    retrieval doit retomber au hasard ✓).
+
+⚠️ CE QU'IL NE DIT PAS ✗ : la découpe est **proportionnelle** ✓✗ (comme pour Verne le 17/10 ✓) — deux éditions
+peuvent dériver ✓ ; on le verra au retrieval ✓. E
+… [7326 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,160p' tools/n1_surface.py; sed -n '200,300p' tools/n1_surface.py", "description": "Read N1 RSN surface model to align lexical surface design", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""n1_surface.py — le niveau N1 « surface » du modèle natif : surface → RSN et RSN → surface.
+
+Ce module est **déterministe, stdlib seulement, sans réseau ni LLM**. Il matérialise le
+contrat N1 de `docs/theorie/modele-natif.md` § 2 :
+
+  - `encoder(texte, langue=None)` : la surface → la RSN. Il appelle le bloc de langue natif
+    `Heuristique().analyser`, prépare les rôles de GP avec la v3
+    (`restitution_v3.preparer_annotation`, déterministe, local), puis produit un `State`
+    de `tools/rsn.py` par `depuis_annotation`. Un texte vide (ou refusé par le bloc) rend
+    un état `refus` à **zéro candidat**, pas une RSN inventée.
+
+  - `decoder(rsn)` : la RSN → une **surface canonique**. Il ne lit **jamais**
+    `Annotation.texte` : il ne reçoit qu'un `State` (candidats `predication`). Il prend les
+    prédications (rôle, forme, span), résout les chevauchements par « le plus large au
+    même début », garde les formes non chevauchantes dans l'ordre de la surface, joint par
+    une espace et ajoute un point final si absent.
+
+    Ce que le décodeur **peut** reconstruire : l'ordre des segments prédiqués et leurs
+    formes, donc une phrase canonique lisible quand les
+… [11107 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,140p' tools/n1_surface_neutre.py; grep -n \"style\\|structure\\|document\\|paragraphe\\|titre\" tools/n1_surface_neutre.py | head -80", "description": "Inspect neutral surface model design", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""n1_surface_neutre.py — projection neutre de la RSN v1 pour N1 et mesure de la fuite.
+
+La RSN v1 (`tools/rsn.py`) est un **quotient avec spans et formes** : ses corps portent
+`langue`, `debut`/`fin`, `niveau`, des faits `graphème`/`mot`/`pos` et des prédications
+`role/forme/cible` qui contiennent encore des formes de surface. Ce module définit une
+**projection neutre** additive, déterministe et rétrocompatible :
+
+  `projeter_neutre(rsn, texte=None, langue=None, source_id=None) -> EtatNeutre`
+
+  - **corps** : seules les prédications sont conservées, sous la forme neutre canonique
+    `{"type": "predication", "role": ..., "forme": ..., "cible": ...}` (rôle du vocabulaire
+    fermé, chaînes canonisées par `restitution.canoniser`, `cible` chaîne comme dans
+    `tools/modele_natif_3niveaux.N1Surface`). Aucun fait de surface, aucun span/offset,
+    aucune `langue`, aucun `niveau`/`classe`, aucun flottant.
+  - **annotation** : les informations de source sont **déplacées** hors du corps dans
+    `candidate.annotation["source"]` (contexte de source, span du candidat, origine) et,
+    pour l'état entier, dans `EtatNeutre.annotation_source` (texte source si reconstrui
+… [5452 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,160p' tools/structures/README.md; ls tools/structures/tests; sed -n '1,100p' tools/structures/retro_traduction.py", "description": "Inspect structures corpus retro-translation work", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Structures — le banc d'interprétations candidates
+
+> **Ce que c'est.** Un outil **pour humain** : il affiche, pour une phrase, plusieurs **structures
+> d'interprétation candidates** (attachements, rôles, portées), permet de les **valider**, de
+> demander l'avis d'un **grand modèle** (DeepSeek), et d'**exporter une banque** de structures
+> validées — un corpus d'entraînement pour le projet Drave.
+
+> **Ce que ce n'est pas.** Pas un analyseur syntaxique complet : les candidats sont **générés par
+> une heuristique** (`generateur.py`) ou fournis par le fichier de données ; l'outil les fait
+> valider, il ne prétend pas les avoir compris. Depuis la v2, l'heuristique **nomme le rôle** par
+> le contexte, **coupe les subordonnées** et traite le passif et la copule — et un **gold** mesure
+> ce qu'elle sait faire, échecs compris (voir « La mesure de l'analyseur »).
+
+## Lancer
+
+```bash
+python3 serveur.py                 # http://127.0.0.1:8765
+python3 serveur.py --port 9000 --hote 0.0.0.0   # sur le réseau local
+```
+
+Aucune dépendance : la bibliothèque standard suffit (serveur HTTP, JSON, `urllib`).
+
+## Le niveau pragmatique
+
+Une phrase hors contexte est **ambiguë** — même pour un humain. Et 
+… [12228 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la tokenisation/POS française réutilisable pour l'analyse documentaire.
+
+- **bash** `{"command": "sed -n '300,400p' tools/bloc_linguistique.py; echo ====; sed -n '1035,1130p' tools/bloc_linguistique.py; echo ====; sed -n '1749,1835p' tools/bloc_linguistique.py", "description": "Read POS lexicons and heuristic analyzer details", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtr … [6 caractères tronqués]`
+
+  ```
+if c.get("Hang", 0):
+        return "Hang"
+    if c.get("Hani", 0):
+        return "Hani"
+    return c.most_common(1)[0][0]
+
+
+# --------------------------------------------------------------------------- lexiques
+
+
+LEXIQUES = {
+    "fr": set("le la les l un une des de du d à au aux et ou mais donc or ni car que qui quoi "
+              "dont où je tu il elle on nous vous ils elles me te se lui leur mon ma mes ton "
+              "ta tes son sa ses ce cet cette ces est sont était étaient être avoir ai as a "
+              "avons avez ont ne pas plus jamais rien très dans sur sous avec pour par en".split()),
+    "en": set("the a an of to and or but nor for so yet in on at by with from as is are was "
+              "were be been being have has had do does did not no never this that these those "
+              "i you he she it we they me him her us them my your his its our their".split()),
+    "de": set("der die das den dem des ein eine einer eines und oder aber denn sondern nicht "
+              "kein keine ist sind war waren sein haben hat hatte ich du er sie es wir ihr "
+              "mit von zu aus bei nach über unter für durch".split()),
+    "es": set("el la los las un una unos u
+… [16499 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,pathlib,re,unicodedata\nsys.path.insert(0,'.')\nfrom tools.bloc_linguistique import Heuristique, decouper_phrases\nh=Heuristique()\nfor txt in [\"L’homme a dit : « Bonjour ! »\", \"— Je ne sais pas, dit-il.\", \"Peut-être qu'elle viendra ; demain, matin … [858 caractères tronqués]`
+
+  ```
+TXT 'L’homme a dit : « Bonjour ! »' refus 
+  mot mot 'L’' 0 2 0.98
+  pos DET 'L’' 0 2 0.92
+  phrase type 'exclamative' 0 29 0.85
+  mot mot 'homme' 2 7 0.98
+  pos NOUN 'homme' 2 7 0.3
+  syntagme GV 'homme' 2 7 0.35
+  mot mot 'a' 8 9 0.98
+  pos PREP 'a' 8 9 0.92
+  syntagme GV 'a dit' 8 13 0.35
+  mot mot 'dit' 10 13 0.98
+  pos VERB 'dit' 10 13 0.72
+  mot ponctuation ':' 14 15 0.98
+  pos PONCT ':' 14 15 0.95
+  mot ponctuation '«' 16 17 0.98
+  pos PONCT '«' 16 17 0.95
+  mot mot 'Bonjour' 18 25 0.98
+  pos NOUN 'Bonjour' 18 25 0.55
+  mot ponctuation '!' 26 27 0.98
+  pos PONCT '!' 26 27 0.95
+  mot ponctuation '»' 28 29 0.98
+  pos PONCT '»' 28 29 0.95
+TXT '— Je ne sais pas, dit-il.' refus 
+  mot ponctuation '—' 0 1 0.98
+  pos PONCT '—' 0 1 0.95
+  phrase type 'déclarative' 0 25 0.85
+  phrase négation 'oui' 0 25 0.65
+  mot mot 'Je' 2 4 0.98
+  pos PRON 'Je' 2 4 0.92
+  syntagme GN 'Je' 2 4 0.35
+  mot mot 'ne' 5 7 0.98
+  pos ADV 'ne' 5 7 0.92
+  syntagme GV 'ne sais pas' 5 16 0.35
+  mot mot 'sais' 8 12 0.98
+  pos NOUN 'sais' 8 12 0.3
+  mot mot 'pas' 13 16 0.98
+  pos ADV 'pas' 13 16 0.92
+  mot ponctuation ',' 16 17 0.98
+  pos PONCT ',' 16 17 0.95
+  mot mot 'dit-il' 18 24 0.98
+  pos NOUN 'dit-il' 1
+… [1617 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def decouper_phrases\\|def _pos\\|LEXIQUES\\|STOPWORDS\\|PONCT\" tools/bloc_linguistique.py | head -60; sed -n '900,1020p' tools/bloc_linguistique.py", "description": "Inspect phrase segmentation and punctuation handling", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qt … [7 caractères tronqués]`
+
+  ```
+255:    scores = {l: len(mots & set(LEXIQUES[l])) / max(1, len(mots)) for l in LEXIQUES}
+310:LEXIQUES = {
+968:def decouper_phrases(texte: str) -> list[tuple[int, int, str, str]]:
+1079:    def _pos(self, langue: str, mot: str) -> tuple[str, bool, float]:
+1793:                # la ponctuation a une classe dans le gold (PONCT) : 25 tokens sans POS
+1794:                etiquettes.append(Etiquette("pos", "PONCT", t, d, f, self.nom, 0.95,
+2318:    def _post(self, invite: str, grammaire: str, max_jetons: int) -> str:
+2452:    def _post(self, invite: str, grammaire: str, max_jetons: int) -> str:
+2622:    def _post(self, invite: str, grammaire: str, max_jetons: int) -> str:
+        return j
+
+
+def _nouvelle_ligne_structurelle(texte: str, i: int, j: int) -> bool:
+    """Un saut de ligne coupe la phrase s'il est vide ou s'il borde un titre / une liste."""
+    if texte.count("\n", i, j) >= 2:
+        return True
+    avant = texte[texte.rfind("\n", 0, i) + 1:i]
+    fin = texte.find("\n", j)
+    apres = texte[j:fin if fin >= 0 else len(texte)]
+    return bool(_MARQUEUR.match(avant) or _MARQUEUR.match(apres))
+
+
+def _type_phrase(ponctuation: str) -> str:
+    if "?" in ponctuation:
+        return "i
+… [4089 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des conventions typographiques et structures des documents candidats.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re,collections,unicodedata\ndocs=['data/udhr/_fra.txt','data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt','data/livres_paralleles/romeo-et-juliette/fr.txt','docs/implantation/format-rsn.md']\nfor p in docs:\n t=pathlib.Path(p).read_text(encodin … [792 caractères tronqués]`
+
+  ```
+data/udhr/_fra.txt len 9305 lines 30
+{'’': 64}
+nonblank 30 mean len 309.2 med 268 <=50 0.0 >=80 0.93
+starts dash 0.0 quotes 0.0
+
+ data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt len 176506 lines 4143
+{"'": 1791, '-': 879, '"': 2114, '«': 4, '»': 4, '—': 2, '“': 11, '”': 11, '’': 6}
+nonblank 3095 mean len 55.2 med 66 <=50 0.29 >=80 0.0
+starts dash 0.0 quotes 0.41
+
+ data/livres_paralleles/romeo-et-juliette/fr.txt len 235567 lines 5396
+{'-': 2911, "'": 2023, '«': 34, '»': 34, '—': 2, '“': 11, '”': 11, '’': 6}
+nonblank 4001 mean len 57.4 med 67 <=50 0.25 >=80 0.0
+starts dash 0.0 quotes 0.02
+
+ docs/implantation/format-rsn.md len 16498 lines 260
+{'—': 11, "'": 66, '«': 3, '»': 3, '-': 218, '–': 4, '"': 112, '…': 5}
+nonblank 217 mean len 74.4 med 87 <=50 0.24 >=80 0.58
+starts dash 0.04 quotes 0.08
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re,collections\nfor p in ['data/udhr/_fra.txt','data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt','data/livres_paralleles/romeo-et-juliette/fr.txt','docs/implantation/format-rsn.md']:\n lines=pathlib.Path(p).read_text(encoding='utf-8').splitlin … [636 caractères tronqués]`
+
+  ```
+data/udhr/_fra.txt blocks 1 blank lines 0
+block lines min/med/max 30 30 30
+   30 'Tous les êtres humains naissent libres et égaux en dignité et en droit' ... 'Aucune disposition de la présente Déclar'
+
+ data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt blocks 956 blank lines 1047
+block lines min/med/max 1 2 43
+   1 "\ufeffThe Project Gutenberg eBook of Aventures d'Alice au pays des merveill" ... '\ufeffThe Project Gutenberg eBook of Aventure'
+   7 'This ebook is for the use of anyone anywhere in the United States and' ... 'before using this eBook.'
+   1 "Title: Aventures d'Alice au pays des merveilles" ... "Title: Aventures d'Alice au pays des mer"
+   1 'Author: Lewis Carroll' ... 'Author: Lewis Carroll'
+   1 'Illustrator: John Tenniel' ... 'Illustrator: John Tenniel'
+   1 'Translator: Henri Bué' ... 'Translator: Henri Bué'
+   2 'Release date: August 30, 2017 [eBook #55456]' ... '                Most recently updated: O'
+   1 'Language: French' ... 'Language: French'
+   5 'Credits: Produced by Claudine Corbasson and the Online Distributed' ... '        http://gallica.bnf.fr)'
+   1 "*** START OF THE PROJECT GUTENBERG EBOOK AVENTURES D'ALICE AU PAYS DES" ... '*** START OF TH
+… [2630 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la provenance des corpus pour éviter toute fuite sur le banc documentaire.
+
+- **bash** `{"command": "grep -RIn \"corpus_fr.txt\\|corpus_fr_litterature\\|corpus_litt_propre\" reports/*.md | head -60; echo ===; grep -c \"Le format RSN v0\" data/corpus_fr.txt data/corpus_fr_litterature.txt 2>/dev/null; grep -c \"Aventures d'Alice\" data/corpus_fr.txt data/corpus_fr_litterature.txt 2>/dev/ … [231 caractères tronqués]`
+
+  ```
+reports/inventaire-donnees-entrainement.md:33:| `data/` (corpus du dépôt) | 6,6 Go | `corpus_en.txt` 15,5 M mots ; `corpus_multi` 18,7 M ; `corpus_fr_litterature` 2,76 M ; `corpus_fr` 0,79 M ; `corpus_repo` 1,01 M | **prêt** |
+reports/inventaire-donnees-entrainement.md:34:| `data/corpus_propre/`, `corpus_litt_propre/`, `corpus_repo_propre/` | 3,8 + 17 + 5,6 Mo | prose dédupliquée, splits train/val/test, **contamination 0/2 814** | **prêt** (fiches `corpus-*.json`) |
+reports/inventaire-donnees-entrainement.md:63:- les splits **val/test** de `corpus_propre`, `corpus_litt_propre`, `corpus_repo_propre` ;
+reports/rapport-corpus-propre-large.md:8:> **Ce qui pourrait le rendre faux** : contrôle exact seulement (paraphrase, fragment < 128 o hors ligne retirée) ; wiki échantillonné en 5 blocs de 2 Mio sur 186 Mo ; le probe brut `corpus_fr_litterature.txt` est largement vu (probe tenu à l'écart : `corpus_litt_propre/val.txt`) ; le mélange déplace le domaine (52,8 % littérature) — un gain N2 confondrait volume et diversité.
+reports/rapport-corpus-propre-large.md:23:| `data/corpus_litt_propre/train.txt` | 15 332 926 | 15 332 927 | 249 513 | 0 | `303e5f1a…` |
+reports/rapport-corpus-propre-large
+… [9943 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re,collections\nfor p in ['data/livres_paralleles/germinal/fr.txt','data/livres_paralleles/bel-ami/fr.txt','data/livres_paralleles/vingt-mille-lieues/fr.txt','data/corpus_fr.txt']:\n t=pathlib.Path(p).read_text(encoding='utf-8',errors='ignore')\n print(p … [161 caractères tronqués]`
+
+  ```
+data/livres_paralleles/germinal/fr.txt 1003390 Dans la plaine rase, sous la nuit sans étoiles, d’une obscurité et d’une épaisseur d’encre, un homme
+data/livres_paralleles/bel-ami/fr.txt 618067 Quand la caissière lui eut rendu la monnaie de sa pièce de cent sous, Georges Duroy sortit du restau
+data/livres_paralleles/vingt-mille-lieues/fr.txt 865019 PQ .V4 SMRS L’année 1866 fut marquée par un événement bizarre, un phénomène inexpliqué et inexplicab
+data/corpus_fr.txt 4450260 L'architecture du cerveau — et ce qui manque à Drave pour la porter 9 octobre 2026. docs/biologie-po
+  ```
+
+- **bash** `{"command": "sed -n '1,100p' data/livres_paralleles/README.md; python3 - <<'PY'\nimport pathlib\nfor p in ['data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt','data/livres_paralleles/romeo-et-juliette/fr.txt']:\n t=pathlib.Path(p).read_text(encoding='utf-8')\n # show a dialogue/verse zone\n … [225 caractères tronqués]`
+
+  ```
+# Livres parallèles — les 10 textes extraits
+
+> **Date** : 2026-12-01. Textes **bruts** : les octets de la source sont écrits tels quels,
+> sans normalisation ; les en-têtes et pieds Project Gutenberg sont **inclus**. Les offsets des
+> marqueurs `*** START/END OF THE PROJECT GUTENBERG` sont dans `reports/livres-paralleles.json`
+> (`oeuvres.<oeuvre>.fichiers.<langue>.pg_start` et `.pg_end`).
+
+| œuvre | langue | octets | mots | sha256 | source |
+|---|---:|---:|---:|---|---|
+| monte-cristo | en | 2 706 052 | 463 433 | `a8d3b3bb257b45d0…` | `backlog_gutenberg_en.db#pg1184` |
+| monte-cristo | fr | 747 954 | 121 603 | `8873f847b38f5793…` | `backlog_gutenberg_fr.db#pg17989` |
+| romeo-et-juliette | en | 144 501 | 26 011 | `754d169a16d1d28f…` | `backlog_gutenberg_en.db#pg1513` |
+| romeo-et-juliette | fr | 246 163 | 39 582 | `dec49c928b81fddc…` | `backlog_gutenberg_fr.db#pg18143` |
+| crime-et-chatiment | en | 1 201 725 | 207 273 | `d139120965c81f10…` | `backlog_gutenberg_en.db#pg2554` |
+| crime-et-chatiment | es | 1 102 944 | 177 863 | `84d75e386c43af1e…` | `backlog_gutenberg_es.db#pg61851` |
+| alice-au-pays-des-merveilles | en | 151 191 | 26 646 | `a3a27f8edbf7fcd9…` | `backlog_gutenberg_en
+… [9856 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des contraintes de documentation et de pilotage pour intégrer le chantier fr-RSN.
+
+- **bash** `{"command": "sed -n '1,230p' tools/revue_documentation.py; grep -RIn \"programme\\|chantier\\|roadmap-\" tools/revue_documentation.py tools/verifie_journal.py tools/carte_chantiers.py 2>/dev/null | head -120", "description": "Inspect documentation review and roadmap structure expectations", "workdir … [53 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""revue_documentation.py — LA REVUE DE FIN DE SOUS-CHANTIER (AGENTS.md §4).
+
+Ce qu'elle vérifie, et qu'il faut corriger AVANT le commit de clôture :
+  1. classement : pas de résultats dans docs/ (les fiches sont dans reports/ et citées) ;
+  2. structure  : les sept chantiers de en-cours.md ont leur entrée, leur état et leur fiche ;
+  3. annotation : les liens relatifs des docs/ et reports/ résolvent, et leur libellé ne
+     ment pas sur la cible ; les sources externes sont citées ;
+  4. fraîcheur  : en-cours.md date du dernier commit, ET aucun fait n'a été commité après
+     le dernier état (comparaison de commits, pas de dates : voir verifie_etat_a_jour.py) ;
+  5. cohérence  : la synthèse (index.md) liste les huit chapitres, le chapitre 7 et B10–B12 ;
+     les compteurs de la page d'état sont ceux du disque (portes, chapitres, fiches, docs) ;
+  6. vocabulaire : « jeton » ne désigne **jamais** la représentation sémantique neutre (RSN) ;
+  7. navigation : aucun document vivant n'est orphelin, et aucun chemin en code inline
+     ne pointe vers un fichier absent (hors gabarits `AAAA`, `<...>`, `*`).
+
+Sortie : un rapport lisible, code 0 si tout passe, 1 sinon (u
+… [8915 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,180p' docs/pilotage/capacites.md; echo ===; sed -n '1,120p' docs/pilotage/chantiers.md; echo ===; sed -n '1,140p' docs/README.md", "description": "Read capability, chantier, and docs index pages", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Capacités réelles — ce que Drave sait faire (21/12/2026)
+
+> **Résumé.** Ce document ne liste que les capacités **mesurées, écrites et rejouables** ; les seuils non atteints et les blocages sont dans [`manques.md`](manques.md), les prochaines actions dans [`roadmap.md`](roadmap.md), le détail chiffré et l'histoire dans les fiches `reports/` et l'[archive](../archive/etat-detail-2026-12-19.md). Une capacité marquée **prototype** est mesurée sur banc synthétique ou borné, pas encore un service général. **Ne pas charger** pour une tâche précise : lire la ligne utile.
+
+| bloc | capacités acquises | preuve |
+|---|---|---|
+| **Moteur et bus (A)** | DRVM (manifeste, graphe, poids, exécution, refus), DRVF v1–v3 (trace, transport, rejeu), diff par couche, ordonnanceur opt-in A8, grappe intra-couche A7 ; flux A6.2 : 16,6 Mo = 3,12 %, routage appris ÷2 vs top-2, int4 G=32 ÷12,8 top-2 / ÷51,2 dense **porte ÷10 locale sur corpus de référence** (3/3 graines réelles), politique réentraînée sur int4 EN 32,4704 / FR 3,9837 (vs naïf 32,4768/3,9899, gain dans le bruit, flux 727 920) ; A5.4 : 4/4 JTAG, 4/4 cartes, 8/8 cages, **horloge 312,5 MHz, loopback 4/4, 3 liens DAC**, NIC 0/2 | [`A`](roadmap-a-
+… [35571 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,160p' journal/README.md; echo ===; sed -n '1,160p' journal/2026-12-21/README.md; echo ===; cat journal/sessions/MANIFEST.md | head -40", "description": "Read journal conventions and today's journal", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Journal
+
+Le journal consigne les **événements datés**, avec des liens vers le reste : les
+**mesures** sont dans `reports/` (une fiche par expérience) et l'**état** dans
+`docs/pilotage/en-cours.md` — convention : `docs/methode/organisation-du-depot.md`.
+Tout horodatage est en heure locale de la machine (**HAE = EDT, UTC−4**).
+
+**Une journée = un dossier** `journal/AAAA-MM-JJ/` : `README.md` (index), les thèmes
+et les autres pièces datées. Les sessions DSH sont dans `journal/sessions/<id>/` ;
+chaque rapport renvoie à son jour et à `en-cours`.
+
+## Journées
+
+| jour | index | thèmes |
+|---|---|---|
+| **2026-12-21** | [2026-12-21/README.md](2026-12-21/README.md) | [docs](2026-12-21/docs.md) · [memoire](2026-12-21/memoire.md) · [mesures](2026-12-21/mesures.md) · [modele](2026-12-21/modele.md) · [portes](2026-12-21/portes.md) |
+| **2026-12-20** | [2026-12-20/README.md](2026-12-20/README.md) | [distribue](2026-12-20/distribue.md) · [docs](2026-12-20/docs.md) · [memoire](2026-12-20/memoire.md) · [mesures](2026-12-20/mesures.md) · [modele](2026-12-20/modele.md) · [portes](2026-12-20/portes.md) |
+| **2026-12-19** | [2026-12-19/README.md](2026-12-19/README.md) | [distribue](2026-12-19/distrib
+… [40617 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/porte-*.sh | wc -l; ls tools/porte-*.sh | tail -30; sed -n '1,160p' tools/verifie_journal.py", "description": "Check gates and journal verifier expectations", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+115
+tools/porte-occupation-elagage.sh
+tools/porte-occupation-moteur.sh
+tools/porte-ocr-scans.sh
+tools/porte-ocr.sh
+tools/porte-pannes.sh
+tools/porte-peripherie.sh
+tools/porte-poids-creux.sh
+tools/porte-pont.sh
+tools/porte-prechargement.sh
+tools/porte-produit.sh
+tools/porte-profondeur-routee.sh
+tools/porte-promotion.sh
+tools/porte-push-paresseux.sh
+tools/porte-r13-bpe.sh
+tools/porte-recurrence.sh
+tools/porte-reflexe.sh
+tools/porte-registre.sh
+tools/porte-reparti-moteur.sh
+tools/porte-ressources.sh
+tools/porte-rsn.sh
+tools/porte-sauvegarde-modele.sh
+tools/porte-sessions.sh
+tools/porte-socle.sh
+tools/porte-speculatif.sh
+tools/porte-tableaux.sh
+tools/porte-tokenizer-kimi.sh
+tools/porte-topologie.sh
+tools/porte-trace.sh
+tools/porte-trois-niveaux.sh
+tools/porte-vision.sh
+#!/usr/bin/env python3
+"""verifie_journal.py — un dossier par jour, et les sessions ancrées.
+
+Règles vérifiées :
+  1. aucun fichier `journal/AAAA-MM-JJ*.md` à la racine : chaque jour est un **dossier** ;
+  2. chaque dossier `journal/AAAA-MM-JJ/` a un `README.md` ;
+  3. chaque `README.md` de jour porte une section « Sessions DSH » et un lien vers
+     `../README.md#sessions` ;
+  4. chaque `journal/sessions/<id>/rapport.md
+… [4089 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cadrage du mandat fr-RSN : plan de session, objectif et architecture en couches.
+
+- **create_goal** `{"objective": "Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles nég … [122 caractères tronqués]`
+
+> **Objectif** (create) : Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles négatifs et ablations, tests, fiche, JSON, documentation, mise à jour de l'état/roadmap et commit.
+
+
+  ```
+{"goal":{"id":"goal-14a32eba-c41b-4000-86fd-620c9b65bb67","revision":1,"objective":"Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles négatifs et ablations, tests, fiche, JSON, documentation, mise à jour de l'état/roadmap et commit.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md", "content": "# Plan de session — 3e90c861-2b12-456d-9251-4f26ed24fa46\n\n> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,\n> et pass … [4172 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des espaces typographiques spéciaux et des conventions de citation.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,collections\nfor p in ['data/udhr/_fra.txt','data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt','data/livres_paralleles/romeo-et-juliette/fr.txt','docs/implantation/format-rsn.md']:\n t=pathlib.Path(p).read_text(encoding='utf-8')\n c=collections … [249 caractères tronqués]`
+
+  ```
+data/udhr/_fra.txt {}
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt {}
+data/livres_paralleles/romeo-et-juliette/fr.txt {}
+docs/implantation/format-rsn.md {}
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototypage de l'analyse documentaire floue et de l'aller-retour fr→RSN→fr.
+
+- **bash** `{"command": "cat > /tmp/proto_fr_rsn2.py <<'PY'\nimport sys,re,time,math,pathlib,random,collections,json,unicodedata\nfrom dataclasses import dataclass\nsys.path.insert(0,'.')\nimport tools.bloc_linguistique as bl\nfrom tools import rsn_codec\nfrom tools.llm.mesure import chrf\n\n# fuzzy primitives\ … [10310 caractères tronqués]`
+
+  ```
+=== data/udhr/_fra.txt tokens 1746 lines 30 blocks 30 ms 14.4
+types {'paragraphe': 30}
+  titre       lines     0 (0.00%)
+  vers        lines     0 (0.00%)
+  dialogue    lines     0 (0.00%)
+  code        lines     0 (0.00%)
+  liste       lines     0 (0.00%)
+  tableau     lines     0 (0.00%)
+  citation    lines     0 (0.00%)
+  paragraphe  lines    30 (100.00%)
+   0 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   1 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.5}
+   2 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   3 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   4 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   5 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'parag
+… [4996 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des blocs Markdown (listes/tableaux) et ajustement des règles floues.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys\nsys.path.insert(0,'/tmp'); sys.path.insert(0,'.')\n# load proto funcs without running bottom? exec until test loop\ns=open('/tmp/proto_fr_rsn2.py').read().split('# quick test docs')[0]\nns={}; exec(s,ns)\nimport pathlib,re\nfor p in ['docs/implantation/form … [400 caractères tronqués]`
+
+  ```
+0 titre 1 {'code': 0.0, 'titre': 1.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.05} "# Le format RSN v0 — le corps exact, l'annotation floue, deu"
+1 paragraphe 22 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0455, 'paragraphe': 0.9545} '> **Ce que ce document est.** La **spécification** du format'
+2 titre 1 {'code': 0.0, 'titre': 1.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.05} '## 1. Pourquoi un format, et pas une structure en mémoire'
+3 paragraphe 2 {'code': 0.0, 'titre': 0.0905, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.9095} 'Une structure en mémoire ne se **rejoue** pas, ne se **refus'
+4 code 6 {'code': 1.0, 'titre': 0.0, 'liste': 1.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.05} "1. **l'identité est calculable** : le produit et le hash son"
+5 titre 1 {'code': 0.0, 'titre': 1.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.05} '## 2. Le fichier'
+6 paragraphe 1 {'code': 0.0, 'titre': 0
+… [3468 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la fonction d'appartenance floue et inspection des blocs Markdown.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,sys\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\ns=open('/tmp/proto_fr_rsn2.py').read().split('# quick test docs')[0]; ns={}; exec(s,ns)\nt=pathlib.Path('docs/implantation/format-rsn.md').read_text(encoding='utf-8')\nj,l=ns['parser_document'](t);  … [309 caractères tronqués]`
+
+  ```
+BLOCK 4 code {'code': 1.0, 'titre': 0.0, 'liste': 1.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.05}
+  "1. **l'identité est calculable** : le produit et le hash sont des fonctions du corps, pas du hasard"
+  "   d'une exécution ;"
+  '2. **le refus est explicite** : un corps inconnu, une version inconnue, un flottant dans le corps, u'
+  '   hash faux — le lecteur **refuse** au lieu de deviner ;'
+  '3. **le coût est mesurable** : la taille du corps, le temps du hash, le nombre de tokens ; un format'
+  "   qu'on ne peut pas chiffrer n'est pas optimisable."
+BLOCK 7 code {'code': 1.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 1.0, 'paragraphe': 0.05}
+  '```json'
+  '{'
+  '  "format": "RSN",'
+  '  "version": 0,'
+  '  "corps": {"atomes": {"∃": 1, "∆": 1}, "ordre": "·∃·∼", "niveaux": ["modifier", "subject"]},'
+  '  "annotation": {"degres": {"∃": 0.19}, "confiance": 0.85, "inconnu": 0.0, "couverture": 1.0,'
+  '                 "langue": "eng", "statut_l3": {"∃": "vrai"}},'
+  '  "identites": {"produit": "6", "hash": "…"},'
+  '  "sha256": "…"'
+  '}'
+  '```'
+BLOCK 10 paragraphe {'code': 0.0, 'titre': 0.0, 'liste': 0
+… [445 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement des règles floues (trapèze, dialogue, titre, code) et validation des types de blocs.
+
+- **bash** `{"command": "python3 - <<'PY'\np='/tmp/proto_fr_rsn2.py'\ns=open(p).read()\ns=s.replace(\"\"\"def trap(x,a,b,c,d):\n    if x <= a or x >= d: return 0.0\n    if x < b: return clip01((x-a)/(b-a)) if b>a else 1.0\n    if x <= c: return 1.0\n    return clip01((d-x)/(d-c)) if d>c else 1.0\"\"\",\n\"\"\"d … [6737 caractères tronqués]`
+
+  ```
+=== data/udhr/_fra.txt tokens 1746 lines 30 blocks 30 ms 15.2
+types {'paragraphe': 30}
+  titre       lines     0 (0.00%)
+  vers        lines     0 (0.00%)
+  dialogue    lines     0 (0.00%)
+  code        lines     0 (0.00%)
+  liste       lines     0 (0.00%)
+  tableau     lines     0 (0.00%)
+  citation    lines     0 (0.00%)
+  paragraphe  lines    30 (100.00%)
+   0 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   1 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.5}
+   2 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   3 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   4 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 1.0}
+   5 paragraphe 1 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'parag
+… [5269 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des blocs de vers (Alice, Roméo) pour calibrer les appartenances floues.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,re,math\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\ns=open('/tmp/proto_fr_rsn2.py').read().split('# quick test docs')[0]; ns={}; exec(s,ns)\nfor p,needle in [('data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt','Douce Alice'),('data/ … [811 caractères tronqués]`
+
+  ```
+=== data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt Douce Alice
+block 35 paragraphe 8 {'code': 0.0, 'titre': 0.0, 'liste': 0.0, 'tableau': 0.0, 'citation': 0.0, 'vers': 0.0, 'dialogue': 0.0, 'paragraphe': 0.5}
+  "  Douce Alice, acceptez l'offrande"
+  '  De ces gais récits enfantins,'
+  '  Et tressez-en une guirlande,'
+  '  Comme on voit faire aux pèlerins'
+  "  De ces fleurs qu'ils ont recueillies,"
+  "  Et que plus tard, dans l'avenir,"
+  top vers 6 vers 2 1.0 0.0 'Release date: August 30, 2017 [eBook #55456]'
+  top vers 746 vers 4 0.9034 0.05 '  _"Plonger dans ma soupière'
+  top vers 264 vers 4 0.7143 0.0 '  --Vous êtes vieux, par quelle adresse'
+  top vers 8 paragraphe 5 0.4847 0.0 'Credits: Produced by Claudine Corbasson and the On'
+  top vers 733 dialogue 2 0.4636 1.0 '"Récitez les vers suivants," répéta le Griffon ave'
+  top vers 742 vers 8 0.3571 0.0 '    "Gibier, volaille,'
+  top vers 155 paragraphe 43 0.2629 0.0 "  la Souris, Qu'il"
+  top vers 911 paragraphe 6 0.2616 0.0 'To protect the Project Gutenberg™ mission of promo'
+  top vers 940 paragraphe 5 0.2469 0.0 'Project Gutenberg™ is synonymous with the free dis'
+  top vers 921 paragraphe 7 0.24 0.0 '1.E.3. If a
+… [1321 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,math\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\ns=open('/tmp/proto_fr_rsn2.py').read().split('# quick test docs')[0]; ns={}; exec(s,ns)\nt=pathlib.Path('data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt').read_text(encoding='utf-8') … [400 caractères tronqués]`
+
+  ```
+"  Douce Alice, acceptez l'offrande" 32 [(2, 7, 'Douce', 'mot'), (8, 13, 'Alice', 'mot')]
+'  De ces gais récits enfantins,' 29 [(2, 4, 'De', 'mot'), (5, 8, 'ces', 'mot')]
+'  Et tressez-en une guirlande,' 28 [(2, 4, 'Et', 'mot'), (5, 15, 'tressez-en', 'mot')]
+'  Comme on voit faire aux pèlerins' 32 [(2, 7, 'Comme', 'mot'), (8, 10, 'on', 'mot')]
+"  De ces fleurs qu'ils ont recueillies," 37 [(2, 4, 'De', 'mot'), (5, 8, 'ces', 'mot')]
+"  Et que plus tard, dans l'avenir," 32 [(2, 4, 'Et', 'mot'), (5, 8, 'que', 'mot')]
+"  Bien qu'elles soient, hélas! flétries," 38 [(2, 6, 'Bien', 'mot'), (7, 15, "qu'elles", 'mot')]
+'  Ils chérissent en souvenir.' 27 [(2, 5, 'Ils', 'mot'), (6, 16, 'chérissent', 'mot')]
+[stderr]
+<string>:162: SyntaxWarning: invalid escape sequence '\|'
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,pathlib,math\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\ns=open('/tmp/proto_fr_rsn2.py').read().split('# quick test docs')[0]; ns={}; exec(s,ns)\ntrap=ns['trap']; tn=ns['tn']\nt=pathlib.Path('data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt … [1155 caractères tronqués]`
+
+  ```
+nl 8 mean 31.875 cv 0.11679429499478769 part_fin 0.75
+score_court 1.0 regular 1.0 sans 0.0 plusieurs 1.0
+'  Douce Al' False False
+'  De ces g' False False
+'  Et tress' False False
+'  Comme on' False False
+'  De ces f' False False
+'  Et que p' False False
+"  Bien qu'" False False
+'  Ils chér' False False
+[stderr]
+<string>:162: SyntaxWarning: invalid escape sequence '\|'
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la ponctuation terminale et relance de la classification des blocs.
+
+- **bash** `{"command": "python3 - <<'PY'\np='/tmp/proto_fr_rsn2.py'\ns=open(p).read()\ns=s.replace(\"            if ch in '.,;:!?…': fin_ponct = True; break\", \"            if ch in '.!?…': fin_ponct = True; break\")\nopen(p,'w').write(s)\nPY\npython3 /tmp/proto_fr_rsn2.py | grep -E '^===|^types|^  (titre|ver … [212 caractères tronqués]`
+
+  ```
+=== data/udhr/_fra.txt tokens 1746 lines 30 blocks 30 ms 16.1
+types {'paragraphe': 30}
+  titre       lines     0 (0.00%)
+  vers        lines     0 (0.00%)
+  dialogue    lines     0 (0.00%)
+  code        lines     0 (0.00%)
+  liste       lines     0 (0.00%)
+  tableau     lines     0 (0.00%)
+  citation    lines     0 (0.00%)
+  paragraphe  lines    30 (100.00%)
+=== data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt tokens 38475 lines 4142 blocks 956 ms 336.5
+types {'paragraphe': 324, 'vers': 30, 'titre': 55, 'code': 3, 'dialogue': 534, 'liste': 10}
+  titre       lines    56 (1.81%)
+  vers        lines   207 (6.69%)
+  dialogue    lines  1287 (41.58%)
+  code        lines     3 (0.10%)
+  liste       lines    10 (0.32%)
+  tableau     lines     0 (0.00%)
+  citation    lines     0 (0.00%)
+  paragraphe  lines  1532 (49.50%)
+=== data/livres_paralleles/romeo-et-juliette/fr.txt tokens 52451 lines 5395 blocks 1284 ms 425.1
+types {'paragraphe': 340, 'titre': 67, 'code': 2, 'vers': 10, 'dialogue': 865}
+  titre       lines    67 (1.67%)
+  vers        lines    44 (1.10%)
+  dialogue    lines  2788 (69.68%)
+  code        lines     9 (0.22%)
+  liste       lines     0 (0.00%)
+  tableau     lines
+… [741 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype complet fr→RSN→fr avec couches, annotation floue et mesures d'aller-retour.
+
+- **bash** `{"command": "cat > /tmp/proto_fr_rsn3.py <<'PY'\nimport sys,re,time,math,pathlib,random,collections,json,unicodedata,hashlib\nimport numpy as np\nsys.path.insert(0,'.')\nimport tools.bloc_linguistique as bl\nfrom tools import rsn_codec\nfrom tools import calibration_v14 as calib\nfrom tools.llm.mesu … [17467 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/tmp/proto_fr_rsn3.py", line 316, in <module>
+    t0=time.perf_counter(); doc,ctx=analyser(t); dta=time.perf_counter()-t0
+                                    ~~~~~~~~^^^
+  File "/tmp/proto_fr_rsn3.py", line 269, in analyser
+    struct_lignes=[{'jetons':l['jetons'],'espaces':l['espaces'],'fin':l['fin'],'indent':l['indent']} for l in lignes]
+                                                                                        ~^^^^^^^^^^
+KeyError: 'indent'
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'indentation par défaut et relance du prototype complet.
+
+- **bash** `{"command": "python3 - <<'PY'\np='/tmp/proto_fr_rsn3.py'; s=open(p).read()\ns=s.replace(\"    if not trait_unite: return\\n    for l in structure_lignes:\",\"    for l in structure_lignes:\\n        if 'indent' not in l: l['indent']=0\")\ns=s.replace(\"        lead=l['espaces'][0]\\n        if lead  … [274 caractères tronqués]`
+
+  ```
+=== data/udhr/_fra.txt analyse_ms 23.7 real_ms 0.8 tokens 1746 refus []
+exact True chrf complet 100.0 sans_style 97.59 sans_structure 93.92
+style {'degres': {'vers': 0.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 0.8833, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 0.8833}, 'traits': {'apostrophe': '’', 'guillemets': {'ouvrant': '"', 'fermant': '"'}, 'tiret': '-', 'indentation_unite': ''}}
+degres {'∃': 0.412295, '∆': 0.028046, '∼': 0.059783, '↗': 0.004031, '⊙': 0.140692, '⧖': 0.057618, '◇': 0.035823, '№': 0.024053, '⊕': 0.069493, '⊗': 0.090612, 'λ': 0.026089, '⊞': 0.049135, '≍': 0.000228, '≡': 0.002102}
+couverture 0.7185 inconnu 0.2815 confiance 0.1943
+body atomes 4 ordre len 1746 niveaux len 1746 doc_json_kb 155.4
+
+=== data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt analyse_ms 498.5 real_ms 18.0 tokens 38475 refus []
+exact False chrf complet 99.92 sans_style 99.92 sans_structure 88.08
+style {'degres': {'vers': 0.0882, 'dialogue': 0.3905, 'technique': 0.0, 'prose_dense': 0.2301, 'exclamatif': 1.0, 'interrogatif': 1.0, 'narration': 0.3006}, 'traits': {'apostrophe': "'", 'guillemets': {'ouvrant': '"', 'fermant': '"'}, 'tiret': '-', 'indentation_unite': '  '
+… [1876 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure des densités de ponctuation et des variantes typographiques pour calibrer le style.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\nfor p in ['data/udhr/_fra.txt','data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt','data/livres_paralleles/romeo-et-juliette/fr.txt','docs/implantation/format-rsn.md']:\n t=pathlib.Path(p).read_text(encoding='utf-8'); n=max(1,len(t))\n print(p, … [239 caractères tronqués]`
+
+  ```
+data/udhr/_fra.txt ! 0 ? 0 ecart 0.0 0.0
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt ! 365 ? 179 ecart 2.07 1.01
+data/livres_paralleles/romeo-et-juliette/fr.txt ! 549 ? 346 ecart 2.33 1.47
+docs/implantation/format-rsn.md ! 4 ? 0 ecart 0.24 0.0
+  ```
+
+### 🤖 Assistant
+
+⏵ Canonicalisation typographique réversible par exceptions et validation de l'exactitude complète.
+
+- **bash** `{"command": "python3 - <<'PY'\np='/tmp/proto_fr_rsn3.py'; s=open(p).read()\n# Replace canonicalisation in parser: keep raw only\nold=\"\"\"        for d,f,raw,typ in tm:\n            gaps.append(content[prev:d]); idx=len(jetons); indices.append(idx)\n            cf,orient=None,None\n            if t … [5647 caractères tronqués]`
+
+  ```
+=== data/udhr/_fra.txt analyse_ms 24.2 real_ms 1.0 tokens 1746 refus []
+exact True chrf complet 100.0 sans_style 97.59 sans_structure 93.92
+style {'degres': {'vers': 0.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 1.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 1.0}, 'traits': {'apostrophe': '’', 'guillemets': {'ouvrant': '"', 'fermant': '"'}, 'tiret': '-', 'indentation_unite': ''}}
+couverture 0.7185 inconnu 0.2815 confiance 0.1943
+body atomes 4 ordre len 1746 niveaux len 1746 doc_json_kb 156.6
+=== data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt analyse_ms 510.3 real_ms 22.3 tokens 38475 refus []
+exact True chrf complet 100.0 sans_style 100.0 sans_structure 88.1
+style {'degres': {'vers': 0.0882, 'dialogue': 0.3905, 'technique': 0.0, 'prose_dense': 0.2301, 'exclamatif': 1.0, 'interrogatif': 1.0, 'narration': 0.3006}, 'traits': {'apostrophe': "'", 'guillemets': {'ouvrant': '"', 'fermant': '"'}, 'tiret': '-', 'indentation_unite': '  '}}
+couverture 0.5336 inconnu 0.4664 confiance 0.1543
+body atomes 7 ordre len 38475 niveaux len 38475 doc_json_kb 3837.1
+=== data/livres_paralleles/romeo-et-juliette/fr.txt analyse_ms 732.4 real_ms 31.0 tokens 52451 refus []
+exa
+… [993 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype de la réalisation sémantique RSN→fr (table atome+POS apprise hors banc) et mesures.
+
+- **bash** `{"command": "cat > /tmp/proto_fr_rsn4.py <<'PY'\nimport sys,time,pathlib,collections,json,random,math\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\n# load proto3 defs without bottom test\ns=open('/tmp/proto_fr_rsn3.py').read().split('# simple test exact roundtrip')[0]\nns={}; exec(s,ns)\nanaly … [3353 caractères tronqués]`
+
+  ```
+table entries 37 sec 1.63
+  ('·', 'ADJ') 'tous'
+  ('·', 'ADV') 'ne'
+  ('·', 'AUX') 'était'
+  ('·', 'CONJ') 'et'
+  ('·', 'DET') 'la'
+  ('·', 'NOUN') 'Étienne'
+  ('·', 'NUM') 'deux'
+  ('·', 'PONCT') ','
+  ('·', 'PREP') 'de'
+  ('·', 'PRON') 'il'
+  ('·', 'VERB') 'dit'
+  ('λ', 'NOUN') 'effrayant'
+  ('№', 'NOUN') 'monotone'
+  ('↗', 'NOUN') 'retenant'
+  ('∃', 'ADJ') 'yeux'
+  ('∃', 'ADV') 'ainsi'
+  ('∃', 'AUX') 'avait'
+  ('∃', 'CONJ') 'lorsque'
+  ('∃', 'DET') 'C’était'
+  ('∃', 'NOUN') 'air'
+  ('∃', 'PREP') 'devant'
+  ('∃', 'PRON') 'qu’on'
+  ('∃', 'VERB') 'voir'
+  ('∆', 'NOUN') 'durerait'
+  ('∼', 'NOUN') 'mèche'
+  ('∼', 'VERB') 'reconquérir'
+  ('≍', 'NOUN') 'mutuel'
+  ('⊕', 'NOUN') 'laine'
+  ('⊕', 'VERB') 'déshabiller'
+  ('⊗', 'NOUN') 'délégués'
+
+=== data/udhr/_fra.txt ms 23.0 chrf complet 100.0 chrf sem 22.04 exact sem False
+ sem refus [] body hash same False degres maxecart 0.024244
+ sem tokens 1689 orig 1746 structure same 
+ sample sem: 'Étienne la air air air air et air de air et de air, il était air de air et de air et voir voir la air air la Étienne de la air de air,\nair dit il dit de tous la air et de Étienne la Étienne Étienne de'
+ sample orig: 'Tous les êtres humains naissent libr
+… [2132 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la couverture de la table de réalisation et de l'absence de fuite avec le banc.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,hashlib\nbench=['data/udhr/_fra.txt','data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt','data/livres_paralleles/romeo-et-juliette/fr.txt','docs/implantation/format-rsn.md']\nfor train in ['data/livres_paralleles/germinal/fr.txt','data/corpus_fr … [561 caractères tronqués]`
+
+  ```
+TRAIN data/livres_paralleles/germinal/fr.txt 1003390
+  _fra.txt shared long lines 0
+  fr.txt shared long lines 0
+  fr.txt shared long lines 0
+  format-rsn.md shared long lines 0
+
+TRAIN data/corpus_fr.txt 4450260
+  _fra.txt shared long lines 0
+  fr.txt shared long lines 0
+  fr.txt shared long lines 0
+  format-rsn.md shared long lines 0
+
+TRAIN data/corpus_fr_litterature.txt 16502139
+  _fra.txt shared long lines 0
+  fr.txt shared long lines 2086
+  fr.txt shared long lines 2
+  format-rsn.md shared long lines 0
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,collections,time,pathlib\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\ns=open('/tmp/proto_fr_rsn3.py').read().split('# simple test exact roundtrip')[0]; ns={}; exec(s,ns)\n# Compute missing keys in bench for table trained on germinal\nparser=ns['parser … [1293 caractères tronqués]`
+
+  ```
+germinal keys 37
+data/udhr/_fra.txt tokens 1746 missing keys tokens 1 0.001 missing keys 1 [('◇', 'ADJ')]
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt tokens 38475 missing keys tokens 80 0.002 missing keys 1 [('·', 'MOT')]
+data/livres_paralleles/romeo-et-juliette/fr.txt tokens 52451 missing keys tokens 416 0.008 missing keys 2 [('·', 'MOT'), ('⊙', 'ADJ')]
+docs/implantation/format-rsn.md tokens 4757 missing keys tokens 12 0.003 missing keys 1 [('·', 'MOT')]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation de la réalisation sémantique avec table filtrée et espacement normalisé.
+
+- **bash** `{"command": "cat > /tmp/proto_fr_rsn5.py <<'PY'\nimport sys,time,pathlib,collections,json,random,math\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\ns=open('/tmp/proto_fr_rsn3.py').read().split('# simple test exact roundtrip')[0]\nns={}; exec(s,ns)\nanalyser=ns['analyser']; realiser=ns['realise … [4501 caractères tronqués]`
+
+  ```
+table entries 49 sec 3.12
+keys sample [(('·', 'ADJ'), 'tous'), (('·', 'ADV'), 'ne'), (('·', 'AUX'), 'était'), (('·', 'CONJ'), 'et'), (('·', 'DET'), 'la'), (('·', 'NOUN'), 'Étienne'), (('·', 'NUM'), 'deux'), (('·', 'PONCT'), ','), (('·', 'PREP'), 'de'), (('·', 'PRON'), 'il'), (('·', 'VERB'), 'dit'), (('λ', 'ADV'), 'doublement'), (('λ', 'NOUN'), 'effrayant'), (('№', 'ADV'), 'boitillement'), (('№', 'NOUN'), 'monotone')]
+
+=== data/udhr/_fra.txt chrf complet 100.0 sem 21.67 lignes_exactes_sem 0.0
+ sem tokens orig/sem 1746 1746 refus [] hash mot True accord atomes 1.0 accord pos 1.0 sig struct True
+ sample sem: 'Étienne la air air air air et air de air et de air , il était air de air et de air et voir voir la air air la Étienne de la air de air ,\nair'
+
+=== data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt chrf complet 100.0 sem 20.49 lignes_exactes_sem 0.251
+ sem tokens orig/sem 38475 38475 refus [] hash mot False accord atomes 1.0 accord pos 0.9979 sig struct False
+ sample sem: ', air Étienne Étienne Étienne Étienne air de Étienne de air de air\n\nair Étienne Étienne Étienne air air Étienne Étienne Étienne Étienne air '
+
+=== data/livres_paralleles/romeo-et-juliette/fr.txt chrf
+… [674 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'implémentation chrF à importer sans dépendance lourde.
+
+- **bash** `{"command": "sed -n '1,80p' tools/llm/mesure.py; python3 - <<'PY'\nimport sys,time\nsys.path.insert(0,'.')\nt=time.perf_counter(); from tools.llm.mesure import chrf; print('import sec',round(time.perf_counter()-t,3))\nPY", "description": "Inspect chrF module import weight", "workdir": "/home/stephan … [36 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""mesure.py — ce que le banc DeepSeek coûte et ce qu'il rend.
+
+Deux mesures, sans dépendance :
+- **coût** : tokens d'entrée/sortie, latence, taux de cache ;
+- **qualité des traductions** : chrF (n-grammes de caractères, β=2) contre la
+  traduction humaine officielle de l'UDHR, avec le **plancher** source→référence
+  (le même chrF sans traduction). On ne prétend pas mesurer « la compréhension » :
+  on mesure une reproduction de traduction humaine sur cinq articles publics.
+
+Les entrées `dry_run` sont ignorées : elles ne sont pas des sorties du professeur.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+from collections import Counter, defaultdict
+
+
+def chrf(hyp: str, ref: str, n_max: int = 6, beta: float = 2.0) -> float:
+    from collections import Counter
+    hyp = " ".join(hyp.split())
+    ref = " ".join(ref.split())
+    if not hyp or not ref:
+        return 0.0
+    prec, rec = [], []
+    for n in range(1, n_max + 1):
+        H = [hyp[i:i + n] for i in range(max(0, len(hyp) - n + 1))]
+        R = [ref[i:i + n] for i in range(max(0, len(ref) - n + 1))]
+        ch, cr = Counter(H), Counter(R)
+        inter = sum((ch & cr).val
+… [1851 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test de la sonde de style universelle (chunks des 4 documents, contrôle des étiquettes).
+
+- **bash** `{"command": "cat > /tmp/proto_style_probe.py <<'PY'\nimport sys,pathlib,random,math,collections\nsys.path.insert(0,'.'); sys.path.insert(0,'/tmp')\ns=open('/tmp/proto_fr_rsn3.py').read().split('# simple test exact roundtrip')[0]; ns={}; exec(s,ns)\nparser=ns['parser_document']; blocks_f=ns['blocks_d … [3101 caractères tronqués]`
+
+  ```
+chunks 24
+udhr [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+alice [0.09, 0.39, 0.0, 0.23, 0.96, 1.0, 0.31]
+romeo [0.03, 0.7, 0.0, 0.12, 0.81, 0.98, 0.11]
+format [0.0, 0.12, 0.94, 0.28, 0.17, 0.0, 0.04]
+train/test 12 12
+acc 0.917 preds Counter({'alice': 4, 'udhr': 3, 'format': 3, 'romeo': 2})
+null mean 0.241 max 0.833 p 0.004975124378109453
+udhr 0 [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+udhr 1 [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+udhr 2 [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+udhr 3 [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+udhr 4 [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+udhr 5 [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0]
+alice 0 [0.12, 0.19, 0.0, 0.27, 0.84, 1.0, 0.48]
+alice 1 [0.1, 0.42, 0.0, 0.19, 0.94, 1.0, 0.25]
+alice 2 [0.06, 0.51, 0.0, 0.2, 1.0, 1.0, 0.21]
+alice 3 [0.04, 0.48, 0.0, 0.22, 1.0, 1.0, 0.25]
+alice 4 [0.11, 0.57, 0.0, 0.14, 0.99, 1.0, 0.14]
+alice 5 [0.09, 0.2, 0.0, 0.32, 1.0, 1.0, 0.54]
+romeo 0 [0.04, 0.3, 0.0, 0.29, 1.0, 1.0, 0.42]
+romeo 1 [0.03, 0.78, 0.0, 0.08, 1.0, 1.0, 0.03]
+romeo 2 [0.03, 0.85, 0.0, 0.05, 0.73, 1.0, 0.02]
+romeo 3 [0.03, 0.89, 0.0, 0.03, 0.75, 0.85, 0.01]
+romeo 4 [0.02, 0.86, 0.0, 0.04, 0.38, 1.0, 0.01]
+romeo 5 [0.06, 0.52, 0.0, 0.2, 1.0, 1.0, 0.2]
+format 0 [0.0, 0.0, 1.0, 0.08, 0
+… [247 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module `tools/fr_rsn.py` (analyse fr→RSN floue, réalisation RSN→fr, banc CPU).
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/fr_rsn.py", "content": "#!/usr/bin/env python3\n\"\"\"fr_rsn.py — le modèle linguistique fr-RSN en logique floue, pour CPU.\n\nPOURQUOI. Un modèle de langue n'est pas forcément un n-gramme ni un réseau : ici, le\nmodèle **analyse d … [67983 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/fr_rsn.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Test rapide du module fr-RSN sur l'UDHR et un extrait avant le banc complet.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,json,pathlib\nsys.path.insert(0,'.')\nfrom tools import fr_rsn\nt=pathlib.Path('data/udhr/_fra.txt').read_text(encoding='utf-8')\nt0=time.perf_counter(); doc=fr_rsn.analyser_fr(t); print('analyse ms',round((time.perf_counter()-t0)*1000,1),'refus',fr_rsn … [1195 caractères tronqués]`
+
+  ```
+analyse ms 437.3 refus []
+complet exact True chrf 100.0 lignes 1.0
+sans_style exact False chrf 97.59 lignes 0.367
+sans_structure exact False chrf 93.92 lignes 0.0
+table 49
+sem chrf 21.67 tokens 1746 1746
+sem sample 'Étienne la air air air air et air de air et de air , il était air de air et de air et voir voir la air air la Étienne de la air de air ,\nair dit il di'
+det True
+style {'degres': {'vers': 0.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 1.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 1.0}, 'traits': {'apostrophe': '’', 'guillemets': {'ouvrant': '"', 'fermant': '"'}, 'tiret': '-', 'indentation_unite': ''}}
+en ms 194.5 {'lignes': 3384, 'lignes_non_vides': 2496, 'blocs': 819, 'jetons': 33951, 'longueur_ligne_mediane': 67, 'longueur_ligne_moyenne': 56.5, 'densite_exclamation_pm': 3.117, 'densite_interrogation_pm': 1.41, 'part_lignes_structurelles': 0.0066} {'degres': {'vers': 0.0693, 'dialogue': 0.4913, 'technique': 0.0, 'prose_dense': 0.2174, 'exclamatif': 1.0, 'interrogatif': 0.7049, 'narration': 0.2262}, 'traits': {'apostrophe': '’', 'guillemets': {'ouvrant': '“', 'fermant': '”'}, 'tiret': '—', 'indentation_unite': '    '}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement du banc complet fr-RSN sur les quatre documents et contrôle des résultats.
+
+- **bash** `{"command": "time python3 tools/fr_rsn.py --mesurer --json /tmp/fr-rsn-test.json --work /tmp/fr-rsn-work", "description": "Run full fr-RSN benchmark", "timeoutMs": 600000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+fr-RSN · {'chrf_complet_macro': 100.0, 'chrf_sans_style_macro': 99.3725, 'chrf_sans_structure_macro': 85.9268, 'chrf_semantique_macro': 18.634, 'texte_exact_complet': 4, 'documents': 4, 'rsn_valides': 4, 'structure_signature_complet': 4, 'structure_signature_semantique': 0, 'miroir_hash_complet': 4, 'miroir_hash_sans_style': 4, 'temps_analyse_total_ms': 1390.263, 'temps_realisation_total_ms': 136.857}
+| document | chrF complet | chrF sans style | chrF sans structure | chrF sémantique |
+|---|---:|---:|---:|---:|
+| udhr_fr | 100.0 | 97.5918 | 93.922 | 21.6747 |
+| alice_fr | 100.0 | 100.0 | 88.1013 | 20.4931 |
+| romeo_fr | 100.0 | 99.8982 | 87.1002 | 18.71 |
+| format_rsn_md | 100.0 | 100.0 | 74.5838 | 13.6583 |
+
+JSON strict : /tmp/fr-rsn-test.json
+[stderr]
+
+real	0m23,360s
+user	0m22,966s
+sys	0m0,392s
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection détaillée des métriques du banc (ablations, miroir, sonde, portabilité).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('/tmp/fr-rsn-test.json'))\nfor d in r['documents']:\n print('\\n===',d['id'])\n print('rsn',d['rsn']['jetons_corps'],'blocs',d['rsn']['blocs'],d['rsn']['blocs_types'],'style',d['rsn']['style_degres'],'traits',d['rsn']['style_traits'])\n pr … [939 caractères tronqués]`
+
+  ```
+=== udhr_fr
+rsn 1746 blocs 30 {'paragraphe': 30} style {'vers': 0.0, 'dialogue': 0.0, 'technique': 0.0, 'prose_dense': 1.0, 'exclamatif': 0.0, 'interrogatif': 0.0, 'narration': 1.0} traits {'apostrophe': '’', 'guillemets': {'ouvrant': '"', 'fermant': '"'}, 'tiret': '-', 'indentation_unite': ''}
+cov 0.7185 inconnu 0.2815 conf 0.1943 statut {'vrai': 11, 'inconnu': 3, 'faux': 0}
+complet {'chrf': 100.0, 'texte_exact': True, 'lignes_exactes': 1.0, 'hash_identique': True, 'accord_atomes': 1.0, 'accord_pos': 1.0, 'structure_signature_identique': True, 'style_ecart_max': 0.0, 'traits_style_identiques': True, 'determinisme_rsn': True}
+sans_style {'chrf': 97.5918, 'texte_exact': False, 'lignes_exactes': 0.366667, 'hash_identique': True, 'corps_identique': True, 'accord_atomes': 1.0, 'accord_pos': 1.0, 'structure_signature_identique': True, 'style_ecart_max': 0.0, 'traits_style_identiques': False}
+sans_structure {'chrf': 93.922, 'texte_exact': False, 'lignes_exactes': 0.0, 'hash_identique': False, 'corps_identique': False, 'accord_atomes': 0.0, 'accord_pos': 0.0, 'structure_signature_identique': False, 'style_ecart_max': 0.0, 'traits_style_identiques': True}
+semantique {'chrf': 21.6747, 'text
+… [9174 caractères tronqués]
+  ```
+

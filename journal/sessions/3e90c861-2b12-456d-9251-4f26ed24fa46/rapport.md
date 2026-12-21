@@ -7,15 +7,20 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 0.1 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 19 |
-| Appels d'outils | 58 |
-| Fichiers touchés | 0 |
-| Commandes | 31 |
+| Messages | 61 |
+| Appels d'outils | 123 |
+| Fichiers touchés | 2 |
+| Commandes | 93 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles négatifs et ablati
+… [80 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -25,7 +30,7 @@
 
 ### Tour 1 — travaille sur un modèle linguistique fr-rsn en logique floue pour cpu
 
-*58 appels d'outils.* Actions notables :
+*123 appels d'outils.* Actions notables :
 
 - bash — Inspect repository status and files
 - read
@@ -41,11 +46,11 @@
 - bash — Check French corpus sizes and lexicon metadata
 - bash — Inspect RSN fuzzy block and V14 mapping interfaces
 - bash — Read native and intelligence roadmaps
-- … et 19 autres
+- … et 84 autres
 
 **Synthèse produite :**
 
-⏵ Vérification des sessions concurrentes et de l'état de l'index avant d'écrire.
+⏵ Nettoyage du module et écriture des tests unitaires du modèle fr-RSN.
 
 ## 3. Travail accompli
 
@@ -53,6 +58,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/fr_rsn.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -87,6 +94,16 @@
 - **T1** Inspect concurrent session and manifest
 - **T1** Check ignore rules and T roadmap
 - **T1** Check backlog for fr-RSN entry or related work
+- **T1** Prototype fuzzy RSN language model on French corpus
+- **T1** Rerun fixed prototype on French corpus
+- **T1** Search document structure and style in RSN docs
+- **T1** List parallel French book files for full-document tests
+- **T1** Inspect candidate corpus documents and sizes
+- **T1** Find chrF implementation in tools
+- **T1** Inspect structure of candidate French documents
+- **T1** Inspect dialogue, verse, and legal structures
+- **T1** Inspect structured Markdown documents and corpus docs
+- … et 53 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -154,4 +171,71 @@
 - **T1** `| `session-` | 2026-11-15 12:05 | 0.7 Mo | 153 Ko | 1 | 115 | 136 | 1 | 0 |`
 - **T1** `| `session-` | 2026-11-15 23:16 | 0.5 Mo | 129 Ko | 1 | 103 | 121 | 0 | 0 |`
 - **T1** `Total : 575.9 Mo de traces brutes.`
+- **T1** `tools/analyse_litteraire.py:127:              f"· expansions {r['expansions_ratio_gt_2']:.1%} · chrF avec nom {r['chrf_avec_nom']} "`
+- **T1** `segments, testé sur l'autre moitié ✓✓ — hasard 50 % ✓ ;`
+- **T1** `· **le contrôle négatif** ✓✓ : étiquettes mélangées (le style doit retomber à 50 %) et segments mélangés (le`
+- **T1** `print(f"  style du traducteur : {acc:5.1f} % (hasard 50.0 %) → "`
+- **T1** `chars 10000 ms 101.4 etiquettes 9027 refus`
+- **T1** `chars 50000 ms 594.6 etiquettes 47234 refus`
+- **T1** `reports/inventaire-donnees-entrainement.md:34:| `data/corpus_propre/`, `corpus_litt_propre/`, `corpus_repo_propre/` | 3,8 + 17 + 5,6 Mo | prose dédupliquée, splits train/val/test, **contamination 0/2 `
+- **T1** `reports/rapport-corpus-propre-large.md:8:> **Ce qui pourrait le rendre faux** : contrôle exact seulement (paraphrase, fragment < 128 o hors ligne retirée) ; wiki échantillonné en 5 blocs de 2 Mio sur `
+- **T1** `reports/rapport-donnees-inventaire.md:105:| `data/corpus_fr_litterature.txt` | 17 031 747 | 350 641 | fr ≈ 98 % | à vérifier (DP probable) | littérature (Alice, Verne…) |`
+- **T1** `reports/rapport-n2-diversite.md:23:- littérature : `data/corpus_litt_propre/train.txt` — 15,33 Mo de textes du domaine public`
+- **T1** `reports/rapport-n2-hierarchie.md:21:| corpus | `data/corpus_fr.txt`, 4 633 889 octets ; validation = 5 % de queue |`
+- **T1** `reports/rapport-native-corpus-multi.md:14:| `corpus_fr.txt` | 4,63 Mo, 72 403 fenêtres possibles |`
+- **T1** `reports/rapport-native-n0.md:10:- **Corpus** : `data/corpus_fr.txt`, **4 633 889 octets** ; validation = **derniers 5 %**`
+- **T1** `reports/rapport-native-pensee.md:10:- **Corpus** : `data/corpus_fr.txt`, 4,63 Mo ; validation = derniers 5 %.`
+- **T1** `reports/rapport-native-pont.md:10:- **Corpus** : `data/corpus_fr.txt`, 4,63 Mo ; validation = derniers 5 %.`
+- **T1** `reports/rapport-native-tetes.md:11:- **Corpus** : `data/corpus_fr.txt`, **4,63 Mo** ; validation = derniers **5 %**.`
+- **T1** `Panini ; Roméo EN est contenu à 99,88 % dans *The Complete Works* (pg100). Ne pas les compter`
+- **T1** `| **Moteur et bus (A)** | DRVM (manifeste, graphe, poids, exécution, refus), DRVF v1–v3 (trace, transport, rejeu), diff par couche, ordonnanceur opt-in A8, grappe intra-couche A7 ; flux A6.2 : 16,6 Mo`
+- **T1** `| **Blocs fonctionnels (P0)** | champ optionnel `bloc_fonctionnel` DRVM validé Rust/Python, `Bloc.bloc_fonctionnel`, garde `Native::open`/`en_gguf` ; **profils exécutables `matriciel` dense + `natif` `
+- **T1** `| **Ring bus simulé (P1)** | banc hôte 4 workers + hôte, codecs DRVF/`liste-h` : 517 513 o → 180 711 o (×2,86), 5 hops bit-exact, CRC 5/5, SHA rejeu identique, 12/12 contrôles négatifs | [rapport](../`
+- **T1** `| **FPGA poids fixe (P2-lite)** | MLP 224→2304→224 int8 : 413 M20K (21 %), 3,25 µs théoriques, erreur 1,26–1,33 %, ternaire PTQ 83,5 % ; tuile M2/M3 bit-exact up/down, Quartus 1 115/1 119 ALM, 40 DSP,`
+- **T1** `| **Natif (N)** | DRVM N0 ; `drave-n0` 11,47 M (6 blocs, octets, attention locale, FFN creux) ; N3 opérations natives (22 portes) ; N1 **classique = défaut** (3 niveaux 22/22, porte 99, miroir réel 28`
+- **T1** `| **Lecteur (R)** | R0.1 graphe de document 51 pages, fidélité 1,000 ; R0.2 contrôleur 1,000 à 30 % ; R0.3 banc 249 questions ; R0.6 pipeline 12/20, 9/10 refus ; R0.7 couche linguistique ; R1.2-1024 *`
+- **T1** `- **Non acquis** : seuils N1/N2/N4, R31 ≥ 80 %, R22 réel, R0.4/R0.5, B10.3, B13 T132/T133, **traduction RSN/Gutenberg (T/R53)**… → [`manques.md`](manques.md).`
+- **T1** `| **B — l'intelligence** | le sens, la logique, les jeux, les maîtres : que sait faire le système ? | ✅ B1–B12 ; B10.3 bloqué (encodeur) ; **B13** state store v0 + DRVF + **bloc linguistique** (POS **`
+- **T1** `| **R — le lecteur** | un document, une question, un budget : réponse sourcée ou refus motivé ? | ✅ R0.1–R0.3 ; R0.4/R0.5 négatifs ; R4.1–R4.4 mesurés (R4.4 : 4/5 familles ≥ 90 %) | **R1.1/R1.2** (con`
+- **T1** `| **L — le bloc langue** (nouveau) | le CPU peut-il étiqueter la surface et le réseau ne traiter que le résidu ? | ✅ **contrat + bloc v0** : 9 niveaux, **398 langues à 0,9687**, **gold 432 réels + 160`
+- **T1** `| **D — les données** (nouveau) | avec quoi entraîne-t-on, et à quel prix ? | ✅ inventaire local ; **10 corpus texte intégral** (20,53 M art., 67,73 G car., 81,2 Go, **8 Ko 0**), **PDF** (322 Mo), **d`
+- **T1** `| **B13 — le moteur de pensée** | penser est-il une recherche tracée sur des états pluriels ? | ✅ state store v0 + AC-3/alpha-bêta + **DRVF `thought`** + **banc anytime** + **opérateurs hétérogènes** `
+- **T1** `ils fournissent aussi les documents du banc. Sans D, N2 reste sur 5,36 Mo de prose et L n'a`
+- **T1** `| `12a9cd5a` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | 1 | 0 | 0 | 0 | [rapport](sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) |`
+- **T1** `| 00:32 | `2bb3199a9` | N1 24K LR 5E-6 — positif partiel : reel 16/61 F1 0,5394 stable, nature 57/300 (19 %, F1 0,4757) vs 48/45, externe 59/500 (parse 500/500), gabarits 199/192 sur 200 (niveau 16k r`
+- **T1** `| 00:56 | `d45925fea` | R31 COPIE/LECTURE CIBLÉE — 508 exemples directs (127 docs × 4, train 1 389, 0 collision) : seed1 11/24, seed2 10/24, contrôles 72/72 sur les deux graines, 0 code cible, resumer`
+- **T1** `| 04:06 | `0113cfb9f` | PASSE 115 + FIX INTERLINGUA/N3-COURT — 115 portes : 111 vertes, 2 tolérées (indice 876 s, melange 108 s), 2 transitoires corrigées et rejouées vertes : interlingua (filtre bloc`
+- **T1** `| 06:19 | `41c741d9c` | BILAN NUIT AUTONOME 20/12 19:45 → 21/12 08:00 — P0 natif/porte 115/modèle complet (9,5e-6) ; R31 curriculum 11/24+9/24 et copie 11/24+10/24 (72/72 sur 2 graines, 0 code cible, `
+- **T1** `| `00221850` | 2026-10-27 11:34 | 2.6 Mo | 558 Ko | 6 | 469 | 529 | 7 | 0 |`
+- **T1** `| `0057eac2` | 2026-12-01 15:03 | 0.8 Mo | 100 Ko | 1 | 71 | 73 | 0 | 0 |`
+- **T1** `| `00d455f6` | 2026-12-16 14:14 | 0.1 Mo | 53 Ko | 1 | 13 | 35 | 0 | 0 |`
+- **T1** `| `0124af69` | 2026-12-16 14:45 | 0.3 Mo | 55 Ko | 1 | 20 | 31 | 0 | 0 |`
+- **T1** `| `04ed1834` | 2026-10-08 09:18 | 0.3 Mo | 67 Ko | 1 | 27 | 42 | 0 | 0 |`
+- **T1** `| `057be24c` | 2026-12-17 08:45 | 0.4 Mo | 62 Ko | 1 | 28 | 37 | 0 | 0 |`
+- **T1** `| `065a2f2b` | 2026-12-17 21:04 | 0.2 Mo | 50 Ko | 1 | 24 | 25 | 0 | 0 |`
+- **T1** `| `0733c5bb` | 2026-11-02 16:14 | 3.2 Mo | 567 Ko | 10 | 861 | 794 | 2 | 0 |`
+- **T1** `| `082fe8ca` | 2026-11-06 11:17 | 1.0 Mo | 154 Ko | 1 | 118 | 144 | 1 | 0 |`
+- **T1** `| `099fab7a` | 2026-12-16 15:25 | 0.1 Mo | 29 Ko | 1 | 11 | 11 | 0 | 0 |`
+- **T1** `| `0a0f7091` | 2026-12-19 23:09 | 0.2 Mo | 48 Ko | 1 | 22 | 28 | 0 | 0 |`
+- **T1** `| `0ae8bd82` | 2026-12-19 11:50 | 0.3 Mo | 63 Ko | 1 | 29 | 41 | 0 | 0 |`
+- **T1** `| `0b0a6a0d` | 2026-10-31 17:17 | 6.4 Mo | 1148 Ko | 20 | 1709 | 1565 | 5 | 4 |`
+- **T1** `| `0b2c86eb` | 2026-10-27 10:29 | 0.9 Mo | 148 Ko | 1 | 123 | 128 | 0 | 0 |`
+- **T1** `| `0b69f616` | 2026-10-30 21:46 | 0.8 Mo | 197 Ko | 1 | 180 | 200 | 0 | 0 |`
+- **T1** `| `0bc13247` | 2026-12-19 02:32 | 0.2 Mo | 49 Ko | 1 | 20 | 29 | 1 | 0 |`
+- **T1** `| `0c631fa9` | 2026-10-27 14:55 | 0.2 Mo | 33 Ko | 1 | 16 | 15 | 0 | 0 |`
+- **T1** `| `0dcf0c84` | 2026-12-17 15:25 | 0.2 Mo | 35 Ko | 1 | 18 | 22 | 0 | 0 |`
+- **T1** `| `0eeb6148` | 2026-12-18 11:12 | 0.3 Mo | 23 Ko | 1 | 9 | 7 | 0 | 0 |`
+- **T1** `| `0f1e48d4` | 2026-12-16 16:01 | 0.1 Mo | 24 Ko | 1 | 12 | 8 | 0 | 0 |`
+- **T1** `| `0f3b6070` | 2026-10-31 18:02 | 0.0 Mo | 12 Ko | 1 | 4 | 0 | 0 | 0 |`
+- … (tronqué)
+
+## 5. Erreurs rencontrées
+
+5 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
+- **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
+- **T1** : [stderr] Traceback (most recent call last):   File "/tmp/proto_fr_rsn3.py", line 316, in <module>     t0=time.perf_counter(); doc,ctx=analyser(t); dta=time.perf_counter()-t0                           
+- **T1** : Younger than she are happy mothers made.  CAPULET. And too soon marr’d are those so early made. The earth hath swallowed all my hopes but she, She is the hopeful lady of my earth: But woo her, gentle 
+- **T1** : [stderr] /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lexique_v14.py:73: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexiqu
 
