@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1243 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1244 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1139,6 +1139,7 @@
 | [rapport-rsn-manifeste-rust.md](rapport-rsn-manifeste-rust.md) | N6.6f suite — section `rsn` du manifeste DRVM et blocs `identite`/`flou` exécutés par le moteur Rust |
 | [rapport-rsn-preuve-rust.md](rapport-rsn-preuve-rust.md) | N6.6f suite — le noyau CIC porté en Rust : le bloc `preuve` exécuté par `drave-core` |
 | [rapport-rsn-preuve.md](rapport-rsn-preuve.md) | N6.6f — le bloc `preuve` dans le moteur Python, la parité 42/42 avec le bloc séparé, et le chef v14 audité |
+| [rapport-rsn-traduction-gutenberg.md](rapport-rsn-traduction-gutenberg.md) | Audit RSN ↔ traduction Gutenberg multilingue — non, la RSN n'est pas encore un moteur de traduction au paragraphe |
 | [rapport-rsn.md](rapport-rsn.md) | La RSN — la fondation est posée et mesurée |
 | [rapport-rx-fpga.md](rapport-rx-fpga.md) | La direction **NIC → FPGA** est morte : le module du FPGA ne reçoit rien |
 | [rapport-s-analyseur-roles.md](rapport-s-analyseur-roles.md) | S — Le contexte tranche les homographes : 54/55 types, 131/131 rôles, 55 structures au corpus |

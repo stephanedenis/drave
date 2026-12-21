@@ -4,9 +4,9 @@
 > [`reports/`](../reports/), le **récit daté** dans [`journal/`](../journal/). Un tableau de mesures dans `docs/`
 > **déménage** dans `reports/`.
 
-> **Nouveau ?** [`AGENTS.md`](../AGENTS.md), [la vision](theorie/vision.md), la
+> [`AGENTS.md`](../AGENTS.md), [la vision](theorie/vision.md), la
 > [roadmap](pilotage/roadmap.md) § « Lire les identifiants », l'**état** [`pilotage/en-cours.md`](pilotage/en-cours.md).
-> **Chargement facultatif** : un document par tâche.
+> **Chargement facultatif** : un par tâche.
 
 ## Méthode — comment on travaille
 
@@ -32,12 +32,12 @@
 
 | document | pour quoi |
 |---|---|
-| [`pilotage/README.md`](pilotage/README.md) | la **carte du pilotage** : [lecture](theorie/glossaire/entrees/lecture.md), qui écrit quoi, outils |
-| [`pilotage/en-cours.md`](pilotage/en-cours.md) | l'**état courant** : sessions, maintenant, chiffres, liens |
+| [`pilotage/README.md`](pilotage/README.md) | **carte du pilotage** : [lecture](theorie/glossaire/entrees/lecture.md), qui écrit quoi, outils |
+| [`pilotage/en-cours.md`](pilotage/en-cours.md) | **état courant** : sessions, maintenant, chiffres, liens |
 | [`pilotage/capacites.md`](pilotage/capacites.md) | les **capacités réelles** mesurées et utilisables |
 | [`pilotage/manques.md`](pilotage/manques.md) | les **manques** mesurés *(daté 19/12)* |
-| [`pilotage/roadmap.md`](pilotage/roadmap.md) | l'**ordre** : index du plan (A/B/N/R/I · S/L/D), prochaine action |
-| [`pilotage/roadmap-a-moteur.md`](pilotage/roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](pilotage/roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](pilotage/roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](pilotage/roadmap-r-lecteur.md) | pages A · B · N · R |
+| [`pilotage/roadmap.md`](pilotage/roadmap.md) | l'**ordre** : index du plan (A/B/N/R/I/T · S/L/D), prochaine action |
+| [`pilotage/roadmap-a-moteur.md`](pilotage/roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](pilotage/roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](pilotage/roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](pilotage/roadmap-r-lecteur.md) · [`roadmap-t-traduction.md`](pilotage/roadmap-t-traduction.md) | pages A · B · N · R · T |
 | [`pilotage/chantiers.md`](pilotage/chantiers.md) | relations, capacité |
 | [`pilotage/plan-travail.md`](pilotage/plan-travail.md) | territoires, cadence |
 | [`pilotage/programme-r.md`](pilotage/programme-r.md) · [`pilotage/programme-i.md`](pilotage/programme-i.md) · [`pilotage/plan-interactions.md`](pilotage/plan-interactions.md) | charte R · charte/plan I |

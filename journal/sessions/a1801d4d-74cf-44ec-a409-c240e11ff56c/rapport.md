@@ -7,12 +7,12 @@
 | Identifiant | `a1801d4d-74cf-44ec-a409-c240e11ff56c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-19 12:13 |
-| Durée | 34.2 h |
+| Durée | 45.4 h |
 | Tours | 4 |
-| Messages | 1079 |
-| Appels d'outils | 1362 |
+| Messages | 1099 |
+| Appels d'outils | 1382 |
 | Fichiers touchés | 10 |
-| Commandes | 1011 |
+| Commandes | 1026 |
 | Sous-agents | 3 |
 | Commits | 6 |
 | Compactages de contexte | 3 |
@@ -144,7 +144,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ### Tour 4 — <goal_round> Objective: "Résoudre complètement le lien 40G A5.4 : diagnostiquer et corriger le lien NIC/AOC, obtenir les … [706 caractères tronqués]
 
-*228 appels d'outils.* Actions notables :
+*248 appels d'outils.* Actions notables :
 
 - job_output
 - bash — Build tiny I2C writer for AOC control byte 93
@@ -160,11 +160,11 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - bash — Show e40 IP parameters in historical and current designs
 - bash — Read our current e40 wrapper/top parameters
 - bash — Read our e40.v generated wrapper parameters
-- … et 148 autres
+- … et 163 autres
 
 **Synthèse produite :**
 
-⏵ Signalement utilisateur : module AOC mesure 2,68 V côté carte vs 3,25 V côté NIC ; question alimentation/riser 3,3 V
+⏵ Test définitif : TxDisable vérifié (byte86=0x0F) et mesure Vcc AOC sur carte unique
 
 ## 3. Travail accompli
 
@@ -231,7 +231,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 - **T1** Look for I2C QSFP measurements in digest
 - **T1** Read I2C QSFP and VJTAG reports
 - **T1** Read VJTAG protocol details
-- … et 971 autres
+- … et 986 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -359,7 +359,7 @@ Le problème restant est bien côté **FPGA ↔ extrémités AOC des cartes** : 
 
 ## 5. Erreurs rencontrées
 
-27 sorties en erreur ou divergentes. Les premières :
+29 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : -rw-rw-r-- 1 lab lab 735 Dec 19 12:18 /tmp/prog_1-3.1.log 1-3.1: 	FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF); 1-3.2: 1-3.3: 1-3.4:  [exit code: 1]
 - **T1** : === VIR 1 -> 667050 ml-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html"}`    ``` Fetched https://www.alldatasheetru.com/html-pdf/1104115/IDT/IDT8N3Q001/209/3/IDT8N3Q001.html (HTTP 403)  External web 

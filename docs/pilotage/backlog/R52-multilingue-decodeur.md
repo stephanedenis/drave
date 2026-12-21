@@ -55,4 +55,6 @@ Lire toutes les langues est dans la mission, mais le décodeur sémantique est s
 ## Voir aussi
 
 - [Programme R](../roadmap-r-lecteur.md#r5--la-lecture-croisée-et-le-multilingue)
+- [R53 — traduction RSN/Gutenberg](R53-traduction-rsn-paragraphe.md) (nouvelle priorité T)
+- [Roadmap T](../roadmap-t-traduction.md)
 - [Protocole sémantique](../../theorie/protocole-semantique.md)

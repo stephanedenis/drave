@@ -8,7 +8,7 @@
 >
 > **La roadmap** est [`../roadmap.md`](../roadmap.md) ; l'**analyse** qui a ouvert le programme R est
 > [`../../theorie/lecture-rapide.md`](../../theorie/lecture-rapide.md) ; l'**état courant** est
-> [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **50 fiches** : 20 pour R, 17 pour les lignes
+> [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **51 fiches** : 21 pour R, 17 pour les lignes
 > A/B/N, 13 pour le **programme I** ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
 
 ## Comment utiliser une fiche
@@ -68,6 +68,7 @@ long est `R01 → R02 → R03 → R31 → R32 → R51`.
 | R44 | [Encodeur visuel / OCR](R44-encodeur-visuel.md) | partiel | P3 | R41, R42, R43 | R4.4 |
 | R51 | [Lecture croisée / multi-documents](R51-lecture-croisee.md) | spécifiée | P3 | R31, R32, R03, R01 | R5.1 |
 | R52 | [Décodeur multilingue](R52-multilingue-decodeur.md) | spécifiée | P3 | B10.3, R31, R32 | R5.2 |
+| R53 | [Traduction RSN au paragraphe (Gutenberg multilingue)](R53-traduction-rsn-paragraphe.md) | à faire | P0 | — | T0–T4 |
 
 ## Les lignes ouvertes A/B/N
 

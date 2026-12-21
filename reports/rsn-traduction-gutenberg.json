@@ -1,0 +1,109 @@
+{
+ "schema": "drave.audit.rsn-traduction-gutenberg",
+ "version": 1,
+ "date": "2026-12-21",
+ "ligne": "T / R53 (nouvelle priorité)",
+ "question": "notre RSN est-elle assez mature pour faire de la traduction simple dans toutes les langues du corpus Gutenberg multilingue à l'échelle du paragraphe ?",
+ "verdict": "NON — la RSN est mature comme format pivot et contrat de preuve, pas comme moteur de traduction ; aucune mesure de traduction RSN au paragraphe sur le corpus Gutenberg multilingue n'existe ; le décodeur sémantique est sous le plancher chrF et les corpus/lexiques/langues ne sont pas prêts",
+ "chiffres": {
+  "rsn_format": {
+   "atomes": 14,
+   "identites": "sac 8/8, ordre 8/8, annotation 8/8",
+   "rsn_preuve": "42/42 Python et Rust",
+   "projection_interlingua": "300/300",
+   "tests_interlingua": 128,
+   "tests_interactions": 713
+  },
+  "protocole_semantique": {
+   "langues_udhr": 10,
+   "articles_train": 24,
+   "articles_val": 6,
+   "rappel_parallele": 0.426,
+   "hasard": 0.167,
+   "rappel_melange": 0.172,
+   "sonde_langue": 0.1,
+   "alignement": 0.878,
+   "chrf_reconstruction": 12.7,
+   "chrf_traduction_min": 5.3,
+   "chrf_traduction_max": 7.8,
+   "plancher_chrf": 39.6,
+   "diagnostic": "sous le plancher"
+  },
+  "decodeur_interlingua": {
+   "symbolique": "360/360 sur corpus synthétique 60 docs x 6 formats",
+   "appris_hybride_exact": 0.7778,
+   "appris_hybride_char": 0.8582,
+   "corpus_reel": "3 classes, 90 docs français ; encodeur torch 0.8222 vs numpy 0.8222 vs NB 0.9333 (classification, pas traduction)",
+   "actions_traduction": "contrats client_faux, aucun appel réseau"
+  },
+  "corpus_gutenberg_local": {
+   "data_livres_paralleles": {
+    "oeuvres": 13,
+    "en": 13,
+    "fr": 12,
+    "es": 1,
+    "en_wikisource_partiel": 1,
+    "langues_reelles": ["en", "fr", "es"]
+   },
+   "panini_verified": {
+    "oeuvres": 6,
+    "langues": ["en", "fr", "de"],
+    "caracteres": 4592728
+   },
+   "union_documentee": ["en", "fr", "de", "es"],
+   "manques": [
+    "Dracula FR bloquée",
+    "Monte-Cristo FR tome I 31/117 chapitres",
+    "Crime ES 40 vs EN 39 chapitres",
+    "Romeo FR préface 3 871 mots",
+    "versions de/es/it demandées non vérifiées"
+   ]
+  },
+  "etat_actuel": {
+   "R52": "spécifiée P3, porte chrF > 39,6 non atteinte",
+   "B10.3": "bloquée, décodeur sous plancher",
+   "B10.2bis": "mesurée négative chrF 11.2/16.4 vs 39.6",
+   "R0.7": "398 langues 0,9687 = identification/rôles, pas traduction",
+   "N6.3": "signature V14 multilingue à faire ; chef v14 non intégré"
+  },
+  "reports_existants": {
+   "traductions_qwen": "0.5B à 14B sur EUR-Lex/ONU/JW/etc, pas RSN, pas Gutenberg paragraphe",
+   "s_traductions": "contrôle anaphorique FR/EN sur Alice, pas traduction RSN",
+   "livres_paralleles": "inventaire/alignement de livres, pas banc RSN"
+  }
+ },
+ "verrous": [
+  "aucun analyseur surface->RSN et réalisateur RSN->surface multilingue sur les paragraphes Gutenberg",
+  "lexique/grammaire : instrument Python surtout français/anglais, V14 chef non intégré, N6.3 signature multilingue absente",
+  "décodeur : un z unique + préfixes doux = code d'identité, pas de contenu ; attention croisée/multi-z non réglée",
+  "pas de corpus Gutenberg au paragraphe aligné, figé, avec splits train/val/test, hashes et paires par langue",
+  "pas de métrique de traduction RSN ni de plancher par paire sur ce corpus ; les seuls chrF sont UDHR 10 langues et Qwen hors RSN",
+  "capacité/échelle : modèle 12M/142M et N5 gelé ; traduction littéraire paragraphe exige un décodeur/réalisateur entraîné et de la capacité",
+  "langues du corpus documentées : en/fr/de/es seulement (4), versions manquantes/partielles ; dire « toutes les langues » exige l'inventaire T0"
+ ],
+ "controles_negatifs": [
+  "plancher chrF(surface source, référence) 39,6 : le décodeur sémantique a 5,3–7,8, sous le plancher",
+  "sonde de langue sur z 0,100 et rappel mélangé 0,172 : le z converge mais ne se décode pas en traduction",
+  "360/360 et 300/300 sont des projections/formats sur corpus synthétique, pas une traduction ouverte",
+  "R0.7 398 langues 0,9687 est une identification/rôle, pas une génération cible",
+  "aucune fuite/sélection sur test : aucun banc Gutenberg paragraphe n'existe encore"
+ ],
+ "ce_qui_pourrait_le_rendre_faux": [
+  "l'inventaire Panini gutenberg_multilingual_corpus ou un autre corpus Gutenberg pourrait contenir d'autres langues/traductions non vérifiées (de/es/it demandées, téléchargements en échec)",
+  "les chiffres du protocole sémantique datent du 26/10 et n'ont pas été rejoués sur le corpus actuel",
+  "RSN v0 mature en format peut être suffisant comme pivot si un décodeur et des modules langue sont ajoutés — le format n'est pas le goulot, le moteur l'est",
+  "les évaluations Qwen hors RSN montrent qu'une traduction de qualité est possible avec d'autres modèles, pas avec le décodeur RSN actuel"
+ ],
+ "limites": [
+  "audit sur documents/rapports existants, aucune nouvelle mesure d'entraînement",
+  "pas d'évaluation humaine ni BLEU/COMET",
+  "inventaire Gutenberg à figer en T0",
+  "le mot « simple » (phrase courte vs paragraphe littéraire complet) reste à préciser"
+ ],
+ "prochaine_action": "T0 — figer l'inventaire des langues/œuvres/paires du corpus Gutenberg multilingue, l'alignement au paragraphe et le banc chrF/plancher ; puis T1 baseline RSN/interlingua ; session DSH dédiée",
+ "session": {
+  "id": "85de8da3-77bb-49c2-b528-794d39c04040",
+  "plan": "journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md"
+ },
+ "date_mesure": "2026-12-21T09:25:00-0500"
+}

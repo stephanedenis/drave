@@ -7,15 +7,15 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 70.4 h |
-| Tours | 25 |
-| Messages | 2033 |
-| Appels d'outils | 2725 |
-| Fichiers touchés | 198 |
-| Commandes | 1781 |
+| Durée | 72.2 h |
+| Tours | 27 |
+| Messages | 2067 |
+| Appels d'outils | 2778 |
+| Fichiers touchés | 203 |
+| Commandes | 1827 |
 | Sous-agents | 76 |
-| Commits | 84 |
-| Compactages de contexte | 5 |
+| Commits | 85 |
+| Compactages de contexte | 6 |
 
 ## Objectifs déclarés
 
@@ -52,6 +52,8 @@
 - **complete** — 8 h autonomes (2026-12-20 10:10 → ≥18:10 EST) pour rendre Drave utilisable hors-ligne : prérequis réglés (Qwen3-30B/0.6B Apache-2.0 locaux, llama.cpp, unshare réseau, politique sécurité/autonomie, A5.4 exclu) ; livrer W0 porte hors-ligne/audit réseau, W1 harnais local minimal (outils allowlistés, sa
 … [160 caractères tronqués]
 - **create** — Continuer en mode autonome du 2026-12-20 ~19:45 EST jusqu'à ≥2026-12-21 08:00 EST : enchaîner des prochaines actions mesurées, écrites, committées et poussées (P0 intégration/profil natif/porte shell, puis R31 supervision/refus conditionné, N2 40k/curriculum, N1 24k/contrastif, validations/portes co
+… [181 caractères tronqués]
+- **complete** — Continuer en mode autonome du 2026-12-20 ~19:45 EST jusqu'à ≥2026-12-21 08:00 EST : enchaîner des prochaines actions mesurées, écrites, committées et poussées (P0 intégration/profil natif/porte shell, puis R31 supervision/refus conditionné, N2 40k/curriculum, N1 24k/contrastif, validations/portes co
 … [181 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -105,6 +107,10 @@
 **Tour 24** — P0
 
 **Tour 25** — continue jusqu'à 8h demain en mode autonome
+
+**Tour 26** — quel travail restant  nous permettra d'atteindre un harnais et modèle natif Drave pouvant ultimement fonctionner sans Internet
+
+**Tour 27** — notre RSN est-elle assez mature pour faire de la traduction simple dans toutes les langues du corpus gutenberg multilingue à l'échelle du paragraphe? si on n'est pas encore là, c'est notre nouvelle priorité. prépare une nouvelle session dsh
 
 ## 2. Déroulé, étape par étape
 
@@ -1063,7 +1069,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*312 appels d'outils.* Actions notables :
+*315 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1085,82 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 264 autres
+- … et 267 autres
 
 **Synthèse produite :**
 
-⏵ Je committe les journaux automatiques de la session, vérifie l'état, puis j'attends 08:00 pour clôturer le goal
+⏵ Nuit autonome 19:45 → 08:00 tenue : P0, R31, N2, N1 livrés et validés ; 2 passes 115 → 113/2 effectif ; dernier commit `d9119886d`
+
+\## Résultat de la nuit autonome
+
+Fenêtre **20/12 19:45 → 21/12 08:00 EST** tenue sans intervention humaine : travaux livrés jusqu'à ~06:17, veille jusqu'à 08:00, état persisté dans `work/autonomie-1220/etat.json`, dépôt propre et poussé (`d9119886d`). Bilan complet : [`reports/rapport-nuit-autonome-1221.md`](reports/rapport-nuit-autonome-1221.md) · [`reports/nuit-autonome-1221.json`](reports/nuit-autonome-1221.json).
+
+\### P0 — profil exécutable, porte et modèle complet
+- **Profil `natif` événementiel creux** + **porte shell `porte-bloc-fonctionnel.sh`** (115 portes) : **verte en 4,1 s**, P1–P6, 181 tests Rust, 19 tests Python P0.
+- Sur le MLP réel 224→2304→224 : profils `matriciel` et `natif` à **écart max 0,0** vs référence Python f64, **même SHA de trace DRVF v4** (`993ec1cd…e7d9`), rejeu SHA identique.
+- **Intégration au modèle complet `Native::open`/`Native::ffn`** : variante DRVM `b0` à FFN dense (`bf.b0.*`, 51,4 Mo), 256 logits comparés à la référence Python dense : **écart max 9,5367e-6**, égal au bruit f32 de base ; corpus 6 prompts : **1,1444e-5 ≤ bruit base 1,5259e-5** ; écart variante vs base 3,2021 (FFN dense ≠ routé k-WTA). **GGUF reste refusé nommément.**
+- Fiches : [`rapport-bloc-fonctionnel-porte-natif.md`](reports/rapport-bloc-fonctionnel-porte-natif.md), [`rapport-bloc-fonctionnel-modele-complet.md`](reports/rapport-bloc-fonctionnel-modele-complet.md).
+
+\### R31 — supervision, curriculum, copie
+- **Supervision contenu + refus conditionné** : seed1 10/24, 72/72, 0 code cible ; seed2 8/24, 71/72 (typo `inconnnu`) → mitigé.
+- **Curriculum 200 négatifs + checkpoints** : **seed1 11/24, seed2 9/24**, contrôles **72/72 sur les 2 graines**, **0 code cible**, `resumer` contenu **0/6** → critère primaire réussi sur 2 graines.
+- **Copie/lecture ciblée** (508 exemples directs, train 1 389, 0 collision) : seed1 11/24, **seed2 10/24**, 72/72 sur 2 graines, 0 code, `resumer` 0/6 → léger +1 test, **pas de gain de contenu**. R31 reste non résolu (10–11/24 loin de ≥ 80 %).
+- Fiches : [`rapport-r31-supervision.md`](reports/rapport-r31-supervision.md), [`rapport-r31-curriculum.md`](reports/rapport-r31-curriculum.md), [`rapport-r31-copie.md`](reports/rapport-r31-copie.md).
+
+\### N2 — 40k puis 48k
+- **40k** : val **2,7087** / test **2,7068**.
+- **48k** : val **2,6898** / test **2,6904** — **test > val rétabli** (+0,0006), le test 
+… [2404 caractères tronqués]
+
+### Tour 26 — quel travail restant  nous permettra d'atteindre un harnais et modèle natif Drave pouvant ultimement fonctionner sans In … [6 caractères tronqués]
+
+**Synthèse produite :**
+
+⏵ Je cadre le chemin restant : le harnais tourne déjà hors-ligne avec Qwen local, mais pas encore avec le modèle natif Drave
+
+\## Réponse courte
+
+Aujourd'hui, **le harnais sait fonctionner sans Internet**, mais avec un **Qwen3 local comme cerveau** (béquille) : porte hors-ligne verte sous `unshare -rn`, 30B à 11/12 sur le banc de 12 tâches, 0.6B à 4/12. Le **modèle natif Drave**, lui, n'est pas encore un modèle d'instruction/outils : N1 lit ~16–19/61, R31 plafonne à 11/24 avec `resumer` contenu 0/6, N2 n'a pas atteint sa porte, et le harnais n'a pas encore de backend natif.
+
+Il reste donc **deux chantiers distincts** à mener ensemble : rendre le **runtime/harnais** capable de piloter un modèle natif, et rendre le **modèle natif** capable de tenir ce rôle (outils, JSON, plusieurs étapes, refus, contexte repo). Le chemin le plus court est de **remplacer Qwen par un backend natif dès que le banc de tâches le permet**, sans attendre un modèle parfait.
+
+\## 1. Ce qui manque côté harnais/runtime
+
+| manque actuel | travail restant | livrable / critère |
+|---|---|---|
+| Backend unique `llama.cpp` local | Ajouter un **backend natif Drave** au harnais : chargement DRVM/DRVF, serveur loopback ou API interne, tokens/arrêt, contexte, déterminisme | `tools/harnais_local.py --backend drave` ; même boucle d'outils et mêmes refus que Qwen |
+| Pas de format natif **outil/JSON** | Définir le protocole natif : prompt byte-level, schéma de message, appel d'outil JSON, fin de tour, correction d'erreur, refus | parseur strict + grammaire/contrôles ; ≥ 95 % d'appels valides sur le banc |
+| Banc dominé par Qwen | Ajouter des tâches **repo réelles** : lire/chercher/éditer/tester, multi-étapes, reprise après échec, budget, sandbox, mémoire | banc étendu 12 → 40–50 tâches, avec oracle/vide/Qwen/natif et résultats committés |
+| Traçabilité agent | Tracer aussi les **décisions** du modèle, pas seulement les outils ; rejeu déterministe du tour | journal JSON strict + SHA ; rejeu identique sous `unshare -rn` |
+| Sécurité/portabilité | Chemins non codés en dur, découverte des poids, checksums, limites CPU/RAM/GPU, refus hors sandbox | manifeste + vérificateur ; porte dédiée `porte-harnais-natif` dans la passe complète |
+| Emballage hors-ligne | Le harnais est déjà stdlib, mais les poids (~25 Go Qwen, poids Drave à définir) ne sont pas packagés | procédure d'installation locale reproductible + doc `docs/produit/hors-ligne.md` |
+
+**Point clé** : le backend natif est un travail d'ingénierie co
+… [4798 caractères tronqués]
+
+### Tour 27 — notre RSN est-elle assez mature pour faire de la traduction simple dans toutes les langues du corpus gutenberg multiling … [120 caractères tronqués]
+
+*50 appels d'outils.* Actions notables :
+
+- bash — Locate RSN, Gutenberg and translation docs/reports/tools
+- bash — Read continuity/session conventions and session tooling
+- bash — Inspect Gutenberg corpus and RSN code/reports
+- bash — Search Gutenberg corpus references and data directories
+- bash — Read RSN format and interface contracts
+- bash — Read existing translation and interlingua reports/backlogs
+- bash — Inspect parallel Gutenberg books corpus and translation reports
+- bash — Read interlingua synthesis and programme I status
+- bash — Read DSH session preparation conventions, REPRISE and recent plans
+- bash — Inventory parallel Gutenberg corpus and Panini multilingual data
+- bash — Search translation and RSN links in roadmap and reports
+- bash — Read multilingual translation history and interlingua scope
+- bash — Read semantic protocol translation results and RSN limits
+- bash — Inventory multilingual Gutenberg corpus works and languages
+- … et 36 autres
+
+**Synthèse produite :**
+
+⏵ Validateurs et portes verts ; je committe et pousse l'audit, la priorité T, R53 et la nouvelle session DSH
 
 ## 3. Travail accompli
 
@@ -1289,6 +1366,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_torch_interlingua.py` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n3-court.sh` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-nuit-autonome-1221.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-traduction-gutenberg.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rsn-traduction-gutenberg.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-t-traduction.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1411,7 +1493,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1741 autres
+- … et 1787 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1539,7 +1621,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ## 5. Erreurs rencontrées
 
-101 sorties en erreur ou divergentes. Les premières :
+104 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -1643,4 +1725,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - BILAN NUIT AUTONOME 20/12 19:45 → 21/12 08:00 — P0 natif/porte 115/modèle complet (9,5e-6) ; R31 curriculum 11/24+9/24 et copie 11/24+10/24 (72/72 sur 2 graines
 - FIX en-cours — restauration après regex trop large (1 749 mots, 1 246 fiches / 1 723 JSON, bilan nuit + passe 115 113/2 effectif)" | tail -3; git push origin s/
 - JOURNAL — synthèse automatique de la session 40e0 (nuit autonome, bilan 1 246/1 723)" | tail -3; git push origin s/v7 2>&1 | tail -2; echo PUSH:${PIPESTATUS[0]}
+- PRIORITÉ T — TRADUCTION RSN/GUTENBERG : audit NON mature (format RSN/preuves 42/42, projection 300/300, 128 tests ; décodeur chrF 5,3–7,8 vs plancher 39,6 ; pas
 

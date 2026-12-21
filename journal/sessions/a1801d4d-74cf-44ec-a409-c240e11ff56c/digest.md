@@ -34546,3 +34546,375 @@ Host rig gw-b856d
 ⏵ Signalement utilisateur : module AOC mesure 2,68 V côté carte vs 3,25 V côté NIC ; question alimentation/riser 3,3 V
 
 - **ask_user_question** `{"questions": [{"id": "cards_33v_power", "header": "Alimentation 3,3 V des cartes", "question": "Découverte importante : le module AOC lit sa tension d'alimentation à 2,68 V côté carte (0x68c1), alors qu'il lit 3,25 V côté NIC (0x7f00) ; la spec QSFP+ exige 3,135–3,465 V. Ça expliquerait tout (DAC p … [766 caractères tronqués]`
+
+  ```
+{"answers":[{"id":"cards_33v_power","selected":["Les cartes sont alimentées par un rail 3,3 V normal"]}]}
+  ```
+
+### 🤖 Assistant
+
+⏵ Précision sur risers/alimentation 3,3 V : tension module AOC mesurée 2,68 V
+
+- **ask_user_question** `{"questions": [{"id": "riser_33v_detail", "header": "Risers PCIe / mesure 3,3 V", "question": "Précision : le module AOC mesure lui-même sa tension d'alimentation à 2,68 V côté FPGA (contre 3,25 V côté NIC), ce qui est sous la spec QSFP+ (3,135–3,465 V). Comment les 4 cartes sont-elles branchées phy … [720 caractères tronqués]`
+
+  ```
+{"answers":[{"id":"riser_33v_detail","selected":["Cartes dans les slots PCIe de la machine rig"]}]}
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse de tous les signaux du QSF historique hors design courant (contrôle alimentation/QSFP oublié ?)
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport re\nqsf=open('/tmp/eb/otma_bringup.qsf').read()\npairs=re.findall(r'set_location_assignment\\s+PIN_([A-Z]+\\d+)\\s+-to\\s+(\"[^\"]+\"|\\S+)',qsf)\n# group pin -> signal\nfrom collections import defaultdict\nd=defaultdict(list)\nfor pin,sig in pairs: d[sig.strip … [227 caractères tronqués]`
+
+  ```
+total unique signals 58
+CLK_125M ['M23']
+CLK_R_REFCLK0 ['AF6']
+CLK_R_REFCLK0(n) ['AF5']
+CLK_R_REFCLK1 ['AD7']
+CLK_R_REFCLK1(n) ['AD6']
+CLK_R_REFCLK2 ['AB6']
+CLK_R_REFCLK2(n) ['AB5']
+CLK_R_REFCLK3 ['Y7']
+CLK_R_REFCLK3(n) ['Y6']
+CLK_R_REFCLK4 ['V6']
+CLK_R_REFCLK4(n) ['V5']
+CLK_R_REFCLK5 ['T7']
+CLK_R_REFCLK5(n) ['T6']
+I2C_IDT_SCL ['N7']
+I2C_IDT_SDA ['P7']
+I2C_QSFP0_SCL ['AB24']
+I2C_QSFP0_SDA ['AC24']
+I2C_QSFP1_SCL ['AA25']
+I2C_QSFP1_SDA ['AB25']
+LEDS[0] ['A11']
+LEDS[1] ['A10']
+LEDS[2] ['B10']
+LEDS[3] ['C10']
+LEDS[4] ['C9']
+LEDS[5] ['C8']
+LEDS[6] ['B8']
+LEDS[7] ['A8']
+XCVR_QSFP0_RX[0] ['V2']
+XCVR_QSFP0_RX[0](n) ['V1']
+XCVR_QSFP0_RX[1] ['T2']
+XCVR_QSFP0_RX[1](n) ['T1']
+XCVR_QSFP0_RX[2] ['P2']
+XCVR_QSFP0_RX[2](n) ['P1']
+XCVR_QSFP0_RX[3] ['M2']
+XCVR_QSFP0_TX[0] ['U4']
+XCVR_QSFP0_TX[0](n) ['U3']
+XCVR_QSFP0_TX[1] ['R4']
+XCVR_QSFP0_TX[1](n) ['R3']
+XCVR_QSFP0_TX[2] ['N4']
+XCVR_QSFP0_TX[2](n) ['N3']
+XCVR_QSFP0_TX[3] ['L4']
+XCVR_QSFP0_TX[3](n) ['L3']
+XCVR_QSFP1_RX[0] ['K2']
+XCVR_QSFP1_RX[0](n) ['K1']
+XCVR_QSFP1_RX[1] ['H2']
+XCVR_QSFP1_RX[1](n) ['H1']
+XCVR_QSFP1_RX[2] ['F2']
+XCVR_QSFP1_RX[2](n) ['F1']
+XCVR_QSFP1_RX[3] ['D2']
+XCVR_QSFP1_RX[3](n) ['D1']
+XCVR_QSFP1_TX[0] ['J4']
+XCVR_QSFP1_TX[0](n) 
+… [159 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture x930613 DIRECT_SLOT_FPGA_MANAGEMENT pour faire fonctionner l’I2C monitor (U38)
+
+- **bash** `{"command": "cd /tmp/x930repo/x930613-board-reference-main; sed -n '1,180p' docs/DIRECT_SLOT_FPGA_MANAGEMENT.md", "description": "Read working FPGA monitor I2C configuration from x930613 docs"}`
+
+  ```
+# Direct-slot FPGA management access
+
+2026-10-22. Same card and boot as host SMBus discovery (internal record, not published).
+The user installed the card directly in the motherboard x16 slot. No persistent
+firmware, EEPROM, sensor configuration or clock configuration write occurred.
+
+## Reusable service follow-up
+
+The new board service (internal record, not published) now passes an isolated live
+batch through its real publisher and read-only BRD1 register bank. It reports
+TMP41131°C local/33.1875°C remote(unqualified), sensed bus12.196V and shunt400uV,
+error_count0. All16 registers are captured in two immutable debug halves, then
+the bus lease is withdrawn. Exact ABI07 restores READY at Gen1x8 with4 pages
+quarantined in this latest startup. Whole-card PCIe mapping is still separate.
+
+## Measured bus map
+
+**CONFIRMED on our card:** our finite FPGA observer reaches all four management
+targets after replacing factory firmware. Every one of28 slots finishes with
+STOP, with7 ACK and21 address NACK results. There are no preflight failures,
+arbitration failures, deadline errors or quarantined slots. All four SCL/SDA
+pairs read high at the end. Current-pointer bytes are not device identit
+… [7330 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Demande de mesure réelle du 3,3 V rig / essai autre alimentation
+
+- **ask_user_question** `{"questions": [{"id": "measure_rig_33v", "header": "Mesure réelle 3,3 V rig", "question": "Le module AOC mesure 2,68 V côté carte sur les 2 cages, contre 3,25 V côté NIC : c'est réellement hors spec QSFP+ (3,135–3,465 V). Peux-tu mesurer avec un multimètre le 3,3 V réel sur un connecteur d'alimentat … [600 caractères tronqués]`
+
+  ```
+{"answers":[{"id":"measure_rig_33v","selected":["Pas de multimètre / pas de changement d'alimentation possible"]}]}
+  ```
+
+### 🤖 Assistant
+
+⏵ Test sans multimètre : ne garder qu’une carte alimentée pour voir si Vcc AOC remonte
+
+- **ask_user_question** `{"questions": [{"id": "only_one_card_powered", "header": "Alimentation : ne garder qu’une carte", "question": "Sans multimètre, on peut tester la chute du rail 3,3 V : peux-tu ne laisser alimentée QUE la carte FPGA qui porte les 2 AOC (débrancher l'alimentation/les risers des 3 autres cartes, ou les … [417 caractères tronqués]`
+
+  ```
+{"answers":[{"id":"only_one_card_powered","selected":["C'est fait : seule la carte AOC est alimentée"]}]}
+  ```
+
+### 🤖 Assistant
+
+⏵ Relecture Vcc AOC avec une seule carte alimentée
+
+- **bash** `{"command": "ssh rig 'prog() { loc=$1; f=$2; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" -c \"init\" -c \"svf $f\" -c \"shutdown\" >/tmp/prog_vcc.log 2 … [303 caractères tronqués]`
+
+  ```
+rc=1
+== Vcc bytes26-27
+== Vcc bytes26-27
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification USB/JTAG après retrait des autres cartes
+
+- **bash** `{"command": "ssh rig 'lsusb -t; ls -l /sys/bus/usb/devices/ | head -30; for d in /sys/bus/usb/devices/*; do if [ -f $d/idVendor ] && [ \"$(cat $d/idVendor)\" = \"0403\" ]; then echo \"$(basename $d) $(cat $d/serial 2>/dev/null) $(cat $d/idProduct)\"; fi; done; tail -30 /tmp/prog_vcc.log' 2>&1", "des … [62 caractères tronqués]`
+
+  ```
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 003: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 004, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+    |__ Port 004: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 004: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 5000M
+    |__ Port 002: Dev 002, If 0, Class=Hub, Driver=hub/4p, 5000M
+total 0
+lrwxrwxrwx 1 root root 0 Dec 21 09:23 1-0:1.0 -> ../../../devices/pci0000:00/0000:00:14.0/usb1/1-0:1.0
+lrwxrwxrwx 1 root root 0 Dec 21 09:23 1-3 -> ../../../devices/pci0000:00/0000:00:14.0/usb1/1-3
+lrwxrwxrwx 1 root root 0 Dec 21 09:23 1-3.1 -> ../../../devices/pci0000:00/0000:00:14.0/usb1/1-3/1-3.1
+lrwxrwxrwx 1 root root 0 Dec 21 09:23 1-3.1:1.0 -> ../../../devices/pci0000:00/0000:00:14.0/usb1/1-3/1-3.1/1-3.1:1.0
+lrwxrwxrwx 1 root root 0 Dec 21 09:23 1-3:1.0 -> ../../../devices/pci0000:00/0000:00:14.0/usb1/1-3/1-3:1.0
+lrwxrwxrwx 1 root root 0 Dec 21 09:23 1-4 -> ../../../devices/pci0000:00/0000:00:14.0/usb1/1-4
+lrwxrwxrwx 1 root root 0 Dec 21 09:23 1-4:1
+… [1042 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture Vcc sur l’unique carte alimentée (USB 1-3.1)
+
+- **bash** `{"command": "ssh rig 'prog() { loc=$1; f=$2; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" -c \"init\" -c \"svf $f\" -c \"shutdown\" >/tmp/prog_vcc2.log  … [490 caractères tronqués]`
+
+  ```
+rc=1
+== bytes26-29
+== bytes26-29
+== vendor q0/q1
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic échec JTAG sur carte unique alimentée
+
+- **bash** `{"command": "ssh rig 'tail -40 /tmp/prog_vcc2.log; lsusb -t; for d in /sys/bus/usb/devices/1-3.*; do [ -d \"$d\" ] && echo \"$d $(cat $d/idVendor 2>/dev/null):$(cat $d/idProduct 2>/dev/null)\"; done' 2>&1", "description": "Read OpenOCD error and USB state on rig"}`
+
+  ```
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+DEPRECATED! use 'adapter usb location' not 'ftdi_location'
+adapter usb location: 1-3.1
+
+adapter speed: 6000 kHz
+
+jtag
+Info : clock speed 6000 kHz
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+Warn : gdb services need one or more targets defined
+svf [-tap device.tap] <file> [quiet] [nil] [progress] [ignore_error]
+xsvf (tapname|'plain') filename ['virt2'] ['quiet']
+
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 003: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 004, If 0, Class=Vendor Specific Class, Driver=[none], 480M
+    |__ Port 004: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 004: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 5000M
+    |__ Port 002: Dev 002, If 0, Class=Hub, Driver=hub/4p, 5000M
+/sys/bus/usb/devices/1-3.1 0403:6014
+/sys/bus/usb/devices/1-3.1:1.0 :
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification fichier SVF et programmation manuelle OpenOCD
+
+- **bash** `{"command": "ssh rig 'ls -la /tmp/i2cr1A.svf /tmp/i2cr94.svf; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"adapter usb location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" -c \"init\" -c \"svf -tap auto0.tap / … [172 caractères tronqués]`
+
+  ```
+rc=1
+Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+adapter usb location: 1-3.1
+
+adapter speed: 6000 kHz
+
+jtag
+Info : clock speed 6000 kHz
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+Warn : gdb services need one or more targets defined
+svf [-tap device.tap] <file> [quiet] [nil] [progress] [ignore_error]
+xsvf (tapname|'plain') filename ['virt2'] ['quiet']
+
+[stderr]
+ls: cannot access '/tmp/i2cr1A.svf': No such file or directory
+ls: cannot access '/tmp/i2cr94.svf': No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification /tmp rig après redémarrage éventuel et recopie SVF
+
+- **bash** `{"command": "ssh rig 'uptime; ls -la /tmp/*.svf 2>/dev/null | head; ls -la /tmp/*.cfg 2>/dev/null | head' 2>&1; scp -q /home/stephane/fpga-work/i2cr1A/ring_top.svf rig:/tmp/i2cr1A.svf; scp -q /home/stephane/fpga-work/i2cr94/ring_top.svf rig:/tmp/i2cr94.svf; scp -q /tmp/vjmono_i2c.cfg rig:/tmp/vjmono … [202 caractères tronqués]`
+
+  ```
+09:27:03 up 4 min,  0 users,  load average: 0.01, 0.04, 0.01
+[still running after 60000ms; moved to background job bash-1019]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente recopie SVF sur rig
+
+- **job_output** `{"job_id": "bash-1019", "wait": true, "timeout_ms": 120000}`
+
+  ```
+ls: cannot access '/tmp/vjmono_i2c.cfg': No such file or directory
+-rw-r--r-- 1 lab lab 53874131 Dec 21 09:27 /tmp/i2cr1A.svf
+-rw-r--r-- 1 lab lab 53874131 Dec 21 09:27 /tmp/i2cr94.svf
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Récupération config VJTAG mini-lecteur et test carte unique
+
+- **bash** `{"command": "ls -la /tmp/vjmono_i2c.cfg /tmp/vj7read.cfg /tmp/vjstat.cfg 2>/dev/null; cat /tmp/vjmono_i2c.cfg 2>/dev/null; echo ===; grep -n \"vj_ir\\|vj_status\\|sld_ir_width\" /home/stephane/fpga-work/i2cr1A/ring_top.v /home/stephane/fpga-work/i2cr94/ring_top.v", "description": "Locate/recreate ti … [22 caractères tronqués]`
+
+  ```
+===
+/home/stephane/fpga-work/i2cr1A/ring_top.v:23:    wire [1:0] vj_ir;
+/home/stephane/fpga-work/i2cr1A/ring_top.v:24:    wire [31:0] vj_status = (vj_ir == 2'd1) ? q0_data :
+/home/stephane/fpga-work/i2cr1A/ring_top.v:25:                            (vj_ir == 2'd2) ? q1_data : 32'd0;
+/home/stephane/fpga-work/i2cr1A/ring_top.v:29:        if (vj_cdr) vj_sr <= vj_status;
+/home/stephane/fpga-work/i2cr1A/ring_top.v:33:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+/home/stephane/fpga-work/i2cr1A/ring_top.v:34:        .tck(vj_tck), .tdi(vj_tdi), .tdo(vj_tdo), .ir_in(vj_ir), .ir_out(2'b00),
+/home/stephane/fpga-work/i2cr94/ring_top.v:23:    wire [1:0] vj_ir;
+/home/stephane/fpga-work/i2cr94/ring_top.v:24:    wire [31:0] vj_status = (vj_ir == 2'd1) ? q0_data :
+/home/stephane/fpga-work/i2cr94/ring_top.v:25:                            (vj_ir == 2'd2) ? q1_data : 32'd0;
+/home/stephane/fpga-work/i2cr94/ring_top.v:29:        if (vj_cdr) vj_sr <= vj_status;
+/home/stephane/fpga-work/i2cr94/ring_top.v:33:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+/home/stephane/fpga-work/i2cr94/ring_top.v:34:        .tck(vj_tck), .tdi(vj_tdi), .tdo(vj_tdo), .ir_in(vj_ir), .ir_out(2'b00),
+  ```
+
+### 🤖 Assistant
+
+⏵ Recréation config VJTAG et lecture Vcc/modules sur la seule carte alimentée
+
+- **bash** `{"command": "cat > /tmp/vjmono_i2c.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {17 18} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 7 $v\n  irscan auto0.tap 0x00C\n  set d [drscan auto0.tap 32 0x0]\n  echo \"V $v … [876 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1021]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente lecture Vcc carte unique
+
+- **job_output** `{"job_id": "bash-1021", "wait": true, "timeout_ms": 120000}`
+
+  ```
+det_rc=0
+== vendor
+V 17 : 00000005
+V 18 : 00000005
+vcc_rc=0
+== Vcc bytes26-27
+V 17 : 00000005
+V 18 : 00000005
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification largeur IR virtuelle des mini-designs et du hub VJTAG
+
+- **bash** `{"command": "cd /home/stephane/fpga-work; tail -25 i2cr1A/ring_top.v; echo ===; grep -n \"sld_ir_width\\|vj_ir\\b\\|vj_status\" e40vdef/ring_top.v i2cr1A/ring_top.v | head -30", "description": "Inspect virtual JTAG IR width in tiny vs e40 designs"}`
+
+  ```
+assign I2C_QSFP0_SCL = q0_scl_oe ? 1'b0 : 1'bz;
+    assign I2C_QSFP0_SDA = q0_sda_oe ? 1'b0 : 1'bz;
+    assign I2C_QSFP1_SCL = q1_scl_oe ? 1'b0 : 1'bz;
+    assign I2C_QSFP1_SDA = q1_sda_oe ? 1'b0 : 1'bz;
+    i2c_qsfp u_i2c0 (.clk(CLK_125M), .rst(rst), .scl_oe(q0_scl_oe), .sda_oe(q0_sda_oe),
+                     .sda_in(I2C_QSFP0_SDA), .data(q0_data), .done(q0_done));
+    i2c_qsfp u_i2c1 (.clk(CLK_125M), .rst(rst), .scl_oe(q1_scl_oe), .sda_oe(q1_sda_oe),
+                     .sda_in(I2C_QSFP1_SDA), .data(q1_data), .done(q1_done));
+    wire [1:0] vj_ir;
+    wire [31:0] vj_status = (vj_ir == 2'd1) ? q0_data :
+                            (vj_ir == 2'd2) ? q1_data : 32'd0;
+    wire vj_tck, vj_tdi, vj_tdo, vj_cdr, vj_sdr;
+    reg [31:0] vj_sr;
+    always @(posedge vj_tck) begin
+        if (vj_cdr) vj_sr <= vj_status;
+        else if (vj_sdr) vj_sr <= {vj_tdi, vj_sr[31:1]};
+    end
+    assign vj_tdo = vj_sr[0];
+    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+        .tck(vj_tck), .tdi(vj_tdi), .tdo(vj_tdo), .ir_in(vj_ir), .ir_out(2'b00),
+        .virtual_state_cdr(vj_cdr), .virtual_state_sdr(vj_sdr),
+        .virtual_state_e1dr(), .virtual_state_e2dr(), .virtual_state_udr(),
+        .virt
+… [1081 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test des valeurs VJTAG hub pour le mini-design i2cr1A programmé
+
+- **bash** `{"command": "ssh rig 'cat > /tmp/vjtestcfg.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {1 2 3 17 18 19 33 34 35 49 50} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 7 $v\n  irscan auto0.tap 0x00C\n  set d [drsca … [261 caractères tronqués]`
+
+  ```
+T 1 : 00000004
+T 2 : 00000004
+T 3 : 00000004
+T 17 : 00000005
+T 18 : 00000005
+T 19 : 00000005
+T 33 : 00000004
+T 34 : 00000004
+T 35 : 00000004
+T 49 : 00000005
+T 50 : 00000005
+  ```
+

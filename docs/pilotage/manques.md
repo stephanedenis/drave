@@ -1,4 +1,4 @@
-# Registre des manques — état au 2026-12-19
+# Registre des manques — état au 2026-12-21
 
 > **Résumé.** Ce que Drave **ne sait pas encore faire**, un manque par ligne, avec la mesure qui l'établit et le lien vers la fiche ou le backlog. **Ne pas charger par défaut.** Ne contient pas les chantiers en cours (→ [`roadmap.md`](roadmap.md)), ni les capacités acquises (→ [`capacites.md`](capacites.md)), ni l'historique (→ [`archive/etat-detail-2026-12-19.md`](../archive/etat-detail-2026-12-19.md)).
 
@@ -28,6 +28,7 @@
 - **R21/R22 — seulement synthétique** : table 30/30 et relecture 29–30/30 sur 30 documents, gist160 46,7 %, 32 sections OOM ; **pas de corpus réel, retrieval non scopé, magasin bruité/mis à jour ni second modèle** → [R21 table](../../reports/rapport-r21-table-entites-seed2.md), [R22](../../reports/rapport-r22-memoire-episodique.md).
 - **R1/R2/R3/R5** : R1.2-1024 = 2,6256 (point isolé, pas stable) ; R2/R3 attendent N4/N5 ; R5 attend R3 et B10.3 ; R0.4/R0.5 sont des négatifs clos → [roadmap R](roadmap-r-lecteur.md).
 - **R4.4** : mesuré sur scans simulés ; **10 pages scannées réelles avec vérité humaine** manquent → [roadmap R](roadmap-r-lecteur.md).
+- **T / R53 — traduction RSN du Gutenberg multilingue au paragraphe non mesurée** : la RSN est mature comme format/preuve (42/42, projection 300/300, 128 tests) mais pas comme moteur de traduction ; protocole sémantique UDHR 10 langues : encodeur rappel 0,426 vs 0,167, sonde langue 0,100, décodeur chrF reconstruction 12,7 / traduction 5,3–7,8 contre plancher 39,6 ; interlingua = projections de formats sur corpus synthétique ; **aucun banc Gutenberg au paragraphe** (4 langues documentées en/fr/de/es, versions manquantes/partielles) → [audit](../../reports/rapport-rsn-traduction-gutenberg.md), [roadmap T](roadmap-t-traduction.md), [R53](backlog/R53-traduction-rsn-paragraphe.md).
 - **Décisions humaines ouvertes** : **J4** 41/46 désaccords ; **Panini** 26 signatures B1 (0/26) et 21 signatures langue (0/21) ; **R4.4** 30 pages/10 prêtes → [dossier 17/12](../../reports/dossier-decisions-2026-12-17.md).
 
 ## 4. Données et coût (D, agent)
