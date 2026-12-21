@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1233 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1234 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -142,6 +142,7 @@
 | [rapport-bilan-semaine.md](rapport-bilan-semaine.md) | Le bilan de la semaine (07 → 15/11) — le produit gagne 3,7 points, Panini est borné, le harnais tient |
 | [rapport-bloc-fonctionnel-drvm.md](rapport-bloc-fonctionnel-drvm.md) | rapport bloc fonctionnel drvm |
 | [rapport-bloc-fonctionnel-executable.md](rapport-bloc-fonctionnel-executable.md) | rapport bloc fonctionnel executable |
+| [rapport-bloc-fonctionnel-modele-complet.md](rapport-bloc-fonctionnel-modele-complet.md) | P0 — intégration `Native::open` au modèle complet : variante `b0` à FFN fonctionnel dense, logits Rust vs Python à 9,5e-6 |
 | [rapport-bloc-fonctionnel-moteur.md](rapport-bloc-fonctionnel-moteur.md) | rapport bloc fonctionnel moteur |
 | [rapport-bloc-fonctionnel-porte-natif.md](rapport-bloc-fonctionnel-porte-natif.md) | P0 — profil `natif` événementiel et porte shell `porte-bloc-fonctionnel` (P1–P6) : équivalence bit à bit, 115 portes |
 | [rapport-bloc-linguistique.md](rapport-bloc-linguistique.md) | Le bloc linguistique — 398 langues au niveau langue, un contrat pour l'heuristique et le neuronal |

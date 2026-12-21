@@ -76,6 +76,9 @@ pub struct Native {
     poids: HashMap<String, Vec<f32>>,
     /// Le profil de chaque bloc, dans l'ordre des indices de bloc.
     impls: Vec<Profil>,
+    /// Bloc fonctionnel surface (profil `matriciel` ou `natif`) quand un bloc
+    /// `b{i}` remplace son FFN par une pile dense déclarée dans le manifeste.
+    fonctionnels: Vec<Option<crate::bloc_fonctionnel::BlocFonctionnelMatriciel>>,
     /// Les routes conditionnelles déclarées par le manifeste.
     routes: Vec<RouteExec>,
     // N3.3c — compteurs de sparsité réelle, remis à zéro à chaque chargement.
@@ -86,25 +89,6 @@ pub struct Native {
 
 impl Native {
     pub fn open(d: &Drvm) -> Result<Self, ErreurDrvm> {
-        // Première règle du contrat `bloc_fonctionnel` au chargeur : le moteur
-        // natif n'exécute pas encore un bloc fonctionnel. Ses seules couches
-        // exposées sont la surface (`surface_entree`/`surface_sortie`), la trace
-        // interne est interdite par défaut et le profil actif est connu du
-        // manifeste (profils `matriciel`/`natif`, distincts des profils moteur
-        // `defaut`/`bloque`/`flou`/`court`). Refuser nommément plutôt que
-        // d'ignorer le contrat en silence.
-        for b in &d.blocs {
-            if let Some(bf) = &b.bloc_fonctionnel {
-                if bf.surface_seule() {
-                    return Err(ErreurDrvm(format!(
-                        "bloc fonctionnel non exécuté par le moteur natif : {} (surface {} -> {}, surface_exposee [{}], profil actif {} connu, trace interne interdite) : seul le contrat de surface est déclaré, l'exécution du bloc fonctionnel reste à brancher",
-                        b.id, bf.surface_entree, bf.surface_sortie,
-                        bf.surface_exposee.join(","), bf.profil_actif)));
-                }
-                return Err(ErreurDrvm(format!(
-                    "bloc fonctionnel hors contrat de surface dans le moteur natif : {}", b.id)));
-            }
-        }
         let arch = d.manifeste.get("model").and_then(|m| m.get("architecture"))
             .ok_or_else(|| ErreurDrvm("model.architecture absent : DRVM non natif".into()))?;
         let mut cfg = Cfg {
@@ -115,6 +99,41 @@ impl Native {
             window: u(arch, "window")?, thought_steps: u(arch, "thought_steps")?,
             max_pos: 0,
         };
+        // Premier profil exécutable intégré au modèle complet : un bloc `b{i}`
+        // `local_mixer` peut porter un `bloc_fonctionnel` dont la pile dense
+        // remplace son FFN (mêmes dimensions d_model en entrée/sortie). Les
+        // autres blocs gardent leur chemin natif ; le contrat de surface reste
+        // validé par `bloc_fonctionnel::charger`.
+        let mut fonctionnels: Vec<Option<crate::bloc_fonctionnel::BlocFonctionnelMatriciel>> =
+            (0..cfg.n_blocks).map(|_| None).collect();
+        for b in &d.blocs {
+            if let Some(bf) = &b.bloc_fonctionnel {
+                if !bf.surface_seule() {
+                    return Err(ErreurDrvm(format!(
+                        "bloc fonctionnel hors contrat de surface dans le moteur natif : {}", b.id)));
+                }
+                if b.kind != "local_mixer" {
+                    return Err(ErreurDrvm(format!(
+                        "bloc fonctionnel non exécuté par le moteur natif : {} (kind {} non local_mixer)",
+                        b.id, b.kind)));
+                }
+                let i = b.id.strip_prefix('b').and_then(|x| x.parse::<usize>().ok())
+                    .filter(|i| *i < cfg.n_blocks)
+                    .ok_or_else(|| ErreurDrvm(format!(
+                        "bloc fonctionnel hors modèle natif : {}", b.id)))?;
+                if fonctionnels[i].is_some() {
+                    return Err(ErreurDrvm(format!(
+                        "bloc fonctionnel dupliqué pour b{i}")));
+                }
+                let f = crate::bloc_fonctionnel::charger(d, &b.id)?;
+                if f.entree != cfg.d || f.sortie != cfg.d {
+                    return Err(ErreurDrvm(format!(
+                        "bloc fonctionnel {} : dimensions {}->{} incompatibles avec d_model {}",
+                        b.id, f.entree, f.sortie, cfg.d)));
+                }
+                fonctionnels[i] = Some(f);
+            }
+        }
         // Un payload que ce moteur ne décode pas est REFUSÉ, jamais lu comme des f32
         // (le défaut du DRVM d'avant le 17/11, appliqué au payload). `liste-h` est
         // décodé ici, par `liste_h::decoder` — le troisième décodeur du format, qui doit
@@ -168,7 +187,7 @@ impl Native {
             };
             routes.push(RouteExec { bloc: i, seuil: r.seuil, alors, sinon });
         }
-        Ok(Native { cfg, poids, impls, routes, appels_ffn: AtomicUsize::new(0),
+        Ok(Native { cfg, poids, impls, fonctionnels, routes, appels_ffn: AtomicUsize::new(0),
                     experts_actifs: AtomicUsize::new(0), canaux_actifs: AtomicUsize::new(0) })
     }
 
@@ -249,6 +268,14 @@ impl Native {
 
     fn ffn(&self, x: &[f32], b: usize, p: Profil) -> Vec<f32> {
         let c = &self.cfg;
+        if let Some(Some(bf)) = self.fonctionnels.get(b) {
+            let xf: Vec<f64> = x.iter().map(|&v| v as f64).collect();
+            let pnom = bf.profil.clone();
+            let y = bf.executer_profil(&xf, &pnom).unwrap_or_else(|e| {
+                panic!("bloc fonctionnel {} : {e}", bf.bloc_id)
+            });
+            return y.into_iter().map(|v| v as f32).collect();
+        }
         self.appels_ffn.fetch_add(1, Ordering::Relaxed);
         let rout = self.matvec(p, &format!("blocks.{b}.ffn.router.weight"),
                               &format!("blocks.{b}.ffn.router.bias"), x, c.n_experts);

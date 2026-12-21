@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**21 commits** · **5 session(s)** · **6 thème(s)**
+**22 commits** · **5 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 3 | [distribue.md](distribue.md) |
+| distribue | 4 | [distribue.md](distribue.md) |
 | docs | 3 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 6 | [mesures.md](mesures.md) |
@@ -23,8 +23,8 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `38c7e53b-fd13-4c30-882e-34cc35c01892` | Réponds simplement: OK | 2026-12-20 17:57 | 0.0 h | [rapport](../sessions/38c7e53b-fd13-4c30-882e-34cc35c01892/rapport.md) · [digest](../sessions/38c7e53b-fd13-4c30-882e-34cc35c01892/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 60.4 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
-| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 33.7 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 61.0 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `a1801d4d-74cf-44ec-a409-c240e11ff56c` | Reprise des chantiers FPGA | 2026-12-19 12:13 | 34.2 h | [rapport](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/rapport.md) · [digest](../sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/digest.md) |
 | `dac51306-af09-4c7d-8502-d93a26a212f0` | Analyse les deux photos haute | 2026-12-20 15:21 | 0.0 h | [rapport](../sessions/dac51306-af09-4c7d-8502-d93a26a212f0/rapport.md) · [digest](../sessions/dac51306-af09-4c7d-8502-d93a26a212f0/digest.md) |
 | `dcb05e37-4279-4184-8f2d-008460d9323e` | Regarde l'image /tmp/ppics/top_small.jpg | 2026-12-20 16:37 | 0.0 h | [rapport](../sessions/dcb05e37-4279-4184-8f2d-008460d9323e/rapport.md) · [digest](../sessions/dcb05e37-4279-4184-8f2d-008460d9323e/digest.md) |
 
@@ -53,6 +53,7 @@
 | 17:11 | `9f3862038` | FIX en-cours — puce Hors-ligne (H) <= 80 mots (bout en bout 0,6B/30B sous unshare) |
 | 17:59 | `e32bb824d` | BILAN 8H HORS-LIGNE — porte verte + harnais 9 outils + 30B/0.6B bout en bout sous unshare + banc 12 tâches (30B 11/12) + passe 114 portes 112/2 effectif + natif N1 16k répliqué, N2 32k test > réf10, R31 mitigé ; 1 234 fiches / 1 711 JSON |
 | 19:38 | `d6479f535` | P0 EXÉCUTABLE — profil matriciel dense Rust : tenseurs bf.<bloc>.<couche> (f32), CLI --drvm-bloc-executer/--drvm-bloc-rejouer, trace/rejeu DRVF v4 de surface (SHA identique), refus couches internes/profil natif ; A/B réel MLP 224→2304→224 écart max 0,0 vs Python f64, 14,5 ms processus compris ; 181 tests Rust (+5), 18 tests Python P0 (+4) ; 1 235 fiches / 1 712 JSON |
+| 21:50 | `a019f8480` | P0 NATIF + PORTE 115 — profil natif événementiel creux (listes des non-nuls) : A/B réel MLP 224→2304→224 écart 0,0, SHA de trace identique au matriciel, rejeu identique ; porte-bloc-fonctionnel.sh verte 4,1 s (P1–P6, 7 tests Rust ciblés, 18 Python P0) ; 1 236 fiches / 1 713 JSON ; 115 portes |
 
 ## Le récit de la journée (écrit à la main)
 

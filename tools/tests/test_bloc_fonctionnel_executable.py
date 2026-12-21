@@ -13,6 +13,7 @@ from tools.bloc_fonctionnel_exec import (
     BINAIRE, SOURCE_MLP, ab_reel, charger_mlp_reel, ecrire_drvm_executable,
     ecrire_drvm_reel, executer_reference, lancer,
 )
+from tools.bloc_fonctionnel_modele import comparer_modele_complet
 
 RACINE = Path(__file__).resolve().parents[2]
 
@@ -157,6 +158,20 @@ class TestBlocFonctionnelExecutable(unittest.TestCase):
                 "--entree", ",".join(repr(v) for v in entree), "--couche", "ffn_up"])
             self.assertEqual(rc, 3)
             self.assertIn("couche non exposée", err)
+
+    @unittest.skipUnless(SOURCE_MLP.exists(), "DRVM réel base-propre absent")
+    def test_integration_modele_complet_native_open(self):
+        with tempfile.TemporaryDirectory(prefix="bf-modele-") as td:
+            r = comparer_modele_complet(sortie=Path(td) / "variante.drvm")
+            self.assertTrue(r["ok"], r)
+            self.assertEqual(r["logits_n"], 256)
+            self.assertEqual(r["dimensions_ffn"], [224, 2304, 224])
+            self.assertLessEqual(r["ecart_variante_rust_python_max"],
+                                 max(1e-3, r["ecart_base_rust_python_max"] * 2 + 1e-5))
+            self.assertGreater(r["ecart_variante_vs_base_rust_max"], 0.0)
+            for b in ("bf.b0.ffn_up.weight", "bf.b0.ffn_up.bias",
+                      "bf.b0.ffn_down.weight", "bf.b0.ffn_down.bias"):
+                self.assertIn(b, r["tenseurs_ajoutes"])
 
     @unittest.skipUnless(SOURCE_MLP.exists(), "DRVM réel base-propre absent")
     def test_outil_ab_reel_rapport(self):

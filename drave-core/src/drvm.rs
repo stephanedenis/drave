@@ -1081,11 +1081,9 @@ mod tests {
             "clé absente : bloc_fonctionnel du bloc b0.trace");
     }
 
-    /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont
-    /// seules les couches de surface sont exposées (trace interne interdite,
-    /// profil actif connu) est refusé nommément par le moteur natif et par la
-    /// conversion GGUF tant que le contrat n'est pas branché. Un bloc ordinaire
-    /// reste accepté par le moteur natif (comportement inchangé).
+    /// Le profil exécutable est intégré à `Native::open` (bloc `b{i}` remplaçant
+    /// son FFN) ; la conversion GGUF reste refusée nommément, et un DRVM sans
+    /// architecture n'est pas un modèle natif complet.
     #[test]
     fn le_moteur_refuse_un_bloc_fonctionnel_non_branche() {
         let d = std::env::temp_dir().join("drave_drvm_bf_moteur.bin");
@@ -1094,11 +1092,9 @@ mod tests {
         let m = Drvm::open(&d).expect("DRVM valide");
         let e = match crate::native::Native::open(&m) {
             Err(e) => e.to_string(),
-            Ok(_) => panic!("le moteur natif a accepté un bloc fonctionnel non branché"),
+            Ok(_) => panic!("le moteur natif a accepté un DRVM sans architecture"),
         };
-        assert!(e.contains("bloc fonctionnel non exécuté par le moteur natif : b0"), "{e}");
-        assert!(e.contains("profil actif matriciel connu"), "{e}");
-        assert!(e.contains("trace interne interdite"), "{e}");
+        assert!(e.contains("model.architecture absent"), "{e}");
         let e2 = match m.en_gguf() {
             Err(e) => e.to_string(),
             Ok(_) => panic!("la conversion GGUF a accepté un bloc fonctionnel non branché"),

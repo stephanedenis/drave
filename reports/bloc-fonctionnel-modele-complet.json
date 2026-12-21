@@ -1,0 +1,76 @@
+{
+ "objet": "integration P0 du bloc fonctionnel au modele complet : Native::open + Native::ffn, variante b0 dense vs reference Python",
+ "question": "un modele complet avec un bloc fonctionnel b0 (FFN dense ffn_up/ffn_down) est-il execute par Native::open avec les memes logits qu une reference Python dense ?",
+ "verdict": "oui — variante DRVM b0 fonctionnelle acceptee par Native::open ; logits Rust vs reference Python dense : ecart max 9,5367e-6 (identique a la base Rust vs Python 9,5367e-6), moyenne 1,75e-6 ; le FFN dense remplace le FFN route (ecart attendu vs base 3,20) ; conversion GGUF toujours refusee nommement",
+ "date": "2026-12-20",
+ "chiffres": {
+  "logits": 256,
+  "prompt_octets": 31,
+  "ecart_base_rust_python_max": 9.5367431640625e-06,
+  "ecart_base_rust_python_moyen": 1.7690472304821014e-06,
+  "ecart_variante_rust_python_max": 9.5367431640625e-06,
+  "ecart_variante_rust_python_moyen": 1.7510901670902967e-06,
+  "ecart_variante_vs_base_max": 3.202136278152466,
+  "ecart_variante_vs_base_moyen": 1.363490467541851,
+  "variante_octets": 51418204,
+  "variante_sha256": "6916584b50168a4912e9d0ad2478074d9000dc2b4ce7f6e830d8839efa90ec35",
+  "source_sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+  "dimensions_ffn": [
+   224,
+   2304,
+   224
+  ],
+  "tenseurs_ajoutes": [
+   "bf.b0.ffn_up.weight",
+   "bf.b0.ffn_up.bias",
+   "bf.b0.ffn_down.weight",
+   "bf.b0.ffn_down.bias"
+  ],
+  "tests_rust": 181,
+  "tests_python_p0": 19,
+  "porte_bloc_fonctionnel": "verte (inclut le test modele complet)"
+ },
+ "mesures": [
+  {
+   "controle": "comparer_modele_complet",
+   "commande": "python3 tools/bloc_fonctionnel_modele.py --comparer --json work/autonomie-1220/modele-complet.json",
+   "resultat": "ok true ; 256 logits ; variante 51 418 204 o ; ecart max 9,5367e-6",
+   "code": 0
+  },
+  {
+   "controle": "tests_rust",
+   "commande": "cargo test --release (drave-core)",
+   "resultat": "181 passed; 0 failed",
+   "code": 0
+  },
+  {
+   "controle": "tests_python_p0",
+   "commande": "python3 -m unittest tools.tests.test_bloc_fonctionnel*",
+   "resultat": "19 tests passed (dont integration modele complet)",
+   "code": 0
+  },
+  {
+   "controle": "porte_bloc_fonctionnel",
+   "commande": "bash tools/porte-bloc-fonctionnel.sh",
+   "resultat": "verte, P1-P6 + tests CLI + modele complet",
+   "code": 0
+  }
+ ],
+ "dispositif": "source work/n2h/base-propre.drvm (drave-n0 12 M, 19 blocs, 126 tenseurs) ; variante work/bloc-fonctionnel-moteur/base-propre-bf-modele.drvm (51 418 204 o) ; bloc b0 local_mixer + bloc_fonctionnel profils [matriciel,natif], actif matriciel, couches ffn_up:relu + ffn_down:identite, surface exposee seule ; tenseurs bf.b0.ffn_{up,down}.{weight,bias} copies des poids FFN ; Native::open charge le bloc fonctionnel et Native::ffn l execute en f64->f32 ; CLI --drvm-forward-hex ; reference Python NativeModel avec FFN b0 remplace par down(relu(up(x))) ; aucun acces Internet",
+ "controles": [
+  "base Rust vs Python sans bloc fonctionnel : ecart max 9,5367e-6 (bruit numerique f32 de reference)",
+  "variante Rust vs reference Python dense : ecart max 9,5367e-6, moyenne 1,75e-6 (<= bruit de base)",
+  "variante vs base Rust : ecart max 3,2021 (attendu : FFN dense tous experts != FFN route k-WTA)",
+  "GGUF : Drvm::en_gguf refuse toujours nommement un bloc fonctionnel (test drvm.rs)",
+  "DRVM sans architecture : Native::open refuse nommement model.architecture absent",
+  "blocs kind != local_mixer / dimensions != d_model / tenseur absent : refus nommes (tests Rust/Python)"
+ ],
+ "limites": [
+  "la variante remplace le FFN route par une pile dense ffn_up/ffn_down (fonction differente, pas une equivalence au modele source) ; l ecart vs base le montre",
+  "Native::open integre b0 ; la conversion GGUF reste refusee pour tout bloc fonctionnel ; pas encore de trace/rejeu DRVF v4 au niveau modele complet",
+  "une seule entree/prompt (31 octets), CPU, un modele 12 M ; pas de corpus ni GPU/FPGA",
+  "nombre de tests Python P0 19 (5 dans test_bloc_fonctionnel_executable)"
+ ],
+ "prochaine_action": "etendre l A/B a un corpus et a plusieurs blocs/profils, brancher la trace/rejeu de surface dans Native/pas, puis GGUF ou documenter la limite ; noyaux GPU/FPGA",
+ "date_mesure": "2026-12-20T22:22:00-0500"
+}

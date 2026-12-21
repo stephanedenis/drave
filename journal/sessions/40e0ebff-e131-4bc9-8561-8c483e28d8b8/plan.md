@@ -7,6 +7,6 @@
 - **Rôle** : pilotage local (GPU/CPU, sous-agents), intégration, simplification documentaire, suites immédiates et harnais hors-ligne
 - **Périmètre** : docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), docs/produit/hors-ligne.md, docs/README.md, tools de porte hors-ligne + harnais local + banc, reports des suites ; A5.4 reporté (décision humaine 19/12) et suivi à distance
 - **Fichiers réservés** : `docs/pilotage/`, `docs/produit/hors-ligne.md`, `docs/README.md`, `drave-core/src/bloc_fonctionnel.rs`, `tools/bloc_fonctionnel_exec.py`, `tools/porte_hors_ligne.py`, `tools/harnais_local.py`, `tools/banc_harnais_local.py`, `tools/porte-hors-ligne.sh`, `tools/tests/test_*hors*`, `tools/tests/test_harnais_local.py`, `tools/tests/test_banc_harnais_local.py`, `tools/tests/test_bloc_fonctionnel_executable.py`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`, `work/hors-ligne-8h/`
-- **Heartbeat** : 2026-12-20 21:55 EST
-- **Prochaine action** : P0 profils `matriciel`/`natif` + porte shell P1–P6 livrés (115 portes, A/B réel écart 0,0, porte verte 4,1 s) ; suite : intégration `Native::open`/GGUF modèle complet + A/B corpus/GPU ; R31 supervision/refus ; N2 40k en cours (GPU0) ; N1 24k/contrastif ; A5.4 reporté/en pause
+- **Heartbeat** : 2026-12-20 22:30 EST
+- **Prochaine action** : P0 intégration `Native::open` modèle complet livrée (variante b0 FFN dense, logits 9,5e-6, GGUF refusé) ; R31 supervision fait (10/24+8/24, 72/72+71/72 → mitigé) ; N2 40k en cours GPU0 ; N1 24k en cours GPU1 ; suite : R31 checkpoints/curriculum, A/B corpus/GPU, 40k/N1 résultats, passe 115 portes ; A5.4 reporté/en pause
 - **État** : actif

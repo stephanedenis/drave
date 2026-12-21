@@ -831,6 +831,17 @@ fn main() {
         println!();
         return;
     }
+    if args[1] == "--drvm-forward-hex" {
+        let f = match args.get(2) { Some(f) => f.clone(), None => { eprintln!("--drvm-forward-hex attend un DRVM"); std::process::exit(2); } };
+        let prompt = args.get(3).cloned().unwrap_or_else(|| "La France est un pays".into());
+        let d = match drvm::Drvm::open(&f) { Ok(d)=>d, Err(e)=>{eprintln!("{e}"); std::process::exit(3);} };
+        let n = match native::Native::open(&d) { Ok(n)=>n, Err(e)=>{eprintln!("{e}"); std::process::exit(3);} };
+        let ids: Vec<u32> = prompt.bytes().map(|b| b as u32).collect();
+        let logits = n.forward(&ids);
+        for v in logits { print!("{:08x}", v.to_bits()); }
+        println!();
+        return;
+    }
     if args[1] == "--drvm-forward" {
         let f = match args.get(2) { Some(f) => f.clone(), None => { eprintln!("--drvm-forward attend un DRVM"); std::process::exit(2); } };
         let prompt = args.get(3).cloned().unwrap_or_else(|| "La France est un pays".into());

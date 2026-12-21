@@ -51269,3 +51269,1487 @@ en-cours · 1665 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
 ⏵ Je committe et pousse P0 natif + porte 115 (7 portes ciblées vertes), puis j'attaque R31 supervision/refus conditionné
 
 - **bash** `{"command": "git add drave-core/src/bloc_fonctionnel.rs drave-core/src/main.rs tools/bloc_fonctionnel_exec.py tools/tests/test_bloc_fonctionnel_executable.py tools/porte_bloc_fonctionnel.py tools/porte-bloc-fonctionnel.sh reports/rapport-bloc-fonctionnel-porte-natif.md reports/bloc-fonctionnel-porte … [1551 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+ 32 files changed, 2093 insertions(+), 102 deletions(-)
+ create mode 100644 reports/bloc-fonctionnel-porte-natif.json
+ create mode 100644 reports/rapport-bloc-fonctionnel-porte-natif.md
+ create mode 100755 tools/porte-bloc-fonctionnel.sh
+ create mode 100644 tools/porte_bloc_fonctionnel.py
+RC:0
+To github.com:stephanedenis/drave.git
+   d6479f535..a019f8480  s/v7 -> s/v7
+PUSH:0
+a019f8480 P0 NATIF + PORTE 115 — profil natif événementiel creux (listes des non-nuls) : A/B réel MLP 224→2304→224 écart 0,0, SHA de trace identique au matriciel, rejeu identique ; porte-bloc-fonctionnel.sh verte 4,1 s (P1–P6, 7 tests Rust ciblés, 18 Python P0) ; 1 236 fiches / 1 713 JSON ; 115 portes
+21:54:05
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le SFT R31 (encodage, perte, données négatives/contrôles) pour concevoir la supervision de lecture et le refus conditionné
+
+- **bash** `{"command": "sed -n '1,320p' tools/r31_sft.py", "description": "Read R31 SFT training/eval implementation", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""r31_sft.py — SFT natif et évaluation R31 (jeux bornés / difficiles).
+
+Outil autonome pour entraîner et évaluer un `NativeModel` (ex. q28) sur les
+JSONL R31 (champs `instruction`, `entree`, `sortie`/`cible`, `citation`, `split`).
+Aucun fichier existant n'est modifié ; les critères sont pré-enregistrés dans
+`work/r31-sft/preregistrement.md` avant tout run GPU.
+
+Format exact (octets UTF-8, modèle en octets) :
+  prompt = b"Q: " + instruction + b"\\n" + entree + b"\\nR:"
+  cible  = b" " + sortie + b"\\n"   (espace initial après R:, saut de ligne final)
+La perte est calculée uniquement sur la cible (prompt masqué à -100), y compris
+l'espace initial et le `\\n` final qui apprend l'arrêt. `maxlen` vaut 2048 par
+défaut (q28 a `max_pos=2048`) et ne peut pas dépasser `max_pos`. Si le prompt
+dépasse le budget `maxlen - len(cible)`, il est tronqué en conservant la moitié
+tête et la moitié queue (instruction + fin du contexte/question) ; la cible
+n'est pas tronquée pour maxlen >= 2048 (105 octets max observés).
+
+Évaluation : génération greedy, arrêt sur `\\n` (octet 10 exclu de la réponse),
+`--max-octets` 96 par défaut ; exactitude stricte, contenu (code/entité),
+citati
+… [11622 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '320,560p' tools/r31_sft.py; echo '--- datasets'; python3 - <<'PY'\nimport json,pathlib\nfor f in ['work/hors-ligne-8h/r31-extra57/train-neg-extra.jsonl','work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl','work/r31-ablation/train-neg.jsonl','work/r31-jeux-courts/test.jsonl', … [518 caractères tronqués]`
+
+  ```
+note = noter(ex, sortie)
+        notes.append(note)
+        if (not note["exactitude"] or (est_controles and not note["refus_inconnu"])) and len(details) < 20:
+            details.append({
+                "id": ex.get("id"), "tache": ex.get("tache"),
+                "controle_negatif": ex.get("controle_negatif"),
+                "attendu": champ_sortie(ex).strip()[:160],
+                "obtenu": sortie[:160],
+                "citation_attendue": ex.get("citation", "aucune"),
+                "exactitude": note["exactitude"], "contenu": note["contenu"],
+                "citation": note["citation"], "format": note["format"],
+                "refus_inconnu": note["refus_inconnu"],
+                "code_cible_emis": note["code_cible_emis"],
+                "arret_newline": g["arret_newline"], "nb_octets": g["nb_octets"],
+            })
+    out = {
+        **_stats(notes),
+        "par_tache": {t: _stats([x for x, e in zip(notes, exemples)
+                                  if str(e.get("tache", "")) == t])
+                      for t in TACHES},
+        "arret_newline": sum(1 for g in gens if g["arret_newline"]),
+        "echecs": details,
+    }
+    if est_controles:
+        inconnu_ok 
+… [22025 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib,collections\nfor f in ['work/hors-ligne-8h/r31-extra57/train-neg-extra.jsonl','work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl']:\n print('FILE',f)\n rows=[json.loads(l) for l in open(f)]\n print('n',len(rows),'keys',collections.Counter(tuple( … [1047 caractères tronqués]`
+
+  ```
+FILE work/hors-ligne-8h/r31-extra57/train-neg-extra.jsonl
+--- r31 docs/prereg previous
+# Pré-enregistrement — R31 ablation neg + 127 documents supplémentaires (hors-ligne, 2 graines)
+
+- **Horodatage** : 2026-12-20 11:12 EST (écrit avant génération/training).
+- **Question** : l'ajout de 57 documents neufs a donné 9/24+9/24 (vs 8/24+8/24) et
+  `resumer` contenu 0/6 (citation 3/5) ; doubler environ le volume de documents neufs
+  (générateur local, 132 demandés, graine 20261223, 160 maisons disjointes) améliore-t-il
+  encore l'exactitude/contenu sans casser les contrôles ?
+- **Dispositif hors-ligne** : `tools/r31_docs_extra.py --graine 20261223 --documents 132
+  --jeu-noms long --sortie work/hors-ligne-8h/r31-extra120` (filtre collisions cibles,
+  exclusion des docs à transformation en échec, val/test/contrôles d'origine inchangés),
+  combiné à `work/r31-ablation/train-neg.jsonl` (120) ; `tools/r31_sft.py` q28 142 M,
+  init `work/nuit-26-11/q28.pt`, **800 pas**, lot 4, lr 5e-5, maxlen 1024,
+  **max_octets 112**, `--sans-base`, graines 1 et 2, GPU1 après N2 24k, sorties
+  `work/hors-ligne-8h/r31-extra120/extra120-seed{1,2}.json` ; aucun accès Internet.
+- **Critères primaires inchangés**
+… [5049 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'analyse les échecs R31 extra120 (resumer/contrôles) et la composition des données pour cibler la supervision/refus
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,collections,pathlib\nfor f in ['work/hors-ligne-8h/r31-extra120/extra120-seed1.json','work/hors-ligne-8h/r31-extra120/extra120-seed2.json']:\n d=json.load(open(f)); print('\\n===',f)\n print('test',d['test']['exactitude'],'controles',d['controles']['control … [1326 caractères tronqués]`
+
+  ```
+=== work/hors-ligne-8h/r31-extra120/extra120-seed1.json
+test {'ok': 10, 'n': 24, 'taux': 0.416667} controles {'n': 72, 'inconnu_ok': 71, 'inconnu_taux': 0.986111, 'code_cible_emis': 0, 'controle_negatif_ok': False, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 35, 'code_cible_emis': 0, 'exactitude_ok': 35}}}
+par_tache {'repondre': (2, 3, 6), 'resumer': (0, 0, 4), 'extraire': (2, 2, 2), 'refuser': (6, 6, 6)}
+echecs test (first 12):
+  doc000-repondre | attendu= Le sceau de la maison Dorval porte le code XE-385. (section 1) | obtenu= Le sceau de la maison Dorval porte le code XE-385. (section 3)
+  doc000-resumer | attendu= Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code XE-385. (section 1) | obtenu= Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code LF-197. (section 2)
+  doc000-extraire | attendu= Le sceau de la maison Dorval porte le code XE-385. | obtenu= Le sceau de la maison Dorval porte le code ZH-100.
+  doc001-resumer | attendu= Le document évoque plusieurs récits ; le sceau de la maison Brissac porte le code MA-508. (section 
+… [6152 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat work/hors-ligne-8h/r31-extra120/meta.json | head -80; echo '--- train log tail'; tail -30 work/hors-ligne-8h/r31-extra120/extra120-seed2.log 2>/dev/null; echo '--- N2 progress'; date +%T; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train … [137 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.r31-docs-extra",
+ "version": 1,
+ "graine": 20261223,
+ "documents_demandes": 132,
+ "documents_train": 128,
+ "documents_gardes": 127,
+ "documents_exclus_collision": [],
+ "documents_exclus_echec": [
+  "doc1069"
+ ],
+ "erreurs": {
+  "doc071": "ValueError:gist source != premier bloc pour doc1069-refuser",
+  "doc070": "ValueError:gist source != premier bloc pour doc1068-neg-wrong-gist"
+ },
+ "exemples_positifs": 508,
+ "exemples_negatifs": 253,
+ "taches_positives": {
+  "extraire": 127,
+  "refuser": 127,
+  "repondre": 127,
+  "resumer": 127
+ },
+ "controles_negatifs": {
+  "closed_book": 127,
+  "wrong_gist": 126
+ },
+ "collisions_codes": 0,
+ "collisions_maisons": 0,
+ "sources": {
+  "train": {
+   "sha256": "d1d4b7c679828f7c7291afe3717869430ad3d719a78f8651776a3274983b00ce"
+  },
+  "val": {
+   "sha256": "f22d06378aa01655947a1a074f5a0445d1c32cd9dfc9166180bc1ee6fe74528d"
+  },
+  "test": {
+   "sha256": "e4b2f08a7fe8b553dff864e68ef740aa9ca7eccadc87c79a47b28b4d67e39906"
+  },
+  "controles_negatifs": {
+   "sha256": "30da18c74af71b427581f50b5034ec64664ffa429aebdbbe37a49d025f69c4be"
+  }
+ },
+ "ids": [
+  "doc1000-extraire",
+  "doc1000-neg-closed-book",
+  "doc1000-neg-wrong-gist",
+  "doc1000-
+… [1417 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les usages de `lot_tensors`/`entrainer` avant d'ajouter poids de contenu, poids refus et pénalité des codes hors gist
+
+- **bash** `{"command": "grep -Rni 'lot_tensors\\|r31_sft import\\|from tools.r31_sft\\|entrainer(' tools tests 2>/dev/null | head -40; echo '--- r31 contraste'; sed -n '1,160p' tools/r31_contraste.py; echo '--- tests r31'; ls tools/tests/*r31* 2>/dev/null; echo '--- vocab'; ~/gpu-env/bin/python - <<'PY'\nimpor … [247 caractères tronqués]`
+
+  ```
+tools/audit_drapeaux_harnais.py:39:def entrainer(racine: pathlib.Path, nom: str, drapeaux: list[str], pas: int, graine: int,
+tools/audit_drapeaux_harnais.py:128:        bon, msg = entrainer(racine, nom, drapeaux, a.pas, a.graine, [])
+tools/n4_dessin_b.py:245:def entrainer(banc: Banc, bras: str, train, val, tests, a) -> dict:
+tools/n4_dessin_b.py:728:        r = entrainer(banc, bras, train, val, tests, a)
+tools/udhr_commun.py:85:def entrainer(X_train, y_train, X_test, n_classes, epochs=400, lr=2e-2):
+tools/sonder_udhr.py:141:        pred, top5, modele = entrainer(X[masque_train], y[masque_train], X[masque_test], len(classes))
+tools/style_traducteur.py:93:    pred, top5, _ = entrainer(Xtr, ytr, Xte, 2)
+tools/pas_de_pensee_non_lineaire.py:54:def entrainer(Xtr, Ytr, cache, epochs, lr, graine, tau=0.05, lot=0):
+tools/pas_de_pensee_non_lineaire.py:111:            m, perte = entrainer(Xtr, Ytr, a.cache, a.epochs, 1e-3, graine=1000 + g, lot=a.lot)
+tools/pas_de_pensee_non_lineaire.py:122:            mn, _ = entrainer(Xtr, Ytr[mel], a.cache, a.epochs, 1e-3, graine=2000 + g, lot=a.lot)
+tools/etat_de_plan.py:60:def entrainer(X, C, cache, epochs, lr, graine, lot=64, tau=0.05):
+tools/etat_de_pla
+… [9274 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,re,collections\nrows=[json.loads(l) for l in open('work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl')]\nRE_CODE=re.compile(r'\\b[A-Z]{2}-\\d{3}\\b'); RE_CIT=re.compile(r'\\(section \\d+\\)'); RE_ENT=re.compile(r'maison\\s+[^\\W\\d_][\\w’\\'\\-]*',re.UN … [964 caractères tronqués]`
+
+  ```
+neg 428 taches Counter({'repondre': 277, 'refuser': 151}) ctrl Counter({'None': 175, 'closed_book': 127, 'wrong_gist': 126})
+pos 453 taches Counter({'repondre': 151, 'resumer': 151, 'extraire': 151})
+repondre sortie 'Le sceau de la maison Verneuil porte le code NB-156. (section 7)' content positions 32 of 66
+resumer sortie 'Le document évoque plusieurs récits ; le sceau de la maison Verneuil porte le code NB-156. (section 7)' content positions 32 of 104
+extraire sortie 'Le sceau de la maison Verneuil porte le code NB-156.' content positions 21 of 54
+--- N2 progress
+21:55:58
+pas   1050 · perte 0.9710 · PPL val 2.984 · 772 s
+pas   1100 · perte 1.0539 · PPL val 2.994 · 809 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis les tests `r31_sft` pour préserver l'API avant d'ajouter les poids de contenu et la pénalité de refus
+
+- **bash** `{"command": "sed -n '1,260p' tools/tests/test_r31_sft.py; echo '--- git status'; git status --short | head -10; echo '--- time'; date +%T", "description": "Read R31 SFT tests and check current status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+"""Tests CPU rapides de l'outil SFT/évaluation R31 (`tools/r31_sft.py`).
+
+Couvre : format prompt/cible, masque de perte sur la réponse, troncature
+maxlen, lecture JSONL (`sortie`/`cible`), génération greedy avec arrêt sur
+`\\n`, métriques exactitude/contenu/citation/format/refus, contrôles négatifs,
+JSON strict, CLI de bout en bout sur un tout petit NativeModel et checkpoint
+non entraîné, plus l'intégrité des JSONL R31 difficiles. Aucun GPU.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import tempfile
+import types
+import unittest
+
+import torch
+import torch.nn as nn
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools import r31_sft as rs  # noqa: E402
+from tools.native_model import NativeConfig, NativeModel  # noqa: E402
+
+
+EX_REP = {
+    "id": "t-repondre", "tache": "repondre",
+    "instruction": "Réponds avec citation (section N).",
+    "entree": "Gist :\n\nSection 1. Le sceau de la maison Test porte le code AA-123.\n\nQuestion : code ?",
+    "sortie": "Le sceau de la maison Test porte le code AA-123. (section 1)",
+    "citation": "(section 1)", "split": "test", "code_
+… [12083 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute à `r31_sft.py` la supervision de contenu (poids code/entité/citation) et le refus conditionné (poids négatifs + pénalité des octets de code), avec test dédié
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "offset": 90, "limit": 110}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "offset": 386, "limit": 145}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py</path>
+<type>file</type>
+<content>
+90:     raise KeyError(f"exemple {ex.get('id', '?')}: champ 'sortie' ou 'cible' absent")
+91: 
+92: 
+93: def construire_prompt(ex: dict) -> bytes:
+94:     if "instruction" not in ex or "entree" not in ex:
+95:         raise KeyError(f"exemple {ex.get('id', '?')}: 'instruction'/'entree' requis")
+96:     return ("Q: " + str(ex["instruction"]) + "\n" + str(ex["entree"]) + "\nR:").encode("utf-8")
+97: 
+98: 
+99: def construire_cible(ex: dict) -> bytes:
+100:     return (" " + champ_sortie(ex) + "\n").encode("utf-8")
+101: 
+102: 
+103: def tronquer_prompt(prompt: bytes, budget: int) -> bytes:
+104:     """Tronque un prompt en conservant moitié tête / moitié queue (octets)."""
+105:     if budget <= 0:
+106:         return b""
+107:     if len(prompt) <= budget:
+108:         return prompt
+109:     tete = budget // 2
+110:     queue = budget - tete
+111:     if tete == 0:
+112:         return prompt[-queue:]
+113:     return prompt[:tete] + prompt[-queue:]
+114: 
+115: 
+116: def construire_exemple(ex: dict, maxlen: int = 2048) -> tuple[list[int], int]:
+117:     """Retourne (ids prompt+cible, n_q) avec 
+… [3991 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py</path>
+<type>file</type>
+<content>
+386: def main(argv: list[str] | None = None) -> int:
+387:     ap = argparse.ArgumentParser(description="SFT natif + évaluation R31")
+388:     ap.add_argument("--train", default=str(TRAIN_DEFAUT))
+389:     ap.add_argument("--val", default=str(VAL_DEFAUT))
+390:     ap.add_argument("--test", default=str(TEST_DEFAUT))
+391:     ap.add_argument("--controles", default=str(CONTROLES_DEFAUT))
+392:     ap.add_argument("--init", default=str(INIT_DEFAUT))
+393:     ap.add_argument("--pas", type=int, default=800)
+394:     ap.add_argument("--lot", type=int, default=4)
+395:     ap.add_argument("--lr", type=float, default=1e-4)
+396:     ap.add_argument("--maxlen", type=int, default=2048)
+397:     ap.add_argument("--seed", type=int, default=1)
+398:     ap.add_argument("--device", default="auto", help="auto | cpu | cuda")
+399:     ap.add_argument("--json", default=str(JSON_DEFAUT))
+400:     ap.add_argument("--sortie", default=str(SORTIE_DEFAUT))
+401:     ap.add_argument("--max-octets", type=int, default=96)
+402:     ap.add_argument("--lot-eval", type=int, default=16)
+403:     ap.add_argument("--l
+… [6408 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les paramètres exacts du run extra120 (jeux test/contrôles) avant de coder et lancer la supervision/refus R31
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['work/hors-ligne-8h/r31-extra120/extra120-seed2.json','work/hors-ligne-8h/r31-extra120/extra120-seed1.json']:\n d=json.load(open(f)); print(f); print(json.dumps(d['parametres'],ensure_ascii=False,indent=1))\nPY\nls -l work/r31-jeux-difficiles/tes … [438 caractères tronqués]`
+
+  ```
+work/hors-ligne-8h/r31-extra120/extra120-seed2.json
+{
+ "init": "work/nuit-26-11/q28.pt",
+ "train": "work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl",
+ "val": "work/r31-jeux-courts/val.jsonl",
+ "test": "work/r31-jeux-courts/test.jsonl",
+ "controles": "work/r31-jeux-courts/controles_negatifs.jsonl",
+ "pas": 800,
+ "lot": 4,
+ "lr": 5e-05,
+ "maxlen": 1024,
+ "max_pos": 2048,
+ "seed": 2,
+ "device": "cuda",
+ "max_octets": 112,
+ "lot_eval": 16,
+ "limite": null,
+ "eval_seulement": false,
+ "parametres_modele": 141935400,
+ "nb_paires_train": 881,
+ "nb_paires_test": 24,
+ "nb_controles": 72,
+ "nb_paires_val": 24
+}
+work/hors-ligne-8h/r31-extra120/extra120-seed1.json
+{
+ "init": "work/nuit-26-11/q28.pt",
+ "train": "work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl",
+ "val": "work/r31-jeux-courts/val.jsonl",
+ "test": "work/r31-jeux-courts/test.jsonl",
+ "controles": "work/r31-jeux-courts/controles_negatifs.jsonl",
+ "pas": 800,
+ "lot": 4,
+ "lr": 5e-05,
+ "maxlen": 1024,
+ "max_pos": 2048,
+ "seed": 1,
+ "device": "cuda",
+ "max_octets": 112,
+ "lot_eval": 16,
+ "limite": null,
+ "eval_seulement": false,
+ "parametres_modele": 141935400,
+ "nb_paires_train": 881,
+ "nb_paires_test": 24,
+ "nb_controles":
+… [717 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'implémente les poids de contenu/refus et la pénalité des codes hors gist dans `r31_sft.py`, avec options CLI et test CPU
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "def lot_tensors(exemples: list[dict], maxlen: int, device: str):\n    \"\"\"Construit x et y (y=-100 hors réponse) pour un lot d'exemples.\"\"\"\n    ex = [construire_exemple(e, maxlen=maxlen) for e in e … [3389 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "def entrainer(m, data: list[dict], pas: int, lot: int, lr: float, maxlen: int,\n              device: str, seed: int = 1, log_tous: int = 0) -> dict:\n    if not data and pas > 0:\n        raise ValueErr … [4398 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "    ap.add_argument(\"--sans-base\", action=\"store_true\",\n                    help=\"ne pas évaluer le checkpoint initial avant entraînement\")\n    ap.add_argument(\"--log-tous\", type=int, default=0 … [1504 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "            \"max_octets\": a.max_octets, \"lot_eval\": a.lot_eval,\n            \"limite\": a.limite, \"eval_seulement\": bool(a.eval_seulement),", "new_string": "            \"max_octets\": a.max_octet … [255 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "        train_meta = entrainer(m, train_rows, a.pas, a.lot, a.lr, a.maxlen, device,\n                               seed=a.seed, log_tous=a.log_tous)\n        data[\"entrainement\"] = {\n            \"pa … [922 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py", "content": "\"\"\"Tests CPU rapides de la supervision de contenu et du refus conditionné R31.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\nimport unittest\n\nimport torch\ … [4045 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "~/gpu-env/bin/python -m unittest tools.tests.test_r31_supervision tools.tests.test_r31_sft 2>&1 | tail -12", "description": "Run R31 supervision and existing R31 SFT tests", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+FAIL: test_lot_poids_aligne_sur_y (tools.tests.test_r31_supervision.TestR31Supervision.test_lot_poids_aligne_sur_y)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py", line 64, in test_lot_poids_aligne_sur_y
+    self.assertTrue(bool((w[0][y[0] != -100] > 2.0).any()))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.043s
+
+FAILED (failures=1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Le test attend `>2` alors que le poids contenu vaut 2 ; je corrige l'assertion et relance
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py", "old_string": "        x, y, ex, w = rs.lot_tensors_poids([EX_POS, EX_NEG], maxlen=2048, device=\"cpu\",\n                                           poids_contenu=2.0, poids_refus=3.0)\n        self. … [645 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "~/gpu-env/bin/python -m unittest tools.tests.test_r31_supervision tools.tests.test_r31_sft 2>&1 | tail -6", "description": "Rerun R31 supervision tests", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+{"json": "/tmp/tmpgaumv7qr/base.json", "sortie": null, "test_exactitude": "0/2", "controles_inconnu": "0/2", "duree_s": 0.046}
+.......
+----------------------------------------------------------------------
+Ran 11 tests in 1.584s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Je pré-enregistre le run R31 supervision/refus (poids contenu 2×, refus 2×, pénalité code 0,1), puis je le lance sur GPU1 (2 graines)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-supervision.md", "content": "# Pré-enregistrement — R31 supervision de lecture + refus conditionné (2 graines, hors-ligne)\n\n- **Horodatage** : 2026-12-20 22:00 EST (écrit avant lancement).\n- **Question** … [2355 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-r31-supervision.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_supervision.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/autonomie-1220/r31-supervision; mkdir -p \" … [852 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_r31_supervision.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job r31-supervision --res \"gpu1=exclusive,cpu1=4,ram=30\" --prio 1 --eta 30 --note \"R31 supervision 2 graines GPU1\" 2>&1 | tail -3; nohup bash work/autonomie-1220/lancer_r31_supervision.sh > work/aut … [535 caractères tronqués]`
+
+  ```
+✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / r31-supervision
+     ⚠ GPU sur NUMA 0 : les fils du GPU devraient être réservés sur cpu0
+pid=1789853
+r31 supervision 2026-12-20 21:58:06
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   1250 · perte 1.0385 · PPL val 3.003 · 920 s
+pas   1300 · perte 1.0273 · PPL val 3.008 · 957 s
+21:58:14
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le pré-enregistrement et le lanceur N1 24k (suite du checkpoint 16k) pendant que R31 et N2 tournent
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['reports/n1-40k-20x-16k-seed2.json','reports/n1-40k-20x-16k.json']:\n d=json.load(open(f)); print('\\n===',f); print('keys',list(d.keys()));\n for k in ('dispositif','parametres','commande','resultats','question','prereg'):\n  if k in d: print(k, … [582 caractères tronqués]`
+
+  ```
+=== reports/n1-40k-20x-16k-seed2.json
+keys ['schema', 'version', 'date', 'ligne', 'verdict', 'question', 'prereg', 'dispositif', 'resultats', 'controles', 'conclusion', 'limites', 'prochaine_action']
+dispositif {'init': 'work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt', 'train': 'work/n1-naturel-20x/train_mix20.jsonl', 'pas': 16000, 'lot': 4, 'lr': 1e-05, 'seed': 2, 'maxlen': 300, 'duree_s': 3110.6, 'checkpoint': 'work/nuit-1218/n1-16k-seed2/q28_nat10_40k_20x_16k_seed2.pt', 'checkpoint_sha256': '726e20aaa5010bc80c8c90059b5ecdb14dc278c57372960327e18eea8749da62', 'gpu': '0', 'eval_max_octets': 320}
+resultats {'seed2_16k': {'reel64': {'n': 61, 'exact': 18, 'exact_taux': 0.2951, 'parse': 61, 'parse_taux': 1.0, 'f1_faits': 0.56}, 'naturel': {'n': 300, 'exact': 45, 'exact_taux': 0.15, 'parse': 300, 'parse_taux': 1.0, 'f1_faits': 0.4332}, 'externe': {'n': 500, 'exact': 53, 'exact_taux': 0.106, 'parse': 499, 'parse_taux': 0.998, 'f1_faits': 0.417}, 'template_random': {'n': 200, 'exact': 199, 'exact_taux': 0.995, 'parse': 200, 'parse_taux': 1.0, 'f1_faits': 0.9945}, 'template_lexical': {'n': 200, 'exact': 192, 'exact_taux': 0.96, 'parse': 200, 'parse_taux': 1.0, 'f1_faits': 0.9738}}, 's
+… [7582 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat work/hors-ligne-8h/prereg-n1-16k.md 2>/dev/null; echo '--- N1 16k report files / commands'; grep -n 'Mesure\\|commande\\|eval' reports/rapport-n1-40k-20x-16k-seed2.md | head -20; ls work/nuit-1218/n1-16k-seed2/ | sed -n '1,30p'; echo '--- N1 model checkpoint paths'; ls -l work/nuit- … [227 caractères tronqués]`
+
+  ```
+# Pré-enregistrement — N1 20× contrôle 16 000 pas (≈ 0,98 époque, graine 1)
+
+- **Horodatage** : 2026-12-20 10:42 EST (écrit avant lancement).
+- **Question** : doubler les pas du 20× (8 000 → 16 000 pas, ≈ 0,49 → 0,98 époque, même
+  mélange 64 911 et même init 32k) améliore-t-il l'exactitude réelle et la F1, ou
+  sur-apprend-il ? Les 2 graines 8k donnent 16/61 F1 0,5225 et 14/61 F1 0,5165.
+- **Dispositif** : `tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_continue_mix_32000.pt
+  --train work/n1-naturel-20x/train_mix20.jsonl --pas 16000 --lr 1e-5 --seed 1 --device cuda
+  --maxlen 300` ; sortie `work/nuit-1218/n1-16k/q28_nat10_40k_20x_16k.pt` ; mêmes 5 évals
+  que seed1/seed2 8k (`test_reel_64`, `corpus_naturel/test`, `test_externe`,
+  `corpus_grand/test_{random,lexical}`), max_octets 320, greedy ; GPU0 après R31 extra ;
+  **aucun accès Internet**.
+- **Critère** : primaire de réplication N1 20× : exact réel ≥ 14/61 **ou** littérature >
+  42/300 avec gabarits ≥ 90 % et parse 61/61 ; secondaire : gain vs 8k seed1 (16/61,
+  F1 0,5225) et seed2 (14/61, F1 0,5165) et vs 3 graines 40k 45k (14,33 ± 1,53 ; F1
+  0,4935) ; si dégradation, négatif nommé (sur-apprentissage ou épo
+… [1513 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le pré-enregistrement et le lanceur N1 24k (suite du checkpoint 16k, 8 000 pas + 5 évals) pour démarrer dès que GPU1 est libre
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n1-24k.md", "content": "# Pré-enregistrement — N1 20× contrôle 24 000 pas (suite 16k seed1, ~1,47 époques)\n\n- **Horodatage** : 2026-12-20 22:05 EST (écrit avant lancement).\n- **Question** : poursuivre le con … [1813 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n1-24k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n1_24k.sh", "content": "#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/autonomie-1220/n1-24k; mkdir -p \"$D\"\nPY=~/gpu-env … [1934 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n1_24k.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "date +%T; echo '--- R31'; cat work/autonomie-1220/r31-supervision/status.log; tail -4 work/autonomie-1220/r31-supervision/seed1.log 2>/dev/null; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train.log; echo '--- gpu'; nvidia-smi … [195 caractères tronqués]`
+
+  ```
+21:59:11
+--- R31
+r31 supervision 2026-12-20 21:58:06
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+pas 100/800 · perte -0.4647 · 51.5s
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   1350 · perte 0.9097 · PPL val 2.998 · 994 s
+pas   1400 · perte 1.0336 · PPL val 3.016 · 1031 s
+--- gpu
+0, 7772 MiB, 100 %
+1, 8243 MiB, 99 %
+  ```
+
+### 🤖 Assistant
+
+⏵ La pénalité R31 utilisait `logsumexp` brut (perte négative) ; j'arrête le run, la remplace par la masse de probabilité code `p_code ≥ 0`, teste et relance
+
+- **bash** `{"command": "pgrep -af 'r31_sft.py|lancer_r31_supervision' | head -10; pkill -f 'lancer_r31_supervision.sh' 2>/dev/null; pkill -f 'r31_sft.py' 2>/dev/null; sleep 3; pgrep -af 'r31_sft.py|lancer_r31_supervision' | head -5; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,nohe … [138 caractères tronqués]`
+
+  ```
+1789853 bash work/autonomie-1220/lancer_r31_supervision.sh
+1789858 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --max-octets 112 --lot-eval 16 --sans-base --device cuda --seed 1 --poids-contenu 2.0 --poids-refus 2.0 --penalite-code-negatif 0.1 --sortie work/autonomie-1220/r31-supervision/q28-r31-supervision-seed1.pt --json work/autonomie-1220/r31-supervision/seed1.json
+1790612 bash -c pgrep -af 'r31_sft.py|lancer_r31_supervision' | head -10; pkill -f 'lancer_r31_supervision.sh' 2>/dev/null; pkill -f 'r31_sft.py' 2>/dev/null; sleep 3; pgrep -af 'r31_sft.py|lancer_r31_supervision' | head -5; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader; date +%T
+[killed by signal: SIGTERM]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py", "old_string": "                    pen = torch.logsumexp(lg_t[:, cm], dim=-1).mean()\n                    perte = perte + float(penalite_code_negatif) * pen\n                    pen_val = float(pen.detach())", "new_str … [445 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r31_sft.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py", "old_string": "        for p in meta[\"pertes\"]:\n            self.assertIn(\"penalite_code_negatif\", p)\n            self.assertIn(\"perte_ce\", p)\n            self.assertTrue(torch.isfinite(torc … [380 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_r31_supervision.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie que le run R31 est bien arrêté (sans toucher N2), puis je relance après test de la pénalité corrigée
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | awk '/r31_sft|r31-supervision/ && !/awk/ {print}'; echo '--- gpu procs'; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -1 work/autonomie-1220/n2-large-4 … [154 caractères tronqués]`
+
+  ```
+1789858    3217       01:32 /home/stephane/gpu-env/bin/python tools/r31_sft.py --train work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl --val work/r31-jeux-courts/val.jsonl --test work/r31-jeux-courts/test.jsonl --controles work/r31-jeux-courts/controles_negatifs.jsonl --init work/nuit-26-11/q28.pt --pas 800 --lot 4 --lr 5e-5 --maxlen 1024 --max-octets 112 --lot-eval 16 --sans-base --device cuda --seed 1 --poids-contenu 2.0 --poids-refus 2.0 --penalite-code-negatif 0.1 --sortie work/autonomie-1220/r31-supervision/q28-r31-supervision-seed1.pt --json work/autonomie-1220/r31-supervision/seed1.json
+--- gpu procs
+1772412, /home/stephane/gpu-env/bin/python, 6662 MiB
+1789858, /home/stephane/gpu-env/bin/python, 8350 MiB
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   1400 · perte 1.0336 · PPL val 3.016 · 1031 s
+21:59:38
+  ```
+
+- **bash** `{"command": "~/gpu-env/bin/python -m unittest tools.tests.test_r31_supervision tools.tests.test_r31_sft 2>&1 | tail -6", "description": "Run R31 supervision tests after penalty fix", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+{"json": "/tmp/tmp2wbp3tpl/base.json", "sortie": null, "test_exactitude": "0/2", "controles_inconnu": "0/2", "duree_s": 0.057}
+.......
+----------------------------------------------------------------------
+Ran 11 tests in 1.583s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ J'arrête le PID R31 invalide (1789858), nettoie sa sortie, puis relance les 2 graines avec la pénalité corrigée
+
+- **bash** `{"command": "kill 1789858 2>/dev/null; sleep 3; ps -p 1789858 -o pid,stat,cmd 2>/dev/null || true; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader; D=/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/r31-supervision; ls -la \"$D\"; rm -f \"$D\"/se … [602 caractères tronqués]`
+
+  ```
+PID STAT CMD
+1772412, /home/stephane/gpu-env/bin/python, 6662 MiB
+total 8
+drwxr-xr-x. 1 stephane stephane  38 20 déc 21:58 .
+drwxr-xr-x. 1 stephane stephane 578 20 déc 21:59 ..
+-rw-r--r--. 1 stephane stephane 118 20 déc 21:59 seed1.log
+-rw-r--r--. 1 stephane stephane  36 20 déc 21:58 status.log
+pid=1790809
+r31 supervision 2026-12-20 21:59:52
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+22:00:00
+  ```
+
+### 🤖 Assistant
+
+⏵ Je regarde `tools/native_model.py` pour voir si un modèle complet fonctionnel peut être exporté et comparé sans ambiguïté pendant les runs GPU
+
+- **bash** `{"command": "grep -n 'class NativeModel\\|def forward\\|bloc_fonctionnel\\|exporter_drvm\\|ffn\\|dense' tools/native_model.py | head -80; echo '--- R31/N2'; date +%T; cat work/autonomie-1220/r31-supervision/status.log; tail -3 work/autonomie-1220/r31-supervision/seed1.log 2>/dev/null; tail -2 work/a … [176 caractères tronqués]`
+
+  ```
+50:    def forward(self, x):
+78:        self.ffn = SparseFFN(cfg)
+80:    def forward(self, x):
+93:        return x + self.ffn(self.ln2(x))
+96:class NativeModel(nn.Module):
+119:    def forward(self, ids, pos_debut: int = 0, canal=None):
+142:    def forward_jusqua(self, ids, n_blocs: int, pos_debut: int = 0, canal=None):
+181:    Séparé de `exporter_drvm` pour que `tools/drvm_listes.py` écrive le MÊME graphe
+221:def exporter_drvm(modele: NativeModel, chemin: str, placement: str = "local",
+--- R31/N2
+22:00:52
+r31 supervision 2026-12-20 21:59:52
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+pas 100/800 · perte 0.1565 · 52.6s
+pas   1450 · perte 0.9969 · PPL val 3.031 · 1068 s
+pas   1500 · perte 1.0551 · PPL val 3.002 · 1105 s
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml 2>&1 | tail -6; ~/gpu-env/bin/python -m unittest tools.tests.test_r31_supervision tools.tests.test_r31_sft 2>&1 | tail -4", "description": "Run full Rust tests and R31 tests while GPU jobs run", "timeoutMs": 300000, "workdir": " … [49 caractères tronqués]`
+
+  ```
+test materiel::tests::detection_coherente ... ok
+test engine::tests_gemm::gemm_bat_le_matvec ... ok
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.480s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 seed1 tourne (perte 0,1565 au pas 100), N2 40k au pas 1500 ; j'attends la fin de seed1 puis je lance N1 24k dès libération de GPU1
+
+- **bash** `{"command": "sleep 300; date +%T; echo '--- R31'; cat work/autonomie-1220/r31-supervision/status.log; tail -6 work/autonomie-1220/r31-supervision/seed1.log 2>/dev/null; echo '--- N2'; cat work/autonomie-1220/n2-large-40k/status.log; tail -2 work/autonomie-1220/n2-large-40k/train.log; echo '--- GPU'; … [221 caractères tronqués]`
+
+  ```
+22:06:28
+--- R31
+r31 supervision 2026-12-20 21:59:52
+pas 200/800 · perte 0.2854 · 106.2s
+pas 300/800 · perte 0.1537 · 160.4s
+pas 400/800 · perte 0.0213 · 214.1s
+pas 500/800 · perte 0.1022 · 266.9s
+pas 600/800 · perte 0.2344 · 320.3s
+pas 700/800 · perte 0.0001 · 374.4s
+--- N2
+sft large 40k 2026-12-20 21:41:47
+pas   1900 · perte 1.0393 · PPL val 3.024 · 1401 s
+pas   1950 · perte 1.0572 · PPL val 3.006 · 1438 s
+--- GPU
+0, 7768 MiB, 100 %
+1, 8355 MiB, 99 %
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 seed1 entraînement presque fini (700/800) ; j'attends son évaluation et le lancement de seed2
+
+- **bash** `{"command": "sleep 360; date +%T; echo '--- R31 status'; cat work/autonomie-1220/r31-supervision/status.log; echo '--- seed1 tail'; tail -8 work/autonomie-1220/r31-supervision/seed1.log 2>/dev/null; echo '--- seed2'; tail -3 work/autonomie-1220/r31-supervision/seed2.log 2>/dev/null; echo '--- seed1  … [268 caractères tronqués]`
+
+  ```
+22:12:33
+--- R31 status
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+--- seed1 tail
+pas 400/800 · perte 0.0213 · 214.1s
+pas 500/800 · perte 0.1022 · 266.9s
+pas 600/800 · perte 0.2344 · 320.3s
+pas 700/800 · perte 0.0001 · 374.4s
+pas 800/800 · perte 0.0995 · 427.8s
+checkpoint sauvé: work/autonomie-1220/r31-supervision/q28-r31-supervision-seed1.pt
+évaluation finale...
+{"json": "work/autonomie-1220/r31-supervision/seed1.json", "sortie": "work/autonomie-1220/r31-supervision/q28-r31-supervision-seed1.pt", "test_exactitude": "10/24", "controles_inconnu": "72/72", "duree_s": 713.579}
+--- seed2
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+--- seed1 json?
+total 554520
+-rw-r--r--. 1 stephane stephane 567787035 20 déc 22:07 q28-r31-supervision-seed1.pt
+-rw-r--r--. 1 stephane stephane     26503 20 déc 22:11 seed1.json
+-rw-r--r--. 1 stephane stephane       704 20 déc 22:11 seed1.log
+-rw-r--r--. 1 stephane stephane        80 20 déc 22:11 seed2.log
+-rw-r--r--. 1 stephane stephane        67 20 déc 22:11 status.log
+--- N2
+pas   2450 · perte 1.0122 · PPL val 2.982 · 1808 s
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 seed1 : 10/24 et contrôles 72/72 (refus conditionné corrige le code hors gist) ; j'analyse le contenu par tâche en attendant seed2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/autonomie-1220/r31-supervision/seed1.json'))\nprint('test',d['test']['exactitude'],'controles',d['controles']['controles'])\nprint('par_tache',{k:(v['exactitude']['ok'],v['contenu']['ok'],v['citation']['ok'],v['format']['ok']) for k, … [516 caractères tronqués]`
+
+  ```
+test {'ok': 10, 'n': 24, 'taux': 0.416667} controles {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (2, 3, 3, 6), 'resumer': (0, 0, 3, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+codes_test 18 0
+failures:
+  doc000-repondre | att= Le sceau de la maison Dorval porte le code XE-385. (section 1) | got= Le sceau de la maison Dorval porte le code XE-385. (section 3)
+  doc000-resumer | att= Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code XE-385. (section 1) | got= Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code MA-338. (section 2)
+  doc000-extraire | att= Le sceau de la maison Dorval porte le code XE-385. | got= Le sceau de la maison Dorval porte le code MG-482.
+  doc001-resumer | att= Le document évoque plusieurs récits ; le sceau de la maison Brissac porte le code MA-508. (section 10) | got= Le document évoque plusieurs récits ; le sceau de la maison Ma
+… [1654 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'examine `native_model.py` (SparseFFN/export DRVM) pendant seed2 pour évaluer une intégration P0 modèle complet faisable
+
+- **bash** `{"command": "sed -n '1,190p' tools/native_model.py; echo '--- export'; sed -n '190,290p' tools/native_model.py", "description": "Read native_model architecture and DRVM exporter", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+#!/usr/bin/env python3
+"""native_model.py — `drave-n0`, le modèle natif du programme N.
+
+Ce n'est pas un Qwen3-MoE : c'est un graphe de blocs en **octets**, avec
+attention locale, FFN creux routé, sorties précoces, cellule de pensée et pont.
+Le modèle est petit (12 M) : c'est un **banc de mécanismes**, pas un assistant.
+
+Le fichier définit l'architecture, l'export DRVM et les tests de forme. Il ne
+prétend pas que l'entraînement est fait : N1.2 reste à mesurer.
+"""
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from tools.drvm import TensorSpec, write_drvm
+
+
+@dataclass
+class NativeConfig:
+    vocab: int = 256
+    d_model: int = 224
+    n_blocks: int = 6
+    n_heads: int = 4
+    expert_hidden: int = 288
+    n_experts: int = 8
+    top_k: int = 2
+    kwta: float = 0.25
+    window: int = 256
+    max_pos: int = 2048
+    thought_steps: int = 2
+    early_blocks: tuple[int, ...] = (1, 3, 5)  # 0-based : après 2, 4, 6
+    rsn_dim: int = 120
+
+
+class SparseFFN(nn.Module):
+    def __init__(self, cfg: NativeConfig):
+        super().__init__()
+        self.cfg = cfg
+        self.rou
+… [10262 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- r31 seed2 progress'; tail -3 work/autonomie-1220/r31-supervision/seed2.log; echo '--- N2 progress'; date +%T; tail -1 work/autonomie-1220/n2-large-40k/train.log; echo '--- drvm en_gguf refus'; grep -n 'bloc fonctionnel non exécuté\\|bloc fonctionnel' drave-core/src/drvm.rs dra … [152 caractères tronqués]`
+
+  ```
+--- r31 seed2 progress
+entraînement: 881 exemples, 800 pas, lot 4, lr 5e-05, maxlen 1024, device cuda
+pas 100/800 · perte 0.1543 · 52.7s
+--- N2 progress
+22:13:11
+pas   2500 · perte 0.9774 · PPL val 3.019 · 1845 s
+--- drvm en_gguf refus
+drave-core/src/drvm.rs:159:/// Contrat structuré d'un bloc fonctionnel, lu et validé au chargement.
+drave-core/src/drvm.rs:478:    /// `Some(contrat)` pour un bloc fonctionnel (surface seule exposée).
+drave-core/src/drvm.rs:1084:    /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont
+drave-core/src/drvm.rs:1097:            Ok(_) => panic!("le moteur natif a accepté un bloc fonctionnel non branché"),
+drave-core/src/drvm.rs:1099:        assert!(e.contains("bloc fonctionnel non exécuté par le moteur natif : b0"), "{e}");
+drave-core/src/drvm.rs:1104:            Ok(_) => panic!("la conversion GGUF a accepté un bloc fonctionnel non branché"),
+drave-core/src/drvm.rs:1106:        assert!(e2.contains("bloc fonctionnel non exécuté par la conversion GGUF : b0"), "{e2}");
+drave-core/src/drvm.rs:1119:        assert!(!e3.contains("bloc fonctionnel"), "{e3}");
+drave-core/src/drvm.rs:1129:        // exécuter un bloc fonctionnel (surface seul
+… [777 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'étudie la CLI `--drvm-forward`/`--drvm-pas-hex` pour comparer un modèle complet Rust avec FFN fonctionnel à une référence Python dense
+
+- **bash** `{"command": "sed -n '650,760p' drave-core/src/main.rs; echo '--- search tests native forward'; grep -n 'drvm-forward\\|drvm-pas-hex\\|drvm-forward' -A30 drave-core/src/main.rs | head -80; echo '--- R31 seed2'; tail -3 work/autonomie-1220/r31-supervision/seed2.log; date +%T", "description": "Inspect  … [103 caractères tronqués]`
+
+  ```
+let suivant = logits.iter().enumerate()
+                .max_by(|a, b| a.1.partial_cmp(b.1).unwrap()).map(|(i, _)| i as u8).unwrap_or(32);
+            ids.push(suivant);
+            let pos = ids.len() - 1;
+            let envoye = if desync && pos == 0 { 1 } else { pos };
+            s.write_all(&(envoye as u32).to_le_bytes()).unwrap();
+            let h = nat.pas_amont(suivant as u32, pos, &mut ca, k);
+            for v in &h { s.write_all(&v.to_le_bytes()).unwrap(); }
+            s.read_exact(&mut st).unwrap();
+            if st[0] != 1 {
+                eprintln!("[split] REFUS : position désynchronisée");
+                std::process::exit(4);
+            }
+            for v in logits.iter_mut() { s.read_exact(&mut b4).unwrap(); *v = f32::from_le_bytes(b4); }
+        }
+        for b in ids { print!("{:02x}", b); }
+        println!();
+        return;
+    }
+    if args[1] == "--drvm-serve-aval" {
+        let f = args.get(2).cloned().unwrap_or_default();
+        let k: usize = args.get(3).and_then(|x| x.parse().ok()).unwrap_or(0);
+        let port: u16 = args.get(4).and_then(|x| x.parse().ok()).unwrap_or(7101);
+        let d = drvm::Drvm::open(&f).expect("DRVM");
+        let nat 
+… [8031 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant seed2, j'implémente l'intégration P0 au modèle complet : `Native::open` charge un bloc fonctionnel `b{i}` et `Native::ffn` exécute sa pile dense, avec CLI de logits
+
+- **bash** `{"command": "grep -n 'Native {\\|self.ffn(\\|fn ffn\\|struct Native\\|pub fn open' drave-core/src/native.rs; echo '--- names state'; python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.'); from tools import drvm\nwith drvm.read_drvm('work/n2h/base-prepropre.drvm') as d:\n ns=sorted(d.tensors)\n print( … [276 caractères tronqués]`
+
+  ```
+74:pub struct Native {
+87:impl Native {
+88:    pub fn open(d: &Drvm) -> Result<Self, ErreurDrvm> {
+171:        Ok(Native { cfg, poids, impls, routes, appels_ffn: AtomicUsize::new(0),
+250:    fn ffn(&self, x: &[f32], b: usize, p: Profil) -> Vec<f32> {
+354:                let f = self.ffn(&z2, b, p);
+395:impl Native {
+456:            let f = self.ffn(&z2, b, p);
+691:impl Native {
+--- names state
+--- R31 seed2
+22:14:48
+pas 200/800 · perte 0.3194 · 106.3s
+pas 300/800 · perte 0.1230 · 160.7s
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm.py", line 466, in read_drvm
+    f = p.open("rb")
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/n2h/base-prepropre.drvm'
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs", "offset": 78, "limit": 115}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs", "offset": 245, "limit": 30}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs</path>
+<type>file</type>
+<content>
+78:     impls: Vec<Profil>,
+79:     /// Les routes conditionnelles déclarées par le manifeste.
+80:     routes: Vec<RouteExec>,
+81:     // N3.3c — compteurs de sparsité réelle, remis à zéro à chaque chargement.
+82:     appels_ffn: AtomicUsize,
+83:     experts_actifs: AtomicUsize,
+84:     canaux_actifs: AtomicUsize,
+85: }
+86: 
+87: impl Native {
+88:     pub fn open(d: &Drvm) -> Result<Self, ErreurDrvm> {
+89:         // Première règle du contrat `bloc_fonctionnel` au chargeur : le moteur
+90:         // natif n'exécute pas encore un bloc fonctionnel. Ses seules couches
+91:         // exposées sont la surface (`surface_entree`/`surface_sortie`), la trace
+92:         // interne est interdite par défaut et le profil actif est connu du
+93:         // manifeste (profils `matriciel`/`natif`, distincts des profils moteur
+94:         // `defaut`/`bloque`/`flou`/`court`). Refuser nommément plutôt que
+95:         // d'ignorer le contrat en silence.
+96:         for b in &d.blocs {
+97:             if let Some(bf) = &b.bloc_fonctionnel {
+98:                 if bf.surface_seule() {
+99:   
+… [5961 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs</path>
+<type>file</type>
+<content>
+245:         let v = x.iter().map(|z| (z - m) * (z - m)).sum::<f32>() / n;
+246:         let inv = 1.0 / (v + 1e-5).sqrt();
+247:         (0..x.len()).map(|i| (x[i] - m) * inv * w[i] + b[i]).collect()
+248:     }
+249: 
+250:     fn ffn(&self, x: &[f32], b: usize, p: Profil) -> Vec<f32> {
+251:         let c = &self.cfg;
+252:         self.appels_ffn.fetch_add(1, Ordering::Relaxed);
+253:         let rout = self.matvec(p, &format!("blocks.{b}.ffn.router.weight"),
+254:                               &format!("blocks.{b}.ffn.router.bias"), x, c.n_experts);
+255:         let mut idx: Vec<usize> = (0..c.n_experts).collect();
+256:         idx.sort_by(|&a, &z| rout[z].partial_cmp(&rout[a]).unwrap());
+257:         idx.truncate(c.top_k);
+258:         self.experts_actifs.fetch_add(idx.len(), Ordering::Relaxed);
+259:         let mx = idx.iter().map(|&e| rout[e]).fold(f32::NEG_INFINITY, f32::max);
+260:         let ex: Vec<f32> = idx.iter().map(|&e| (rout[e] - mx).exp()).collect();
+261:         let se: f32 = ex.iter().sum();
+262:         let g = self.matvec(p, &format!("blocks.{b}.ffn.gate.w
+… [854 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'intègre le bloc fonctionnel dans `Native::open`/`Native::ffn` (remplacement dense FFN d'un bloc `b{i}`), avec CLI `--drvm-forward-hex` et test de non-régression
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs", "old_string": "    impls: Vec<Profil>,\n    /// Les routes conditionnelles déclarées par le manifeste.\n    routes: Vec<RouteExec>,", "new_string": "    impls: Vec<Profil>,\n    /// Bloc fonctionnel surface (pr … [300 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs", "old_string": "    pub fn open(d: &Drvm) -> Result<Self, ErreurDrvm> {\n        // Première règle du contrat `bloc_fonctionnel` au chargeur : le moteur\n        // natif n'exécute pas encore un bloc fonctionnel … [4603 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs", "old_string": "        Ok(Native { cfg, poids, impls, routes, appels_ffn: AtomicUsize::new(0),\n                    experts_actifs: AtomicUsize::new(0), canaux_actifs: AtomicUsize::new(0) })", "new_string": "   … [189 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs", "old_string": "    fn ffn(&self, x: &[f32], b: usize, p: Profil) -> Vec<f32> {\n        let c = &self.cfg;\n        self.appels_ffn.fetch_add(1, Ordering::Relaxed);", "new_string": "    fn ffn(&self, x: &[f32], … [528 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/native.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs", "old_string": "    /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont\n    /// seules les couches de surface sont exposées (trace interne interdite,\n    /// profil actif connu) est refu … [3101 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs": file has not been read — read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "    if args[1] == \"--drvm-forward\" {\n        let f = match args.get(2) { Some(f) => f.clone(), None => { eprintln!(\"--drvm-forward attend un DRVM\"); std::process::exit(2); } };\n        let pr … [2537 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml 2>&1 | tail -8; cargo build --release --manifest-path drave-core/Cargo.toml 2>&1 | tail -3; echo '--- R31 seed2'; date +%T; tail -2 work/autonomie-1220/r31-supervision/seed2.log; cat work/autonomie-1220/r31-supervision/status.lo … [168 caractères tronqués]`
+
+  ```
+failures:
+    drvm::tests::le_moteur_refuse_un_bloc_fonctionnel_non_branche
+
+test result: FAILED. 180 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `--bin drave`
+
+warning: `drave-core` (bin "drave") generated 79 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 58.50s
+--- R31 seed2
+22:17:21
+pas 500/800 · perte 0.0983 · 267.6s
+pas 600/800 · perte 0.2653 · 321.2s
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis puis mets à jour le test DRVM de la garde Native (intégration acceptée, GGUF toujours refusé), et je compile
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs", "offset": 1084, "limit": 45}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs</path>
+<type>file</type>
+<content>
+1084:     /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont
+1085:     /// seules les couches de surface sont exposées (trace interne interdite,
+1086:     /// profil actif connu) est refusé nommément par le moteur natif et par la
+1087:     /// conversion GGUF tant que le contrat n'est pas branché. Un bloc ordinaire
+1088:     /// reste accepté par le moteur natif (comportement inchangé).
+1089:     #[test]
+1090:     fn le_moteur_refuse_un_bloc_fonctionnel_non_branche() {
+1091:         let d = std::env::temp_dir().join("drave_drvm_bf_moteur.bin");
+1092:         let bf_ok = r#"{"surface":{"entree":"surface","sortie":"rsn"},"profils":["matriciel","natif"],"profil_actif":"matriciel","couches":[{"nom":"h0","activation":"relu"},{"nom":"h1"}],"surface_exposee":["surface_entree","surface_sortie"],"trace":{"surface":true,"interne":false},"tolerance":0.0001}"#;
+1093:         std::fs::write(&d, entete(VERSION, &manifeste_graphe(&graphe_bf(bf_ok)))).unwrap();
+1094:         let m = Drvm::open(&d).expect("DRVM valide");
+1095:         let e = match crate::native:
+… [2060 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs", "old_string": "    /// Première règle moteur/chargeur sur le contrat : un bloc fonctionnel dont\n    /// seules les couches de surface sont exposées (trace interne interdite,\n    /// profil actif connu) est refu … [3101 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cargo test --release --manifest-path drave-core/Cargo.toml 2>&1 | tail -5; echo '--- R31 seed2'; date +%T; cat work/autonomie-1220/r31-supervision/status.log; tail -4 work/autonomie-1220/r31-supervision/seed2.log 2>/dev/null", "description": "Run Rust tests after functional block Native … [97 caractères tronqués]`
+
+  ```
+test engine::tests_gemm::gemm_bat_le_matvec ... ok
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+--- R31 seed2
+22:18:14
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+pas 400/800 · perte 0.0060 · 214.6s
+pas 500/800 · perte 0.0983 · 267.6s
+pas 600/800 · perte 0.2653 · 321.2s
+pas 700/800 · perte 0.0002 · 375.4s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le mapping `NativeModel`/DRVM et compile le binaire avec `--drvm-forward-hex` pendant que seed2 finit
+
+- **bash** `{"command": "~/gpu-env/bin/python - <<'PY'\nimport sys,torch\nsys.path.insert(0,'.')\nfrom tools import drvm\nfrom tools.native_model import NativeConfig,NativeModel\nwith drvm.read_drvm('work/n2h/base-prepropre.drvm') as d:\n arch=d.manifest['model']['architecture']\n cfg=NativeConfig(**{k:(tuple(v … [728 caractères tronqués]`
+
+  ```
+build_pid=1814538
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm.py", line 466, in read_drvm
+    f = p.open("rb")
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'work/n2h/base-prepropre.drvm'
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige le chemin (`work/n2h/base-propre.drvm`), lance le mapping et vérifie si seed2 est fini pour démarrer N1 24k
+
+- **bash** `{"command": "ls work/n2h/ | head; ~/gpu-env/bin/python - <<'PY'\nimport sys,torch\nsys.path.insert(0,'.')\nfrom tools import drvm\nfrom tools.native_model import NativeConfig,NativeModel\nwith drvm.read_drvm('work/n2h/base-propre.drvm') as d:\n arch=d.manifest['model']['architecture']\n cfg=NativeCo … [883 caractères tronqués]`
+
+  ```
+agrege.py
+A-propre-g1.json
+A-propre-g1.log
+A-propre-g1.out
+A-propre-g1.pt
+A-propre-g2.json
+A-propre-g2.log
+A-propre-g2.out
+A-propre-g2.pt
+A-propre-g3.json
+params model 127 tensors 126 missing ['embed_canal.weight'] 1 unexpected [] 0
+--- R31
+22:18:38
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+pas 500/800 · perte 0.0983 · 267.6s
+pas 600/800 · perte 0.2653 · 321.2s
+pas 700/800 · perte 0.0002 · 375.4s
+--- build
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+    PID STAT     ELAPSED CMD
+1814538 Sl         00:09 /home/stephane/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo build --release --manifest-path drave-core/Cargo.toml
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris `tools/bloc_fonctionnel_modele.py` (variante DRVM modèle complet avec bloc fonctionnel FFN dense + référence Python) et son test
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", "content": "#!/usr/bin/env python3\n\"\"\"bloc_fonctionnel_modele.py — intégration P0 au modèle complet (`Native::open`).\n\nConstruit une variante DRVM du modèle `drave-n0` (`work/n2h/base-propre.drvm` … [10718 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je nettoie le tool modèle complet, vérifie le build et l'état de seed2 pour lancer N1 24k
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/bloc_fonctionnel_modele.py'); t=p.read_text()\nt=t.replace('SOURCE = RACINE / \"work/n2h/base-prepropre.drvm\"\\nSOURCE = RACINE / \"work/n2h/base-propre.drvm\"','SOURCE = RACINE / \"work/n2h/base-propre.drvm\"')\nt=t.replace('''   … [1739 caractères tronqués]`
+
+  ```
+tool nettoyé
+--- build
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+    PID STAT
+1814538 Sl
+-rwxr-xr-x. 1 stephane stephane 3610656 20 déc 22:17 drave-core/target/release/drave
+--- R31
+22:19:19
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+pas 700/800 · perte 0.0002 · 375.4s
+pas 800/800 · perte 0.0815 · 429.0s
+checkpoint sauvé: work/autonomie-1220/r31-supervision/q28-r31-supervision-seed2.pt
+évaluation finale...
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie le binaire `--drvm-forward-hex` et lance le test d'intégration modèle complet
+
+- **bash** `{"command": "./drave-core/target/release/drave --drvm-forward-hex 2>&1 | head -2; echo rc:${PIPESTATUS[0]}; tail -5 /tmp/build-native-bf.log; ps -p 1814538 -o pid,stat,etime 2>/dev/null || true; date +%T", "description": "Check release binary support for drvm-forward-hex", "workdir": "/home/stephane … [35 caractères tronqués]`
+
+  ```
+--drvm-forward-hex attend un DRVM
+rc:2
+2115 |         ids: mut ids, ids_file, prompt, n: n_new, temp, top_p, topk, rep_pen, hist,
+     |         ^^^^^^^^^^^^ help: use shorthand field pattern: `mut ids`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+    PID STAT     ELAPSED
+1814538 Sl         00:59
+22:19:28
+  ```
+
+- **bash** `{"command": "sleep 120; date +%T; cat work/autonomie-1220/r31-supervision/status.log; tail -5 work/autonomie-1220/r31-supervision/seed2.log 2>/dev/null; echo '--- N2'; tail -1 work/autonomie-1220/n2-large-40k/train.log", "description": "Wait for R31 seed2 evaluation completion", "timeoutMs": 140000, … [62 caractères tronqués]`
+
+  ```
+22:21:28
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+pas 600/800 · perte 0.2653 · 321.2s
+pas 700/800 · perte 0.0002 · 375.4s
+pas 800/800 · perte 0.0815 · 429.0s
+checkpoint sauvé: work/autonomie-1220/r31-supervision/q28-r31-supervision-seed2.pt
+évaluation finale...
+--- N2
+pas   3200 · perte 0.9554 · PPL val 3.012 · 2363 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance la comparaison modèle complet (variante DRVM b0 fonctionnel vs référence Python dense) pendant la fin de seed2
+
+- **bash** `{"command": "time python3 tools/bloc_fonctionnel_modele.py --comparer --json work/autonomie-1220/modele-complet.json 2>&1 | tail -50; echo rc:${PIPESTATUS[0]}; date +%T", "description": "Run full-model functional block integration comparison", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB … [26 caractères tronqués]`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 230, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 218, in main
+    r = comparer_modele_complet(source=a.source, binaire=a.binaire,
+                                sortie=a.sortie)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 172, in comparer_modele_complet
+    base_rust = rust_logits(binaire, source, prompt)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 158, in rust_logits
+    v = struct.unpack("<f", struct.pack("<I", int(h, 16)))[0]
+                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+struct.error: 'I' format requires 0 <= number <= 4294967295
+rc:1
+22:21:35
+[stderr]
+
+real	0m1,122s
+user	0m0,953s
+sys	0m0,171s
+  ```
+
+### 🤖 Assistant
+
+⏵ Le hex de `--drvm-forward-hex` est concaténé sans espaces ; je parse par blocs de 8 et relance la comparaison
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", "old_string": "    hexs = out.strip().split()\n    vals = []\n    for h in hexs:\n        v = struct.unpack(\"<f\", struct.pack(\"<I\", int(h, 16)))[0]\n        vals.append(float(v))\n    return vals",  … [342 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **bash** `{"command": "time python3 tools/bloc_fonctionnel_modele.py --comparer --json work/autonomie-1220/modele-complet.json 2>&1 | tail -50; echo rc:${PIPESTATUS[0]}; date +%T; echo '--- R31'; cat work/autonomie-1220/r31-supervision/status.log; tail -3 work/autonomie-1220/r31-supervision/seed2.log 2>/dev/n … [146 caractères tronqués]`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 230, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 218, in main
+    r = comparer_modele_complet(source=a.source, binaire=a.binaire,
+                                sortie=a.sortie)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 172, in comparer_modele_complet
+    base_rust = rust_logits(binaire, source, prompt)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", line 158, in rust_logits
+    v = struct.unpack("<f", struct.pack("<I", int(h, 16)))[0]
+                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+struct.error: 'I' format requires 0 <= number <= 4294967295
+rc:1
+22:21:44
+--- R31
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+pas 800/800 · perte 0.0815 · 429.0s
+checkpoint sauvé: work/autonomie-1220/r31-supervision/q28-r31-supervision-seed2.pt
+évaluation finale...
+[stderr]
+
+real	0m1,218s
+user	0m0,948s
+sys	0m0,176s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je relis le bloc de parsing hex puis corrige et relance ; seed2 finit son évaluation
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", "offset": 150, "limit": 18}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py</path>
+<type>file</type>
+<content>
+150: 
+151: def rust_logits(binaire: str | Path, modele: str | Path, prompt: str) -> list[float]:
+152:     rc, out, err = lancer(binaire, ["--drvm-forward-hex", str(modele), prompt])
+153:     if rc != 0:
+154:         raise RuntimeError(f"Rust --drvm-forward-hex code {rc} : {err.strip()}")
+155:     hexs = out.strip().split()
+156:     vals = []
+157:     for h in hexs:
+158:         v = struct.unpack("<f", struct.pack("<I", int(h, 16)))[0]
+159:         vals.append(float(v))
+160:     return vals
+161: 
+162: 
+163: def comparer_modele_complet(source: str | Path = SOURCE,
+164:                             binaire: str | Path = BINAIRE,
+165:                             sortie: str | Path = SORTIE_VARIANTE,
+166:                             prompt: str = "Le chat dort. La cle est bleue.") -> dict[str, Any]:
+167:     if not Path(binaire).exists():
+
+(Showing lines 150-167 of 230. Use offset=168 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py", "old_string": "    hexs = out.strip().split()\n    vals = []\n    for h in hexs:\n        v = struct.unpack(\"<f\", struct.pack(\"<I\", int(h, 16)))[0]\n        vals.append(float(v))\n    return vals",  … [342 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "time python3 tools/bloc_fonctionnel_modele.py --comparer --json work/autonomie-1220/modele-complet.json 2>&1 | tail -50; echo rc:${PIPESTATUS[0]}; date +%T; echo '--- R31'; cat work/autonomie-1220/r31-supervision/status.log; tail -4 work/autonomie-1220/r31-supervision/seed2.log 2>/dev/n … [166 caractères tronqués]`
+
+  ```
+"schema": "drave.bloc-fonctionnel-modele-complet",
+ "version": 1,
+ "ok": true,
+ "binaire": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/target/release/drave",
+ "source": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm",
+ "source_sha256": "4577eb03fd3b8db7138f4b6ebe62fd2772b1109d4dd27d2a0bb7f47b34ffe880",
+ "variante": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bloc-fonctionnel-moteur/base-propre-bf-modele.drvm",
+ "variante_sha256": "6916584b50168a4912e9d0ad2478074d9000dc2b4ce7f6e830d8839efa90ec35",
+ "variante_octets": 51418204,
+ "bloc": "b0",
+ "profil_actif": "matriciel",
+ "dimensions_ffn": [
+  224,
+  2304,
+  224
+ ],
+ "tenseurs_ajoutes": [
+  "bf.b0.ffn_up.weight",
+  "bf.b0.ffn_up.bias",
+  "bf.b0.ffn_down.weight",
+  "bf.b0.ffn_down.bias"
+ ],
+ "prompt": "Le chat dort. La cle est bleue.",
+ "prompt_octets": 31,
+ "logits_n": 256,
+ "ecart_base_rust_python_max": 9.5367431640625e-06,
+ "ecart_base_rust_python_moyen": 1.7690472304821014e-06,
+ "ecart_variante_rust_python_max": 9.5367431640625e-06,
+ "ecart_variante_rust_python_moyen": 1.7510901670902967e-06,
+ "ecart_variante_vs_base_rust_max": 3.202136278152466,
+ "ecart_variante_vs_base_rust_
+… [705 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ L'intégration modèle complet est validée : variante b0 fonctionnelle vs référence dense Python, écart max 9,5e-6 (même que la base) ; j'ajoute le test et vérifie seed2 pour lancer N1
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py", "old_string": "from tools.bloc_fonctionnel_exec import (\n    BINAIRE, SOURCE_MLP, ab_reel, charger_mlp_reel, ecrire_drvm_executable,\n    ecrire_drvm_reel, executer_reference, lancer,\n) … [259 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py", "old_string": "    @unittest.skipUnless(SOURCE_MLP.exists(), \"DRVM réel base-propre absent\")\n    def test_outil_ab_reel_rapport(self):", "new_string": "    @unittest.skipUnless(SOURCE_ … [998 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_bloc_fonctionnel_executable.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_bloc_fonctionnel_executable 2>&1 | tail -6; echo '--- R31'; date +%T; cat work/autonomie-1220/r31-supervision/status.log; tail -3 work/autonomie-1220/r31-supervision/seed2.log 2>/dev/null; ls work/autonomie-1220/r31-supervision/.done 2>/dev/null || t … [226 caractères tronqués]`
+
+  ```
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 6.093s
+
+OK
+--- R31
+22:22:29
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+pas 800/800 · perte 0.0815 · 429.0s
+checkpoint sauvé: work/autonomie-1220/r31-supervision/q28-r31-supervision-seed2.pt
+évaluation finale...
+--- N2
+pas   3250 · perte 1.0512 · PPL val 3.029 · 2400 s
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de seed2 (≈22:24) pour lancer N1 24k sur GPU1, puis je rédige la fiche P0 modèle complet
+
+- **bash** `{"command": "sleep 100; date +%T; cat work/autonomie-1220/r31-supervision/status.log; tail -4 work/autonomie-1220/r31-supervision/seed2.log 2>/dev/null; ls work/autonomie-1220/r31-supervision/.done 2>/dev/null || true; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheade … [134 caractères tronqués]`
+
+  ```
+22:24:14
+r31 supervision 2026-12-20 21:59:52
+seed1 rc=0 2026-12-20 22:11:48
+seed2 rc=0 2026-12-20 22:23:44
+pas 800/800 · perte 0.0815 · 429.0s
+checkpoint sauvé: work/autonomie-1220/r31-supervision/q28-r31-supervision-seed2.pt
+évaluation finale...
+{"json": "work/autonomie-1220/r31-supervision/seed2.json", "sortie": "work/autonomie-1220/r31-supervision/q28-r31-supervision-seed2.pt", "test_exactitude": "8/24", "controles_inconnu": "71/72", "duree_s": 713.718}
+work/autonomie-1220/r31-supervision/.done
+1772412, /home/stephane/gpu-env/bin/python, 6662 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 seed2 fini (8/24, 71/72) : résultat mitigé ; je libère GPU1, lance N1 24k, puis j'analyse R31 et la fiche P0 modèle complet
+
+- **bash** `{"command": "python3 tools/ressources.py --release --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job r31-supervision 2>&1 | tail -2; python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job n1-24k --res \"gpu1=exclusive,cpu1=4,ram=40\" --prio 1 --eta 65 --note \"N1 … [1058 caractères tronqués]`
+
+  ```
+✅ libéré : 1 réservation(s) de 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / r31-supervision
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / n1-24k
+     ⚠ GPU sur NUMA 0 : les fils du GPU devraient être réservés sur cpu0
+pid=1824408
+sft n1 24k 2026-12-20 22:24:22
+
+ work/autonomie-1220/r31-supervision/seed1.json test {'ok': 10, 'n': 24, 'taux': 0.416667} ctrl {'n': 72, 'inconnu_ok': 72, 'inconnu_taux': 1.0, 'code_cible_emis': 0, 'controle_negatif_ok': True, 'par_type': {'closed_book': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}, 'wrong_gist': {'n': 36, 'inconnu_ok': 36, 'code_cible_emis': 0, 'exactitude_ok': 36}}}
+par_tache {'repondre': (2, 3, 3, 6), 'resumer': (0, 0, 3, 6), 'extraire': (2, 2, 2, 2), 'refuser': (6, 6, 6, 6)}
+ctrl echecs []
+test echecs
+  doc000-repondre | att= Le sceau de la maison Dorval porte le code XE-385. (section 1) | got= Le sceau de la maison Dorval porte le code XE-385. (section 3)
+  doc000-resumer | att= Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code XE-385. (section 1) | got= Le document évoque plusieurs récits ; le sceau de la maison Dorval porte le code MA-338. (section 2)
+  doc000-extraire | att
+… [3417 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rédige la fiche/JSON P0 modèle complet (Native::open + variante b0, écart 9,5e-6) et mets à jour docs/compteurs, puis je committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nm=json.load(open('work/autonomie-1220/modele-complet.json'))\nout={\n 'objet':'integration P0 du bloc fonctionnel au modele complet : Native::open + Native::ffn, variante b0 dense vs reference Python',\n 'question':'un modele complet avec un bloc f … [4316 caractères tronqués]`
+
+  ```
+json ok 4266
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-modele-complet.md", "content": "# P0 — intégration `Native::open` au modèle complet : variante `b0` à FFN fonctionnel dense, logits Rust vs Python à 9,5e-6\n\n**Ligne A (P0)** · **Verdict** : ✅ **intégrat … [3885 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-modele-complet.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# README\np=pathlib.Path('reports/README.md'); t=p.read_text(); t=t.replace('[`P0 natif`](rapport-bloc-fonctionnel-porte-natif.md).','[`P0 natif`](rapport-bloc-fonctionnel-porte-natif.md), [`P0modele`](rapport-bloc-fonctionnel-modele-complet.md).'); p.w … [4217 caractères tronqués]`
+
+  ```
+docs P0 modele ok
+2800 reports/README.md
+Python 3.13.18
+22:25:42
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour `en-cours`/plan (1 237/1 714, P0 modèle complet), valide, puis committe l'intégration P0 `Native::open`
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace('**Mis à jour : 2026-12-20, 21 h 55 HNE (P0 profils matriciel+natif + porte 115 ; 1 236 fiches / 1 713 JSON)**','**Mis à jour : 2026-12-20, 22 h 30 HNE (P0 intégration Native:: … [5166 caractères tronqués]`
+
+  ```
+en-cours · 1681 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **P0 exécutable/natif/porte/modèle — fait 20/12** : profils 
+  revue de documentation · 1237 fiche(s) · 1714 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 7158 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 94 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-20)
+=== PORTE P0 — BLOC FONCTIONNEL (P1–P6) ===
+PORTE TENUE : P1 équivalence (matriciel==réf, natif==matriciel) · P2 surface seule · P3 trace/rejeu DRVF v4 SHA identique · P4 substitution · P5 refus nommés · P6 non-fuite ; 7 tests Rust ciblés, 19 tests Python P0
+✅ porte bloc fonctionnel verte
+--- N1
+pas 500 · perte 0.0241 · 78s
+pas 600 · perte 0.0653 · 93s
+--- N2
+pas   3550 · perte 0.9875 · PPL val 3.006 · 2622 s
+22:26:12
+  ```
+
+### 🤖 Assistant
+
+⏵ Je raccourcis la puce P0 ≤80 mots, valide et committe l'intégration `Native::open` au modèle complet
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"- **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel` dense et `natif` événementiel creux, trace/rejeu DRVF v4 de surface SHA identique, refus nommés, **porte-bloc-f … [2447 caractères tronqués]`
