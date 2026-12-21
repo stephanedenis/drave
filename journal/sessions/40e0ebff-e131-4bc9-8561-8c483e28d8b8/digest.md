@@ -52753,3 +52753,65 @@ pas   3550 · perte 0.9875 · PPL val 3.006 · 2622 s
 ⏵ Je raccourcis la puce P0 ≤80 mots, valide et committe l'intégration `Native::open` au modèle complet
 
 - **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"- **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel` dense et `natif` événementiel creux, trace/rejeu DRVF v4 de surface SHA identique, refus nommés, **porte-bloc-f … [2447 caractères tronqués]`
+
+  ```
+en-cours · 1664 mots · 7 sections · 2 session(s) · 7 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1237 fiche(s) · 1714 JSON · 166 doc(s) · 115 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+ 30 files changed, 2834 insertions(+), 89 deletions(-)
+ create mode 100644 reports/bloc-fonctionnel-modele-complet.json
+ create mode 100644 reports/rapport-bloc-fonctionnel-modele-complet.md
+ create mode 100644 tools/bloc_fonctionnel_modele.py
+RC:0
+To github.com:stephanedenis/drave.git
+   a019f8480..e219fed83  s/v7 -> s/v7
+PUSH:0
+## s/v7...origin/s/v7
+ M tools/r31_sft.py
+?? tools/tests/test_r31_supervision.py
+22:30:21
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ R31 supervision : seed1 10/24 72/72, seed2 8/24 71/72 (typo `inconnnu`, 0 code cible) — mitigé ; je rédige la fiche/JSON et mets à jour roadmap/en-cours
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\ns1=json.load(open('work/autonomie-1220/r31-supervision/seed1.json'))\ns2=json.load(open('work/autonomie-1220/r31-supervision/seed2.json'))\nb1=json.load(open('work/hors-ligne-8h/r31-extra120/extra120-seed1.json'))\nb2=json.load(open('work/hors-lign … [5071 caractères tronqués]`
+
+  ```
+json ok 4976
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-supervision.md", "content": "# R31 supervision de lecture + refus conditionné — seed1 10/24 72/72, seed2 8/24 71/72 (typo), resumer 0/6 : mitigé, pas de gain reproductible\n\n**Ligne R (R31)** · **Verdict** : ⚠️ **mit … [3671 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-supervision.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour README/roadmap R/capacités/en-cours pour le résultat R31 mitigé (1 238/1 715), puis je valide et committe
+
+- **bash** `{"command": "grep -n 'R31' docs/pilotage/roadmap-r-lecteur.md docs/pilotage/capacites.md docs/pilotage/manques.md | head -20; echo '--- README line'; grep -n 'P0modele\\|Les fiches du 17/12' reports/README.md | head -5; echo '--- en-cours R lines'; grep -n 'R31\\|Prochaine action\\|1237\\|22 h 30' d … [158 caractères tronqués]`
+
+  ```
+docs/pilotage/roadmap-r-lecteur.md:3:> **Résumé.** Le lecteur v0 est solide (R0.1–R0.3, R0.6, R0.7, R4.1–R4.3) ; la fenêtre native reste un point isolé (R1.2-1024) ; R2/R3 ne sont mesurés que sur bancs synthétiques (R21/R22/R31) et R3 reste sous le seuil ; R4.4 attend des scans réels avec vérité humaine ; R5 attend R3/B10.3. Détail : [`archive/etat-detail-2026-12-19.md`](../archive/etat-detail-2026-12-19.md) ; acquis : [`capacites.md`](capacites.md) ; manques : [`manques.md`](manques.md).
+docs/pilotage/roadmap-r-lecteur.md:19:- [R21](../../reports/rapport-r21-table-entites-seed2.md) · [R22](../../reports/rapport-r22-memoire-episodique.md) · [R31](../../reports/rapport-r31-sft-court-seed2.md)
+docs/pilotage/capacites.md:13:| **Lecteur (R)** | R0.1 graphe de document 51 pages, fidélité 1,000 ; R0.2 contrôleur 1,000 à 30 % ; R0.3 banc 249 questions ; R0.6 pipeline 12/20, 9/10 refus ; R0.7 couche linguistique ; R1.2-1024 **2,6256** (point isolé) ; R4.1 tableaux 996 cellules, R4.2 code 294 fichiers/24/24, R4.3 maths 32 formules/10/10, R4.4 simulé (scans réels manquants) ; **prototypes** : R21 table 30/30 (2 graines), gist 93,3 %, gist160 46,7 %, filtre 2 graines 88,3 % ; R22 relecture 29
+… [7475 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mets à jour README/roadmap R/capacités/manques/en-cours/plan pour R31 mitigé et corrige « 114 portes »→115, puis je committe
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\n# README\np=pathlib.Path('reports/README.md'); t=p.read_text()\nt=t.replace('## Les fiches du 17/12','## Fiches du 17/12')\nt=t.replace('[`P0modele`](rapport-bloc-fonctionnel-modele-complet.md).','[`P0modele`](rapport-bloc-fonctionnel-modele-complet.md) … [6602 caractères tronqués]`

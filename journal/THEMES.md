@@ -297,7 +297,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-17](2026-12-17/modele.md) | `97,6 ms` · `2,26 s` |
 | [2026-12-18](2026-12-18/modele.md) | — |
 | [2026-12-19](2026-12-19/modele.md) | `21 %` · `1,33 %` · `83,5 %` · `3,25 µs` |
-| [2026-12-20](2026-12-20/modele.md) | — |
+| [2026-12-20](2026-12-20/modele.md) | `51,4 Mo` |
 
 ### `moteur` — Moteur : chargement, calcul, listes, quantification
 

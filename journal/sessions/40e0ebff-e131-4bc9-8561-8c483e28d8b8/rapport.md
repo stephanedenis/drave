@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 61.0 h |
+| Durée | 61.1 h |
 | Tours | 25 |
-| Messages | 1893 |
-| Appels d'outils | 2548 |
-| Fichiers touchés | 175 |
-| Commandes | 1641 |
+| Messages | 1896 |
+| Appels d'outils | 2552 |
+| Fichiers touchés | 176 |
+| Commandes | 1644 |
 | Sous-agents | 76 |
-| Commits | 72 |
+| Commits | 73 |
 | Compactages de contexte | 5 |
 
 ## Objectifs déclarés
@@ -1063,7 +1063,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 
 ### Tour 25 — continue jusqu'à 8h demain en mode autonome
 
-*135 appels d'outils.* Actions notables :
+*139 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect full model DRVM and Native engine structure for P0 integration
@@ -1079,11 +1079,11 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/prereg-n2-large-40k.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/autonomie-1220/lancer_n2_large_40k.sh`
 - bash — Claim GPU0 and launch N2 40k training in background
-- … et 113 autres
+- … et 117 autres
 
 **Synthèse produite :**
 
-⏵ Je raccourcis la puce P0 ≤80 mots, valide et committe l'intégration `Native::open` au modèle complet
+⏵ Je mets à jour README/roadmap R/capacités/manques/en-cours/plan pour R31 mitigé et corrige « 114 portes »→115, puis je committe
 
 ## 3. Travail accompli
 
@@ -1266,6 +1266,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_fonctionnel_modele.py` | 1 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-fonctionnel-modele-complet.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r31-supervision.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -1388,7 +1389,7 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 1601 autres
+- … et 1604 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1608,4 +1609,5 @@ Le **premier profil exécutable** du contrat `bloc_fonctionnel` est branché dan
 - P0 EXÉCUTABLE — profil matriciel dense Rust : tenseurs bf.<bloc>.<couche> (f32), CLI --drvm-bloc-executer/--drvm-bloc-rejouer, trace/rejeu DRVF v4 de surface (S
 - P0 NATIF + PORTE 115 — profil natif événementiel creux (listes des non-nuls) : A/B réel MLP 224→2304→224 écart 0,0, SHA de trace identique au matriciel, rejeu i
 - P0 MODÈLE COMPLET — Native::open/Native::ffn intègrent un bloc fonctionnel b0 (FFN dense ffn_up/ffn_down, tenseurs bf.b0.*) ; variante DRVM 51,4 Mo, 256 logits 
+- R31 SUPERVISION + REFUS CONDITIONNÉ — contenu 2x, refus 2x, pénalité p_code 0,1 : seed1 10/24 72/72 0 code cible (corrige le code hors gist), seed2 8/24 71/72 (
 

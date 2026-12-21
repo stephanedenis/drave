@@ -34514,3 +34514,35 @@ Host rig gw-b856d
     LogLevel ERROR
   ```
 
+### 🤖 Assistant
+
+⏵ Inspection de l’alimentation du rig (rails 3.3V, PCIe, IPMI/sensors)
+
+- **bash** `{"command": "ssh rig 'echo ===host; hostnamectl 2>/dev/null | head -5; echo ===lspci; lspci 2>/dev/null | head -30; echo ===sensors; sensors 2>/dev/null | head -60; echo ===hwmon; for h in /sys/class/hwmon/hwmon*; do echo $h $(cat $h/name 2>/dev/null); done 2>/dev/null; echo ===ipmi; which ipmitool  … [194 caractères tronqués]`
+
+  ```
+===host
+ Static hostname: gw-b856d
+       Icon name: computer-desktop
+         Chassis: desktop 🖥️
+      Machine ID: 27ee3356093419e7ff7b2b94db75a2ee
+         Boot ID: a78b030a96db4818a6598aa42d8d3ac3
+===lspci
+00:00.0 Host bridge: Intel Corporation 4th Gen Core Processor DRAM Controller (rev 06)
+00:01.0 PCI bridge: Intel Corporation Xeon E3-1200 v3/4th Gen Core Processor PCI Express x16 Controller (rev 06)
+00:02.0 VGA compatible controller: Intel Corporation Xeon E3-1200 v3/4th Gen Core Processor Integrated Graphics Controller (rev 06)
+00:03.0 Audio device: Intel Corporation Xeon E3-1200 v3/4th Gen Core Processor HD Audio Controller (rev 06)
+00:14.0 USB controller: Intel Corporation 8 Series/C220 Series Chipset Family USB xHCI (rev 05)
+00:16.0 Communication controller: Intel Corporation 8 Series/C220 Series Chipset Family MEI Controller #1 (rev 04)
+00:1b.0 Audio device: Intel Corporation 8 Series/C220 Series Chipset High Definition Audio Controller (rev 05)
+00:1f.0 ISA bridge: Intel Corporation B85 Express LPC Controller (rev 05)
+00:1f.3 SMBus: Intel Corporation 8 Series/C220 Series Chipset Family SMBus Controller (rev 05)
+01:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd
+… [1232 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Signalement utilisateur : module AOC mesure 2,68 V côté carte vs 3,25 V côté NIC ; question alimentation/riser 3,3 V
+
+- **ask_user_question** `{"questions": [{"id": "cards_33v_power", "header": "Alimentation 3,3 V des cartes", "question": "Découverte importante : le module AOC lit sa tension d'alimentation à 2,68 V côté carte (0x68c1), alors qu'il lit 3,25 V côté NIC (0x7f00) ; la spec QSFP+ exige 3,135–3,465 V. Ça expliquerait tout (DAC p … [766 caractères tronqués]`

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1234 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1235 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1062,6 +1062,7 @@
 | [rapport-r31-sft-court-seed2.md](rapport-r31-sft-court-seed2.md) | Rapport — R31 SFT court graine 2 (réplication, 800 pas, maxlen 1 024) : run GPU |
 | [rapport-r31-sft-court.md](rapport-r31-sft-court.md) | Rapport — SFT R31 court (jeux ≤ 1 024 octets, maxlen 1 024) : résultat du run GPU |
 | [rapport-r31-sft.md](rapport-r31-sft.md) | Rapport — SFT natif R31 (étape 1/1b/difficile) : résultat du run GPU |
+| [rapport-r31-supervision.md](rapport-r31-supervision.md) | R31 supervision de lecture + refus conditionné — seed1 10/24 72/72, seed2 8/24 71/72 (typo), resumer 0/6 : mitigé, pas de gain reproductible |
 | [rapport-r31-variante.md](rapport-r31-variante.md) | R31 — variante gelée `repondre→inconnu` : le négatif est net (contrôles 19/72 et 31/72) |
 | [rapport-r41-bloc-tableaux.md](rapport-r41-bloc-tableaux.md) | R4.1 — le bloc tableaux : 996 cellules, 802 exactes à leur place, le texte plat rate 3/3 |
 | [rapport-r42-bloc-code.md](rapport-r42-bloc-code.md) | R4.2 — le bloc code : 294 fichiers, 453 038 nœuds, 24/24 extraits exécutés |

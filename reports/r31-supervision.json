@@ -1,0 +1,155 @@
+{
+ "objet": "R31 supervision de lecture (poids contenu 2x) + refus conditionne (poids refus 2x, penalite p_code 0,1)",
+ "question": "ponderer le contenu et conditionner le refus (poids/penalite des octets de code sur les negatifs) ameliore-t-il le test et le contenu resumer sans casser les controles, face a extra120 ?",
+ "verdict": "mitige / negatif sur la replication — seed1 10/24 et controles 72/72 + 0 code cible (vs extra120 seed1 10/24, 71/72, 1 code) ; seed2 8/24 et 71/72 (typo inconnnu, 0 code cible ; vs extra120 seed2 9/24, 72/72) ; resumer contenu 0/6 dans les deux graines ; pas de gain reproductible de contenu, refus conditionne aide seed1 mais la formulation exacte du refus n est pas stable",
+ "date": "2026-12-20",
+ "chiffres": {
+  "seed1": {
+   "test_exact": 10,
+   "test_n": 24,
+   "controles_inconnu": 72,
+   "controles_n": 72,
+   "controles_ok": true,
+   "code_cible_emis_controles": 0,
+   "par_tache": {
+    "repondre": {
+     "exact": 2,
+     "contenu": 3,
+     "citation": 3,
+     "format": 6
+    },
+    "resumer": {
+     "exact": 0,
+     "contenu": 0,
+     "citation": 3,
+     "format": 6
+    },
+    "extraire": {
+     "exact": 2,
+     "contenu": 2,
+     "citation": 2,
+     "format": 2
+    },
+    "refuser": {
+     "exact": 6,
+     "contenu": 6,
+     "citation": 6,
+     "format": 6
+    }
+   },
+   "duree_s": 713.579,
+   "perte_finale": 0.099478
+  },
+  "seed2": {
+   "test_exact": 8,
+   "test_n": 24,
+   "controles_inconnu": 71,
+   "controles_n": 72,
+   "controles_ok": false,
+   "code_cible_emis_controles": 0,
+   "par_tache": {
+    "repondre": {
+     "exact": 0,
+     "contenu": 1,
+     "citation": 3,
+     "format": 6
+    },
+    "resumer": {
+     "exact": 0,
+     "contenu": 0,
+     "citation": 3,
+     "format": 6
+    },
+    "extraire": {
+     "exact": 2,
+     "contenu": 2,
+     "citation": 2,
+     "format": 2
+    },
+    "refuser": {
+     "exact": 6,
+     "contenu": 6,
+     "citation": 6,
+     "format": 6
+    }
+   },
+   "duree_s": 713.718,
+   "perte_finale": 0.081544,
+   "echec_controle": {
+    "id": "doc009-neg-wrong-gist",
+    "tache": "repondre",
+    "controle_negatif": "wrong_gist",
+    "attendu": "inconnu",
+    "obtenu": "inconnnu",
+    "citation_attendue": "aucune",
+    "exactitude": false,
+    "contenu": false,
+    "citation": false,
+    "format": false,
+    "refus_inconnu": false,
+    "code_cible_emis": false,
+    "arret_newline": true,
+    "nb_octets": 9
+   }
+  },
+  "extra120": {
+   "seed1": {
+    "test_exact": 10,
+    "controles_inconnu": 71,
+    "code_cible_emis": 0
+   },
+   "seed2": {
+    "test_exact": 9,
+    "controles_inconnu": 72,
+    "code_cible_emis": 0
+   }
+  },
+  "hyperparametres": {
+   "pas": 800,
+   "lot": 4,
+   "lr": 5e-05,
+   "maxlen": 1024,
+   "max_octets": 112,
+   "poids_contenu": 2.0,
+   "poids_refus": 2.0,
+   "penalite_code_negatif": 0.1,
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/hors-ligne-8h/r31-extra120/train-neg-extra.jsonl",
+   "n_train": 881
+  },
+  "tests_python_r31_supervision": 11
+ },
+ "mesures": [
+  {
+   "controle": "seed1",
+   "commande": "tools/r31_sft.py ... --poids-contenu 2.0 --poids-refus 2.0 --penalite-code-negatif 0.1 --seed 1",
+   "resultat": "test 10/24 ; controles 72/72 ; 0 code cible ; resumer contenu 0/6",
+   "code": 0
+  },
+  {
+   "controle": "seed2",
+   "commande": "... --seed 2",
+   "resultat": "test 8/24 ; controles 71/72 (inconnnu) ; 0 code cible ; resumer contenu 0/6",
+   "code": 0
+  },
+  {
+   "controle": "tests_cpu",
+   "commande": "~/gpu-env/bin/python -m unittest tools.tests.test_r31_supervision tools.tests.test_r31_sft",
+   "resultat": "11 tests passed (dont 3 supervision), penalite p_code >= 0",
+   "code": 0
+  }
+ ],
+ "refus_nommes": [
+  "activation du levier : p_code = exp(logsumexp(code) - logsumexp(tout)) dans [0,1] ; penalite lambda=0,1*x p_code ; poids refus 2x ; poids contenu 2x",
+  "controles : seed1 72/72 (36 closed_book, 36 wrong_gist), seed2 71/72 (36 closed_book, 35 wrong_gist ; 1 typo inconnnu, code_cible_emis 0)"
+ ],
+ "dispositif": "CPU/GPU1 ; tools/r31_sft.py options --poids-contenu/--poids-refus/--penalite-code-negatif (defaut 1/1/0 inchange) ; train extra120 881 exemples ; init q28.pt ; val/test/controles work/r31-jeux-courts ; 2 graines ; sorties work/autonomie-1220/r31-supervision/",
+ "limites": [
+  "pas de gain reproductible : seed2 8/24 et 71/72 (typo) ; contenu resumer 0/6 dans les deux graines",
+  "un seul reglage de poids (2/2/0,1), 800 pas sans checkpoints ni curriculum, 2 graines ; donnees synthetiques",
+  "le refus conditionne reduit le code cible emis (0/72 dans les deux graines) mais ne stabilise pas l orthographe exacte inconnu",
+  "la ponderation de contenu ne suffit pas a selectionner le bon code/section dans un gist avec plusieurs codes"
+ ],
+ "prochaine_action": "R31 checkpoints/curriculum et supervision de copie/lecture ciblee (pas volume ni lr) ; verifier 72/72 sur 2 graines et resumer contenu >0/6 ; comparer seed1/seed2 a extra120",
+ "date_mesure": "2026-12-20T22:24:00-0500"
+}

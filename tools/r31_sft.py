@@ -128,18 +128,65 @@ def construire_exemple(ex: dict, maxlen: int = 2048) -> tuple[list[int], int]:
     return ids, len(prompt)
 
 
-def lot_tensors(exemples: list[dict], maxlen: int, device: str):
-    """Construit x et y (y=-100 hors réponse) pour un lot d'exemples."""
+def _masque_contenu_cible(ex: dict) -> list[bool]:
+    """Octets de la cible qui portent le CONTENU de lecture : code, entité, citation
+    (ou tout le span pour `extraire`). Les puces de format (phrase, ponctuation)
+    restent à poids 1 ; les cibles `inconnu` ne sont jamais du contenu."""
+    sortie = champ_sortie(ex)
+    cible = construire_cible(ex)
+    if sortie.strip() == "inconnu":
+        return [False] * len(cible)
+    positions: set[int] = set()
+    if str(ex.get("tache", "")) == "extraire":
+        positions.update(range(1, 1 + len(sortie.encode("utf-8"))))
+    else:
+        for rx in (RE_CODE, RE_CITATION, RE_ENTITE):
+            for m in rx.finditer(sortie):
+                b0 = 1 + len(sortie[:m.start()].encode("utf-8"))
+                b1 = 1 + len(sortie[:m.end()].encode("utf-8"))
+                positions.update(range(b0, b1))
+    return [i in positions for i in range(len(cible))]
+
+
+def poids_cible(ex: dict, poids_contenu: float = 1.0,
+                poids_refus: float = 1.0) -> list[float]:
+    """Poids par octet de la cible : `poids_refus` sur les négatifs (`inconnu`),
+    `poids_contenu` sur les octets de contenu des positifs."""
+    cible = construire_cible(ex)
+    if champ_sortie(ex).strip() == "inconnu":
+        return [float(poids_refus)] * len(cible)
+    if poids_contenu == 1.0:
+        return [1.0] * len(cible)
+    flags = _masque_contenu_cible(ex)
+    return [float(poids_contenu) if f else 1.0 for f in flags]
+
+
+def lot_tensors_poids(exemples: list[dict], maxlen: int, device: str,
+                      poids_contenu: float = 1.0, poids_refus: float = 1.0):
+    """Comme `lot_tensors`, avec un poids par position de cible (1 par défaut)."""
     ex = [construire_exemple(e, maxlen=maxlen) for e in exemples]
     lot = len(ex)
     L = max(len(ids) for ids, _ in ex)
     x = torch.zeros((lot, L), dtype=torch.long, device=device)
     y = torch.full((lot, L), -100, dtype=torch.long, device=device)
+    w = torch.ones((lot, L), dtype=torch.float32, device=device)
     for i, (ids, n_q) in enumerate(ex):
         x[i, :len(ids)] = torch.tensor(ids, dtype=torch.long, device=device)
         if len(ids) > n_q:
             y[i, n_q - 1:len(ids) - 1] = torch.tensor(ids[n_q:], dtype=torch.long, device=device)
+            n_cible = len(ids) - n_q
+            wc = poids_cible(exemples[i], poids_contenu, poids_refus)[:n_cible]
+            w[i, n_q - 1:len(ids) - 1] = torch.tensor(wc, dtype=torch.float32, device=device)
+    return x, y, ex, w
+
+
+def lot_tensors(exemples: list[dict], maxlen: int, device: str):
+    """Construit x et y (y=-100 hors réponse) pour un lot d'exemples."""
+    x, y, ex, _ = lot_tensors_poids(exemples, maxlen=maxlen, device=device)
     return x, y, ex
+
+
+OCTETS_CODE = (list(range(48, 58)) + list(range(65, 91)) + [45])  # 0-9, A-Z, -
 
 
 # --------------------------------------------------------------------------- modèle / entraînement
@@ -159,7 +206,9 @@ def charger_modele(chemin: str | pathlib.Path, device: str = "cpu"):
 
 
 def entrainer(m, data: list[dict], pas: int, lot: int, lr: float, maxlen: int,
-              device: str, seed: int = 1, log_tous: int = 0) -> dict:
+              device: str, seed: int = 1, log_tous: int = 0,
+              poids_contenu: float = 1.0, poids_refus: float = 1.0,
+              penalite_code_negatif: float = 0.0) -> dict:
     if not data and pas > 0:
         raise ValueError("train vide")
     torch.manual_seed(seed)
@@ -171,17 +220,53 @@ def entrainer(m, data: list[dict], pas: int, lot: int, lr: float, maxlen: int,
     for step in range(1, pas + 1):
         m.train()
         exemples = [rng.choice(data) for _ in range(lot)]
-        x, y, _ = lot_tensors(exemples, maxlen=maxlen, device=device)
+        x, y, _, w = lot_tensors_poids(exemples, maxlen=maxlen, device=device,
+                                       poids_contenu=poids_contenu, poids_refus=poids_refus)
         logits = m(x)["logits"]
-        perte = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1),
-                                ignore_index=-100)
+        if poids_contenu == 1.0 and poids_refus == 1.0:
+            perte_ce = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1),
+                                       ignore_index=-100)
+        else:
+            brut = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1),
+                                   ignore_index=-100, reduction="none")
+            mask = (y.reshape(-1) != -100)
+            wflat = w.reshape(-1)
+            perte_ce = (brut[mask] * wflat[mask]).sum() / wflat[mask].sum()
+        perte = perte_ce
+        pen_val = 0.0
+        if penalite_code_negatif > 0.0:
+            idx_neg = [i for i, e in enumerate(exemples)
+                       if champ_sortie(e).strip() == "inconnu"]
+            if idx_neg:
+                idx_t = torch.tensor(idx_neg, dtype=torch.long, device=device)
+                lg = logits[idx_t]  # [n_neg, L, V]
+                yy = y[idx_t]
+                msk = yy != -100
+                if bool(msk.any()):
+                    lg_t = lg[msk]
+                    V = logits.shape[-1]
+                    cm = torch.zeros(V, dtype=torch.bool, device=device)
+                    for b in OCTETS_CODE:
+                        if b < V:
+                            cm[b] = True
+                    # Masse de probabilité des octets de code (A-Z, 0-9, -) :
+                    # p_code = exp(logsumexp(code) - logsumexp(tout)), dans [0, 1].
+                    pen = torch.exp(torch.logsumexp(lg_t[:, cm], dim=-1)
+                                    - torch.logsumexp(lg_t, dim=-1)).mean()
+                    perte = perte + float(penalite_code_negatif) * pen
+                    pen_val = float(pen.detach())
         opt.zero_grad()
         perte.backward()
         torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
         opt.step()
         if step % pas_log == 0 or step == pas:
-            pertes.append({"pas": step, "perte": round(float(perte.detach()), 6),
-                           "s": round(time.time() - t0, 3)})
+            entree = {"pas": step, "perte": round(float(perte.detach()), 6),
+                      "s": round(time.time() - t0, 3)}
+            if penalite_code_negatif > 0.0:
+                entree["penalite_code_negatif"] = round(pen_val, 6)
+            if poids_contenu != 1.0 or poids_refus != 1.0:
+                entree["perte_ce"] = round(float(perte_ce.detach()), 6)
+            pertes.append(entree)
             print(f"pas {step}/{pas} · perte {float(perte.detach()):.4f} · {time.time() - t0:.1f}s", flush=True)
     m.eval()
     return {"pertes": pertes, "duree_s": round(time.time() - t0, 3), "log_tous": pas_log}
@@ -407,6 +492,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sans-base", action="store_true",
                     help="ne pas évaluer le checkpoint initial avant entraînement")
     ap.add_argument("--log-tous", type=int, default=0)
+    ap.add_argument("--poids-contenu", type=float, default=1.0,
+                    help="poids CE des octets de contenu (code/entité/citation/span)")
+    ap.add_argument("--poids-refus", type=float, default=1.0,
+                    help="poids CE des cibles négatives 'inconnu'")
+    ap.add_argument("--penalite-code-negatif", type=float, default=0.0,
+                    help="pénalité logsumexp des octets de code (A-Z,0-9,-) sur cibles négatives")
     a = ap.parse_args(argv)
 
     device = a.device
@@ -414,6 +505,8 @@ def main(argv: list[str] | None = None) -> int:
         device = "cuda" if torch.cuda.is_available() else "cpu"
     if a.pas < 0 or a.lot < 1 or a.maxlen < 2 or a.max_octets < 1 or a.lot_eval < 1:
         raise SystemExit("paramètres invalides (pas>=0, lot>=1, maxlen>=2, max_octets>=1)")
+    if a.poids_contenu < 0 or a.poids_refus < 0 or a.penalite_code_negatif < 0:
+        raise SystemExit("poids/pénalité doivent être >= 0")
     torch.manual_seed(a.seed)
     t0 = time.time()
     m, cfg = charger_modele(a.init, device)
@@ -455,6 +548,8 @@ def main(argv: list[str] | None = None) -> int:
             "pas": a.pas, "lot": a.lot, "lr": a.lr, "maxlen": a.maxlen,
             "max_pos": int(cfg.max_pos), "seed": a.seed, "device": device,
             "max_octets": a.max_octets, "lot_eval": a.lot_eval,
+            "poids_contenu": a.poids_contenu, "poids_refus": a.poids_refus,
+            "penalite_code_negatif": a.penalite_code_negatif,
             "limite": a.limite, "eval_seulement": bool(a.eval_seulement),
             "parametres_modele": int(m.nb_parametres()),
             "nb_paires_train": len(train_rows) if train_rows is not None else 0,
@@ -480,10 +575,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"entraînement: {len(train_rows)} exemples, {a.pas} pas, lot {a.lot}, "
               f"lr {a.lr}, maxlen {a.maxlen}, device {device}", flush=True)
         train_meta = entrainer(m, train_rows, a.pas, a.lot, a.lr, a.maxlen, device,
-                               seed=a.seed, log_tous=a.log_tous)
+                               seed=a.seed, log_tous=a.log_tous,
+                               poids_contenu=a.poids_contenu, poids_refus=a.poids_refus,
+                               penalite_code_negatif=a.penalite_code_negatif)
         data["entrainement"] = {
             "pas": a.pas, "lot": a.lot, "lr": a.lr, "maxlen": a.maxlen,
             "seed": a.seed, "duree_s": train_meta["duree_s"],
+            "poids_contenu": a.poids_contenu, "poids_refus": a.poids_refus,
+            "penalite_code_negatif": a.penalite_code_negatif,
             "pertes": train_meta["pertes"],
         }
         sortie_p = pathlib.Path(a.sortie)
