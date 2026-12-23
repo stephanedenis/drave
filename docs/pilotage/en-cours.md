@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-21, 17 h 35 HNE (F9-ter : cache tables v2 invalidation code, total à chaud 4,11 s, ×22,3 ; 1 270 fiches / 1 760 JSON)**
+**Mis à jour : 2026-12-23, 10 h 40 EST (session fr-RSN archivée ; priorité T2b ; 1 270 fiches / 1 760 JSON)**
 
 > **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
 
@@ -14,25 +14,12 @@
 - **Ambition** : traduire des paragraphes du corpus Gutenberg via la RSN, chrF/plancher mesurés.
 - **Stratégie** : figer corpus/alignement, baseline négative mesurée, puis modules langue et décodeur, portes et contrôles.
 - **Objectif final** : porte de traduction RSN au paragraphe au-dessus du plancher sur chaque paire documentée.
-- **Ce qu'elle fait** : **T0/T1 faits** (T1 négatif 15,87 vs 23,33, 0/30) ; **T2 partiel fr/en via fr-RSN** : test T0 10 460 par., RSN 100 %, complet 100 %, sémantique FR 44,09 / EN 49,14 vs nu 17,52 / 21,67, fuite 0, de/es refusés ([T0](../../reports/rapport-traduction-rsn-t0.md), [T1](../../reports/rapport-traduction-rsn-t1.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)).
-- **Ce que font les autres** : session 40e0 en pause ; session FPGA a1801d4d en pause.
+- **Ce qu'elle fait** : **T0/T1 faits** (T1 négatif 15,87 vs 23,33, 0/30) ; **T2 partiel fr/en via fr-RSN** : test T0 10 460 par., RSN 100 %, complet 100 %, FR couverture **69,48 %**, sémantique FR **44,14** / EN **49,14** vs nu 17,53 / 21,67, hash 100 %, fuite 0, de/es refusés ([T0](../../reports/rapport-traduction-rsn-t0.md), [T1](../../reports/rapport-traduction-rsn-t1.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)).
+- **Ce que font les autres** : session fr-RSN `3e90c861` **archivée le 23/12** ; session 40e0 en pause ; session FPGA a1801d4d en pause.
 - **Prochaine action** : **T2b** — modules `de`/`es` et parité Python/Rust ([R53](backlog/R53-traduction-rsn-paragraphe.md), [spec T2](../../docs/implantation/modules-langue-fr-rsn.md)).
 - **Bloquants** : aucun ; Dracula FR bloquée, Pride EN→DE exploratoire ; allemand/espagnol à couvrir en T2.
 - **Journal** : [la session](../../journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/).
 
-### Session `3e90c861-2b12-456d-9251-4f26ed24fa46` — Modèle linguistique fr-RSN en logique floue *(active)*
-
-- **Id** : `3e90c861-2b12-456d-9251-4f26ed24fa46` — [`plan.md`](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md).
-- **Rôle** : modèle fr-RSN flou (CPU).
-- **Plan** : **F0→F9-ter, F7-ter ✅** ; **F9-quater**, **F7-quater**, **T2b** ([F](roadmap-fr-rsn.md)).
-- **Ambition** : analyser/réaliser des documents français complets vers/depuis la RSN floue.
-- **Stratégie** : couches séparées, aller-retour + miroir, ablations, portabilité, golds tenus à l'écart.
-- **Objectif final** : modèle fr-RSN mesuré, reproductible, couches universelles portables.
-- **Ce qu'elle fait** : **F0→F9-ter, F7-ter ✅** : structure **6 golds 100 %** (280/280, gold6 34/34) ; style 78,57 %/100 % ; sémantique FR **41,31** / EN 49,82 ; T2 fr/en 10 460 par. : FR **69,48 %**, sémantique 44,14 / 49,14 ; **F9/F9-bis/F9-ter** éval T2 ×11,6–15,5 et **4,11 s à chaud** (cache tables v2, invalidation code) ([F9-ter](../../reports/rapport-fr-rsn-rendement-ter.md), [F7-ter](../../reports/rapport-fr-rsn-lex-fr-ter.md)).
-- **Ce que font les autres** : T0/T1 faits ; FPGA/40e0 en pause.
-- **Prochaine action** : **F9-quater** (cache d'analyses/Rust) ; **F7-quater** ; **T2b** ([roadmap F](roadmap-fr-rsn.md)).
-- **Bloquants** : aucun.
-- **Journal** : [la session](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/).
 ### Session `a1801d4d-74cf-44ec-a409-c240e11ff56c` — Chantiers FPGA *(en pause)*
 
 - **Id** : `a1801d4d-74cf-44ec-a409-c240e11ff56c` — [`plan.md`](../../journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md).
@@ -63,9 +50,9 @@
 
 ## Ce qui est en cours
 
-- **Maintenant** : **T/R53** T0/T1 faits, **T2 partiel fr/en via fr-RSN** ; **F0→F9-bis/F7-ter faits** ; P0/R31/N1/N2/H ([roadmap](roadmap.md)).
-- **Priorité T — traduction RSN/Gutenberg** : **T0 ✅**, **T1 ✅ négatif** (15,87 vs 23,33, 0/30) ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, FR couverture 67,74 %, sémantique FR 44,09 / EN 49,14 vs nu 17,52 / 21,67, fuite 0 ([T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md), [T](roadmap-t-traduction.md)).
-- **Modèle fr-RSN (F8) — fait 21/12** : fermés exclus ; F1b **41,31** ; T2 FR **67,74 %**, sémantique 44,09, nu 17,52 ; codec **647 100 o** ; EN inchangé ([F8](../../reports/rapport-fr-rsn-fermes-fr.md), [JSON](../../reports/fr-rsn-fermes-fr.json)).
+- **Maintenant** : **T/R53** T2 partiel fr/en via fr-RSN, **T2b** de/es + parité Rust prochaine ; **F archivé** (session `3e90c861`, F0→F9-ter/F7-ter) ; P0/R31/N1/N2/H ([roadmap](roadmap.md)).
+- **Priorité T — traduction RSN/Gutenberg** : **T0 ✅**, **T1 ✅ négatif** (15,87 vs 23,33, 0/30) ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, FR couverture **69,48 %**, sémantique FR **44,14** / EN **49,14** vs nu 17,53 / 21,67, hash 100 %, fuite 0 ([T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md), [T](roadmap-t-traduction.md)).
+- **Modèle fr-RSN (F) — session `3e90c861` archivée le 23/12** : F0→F9-ter/F7-ter livrés ; détail dans [l'état transféré](../../journal/2026-12-21/etat-transfere.md) et [la clôture](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/cloture.md).
 - **P0 exécutable/natif/porte/modèle — fait 20/12** : profils `matriciel`/`natif`, porte 115→116 (4,1 s), `Native::open` modèle complet (9,5e-6), A/B MLP 0,0 ; 181 Rust + 19 Python ([porte](../../reports/rapport-bloc-fonctionnel-porte-natif.md), [modèle](../../reports/rapport-bloc-fonctionnel-modele-complet.md)).
 - **Hors-ligne (H) — fait 20/12** : porte `unshare -rn`, harnais 9 outils, banc 12 tâches (oracle 12/12, vide 0/12, 0,6B 4/12, 30B 11/12) ([notice](../produit/hors-ligne.md), [porte](../../reports/rapport-hors-ligne-porte.md)).
 - **Nuit autonome 19:45→08:00** : P0, R31 (72/72, 0 code), N2 48k 2,6898/2,6904, N1 lr5e-6 répliqué partiel, 2 passes 115 → 113/2 ([bilan](../../reports/rapport-nuit-autonome-1221.md)).
@@ -93,11 +80,11 @@
 | **R — le lecteur** | R0.1–R0.3/R0.6/R0.7 ; R21/R22/R31 prototypes ; R4.1–R4.3 ; R31 ablation neg seule 2 graines : 8/24, 72/72, 0 code ; 112 o format 6/6 contenu 0/6 ; **+57 docs : 9/24+9/24, 0 code** ; **+127 docs : seed1 10/24 mais 71/72 + 1 code, seed2 9/24 72/72 (mitigé)** ; **lr 1e-4 : 9/24+9/24, seed2 69/72 + 1 code (négatif)** ; **supervision+refus : 10/24+8/24, 72/72+71/72 (typo), resumer 0/6 → mitigé** ; **curriculum : seed1 11/24, seed2 9/24, 72/72+72/72, 0 code, resumer 0/6 → primaire réussi** ; **copie : seed1 11/24, seed2 10/24, 72/72+72/72, 0 code, resumer 0/6 → léger +1 test** | **R31** lecture ciblée distracteurs/contrastif, test ≥ 80 %, hors synthétique ; **R1/R2/R3/R5** ; **R4.4** vérité humaine | [R](roadmap-r-lecteur.md) |
 | **H — hors-ligne** | porte hors-ligne verte ; harnais local 9 outils ; banc 12 tâches (30B 11/12, 0.6B 4/12) ; 30B et harnais bout en bout sous unshare | **H** 30B sous porte + tâches réelles variées ; **W4** qualité native | [notice](../produit/hors-ligne.md) · [bilan 8 h](../../reports/rapport-hors-ligne-8h.md) |
 | **T — traduction RSN** | **T0/T1 ✅** ; **T2 partiel fr/en via fr-RSN** : 10 460 par. test, RSN 100 %, complet 100 %, sémantique 44/49 vs nu 18/22, fuite 0, de/es refusés | **T2b** de/es + parité Rust ; **T3** décodeur | [T](roadmap-t-traduction.md) · [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md) · [T1](../../reports/rapport-traduction-rsn-t1.md) |
-| **F — fr-RSN** | **F0→F9-ter/F7-ter ✅** : 6 golds 100 %, style 78,57 %/100 %, sémantique FR 41,31 / EN 49,82, codec 647 100 o ; T2 fr/en 10 460 par., FR 69,48 %, sémantique 44/49 ; F9/F9-bis/F9-ter 4,11 s à chaud | **F9-quater** ; **F7-quater** ; **T2b** | [F](roadmap-fr-rsn.md) · [F9-ter](../../reports/rapport-fr-rsn-rendement-ter.md) |
+| **F — fr-RSN** | **session `3e90c861` archivée le 23/12** ; F0→F9-ter/F7-ter livrés (golds 100 %, sémantique FR 41,31 / EN 49,82, codec 647 100 o, T2 FR 69,48 %, rendement 4,11 s à chaud) | aucune session active ; reste F9-quater/F7-quater (hors priorité) ; priorité **T2b** | [F](roadmap-fr-rsn.md) · [transfert](../../journal/2026-12-21/etat-transfere.md) |
 
 ## Ce qui reste
 
-**Prochaine action** : **Priorité T — R53/T2b** modules `de`/`es` et parité Python/Rust ([roadmap T](roadmap-t-traduction.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)) ; **F1a-quater** titres ([roadmap F](roadmap-fr-rsn.md)) ; le reste hors priorité : **P0** trace surface modèle + A/B corpus/GPU, **R31** lecture ciblée distracteurs/contrastif, **N2** 56k/curriculum, **N1** objectif contrastif, **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **Priorité T — R53/T2b** modules `de`/`es` et parité Python/Rust ([roadmap T](roadmap-t-traduction.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)) ; F archivé (F9-quater/F7-quater hors priorité) ; le reste hors priorité : **P0** trace surface modèle + A/B corpus/GPU, **R31** lecture ciblée distracteurs/contrastif, **N2** 56k/curriculum, **N1** objectif contrastif, **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 

@@ -7,8 +7,8 @@
 - **Rôle** : **priorité T — traduction RSN du Gutenberg multilingue au paragraphe**
 - **Périmètre** : R53, T0–T5, R52/B10.2bis (décodeur), I13 (interlingua), N6.3 (V14 multilingue), D (inventaire Gutenberg) ; priorité nouvelle du 21/12
 - **Fichiers réservés** : `reports/rapport-traduction-rsn-*.md`, `reports/traduction-rsn-*.json`, `reports/rsn-traduction-gutenberg.md`, `reports/rsn-traduction-gutenberg.json`, `docs/pilotage/roadmap-t-traduction.md`, `docs/pilotage/backlog/R53-traduction-rsn-paragraphe.md`, `docs/implantation/traduction-rsn.md`, `tools/traduction_rsn*.py`, `tools/tests/test_traduction_rsn*.py`, `work/traduction-rsn/`, `journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/`
-- **Heartbeat** : 2026-12-21 10:48 EST
-- **Prochaine action** : **T2** — modules langue (analyse + réalisation RSN→surface) pour en/fr puis de/es, spécifier `docs/implantation/traduction-rsn.md`, mesurer la couverture lexicale et la parité Python/Rust.
+- **Heartbeat** : 2026-12-23 10:40 EST
+- **Prochaine action** : **T2b** — modules langue **de/es** et **parité Python/Rust** ; T2 fr/en fait via fr-RSN (10 460 par., RSN 100 %, sémantique FR 44,14 / EN 49,14, couverture FR 69,48 %, hash 100 %, fuite 0, `de`/`es` refusés).
 - **État** : actif
 
 ## Mandat (préparé le 2026-12-21)
@@ -28,6 +28,8 @@
 
 - **T0 ✅ fait 21/12** : inventaire 17 œuvres / 39 fichiers / 16 paires + Dracula FR bloquée ; banc 26 321 paires 1:1 (15 paires V1 + 1 exploratoire Pride EN→DE) ; splits 17 886/2 711/5 724 ; plancher chrF macro test **23,01** (décalée 14,69, vide 0) ; fuite exacte 0 ; deux exécutions → même sha256 canonique ; 17 tests ([fiche](../../../reports/rapport-traduction-rsn-t0.md), [JSON](../../../reports/traduction-rsn-t0.json), [outils](../../../tools/traduction_rsn_t0.py)).
 - **T1 ✅ fait 21/12 — NÉGATIF** : pré-enregistrement `work/traduction-rsn/t1/prereg-t1.md` (`T1-RSN-PREREG-V1`, SHA `ca2bd25e…`) ; baseline RSN/interlingua sur le test T0, 16 paires ×2 sens : macro V1 **plancher 23,33 · RSN 15,42 · plein 15,87** (delta −7,46, 0/30 directions positives) ; interlingua fidèle 11 180/11 180, langue cible permutée 0/30 changement ; allemand 1,61 préd./par et 31,45 % de sorties RSN vides ; 8 tests ([fiche](../../../reports/rapport-traduction-rsn-t1.md), [JSON](../../../reports/traduction-rsn-t1.json), [outil](../../../tools/traduction_rsn_t1.py)).
+
+- **T2 partiel fr/en ✅ fait 21/12 via fr-RSN (F3/T2, F7-ter)** : modules `fr`/`en` portés par fr-RSN sur le test T0, 4 739 paragraphes FR + 5 721 EN uniques (10 460) : RSN valides 100 %, complet exact 100 %, sémantique **FR 44,14 / EN 49,14** contre `semantique_nu` 17,53 / 21,67, lignes FR 100 % / EN 94,49 %, miroir hash 100 %, accord atomes 1,000, déterminisme 50/50, fuite lignes longues train/test 0 ; tables train T0 (120 FR / 181 EN) ; `de`/`es` refusés (`FR_RSN_LANGUE`), **parité Python/Rust absente** ; morphologie FR activée dans T2 FR seulement (F7-ter) ; **rendement** F9/F9-bis/F9-ter : éval parallèle ×11,6–15,6, cache tables v2 (invalidation SHA-256 code, écriture atomique), **4,11 s à chaud** pour 10 460 paragraphes ([T2](../../../reports/rapport-traduction-rsn-t2-fr-rsn.md), [JSON T2](../../../reports/fr-rsn-t2.json), [spec modules](../../../docs/implantation/modules-langue-fr-rsn.md), [F7-ter](../../../reports/rapport-fr-rsn-lex-fr-ter.md), [F9-ter](../../../reports/rapport-fr-rsn-rendement-ter.md)). **Reste T2b** : `de`/`es` + parité Rust.
 
 ## Portes et critères d'acceptation
 

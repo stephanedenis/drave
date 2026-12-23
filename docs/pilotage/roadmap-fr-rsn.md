@@ -1,5 +1,7 @@
 # Roadmap — programme F : fr-RSN, modèle linguistique en logique floue (CPU)
 
+> **Session `3e90c861` archivée le 2026-12-23** : F0→F9-ter/F7-ter livrés, 32 tests, 10 portes ciblées vertes ; voir [`cloture.md`](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/cloture.md) et [`etat-transfere.md`](../../journal/2026-12-21/etat-transfere.md).
+>
 > **Résumé.** Programme F (21/12/2026) : modèle **fr-RSN** flou CPU qui analyse des
 > documents complets `fr→RSN` (structure/style universels + pack linguistique) puis réalise
 > `RSN→fr`, sans n-gramme. **F0→F7, F3/T2 et F1a→F1a-quater faits** : 4 documents FR,

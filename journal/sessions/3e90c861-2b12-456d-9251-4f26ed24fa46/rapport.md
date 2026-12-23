@@ -1,4 +1,4 @@
-# Session 3e90c861 — Modèle fr-RSN en logique floue CPU
+# Session 3e90c861 — Clôture de l'objectif fr-RSN
 
 > **Journaux :** [le jour](../../2026-12-21/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
 
@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 7.0 h |
-| Tours | 3 |
-| Messages | 358 |
-| Appels d'outils | 447 |
+| Durée | 48.3 h |
+| Tours | 4 |
+| Messages | 381 |
+| Appels d'outils | 467 |
 | Fichiers touchés | 12 |
-| Commandes | 396 |
+| Commandes | 414 |
 | Sous-agents | 0 |
-| Commits | 23 |
+| Commits | 24 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -25,6 +25,8 @@
 … [80 caractères tronqués]
 - **create** — Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSO
 … [43 caractères tronqués]
+- **complete** — Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSO
+… [43 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -33,6 +35,8 @@
 **Tour 2** — continue en autonomie jusqu'à 18h
 
 **Tour 3** — <goal_round> Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit." Round: 1/1000  Continue workin … [513 caractères tronqués]
+
+**Tour 4** — si on a terminé ici, archive cettr session et on passe à la prochaine qui mérite notre attention
 
 ## 2. Déroulé, étape par étape
 
@@ -142,7 +146,7 @@ Non, pas encore pleinement — et c'est mesurable.
 
 ### Tour 3 — <goal_round> Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalis … [793 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*37 appels d'outils.* Actions notables :
 
 - bash — Read T2 evaluation loop to refactor parallel version
 - bash — Implement parallel T2 benchmark module and test on 256 paragraphs
@@ -158,11 +162,48 @@ Non, pas encore pleinement — et c'est mesurable.
 - bash — Implement table disk cache and test on 32 paragraphs
 - bash — Run F9-bis cached table benchmark with jobs 1 and 32
 - bash — Read F9-bis cache metrics
-- … et 20 autres
+- … et 22 autres
 
 **Synthèse produite :**
 
-⏵ Validation finale F9-ter et commit.
+⏵ Clôture de l'objectif fr-RSN : bilan final et résultats vérifiés.
+
+L'objectif est atteint et marqué **terminé** : le modèle **fr-RSN** (logique floue, CPU, documents complets `fr→RSN→fr`) a été construit, mesuré, documenté et committé sur `s/v7` en **21 commits** (de `94c952a7a` F0 à `cb4e27694` F9-ter).
+
+**Ce qui a été livré**
+- **F1 — golds et sémantique** : 6 golds de structure à **100 %** (280/280 blocs, gold6 aveugle 34/34, p 0,001), gold de style élargi 28 extraits / 7 dimensions (**strict 78,57 %, acceptable et top-2 100 %**, p 0,001). F1b : sémantique FR passée de 18,63 à **41,31** après exclusion des mots fermés (F8) ; codec compact `FRRSNC1` **647 100 o** (1,446× source, ÷16,85), décodage exact 4/4.
+- **F2 — pack anglais sur le même moteur** : 3 documents anglais complets, RSN valide 3/3, complet exact 3/3 (chrF 100), structure/miroir/codec 3/3 ; sémantique **49,82** (morphologie + dérivation POS-gatée, couverture **47,99 %**, hash 3/3) ; le ridge de caractères a été mesuré et **rejeté** (signal faible : top1 30,64 % vs 26,92 %, cos 0,7807 vs 0,7654).
+- **F3 — porte et intégration** : `tools/porte-fr-rsn.sh` verte, 8 cas / 17 tests ; modules T2 `fr`/`en` sur **10 460 paragraphes test T0** : RSN valides 100 %, complet exact 100 %, sémantique **FR 44,14 / EN 49,14** contre nu 17,53 / 21,67, miroir hash 100 %, fuite 0, `de`/`es` refusés ; morphologie FR activée **dans T2 FR uniquement** (F7-ter, couverture FR **69,48 %**), F1b restant à 41,31.
+- **F9 → F9-ter — rendement matériel** : sur la machine 40 threads / 125 Go, l'évaluation T2 est passée de séquentielle à parallèle `fork` (**×11,58–15,63**), avec cache disque des tables (3,3–4,3 Ko, invalidation automatique par SHA-256 du code, écriture atomique) : **4,11 s à chaud** pour 10 460 paragraphes, soit **×22,3** vs 91,6 s séquentiel froid, avec **égalité stricte** des métriques T2 conservée.
+- **Contrôles** : 32 tests verts (modèle 17, golds 5, lex_en 4, lex_fr 2, T2 2, parallèle/cache 2) et **10 portes ciblées vertes** (`fr-rsn`, `rsn`, `lexique`, `bloc-linguistique`, `bloc-tableaux`, `budget`, `document`, `état`, `format`, `tableaux`). `verifie_en_cours.py`, `taille_documents.py`, `revue_documentation.py` et `verifie_journal.py` passent ; état final : **1 270 fiches / 1 760 JSON / 171 docs / 116 portes**.
+
+**À relire en premier**
+- Pilotage : [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md), [`docs/pilotage/roadmap-fr-rsn.md`](docs/pilotage/roadmap-fr-rsn.md), [`docs/implantation/fr-rs
+… [2200 caractères tronqués]
+
+### Tour 4 — si on a terminé ici, archive cettr session et on passe à la prochaine qui mérite notre attention
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Inspect session archive conventions and current plan
+- bash — Read session archive conventions and tool help
+- bash — Inspect session statuses and next priority
+- bash — Read archive tool and archive format examples
+- bash — Inspect archive/transfer conventions and next session plan
+- bash — Inspect journal/transfer rules and current archive state
+- bash — Inspect pending journal changes and DSH trace location
+- bash — Inspect pre-commit hook and untracked session dirs
+- bash — Read plan formats and next session plan
+- bash — Check journal README generation and session check status
+- bash — Read en-cours session blocks for archival edit
+- bash — Check session report links, en-cours F row, and T roadmap state
+- bash — Write archive files, update en-cours and handoff T, verify
+- bash — Inspect plan header and session state parser
+- … et 3 autres
+
+**Synthèse produite :**
+
+⏵ Création du jour 2026-12-23 (lien de session), puis commit d'archivage avec le hook standard.
 
 ## 3. Travail accompli
 
@@ -225,7 +266,7 @@ Non, pas encore pleinement — et c'est mesurable.
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 356 autres
+- … et 374 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -396,4 +437,5 @@ Non, pas encore pleinement — et c'est mesurable.
 - python3 - <<'PY' import pathlib p=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text() t=t.replace('- **Modèle fr-RSN (F8) — fait 21/12** : mots fermés ex
 - FR-RSN F7-ter — MORPHOLOGIE FRANÇAISE ACTIVÉE DANS T2 FR SEULEMENT : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 ET T2 EN 
 - FR-RSN F9-ter — CACHE TABLES V2 FIABLE : INVALIDATION AUTOMATIQUE PAR SHA-256 DU CODE, ÉCRITURE ATOMIQUE, TOTAL À CHAUD 4,11 s POUR 10 460 PARAGRAPHES (×22,3 vs
+- ARCHIVAGE SESSION FR-RSN 3e90c861 — F0→F9-TER/F7-TER LIVRÉS (32 TESTS, 10 PORTES CIBLÉES VERTES) ; ÉTAT TRANSFÉRÉ ET CLÔTURE ; PASSATION PRIORITÉ T2B (SESSION 8
 

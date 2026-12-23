@@ -11999,3 +11999,954 @@ OK
 ⏵ Validation finale F9-ter et commit.
 
 - **bash** `{"command": "date '+%H:%M'; python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_en.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_lex_fr.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_paral … [2410 caractères tronqués]`
+
+  ```
+17:21
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+
+OK
+  ✅ document vide conforme, aucun torch importé (CPU seul)
+PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nommés (17 tests)
+ M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md
+ M reports/INDEX.md
+ M reports/rapport-fr-rsn-rendement-bis.md
+ M tools/fr_rsn_parallele.py
+ M tools/harnais_local.py
+ M tools/tests/test_fr_rsn_parallele.py
+ M tools/tests/test_harnais_local.py
+?? reports/fr-rsn-rendement-ter.json
+?? reports/rapport-fr-rsn-rendement-ter.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+[s/v7 cb4e27694] FR-RSN F9-ter — CACHE TABLES V2 FIABLE : INVALIDATION AUTOMATIQUE PAR SHA-256 DU CODE, ÉCRITURE ATOMIQUE, TOTAL À CHAUD 4,11 s POUR 10 460 PARAGRAPHES (×22,3 vs 91,6 s FROID), ÉGALITÉ STRICTE T2 F7-TER ; 2 TESTS ; 1 270 FICHES / 1 760 JSON
+ 25 files changed, 713 insertio
+… [184 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale complète (tests, portes ciblées, revue d'état) avant clôture de l'objectif.
+
+- **bash** `{"command": "date '+%H:%M'; PORTES=\"fr-rsn rsn lexique bloc-linguistique tableaux format document etat budget\" bash tools/toutes-les-portes.sh; echo \"CODE=$?\"; python3 tools/tests/test_fr_rsn.py -q 2>&1 | tail -2; python3 tools/tests/test_fr_rsn_gold.py -q 2>&1 | tail -2; python3 tools/tests/tes … [598 caractères tronqués]`
+
+  ```
+17:26
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 1800 s) ===
+    journaux : work/portes-1221-17h26
+  porte-bloc-linguistique ✅                          21 s  ✅ porte bloc linguistique verte
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          45 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-format           ✅                           0 s  ✅ porte format verte
+  porte-fr-rsn           ✅                           8 s  PORTE TENUE : fr-RSN fr+en, RSN valide, réalisation exacte, sémantique, codec compact, refus nom
+  porte-lexique          ✅                           1 s  PORTE TENUE : artefact vérifié, autotest 4/4, cache empreinté, métriques au-dessus des seuils, c
+  porte-rsn              ✅                          17 s  PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flo
+  porte-tableaux         ✅  
+… [977 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture de l'objectif : lecture de l'objectif et passage en terminé.
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-a4e55e97-8b99-4688-ac62-e8232ba2faec","revision":1,"objective":"Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit.","phase":"active","roundsStarted":1,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-a4e55e97-8b99-4688-ac62-e8232ba2faec", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit.
+
+
+  ```
+{"goal":{"id":"goal-a4e55e97-8b99-4688-ac62-e8232ba2faec","revision":2,"objective":"Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit.","phase":"complete","roundsStarted":1,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "Poursuivre le modèle fr-RSN en autonomie jusqu'à 18h : F1 (gold structure/style déclaré, réalisation sémantique améliorée, réduction du JSON), F2 (pack anglais sur le même moteur universel), F3 (porte porte-fr-rsn et intégration), avec pour chaque cycle mesures, contrôles négatifs, tests, fiche, JSON, mise à jour de l'état/roadmap et commit."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+⏵ Clôture de l'objectif fr-RSN : bilan final et résultats vérifiés.
+
+L'objectif est atteint et marqué **terminé** : le modèle **fr-RSN** (logique floue, CPU, documents complets `fr→RSN→fr`) a été construit, mesuré, documenté et committé sur `s/v7` en **21 commits** (de `94c952a7a` F0 à `cb4e27694` F9-ter).
+
+**Ce qui a été livré**
+- **F1 — golds et sémantique** : 6 golds de structure à **100 %** (280/280 blocs, gold6 aveugle 34/34, p 0,001), gold de style élargi 28 extraits / 7 dimensions (**strict 78,57 %, acceptable et top-2 100 %**, p 0,001). F1b : sémantique FR passée de 18,63 à **41,31** après exclusion des mots fermés (F8) ; codec compact `FRRSNC1` **647 100 o** (1,446× source, ÷16,85), décodage exact 4/4.
+- **F2 — pack anglais sur le même moteur** : 3 documents anglais complets, RSN valide 3/3, complet exact 3/3 (chrF 100), structure/miroir/codec 3/3 ; sémantique **49,82** (morphologie + dérivation POS-gatée, couverture **47,99 %**, hash 3/3) ; le ridge de caractères a été mesuré et **rejeté** (signal faible : top1 30,64 % vs 26,92 %, cos 0,7807 vs 0,7654).
+- **F3 — porte et intégration** : `tools/porte-fr-rsn.sh` verte, 8 cas / 17 tests ; modules T2 `fr`/`en` sur **10 460 paragraphes test T0** : RSN valides 100 %, complet exact 100 %, sémantique **FR 44,14 / EN 49,14** contre nu 17,53 / 21,67, miroir hash 100 %, fuite 0, `de`/`es` refusés ; morphologie FR activée **dans T2 FR uniquement** (F7-ter, couverture FR **69,48 %**), F1b restant à 41,31.
+- **F9 → F9-ter — rendement matériel** : sur la machine 40 threads / 125 Go, l'évaluation T2 est passée de séquentielle à parallèle `fork` (**×11,58–15,63**), avec cache disque des tables (3,3–4,3 Ko, invalidation automatique par SHA-256 du code, écriture atomique) : **4,11 s à chaud** pour 10 460 paragraphes, soit **×22,3** vs 91,6 s séquentiel froid, avec **égalité stricte** des métriques T2 conservée.
+- **Contrôles** : 32 tests verts (modèle 17, golds 5, lex_en 4, lex_fr 2, T2 2, parallèle/cache 2) et **10 portes ciblées vertes** (`fr-rsn`, `rsn`, `lexique`, `bloc-linguistique`, `bloc-tableaux`, `budget`, `document`, `état`, `format`, `tableaux`). `verifie_en_cours.py`, `taille_documents.py`, `revue_documentation.py` et `verifie_journal.py` passent ; état final : **1 270 fiches / 1 760 JSON / 171 docs / 116 portes**.
+
+**À relire en premier**
+- Pilotage : [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md), [`docs/pilotage/roadmap-fr-rsn.md`](docs/pilotage/roadmap-fr-rsn.md), [`docs/implantation/fr-rsn.md`](docs/implantation/fr-rsn.md), [`docs/implantation/modules-langue-fr-rsn.md`](docs/implantation/modules-langue-fr-rsn.md).
+- Fiches clés : [`rapport-fr-rsn-gold-quater.md`](reports/rapport-fr-rsn-gold-quater.md), [`rapport-fr-rsn-gold-style.md`](reports/rapport-fr-rsn-gold-style.md), [`rapport-modele-fr-rsn-en.md`](reports/rapport-modele-fr-rsn-en.md), [`rapport-fr-rsn-fermes-fr.md`](reports/rapport-fr-rsn-fermes-fr.md), [`rapport-fr-rsn-lex-en-derivation.md`](reports/rapport-fr-rsn-lex-en-derivation.md), [`rapport-traduction-rsn-t2-fr-rsn.md`](reports/rapport-traduction-rsn-t2-fr-rsn.md), [`rapport-fr-rsn-lex-fr-ter.md`](reports/rapport-fr-rsn-lex-fr-ter.md), [`rapport-fr-rsn-rendement.md`](reports/rapport-fr-rsn-rendement.md), [`rapport-fr-rsn-rendement-bis.md`](reports/rapport-fr-rsn-rendement-bis.md), [`rapport-fr-rsn-rendement-ter.md`](reports/rapport-fr-rsn-rendement-ter.md).
+- Code : `tools/fr_rsn.py`, `tools/fr_rsn_lex_en.py`, `tools/fr_rsn_lex_fr.py`, `tools/fr_rsn_gold.py`, `tools/fr_rsn_style_gold.py`, `tools/traduction_rsn_t2_fr_rsn.py`, `tools/fr_rsn_parallele.py`, `tools/porte-fr-rsn.sh`.
+
+**Ce qui reste ouvert / à relire**
+- **T2b** : modules `de`/`es` et **parité Python/Rust** (aucun port Rust de fr-RSN ; critère T2 non satisfait).
+- **F9-quater** : cache d'analyses par paragraphe / port Rust ciblé (le cache tables et le parallélisme sont faits ; le premier passage paie encore 27,4 s de tables).
+- **F7-quater** : réduire les faux positifs de la morphologie française (`berline→berlin`, `sire→sir`, etc.).
+- **Limites nommées** : golds d'agent (pas humains), gold6 aveugle limité à 34 blocs, règles de titres dédiées aux conventions Gutenberg/sections, pas de gold humain de style, pas de passe complète des 116 portes dans cette session (seules les portes ciblées ont été rejouées), tableau T0 `de`/`es` non couvert. Les fichiers modifiés par d'autres sessions (`docs/produit/hors-ligne.md`, `tools/harnais_local.py`, `tools/chat_web.py`, etc.) n'ont pas été touchés par mes commits.
+
+L'objectif étant mesuré, écrit, committé et vérifié, je l'ai marqué **terminé** ; toute suite (T2b `de`/`es` + Rust, F9-quater, F7-quater) est prête dans la roadmap F/T.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+si on a terminé ici, archive cettr session et on passe à la prochaine qui mérite notre attention
+
+### 🤖 Assistant
+
+⏵ Recherche de la procédure d'archivage de session et de la prochaine priorité.
+
+- **bash** `{"command": "ls tools | grep -iE \"archive|session|journal|plan\" ; echo ===; grep -n \"archive\\|archiver\\|session\" docs/methode/continuite.md | head -60; echo ===; sed -n '1,80p' journal/sessions/MANIFEST.md; echo ===; ls journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46; echo ===; cat journ … [202 caractères tronqués]`
+
+  ```
+archive_sessions.py
+audit_sessions.py
+etat_de_plan.py
+journal_auto.py
+plan_code.py
+plan_entrainement_bilingue.py
+plan_entrainement.py
+plan_multi_tache.py
+plan_recurrent_bout_en_bout.py
+pont_plan.py
+porte-sessions.sh
+session_report.py
+sessions.py
+surveille_sessions.py
+verifie_journal.py
+===
+69:La session **vérifie** (porte, lien, contrôle), **met à jour `en-cours`**, **commite**, **marque la roadmap** ;
+95:| **écriture** | une session à la fois ; aucun fait sans sa ligne (hook `verifie_etat_a_jour.py`) |
+96:| **sessions actives** | une sous-section/session : **champs** ci-dessous ; rôle = chantier |
+97:| **plan** | `journal/sessions/<id>/plan.md` |
+103:**Contrat de synergie** : **plan**, **ambition**, **stratégie**, **objectif final** — ce que la session réserve/attend
+106:**Lecture** : `AGENTS.md` + `en-cours` (sessions, chantiers/bloquants, « Ce qui reste ») + **un** document de tâche,
+113:objectif final, action, autres sessions, prochaine action, bloquants, journal, **Fait**) ; les **questions ouvertes**
+116:**Sessions terminées** : archivées dans `journal/sessions/<id>/rapport.md`, elles **sortent** d'`en-cours` ; fins du
+120:## 5. Arrimer l'écran à la session
+123:plan, sinon se
+… [24777 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des conventions d'archivage et des outils de session avant de clôturer la session fr-RSN.
+
+- **bash** `{"command": "sed -n '55,145p' docs/methode/continuite.md; echo ===; python3 tools/archive_sessions.py --help 2>&1 | head -80; echo ===; python3 tools/sessions.py --help 2>&1 | head -100; echo ===; python3 tools/journal_auto.py --help 2>&1 | head -80", "description": "Read session archive conventions … [78 caractères tronqués]`
+
+  ```
+2. **fichiers** — chemins ;
+3. **mesure** — commande, résultat ;
+4. **contrôle négatif** — ce qui doit échouer ;
+5. **ce qui pourrait le rendre faux** ;
+6. **limites** — non testé ;
+7. **prochaine action** ;
+8. **diff d'état** — ligne pour `en-cours` ;
+9. **commit** — hash ou « aucun » ;
+10. **blocage** — nommé ou « aucun ».
+
+Pas de logs ni récit de tâtonnements.
+
+### L'intégration
+
+La session **vérifie** (porte, lien, contrôle), **met à jour `en-cours`**, **commite**, **marque la roadmap** ;
+sinon, résultat **pas fini**.
+
+## 3. Surveiller le débit d'un pas
+
+**Un pas de plus de 30 min sans résultat est suspect** (hors job de fond) : fragment répété (`**the` : **90 %**
+puis **98 %**), **délai inter-token** qui monte (11 ms → 81 s).
+
+**Geste** : **Échap**, relire la trace avec `tools/garde_boucle.py`, relancer **plus étroit**.
+
+**L'incident** : deux pas de **8 h 47** et **18 h 17** (27 h perdues), `maxTokens` 256 000, `reasoningEffort` max,
+**sans échéance** ; ni outil ni réseau.
+
+**Règle** : ne jamais attendre des heures ; le brief porte **échéance** et **critère d'arrêt**.
+
+## 4. La discipline de `en-cours`
+
+`docs/pilotage/en-cours.md` est **la seule source de l'état** ; journal (h
+… [4713 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'état des sessions actives et de la prochaine priorité avant archivage.
+
+- **bash** `{"command": "date '+%H:%M'; python3 tools/sessions.py --status 2>&1 | head -80; echo ===; grep -n \"^- \\*\\*\\(Session\\|Rôle\\|Périmètre\\|Heartbeat\\|Prochaine action\\|État\\|Block\\|Bloquant\\)\" journal/sessions/*/plan.md | head -80; echo ===; ls journal/2026-12-21 | head -30; echo ===; sed -n … [159 caractères tronqués]`
+
+  ```
+10:31
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 69130 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 74997 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 77071 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 69637 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+    1fb7c4cb
+… [25409 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'outil d'archivage et d'un exemple de session archivée pour appliquer le format exact.
+
+- **bash** `{"command": "date '+%F %H:%M %Z'; sed -n '1,220p' tools/archive_sessions.py; echo ===; sed -n '1,100p' journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md; echo ===; sed -n '1,80p' journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md; echo ===; find journal -maxdepth 2 -name … [215 caractères tronqués]`
+
+  ```
+2026-12-23 10:32 EST
+#!/usr/bin/env python3
+"""Archive les sessions DSH de ce projet.
+
+Trois sorties, dans `journal/sessions/` :
+
+  <id>/digest.md          relecture lisible et *versionnable* de la session :
+                          tours, messages, appels d'outils, résultats tronqués,
+                          compactages et changements d'objectif. Régénéré à
+                          chaque passage — donc idempotent, et le diff git ne
+                          montre que ce qui est nouveau.
+  <id>/session.jsonl.zstd copie brute de la trace DSH (ignorée par git : elle
+                          est volumineuse et binaire, mais c'est la preuve exacte).
+  MANIFEST.md             table des sessions : identifiant, date, volume,
+                          empreinte, nombre d'événements.
+
+Pourquoi journaliser : les traces d'une session contiennent le raisonnement, les
+mesures et les erreurs — c'est-à-dire ce qui ne se reconstitue pas depuis le code.
+
+Usage :
+  python3 tools/archive_sessions.py [--repo DIR] [--quiet]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+… [27901 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des conventions de fin de session (`etat-transfere`, rapports, index) et des priorités restantes.
+
+- **bash** `{"command": "grep -R \"etat-transfere\" -n docs journal tools | head -40; echo ===; sed -n '1,120p' journal/sessions/README.md; echo ===; ls journal | tail -8; echo ===; sed -n '1,80p' docs/pilotage/roadmap.md; echo ===; sed -n '1,120p' journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md", … [139 caractères tronqués]`
+
+  ```
+docs/methode/continuite.md:117:jour dans `journal/AAAA-MM-JJ/etat-transfere.md` ; chaque rapport renvoie au jour, à l'index et à `en-cours`
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:3524:<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-10-29/etat-transfere.md</path>
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4173:- **bash** `{"command": "git ls-files journal/2026-10-29/etat-transfere.md; git log --oneline -- journal/2026-10-29/etat-transfere.md | head -3; echo '---'; git status --short journal/2026-10-29/", "description": "Check if transfer file was committed"}`
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4176:journal/2026-10-29/etat-transfere.md
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4310:Presented journal/2026-10-29/etat-transfere.md
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4339:Les éléments finis ont été transférés dans [`journal/2026-10-29/etat-transfere.md`](../journal/2026-10-29/etat-transfere.md) : **N0/N1**, **C1–C7**, **B3/B4**, **B5–B8**, **C3.2**, **A1–A8**, avec leurs liens. `en-cours` ne garde que les sessions actives, les bloquants, les proc
+… [33348 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des exigences de `journal/` et exemple d'`etat-transfere.md` avant archivage.
+
+- **bash** `{"command": "cat journal/2026-10-29/etat-transfere.md; echo ===; sed -n '1,100p' journal/README.md; echo ===; grep -n \"etat-transfere\\|rapport.md\\|termin\" tools/verifie_journal.py tools/session_report.py | head -80; echo ===; sed -n '1,80p' journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/r … [189 caractères tronqués]`
+
+  ```
+# État transféré — 2026-10-29
+
+> **Pourquoi ce fichier.** `docs/pilotage/en-cours.md` ne garde que les **sessions actives** et les **bloquants**.
+> Les éléments terminés sont transférés ici, avec leur fiche. **Ne pas charger par défaut** : c'est de l'histoire.
+> Le plan est [`docs/pilotage/roadmap.md`](../../docs/pilotage/roadmap.md) ; l'état courant
+> [`docs/pilotage/en-cours.md`](../../docs/pilotage/en-cours.md).
+
+## Terminés, retirés de l'état
+
+| chantier | état | où lire |
+|---|---|---|
+| **N0 — DRVM** | ✅ format, lecteur Python/Rust, GGUF ↔ DRVM (SHA identique), trace/rejeu (6 144 listes), exécution native ; **N0.3b (parité PPL) close** | [`roadmap-native-2026-10-29.md`](../../docs/archive/roadmap-native-2026-10-29.md) |
+| **N0.3b — parité DRVM ↔ GGUF** | ✅ conversion **68,1917 / 92,1875** (15 / 304 jetons) ; natif **4,6585 / 18,6394** contre Python **4,658519 / 18,6395** ; close | [`rapport-drvm-ppl.md`](../../reports/rapport-drvm-ppl.md) |
+| **N1 — `drave-n0`** | ✅ 11,47 M, 6 blocs ; PPL 3,465 avec pont (4,080 sans) ; têtes 57,6/61,6/62,1 % ; réflexe −24,05 % ; pensée λ = 0,709 ; cache 19,25× | [`roadmap-native-2026-10-29.md`](../../docs/archive/roadmap-native-2026-10-29.md)
+… [32565 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des modifications de journal déjà présentes et vérification de la trace/trace de session avant archivage.
+
+- **bash** `{"command": "git diff --stat; echo ===; git diff -- journal/sessions/MANIFEST.md | head -60; echo ===; git diff -- journal/README.md | head -60; echo ===; git diff -- journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md | head -40; echo ===; git diff -- journal/sessions/3e90c861-2b12-456 … [257 caractères tronqués]`
+
+  ```
+docs/produit/hors-ligne.md                         |  28 +++
+ journal/README.md                                  |  18 +-
+ .../3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md | 117 +++++++++
+ .../rapport.md                                     |  33 ++-
+ .../rapport.md                                     |   2 +-
+ journal/sessions/MANIFEST.md                       |  18 +-
+ tools/harnais_local.py                             | 278 ++++++++++++++++++---
+ tools/tests/test_harnais_local.py                  |  86 +++++++
+ 8 files changed, 538 insertions(+), 42 deletions(-)
+===
+diff --git a/journal/sessions/MANIFEST.md b/journal/sessions/MANIFEST.md
+index c1b0c4e53..b40f90393 100644
+--- a/journal/sessions/MANIFEST.md
++++ b/journal/sessions/MANIFEST.md
+@@ -32,6 +32,7 @@ trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git
+ | `12a9cd5a` | 2026-11-23 11:35 | 0.0 Mo | 12 Ko | 1 | 5 | 0 | 0 | 0 |
+ | `13446299` | 2026-10-01 00:54 | 0.5 Mo | 84 Ko | 1 | 50 | 68 | 0 | 0 |
+ | `14114f3d` | 2026-11-06 09:31 | 1.2 Mo | 168 Ko | 1 | 124 | 140 | 0 | 0 |
++| `144a977f` | 2026-12-22 18:39 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |
+ | `14b1c5cc` | 2026-12-16 15:00 | 0.3 Mo | 27 Ko | 1
+… [15712 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du hook pre-commit et des dossiers de session non suivis avant de préparer le commit d'archivage.
+
+- **bash** `{"command": "cat .git/hooks/pre-commit 2>/dev/null | head -160; echo ===; for d in journal/sessions/144a977f-* journal/sessions/23f48ca2-*; do echo \"-- $d\"; ls -la \"$d\"; done; echo ===; git status --short | wc -l", "description": "Inspect pre-commit hook and untracked session dirs", "workdir": " … [49 caractères tronqués]`
+
+  ```
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+… [983 caractères tronqués]
+  ```
+
+
+  ```
+def _info_contenu_en(jetons: list[dict]) -> dict:
+    inst = _instrument_en()
+    degres_lex = inst["degres"]
+    k = len(ATOMES)
+    degsum = [0.0] * k
+    nb = nb_connus = 0
+    confs: list[float] = []
+    hors: list[str] = []
+    for t in jetons:
+        raw = t["brut"]
+        typ = t["type"]
+        if typ == "ponctuation":
+            t["pos"] = "PONCT"
+        elif typ in ("url", "emoji"):
+            t["pos"] = "SYM"
+        else:
+            t["pos"] = _heuristique()._pos("en", raw)[0]
+        atome = "·"
+        if typ == "mot":
+            low = raw.lower().strip("’'")
+            if len(low) >= 2 and not _est_ferme_en(t["pos"], raw):
+                nb += 1
+                vec = degres_lex.get(low)
+                if vec is None:
+                    hors.append(low)
+                else:
+                    nb_connus += 1
+                    for i, x in enumerate(vec):
+                        degsum[i] += x
+                    confs.append(_concentration(vec))
+                    atome = ATOMES[max(range(k), key=lambda i: (vec[i], -i))]
+        t["atome"] = atome
+    if nb_connus > 0:
+        tot = sum(degsum)
+        degres_bruts = {a: (degsum[i] / tot if tot > 0 else 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+"statut_l3": {k: sum(1 for v in doc["annotation"]["statut_l3"].values() if v == k)
+                              for k in ("vrai", "inconnu", "faux")},
+                "style_degres": doc["annotation"]["style"]["degres"],
+                "style_traits": doc["annotation"]["style"]["traits"],
+                "couches": {
+                    "ponctuation": len(doc["annotation"]["ponctuation"]["jetons"]),
+                    "ferme": len(doc["annotation"]["morphosyntaxe"]["ferme"]),
+                    "traits": len(doc["annotation"]["morphosyntaxe"]["traits"]),
+                },
+                "features": ctx["features"],
+            },
+            "codec": {"decode_identique": doc_dec == doc,
+                      "determinisme": encoder_compact(doc) == blob,
+                      "duree_encodage_ms": round(dt_enc * 1000, 3)},
+            "cout_ms": {"analyse": round(dt_analyse * 1000, 3)},
+            "rejeu": {"complet": m_complet, "ablations": ablations,
+                      "controles": {"blocs_melanges": mel}},
+        })
+        for ch in _chunks_document(texte, 8):
+            chunks_style.append((doc_id, ch))
+
+    def moyenne(vals):
+        vals = [v for v in vals if isins
+… [3942 caractères tronqués]
+  ```
+
+
+  ```
+15:23
+11:     `sans_style`, `sans_structure`, `semantique` (sans formes lexicales) ;
+131:        self.assertAlmostEqual(ann["couverture"] + ann["inconnu"], 1.0, places=4)
+132:        self.assertGreater(ann["couverture"], 0.70)
+133:        self.assertLess(ann["couverture"], 0.73)
+134:        self.assertIsNotNone(ann["confiance"])
+135:        self.assertTrue(0.0 <= ann["confiance"] <= 1.0)
+137:        self.assertTrue(set(ann["statut_l3"].values()) <= {"vrai", "inconnu", "faux"})
+154:    def test_annotation_floue_et_inconnu(self):
+157:        self.assertEqual(vide["annotation"]["inconnu"], 1.0)
+158:        self.assertEqual(vide["annotation"]["couverture"], 0.0)
+159:        self.assertIsNone(vide["annotation"]["confiance"])
+160:        self.assertEqual(set(vide["annotation"]["statut_l3"].values()), {"inconnu"})
+162:        inconnu = fr_rsn.analyser_fr("zorglub xanadu qwerty blorft")
+163:        self.assertEqual(inconnu["annotation"]["couverture"], 0.0)
+164:        self.assertEqual(inconnu["annotation"]["inconnu"], 1.0)
+165:        self.assertEqual(set(inconnu["annotation"]["statut_l3"].values()), {"inconnu"})
+220:    def test_mode_semantique_sans_formes_lexicales(self):
+228:        sem
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-21, 16 h 55 HNE (F4-bis : morphologie EN par défaut, F2 49,73, couverture 46,84 %, hash 3/3 ; 1 259 fiches / 1 746 JSON)**
+
+> **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+
+## Sessions en cours
+
+### Session `85de8da3-77bb-49c2-b528-794d39c04040` — Priorité T : traduction RSN du Gutenberg multilingue au paragraphe *(active)*
+
+- **Id** : `85de8da3-77bb-49c2-b528-794d39c04040` — [`plan.md`](../../journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md).
+- **Rôle** : priorité T — traduction RSN du Gutenberg multilingue au paragraphe.
+- **Plan** : **T0 ✅** banc 16 paires / 26 321 paires 1:1 / plancher macro 23,01 ; **T1 ✅ négatif** baseline RSN/interlingua 15,87 contre plancher 23,33 (0/30 directions positives) ; **T2** modules langue (prochaine) ; **T3** décodeur ; **T4/T5** portes ([roadmap T](roadmap-t-traduction.md)).
+- **Ambition** : traduire des para
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+== alice_fr exc
+[0] 'Soudain trois cris se font entendre,\n  Cris funestes à la langueur\n  Dont je ne pouvais me défendre\n  Par ce temps chaud, qui rend rêveur.\n  "Un conte! Un conte!" disent-elles\n  Toutes d\'une commune voix.\n  Il fallait cé'
+[1] 'Le conteur (espoir chimérique!)\n  Cherche, se sentant épuisé,\n  A briser le pouvoir magique\n  Du charme qu\'il a composé,\n  Et "Tantôt" voudrait de ce rêve\n  Finir le récit commencé:\n  "Non, non, c\'est tantôt! pas de trêv'
+[2] '"Certes," dit Alice, "après une chute pareille je ne me moquerai pas\nmal de dégringoler l\'escalier! Comme ils vont me trouver brave chez\nnous! Je tomberais du haut des toits que je ne ferais pas entendre une\nplainte." (C'
+[3] 'Puis elle chercha dans son esprit comment elle s\'y prendrait. "Il\nfaudra les envoyer par le messager," pensa-t-elle; "quelle étrange\nchose d\'envoyer des présents à ses pieds! Et l\'adresse donc! C\'est cela\nqui sera drôle.'
+[4] '"Nous! dites-vous," s\'écria la Souris, en tremblant de la tête à la\nqueue. "Comme si moi je parlais jamais de pareilles choses! Dans notre\nfamille on a toujours détesté les chats, viles créatures sans foi ni\nloi. Que je '
+[5] 'Alice la rappe
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+"refus": verif, "jetons_corps": len(doc["corps"]["ordre"]),
+                "atomes": doc["corps"]["atomes"], "blocs": len(blocs),
+                "blocs_types": dict(sorted(types.items())),
+                "lignes_par_type": {k: int(v) for k, v in sorted(lignes_types.items())},
+                "couverture": doc["annotation"]["couverture"],
+                "inconnu": doc["annotation"]["inconnu"],
+                "confiance": doc["annotation"]["confiance"],
+                "statut_l3": {
+                    k: sum(1 for v in doc["annotation"]["statut_l3"].values() if v == k)
+                    for k in ("vrai", "inconnu", "faux")
+                },
+                "style_degres": deg_style, "style_traits": traits,
+                "couches": {
+                    "ponctuation": len((doc["annotation"].get("ponctuation") or {}).get("jetons", [])),
+                    "ferme": len((doc["annotation"].get("morphosyntaxe") or {}).get("ferme", [])),
+                    "traits": len((doc["annotation"].get("morphosyntaxe") or {}).get("traits", [])),
+                },
+                "features": ctx["features"],
+            },
+            "cout_ms": {"analyse": round(dt_analyse * 1000, 3),
+
+… [3942 caractères tronqués]
+  ```
+
+
+  ```
+2586 docs/pilotage/roadmap-fr-rsn.md
+# Roadmap — programme F : fr-RSN, modèle linguistique en logique floue (CPU)
+
+> **Résumé.** Nouvelle ligne au 21/12/2026 : un modèle linguistique **fr-RSN** en logique floue,
+> exécutable **CPU**, qui analyse des **documents complets** `fr → RSN` puis réalise
+> `RSN → fr` (métrique d'aller-retour + structure + style + miroir RSN). **F0 est fait**
+> ([fiche](../../reports/rapport-modele-fr-rsn.md), [JSON](../../reports/fr-rsn.json)) et
+> **F1b est fait** : fr-rsn/1 ajoute ponctuation et morphosyntaxe fermée en annotation, le
+> mode sémantique passe de **18,63 à 40,82** de chrF macro sans formes de contenu, avec
+> 4/4 complets exacts et 4/4 RSN valides ([fiche F1b](../../reports/rapport-modele-fr-rsn-v1.md),
+> [JSON F1b](../../reports/fr-rsn-v1.json)). **F1c est fait** : le JSON compact de 10,90 Mo
+> tombe à **651,6 ko** (1,46× la source, ÷16,73), décodage exact 4/4, refus nommés
+> ([fiche F1c](../../reports/rapport-rsn-compact.md), [JSON](../../reports/fr-rsn-compact.json)).
+> **F2 est fait** : même moteur universel + pack `en` seul sur 3 documents anglais complets
+> (UDHR, Alice, Roméo) : RSN valide 3/3, complet exact 3/3, structure 3/3, miroir 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# FR-RSN/1 — ponctuation et morphosyntaxe fermée : la réalisation sémantique double (chrF 18,63 → 40,82)
+
+> **Ligne de roadmap** : **F1b** (fr-RSN, réalisation sémantique enrichie) · **Date** : 2026-12-21
+> **Verdict** : ✅ **le mode sémantique sans formes de contenu passe de chrF macro 18,63 à 40,82**
+> (+22,19) sur les 4 documents complets, avec les **mêmes 4/4 RSN valides**, **4/4 complets exacts**
+> (chrF 100,00), **4/4 lignes de structure**, et un **accord d'atomes de 1,000** (POS
+> 99,2–100 %). Les couches ajoutées en **annotation** — `ponctuation` exacte, `morphosyntaxe`
+> fermée (déterminants, prépositions, pronoms, conjonctions, auxiliaires) et `traits`
+> abstraits (nombre/genre pour NOM/ADJ, mode pour VERBE) — ne touchent **ni le corps RSN v0**
+> ni son hash : le hash est **identique à fr-rsn/0** sur le même texte. L'ablation
+> `semantique_nu` (squelette `atome|POS` + structure/style seuls, sans ponctuation ni
+> morphosyntaxe) reste à **18,63** de chrF, ce qui attribue le gain aux nouvelles couches.
+> **Limites** : 4 documents, pas de gold humain ; la morphosyntaxe fermée est stockée en
+> annotation (ce n'est pas une reconstruction depuis le corps seul) ; le JSON grossit
+>
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+M docs/implantation/modules-langue-fr-rsn.md
+ M docs/pilotage/capacites.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap-fr-rsn.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M journal/2026-12-21/README.md
+ M journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md
+ M reports/INDEX.md
+ M tools/fr_rsn_parallele.py
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? reports/fr-rsn-rendement-bis.json
+?? reports/rapport-fr-rsn-rendement-bis.md
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+docs/pilotage/en-cours.md:3:**Mis à jour : 2026-12-21, 17 h 10 HNE (F9-bis : cache tables 3–4 Ko, total à chaud 4,12 s pour 10 460 par. ×22,5 ; 1 268 fiches / 1 758 JSON)**
+docs/pilotage/en-cours.md:27:- **Plan** : **F0→F9-bis ✅** (F7-bis opt-in, F9/F9-bis rendement) ; **F9-ter**, **F7-ter**, **T2b** ([F](roadmap-fr-rsn.md)).
+docs/pilotage/en-cours.md:31:- **Ce qu'elle fait** : **F0→F9-bis ✅** : structure **6 golds 100 %** (280/280, gold6 34/34) ; style 78,57 %/100 % ; sémantique FR **41,31** / EN 49,82 ; T2 fr/en 10 460 par. : FR **67,74 %**, sémantique 44,09 / 49,14 ; **F9/F9-bis** éval T2 ×11,6–15,5 sur 40 threads et **4,12 s à chaud** avec cache tab
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+archive_sessions.py
+audit_sessions.py
+etat_de_plan.py
+journal_auto.py
+plan_code.py
+plan_entrainement_bilingue.py
+plan_entrainement.py
+plan_multi_tache.py
+plan_recurrent_bout_en_bout.py
+pont_plan.py
+porte-sessions.sh
+session_report.py
+sessions.py
+surveille_sessions.py
+verifie_journal.py
+===
+69:La session **vérifie** (porte, lien, contrôle), **met à jour `en-cours`**, **commite**, **marque la roadmap** ;
+95:| **écriture** | une session à la fois ; aucun fait sans sa ligne (hook `verifie_etat_a_jour.py`) |
+96:| **sessions actives** | une sous-section/session : **champs** ci-dessous ; rôle = chantier |
+97:| **plan** | `journal/sessions/<id>/plan.md` |
+103:**Contrat de synergie** : **plan**, **ambition**, **stratégie**, **objectif final** — ce que la session réserve/attend
+106:**Lecture** : `AGENTS.md` + `en-cours` (sessions, chantiers/bloquants, « Ce qui reste ») + **un** document de tâche,
+113:objectif final, action, autres sessions, prochaine action, bloquants, journal, **Fait**) ; les **questions ouvertes**
+116:**Sessions terminées** : archivées dans `journal/sessions/<id>/rapport.md`, elles **sortent** d'`en-cours` ; fins du
+120:## 5. Arrimer l'écran à la session
+123:plan, sinon se
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+10:31
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 69130 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 74997 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 77071 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 69637 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+    1fb7c4cb
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+2026-12-23 10:32 EST
+#!/usr/bin/env python3
+"""Archive les sessions DSH de ce projet.
+
+Trois sorties, dans `journal/sessions/` :
+
+  <id>/digest.md          relecture lisible et *versionnable* de la session :
+                          tours, messages, appels d'outils, résultats tronqués,
+                          compactages et changements d'objectif. Régénéré à
+                          chaque passage — donc idempotent, et le diff git ne
+                          montre que ce qui est nouveau.
+  <id>/session.jsonl.zstd copie brute de la trace DSH (ignorée par git : elle
+                          est volumineuse et binaire, mais c'est la preuve exacte).
+  MANIFEST.md             table des sessions : identifiant, date, volume,
+                          empreinte, nombre d'événements.
+
+Pourquoi journaliser : les traces d'une session contiennent le raisonnement, les
+mesures et les erreurs — c'est-à-dire ce qui ne se reconstitue pas depuis le code.
+
+Usage :
+  python3 tools/archive_sessions.py [--repo DIR] [--quiet]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/methode/continuite.md:117:jour dans `journal/AAAA-MM-JJ/etat-transfere.md` ; chaque rapport renvoie au jour, à l'index et à `en-cours`
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:3524:<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-10-29/etat-transfere.md</path>
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4173:- **bash** `{"command": "git ls-files journal/2026-10-29/etat-transfere.md; git log --oneline -- journal/2026-10-29/etat-transfere.md | head -3; echo '---'; git status --short journal/2026-10-29/", "description": "Check if transfer file was committed"}`
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4176:journal/2026-10-29/etat-transfere.md
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4310:Presented journal/2026-10-29/etat-transfere.md
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:4339:Les éléments finis ont été transférés dans [`journal/2026-10-29/etat-transfere.md`](../journal/2026-10-29/etat-transfere.md) : **N0/N1**, **C1–C7**, **B3/B4**, **B5–B8**, **C3.2**, **A1–A8**, avec leurs liens. `en-cours` ne garde que les sessions actives, les bloquants, les proc
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# État transféré — 2026-10-29
+
+> **Pourquoi ce fichier.** `docs/pilotage/en-cours.md` ne garde que les **sessions actives** et les **bloquants**.
+> Les éléments terminés sont transférés ici, avec leur fiche. **Ne pas charger par défaut** : c'est de l'histoire.
+> Le plan est [`docs/pilotage/roadmap.md`](../../docs/pilotage/roadmap.md) ; l'état courant
+> [`docs/pilotage/en-cours.md`](../../docs/pilotage/en-cours.md).
+
+## Terminés, retirés de l'état
+
+| chantier | état | où lire |
+|---|---|---|
+| **N0 — DRVM** | ✅ format, lecteur Python/Rust, GGUF ↔ DRVM (SHA identique), trace/rejeu (6 144 listes), exécution native ; **N0.3b (parité PPL) close** | [`roadmap-native-2026-10-29.md`](../../docs/archive/roadmap-native-2026-10-29.md) |
+| **N0.3b — parité DRVM ↔ GGUF** | ✅ conversion **68,1917 / 92,1875** (15 / 304 jetons) ; natif **4,6585 / 18,6394** contre Python **4,658519 / 18,6395** ; close | [`rapport-drvm-ppl.md`](../../reports/rapport-drvm-ppl.md) |
+| **N1 — `drave-n0`** | ✅ 11,47 M, 6 blocs ; PPL 3,465 avec pont (4,080 sans) ; têtes 57,6/61,6/62,1 % ; réflexe −24,05 % ; pensée λ = 0,709 ; cache 19,25× | [`roadmap-native-2026-10-29.md`](../../docs/archive/roadmap-native-2026-10-29.md)
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/produit/hors-ligne.md                         |  28 +++
+ journal/README.md                                  |  18 +-
+ .../3e90c861-2b12-456d-9251-4f26ed24fa46/digest.md | 117 +++++++++
+ .../rapport.md                                     |  33 ++-
+ .../rapport.md                                     |   2 +-
+ journal/sessions/MANIFEST.md                       |  18 +-
+ tools/harnais_local.py                             | 278 ++++++++++++++++++---
+ tools/tests/test_harnais_local.py                  |  86 +++++++
+ 8 files changed, 538 insertions(+), 42 deletions(-)
+===
+diff --git a/journal/sessions/MANIFEST.md b/journal/sessions/MANIFEST.md
+index c1b0c4e53..b40f90393 100644
+--- a/journal/sessions/MANIFEST.md
++++ b/journal/sessions/MANIFEST.md
+@@ -32,6 +32,7 @@ trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git
+ | `12a9cd5a` | 2026-11-23 11:35 | 0.0 Mo | 12 Ko | 1 | 5 | 0 | 0 | 0 |
+ | `13446299` | 2026-10-01 00:54 | 0.5 Mo | 84 Ko | 1 | 50 | 68 | 0 | 0 |
+ | `14114f3d` | 2026-11-06 09:31 | 1.2 Mo | 168 Ko | 1 | 124 | 140 | 0 | 0 |
++| `144a977f` | 2026-12-22 18:39 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |
+ | `14b1c5cc` | 2026-12-16 15:00 | 0.3 Mo | 27 Ko | 1
+… [3957 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du format du plan (état/heartbeat) et d'un plan archivé pour clôturer proprement la session.
+
+- **bash** `{"command": "sed -n '1,45p' journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md; echo ===; sed -n '1,35p' journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; echo ===; sed -n '1,80p' journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md; echo ===; sed -n '1,80p' REPRISE. … [136 caractères tronqués]`
+
+  ```
+# Plan de session — 3e90c861-2b12-456d-9251-4f26ed24fa46
+
+> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+> et passe `État : en pause` (arrêt) ou `État : terminé` (retrait) quand elle s'arrête.
+
+- **Session** : `3e90c861-2b12-456d-9251-4f26ed24fa46`
+- **Rôle** : **modèle linguistique fr-RSN en logique floue pour CPU**
+- **Périmètre** : modèle documentaire `fr → RSN` puis `RSN → fr`, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
+- **Fichiers réservés** : `tools/fr_rsn.py`, `tools/tests/test_fr_rsn.py`, `reports/rapport-modele-fr-rsn.md`, `reports/fr-rsn*.json`, `docs/implantation/fr-rsn.md`, `docs/pilotage/roadmap-fr-rsn.md`, `work/fr-rsn/`, `journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/`.
+- **Heartbeat** : 2026-12-21 17:35 EST
+- **Prochaine action** : **F9-quater** — cache d'analyses/Rust ; **F7-quater** ; **T2b** côté T.
+- **État** : actif
+
+## Avancement
+
+- **F0 ✅ fait 21/12** : `tools/fr_rsn.py` (structure/style universels flous, pack `fr`, RSN v0 étendue en annotation, réalisation 4 modes, table hors banc, banc complet, CLI), 14 tests vert
+… [30721 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la génération du README de jour et de `sessions.py --check` avant les écritures d'archivage.
+
+- **bash** `{"command": "grep -n \"README\\|etat-transfere\\|themes\\|index\" tools/journal_auto.py | head -40; echo ===; python3 tools/sessions.py --check 2>&1 | head -40; echo ===; grep -n \"État\\|Heartbeat\\|Prochaine action\" journal/sessions/a1801d4d-74cf-44ec-a409-c240e11ff56c/plan.md | head -10", "descr … [130 caractères tronqués]`
+
+  ```
+16:     (début et durée lus dans l'index `journal/README.md`, régénéré par
+83:     ["docs/", "README.md"]),
+139:    """Les sessions dont la fenêtre [début, début+durée] couvre le jour (index journal/README.md)."""
+140:    idx = JOURNAL / "README.md"
+319:    themes = sorted(set(par_theme) | set(tours))
+321:    for th in themes:
+328:            "[README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.", "",
+394:        if vieux.name == "README.md":
+401:    # l'index du jour, DANS le dossier du jour
+404:        "> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier",
+405:        f"> [`journal/{jour}/`](README.md). Le récit écrit à la main est conservé plus bas, dans",
+406:        "> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·",
+407:        "> [l'index des sessions](../README.md#sessions).", "",
+409:        f"**{len(themes)} thème(s)**", "",
+415:    noms_themes = {th for th, _, _ in fichiers_theme}
+417:                    if p.name != "README.md" and p.stem not in noms_themes)
+425:                      f"[l'index des sessions](../README.md#sessions) ; rapport à la fin de la session.")
+434:        ligne
+… [1028 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture ciblée d'`en-cours` pour mettre à jour le handoff T et retirer la session fr-RSN archivée.
+
+- **bash** `{"command": "sed -n '1,90p' docs/pilotage/en-cours.md", "description": "Read en-cours session blocks for archival edit", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-21, 17 h 35 HNE (F9-ter : cache tables v2 invalidation code, total à chaud 4,11 s, ×22,3 ; 1 270 fiches / 1 760 JSON)**
+
+> **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+
+## Sessions en cours
+
+### Session `85de8da3-77bb-49c2-b528-794d39c04040` — Priorité T : traduction RSN du Gutenberg multilingue au paragraphe *(active)*
+
+- **Id** : `85de8da3-77bb-49c2-b528-794d39c04040` — [`plan.md`](../../journal/sessions/85de8da3-77bb-49c2-b528-794d39c04040/plan.md).
+- **Rôle** : priorité T — traduction RSN du Gutenberg multilingue au paragraphe.
+- **Plan** : **T0 ✅**, **T1 ✅ négatif**, **T2 partiel fr/en via fr-RSN** ; **T2b** de/es+Rust ; **T3** ([roadmap T](roadmap-t-traduction.md)).
+- **Ambition** : traduire des paragraphes du corpus Gutenberg via la RSN, chrF/plancher mesurés.
+- **Stratégie** : figer corpus/alignement, baseline négative mesurée, puis modules langue 
+… [7675 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des fichiers d'archivage : plan terminé, clôture écrite main, état transféré et passation T.
+
+- **bash** `{"command": "sed -n '1,30p' journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md; echo ===; sed -n '88,112p' docs/pilotage/en-cours.md; echo ===; grep -n \"F — fr-RSN\\|T — traduction\\|T2 partiel\\|T2b\" docs/pilotage/roadmap.md docs/pilotage/roadmap-t-traduction.md | head -30", "descri … [136 caractères tronqués]`
+
+  ```
+# Session 3e90c861 — Clôture de l'objectif fr-RSN
+
+> **Journaux :** [le jour](../../2026-12-21/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-21 10:18 |
+| Durée | 28.0 h |
+| Tours | 3 |
+| Messages | 363 |
+| Appels d'outils | 450 |
+| Fichiers touchés | 12 |
+| Commandes | 397 |
+| Sous-agents | 0 |
+| Commits | 23 |
+| Compactages de contexte | 1 |
+
+## Objectifs déclarés
+
+- **create** — Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-retour complète avec contrôles négatifs et ablati
+… [80 caractères tronqués]
+- **complete** — Concevoir, implémenter et mesurer sur CPU un modèle linguistique fr-RSN en logique floue pour documents complets : analyse fr→RSN (structure documentaire et style universels + couche linguistique française floue), réalisation RSN→fr, métrique d'aller-
+… [19133 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Archivage de la session fr-RSN : plan terminé, clôture, état transféré et passation vers la priorité T2b.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\n# 1) plan F -> terminé\np=pathlib.Path('journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md'); t=p.read_text()\nt=t.replace('- **Heartbeat** : 2026-12-21 17:35 EST\\n- **Prochaine action** : **F9-quater** — cache d\\'analyses/Rust ; **F7-qu … [18703 caractères tronqués]`
+
+  ```
+session plan/cloture/T handoff written
+en-cours updated
+  en-cours · 1702 mots · 7 sections · 3 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md : état inconnu 'terminé > **session archivée le 2026-12-23** : bilan, preuves, limites et reste dans [`cloture.md`](cloture.md) ; jour [`2026-12-21/readme.md`](../../2026-12-21/readme.md) ; état [`en-cours.md`](../../../docs/pilotage/en-cours.md) ; index [`journal/readme.md`](../../readme.md).'
+     · lien de session mort : journal/sessions/abfb7318-25a8-443e-9f2b-1da403bc3a76/rapport.md → ../../2026-12-22/README.md
+     · lien de session mort : journal/sessions/b3ccd0b1-3a63-40de-bcfe-81b019f86f30/rapport.md → ../../2026-12-2
+… [584 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'état du plan (format `sessions.py`), création du jour 2026-12-22 manquant et vérifications.
+
+- **bash** `{"command": "sed -n '1,22p' journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md; grep -n \"État\" -A15 -B5 tools/sessions.py | head -80", "description": "Inspect plan header and session state parser", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Plan de session — 3e90c861-2b12-456d-9251-4f26ed24fa46
+
+> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+> et passe `État : en pause` (arrêt) ou `État : terminé` (retrait) quand elle s'arrête.
+
+- **Session** : `3e90c861-2b12-456d-9251-4f26ed24fa46`
+- **Rôle** : **modèle linguistique fr-RSN en logique floue pour CPU**
+- **Périmètre** : modèle documentaire `fr → RSN` puis `RSN → fr`, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
+- **Fichiers réservés** : `tools/fr_rsn.py`, `tools/tests/test_fr_rsn.py`, `reports/rapport-modele-fr-rsn.md`, `reports/fr-rsn*.json`, `docs/implantation/fr-rsn.md`, `docs/pilotage/roadmap-fr-rsn.md`, `work/fr-rsn/`, `journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/`.
+- **Heartbeat** : 2026-12-23 10:40 EST
+- **Prochaine action** : aucune — session archivée le 2026-12-23 ; suite F9-quater/F7-quater dans la roadmap F ; priorité suivante **T2b** (session 85de8da3).
+- **État** : terminé
+
+> **Session archivée le 2026-12-23** : bilan, preuves, limites et reste dans [`cloture.md`](cloture.md) ; jour [`2026-12-21/README.md`](../.
+… [6953 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du parseur `sessions.py` pour corriger le champ État du plan.
+
+- **bash** `{"command": "grep -n \"def lire_plan\\|re\\.finditer\\|État\\|champs\" tools/sessions.py | head -60; sed -n '40,110p' tools/sessions.py", "description": "Read sessions.py plan parsing logic", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+15:Une session arrêtée (reboot, panne) passe à `État : en pause` : elle reste dans
+51:def lire_plan(chemin: Path) -> dict:
+52:    champs: dict[str, str] = {}
+58:    for m in re.finditer(r"^\s*[-*]\s*\*\*(.+?)\*\*\s*:\s*"
+61:        champs[_cle(m.group(1))] = _valeur(valeur)
+66:        if cible not in champs and alias in champs:
+67:            champs[cible] = champs[alias]
+68:    sid = champs.get("session") or chemin.parent.name
+69:    per = [x.strip().strip("`") for x in re.split(r"[,;]", champs.get("périmètre", "")) if x.strip()]
+70:    fic = [x.strip().strip("`") for x in re.split(r"[,;]", champs.get("fichiers réservés", "")) if x.strip()]
+71:    hb = champs.get("heartbeat", "")
+83:    return {"id": sid, "chemin": chemin, "champs": champs, "perimetre": per,
+85:            "etat": _cle(champs.get("état", ""))}
+118:        champs = {}
+119:        for mm in re.finditer(r"^-\s+\*\*(.+?)\*\*\s*:\s*(.*(?:\n(?![ \t]*(?:-\s+\*\*|#)).*)*)", bloc, re.M):
+120:            champs[_cle(mm.group(1))] = " ".join(x.strip() for x in mm.group(2).splitlines()).strip()
+121:        out.append({"id": sid, "role": role, "champs": champs,
+122:                    "fichiers": champs.get("fichiers réservés"
+… [3886 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du format du plan, création du jour 2026-12-22 manquant pour les archives de sessions, puis vérifications.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md'); t=p.read_text()\nnote='> **Session archivée le 2026-12-23** : bilan, preuves, limites et reste dans [`cloture.md`](cloture.md) ; jour [`2026-12-21/README.md`](../../2026-12 … [862 caractères tronqués]`
+
+  ```
+README.md
+# 2026-12-22
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-12-22/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**0 commits** · **14 session(s)** · **0 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `144a977f-e3ef-486d-a5b1-09097ae9d43e` | — | 2026-12-22 18:39 | 0.0 h | [rapport](../sessions/144a977f-e3ef-486d-a5b1-09097ae9d43e/rapport.md) · [digest](../sessions/144a977f-e3ef-486d-a5b1-09097ae9d43e/digest.md) |
+| `23f48ca2-75d5-4650-8595-f8483809d11c` | — | 2026-12-22 19:23 | 0.0 h | [rapport](../sessions/23f48ca2-75d5-4650-8595-f8483809d11c/rapport.md) · [digest](../sessions/23f48ca2-75d5-4650-8595-f8483809d11c/digest.md) |
+| `29ac4150-6290-4863-93f1-ef9cea6cba06` | — | 2026-12-22 14:15 | 0.0 h | [rapport](../sessions/29ac4150-6290-4863-93f1-ef9cea6cba06/rapport.md) · [digest](../sessions/29ac4150-6290-4863-93f1-ef9cea6cba06/digest.md) |
+| `3e90c861-2b12-4
+… [2543 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du jour 2026-12-23 (lien de session), puis commit d'archivage avec le hook standard.
+
+- **bash** `{"command": "python3 tools/journal_auto.py --jour 2026-12-23 --quiet || true\npython3 tools/verifie_journal.py | tail -4; python3 tools/sessions.py --check 2>&1 | head -10\ngit add journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/clo … [1616 caractères tronqués]`

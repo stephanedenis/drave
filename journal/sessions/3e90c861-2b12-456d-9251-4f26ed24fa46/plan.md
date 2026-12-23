@@ -3,13 +3,15 @@
 > **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
 > et passe `État : en pause` (arrêt) ou `État : terminé` (retrait) quand elle s'arrête.
 
+> **Session archivée le 2026-12-23** : bilan, preuves, limites et reste dans [`cloture.md`](cloture.md) ; jour [`2026-12-21/README.md`](../../2026-12-21/README.md) ; état [`en-cours.md`](../../../docs/pilotage/en-cours.md) ; index [`journal/README.md`](../../README.md).
+
 - **Session** : `3e90c861-2b12-456d-9251-4f26ed24fa46`
 - **Rôle** : **modèle linguistique fr-RSN en logique floue pour CPU**
 - **Périmètre** : modèle documentaire `fr → RSN` puis `RSN → fr`, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
 - **Fichiers réservés** : `tools/fr_rsn.py`, `tools/tests/test_fr_rsn.py`, `reports/rapport-modele-fr-rsn.md`, `reports/fr-rsn*.json`, `docs/implantation/fr-rsn.md`, `docs/pilotage/roadmap-fr-rsn.md`, `work/fr-rsn/`, `journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/`.
-- **Heartbeat** : 2026-12-21 17:35 EST
-- **Prochaine action** : **F9-quater** — cache d'analyses/Rust ; **F7-quater** ; **T2b** côté T.
-- **État** : actif
+- **Heartbeat** : 2026-12-23 10:40 EST
+- **Prochaine action** : aucune — session archivée le 2026-12-23 ; suite F9-quater/F7-quater dans la roadmap F ; priorité suivante **T2b** (session 85de8da3).
+- **État** : terminé
 
 ## Avancement
 

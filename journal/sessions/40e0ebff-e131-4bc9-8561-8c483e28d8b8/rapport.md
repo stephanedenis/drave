@@ -7,7 +7,7 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 72.2 h |
+| Durée | 101.0 h |
 | Tours | 27 |
 | Messages | 2068 |
 | Appels d'outils | 2778 |
