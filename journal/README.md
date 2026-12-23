@@ -230,7 +230,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3d5618a0` | Tu écris un **document de | 2026-10-02 15:02 | 0.3 h | 1 | 85 | 1 | 0 | [rapport](sessions/3d5618a0-4e3a-45bb-943d-a72c753fb7da/rapport.md) |
 | `3dcb4f26` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 16:12 | 0.2 h | 1 | 15 | 1 | 0 | [rapport](sessions/3dcb4f26-9220-41dc-bcc1-ce817e3b59d7/rapport.md) |
 | `3de141c0` | Tu travailles dans le dépôt | 2026-10-29 11:32 | 0.3 h | 1 | 75 | 4 | 0 | [rapport](sessions/3de141c0-089b-4ceb-8a2e-bd6d83044a5f/rapport.md) |
-| `3e90c861` | Clôture de l'objectif fr-RSN | 2026-12-21 10:18 | 48.3 h | 4 | 467 | 12 | 24 | [rapport](sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) |
+| `3e90c861` | Clôture de l'objectif fr-RSN | 2026-12-21 10:18 | 48.4 h | 4 | 474 | 12 | 27 | [rapport](sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/rapport.md) |
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3eff10a6` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 23:35 | 0.2 h | 1 | 38 | 4 | 0 | [rapport](sessions/3eff10a6-0572-417c-8241-66bdf0d72f33/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |

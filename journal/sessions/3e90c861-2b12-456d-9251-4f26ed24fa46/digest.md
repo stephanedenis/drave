@@ -12950,3 +12950,173 @@ README.md
 ⏵ Création du jour 2026-12-23 (lien de session), puis commit d'archivage avec le hook standard.
 
 - **bash** `{"command": "python3 tools/journal_auto.py --jour 2026-12-23 --quiet || true\npython3 tools/verifie_journal.py | tail -4; python3 tools/sessions.py --check 2>&1 | head -10\ngit add journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/plan.md journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/clo … [1616 caractères tronqués]`
+
+  ```
+journal · 81 jour(s) · 543 session(s) · 5460 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ plans cohérents
+[s/v7 ef6fbbd22] ARCHIVAGE SESSION FR-RSN 3e90c861 — F0→F9-TER/F7-TER LIVRÉS (32 TESTS, 10 PORTES CIBLÉES VERTES) ; ÉTAT TRANSFÉRÉ ET CLÔTURE ; PASSATION PRIORITÉ T2B (SESSION 85DE) ; 1 270 FICHES / 1 760 JSON
+ 55 files changed, 16251 insertions(+), 70 deletions(-)
+ create mode 100644 journal/2026-12-21/etat-transfere.md
+ create mode 100644 journal/2026-12-22/README.md
+ create mode 100644 journal/2026-12-23/README.md
+ create mode 100644 journal/sessions/144a977f-e3ef-486d-a5b1-09097ae9d43e/digest.md
+ create mode 100644 journal/sessions/144a977f-e3ef-486d-a5b1-09097ae9d43e/rapport.md
+ create mode 100644 journal/sessions/23f48ca2-75d5-4650-8595-f8483809d11c/digest.md
+ create mode 100644 journal/sessions/23f48ca2-75d5-4650-8595-f8483809d11c/rapport.md
+ create mode 100644 journal/sessions/29ac4150-6290-4863-93f1-ef9cea6cba06/digest.md
+ create mode 100644 journal/sessions/29ac4150-6290-4863-93f1-ef9cea6cba06/rapport.md
+ create mode 100644 journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/cloture.md
+ create mode 100644 journal/sessions/5dedcfa0-11
+… [2027 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification post-archivage : fraîcheur, journal, sessions, état et travaux restants.
+
+- **bash** `{"command": "date '+%F %H:%M %Z'; python3 tools/verifie_en_cours.py | tail -2; python3 tools/taille_documents.py | tail -2; python3 tools/revue_documentation.py | tail -3; bash tools/porte-tableaux.sh | tail -2; python3 tools/verifie_journal.py | tail -2; python3 tools/sessions.py --check 2>&1 | hea … [323 caractères tronqués]`
+
+  ```
+2026-12-23 10:39 EST
+  en-cours · 1702 mots · 7 sections · 3 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 1270 fiche(s) · 1760 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+     docs/pilotage/roadmap.md:48 — 4 cellules ≠ 3 attendues
+  journal · 81 jour(s) · 544 session(s) · 5471 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ plans cohérents
+===
+    3e90c861-2b12-456d · terminé  ·  -0 min · modèle documentaire `fr → RSN` puis `RSN → fr, couches universelles (structure, style) et couche linguistique française, logique floue, métrique d'aller-retour, contrôles, tests CPU.
+      → aucune — session archivée le 2026-12-23 ; suite F9-quater/F7-quater dans la roadmap F ; priorité suivante **T2b** (session 85de8da3).
+    40e0ebff-e131-4bc9 · en pause · 2955 min · docs/pilotage (en-cours, capacites, manques, roadmap et pages A/B/N/R), do
+… [2247 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du tableau de `roadmap.md` (cellule en trop) avant clôture définitive.
+
+- **bash** `{"command": "sed -n '40,52p' docs/pilotage/roadmap.md", "description": "Inspect roadmap table row formatting issue", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+| ligne | blocage | lien |
+|---|---|---|
+| **A5.4** | lien 40G (carrier 0, TX `1-3.1`, optique) ; DAC/CDR | [manques](manques.md) · [backlog A5.4](backlog/A5.4-fpga.md) |
+| **A3.4** | compte Colab fourni, accès/runtime à valider | [manques](manques.md) |
+| **A8.3e** | défaut non tranché (reste opt-in) | [manques](manques.md) |
+| **B1.5 / B10.3** | corpus humain absent / verrou encodeur | [manques](manques.md) |
+| **T / R53** | aucun (T0 et T1 faits 21/12 ; Dracula FR bloquée, banc V1 sur 15 paires + 1 exploratoire ; T2 prochaine) | [roadmap T](roadmap-t-traduction.md) · [T1](../../reports/rapport-traduction-rsn-t1.md) |
+| **F / fr-RSN** | **session `3e90c861` archivée le 23/12** ; F0→F9-ter/F7-ter faits ; restent F9-quater cache/Rust et F7-quater faux positifs (hors priorité) | aucune session active F ; priorité **T2b** (`de`/`es` + Rust) | [roadmap F](roadmap-fr-rsn.md) · [cloture](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/cloture.md) · [transfert](../../journal/2026-12-21/etat-transfere.md) |
+| **B13 / J4 / R4.4** | décisions humaines (T15, 41 désaccords, 10 pages) | [manques](manques.md) |
+| **D** | Dracula FR sans source ; diff Panini ; Windows | [manques](man
+… [33 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la ligne F du tableau de roadmap et commit de clôture.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); t=p.read_text()\nt=t.replace('| **T / R53** | aucun (T0 et T1 faits 21/12 ; Dracula FR bloquée, banc V1 sur 15 paires + 1 exploratoire ; T2 prochaine) | [roadmap T](roadmap-t-traduction.md) · [T1](../../report … [1957 caractères tronqués]`
+
+  ```
+✅ 7538 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 97 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-23)
+  revue de documentation · 1270 fiche(s) · 1760 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 81 jour(s) · 544 session(s) · 5471 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  en-cours · 1702 mots · 7 sections · 3 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+[stderr]
+  ❌ commit refusé : 1 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · docs/pilotage/roadmap.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour d'`en-cours` (horodatage) pour accompagner la correction de roadmap, puis commit.
+
+- **bash** `{"command": "HEURE=$(date '+%H h %M'); python3 - \"$HEURE\" <<'PY'\nimport pathlib,sys\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nimport re\nt=re.sub(r'2026-12-23, 10 h 40 EST', '2026-12-23, '+sys.argv[1]+' EST', t, count=1)\np.write_text(t)\nPY\npython3 tools/verifie_en_cours.py … [678 caractères tronqués]`
+
+  ```
+en-cours · 1702 mots · 7 sections · 3 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1270 fiche(s) · 1760 JSON · 171 doc(s) · 116 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 81 jour(s) · 544 session(s) · 5471 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[stderr]
+  ❌ commit refusé : 1 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · docs/pilotage/roadmap.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du refus du hook d'état sur la correction de roadmap.
+
+- **bash** `{"command": "git status --short | head -20; python3 tools/verifie_etat_a_jour.py --index 2>&1 | head -40; sed -n '1,160p' tools/verifie_etat_a_jour.py | head -160", "description": "Inspect state hook logic and staged files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M  docs/pilotage/roadmap.md
+ M docs/produit/hors-ligne.md
+ M tools/harnais_local.py
+ M tools/tests/test_harnais_local.py
+?? tools/chat_web.py
+?? tools/tests/test_chat_web.py
+  ❌ commit refusé : 1 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · docs/pilotage/roadmap.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit 
+… [5487 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'horodatage d'`en-cours` et ajout d'une ligne d'état pour le commit de correction.
+
+- **bash** `{"command": "head -5 docs/pilotage/en-cours.md; git diff -- docs/pilotage/en-cours.md | head -20; date '+%H:%M'", "description": "Inspect en-cours header and diff", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-23, 10 h 40 EST (session fr-RSN archivée ; priorité T2b ; 1 270 fiches / 1 760 JSON)**
+
+> **État courant, pas histoire.** Une page courte pour entretenir : les **capacités** sont dans [`capacites.md`](capacites.md), les **manques** dans [`manques.md`](manques.md), le **plan** dans [`roadmap.md`](roadmap.md), le détail complet dans l'[archive](../archive/etat-detail-2026-12-19.md). Les sessions actives gardent leur plan lié.
+10:40
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la ligne d'état (passation T2b) et commit de clôture de la correction.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold='**Prochaine action** : **Priorité T — R53/T2b** modules `de`/`es` et parité Python/Rust'\nnew='**Prochaine action** : **Priorité T — R53/T2b** modules `de`/`es` et parité Python/Rust (pa … [1184 caractères tronqués]`

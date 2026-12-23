@@ -84,7 +84,7 @@
 
 ## Ce qui reste
 
-**Prochaine action** : **Priorité T — R53/T2b** modules `de`/`es` et parité Python/Rust ([roadmap T](roadmap-t-traduction.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)) ; F archivé (F9-quater/F7-quater hors priorité) ; le reste hors priorité : **P0** trace surface modèle + A/B corpus/GPU, **R31** lecture ciblée distracteurs/contrastif, **N2** 56k/curriculum, **N1** objectif contrastif, **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
+**Prochaine action** : **Priorité T — R53/T2b** modules `de`/`es` et parité Python/Rust (passation `3e90c861` → `85de8da3` faite le 23/12) ([roadmap T](roadmap-t-traduction.md), [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md)) ; F archivé (F9-quater/F7-quater hors priorité) ; le reste hors priorité : **P0** trace surface modèle + A/B corpus/GPU, **R31** lecture ciblée distracteurs/contrastif, **N2** 56k/curriculum, **N1** objectif contrastif, **A5.4 reporté** → [`roadmap.md`](roadmap.md) et [`manques.md`](manques.md).
 
 ## Les questions ouvertes
 

@@ -7,14 +7,14 @@
 | Identifiant | `3e90c861-2b12-456d-9251-4f26ed24fa46` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-21 10:18 |
-| Durée | 48.3 h |
+| Durée | 48.4 h |
 | Tours | 4 |
-| Messages | 381 |
-| Appels d'outils | 467 |
+| Messages | 388 |
+| Appels d'outils | 474 |
 | Fichiers touchés | 12 |
-| Commandes | 414 |
+| Commandes | 421 |
 | Sous-agents | 0 |
-| Commits | 24 |
+| Commits | 27 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -183,7 +183,7 @@ L'objectif est atteint et marqué **terminé** : le modèle **fr-RSN** (logique 
 
 ### Tour 4 — si on a terminé ici, archive cettr session et on passe à la prochaine qui mérite notre attention
 
-*17 appels d'outils.* Actions notables :
+*24 appels d'outils.* Actions notables :
 
 - bash — Inspect session archive conventions and current plan
 - bash — Read session archive conventions and tool help
@@ -199,11 +199,11 @@ L'objectif est atteint et marqué **terminé** : le modèle **fr-RSN** (logique 
 - bash — Check session report links, en-cours F row, and T roadmap state
 - bash — Write archive files, update en-cours and handoff T, verify
 - bash — Inspect plan header and session state parser
-- … et 3 autres
+- … et 10 autres
 
 **Synthèse produite :**
 
-⏵ Création du jour 2026-12-23 (lien de session), puis commit d'archivage avec le hook standard.
+⏵ Ajout de la ligne d'état (passation T2b) et commit de clôture de la correction.
 
 ## 3. Travail accompli
 
@@ -266,7 +266,7 @@ L'objectif est atteint et marqué **terminé** : le modèle **fr-RSN** (logique 
 - **T1** Inspect structure of candidate French documents
 - **T1** Inspect dialogue, verse, and legal structures
 - **T1** Inspect structured Markdown documents and corpus docs
-- … et 374 autres
+- … et 381 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -394,7 +394,7 @@ L'objectif est atteint et marqué **terminé** : le modèle **fr-RSN** (logique 
 
 ## 5. Erreurs rencontrées
 
-16 sorties en erreur ou divergentes. Les premières :
+18 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
 - **T1** : paras 67958 53968 6742 6743 tokens content 1350110 169296 168799 lexique coverage content tokens train 0.5192613935160839 R diag [0.426 0.027 0.054 0.004 0.139 0.061 0.032 0.021 0.074 0.09  0.028 0.04
@@ -438,4 +438,7 @@ L'objectif est atteint et marqué **terminé** : le modèle **fr-RSN** (logique 
 - FR-RSN F7-ter — MORPHOLOGIE FRANÇAISE ACTIVÉE DANS T2 FR SEULEMENT : T2 FR COUVERTURE 67,74 → 69,48 %, SÉMANTIQUE 44,09 → 44,14, TABLE 120 ; F1b 41,31 ET T2 EN 
 - FR-RSN F9-ter — CACHE TABLES V2 FIABLE : INVALIDATION AUTOMATIQUE PAR SHA-256 DU CODE, ÉCRITURE ATOMIQUE, TOTAL À CHAUD 4,11 s POUR 10 460 PARAGRAPHES (×22,3 vs
 - ARCHIVAGE SESSION FR-RSN 3e90c861 — F0→F9-TER/F7-TER LIVRÉS (32 TESTS, 10 PORTES CIBLÉES VERTES) ; ÉTAT TRANSFÉRÉ ET CLÔTURE ; PASSATION PRIORITÉ T2B (SESSION 8
+- ARCHIVAGE — CORRECTION DU TABLEAU ROADMAP (LIGNE F 3 CELLULES) ET PASSATION T2 VISIBLE" -m "Ligne F du tableau des décisions humaines ramenée à 3 cellules ; lig
+- ARCHIVAGE — CORRECTION DU TABLEAU ROADMAP (LIGNE F 3 CELLULES) ET PASSATION T2 VISIBLE" -m "Ligne F du tableau des décisions humaines ramenée à 3 cellules ; lig
+- ARCHIVAGE — CORRECTION DU TABLEAU ROADMAP (LIGNE F 3 CELLULES) ET PASSATION T2 VISIBLE" -m "Ligne F du tableau des décisions humaines ramenée à 3 cellules ; lig
 

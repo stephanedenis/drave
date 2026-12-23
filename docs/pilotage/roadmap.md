@@ -44,8 +44,8 @@ Si une ligne est bloquée (lien, corpus, compte, humain), on prend la suivante :
 | **A3.4** | compte Colab fourni, accès/runtime à valider | [manques](manques.md) |
 | **A8.3e** | défaut non tranché (reste opt-in) | [manques](manques.md) |
 | **B1.5 / B10.3** | corpus humain absent / verrou encodeur | [manques](manques.md) |
-| **T / R53** | aucun (T0 et T1 faits 21/12 ; Dracula FR bloquée, banc V1 sur 15 paires + 1 exploratoire ; T2 prochaine) | [roadmap T](roadmap-t-traduction.md) · [T1](../../reports/rapport-traduction-rsn-t1.md) |
-| **F / fr-RSN** | **session `3e90c861` archivée le 23/12** ; F0→F9-ter/F7-ter faits ; restent F9-quater cache/Rust et F7-quater faux positifs (hors priorité) | aucune session active F ; priorité **T2b** (`de`/`es` + Rust) | [roadmap F](roadmap-fr-rsn.md) · [cloture](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/cloture.md) · [transfert](../../journal/2026-12-21/etat-transfere.md) |
+| **T / R53** | aucun (T0/T1 faits 21/12 ; **T2 partiel fr/en via fr-RSN** ; Dracula FR bloquée ; banc V1 sur 15 paires + 1 exploratoire ; **T2b** de/es + Rust prochaine) | [roadmap T](roadmap-t-traduction.md) · [T2](../../reports/rapport-traduction-rsn-t2-fr-rsn.md) · [T1](../../reports/rapport-traduction-rsn-t1.md) |
+| **F / fr-RSN** | **session `3e90c861` archivée le 23/12** ; F0→F9-ter/F7-ter faits ; aucune session active F ; restent F9-quater cache/Rust et F7-quater faux positifs (hors priorité) ; priorité **T2b** (`de`/`es` + Rust) | [roadmap F](roadmap-fr-rsn.md) · [cloture](../../journal/sessions/3e90c861-2b12-456d-9251-4f26ed24fa46/cloture.md) · [transfert](../../journal/2026-12-21/etat-transfere.md) |
 | **B13 / J4 / R4.4** | décisions humaines (T15, 41 désaccords, 10 pages) | [manques](manques.md) |
 | **D** | Dracula FR sans source ; diff Panini ; Windows | [manques](manques.md) |
 
